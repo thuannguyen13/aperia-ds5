@@ -43,6 +43,13 @@ A page has a section only when it has something to say there.
 A rule is cited by its page and its number, such as Sort 2. A rule's number never changes, and a removed rule's number
 is not used again.
 
+Some pages have newer sections after the lead, which are Principles, The app decides, Choosing a …, Rules, and
+Composition. Each section binds an app in its own way:
+
+- Principles and Rules make an app recognizably Aperia. Every app follows them.
+- A row of a Choosing a … table is a recommendation.
+- The app decides belongs to the app.
+
 An Examples page uses a different order:
 
 | Section | What it answers |

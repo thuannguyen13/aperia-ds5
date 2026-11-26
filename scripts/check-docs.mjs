@@ -752,11 +752,17 @@ function checkPage(file, text, ctx) {
       const target = join(dirname(join(SKILL, file)), path)
       const page = relative(SKILL, target)
       if (!existsSync(target)) {
+        // A component's file the fan-out has not written yet: Storybook already opens the component's home, so a page
+        // may link it now (template v2, 2026-11-26).
+        const unwritten =
+          /^components\/[a-z0-9-]+\.md$/.test(page) && ctx.inSite.has(page)
         add(
           line.n,
-          "error",
+          unwritten ? "warning" : "error",
           "link",
-          `link to a page that does not exist: ${href}`
+          unwritten
+            ? `link to ${page}, a component file not written yet: run node scripts/component-docs.mjs ${page.slice(11, -3)}`
+            : `link to a page that does not exist: ${href}`
         )
         continue
       }

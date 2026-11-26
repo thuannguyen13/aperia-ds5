@@ -4,12 +4,11 @@ import { Markdown } from "@storybook/addon-docs/blocks"
 import { TokenPill } from "./token-pill"
 import { cn } from "aperia-ds5/utils"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import { Badge, Tabs, TabsList, TabsTrigger, TooltipProvider } from "aperia-ds5"
+import { Tabs, TabsList, TabsTrigger, TooltipProvider } from "aperia-ds5"
 import { DoDont } from "./blocks"
 import { Anatomy } from "./anatomy"
 import { COMPONENTS, componentTitle, skillTitle, storyId } from "./site"
 import { LiveColor } from "./live-color"
-import { pagesUsing, type Home } from "./uses"
 import CONVERTED from "./converted-pages.json"
 
 // The skill's markdown is the source: these pages render it as it is and never copy its text.
@@ -424,7 +423,8 @@ function Link(props: El<"a">) {
   return (
     <SkillLink
       {...props}
-      className="font-medium text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-primary"
+      // A component's name links to its file in Composition, so its code takes the link's color.
+      className="font-medium text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-primary [&_code]:text-link"
     />
   )
 }
@@ -544,16 +544,21 @@ function VerdictCard({
 
 /**
  * A rule's Do and Don't, each with its half of the live pair: side by side, or stacked with the Do on top when the
- * pair is too wide for half the page (`stack` on its DoDont) and on a narrow window. A rule may have only one of them.
+ * pair is too wide for half the page (`stack` on its DoDont), on a narrow window, and in a rule's row (`column`). A rule
+ * may have only one of them.
  */
 function Verdicts({
   doText,
   dontText,
   example,
+  column = false,
+  className,
 }: {
   doText?: string
   dontText?: string
   example?: ReactNode
+  column?: boolean
+  className?: string
 }) {
   const pair =
     React.isValidElement<React.ComponentProps<typeof DoDont>>(example) &&
@@ -563,7 +568,11 @@ function Verdicts({
   return (
     <div
       data-verdicts
-      className={cx("my-5 grid gap-4", !pair?.stack && "sm:grid-cols-2")}
+      className={cx(
+        "my-5 grid gap-4",
+        !pair?.stack && !column && "sm:grid-cols-2",
+        className
+      )}
     >
       {doText && (
         <VerdictCard
@@ -582,47 +591,6 @@ function Verdicts({
         />
       )}
     </div>
-  )
-}
-
-/** A row of links to pages, as outline badges. */
-function PageLinks({ pages }: { pages: Home[] }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {pages.map((page) => (
-        <Badge key={page.id} variant="outline" asChild>
-          {/* Docs render in the preview iframe; the page opens in the manager around it. */}
-          <a href={`./?path=/docs/${page.id}--docs`} target="_top">
-            {page.name}
-          </a>
-        </Badge>
-      ))}
-    </div>
-  )
-}
-
-/**
- * The pages that use a component, by section, on the component's home. The links are generated from the source
- * (uses.ts), so they never go stale.
- */
-function UsedIn({ component }: { component: string }) {
-  const groups = pagesUsing(component)
-  if (!groups.length) return null
-  return (
-    <section>
-      <H2>Used in</H2>
-      <P>Each page below uses this component.</P>
-      <div className="flex flex-col gap-4">
-        {groups.map((group) => (
-          <div key={group.section} className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-muted-foreground">
-              {group.section}
-            </span>
-            <PageLinks pages={group.pages} />
-          </div>
-        ))}
-      </div>
-    </section>
   )
 }
 
@@ -699,15 +667,22 @@ function withLegend(example: ReactNode, parts: string[]) {
   })
 }
 
-/** Sections of a page (split at each `##` and `###`), each with the live example `after` names for its heading. */
+/**
+ * Sections of a page (split at each `##` and `###`), each with the live example `after` names for its heading. With
+ * `ruleRows` (a page in the shared-rules form), each rule with a Do or a Don't is one row: its heading and text on the
+ * left, and its Do and Don't on the right, stacked, each with its half of the live pair. The row stacks on a narrow
+ * window, and a pair too wide for half the page (`stack`) keeps the text above it.
+ */
 function Sections({
   text,
   after,
   intro = false,
+  ruleRows = false,
 }: {
   text: string
   after: Record<string, ReactNode>
   intro?: boolean
+  ruleRows?: boolean
 }) {
   const sections = text.split(/\n(?=###? )/)
   return sections.map((section, i) => {
@@ -736,6 +711,31 @@ function Sections({
     const shown = anatomy?.parts.length
       ? withLegend(example, anatomy.parts)
       : example
+    const wide =
+      paired &&
+      React.isValidElement<React.ComponentProps<typeof DoDont>>(example) &&
+      example.props.stack
+    if (ruleRows && verdicts && !wide)
+      return (
+        <div
+          key={i}
+          data-rule-row
+          className="mt-8 grid gap-x-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+        >
+          <div className="min-w-0 [&_h3]:mt-0">
+            <Markdown options={OPTIONS}>{verdicts.rest}</Markdown>
+          </div>
+          <div className="skip-toc min-w-0">
+            <Verdicts
+              doText={verdicts.do}
+              dontText={verdicts.dont}
+              example={paired ? example : undefined}
+              column
+              className="mt-1 mb-4 md:my-0"
+            />
+          </div>
+        </div>
+      )
     return (
       // The text under the title is the page's lead: larger and quieter, as a docs page opens.
       <div
@@ -837,22 +837,19 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
  * is available and Anatomy (a live drawing whose legend is the section's numbered list), Guidelines holds how it looks
  * and behaves and its rules (each a numbered statement, with its Do and Don't as cards), and Code holds In code plus `code` (a component's live stories and props). A page without the standard
  * sections (the Overview, a getting-started page) shows as one page. A live example follows any `##` or `###` section
- * named in `after`, by its heading text, or "@intro" for the text under the title. On a component's home (`component`,
- * its folder under components/ui), the Overview ends with the generated links to the pages that use the component.
+ * named in `after`, by its heading text, or "@intro" for the text under the title.
  */
 export function SkillDoc({
   source,
   path,
   after = {},
   code,
-  component,
 }: {
   source: string
   /** The file's path from the skill's root, when `source` is not a file's exact text. */
   path?: string
   after?: Record<string, ReactNode>
   code?: ReactNode
-  component?: string
 }) {
   const here =
     path ??
@@ -900,9 +897,6 @@ export function SkillDoc({
     (tab) => panels[tab].length > 0 || (tab === "code" && code)
   )
   const [tab, setTab] = React.useState<Tab>(tabs[0] ?? "guidelines")
-  // Used in sits on the Overview tab, or last on the page when there is none.
-  const usedInFirst = tabbed && tabs.includes("overview")
-  const usedIn = component && <UsedIn component={component} />
   const withoutIntro = Object.fromEntries(
     Object.entries(after).filter(([key]) => key !== "@intro")
   )
@@ -942,10 +936,9 @@ export function SkillDoc({
               key={tab}
               text={(tabbed ? panels[tab] : parts).join("\n")}
               after={after}
+              ruleRows={converted}
             />
-            {usedInFirst && tab === "overview" && usedIn}
             {(tab === "code" || !tabbed) && code}
-            {!usedInFirst && (tab === tabs.at(-1) || !tabbed) && usedIn}
           </div>
         </article>
         <aside className="hidden lg:block">

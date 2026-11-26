@@ -319,7 +319,6 @@ export function ComponentHome({
       path={path}
       after={after}
       code={<ComponentCode />}
-      component={folder || undefined}
     />
   )
 }
