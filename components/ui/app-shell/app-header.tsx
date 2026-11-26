@@ -201,7 +201,7 @@ export function PageHeader({
   actions?: React.ReactNode
   /** A record's `RecordActions`, after the buttons. */
   menu?: React.ReactNode
-  /** Label and value pairs; a false entry is left out. */
+  /** Label and value pairs; a false item is left out. */
   properties?: (readonly [string, React.ReactNode] | false)[]
   /** Merged into the header's own classes. */
   className?: string

@@ -14,7 +14,10 @@ function DetailsDrawing() {
             <DetailRow label="Company">Northwind Payments</DetailRow>
             <DetailRow label="Owner">Dana Whitfield</DetailRow>
             <DetailRow label="Phone">
-              <a href="tel:2145550142" className="text-link hover:underline">
+              <a
+                href="tel:2145550142"
+                className="whitespace-nowrap text-link hover:underline"
+              >
                 (214) 555-0142
               </a>
             </DetailRow>
@@ -44,7 +47,9 @@ const PARTS = [
   <AnatomyPart name="Detail row">
     One fact, with its label and its value side by side.
   </AnatomyPart>,
-  <AnatomyPart name="Label">Muted text that names the fact, such as Owner.</AnatomyPart>,
+  <AnatomyPart name="Label">
+    Muted text that names the fact, such as Owner.
+  </AnatomyPart>,
   <AnatomyPart name="Value">
     The fact, in the body color. A phone number, email, or website is a link.
   </AnatomyPart>,

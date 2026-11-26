@@ -19,8 +19,8 @@ A picture beside a record's name tells people which person, company, product, or
 
 | Size | Use |
 |---|---|
-| `2xs` | A picture inside a field, such as the picked record in a Combobox |
-| `xs` | A picker row |
+| `2xs` | A picture inside a chip, such as a picked record in a Combobox with several picks |
+| `xs` | A picker row, or a picture inside a field, such as the picked record in a Combobox |
 | `sm` | Beside a name |
 | `default` | The account in the sidebar |
 | `lg` | A logo thumbnail in a file picker |

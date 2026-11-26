@@ -82,7 +82,7 @@ function PortfolioFields() {
 /** A sheet's form as it is laid out: `p-4`, the sections in a `FieldGroup`. */
 function SheetBody({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-96 rounded-xl bg-background p-4 ring-[0.5px] ring-border">
+    <div className="w-96 max-w-[calc(100vw-2rem)] rounded-xl bg-background p-4 ring-[0.5px] ring-border">
       <FieldGroup>{children}</FieldGroup>
     </div>
   )

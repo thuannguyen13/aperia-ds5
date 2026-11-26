@@ -186,7 +186,9 @@ export const InAField: Story = {
                   value={each.id}
                   disabled={Boolean(each.reason)}
                 >
-                  <ReasonTooltip reason={each.reason}>{each.name}</ReasonTooltip>
+                  <ReasonTooltip reason={each.reason}>
+                    {each.name}
+                  </ReasonTooltip>
                 </SelectItem>
               ))}
             </SelectContent>

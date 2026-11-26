@@ -528,7 +528,10 @@ export const TopBarAlone: Story = {
               <TopBarSearch onOpen={() => {}} />
             </TopBarContent>
             <TopBarEnd>
-              <AppAccount user={{ name: "Dana Whitfield" }} onSignOut={() => {}} />
+              <AppAccount
+                user={{ name: "Dana Whitfield" }}
+                onSignOut={() => {}}
+              />
             </TopBarEnd>
           </TopBar>
         }

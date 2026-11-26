@@ -1,8 +1,4 @@
-import {
-  PencilIcon,
-  PlusIcon,
-  Trash2Icon,
-} from "lucide-react"
+import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { Badge, Button } from "aperia-ds5"
 import { DoDont, Example } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"

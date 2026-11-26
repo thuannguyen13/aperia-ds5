@@ -91,7 +91,7 @@ Open a small record that a person may read but not change in a read-only sheet. 
 
 - `ReasonTooltip` wraps anything that cannot be picked, removed, or changed, such as a chip, a row of a [`Combobox`](../components/combobox.md), or a `Switch` in a grid. Its `reason` is the tooltip. With no reason it renders its content as it is.
 - A disabled icon button shows its reason as its tooltip. See the Icon Button example on [`Button`](../components/button.md).
-- [`RecordActions`](../components/app-shell.md) blocks Delete with `deleteBlocked`, or an action with `blocked`, which is its reason. It leaves out Edit without `onEdit`, Delete without `onDelete`, and any `false` entry in `actions`.
+- [`RecordActions`](../components/app-shell.md) blocks Delete with `deleteBlocked`, or an action with `blocked`, which is its reason. It leaves out Edit without `onEdit`, Delete without `onDelete`, and any `false` item in `actions`.
 - `BlockedMenuItem` is a blocked item in any `DropdownMenu`. Its `reason` opens beside it, and it refuses its own select.
 - A field's line is a `FieldDescription` under the control, with its `id` in the control's `aria-describedby`. `MoneyField`, `FileDrop`, and `FilePicker` take `reason` themselves.
 - Leave an Add row out of a `Combobox`, and the action out of an `Empty`, for a role that can never add.

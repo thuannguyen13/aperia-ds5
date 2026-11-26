@@ -12,6 +12,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     default: undefined,
     sm: "sm",
     xs: "xs",
+    "2xs": "2xs",
   })
   // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
   // products and teams square).
@@ -42,6 +43,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     default: undefined,
     sm: "sm",
     xs: "xs",
+    "2xs": "2xs",
   })
   // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
   // products and teams square).
@@ -75,6 +77,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     default: undefined,
     sm: "sm",
     xs: "xs",
+    "2xs": "2xs",
   })
   // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
   // products and teams square).
@@ -117,6 +120,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     default: undefined,
     sm: "sm",
     xs: "xs",
+    "2xs": "2xs",
   })
   // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
   // products and teams square).

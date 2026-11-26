@@ -23,7 +23,7 @@ const meta: Meta<typeof DetailSection> = {
   decorators: [
     // A sheet or card sets text-sm; the section takes its size from there.
     (Story) => (
-      <div className="w-[28rem] text-sm">
+      <div className="w-[28rem] max-w-[calc(100vw-2rem)] text-sm">
         <Story />
       </div>
     ),

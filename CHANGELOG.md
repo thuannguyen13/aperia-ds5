@@ -107,7 +107,7 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
 
 - **Removed the picker family: `EntityPicker`, `PickField`, `DraftField`, `SAVED`, `AddOption` and the helpers
   around them.** A record picker is shadcn's `Combobox`, and a short fixed list is a `Field` with a `Select`. The
-  Pickers page shows both, and how an Add row at the end of the list opens the record's form in a `SheetForm` and picks
+  Combobox page shows both, and how an Add row at the end of the list opens the record's form in a `SheetForm` and picks
   the saved record. Lost with them: the note "Added. It cannot be picked here." (a saved record the list never shows
   now leaves an id the field cannot display, with no note), the automatic "no Add inside Add" (an app passes no Add
   row to pickers inside a form an Add row opened), `DraftField`'s "Added. Edit it on its own page." (an app builds a
@@ -151,7 +151,7 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
 
   Adding a record from a picker, in place of `add` and `AddOption`: put an Add item at the end of `items`. Picking it
   calls `details.cancel()` and opens the form in a `FormSheet` through `useSheet`. When the form saves, close the
-  sheet and pick the new id. The Pickers page's Code tab shows the whole field, about 43 lines beyond a plain picker.
+  sheet and pick the new id. Combobox's Guidelines tab shows the whole field, about 43 lines beyond a plain picker.
 
   ```tsx
   const sheet = useSheet("")
@@ -277,14 +277,6 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
 
 ### Other changes
 
-- **Docs: Switches in a Grid removed.** A switch in a grid is a `Switch` with its label in a `Table` (the Switch page's
-  In a Table story). The Table page's rule 4 names each control in a cell by its row and its column. Nothing in the
-  package changes.
-- **Docs: one file per component.** Each component's file in the design skill (`skills/design/components/<dir>.md`)
-  holds its guidance, then its usage, examples with code, and props, generated from the code. Storybook renders the
-  component's page from it, and agents read it from the installed package. `reference/components/` is gone. Converted
-  so far: Date Picker, Alert Dialog, Money Input, and Sidebar (every Sidebar prop now has a description, and its
-  examples share one setup).
 - **Combobox: With Media story.** A picture at the start of each option, and the picked one's at the start of the field.
 - **NoResults** says what to change: "Adjust your search criteria.", "Adjust your filter criteria.", or "Adjust your
   search or filters.", chosen by the new `by` (`"search"`, `"filters"`, `"both"`). It replaces "No matching results."
@@ -346,12 +338,39 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   no column order, so a list shows it only when it asks for it. A table that relied on the default passes
   `columnsMenu`.
 
+### Docs
+
+The design docs and the agent skill were rebuilt.
+
+- **One file per component.** Each component's file in the skill, `components/<dir>.md`, holds its lead and any
+  guidance, then its usage, examples with code, and props, generated from its stories and prop types. Storybook renders
+  the component's page from it. `reference/components/` is gone.
+- **Every page in one form.** A guidance page has a lead, Principles, The app decides, an optional Choosing a …, Rules,
+  an optional Reference, and Composition (`docs/design-language/page-template.md`). Anatomy, live states, and token
+  values live only in Storybook, where each rule sits beside its live Do and Don't.
+- **Reference section.** Lookup tables, such as Copy's element wordings and the message templates, sit in a Reference
+  section after Rules and are as binding as rules.
+- **Styles joined Foundations**, grouped as Layout, Visual, Content Design, and States. Spacing and Sizes is one page,
+  and Surfaces and Layers, Elevation, and Border and Radius are now Surfaces and Elevation.
+- **Pickers and Switches in a Grid removed.** The picker rules and examples are on Combobox, whose Choosing a picker
+  sends up to 10 options that are not records to `Select`. A switch in a grid is a `Switch` with its label in a
+  `Table`, and Table 4 names each control in a cell by its row and its column.
+- **Rule numbers stay.** A reworded rule keeps its number, and a removed rule's number is retired, so a citation such as
+  Page Layout 5 always means one rule. Tables 3 now owns row actions.
+- **check-docs checks the writing**: hedge words, contractions, sentences over 30 words, colons inside a sentence, the
+  lead, the shared part names, and every rule citation against the page it cites.
+- **The agent skill reads the installed package.** `SKILL.md` sends agents to the pages in the app's
+  `node_modules/aperia-ds5`, so the guidance matches the installed version. It holds the order of work, a
+  need → component table that links each component's file, and a review checklist of failures, each citing its rule.
+  `node scripts/skill-pages.mjs` writes its page list from the site map and each page's lead.
+
 ### Figma
 
 - **Sidebar:** the 14 sample sidebars (`Sidebar 01.` to `Sidebar 14.`) are removed. The one sidebar is
-  `Sidebar / AppSidebar` (open and collapsed), which matches `AppSidebar`; the App Shell uses it. The sidebar's
+  `Sidebar` (open and collapsed), built from the sidebar parts like an app's own sidebar; the App Shell uses it. The sidebar's
   building parts (`SidebarMenuButton`, `SidebarMenuItem`, `SidebarGroup` and the rest) stay. A file that placed a
-  sample sidebar keeps it, but Swap library finds no match for it: replace it with `Sidebar / AppSidebar`.
+  sample sidebar keeps it, but Swap library finds no match for it: replace it with `Sidebar`. The new `Account`
+  component is its footer, and `Avatar` gains `Size=2xs` (16px, for a picture inside a chip).
 - **Variables:** the colors of `2. Theme` (each `-light` and `-dark` value, and the shadow colors) no longer show
   in pickers, because they do not switch with the mode. Pick colors from `3. Mode` or `1. TailwindCSS`. Layers
   that already use a Theme color keep it.

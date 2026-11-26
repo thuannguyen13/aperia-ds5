@@ -35,7 +35,7 @@ const NEAR_LIMIT =
 function NotesField({ value: initial, max }: { value: string; max?: number }) {
   const [value, setValue] = useState(initial)
   return (
-    <Field className="w-96">
+    <Field className="w-96 max-w-[calc(100vw-2rem)]">
       <FieldLabel htmlFor="prospect-description">
         Description (Optional)
       </FieldLabel>
@@ -71,7 +71,7 @@ export const AtLimit: Story = {
 export const LongLimit: Story = {
   args: { value: "x".repeat(1850), max: 2000 },
   render: ({ value, max }) => (
-    <div className="w-96">
+    <div className="w-96 max-w-[calc(100vw-2rem)]">
       <LengthCount value={value} max={max} />
     </div>
   ),

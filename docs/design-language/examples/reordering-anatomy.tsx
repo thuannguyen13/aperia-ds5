@@ -24,7 +24,7 @@ const STAGES = [
 function Stages() {
   const [rows, setRows] = useState(STAGES)
   return (
-    <div className="w-[28rem] overflow-hidden surface">
+    <div className="w-[28rem] max-w-full overflow-hidden surface">
       <Table>
         <TableHeader>
           <TableRow>
@@ -65,12 +65,12 @@ export const reorderingAnatomy = (
   <Anatomy
     legend={[
       <AnatomyPart name="List">
-        The group of rows that move among one another, such as a table body or
-        a stack of form rows. A row never leaves its list.
+        The group of rows that move among one another, such as a table body or a
+        stack of form rows. A row never leaves its list.
       </AnatomyPart>,
       <AnatomyPart name="Row">
-        One item of the list, such as a pipeline stage, with its own content
-        and its grip.
+        One item of the list, such as a pipeline stage, with its own content and
+        its grip.
       </AnatomyPart>,
       <AnatomyPart name="Grip">
         An icon button at the start of a row. People drag it with a pointer or

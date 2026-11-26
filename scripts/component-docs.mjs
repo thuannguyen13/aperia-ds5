@@ -206,7 +206,10 @@ function namesOf(file, seen = new Set()) {
   }
   return names
 }
+// The list helpers every page names from "aperia-ds5/list", so an example imports them from there too.
+const LIST_HELPERS = new Set(["filterRows", "sortRows", "pageRows"])
 function packagePathOf(name, file) {
+  if (LIST_HELPERS.has(name)) return "aperia-ds5/list"
   // Imported from an entry point itself, such as the chart subpath's index, which re-exports recharts.
   const entry = ENTRIES.find(([, f]) => path.join(ROOT, f) === file)
   if (entry) return entry[0]
@@ -302,13 +305,26 @@ function typeText(tsType) {
   let text = ""
   lines?.forEach((line, at) => {
     const keepsGoing =
-      /[{(\[,;|&<:]$|=>$/.test(lines[at - 1] ?? "") || /^[})\]|&>.:?]/.test(line)
+      /[{(\[,;|&<:]$|=>$/.test(lines[at - 1] ?? "") ||
+      /^[})\]|&>.:?]/.test(line)
     text += `${at === 0 ? "" : keepsGoing ? " " : "; "}${line}`
   })
   return oneLine(text)
     ?.replace(/\s+/g, " ")
     .replace(/\(\s+/g, "(")
     .replace(/\s+\)/g, ")")
+}
+
+/** The type text of every property signature in a file, by name, for the props docgen cannot type. */
+function declaredTypes(file) {
+  const found = new Map()
+  const walk = (node) => {
+    if (ts.isPropertySignature(node) && node.type && node.name)
+      found.set(node.name.getText(), oneLine(node.type.getText()))
+    ts.forEachChild(node, walk)
+  }
+  walk(parseFile(file))
+  return found
 }
 
 /** One component's prop rows: docgen's, with the meta's `argTypes` filling what docgen cannot read. */
@@ -809,10 +825,15 @@ export async function componentDoc(storiesFile) {
     } catch (error) {
       warnings.push(`${part}: docgen cannot read it (${error.message})`)
     }
-    props.push({
-      component: part,
-      rows: propRows(info, part === component ? argTypes : {}),
-    })
+    const rows = propRows(info, part === component ? argTypes : {})
+    // docgen reads `readonly X[]` in an inline props type as `unknown`; the source's own type text replaces it.
+    if (rows.some((row) => row.type === "unknown")) {
+      const written = declaredTypes(file)
+      for (const row of rows)
+        if (row.type === "unknown" && written.get(row.name))
+          row.type = written.get(row.name)
+    }
+    props.push({ component: part, rows })
   }
 
   // Each story's plan first, so the helpers two or more examples call are known before any code is written.

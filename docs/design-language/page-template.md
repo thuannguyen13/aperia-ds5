@@ -1,11 +1,27 @@
-# Docs template v2
+# Docs page template
 
-This replaces `docs-template.md`. Read `docs-brief-v2.md` first: it holds the owner's decisions, the three-part test
-for every sentence, and the hard rules. This page is the format, for every shared page and every component file.
+This is the format for every shared page and every component file in the design skill
+(`plugins/aperia-ds5/skills/design/`). `docs/design-language/CLAUDE.md` says where each page lives and how Storybook
+renders it.
 
-The worked examples are the two pilots in the repo. Read both before converting a page:
+Two pages show the format at its best. Read both before writing a page:
 - `plugins/aperia-ds5/skills/design/components/sidebar.md`, a component file with guidance.
 - `plugins/aperia-ds5/skills/design/foundations/page-layout.md`, a Foundations page.
+
+## The test for every sentence
+
+Keep a sentence only if all three hold:
+- A designer, a developer, and an agent each need it to make an Aperia app recognizable or to avoid a real mistake.
+- The component does not already do it. A height, padding, radius, color, hover, or focus look that a component
+  renders is not written down. An agent using `SidebarHeader` gets the band without knowing its height.
+- It is not stated on another page. Link to the owner page in the sentence that needs it.
+
+A choice between tokens for something the library has no component for stays, such as which shadow a menu takes. The
+token's value never does. Values live in `styles/base.css`, and Storybook shows them live.
+
+A statement both people and agents need lives once, in the shared page. The order of work, the checklists, and the
+need → component table are for agents only and live in `SKILL.md`. Anatomy, live states, and token values are for
+people only and live in Storybook.
 
 ## 1. The shared page format
 
@@ -80,7 +96,7 @@ Counts the owner has set (2026-11-26):
 
 | Count | Its page |
 |---|---|
-| More than 10 options: `Combobox` instead of `Select` | The Combobox file's "Choosing a …" (with the Pickers content, wave B) |
+| More than 10 options: `Combobox` instead of `Select` | The Combobox file's "Choosing a picker" |
 | A list on a page shows its latest 10 items, then View All | Page Layout 5 |
 
 A count that is not a choice between options, such as how many items a list shows, goes in the text of the rule it
@@ -157,7 +173,8 @@ See [Tables](../patterns/tables.md) for its guidance.     only when site.ts name
 
 ## 3. Writing
 
-These rules hold for every shared page and every component file. The same list is in `docs-brief-v2.md`, Writing.
+These rules hold for every shared page and every component file. `scripts/check-docs.mjs` checks the ones a script can
+see.
 
 1. Write plain full sentences. An anatomy part, a table cell, and a bullet under The app decides may be a short phrase
    that starts with the noun or with "Which" or "Whether".
@@ -221,9 +238,6 @@ today for the same part, which a converted page replaces.
 | divider | A line between rows or sections | separator, hairline, rule |
 | border | The line around a card, a control, or a panel | outline, hairline, stroke |
 
-Known clashes today: History calls its items "entries" (`patterns/history.md`), and App Shell says "menu entry" where
-the name is "entry" (`foundations/app-shell.md`). The fan-out fixes each page when it converts it.
-
 ## 5. The Storybook side
 
 1. Add the page's path to `docs/design-language/converted-pages.json`. This is the only switch. `SkillDoc` and
@@ -250,13 +264,13 @@ Tabs for a page with guidance:
 | Guidelines | Rules, each beside its live pair, then States (Storybook) |
 | Code | Composition, then a component's Usage, Examples, and Props |
 
-## 6. How to convert a page
+## 6. How to write or change a page
 
-1. Read the old `.md`, its `.mdx`, and its examples file. Read the component's source and JSDoc, so you know what the
+1. Read the page's `.md`, its `.mdx`, and its examples file. Read the component's source and JSDoc, so you know what the
    component already does.
-2. List every sentence of the old page. For each one, decide whether it is kept (where), moved to Storybook (where), or
+2. For a rewrite, list every sentence of the old page. For each one, decide whether it is kept (where), moved to Storybook (where), or
    removed, with the reason: moved to another page (name it), already done by the component (name it), or filler.
-3. Write the new `.md`, then the Storybook side, then add the path to `converted-pages.json`.
+3. Write the `.md`, then the Storybook side. A new page adds its path to `converted-pages.json`.
 4. Run `node scripts/check-docs.mjs <page>` until it reports 0 errors. Then run `npm run check:docs`,
    `npm run typecheck`, `npm run lint`, `node scripts/sidebar-order.mjs --check`, and, for a component,
    `node scripts/component-docs.mjs --check`.
@@ -287,5 +301,5 @@ Never cut a real rule to meet one.
 | The page has no real rule. | Leave out Rules. |
 | A Foundations page of token values, such as Color or Elevation. | Principles say which role each token plays. Ask the lead before converting a page whose tables drive live swatches, because `SkillDoc` reads the "Tokens", "In Light", and "In Dark" columns. |
 | An old Anatomy list was the only place that said what a part holds. | Put the part in the Storybook legend. If an agent needs it to build, say it in Principles or Composition too. |
-| A component the page names has no file yet. | Link it anyway, to `components/<dir>.md`. `check-docs` warns until the fan-out writes the file, and Storybook already opens the component's home. |
+| A component the page names has no file yet. | Link it anyway, to `components/<dir>.md`. `check-docs` warns until `node scripts/component-docs.mjs <dir>` writes the file, and Storybook already opens the component's home. |
 | Word target exceeded. | First cut repeats and looks. Keep every real rule. Report the count. |

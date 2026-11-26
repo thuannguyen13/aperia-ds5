@@ -53,7 +53,7 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
 - The kind of item is the icon's `title` on hover and an `sr-only` text that a screen reader reads first.
 - A badge, such as a check on a finished task, sits over the icon's corner, out of the flow.
 - In an item that opens with a box, as in notes, add `mt-2` to the icon and `-mb-1.5` to the line. The icon then centers on the box's first line.
-- Build the history card as the titled card of [`Card`](../components/card.md), with a [`Sheet`](../components/sheet.md) for View All. The card's header is titled Activity, with View All as its action.
+- Build the history card as the titled card of [`Card`](../components/card.md), with a [`Sheet`](../components/sheet.md) for View All. The card's header is titled Activity, with View All as its action. Any long list's View All sheet is built the same way.
 
 ```tsx
 <Card className="gap-0 py-0">

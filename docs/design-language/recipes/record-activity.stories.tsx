@@ -17,7 +17,7 @@ import {
 } from "./timeline-entry"
 import { RecordActivity } from "./record-activity"
 
-type Entry = {
+type Item = {
   id: number
   icon: typeof PhoneIcon
   kind: string
@@ -58,8 +58,8 @@ const KINDS = [
 ]
 const USERS = ["Maria Chen", "James Ortiz", "Priya Raman"]
 
-/** A history of `count` entries, newest first, the oldest the record's creation. */
-const history = (count: number): Entry[] =>
+/** A history of `count` items, newest first, the oldest the record's creation. */
+const history = (count: number): Item[] =>
   Array.from({ length: count }, (_, at) => {
     if (at === count - 1)
       return {
@@ -85,7 +85,7 @@ const history = (count: number): Entry[] =>
     }
   })
 
-const list = (items: readonly Entry[]) => (
+const list = (items: readonly Item[]) => (
   <Timeline>
     {items.map((item, at) => (
       <TimelineEntry
@@ -102,7 +102,7 @@ const list = (items: readonly Entry[]) => (
   </Timeline>
 )
 
-/** A note as an app shows one under an entry: a muted box, clamped to three lines. */
+/** A note as an app shows one under an item: a muted box, clamped to three lines. */
 function Note({ children }: { children: string }) {
   return (
     <div className="mt-1.5 self-stretch rounded-lg bg-muted/60 px-3 py-2">
@@ -114,7 +114,7 @@ function Note({ children }: { children: string }) {
   )
 }
 
-const meta: Meta<typeof RecordActivity<Entry>> = {
+const meta: Meta<typeof RecordActivity<Item>> = {
   title: "Design Language/Recipes/RecordActivity",
   component: RecordActivity,
   tags: ["!dev"],
@@ -123,7 +123,7 @@ const meta: Meta<typeof RecordActivity<Entry>> = {
     docs: {
       description: {
         component:
-          "A card with a record's history, newest first, and a sheet that shows every entry.",
+          "A card with a record's history, newest first, and a sheet that shows every item.",
       },
     },
   },
@@ -137,13 +137,13 @@ const meta: Meta<typeof RecordActivity<Entry>> = {
 }
 
 export default meta
-type Story = StoryObj<typeof RecordActivity<Entry>>
+type Story = StoryObj<typeof RecordActivity<Item>>
 
 export const Default: Story = {
   render: () => <RecordActivity items={history(5)} list={list} />,
 }
 
-/** Past ten entries: the latest ten, and View All Activity opens every one in a sheet. */
+/** Past ten items: the latest ten, and View All Activity opens every one in a sheet. */
 export const LongHistory: Story = {
   render: () => <RecordActivity items={history(24)} list={list} />,
 }

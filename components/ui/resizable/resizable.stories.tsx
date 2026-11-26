@@ -13,7 +13,8 @@ const meta: Meta<typeof ResizablePanelGroup> = {
   argTypes: {
     orientation: {
       control: false,
-      description: "Whether the panels sit side by side or one above the other.",
+      description:
+        "Whether the panels sit side by side or one above the other.",
       table: {
         type: { summary: '"horizontal" | "vertical"' },
         defaultValue: { summary: '"horizontal"' },

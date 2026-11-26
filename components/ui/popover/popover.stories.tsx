@@ -59,7 +59,9 @@ export const ShareLink: Story = {
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Share Report</PopoverTitle>
-          <PopoverDescription>Anyone in your company can open it.</PopoverDescription>
+          <PopoverDescription>
+            Anyone in your company can open it.
+          </PopoverDescription>
         </PopoverHeader>
         <div className="flex gap-2">
           <Input

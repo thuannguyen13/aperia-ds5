@@ -4,8 +4,8 @@ import { RelativeTime } from "@/components/ui/relative-time/relative-time"
 import { cn } from "@/lib/utils"
 
 /**
- * A record's history as a timeline: each entry led by an icon on a line that threads the entries together and stops at
- * the last. The one look of Activity on every record's page; what each entry says stays with the app.
+ * A record's history as a timeline: each item led by an icon on a line that threads the items together and stops at
+ * the last. The one look of Activity on every record's page; what each item says stays with the app.
  */
 export function Timeline({
   className,
@@ -18,8 +18,8 @@ export function Timeline({
 }
 
 /**
- * One entry: its icon (with `title` on hover and read aloud, and an optional `badge` over its corner), then `children`
- * beside it, usually `TimelineSaid` and `TimelineWhen`. A list whose entries open with a box (`boxed`, as notes do)
+ * One item: its icon (with `title` on hover and read aloud, and an optional `badge` over its corner), then `children`
+ * beside it, usually `TimelineSaid` and `TimelineWhen`. A list whose items open with a box (`boxed`, as notes do)
  * drops each icon the box's 8px padding to center it on the first line of text, and each line reaches the same 8px
  * further down to meet the next icon.
  */
@@ -32,11 +32,11 @@ export function TimelineEntry({
   children,
 }: {
   icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>
-  /** What kind of entry it is, such as "Stage change": the icon's tooltip, and read before the entry. */
+  /** What kind of item it is, such as "Stage change": the icon's tooltip, and read before the item. */
   title: string
   /** Sits over the icon's corner, such as a check on a task done. */
   badge?: ReactNode
-  /** The last entry draws no line below its icon. */
+  /** The last item draws no line below its icon. */
   last?: boolean
   boxed?: boolean
   children: ReactNode
@@ -44,7 +44,7 @@ export function TimelineEntry({
   return (
     <li className="flex gap-4">
       <div className="flex flex-col items-center">
-        {/* The icon is the node, centered on the line; a badge sits over its corner, out of the flow, so an entry without
+        {/* The icon is the node, centered on the line; a badge sits over its corner, out of the flow, so an item without
             one keeps the same layout. */}
         <span
           className={cn(

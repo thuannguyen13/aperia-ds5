@@ -73,13 +73,13 @@ export const WithBar: Story = {
 export const Row: Story = {
   decorators: [
     (Story) => (
-      <div className="w-[48rem]">
+      <div className="w-[48rem] max-w-[calc(100vw-2rem)]">
         <Story />
       </div>
     ),
   ],
   render: () => (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
       <StatTile label="Open Prospects" value="24" hint="6 added this week" />
       <StatTile
         label="Quota Attained"
@@ -101,14 +101,14 @@ export const Row: Story = {
 export const PlainInCard: Story = {
   decorators: [
     (Story) => (
-      <div className="w-[40rem]">
+      <div className="w-[40rem] max-w-[calc(100vw-2rem)]">
         <Story />
       </div>
     ),
   ],
   render: () => (
     <TitledCard title="Merchant Volume">
-      <CardContent className="grid grid-cols-3 gap-4 pb-4">
+      <CardContent className="grid grid-cols-2 gap-4 pb-4 sm:grid-cols-3">
         <StatTile plain label="This Month" value={money(312_400)} />
         <StatTile plain label="Last Month" value={money(298_150)} />
         <StatTile plain label="Chargebacks" value="4" hint="0.3% of volume" />

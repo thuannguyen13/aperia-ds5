@@ -17,7 +17,7 @@ import {
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000)
 const strong = (text: string) => <span className="text-foreground">{text}</span>
 
-/** A note as an app shows one under an entry: a muted box, clamped to three lines. */
+/** A note as an app shows one under an item: a muted box, clamped to three lines. */
 function Note({ children }: { children: string }) {
   return (
     <div className="mt-1.5 self-stretch rounded-lg bg-muted/60 px-3 py-2">
@@ -37,7 +37,7 @@ const meta: Meta<typeof TimelineEntry> = {
     docs: {
       description: {
         component:
-          "A record's history as a timeline of entries, each led by an icon.",
+          "A record's history as a timeline of items, each led by an icon.",
       },
     },
   },

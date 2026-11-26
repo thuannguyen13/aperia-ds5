@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils"
 // picture or it fails. What the picture is and which colors the initials take (by record id, say) belong to the app;
 // Avatar only draws them.
 
-// Aperia: `2xs` is 16px, for a picture inside a field, such as the picked record at the start of a Combobox.
+// Aperia: `2xs` is 16px, for a picture inside a chip, such as a picked record in a Combobox with several picks. A
+// picture inside a field, such as the picked record at the start of a Combobox, is `xs`.
 type AvatarSize = "2xs" | "xs" | "sm" | "default" | "lg" | "xl"
 
 type AvatarState = {
@@ -37,7 +38,7 @@ function Avatar({
   label,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root> & {
-  /** How big the avatar is. `2xs` (16px) is for a picture inside a field. */
+  /** How big the avatar is. `2xs` (16px) is for a picture inside a chip; a picture inside a field is `xs`. */
   size?: AvatarSize
   /** A circle for a person, a square for a company, product, or team. */
   shape?: "circle" | "square"
@@ -65,8 +66,8 @@ function Avatar({
         data-empty={empty || undefined}
         {...named}
         className={cn(
-          "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--shadow-color)_10%,transparent)] data-[size=lg]:size-10 data-[size=sm]:size-6 data-[size=xl]:size-12 data-[size=xs]:size-5 data-[size=2xs]:size-4",
-          "data-[shape=square]:rounded-lg data-[shape=square]:data-[size=sm]:rounded-md data-[shape=square]:data-[size=xs]:rounded-sm data-[shape=square]:data-[size=2xs]:rounded-sm",
+          "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--shadow-color)_10%,transparent)] data-[size=2xs]:size-4 data-[size=lg]:size-10 data-[size=sm]:size-6 data-[size=xl]:size-12 data-[size=xs]:size-5",
+          "data-[shape=square]:rounded-lg data-[shape=square]:data-[size=2xs]:rounded-sm data-[shape=square]:data-[size=sm]:rounded-md data-[shape=square]:data-[size=xs]:rounded-sm",
           "data-empty:border data-empty:border-dashed data-empty:after:hidden",
           className
         )}
@@ -139,7 +140,7 @@ function AvatarFallback({
       data-slot="avatar-fallback"
       data-covered={covered || undefined}
       className={cn(
-        "flex size-full items-center justify-center rounded-[inherit] bg-muted text-sm text-muted-foreground transition-opacity duration-200 group-data-empty/avatar:hidden group-data-[size=sm]/avatar:text-xs group-data-[size=xl]/avatar:text-base group-data-[size=xs]/avatar:text-[10px] group-data-[size=2xs]/avatar:text-[8px] data-covered:opacity-0 motion-reduce:transition-none",
+        "flex size-full items-center justify-center rounded-[inherit] bg-muted text-sm text-muted-foreground transition-opacity duration-200 group-data-empty/avatar:hidden group-data-[size=2xs]/avatar:text-[8px] group-data-[size=sm]/avatar:text-xs group-data-[size=xl]/avatar:text-base group-data-[size=xs]/avatar:text-[10px] data-covered:opacity-0 motion-reduce:transition-none",
         className
       )}
       // Inline, so a highlighted menu or picker row, which recolors the text in it, leaves the initials alone.
@@ -159,7 +160,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="avatar-badge"
       className={cn(
         "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
-        "group-data-[size=sm]/avatar:size-2 group-data-[size=xs]/avatar:size-2 group-data-[size=2xs]/avatar:size-1.5 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=xs]/avatar:[&>svg]:hidden group-data-[size=2xs]/avatar:[&>svg]:hidden",
+        "group-data-[size=2xs]/avatar:size-1.5 group-data-[size=sm]/avatar:size-2 group-data-[size=xs]/avatar:size-2 group-data-[size=2xs]/avatar:[&>svg]:hidden group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=xs]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=xl]/avatar:size-3.5 group-data-[size=lg]/avatar:[&>svg]:size-2 group-data-[size=xl]/avatar:[&>svg]:size-2.5",
         className
@@ -190,7 +191,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=2xs]/avatar-group:size-4 group-has-data-[size=2xs]/avatar-group:text-[8px] group-has-data-[size=xs]/avatar-group:size-5 group-has-data-[size=xs]/avatar-group:text-[10px] [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 group-has-data-[size=xl]/avatar-group:[&>svg]:size-6 group-has-data-[size=xs]/avatar-group:[&>svg]:size-3 group-has-data-[size=2xs]/avatar-group:[&>svg]:size-2.5",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=2xs]/avatar-group:size-4 group-has-data-[size=2xs]/avatar-group:text-[8px] group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=xs]/avatar-group:size-5 group-has-data-[size=xs]/avatar-group:text-[10px] [&>svg]:size-4 group-has-data-[size=2xs]/avatar-group:[&>svg]:size-2.5 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 group-has-data-[size=xl]/avatar-group:[&>svg]:size-6 group-has-data-[size=xs]/avatar-group:[&>svg]:size-3",
         className
       )}
       {...props}

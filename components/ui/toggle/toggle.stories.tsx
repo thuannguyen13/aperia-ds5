@@ -12,22 +12,30 @@ const meta: Meta<typeof Toggle> = {
       control: "select",
       options: ["default", "outline"],
       description: "The type of toggle.",
-      table: { type: { summary: '"default" | "outline"' }, defaultValue: { summary: '"default"' } },
+      table: {
+        type: { summary: '"default" | "outline"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
     size: {
       control: "select",
       options: ["sm", "default", "lg"],
       description: "Sets the height of the toggle.",
-      table: { type: { summary: '"default" | "sm" | "lg"' }, defaultValue: { summary: '"default"' } },
+      table: {
+        type: { summary: '"default" | "sm" | "lg"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
     pressed: {
       control: "boolean",
-      description: "Whether the option is on. Set it with `onPressedChange` to control the toggle.",
+      description:
+        "Whether the option is on. Set it with `onPressedChange` to control the toggle.",
       table: { type: { summary: "boolean" } },
     },
     defaultPressed: {
       control: false,
-      description: "Whether the option starts on, when the toggle holds its own state.",
+      description:
+        "Whether the option starts on, when the toggle holds its own state.",
       table: { type: { summary: "boolean" } },
     },
     onPressedChange: {
@@ -35,7 +43,11 @@ const meta: Meta<typeof Toggle> = {
       description: "Called with the new state when people press the toggle.",
       table: { type: { summary: "(pressed: boolean) => void" } },
     },
-    disabled: { control: "boolean", description: "Stops the toggle from taking input.", table: { type: { summary: "boolean" } } },
+    disabled: {
+      control: "boolean",
+      description: "Stops the toggle from taking input.",
+      table: { type: { summary: "boolean" } },
+    },
   },
 }
 

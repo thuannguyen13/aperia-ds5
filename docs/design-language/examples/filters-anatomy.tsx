@@ -18,7 +18,9 @@ export const filtersAnatomy = (
       <AnatomyPart name="Count" optional>
         A badge on the Filter button with the number of filters that are on.
       </AnatomyPart>,
-      <AnatomyPart name="Filters">The popover's title, above the rows.</AnatomyPart>,
+      <AnatomyPart name="Filters">
+        The popover's title, above the rows.
+      </AnatomyPart>,
       <AnatomyPart name="Column">
         The first select in a row. It names the column that the filter is on.
       </AnatomyPart>,

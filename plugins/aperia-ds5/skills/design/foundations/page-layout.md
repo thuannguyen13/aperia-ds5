@@ -47,7 +47,8 @@ Put related records and people in the side column. People then read the work fir
 
 ### 5. Keep one scroll
 
-When a list on a page has more than 10 items, show its latest 10, then View All, which opens every item in a sheet. A
+When a list on a page has more than 10 items, show its latest 10, then View All, which opens every item in a sheet.
+[History](../patterns/history.md) shows how the card and its sheet are built. A
 part that scrolls up and down on its own catches the mouse wheel, and the page stops moving.
 
 - **Do:** Let a table wider than its card scroll sideways inside the card.

@@ -246,10 +246,15 @@ function LI({ className, children, ...props }: El<"li">) {
   )
 }
 
+// One word of code, such as `chart-2`, never breaks at its hyphen; code with spaces still wraps.
 const PlainCode = ({ className, ...props }: El<"code">) => (
   <code
     className={cx(
       "rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm tracking-normal text-foreground [pre_&]:bg-transparent [pre_&]:p-0 [td_&]:whitespace-nowrap",
+      !className &&
+        typeof props.children === "string" &&
+        !/\s/.test(props.children) &&
+        "whitespace-nowrap",
       className
     )}
     {...props}

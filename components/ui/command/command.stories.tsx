@@ -33,7 +33,10 @@ const meta: Meta<typeof Command> = {
       control: false,
       description:
         "Set to `false` when the app filters the list itself, such as with results from a server.",
-      table: { type: { summary: "boolean" }, defaultValue: { summary: "true" } },
+      table: {
+        type: { summary: "boolean" },
+        defaultValue: { summary: "true" },
+      },
     },
   },
 }

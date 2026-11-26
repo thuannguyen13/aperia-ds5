@@ -19,7 +19,7 @@ const meta: Meta<typeof SelectionBar> = {
   argTypes: { children: { control: false } },
   decorators: [
     (Story) => (
-      <div className="w-[40rem]">
+      <div className="w-[40rem] max-w-[calc(100vw-2rem)]">
         <Story />
       </div>
     ),

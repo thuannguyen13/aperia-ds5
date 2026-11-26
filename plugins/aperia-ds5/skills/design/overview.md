@@ -6,78 +6,65 @@ is built from.
 ## Who it is for
 
 These pages are written for anyone who shapes an Aperia screen, including designers, product owners, product managers,
-QA, and developers. Coding agents read the same pages before they build a screen.
+QA, and developers. Coding agents read the same pages, from the copy in the app's installed aperia-ds5, before they
+build a screen.
 
 ## What is here
 
-The pages are grouped in five sections:
+The pages are grouped in five sections.
 
 | Section | What it covers | Pages |
 |---|---|---|
 | Get Started | How designers and developers start | [For Designers](get-started/for-designers.md) and [For Developers](get-started/for-developers.md) |
-| Foundations | The rules across every screen, grouped as Layout, Visual, Content Design, and States | Such as [App Shell](foundations/app-shell.md), [Accessibility](foundations/accessibility.md), [Color](foundations/color.md), [Surfaces and Elevation](foundations/surfaces-and-elevation.md), [Copy](foundations/copy.md), and [Loading](foundations/loading.md) |
-| Components | Each building block's home, grouped by what people do with it, with its guidance, live examples, and props. A pattern's components are on that pattern's page. | Such as [Button](components/button.md), [Card](components/card.md), and [Dialog](components/dialog.md) |
+| Foundations | The rules across every screen, grouped as Layout, Visual, Content Design, and States | Such as [App Shell](foundations/app-shell.md), [Color](foundations/color.md), [Copy](foundations/copy.md), and [Loading](foundations/loading.md) |
+| Components | One page for each component, grouped by what people do with it, with its guidance when it has any, its live examples with code, and its props | Such as [Button](components/button.md), [Card](components/card.md), and [Combobox](components/combobox.md) |
 | Patterns | How components combine into the parts of a screen, grouped as Navigation, Content, Lists, and Editing | Such as [Global Search](patterns/global-search.md), [Filters](patterns/filters.md), and [Forms in Sheets](patterns/forms-in-sheets.md) |
 | Examples | Screens of the Aperia apps before and after aperia-ds5 | [Titan and Sales Portal](examples/titan-and-sales-portal.md) |
 
-Each section opens on an index of its pages, each with its one-sentence lead.
-
-The code behind these pages is aperia-ds5, a React library styled with Tailwind CSS, with components from shadcn/ui.
-See [For Developers](get-started/for-developers.md) for the full tech stack.
+Each section opens on an index of its pages, each with its lead. A pattern's own component, such as the list toolbar,
+has no card in the Components index. Its examples and props are on its pattern's Code tab.
 
 ## How a page is laid out
 
-A one-sentence lead under the title says what the subject is for. The sections below it always come in the same order.
-A page has a section only when it has something to say there.
+A lead under the title says what the subject is and, where people often pick the wrong thing, what to use instead. The
+sections below it come in one order, and a page has a section only when it has something to say there.
 
-| Section | What it answers |
+| Section | What it holds |
 |---|---|
-| Anatomy | On a page about a thing with parts, a numbered list of its parts, each optional part marked "(optional)". Each item says what kind of thing the part is, such as a title, a button, or a list of choices. |
-| When to use | On a page that helps choose between options, which option fits which case |
-| What is available | On a page whose subject comes in types or options, the types and options to choose from, with the names used in Figma |
-| How it looks and behaves | What people see and do, on a desktop first and then on a phone. A component's page shows its states, such as hover, focus, and disabled, under States. |
-| Rules | The mistakes to avoid. Each rule has a number, a statement with its reason, and often a Do and a Don't. |
-| In code | Notes for developers and coding agents, which other readers can skip |
+| Principles | What every Aperia app shares, written as what people see on the screen |
+| The app decides | What each app chooses for itself, such as which pages its sidebar lists |
+| Choosing a … | Which option fits which case, such as Select or Combobox |
+| Rules | The mistakes to avoid, each with a number, a reason when people would ask why, and often a Do and a Don't |
+| Reference | Tables to look things up in, such as the words of each message |
+| Composition | Which components to use and how they combine, for developers and coding agents |
+
+Each section binds an app in its own way:
+
+- Principles and Rules make an app recognizably Aperia. Every app follows them.
+- A row of a "Choosing a …" table is a recommendation.
+- The app decides belongs to the app.
+- Reference is as binding as Rules.
 
 A rule is cited by its page and its number, such as Sort 3. A rule's number never changes, and a removed rule's number
 is not used again.
 
-Some pages have newer sections after the lead, which are Principles, The app decides, Choosing a …, Rules, and
-Composition. Each section binds an app in its own way:
+In Storybook, a page shows its sections in three tabs. Overview holds the Anatomy, a live drawing with a numbered marker
+on each part, then Principles, The app decides, and Choosing a …. Guidelines holds each rule beside its live
+Do and Don't, then Reference and the live States. Code holds Composition, and on a component's page its usage, examples with
+code, and props. A component's page with no guidance shows its lead, usage, examples, and props without tabs.
 
-- Principles and Rules make an app recognizably Aperia. Every app follows them.
-- A row of a Choosing a … table is a recommendation.
-- The app decides belongs to the app.
-
-An Examples page uses a different order:
-
-| Section | What it answers |
-|---|---|
-| How it looks and behaves | The screens themselves, one part for each screen shown |
-| Before and after | The common mistakes beside the fixed screens |
-| Which patterns it uses | The pattern pages the screens are built from |
-| In code | Notes for developers and coding agents |
-
-In Storybook, a page shows its sections in three tabs. Overview holds Anatomy, When to use, and What is available, and
-on an Examples page the screens themselves. Anatomy shows a live drawing with a numbered marker on each part, above the
-numbered list. Guidelines holds How it looks and behaves and Rules. Code holds In code, and on a component's or a
-pattern's page also the live examples and props of its components. Every live example has a caption that says what it
-shows.
+The Examples page shows the screens themselves, then the common mistakes beside the fixed screens, then the patterns
+the screens are built from.
 
 ## One source of truth
 
-Each value and each rule is defined in one place:
+Each value and each rule is defined in one place.
 
 - Values such as colors, corners, shadows, and timings are set once in the library. Storybook shows these values live
   from the library.
 - Each rule is written on one page. Storybook shows that page, and coding agents read the same page.
+- A component's usage, examples, and props are generated from its code.
 - The Figma library, Aperia Shadcn Library (Enhanced), has the same components, linked to the code.
-
-## What an app can change
-
-An app sets its own logo and product name, status colors, and chart colors. Everything else is the same in every app.
-That includes the sidebar color, unless the design system team agrees to a change. See [Color](foundations/color.md)
-for the details.
 
 ## Proposing a change
 

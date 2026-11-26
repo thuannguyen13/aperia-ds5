@@ -26,13 +26,16 @@ const ROWS = [
 function TableDrawing() {
   useForcedStates()
   return (
-    <div className="w-[40rem] max-w-full overflow-clip">
+    // On a phone the drawing drops Monthly Volume and the stage button and shrinks, so the marker of Row actions has room.
+    <div className="w-[40rem] max-w-full overflow-clip max-sm:[zoom:0.8]">
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead className="pl-4">Prospect</TableHead>
             <TableHead>Stage</TableHead>
-            <TableHead className="text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right max-sm:hidden">
+              Monthly Volume
+            </TableHead>
             <TableHead className="w-0 pr-4" />
           </TableRow>
         </TableHeader>
@@ -54,13 +57,14 @@ function TableDrawing() {
                     <IconButton
                       label={`Change stage of ${row.name}`}
                       size="icon-xs"
+                      className="max-sm:hidden"
                     >
                       <ChevronDownIcon />
                     </IconButton>
                   )}
                 </span>
               </TableCell>
-              <TableCell className="text-right tabular-nums">
+              <TableCell className="text-right tabular-nums max-sm:hidden">
                 {row.volume}
               </TableCell>
               <TableCell className="w-0 pr-4">

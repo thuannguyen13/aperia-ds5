@@ -66,7 +66,7 @@ const MERCHANTS = [
 /** In a table: a dash where there is no value, 0 where there is one, and the figure's shape where it's hidden. */
 export const InTable: Story = {
   render: () => (
-    <div className="w-[36rem]">
+    <div className="w-[36rem] max-w-[calc(100vw-2rem)]">
       <TitledCard title="Merchants" figure="3">
         <Table>
           <TableHeader>
@@ -106,7 +106,7 @@ export const InTable: Story = {
 /** In detail rows: a missing value is a dash, an empty optional pick reads "No [field]". */
 export const InDetails: Story = {
   render: () => (
-    <div className="w-96">
+    <div className="w-96 max-w-[calc(100vw-2rem)]">
       <DetailSection title="Details">
         <DetailRow label="Company">Northwind Payments</DetailRow>
         <DetailRow label="Website">

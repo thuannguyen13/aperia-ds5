@@ -426,7 +426,9 @@ function Rows({
                 <TableCell className="pl-4">
                   <Checkbox aria-label={`Select ${row.name}`} checked={on} />
                 </TableCell>
-                <TableCell className="font-medium">{row.name}</TableCell>
+                <TableCell className="font-medium whitespace-normal">
+                  {row.name}
+                </TableCell>
                 <TableCell className="pr-4 text-right tabular-nums">
                   {money(row.volume)}
                 </TableCell>

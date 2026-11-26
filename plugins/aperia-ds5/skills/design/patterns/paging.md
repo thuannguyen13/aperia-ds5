@@ -11,11 +11,11 @@ Paging shows how many records a list holds and splits a long list into pages, in
 
 ## Choosing a footer
 
-| List | Footer |
-|---|---|
-| A table of records | The footer, with its pages once the records run past one page. |
-| A timeline, such as a record's history | No pages. It shows its latest 10, then View All. See [Page Layout](../foundations/page-layout.md) 5. |
-| A list that people read as a whole, such as the lines of an order | No pages. It shows every record. |
+| List                                                              | Footer                                                                                               |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A table of records                                                | The footer, with its pages once the records run past one page.                                       |
+| A timeline, such as a record's history                            | No pages. It shows its latest 10, then View All. See [Page Layout](../foundations/page-layout.md) 5. |
+| A list that people read as a whole, such as the lines of an order | No pages. It shows every record.                                                                     |
 
 ## Rules
 

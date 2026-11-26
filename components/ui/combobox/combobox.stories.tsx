@@ -143,7 +143,7 @@ export const WithMedia: Story = {
           <ComboboxInput placeholder="Select a person" className="w-full">
             {picked && (
               <InputGroupAddon align="inline-start">
-                <Avatar size="2xs" colors={picked.colors}>
+                <Avatar size="xs" colors={picked.colors}>
                   <AvatarFallback>{picked.initials}</AvatarFallback>
                 </Avatar>
               </InputGroupAddon>
@@ -202,17 +202,17 @@ export const Multiple: Story = {
   },
 }
 
-type Product = { id: number; name: string; letters: string; kept?: string }
+type Product = { id: number; name: string; letters: string; kept?: string; unavailable?: string }
 
 const products: Product[] = [
   { id: 21, name: "Ask Nanci", letters: "AN", kept: "This item is in use and cannot be removed." },
   { id: 22, name: "Merchant Portal", letters: "MP" },
   { id: 23, name: "Chargeback Shield", letters: "CS" },
-  { id: 24, name: "Payout Insights", letters: "PI" },
+  { id: 24, name: "Payout Insights", letters: "PI", unavailable: "Not offered in this region. Pick another product." },
   { id: 25, name: "Risk Monitor", letters: "RM" },
 ]
 
-/** Records as chips, where a chip that cannot be removed says why on hover. */
+/** Records as chips. A chip that cannot be removed, and an option that cannot be picked, say why on hover. */
 export const SeveralRecords: Story = {
   render: () => {
     const [value, setValue] = React.useState<Product[]>([products[0], products[2]])
@@ -258,11 +258,15 @@ export const SeveralRecords: Story = {
             <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
             <ComboboxList>
               {(product: Product) => (
-                <ComboboxItem key={product.id} value={product}>
-                  <Avatar size="xs" shape="square">
-                    <AvatarFallback>{product.letters}</AvatarFallback>
-                  </Avatar>
-                  {product.name}
+                <ComboboxItem key={product.id} value={product} disabled={Boolean(product.unavailable)}>
+                  <ReasonTooltip reason={product.unavailable}>
+                    <Avatar size="xs" shape="square">
+                      <AvatarFallback>{product.letters}</AvatarFallback>
+                    </Avatar>
+                    {product.name}
+                    {/* The input keeps focus, so a keyboard user hears the reason as the option's own text. */}
+                    {product.unavailable && <span className="sr-only">{product.unavailable}</span>}
+                  </ReasonTooltip>
                 </ComboboxItem>
               )}
             </ComboboxList>

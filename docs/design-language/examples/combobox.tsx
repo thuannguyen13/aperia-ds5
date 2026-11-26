@@ -30,7 +30,14 @@ import {
 // A record picker with an Add row, as an app writes it: the Add row opens the record's own form in a sheet, and a save
 // picks the new record. The Combobox page shows both examples under its Add rule, with this file as their code.
 
-type Prospect = { id: number; name: string; acronym: string; city: string; logo?: string; customer?: boolean }
+type Prospect = {
+  id: number
+  name: string
+  acronym: string
+  city: string
+  logo?: string
+  customer?: boolean
+}
 
 // A logo with a transparent ground: it sits on white, so it shows in Dark too.
 const logo = (color: string) =>
@@ -40,12 +47,41 @@ const logo = (color: string) =>
   )
 
 const PROSPECTS: Prospect[] = [
-  { id: 1, name: "First National Bank", acronym: "FNB", city: "Omaha, NE", logo: logo("#0f766e") },
-  { id: 2, name: "Harbor Freight Payments", acronym: "HFP", city: "Chicago, IL", customer: true },
+  {
+    id: 1,
+    name: "First National Bank",
+    acronym: "FNB",
+    city: "Omaha, NE",
+    logo: logo("#0f766e"),
+  },
+  {
+    id: 2,
+    name: "Harbor Freight Payments",
+    acronym: "HFP",
+    city: "Chicago, IL",
+    customer: true,
+  },
   { id: 3, name: "Lakeview Credit Union", acronym: "LCU", city: "Madison, WI" },
-  { id: 4, name: "Summit Merchant Services", acronym: "SMS", city: "Denver, CO", logo: logo("#1d4ed8") },
-  { id: 5, name: "Coastal Commerce Group", acronym: "CCG", city: "Tampa, FL", customer: true },
-  { id: 6, name: "Prairie State Processing", acronym: "PSP", city: "Springfield, IL" },
+  {
+    id: 4,
+    name: "Summit Merchant Services",
+    acronym: "SMS",
+    city: "Denver, CO",
+    logo: logo("#1d4ed8"),
+  },
+  {
+    id: 5,
+    name: "Coastal Commerce Group",
+    acronym: "CCG",
+    city: "Tampa, FL",
+    customer: true,
+  },
+  {
+    id: 6,
+    name: "Prairie State Processing",
+    acronym: "PSP",
+    city: "Springfield, IL",
+  },
 ]
 
 // The Add row is an item of the list, so the keyboard reaches it.
@@ -55,10 +91,12 @@ const ADD: AddRow = { name: "Add Prospect", add: true }
 // By the object itself, so no record's id can be taken for it.
 const isAdd = (row: Row | null): row is AddRow => row === ADD
 
-function Picture({ prospect, small }: { prospect: Prospect; small?: boolean }) {
+function Picture({ prospect }: { prospect: Prospect }) {
   return (
-    <Avatar size={small ? "2xs" : "xs"} shape="square">
-      {prospect.logo && <AvatarImage src={prospect.logo} className="bg-white object-contain" />}
+    <Avatar size="xs" shape="square">
+      {prospect.logo && (
+        <AvatarImage src={prospect.logo} className="bg-white object-contain" />
+      )}
       <AvatarFallback>{prospect.acronym}</AvatarFallback>
     </Avatar>
   )
@@ -95,17 +133,26 @@ function ProspectPicker({
         onAdd?.(typed)
       }}
       // What was typed, not a picked name filling the field.
-      onInputValueChange={(text, details) => setTyped(details.reason === "input-change" ? text.trim() : "")}
+      onInputValueChange={(text, details) =>
+        setTyped(details.reason === "input-change" ? text.trim() : "")
+      }
       itemToStringLabel={(row: Row) => row.name}
       // Case, accents and punctuation aside, as every search; the Add row stays whatever is typed.
-      filter={(row: Row, query) => isAdd(row) || matches(row.name, query.trim())}
+      filter={(row: Row, query) =>
+        isAdd(row) || matches(row.name, query.trim())
+      }
       autoHighlight
     >
       <div ref={anchor} className="w-full">
-        <ComboboxInput id={id} placeholder="Pick a prospect" aria-invalid={invalid} className="w-full">
+        <ComboboxInput
+          id={id}
+          placeholder="Pick a prospect"
+          aria-invalid={invalid}
+          className="w-full"
+        >
           {picked && (
             <InputGroupAddon align="inline-start">
-              <Picture prospect={picked} small />
+              <Picture prospect={picked} />
             </InputGroupAddon>
           )}
         </ComboboxInput>
@@ -126,7 +173,9 @@ function ProspectPicker({
               <ComboboxItem key={row.id} value={row}>
                 <Picture prospect={row} />
                 <span className="truncate">{row.name}</span>
-                <span className="truncate text-muted-foreground">{row.city}</span>
+                <span className="truncate text-muted-foreground">
+                  {row.city}
+                </span>
                 {row.customer && <Badge variant="secondary">Customer</Badge>}
               </ComboboxItem>
             )
@@ -140,14 +189,21 @@ function ProspectPicker({
 type NewProspect = { name: string; city: string }
 type SaveProspect = (
   prospect: NewProspect
-) => Promise<{ ok: true; id: number } | { ok: false; error: string; field?: string }>
+) => Promise<
+  { ok: true; id: number } | { ok: false; error: string; field?: string }
+>
 
 const prospectSchema: FormSchema<NewProspect> = {
   safeParse(input) {
     const value = input as NewProspect
     return value.name.trim()
       ? { success: true, data: value }
-      : { success: false, error: { issues: [{ path: ["name"], message: "Enter the prospect's name." }] } }
+      : {
+          success: false,
+          error: {
+            issues: [{ path: ["name"], message: "Enter the prospect's name." }],
+          },
+        }
   },
 }
 
@@ -176,7 +232,12 @@ function ProspectForm({
   }
 
   return (
-    <SheetForm form={form} onSubmit={submit} pending={pending} submit="Add Prospect">
+    <SheetForm
+      form={form}
+      onSubmit={submit}
+      pending={pending}
+      submit="Add Prospect"
+    >
       <div className="flex flex-col gap-5">
         <Field data-invalid={Boolean(errors.name)}>
           <FieldLabel htmlFor="prospect-name">Name</FieldLabel>
@@ -226,8 +287,19 @@ function ProspectFieldWithAdd({
   const sheet = useSheet("")
   return (
     <>
-      <ProspectPicker id={id} prospects={prospects} value={value} onChange={onChange} onAdd={sheet.show} invalid={invalid} />
-      <FormSheet open={sheet.open} onOpenChange={sheet.onOpenChange} title="Add Prospect">
+      <ProspectPicker
+        id={id}
+        prospects={prospects}
+        value={value}
+        onChange={onChange}
+        onAdd={sheet.show}
+        invalid={invalid}
+      />
+      <FormSheet
+        open={sheet.open}
+        onOpenChange={sheet.onOpenChange}
+        title="Add Prospect"
+      >
         <ProspectForm
           key={sheet.key}
           name={sheet.record}
@@ -261,8 +333,16 @@ function useProspects() {
   const save: SaveProspect = async ({ name, city }) => {
     await wait(600)
     const trimmed = name.trim()
-    if (prospects.some((each) => each.name.toLowerCase() === trimmed.toLowerCase()))
-      return { ok: false, error: "A prospect with this name already exists.", field: "name" }
+    if (
+      prospects.some(
+        (each) => each.name.toLowerCase() === trimmed.toLowerCase()
+      )
+    )
+      return {
+        ok: false,
+        error: "A prospect with this name already exists.",
+        field: "name",
+      }
     const id = Math.max(...prospects.map((each) => each.id)) + 1
     const acronym = trimmed
       .split(/\s+/)
@@ -281,10 +361,16 @@ const opportunitySchema: FormSchema<Opportunity> = {
   safeParse(input) {
     const value = input as Opportunity
     const issues = [
-      ...(value.name.trim() ? [] : [{ path: ["name"], message: "Enter a name." }]),
-      ...(value.prospect === null ? [{ path: ["prospect"], message: "Pick a prospect." }] : []),
+      ...(value.name.trim()
+        ? []
+        : [{ path: ["name"], message: "Enter a name." }]),
+      ...(value.prospect === null
+        ? [{ path: ["prospect"], message: "Pick a prospect." }]
+        : []),
     ]
-    return issues.length > 0 ? { success: false, error: { issues } } : { success: true, data: value }
+    return issues.length > 0
+      ? { success: false, error: { issues } }
+      : { success: true, data: value }
   },
 }
 
@@ -294,7 +380,13 @@ export function AddFromThePicker() {
   return (
     <Field className="w-96 max-w-full">
       <FieldLabel htmlFor="prospect">Prospect</FieldLabel>
-      <ProspectFieldWithAdd id="prospect" prospects={prospects} value={value} onChange={setValue} save={save} />
+      <ProspectFieldWithAdd
+        id="prospect"
+        prospects={prospects}
+        value={value}
+        onChange={setValue}
+        save={save}
+      />
     </Field>
   )
 }
@@ -312,8 +404,17 @@ export function AddInASheet() {
       <Button variant="outline" onClick={() => sheet.show(null)}>
         Add Opportunity
       </Button>
-      <FormSheet open={sheet.open} onOpenChange={sheet.onOpenChange} title="Add Opportunity">
-        <SheetForm form={form} onSubmit={submit} pending={false} submit="Add Opportunity">
+      <FormSheet
+        open={sheet.open}
+        onOpenChange={sheet.onOpenChange}
+        title="Add Opportunity"
+      >
+        <SheetForm
+          form={form}
+          onSubmit={submit}
+          pending={false}
+          submit="Add Opportunity"
+        >
           <div className="flex flex-col gap-5">
             <Field data-invalid={Boolean(errors.name)}>
               <FieldLabel htmlFor="opportunity-name">Name</FieldLabel>

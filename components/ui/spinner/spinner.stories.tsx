@@ -15,7 +15,11 @@ const meta: Meta<typeof Spinner> = {
     },
   },
   argTypes: {
-    className: { control: "text", table: { type: { summary: "string" } }, description: "Sets the size with a `size-*` class, such as `size-6`." },
+    className: {
+      control: "text",
+      table: { type: { summary: "string" } },
+      description: "Sets the size with a `size-*` class, such as `size-6`.",
+    },
   },
 }
 

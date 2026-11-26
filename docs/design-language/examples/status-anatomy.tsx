@@ -37,15 +37,16 @@ const ROWS = [
   },
 ] as const
 
+// On a phone the drawing drops the Prospect column and shrinks, so the markers of all three parts show.
 function StatusDrawing() {
   return (
-    <div className="w-[44rem] max-w-full overflow-clip surface">
+    <div className="w-[44rem] max-w-full overflow-clip surface max-sm:[zoom:0.8]">
       <AppStatusColors />
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Prospect</TableHead>
-            <TableHead>Stage</TableHead>
+            <TableHead className="pl-4 max-sm:hidden">Prospect</TableHead>
+            <TableHead className="max-sm:pl-4">Stage</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="pr-4">Import</TableHead>
           </TableRow>
@@ -53,8 +54,8 @@ function StatusDrawing() {
         <TableBody>
           {ROWS.map((row) => (
             <TableRow key={row.name} {...opensOnClick(row.name, () => {})}>
-              <TableCell className="pl-4">{row.name}</TableCell>
-              <TableCell>
+              <TableCell className="pl-4 max-sm:hidden">{row.name}</TableCell>
+              <TableCell className="max-sm:pl-4">
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell>

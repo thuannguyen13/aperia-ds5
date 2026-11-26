@@ -24,10 +24,10 @@ no matches.
 
 ## Choosing a toolbar
 
-| List | Toolbar |
-|---|---|
-| A table or a board that is the page's subject | A list toolbar above the list. |
-| A short list inside a card | None. See [Sort](sort.md) for where its Sort sits. |
+| List                                          | Toolbar                                            |
+| --------------------------------------------- | -------------------------------------------------- |
+| A table or a board that is the page's subject | A list toolbar above the list.                     |
+| A short list inside a card                    | None. See [Sort](sort.md) for where its Sort sits. |
 
 ## Rules
 

@@ -38,7 +38,7 @@ function Form() {
     }),
   ])
   return (
-    <div className="flex w-[28rem] flex-col gap-6 surface p-6">
+    <div className="flex w-[28rem] max-w-full flex-col gap-6 surface p-6">
       <Field>
         <FieldLabel htmlFor="anatomy-files">Attachments</FieldLabel>
         <div id="anatomy-file-picker">

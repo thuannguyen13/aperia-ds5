@@ -14,14 +14,14 @@ import {
 import { EmptyMessage } from "./empty-message"
 import { TitledCard } from "./titled-card"
 
-/** How many entries the card shows, about a screen's worth, so the page keeps one scroll. */
+/** How many items the card shows, about a screen's worth, so the page keeps one scroll. */
 const LATEST = 10
 
 /**
  * A record's history in a card, newest first: the latest ten on the page and, past that, View All in the header opening
- * every entry in a sheet that scrolls on its own, so the page never nests a scroll. `list` draws the entries it is
+ * every item in a sheet that scrolls on its own, so the page never nests a scroll. `list` draws the items it is
  * given (usually a `Timeline`), so the card and the sheet draw them the same way. A record's notes are the same card,
- * titled Notes with their own empty state and `add`, which sits in the header beside View All while there are entries,
+ * titled Notes with their own empty state and `add`, which sits in the header beside View All while there are items,
  * as every card's Add does; while there are none, the empty state holds it.
  */
 export function RecordActivity<T>({
@@ -34,13 +34,13 @@ export function RecordActivity<T>({
   id,
   className,
 }: {
-  /** Every entry, newest first. */
+  /** Every item, newest first. */
   items: readonly T[]
   list: (items: readonly T[]) => ReactNode
   title?: string
-  /** Shown while there are no entries; give it the Add button when there is one. */
+  /** Shown while there are no items; give it the Add button when there is one. */
   empty?: ReactNode
-  /** The card's Add, in its header while there are entries. */
+  /** The card's Add, in its header while there are items. */
   add?: ReactNode
   /** How many the card shows before View All. */
   latest?: number

@@ -45,7 +45,7 @@ function Row({
 
 function Record() {
   return (
-    <div className="w-[28rem] surface px-4 pt-4 pb-1.5">
+    <div className="w-[28rem] max-w-full surface px-4 pt-4 pb-1.5">
       <div className="mb-4 flex items-center gap-3">
         <Avatar size="xl" shape="square" data-anatomy="1">
           <AvatarImage src={LOGO} className="bg-white object-contain" />

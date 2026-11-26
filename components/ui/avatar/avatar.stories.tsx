@@ -25,7 +25,8 @@ const meta: Meta<typeof Avatar> = {
     size: {
       control: "select",
       options: ["2xs", "xs", "sm", "default", "lg", "xl"],
-      description: "How big the avatar is. `2xs` (16px) is for a picture inside a field.",
+      description:
+        "How big the avatar is. `2xs` (16px) is for a picture inside a chip; a picture inside a field is `xs`.",
       table: {
         type: { summary: '"2xs" | "xs" | "sm" | "default" | "lg" | "xl"' },
         defaultValue: { summary: '"default"' },

@@ -26,11 +26,12 @@ a change.
 
 ## Where to start
 
-Read the pages in this order:
+Read [Overview](../overview.md) for how a page is laid out and how binding each section is. Then read the pages in
+this order:
 
-1. [Color](../foundations/color.md) and [Typography](../foundations/typography.md), for the values every screen uses.
-2. [Page Layout](../foundations/page-layout.md) and [App Shell](../foundations/app-shell.md), for the frame every page
+1. [App Shell](../foundations/app-shell.md) and [Page Layout](../foundations/page-layout.md), for the frame every page
    sits in.
-3. The pattern that matches the screen, such as [List Toolbar](../patterns/list-toolbar.md) or
+2. The pattern that matches the screen, such as [List Toolbar](../patterns/list-toolbar.md) or
    [Forms in Sheets](../patterns/forms-in-sheets.md).
-4. [Copy](../foundations/copy.md), for the words on the screen.
+3. [Copy](../foundations/copy.md), for the words on the screen.
+4. [Color](../foundations/color.md), for the colors an app sets for itself.

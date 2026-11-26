@@ -8,10 +8,10 @@ import {
   TimelineWhen,
 } from "../recipes"
 
-// The Anatomy drawing of the History page: a record's history card with its first entries, drawn inline since the sheet
+// The Anatomy drawing of the History page: a record's history card with its first items, drawn inline since the sheet
 // that View All opens is not part of it. Each part is marked in the order of PARTS.
 
-type Entry = {
+type Item = {
   id: number
   icon: typeof PencilIcon
   kind: string
@@ -24,7 +24,7 @@ type Entry = {
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000)
 const strong = (text: string) => <span className="text-foreground">{text}</span>
 
-const ENTRIES: Entry[] = [
+const ITEMS: Item[] = [
   {
     id: 1,
     icon: ArrowRightIcon,
@@ -64,7 +64,7 @@ const ENTRIES: Entry[] = [
   },
 ]
 
-const list = (items: readonly Entry[]) => (
+const list = (items: readonly Item[]) => (
   <Timeline>
     {items.map((item, at) => (
       <TimelineEntry
@@ -88,7 +88,7 @@ const list = (items: readonly Entry[]) => (
 )
 
 const CONTENT = "[data-slot=card-content] ol > li"
-// The first entry shows the parts of one line. The second has a note, so its line is long enough to mark. The third is
+// The first item shows the parts of one line. The second has a note, so its line is long enough to mark. The third is
 // one the app made, with no person.
 const FIRST = `${CONTENT}:nth-child(1)`
 const SECOND = `${CONTENT}:nth-child(2)`
@@ -96,14 +96,19 @@ const SECOND = `${CONTENT}:nth-child(2)`
 /** The history card's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="History card">
-    A titled card on the record's page that holds the latest items as a timeline.
+    A titled card on the record's page that holds the latest items as a
+    timeline.
   </AnatomyPart>,
-  <AnatomyPart name="Title">The card's heading, such as "Activity".</AnatomyPart>,
+  <AnatomyPart name="Title">
+    The card's heading, such as "Activity".
+  </AnatomyPart>,
   <AnatomyPart name="View All" optional>
     An outline button at the end of the card's header that opens every item in a
     sheet.
   </AnatomyPart>,
-  <AnatomyPart name="Item">One thing that happened. Items run newest first.</AnatomyPart>,
+  <AnatomyPart name="Item">
+    One thing that happened. Items run newest first.
+  </AnatomyPart>,
   <AnatomyPart name="Icon">
     A small icon at the start of an item that shows its kind, such as an arrow
     for a stage change.
@@ -124,8 +129,8 @@ const PARTS = [
     lines at most.
   </AnatomyPart>,
   <AnatomyPart name="Line" optional>
-    A thin vertical divider under the icon that joins it to the next item's icon.
-    The last item has none.
+    A thin vertical divider under the icon that joins it to the next item's
+    icon. The last item has none.
   </AnatomyPart>,
 ]
 
@@ -158,8 +163,8 @@ export const historyAnatomy = (
       },
     }}
   >
-    <div className="w-[30rem]">
-      <RecordActivity items={ENTRIES} list={list} latest={3} />
+    <div className="w-[30rem] max-w-full">
+      <RecordActivity items={ITEMS} list={list} latest={3} />
     </div>
   </Anatomy>
 )

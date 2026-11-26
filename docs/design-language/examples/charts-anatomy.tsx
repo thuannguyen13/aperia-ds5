@@ -91,8 +91,8 @@ function ChartDrawing() {
 /** The chart's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Card header">
-    The top row of the card, with a title that names what the chart counts and by
-    what, and a figure with the key number as text.
+    The top row of the card, with a title that names what the chart counts and
+    by what, and a figure with the key number as text.
   </AnatomyPart>,
   <AnatomyPart name="Plot">
     The area that draws the data, as bars or lines in the chart colors in order.
@@ -101,8 +101,8 @@ const PARTS = [
     Dashed lines across the plot, one at each value label.
   </AnatomyPart>,
   <AnatomyPart name="Axes">
-    The labels along the plot, with values up the left side and periods or groups
-    along the bottom.
+    The labels along the plot, with values up the left side and periods or
+    groups along the bottom.
   </AnatomyPart>,
   <AnatomyPart name="Legend" optional>
     A row under the plot that names each series beside its color.

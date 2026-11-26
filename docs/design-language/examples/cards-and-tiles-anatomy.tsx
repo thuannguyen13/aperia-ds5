@@ -12,12 +12,12 @@ const CONTACTS = ["Dana Whitfield", "Marcus Lee", "Priya Raman"]
 function CardsAndTiles() {
   return (
     <div className="flex w-[46rem] max-w-full flex-col gap-5">
-      <div data-tiles className="grid grid-cols-3 gap-4">
+      <div data-tiles className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Open Tasks" value="12" hint="3 due this week" />
         <StatTile label="Overdue Tasks" value="3" hint="Oldest was due 11/02" />
         <StatTile label="Won This Quarter" value="$1,840,000" />
       </div>
-      <div className="grid grid-cols-[3fr_1fr] gap-4">
+      <div className="grid gap-4 sm:grid-cols-[3fr_1fr]">
         <TitledCard
           title="Tasks"
           figure="3"
@@ -50,8 +50,8 @@ const FIRST = "[data-tiles] > div:first-child"
 const PARTS = [
   <AnatomyPart name="Tile">A box that shows one number.</AnatomyPart>,
   <AnatomyPart name="Label">
-    Small muted text above the number that says what it counts, such as
-    "Overdue Tasks".
+    Small muted text above the number that says what it counts, such as "Overdue
+    Tasks".
   </AnatomyPart>,
   <AnatomyPart name="Number">The tile's figure.</AnatomyPart>,
   <AnatomyPart name="Hint" optional>
