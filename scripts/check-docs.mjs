@@ -81,6 +81,7 @@ const SHARED = [
   "The app decides?",
   "Choosing a …?",
   "Rules?",
+  "Reference?",
   "Composition?",
 ]
 /** A section's place in SHARED: "Choosing a layout" and "Choosing an icon" are the one optional choice section. */
@@ -1118,6 +1119,10 @@ function main() {
     ...[...site.matchAll(/\bdir: "([^"]+)"/g)].map(
       (m) => `components/${m[1]}.md`
     ),
+    // A pattern component's file has no card in the Components index; a link to it opens its pattern page.
+    ...Object.keys(
+      JSON.parse(read(join(DOCS, "pattern-components.json")))
+    ).map((dir) => `components/${dir}.md`),
   ])
   // Every page is read for the cross-page checks, but only the pages asked for are reported.
   const all = walk(SKILL)

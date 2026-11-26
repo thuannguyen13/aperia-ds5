@@ -1,25 +1,54 @@
 # Message Templates
 
-Message templates give each message an app shows the same words every time it asks, warns, refuses, fails, succeeds, or
-has nothing to show. See [Copy](copy.md) for the rules behind the wording.
+Message templates give each message an app shows the same words every time it asks, warns, refuses, fails, succeeds, or has nothing to show. They follow Aperia's User Interface Style Guide V4.3. See [Copy](copy.md) for the rules behind the wording.
 
-## What is available
+## Principles
 
-Templates come in eight groups, one per subsection below, and follow Aperia's User Interface Style Guide V4.3. Examples such as "Acme Renewal" stand for any record.
+- Every message is a complete sentence with its full stop, or a question with its question mark. A message's title is in Title Case like any heading.
+- A confirmation has a title that names the action and the record, a message about the record, and two buttons.
+- A message that names a record uses the record's glossary word, never a table or a column name.
+- A success message names the item and the action done to it.
 
-Angle brackets mark what you fill in. \<Item\> is the record as people name it in the app. It is its glossary word and
-never a table or column name.
+## The app decides
 
-\<Action\> is a present-tense verb.
+- The glossary word of each record, written \<Item\> in a template.
+- Which fix an instruction offers, such as "Try again."
 
-Every message is a complete sentence with its full stop, or a question with its question mark. A message uses plain
-words, with no capitals for emphasis, no contractions, no "please", and no exclamation mark. A message's title is in
-Title Case like any heading.
+## Choosing a template
+
+Angle brackets mark what you fill in. \<Action\> is a present-tense verb. Examples such as "Acme Renewal" stand for any record.
+
+| Situation | Template | Example |
+|---|---|---|
+| An action did not complete | \<Action\> failed. · \<Item\> failed to \<action\>. · Failed to \<action\>. | Request failed. · Profile failed to update. · Failed to download document. |
+| A failure that people must act on | The failure, then an instruction | Request failed. Resubmit the request. · Failed to save changes. Try again. |
+| A failure with a known cause | The failure, the cause in the passive voice, then an instruction | Failed to save notification settings. The server could not be reached. Try again. |
+| A card or list could not load | Failed to \<Action\>, with no item, as an empty state's title. The card or list around it names the item. | Failed to Load |
+| An action went through | \<Item\> \<past-tense action\>. | Note added. · Case created. · Card status updated. · Transaction removed. |
+| More results than can be shown | Too many results to display. Narrow your criteria and search again. | |
+| A button or file at work | Its own label, disabled, with a spinner. No "Saving…" or "Uploading…". | |
+| A field or a form is refused | See [Errors and Validation](errors-and-validation.md) | |
+| Nothing yet, or a search or filter finds nothing | See [Empty States](empty-states.md) | |
+| An item that cannot be deleted, changed, or removed | See [Disabled With a Reason](disabled-with-a-reason.md) 3 | |
+| A disabled control whose cause is not on screen | The field's hint says what to do. When the cause is in view, say nothing more. | To remove a product, first remove its line items. |
+| A missing value, an empty optional pick, or a hidden amount | See [Empty States](empty-states.md) 9 and [Money and Numbers](money-and-numbers.md) 3 | |
+
+A failure message adds a time stamp, as in "Request failed on 10/13/2020 02:40:32 PM.", only when asked for. A success message never uses "has been", "successfully", or more than the result.
+
+## Rules
+
+### 1. Use the template's words
+
+Reword a template only for a business reason the app has recorded. A reworded template makes one situation read two ways.
+
+- **Do:** Write "Profile failed to update." from \<Item\> failed to \<action\>.
+- **Don't:** Write "Your note has been successfully added!" where the template gives "Note added."
+
+## Reference
 
 ### Confirmations
 
-Use a confirmation for an action that is hard to undo, or for an action that changes something people cannot see. A
-confirmation has three parts.
+Use a confirmation for an action that is hard to undo, or for an action that changes something people cannot see.
 
 | Part | Template | Example |
 |---|---|---|
@@ -27,20 +56,14 @@ confirmation has three parts.
 | Message | The record and what happens to it, plus a consequence only when people must know it first (data lost, cannot be undone, other records affected) | You are changing Acme Renewal from Discovery to Demo. · This permanently deletes Acme Renewal and its 4 tasks. |
 | Buttons | Cancel · \<Action\> \<Item\> | Cancel · Delete Contact · Cancel · Change to Demo |
 
-A confirmation follows four rules.
-
 - The message names the record, so a wrong pick shows.
 - A deletion says "This permanently deletes \<the record\>[ and \<what goes with it\>]."
-- When the count is known, the title and message match it. The title is in Title Case, as in "Delete 3 Merchants?",
-  and the message is "This permanently deletes 3 merchants."
-- The action uses the destructive color when it removes something or cannot be taken back. An action that changes
-  content without deleting a record uses the primary color, such as Apply Template, which replaces the lines already
-  there.
+- When the count is known, the title and the message match it, as in "Delete 3 Merchants?" and "This permanently deletes 3 merchants."
+- The action's color is the one on [Confirmations and Delete](../patterns/confirmations-and-delete.md) 2.
 
 ### Unsaved changes
 
-Use these words exactly, even when part of the work already saved. The message never names the form, what saved, or
-how people left it.
+Use these words exactly, even when part of the work already saved. The message never names the form, what saved, or how people left it.
 
 | Case | Title | Message | Buttons |
 |---|---|---|---|
@@ -48,97 +71,9 @@ how people left it.
 | Several records are open, and the changed one may be hidden | Discard Changes? | You have unsaved changes in a \<Name\>. This will close all \<Names\> without saving. Do you want to discard your changes? | Continue Editing · Discard Changes |
 | Several records are open, and which ones changed is unknown | Discard Changes? | This will close all \<Names\> without saving. Do you want to discard any changes you may have in a \<Name\>? | Continue Editing · Discard Changes |
 
-### Errors
+## Composition
 
-The words of every error, where each one shows, and when the app checks a form are on
-[Errors and Validation](errors-and-validation.md).
-
-### Failures
-
-A failure message says that an action, the person's or the app's, did not complete.
-
-| Template | Example |
-|---|---|
-| \<Action\> failed. | Request failed. |
-| \<Item\> failed to \<action\>. | Profile failed to update. |
-| Failed to \<action\>. | Failed to download document. |
-| With an instruction, when people must act | Request failed. Resubmit the request. · Failed to save changes. Try again. |
-| With a known cause, passive, between them | Failed to save notification settings. The server could not be reached. Try again. |
-| As the title of an empty state, Failed to \<Action\>, with no item, since the card or list around it names the item | Failed to Load |
-
-Add a time stamp, as in "Request failed on 10/13/2020 02:40:32 PM.", only when asked for.
-
-### Successes
-
-A success message names the item and the action done to it.
-
-| Template | Example |
-|---|---|
-| \<Item\> \<past-tense action\>. | Note added. · Case created. · Card status updated. · Transaction removed. |
-
-A success message never uses "has been", "successfully", or more than the result.
-
-### Empty and no results
-
-An empty message covers one of three situations.
-
-| Situation | Template | Example |
-|---|---|---|
-| Nothing yet | The title is No \<Items\>. A second line, No \<items\> \<context\>, appears only when it adds whose, which, or what to do. | No Tasks · No tasks assigned to you. · No lost opportunities in this range. |
-| A search or filter finds nothing | The title is No Results. The line says what to change, which is the search, the filters, or both. Clear Filters shows when there are filters to clear. | Adjust your search criteria. · Adjust your filter criteria. · Adjust your search or filters. |
-| More than can be shown | Too many results to display. Narrow your criteria and search again. | |
-
-Empty states never hint at permissions or who to ask.
-
-### Locked and disabled
-
-A locked or disabled item explains itself in one of these ways.
-
-| Situation | Template |
-|---|---|
-| An item that cannot be deleted, changed, or removed | This item is in use and cannot be \<deleted / changed / removed\>. Use these words exactly, with no "so" clause, and without naming what uses the item. On a disabled button, this line is the tooltip. |
-| Several selected items, some of which cannot be deleted | \<N\> of the selected \<items\> are in use and cannot be deleted. With one, "1 of the selected \<items\> is in use and cannot be deleted." The count tells people how many to clear from the selection. |
-| A disabled option, row, or chip | Its reason in a tooltip on hover. The reason is the locked-item line, or else an instruction. |
-| The cause is not on screen | The field's hint says what to do, as in "To remove a product, first remove its line items." |
-| The cause is in view | Nothing more. |
-
-### Values and working states
-
-Values and working states use the fixed wording in this table.
-
-| Situation | Write |
-|---|---|
-| A missing value | — (an em dash, in gray) |
-| An empty optional pick | No \<field\>, as in No priority |
-| A hidden amount | $XX,XXX |
-| A button or file at work | Its own label, disabled, with a spinner. No "Saving…" or "Uploading…". |
-| Logging in and out | Log In, Login (the page), and Log Out. An app that signs in through Microsoft writes "Log In with Microsoft" on the button. Never Sign In or Sign Out. |
-
-## How it looks and behaves
-
-A success message is usually a toast that closes on its own. A toast with a failure stays until it is closed.
-
-See [Errors and Validation](errors-and-validation.md) for where an error or a failure shows. See
-[Saving and Feedback](saving-and-feedback.md) for when a success is shown, where toasts show, and how many show at once.
-
-## Rules
-
-### 1. Use the template's words
-
-A message that has a template uses its wording, so the same situation reads the same in every app. A screen departs from
-a template only for a business reason the app has recorded.
-
-- **Do:** Write "Profile failed to update." from \<Item\> failed to \<action\>.
-- **Don't:** Write "Your note has been successfully added!" where the template gives "Note added." Rewording a template
-  makes one situation read two ways.
-
-## In code
-
-- `AlertDialog` from aperia-ds5: `AlertDialogTitle` ("Delete Contact?"), `AlertDialogAction` ("Delete Contact"),
-  `AlertDialogCancel`, the message as `AlertDialogDescription`, and `variant="destructive"` on the action, except for a
-  step that deletes no record, such as Apply Template.
-- `SheetForm` asks Discard Changes? itself, with the one-form wording above.
-- `EmptyTitle` and `EmptyDescription` for an empty state, and `NoResults` (`by` picks the line, and `onClear` adds Clear Filters).
-- `ReasonTooltip`, and the icon button recipe's reason on [Button](../components/button.md), for why something is
-  disabled; `Spinner`
-  in a working button that keeps its label; `HIDDEN_MONEY` from `aperia-ds5/format`.
+- Build a confirmation from [`AlertDialog`](../components/alert-dialog.md). `AlertDialogTitle` holds "Delete Contact?", `AlertDialogDescription` holds the message, and `AlertDialogCancel` and `AlertDialogAction` are the two buttons.
+- `SheetForm` asks Discard Changes? itself, with the wording of one form.
+- Use `EmptyTitle` and `EmptyDescription` for an empty state, and `NoResults` when a search or filters match nothing.
+- Use `ReasonTooltip` and the Icon Button example on [`Button`](../components/button.md) for why something is disabled, `Spinner` in a working button that keeps its label, and `HIDDEN_MONEY` from `aperia-ds5/format`.

@@ -21,12 +21,8 @@ import {
   useInSidebarFooter,
 } from "@/components/ui/sidebar/sidebar"
 
-/** Who is signed in, for the account menu. */
-export type AppUser = {
-  name: string
-  /** Their picture; initials on a circle when absent. */
-  avatar?: React.ReactNode
-}
+/** Who is signed in, for the account menu: their name, and their picture, which is initials on a circle when absent. */
+export type AppUser = { name: string; avatar?: React.ReactNode }
 
 const initials = (name: string) =>
   name
@@ -37,6 +33,7 @@ const initials = (name: string) =>
     .join("")
 
 export type AppAccountProps = {
+  /** Who is signed in. Without an `avatar`, the picture is the initials of the name on a circle. */
   user: AppUser
   /**
    * The line under the name, in the row and in the menu: the user's email as text, or a role `Badge`. Nothing when
@@ -45,11 +42,13 @@ export type AppAccountProps = {
   detail?: React.ReactNode
   /** `DropdownMenuItem`s between the user and the theme, such as Notification Settings. */
   items?: React.ReactNode
+  /** Called when people choose Log Out. */
   onSignOut?: () => void
   /** Disables Log Out while signing out. */
   signingOut?: boolean
   /** The Dark Theme / Light Theme item, which toggles the `dark` class on `<html>` and stores it as `theme`. */
   themeToggle?: boolean
+  /** Merged into the account's own classes. */
   className?: string
 }
 

@@ -8,11 +8,11 @@ import {
   storedFile,
   type PickedFile,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont } from "../blocks"
 
-// The Anatomy drawing of the Files and Images page: a form with files that hold one saved image and one saved file, drawn inline since nothing opens a panel. Each part is marked in the order of the part list in
-// files-and-images.md. The page's rule examples sit here too.
+// The Anatomy drawing of the Files and Images page: a form with files that hold one saved image and one saved file, drawn inline since nothing opens a panel. The page is in the shared-rules form
+// (converted-pages.json), so the part list lives here, not in files-and-images.md. The page's rule examples sit here too.
 
 const MB = 1024 * 1024
 
@@ -61,8 +61,29 @@ function Form() {
 
 const FILE_PICKER = "#anatomy-file-picker"
 
+/** The page's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="File" optional>
+    A row for one attached file, with an icon or a thumbnail, the file's name,
+    and its size. It downloads when selected.
+  </AnatomyPart>,
+  <AnatomyPart name="Remove file button" optional>
+    A trash icon button at the end of a file's row that takes the file off the
+    list.
+  </AnatomyPart>,
+  <AnatomyPart name="Drop zone">
+    A box with a dashed outline and an upload icon. It takes a dropped file, or
+    opens the file chooser when selected.
+  </AnatomyPart>,
+  <AnatomyPart name="Hint" optional>
+    A muted line under the drop zone that says what the zone accepts, such as
+    "PDF or XLSX, up to 4 MB each."
+  </AnatomyPart>,
+]
+
 export const filesAndImagesAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: `${FILE_PICKER} [data-slot=attachment]`, side: "left" },
       2: {
@@ -84,18 +105,6 @@ export const filesAndImagesAnatomy = (
 
 const narrow = "w-full max-w-60"
 
-// A refused file and a saved one, as files on a form list them; no upload, so no drop zone.
-const listed: PickedFile[] = [
-  {
-    key: "refused",
-    name: "Q3 report.pdf",
-    size: 6 * MB,
-    state: "failed",
-    staged: false,
-    error: "Q3 report.pdf is over 4 MB.",
-  },
-]
-
 export const filesAndImagesExamples = {
   "Say what the drop zone accepts": (
     <DoDont
@@ -112,30 +121,6 @@ export const filesAndImagesExamples = {
       bad={
         <div className={narrow}>
           <FileDrop id="dont-drop" label="Import file" onFiles={() => {}} />
-        </div>
-      }
-    />
-  ),
-  "Keep a refused file in the list, with its reason": (
-    <DoDont
-      good={
-        <div className={narrow}>
-          <FilePicker
-            id="do-refused"
-            label="Files"
-            files={listed}
-            onChange={() => {}}
-            max={5}
-            href={href}
-            readOnly
-          />
-        </div>
-      }
-      bad={
-        <div className={narrow}>
-          <div className="rounded-lg bg-popover px-3 py-2 text-sm shadow-md ring-[0.5px] ring-border">
-            Upload failed.
-          </div>
         </div>
       }
     />

@@ -6,25 +6,33 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "./button-gro
 const meta: Meta<typeof ButtonGroup> = {
   title: "Components/Actions/Button Group",
   component: ButtonGroup,
-  args: {
-    orientation: "horizontal",
-  },
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component: "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18672-224279)",
       },
+      subcomponents: { ButtonGroupSeparator, ButtonGroupText },
     },
   },
   argTypes: {
+    // Docgen cannot read the type of a variant prop, so it is written here.
     orientation: {
       control: "select",
       options: ["horizontal", "vertical"],
+      description: "The direction the buttons run in.",
+      table: { type: { summary: '"horizontal" | "vertical"' }, defaultValue: { summary: '"horizontal"' } },
     },
   },
-  render: ({ orientation }) => (
-    <ButtonGroup orientation={orientation}>
+}
+
+export default meta
+type Story = StoryObj<typeof ButtonGroup>
+
+/** Three related buttons in one row. */
+export const Default: Story = {
+  render: (args) => (
+    <ButtonGroup {...args}>
       <Button variant="outline">Archive</Button>
       <Button variant="outline">Report</Button>
       <Button variant="outline">Snooze</Button>
@@ -32,41 +40,49 @@ const meta: Meta<typeof ButtonGroup> = {
   ),
 }
 
-export default meta
-type Story = StoryObj<typeof ButtonGroup>
+/** The buttons stacked in a column. */
+export const Vertical: Story = {
+  render: () => (
+    <ButtonGroup orientation="vertical">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  ),
+}
 
-export const Default: Story = {}
-
-export const Vertical: Story = { args: { orientation: "vertical" } }
-
+/** A separator between buttons that share one fill. */
 export const WithSeparator: Story = {
-  render: ({ orientation }) => (
-    <ButtonGroup orientation={orientation}>
+  render: () => (
+    <ButtonGroup>
       <Button variant="secondary">Copy</Button>
-      <ButtonGroupSeparator orientation={orientation === "vertical" ? "horizontal" : "vertical"} />
+      <ButtonGroupSeparator />
       <Button variant="secondary">Paste</Button>
     </ButtonGroup>
   ),
 }
 
+/** Text joined to an input, such as a URL prefix. */
 export const WithText: Story = {
-  render: ({ orientation }) => (
-    <ButtonGroup orientation={orientation}>
+  render: () => (
+    <ButtonGroup>
       <ButtonGroupText>https://</ButtonGroupText>
       <Input placeholder="aperia.com" />
     </ButtonGroup>
   ),
 }
 
+/** An input with its button. */
 export const WithInput: Story = {
-  render: ({ orientation }) => (
-    <ButtonGroup orientation={orientation}>
+  render: () => (
+    <ButtonGroup>
       <Input placeholder="Search accounts" />
       <Button variant="outline">Search</Button>
     </ButtonGroup>
   ),
 }
 
+/** Groups inside a group, with a gap between them. */
 export const Nested: Story = {
   render: () => (
     <ButtonGroup>

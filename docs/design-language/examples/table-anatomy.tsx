@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 
 // The Anatomy drawing of the Table component page: the building block alone, with its own parts. The part list lives in
 // the page's Markdown; each part is marked in the order of that list.
@@ -58,8 +58,29 @@ function TableDrawing() {
   )
 }
 
+/** The table's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Table">
+    The grid that lines records up in rows under shared columns.
+  </AnatomyPart>,
+  <AnatomyPart name="Column headings">
+    The titles of the columns, in one row above the rows.
+  </AnatomyPart>,
+  <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,
+  <AnatomyPart name="Cell">
+    One value of a record in one column, such as a name, a number, or a badge.
+  </AnatomyPart>,
+  <AnatomyPart name="Footer" optional>
+    A row at the bottom that holds totals.
+  </AnatomyPart>,
+  <AnatomyPart name="Caption" optional>
+    A line of muted text under the table that names what it holds.
+  </AnatomyPart>,
+]
+
 export const tableAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: "table", side: "top" },
       2: { selector: "thead tr", side: "left" },

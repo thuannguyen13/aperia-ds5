@@ -21,7 +21,13 @@ function RadioGroup({
 function RadioGroupItem({
   className,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** The value the group takes when people pick this option. */
+  value: string
+  /** Stops people from picking this option. */
+  disabled?: boolean
+}) {
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"

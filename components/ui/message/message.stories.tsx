@@ -26,16 +26,14 @@ const meta: Meta<typeof Message> = {
     align: "start",
   },
   argTypes: {
-    align: {
-      control: "select",
-      options: ["start", "end"],
-    },
+    align: { control: "select", options: ["start", "end"] },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Message>
 
+/** A reply from the other person, with a picture. */
 export const Default: Story = {
   render: ({ align }) => (
     <Message align={align} className="w-96">
@@ -53,6 +51,7 @@ export const Default: Story = {
   ),
 }
 
+/** A message from the person using the app. */
 export const AlignEnd: Story = {
   args: { align: "end" },
   render: ({ align }) => (
@@ -66,6 +65,7 @@ export const AlignEnd: Story = {
   ),
 }
 
+/** A name above the bubble and a time under it. */
 export const WithHeaderAndFooter: Story = {
   render: ({ align }) => (
     <Message align={align} className="w-96">
@@ -85,6 +85,7 @@ export const WithHeaderAndFooter: Story = {
   ),
 }
 
+/** A reply with no bubble around the text. */
 export const Ghost: Story = {
   render: ({ align }) => (
     <Message align={align} className="w-96">
@@ -100,6 +101,7 @@ export const Ghost: Story = {
   ),
 }
 
+/** A file above the message text. */
 export const WithAttachment: Story = {
   args: { align: "end" },
   render: ({ align }) => (
@@ -123,6 +125,7 @@ export const WithAttachment: Story = {
   ),
 }
 
+/** Messages from both sides in one group. */
 export const Conversation: Story = {
   render: () => (
     <MessageGroup className="w-96">

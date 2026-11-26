@@ -6,7 +6,10 @@ function Card({
   className,
   size = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  /** `"sm"` is for a card in a narrow space. */
+  size?: "default" | "sm"
+}) {
   return (
     <div
       data-slot="card"

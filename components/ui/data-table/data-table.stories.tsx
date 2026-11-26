@@ -11,8 +11,8 @@ import {
 } from "../dropdown-menu/dropdown-menu"
 import type { FilterField } from "../list-toolbar/filters"
 import type { SortOption } from "../sort-control/sort"
+import { DataTable } from "./data-table"
 import {
-  DataTable,
   DataTableContent,
   DataTablePagination,
   DataTableToolbar,
@@ -255,6 +255,19 @@ function BuildYourOwnExample() {
   )
 }
 
+function DataTableUsage() {
+  return (
+    <DataTable
+      columns={columns}
+      data={merchants}
+      noun={NOUN}
+      search={{ placeholder: "Search merchants" }}
+      filters={{ fields: filterFields }}
+      sort={sortFields}
+    />
+  )
+}
+
 const meta: Meta<typeof DataTable<Merchant>> = {
   title: "Components/Lists and Tables/Data Table",
   component: DataTable,
@@ -262,19 +275,12 @@ const meta: Meta<typeof DataTable<Merchant>> = {
   parameters: {
     layout: "padded",
     docs: {
+      usage: DataTableUsage,
       description: {
         component:
-          "A list shown as a table, with search, filters, sort, and pages. Import it from `aperia-ds5/data-table`. [View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18719-212930)",
+          "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18719-212930)",
       },
     },
-  },
-  args: {
-    columns,
-    data: merchants,
-    noun: NOUN,
-    search: { placeholder: "Search merchants" },
-    filters: { fields: filterFields },
-    sort: sortFields,
   },
   argTypes: {
     columns: {
@@ -283,11 +289,15 @@ const meta: Meta<typeof DataTable<Merchant>> = {
         "TanStack column definitions: which fields show, how cells render, and which columns hide.",
     },
     data: {
-      control: "object",
-      description: "The rows. Edit the JSON to change what the table shows.",
+      control: false,
+      description: "The rows, one object for each row.",
+    },
+    noun: {
+      control: false,
+      table: { type: { summary: "readonly [string, string]" } },
     },
     search: {
-      control: "object",
+      control: false,
       description:
         "The list's search: `placeholder`, and `column` to look in one column only. Left out, no search.",
     },
@@ -300,6 +310,7 @@ const meta: Meta<typeof DataTable<Merchant>> = {
       control: false,
       description:
         "What the list sorts by (`SortOption`, each `value` a column's id), in one Sort button.",
+      table: { type: { summary: "readonly SortOption[]" } },
     },
     actions: { control: false },
     columnsMenu: { control: "boolean" },
@@ -312,89 +323,121 @@ const meta: Meta<typeof DataTable<Merchant>> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+/** A list with search, filters, Sort, and pages. */
+/** The props every example starts from. */
+const base = {
+  columns,
+  data: merchants,
+  noun: NOUN,
+  search: { placeholder: "Search merchants" },
+  filters: { fields: filterFields },
+  sort: sortFields,
+}
 
-export const ManyRows: Story = { args: { data: manyMerchants } }
+/** A list with search, filters, Sort, and pages. */
+export const Default: Story = {
+  render: (args) => <DataTable {...base} {...args} />,
+}
 
-/** Simple filters: each field is a fixed control on the toolbar, for a list with four filters or fewer. */
+/** More rows than one page holds, with Previous and Next. */
+export const ManyRows: Story = {
+  render: () => <DataTable {...base} data={manyMerchants} />,
+}
+
+/** Each filter is a fixed control on the toolbar, instead of one Filters button. */
 export const SimpleFilters: Story = {
-  args: { filters: { fields: filterFields, form: "simple" } },
+  render: () => (
+    <DataTable {...base} filters={{ fields: filterFields, form: "simple" }} />
+  ),
 }
 
 /** The list's own buttons sit at the right end of the toolbar, the primary last. */
 export const WithActions: Story = {
-  args: {
-    actions: (
-      <>
-        <Button variant="outline">
-          <Download data-icon="inline-start" />
-          Export
-        </Button>
-        <Button>
-          <Plus data-icon="inline-start" />
-          Add Merchant
-        </Button>
-      </>
-    ),
-  },
+  render: () => (
+    <DataTable
+      {...base}
+      actions={
+        <>
+          <Button variant="outline">
+            <Download data-icon="inline-start" />
+            Export
+          </Button>
+          <Button>
+            <Plus data-icon="inline-start" />
+            Add Merchant
+          </Button>
+        </>
+      }
+    />
+  ),
 }
 
 /** A search that looks in one column only. */
 export const SearchOneColumn: Story = {
-  args: { search: { placeholder: "Search emails", column: "email" } },
+  render: () => (
+    <DataTable
+      {...base}
+      search={{ placeholder: "Search emails", column: "email" }}
+    />
+  ),
 }
 
+/** Columns with no filters or Sort, so the toolbar holds only search. */
 export const PlainColumns: Story = {
-  args: {
-    columns: [
-      { accessorKey: "merchant", header: "Merchant" },
-      { accessorKey: "email", header: "Email" },
-      { accessorKey: "volume", header: "Volume" },
-    ],
-    filters: undefined,
-    sort: undefined,
-  },
+  render: () => (
+    <DataTable
+      columns={[
+        { accessorKey: "merchant", header: "Merchant" },
+        { accessorKey: "email", header: "Email" },
+        { accessorKey: "volume", header: "Volume" },
+      ]}
+      data={merchants}
+      noun={NOUN}
+      search={{ placeholder: "Search merchants" }}
+    />
+  ),
 }
 
 /** A heading and the Sort button set one sort, so each shows the other's change. */
 export const HeadingSort: Story = {
-  args: {
-    headingSort: true,
-    columns: [
-      { accessorKey: "merchant", header: "Merchant" },
-      { accessorKey: "email", header: "Email" },
-      {
-        accessorKey: "volume",
-        header: "Volume",
-        meta: { align: "right" },
-        cell: ({ row }) => (
-          <span className="tabular-nums">
-            {new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD",
-              maximumFractionDigits: 0,
-            }).format(row.getValue<number>("volume"))}
-          </span>
-        ),
-      },
-    ],
-  },
+  render: () => (
+    <DataTable
+      {...base}
+      headingSort
+      columns={[
+        { accessorKey: "merchant", header: "Merchant" },
+        { accessorKey: "email", header: "Email" },
+        {
+          accessorKey: "volume",
+          header: "Volume",
+          meta: { align: "right" },
+          cell: ({ row }) => (
+            <span className="tabular-nums">
+              {new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+                maximumFractionDigits: 0,
+              }).format(row.getValue<number>("volume"))}
+            </span>
+          ),
+        },
+      ]}
+    />
+  ),
 }
 
 /** The Columns menu before Sort, which shows and hides columns. */
-export const WithColumnsMenu: Story = { args: { columnsMenu: true } }
+export const WithColumnsMenu: Story = {
+  render: () => <DataTable {...base} columnsMenu />,
+}
 
-export const Empty: Story = { args: { data: [] } }
+/** A list with no rows. */
+export const Empty: Story = {
+  render: () => <DataTable {...base} data={[]} />,
+}
 
+/** Built from the parts with `useDataTable`: a toolbar with an Export button that reads the selection, the table, and the pages. */
 export const HandBuilt: Story = {
-  parameters: {
-    controls: { disable: true },
-    docs: {
-      description: {
-        story:
-          "Built from the parts with `useDataTable`: `DataTableToolbar` with an Export button that reads the selection, `DataTableContent`, and `DataTablePagination`.",
-      },
-    },
-  },
+  parameters: { controls: { disable: true } },
   render: () => <BuildYourOwnExample />,
 }

@@ -19,7 +19,9 @@ function AppMain({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
+  /** A `TopBar`, above the panes. */
   topBar?: React.ReactNode
+  /** The panes: one `AppPane` for a page, or several side by side. */
   children: React.ReactNode
 }) {
   return (

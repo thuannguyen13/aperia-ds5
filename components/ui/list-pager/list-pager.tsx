@@ -52,7 +52,9 @@ export function ListPager({
   total: number
   /** What a row is, one and many: ["merchant", "merchants"]. */
   noun: readonly [string, string]
+  /** Rows on a page. */
   pageSize?: number
+  /** Gets the page a link moves to, to set `page`. */
   onPageChange: (page: number) => void
   /** Each page's address, such as `(page) => \`?page=${page}\``. Left out, the links only call `onPageChange`. */
   href?: (page: number) => string

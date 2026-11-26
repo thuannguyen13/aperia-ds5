@@ -1,22 +1,49 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "./native-select"
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "./native-select"
 
 const meta: Meta<typeof NativeSelect> = {
   title: "Components/Selection/Native Select",
   component: NativeSelect,
-  args: {
-    size: "default",
-  },
   tags: ["autodocs"],
+  // The browser's `select` props, which docgen cannot read: the ones apps set.
   argTypes: {
-    size: {
-      control: "select",
-      options: ["sm", "default"],
+    size: { control: "select", options: ["sm", "default"] },
+    value: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The picked option's value, for a select the app controls. Pass it with `onChange`.",
     },
-    disabled: { control: "boolean" },
+    defaultValue: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The option picked at the start, for a select that keeps its own state.",
+    },
+    onChange: {
+      control: false,
+      table: { type: { summary: "(event: ChangeEvent<HTMLSelectElement>) => void" } },
+      description: "Called when people pick an option.",
+    },
+    disabled: {
+      control: "boolean",
+      table: { type: { summary: "boolean" } },
+      description: "Stops people from using the select.",
+    },
   },
+}
+
+export default meta
+type Story = StoryObj<typeof NativeSelect>
+
+/** The browser's own list of options. */
+export const Default: Story = {
   render: (args) => (
-    <NativeSelect className="w-48" {...args}>
+    <NativeSelect aria-label="Status" className="w-48" {...args}>
       <NativeSelectOption value="">Select a status</NativeSelectOption>
       <NativeSelectOption value="open">Open</NativeSelectOption>
       <NativeSelectOption value="pending">Pending</NativeSelectOption>
@@ -25,29 +52,24 @@ const meta: Meta<typeof NativeSelect> = {
   ),
 }
 
-export default meta
-type Story = StoryObj<typeof NativeSelect>
-
-export const Default: Story = {}
-
-export const Small: Story = { args: { size: "sm" } }
-
+/** The two sizes. */
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <NativeSelect size="sm" className="w-40">
+      <NativeSelect aria-label="Small" size="sm" className="w-40">
         <NativeSelectOption value="sm">sm</NativeSelectOption>
       </NativeSelect>
-      <NativeSelect size="default" className="w-40">
+      <NativeSelect aria-label="Default" size="default" className="w-40">
         <NativeSelectOption value="default">default</NativeSelectOption>
       </NativeSelect>
     </div>
   ),
 }
 
+/** Options under labels. */
 export const WithGroups: Story = {
-  render: (args) => (
-    <NativeSelect className="w-48" defaultValue="est" {...args}>
+  render: () => (
+    <NativeSelect aria-label="Timezone" className="w-48" defaultValue="est">
       <NativeSelectOptGroup label="Americas">
         <NativeSelectOption value="est">Eastern (EST)</NativeSelectOption>
         <NativeSelectOption value="cst">Central (CST)</NativeSelectOption>
@@ -61,6 +83,21 @@ export const WithGroups: Story = {
   ),
 }
 
-export const Disabled: Story = { args: { disabled: true } }
+/** A select that people cannot use. */
+export const Disabled: Story = {
+  render: () => (
+    <NativeSelect aria-label="Status" className="w-48" disabled>
+      <NativeSelectOption value="open">Open</NativeSelectOption>
+    </NativeSelect>
+  ),
+}
 
-export const Invalid: Story = { args: { "aria-invalid": true } }
+/** A select with an error. */
+export const Invalid: Story = {
+  render: () => (
+    <NativeSelect aria-label="Status" className="w-48" aria-invalid>
+      <NativeSelectOption value="">Select a status</NativeSelectOption>
+      <NativeSelectOption value="open">Open</NativeSelectOption>
+    </NativeSelect>
+  ),
+}

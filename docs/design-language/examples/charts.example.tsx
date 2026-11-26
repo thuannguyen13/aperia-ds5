@@ -224,7 +224,7 @@ function Half({ children }: { children: ReactNode }) {
 
 export const chartsExamples = {
   Anatomy: chartsAnatomy,
-  "What is available": (
+  "Choosing a form": (
     <Example
       caption="A bar chart, a line chart, a stacked bar chart, and a bar chart laid across for long group names."
       className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2"
@@ -243,7 +243,7 @@ export const chartsExamples = {
       </ChartCard>
     </Example>
   ),
-  "How it looks and behaves": (
+  Principles: (
     <Example caption="A chart with nothing to count in its span keeps its card and shows the empty state in place of the plot.">
       <div className="w-full max-w-xl">
         <ChartCard title="Opportunities by Month">

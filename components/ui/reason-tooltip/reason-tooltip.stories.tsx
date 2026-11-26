@@ -15,14 +15,6 @@ const meta: Meta<typeof ReasonTooltip> = {
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
   component: ReasonTooltip,
   tags: ["!dev"],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "A tooltip that says why something cannot be picked, removed, or changed.",
-      },
-    },
-  },
   args: {
     reason: "This merchant has open chargebacks and cannot be removed.",
   },
@@ -68,7 +60,7 @@ const QUEUES = [
   },
 ]
 
-/** In a picker, the rows that can't be picked keep their place and say why on hover. */
+/** In a picker, a row that cannot be picked keeps its place and says why. */
 export const InPicker: Story = {
   render: () => (
     <Command className="w-80 surface">

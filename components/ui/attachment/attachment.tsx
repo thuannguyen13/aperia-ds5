@@ -65,7 +65,11 @@ function AttachmentMedia({
   className,
   variant = "icon",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof attachmentMediaVariants>) {
+}: React.ComponentProps<"div"> & {
+  // Aperia: written out, so the docs read its type.
+  /** An icon, or a picture of the file that fills the square. */
+  variant?: "icon" | "image"
+}) {
   return (
     <div
       data-slot="attachment-media"
@@ -164,6 +168,7 @@ function AttachmentTrigger({
   type,
   ...props
 }: React.ComponentProps<"button"> & {
+  /** Draws the child, such as a link, as the trigger instead of a button. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "button"

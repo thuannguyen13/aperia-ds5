@@ -114,14 +114,21 @@ export function ListToolbar({
   actions,
   children,
 }: {
+  /** The list's search. It finds rows in this list only, and its placeholder names what it searches. */
   search?: {
     placeholder: string
     value: string
     onChange: (value: string) => void
   }
+  /**
+   * The list's filters. `form` is `advanced` (the default), one Filter button that opens a popover, or `simple`, fixed
+   * controls on the row for enum, boolean, and day fields. A field's type sets its operators: text has contains and
+   * starts with, numbers and amounts have = and ≥, choices have is and is not, days have is before and is between.
+   */
   filters?: ListFilters
-  /** Rows the search and filters leave, and rows in all, for the phone's sheet ("12 prospects of 40"). */
+  /** Rows the search and filters leave, for the count in the phone's filter sheet. */
   shown?: number
+  /** Rows in all, for the same count ("12 prospects of 40"). */
   total?: number
   /** What a row is, one and many, for the sheet's count: ["prospect", "prospects"]. */
   noun?: readonly [string, string]

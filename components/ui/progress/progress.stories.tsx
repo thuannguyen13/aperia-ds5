@@ -16,9 +16,12 @@ const meta: Meta<typeof Progress> = {
   args: {
     value: 60,
   },
+  // Docgen cannot read `value`, which comes from Radix, so it is written here.
   argTypes: {
     value: {
       control: { type: "range", min: 0, max: 100, step: 1 },
+      description: "How much is done, from 0 to 100.",
+      table: { type: { summary: "number" } },
     },
   },
 }
@@ -26,17 +29,13 @@ const meta: Meta<typeof Progress> = {
 export default meta
 type Story = StoryObj<typeof Progress>
 
+/** A bar that shows how much of a task is done. Use the control to change it. */
 export const Default: Story = {}
 
-export const Empty: Story = { args: { value: 0 } }
-
-export const Half: Story = { args: { value: 50 } }
-
-export const Full: Story = { args: { value: 100 } }
-
+/** Four stages, from a quarter done to done. */
 export const Stages: Story = {
   render: () => (
-    <div className="flex flex-col gap-4 w-64">
+    <div className="flex w-64 flex-col gap-4">
       <div className="flex flex-col gap-1">
         <span className="text-sm text-muted-foreground">25%</span>
         <Progress value={25} />

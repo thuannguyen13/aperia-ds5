@@ -6,11 +6,38 @@ const meta: Meta<typeof RadioGroup> = {
   title: "Components/Selection/Radio Group",
   component: RadioGroup,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { RadioGroupItem } } },
+  // Radix's props, which docgen cannot read: the ones apps set.
+  argTypes: {
+    value: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The picked option's value, for a group the app controls. Pass it with `onValueChange`.",
+    },
+    defaultValue: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The option picked at the start, for a group that keeps its own state.",
+    },
+    onValueChange: {
+      control: false,
+      table: { type: { summary: "(value: string) => void" } },
+      description: "Called with the value of the option people pick.",
+    },
+    disabled: {
+      control: false,
+      table: { type: { summary: "boolean" } },
+      description: "Stops people from picking any option.",
+    },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof RadioGroup>
 
+/** Options in a column, one picked. */
 export const Default: Story = {
   render: () => (
     <RadioGroup defaultValue="option-1">
@@ -30,6 +57,7 @@ export const Default: Story = {
   ),
 }
 
+/** Options in a row. */
 export const Horizontal: Story = {
   render: () => (
     <RadioGroup defaultValue="month" className="flex w-auto flex-row gap-4">
@@ -49,6 +77,7 @@ export const Horizontal: Story = {
   ),
 }
 
+/** One option that cannot be picked. */
 export const Disabled: Story = {
   render: () => (
     <RadioGroup defaultValue="standard">

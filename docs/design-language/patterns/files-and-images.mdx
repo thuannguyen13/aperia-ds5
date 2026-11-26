@@ -17,7 +17,7 @@ import { Captioned } from "../blocks"
   code={<PatternCode components={[{ name: "FileDrop", stories: FileDropStories }, { name: "FilePicker", stories: FilePickerStories }]} />}
   after={{
     Anatomy: filesAndImagesAnatomy,
-    "What is available": (
+    Principles: (
       <>
         <Captioned caption="A drop zone alone, with what it takes under it.">
           <Canvas of={FileDropStories.Default} sourceState="none" />
@@ -28,12 +28,10 @@ import { Captioned } from "../blocks"
         <Captioned caption="One image, such as a logo: its thumbnail with its name and size, and a trash button that takes it off.">
           <Canvas of={FilePickerStories.SingleImage} sourceState="none" />
         </Captioned>
+        <Captioned caption="Files in each state: saved, uploading, refused for size, and refused by the server.">
+          <Canvas of={FilePickerStories.States} sourceState="none" />
+        </Captioned>
       </>
-    ),
-    "How it looks and behaves": (
-      <Captioned caption="Files in each state: saved, uploading, refused for size, and refused by the server.">
-        <Canvas of={FilePickerStories.States} sourceState="none" />
-      </Captioned>
     ),
     ...filesAndImagesExamples,
   }}

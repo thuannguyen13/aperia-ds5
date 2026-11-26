@@ -19,7 +19,6 @@ import {
   AlertDialogTitle,
   Badge,
   Button,
-  CardContent,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -31,7 +30,6 @@ import {
   FieldError,
   FieldLabel,
   Input,
-  NoResults,
   Sheet,
   SheetContent,
   SheetHeader,
@@ -42,7 +40,7 @@ import {
 import { cn } from "@/lib/utils"
 import { DoDont, Example } from "../blocks"
 import { DocTable, DocTD, DocTH } from "../skill-doc"
-import { EmptyMessage, IconButton, TitledCard, Wide } from "./shared"
+import { EmptyMessage, IconButton } from "./shared"
 import { AppStatusColors, STATES } from "./app-status"
 
 // Live examples for the Foundations pages, keyed by the skill files' headings. base.css is the only place a value
@@ -300,26 +298,6 @@ export const typographyExamples = {
         />
       ))}
     </SpecTable>
-  ),
-  "Line up figures": (
-    <DoDont
-      good={
-        <div className="grid text-right text-sm tabular-nums">
-          <span>$1,111,111</span>
-          <span>$8,000,000</span>
-          <span>$4,190,500</span>
-        </div>
-      }
-      bad={
-        <div className="grid text-right text-sm [font-variant-numeric:proportional-nums]">
-          <span>$1,111,111</span>
-          <span>$8,000,000</span>
-          <span>$4,190,500</span>
-        </div>
-      }
-      goodNote="Every digit the same width."
-      badNote="Digits of different widths."
-    />
   ),
 }
 
@@ -825,38 +803,6 @@ export const copyExamples = {
       badNote="Neither the cause nor the fix."
     />
   ),
-  "Write empty as No [Items]": (
-    <DoDont
-      good={
-        <Wide>
-          <TitledCard title="Tasks">
-            <CardContent className="pb-4">
-              <EmptyMessage
-                icon={InboxIcon}
-                title="No Tasks"
-                description="No tasks assigned to you."
-              />
-            </CardContent>
-          </TitledCard>
-        </Wide>
-      }
-      bad={
-        <Wide>
-          <TitledCard title="Tasks">
-            <CardContent className="pb-4">
-              <EmptyMessage
-                icon={InboxIcon}
-                title="No Tasks"
-                description="No tasks yet."
-              />
-            </CardContent>
-          </TitledCard>
-        </Wide>
-      }
-      goodNote="The second line says whose."
-      badNote="A second line that repeats the title."
-    />
-  ),
 }
 
 // ─── Message Templates ─────────────────────────────────────────────────────
@@ -922,19 +868,6 @@ export const templateExamples = {
         cancel="Continue Editing"
         message="What you entered in this form is lost."
       />
-    </Example>
-  ),
-  "Empty and no results": (
-    <Example
-      className="grid gap-6 sm:grid-cols-2"
-      caption="An empty state titled No Tasks with its second line, and No Results with Clear Filters."
-    >
-      <EmptyMessage
-        icon={InboxIcon}
-        title="No Tasks"
-        description="No tasks assigned to you."
-      />
-      <NoResults onClear={() => {}} />
     </Example>
   ),
 }

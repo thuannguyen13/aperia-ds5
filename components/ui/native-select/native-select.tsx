@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
+  /** The select's size. */
   size?: "sm" | "default"
 }
 

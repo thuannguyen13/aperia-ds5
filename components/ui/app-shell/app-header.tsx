@@ -43,14 +43,19 @@ export function AppHeader({
   className,
   children,
 }: {
+  /** The crumbs before the page's own title, from the route. None on a section's own page. */
   crumbs?: AppCrumbs
+  /** What the bar shows when there are no `crumbs`, such as the product name. */
   fallback?: React.ReactNode
+  /** The app's router link, such as Next.js `Link`. A plain `<a>` by default. */
   link?: AppLinkComponent
   /** Controls that belong to the whole pane, at the end of the bar. A page's own actions go in `PageHeader`. */
   end?: React.ReactNode
   /** Whether the shell has a sidebar. Without one the bar shows no button to open it. */
   sidebar?: boolean
+  /** Merged into the bar's own classes. */
   className?: string
+  /** The page: `AppContent` with its sections. */
   children: React.ReactNode
 }) {
   // Held in state rather than looked up by id, so a page mounting in the same commit as its crumb still finds it.
@@ -184,15 +189,21 @@ export function PageHeader({
   properties,
   className,
 }: {
+  /** The page's name. It is also the pane header's last crumb. */
   title: string
   /** The crumbs before the title, for a record that sits under another one; see `PageCrumb`. */
   parents?: AppCrumbs
+  /** A picture before the title, such as an `Avatar`. */
   media?: React.ReactNode
+  /** One line under the title. */
   subtitle?: React.ReactNode
+  /** Buttons at the end of the title's line, the primary one last. */
   actions?: React.ReactNode
+  /** A record's `RecordActions`, after the buttons. */
   menu?: React.ReactNode
   /** Label and value pairs; a false entry is left out. */
   properties?: (readonly [string, React.ReactNode] | false)[]
+  /** Merged into the header's own classes. */
   className?: string
 }) {
   const shown = properties?.filter((pair) => pair !== false) ?? []

@@ -22,11 +22,28 @@ const meta: Meta<typeof DropdownMenu> = {
   title: "Components/Actions/Dropdown Menu",
   component: DropdownMenu,
   tags: ["autodocs"],
+  // Docgen cannot read the root's props, which come from Radix, so the ones apps set are written here.
+  argTypes: {
+    open: {
+      description: "Whether the menu is open. Set it with `onOpenChange` to control the menu.",
+      table: { type: { summary: "boolean" } },
+    },
+    defaultOpen: {
+      description: "Whether the menu starts open, when it holds its own state.",
+      table: { type: { summary: "boolean" } },
+    },
+    onOpenChange: {
+      description: "Called with the new state when the menu opens or closes.",
+      table: { type: { summary: "(open: boolean) => void" } },
+    },
+  },
+  parameters: { docs: { subcomponents: { DropdownMenuContent, DropdownMenuItem } } },
 }
 
 export default meta
 type Story = StoryObj<typeof DropdownMenu>
 
+/** A menu of actions under a button, with a label, shortcuts, and a destructive item last. */
 export const Default: Story = {
   render: () => (
     <DropdownMenu>
@@ -64,6 +81,7 @@ export const Default: Story = {
   ),
 }
 
+/** Items that switch an option on or off. */
 export const WithCheckboxItems: Story = {
   render: () => (
     <DropdownMenu>
@@ -81,6 +99,7 @@ export const WithCheckboxItems: Story = {
   ),
 }
 
+/** Items of which one is chosen. */
 export const WithRadioItems: Story = {
   render: () => (
     <DropdownMenu>
@@ -100,6 +119,7 @@ export const WithRadioItems: Story = {
   ),
 }
 
+/** An item that opens a second menu. */
 export const WithSubmenu: Story = {
   render: () => (
     <DropdownMenu>

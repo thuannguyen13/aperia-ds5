@@ -50,7 +50,7 @@ The pages are in five sections, the same as the Storybook sidebar. Every page ha
 only the sections it has something to say in ([Overview](overview.md), How a page is laid out). A page about a thing
 with parts opens with Anatomy, which lists its parts by number, each optional part marked "(optional)". A component's
 States, under How it looks and behaves, names how it looks at rest, on hover, on focus, when pressed, and when
-disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a statement with its reason.
+disabled. Rules are numbered and cited by page and number ("Sort 3"); each has a statement with its reason.
 
 - **Get Started**: [Overview](overview.md), [For Designers](get-started/for-designers.md) and
   [For Developers](get-started/for-developers.md).
@@ -79,7 +79,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
   [List Toolbar](patterns/list-toolbar.md), [Filters](patterns/filters.md), [Sort](patterns/sort.md), [Paging](patterns/paging.md),
   [Tables](patterns/tables.md), [Selecting Rows](patterns/selecting-rows.md), [Reordering](patterns/reordering.md); Editing:
   [Buttons and Actions](patterns/buttons-and-actions.md), [Forms in Sheets](patterns/forms-in-sheets.md),
-  [Pickers](patterns/pickers.md), [Confirmations and Delete](patterns/confirmations-and-delete.md),
+  [Confirmations and Delete](patterns/confirmations-and-delete.md),
   [Files and Images](patterns/files-and-images.md).
 - **Examples**: [Titan and Sales Portal](examples/titan-and-sales-portal.md), the two apps before and after
   aperia-ds5.
@@ -99,7 +99,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
    - cards and values: `NoResults`, `RelativeTime`;
    - lists: `ListToolbar` (search, filters, Sort, the list's actions), `SortControl`, `ListPager` (the count and pages);
    - forms: `FormSheet`, `SheetForm`, `MoneyInput`, `FileDrop`, `FilePicker`, `SortableList`, `ReasonTooltip`
-     (pickers are shadcn's `Combobox` and `Select`, as [Pickers](patterns/pickers.md) shows);
+     (pickers are shadcn's `Combobox` and `Select`, as [Combobox](components/combobox.md) shows);
    - formatters in `aperia-ds5/format` (dates, times, money, "3d ago"), and sorting, filtering and paging in
      `aperia-ds5/list`.
    Use them; never rebuild or copy one in the app. When the app needs a system-wide pattern the library lacks, raise
@@ -147,14 +147,14 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 7. **Every record's picture is the ds5 `Avatar`.** People are circles; companies, products and teams are
    `shape="square"`. A photo or logo goes in `AvatarImage`, the initials in `AvatarFallback`. Pictures have no frame
    (no ring, border or shadow), and never a `rounded-*` class to square one by hand.
-8. **Icon-only buttons always have a tooltip** naming the action (the icon button recipe on
+8. **Icon-only buttons always have a tooltip** naming the action (the Icon Button example on
    [Button](components/button.md)). A disabled button with a reason stays
    focusable and its tooltip says why.
 9. **Status color means state,** from the app's tinted pairs (a pale fill with deep text), one word and one color per
    state across screens ([Status](patterns/status.md)). It sits only on a badge, a dot beside its word, or an alert, never
    on a tile's number, a row, or a switch. Never use solid primary buttons as status pills.
 10. **Tables show, sheets edit.** A row opens its record. A row's actions sit in a More actions menu at its end, with
-    at most two frequent ones as icon buttons before it ([Tables](patterns/tables.md), Actions on a row).
+    at most two frequent ones as icon buttons before it ([Tables](patterns/tables.md) 3).
 11. **Errors in place:** an error shows where its action happened, such as beside its field, above a form's or dialog's
     buttons, or above the grid for a control that saves on change. The form stays open with what was typed. A toast
     shows an error only when nothing on screen holds it, and then it stays until closed. See Message Templates. Toasts

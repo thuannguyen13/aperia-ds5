@@ -11,6 +11,7 @@ function InputOTP({
   containerClassName,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
+  /** Classes for the wrapper around the slots. `className` goes on the hidden input. */
   containerClassName?: string
 }) {
   return (
@@ -45,6 +46,7 @@ function InputOTPSlot({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Which character of the code this slot shows, from 0. */
   index: number
 }) {
   const inputOTPContext = React.useContext(OTPInputContext)

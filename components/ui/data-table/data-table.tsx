@@ -371,11 +371,7 @@ function DataTable<TData extends RowData>({
   actions?: React.ReactNode
   /** The Columns menu in the toolbar, which shows and hides columns. Off by default. */
   columnsMenu?: boolean
-  /**
-   * Lets each column heading that `sort` names sort the table too. Off by default. A heading and the Sort button set
-   * one sort, so a change in either shows in both. The first press on a heading sorts in the field's own direction and
-   * the next flips it. For a table people re-sort while they work, on a desktop.
-   */
+  /** Lets the column headings that `sort` names sort the table too, as one sort shared with the Sort button. Off by default. */
   headingSort?: boolean
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
   children?: React.ReactNode

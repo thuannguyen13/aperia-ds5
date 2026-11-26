@@ -28,7 +28,9 @@ export function RelativeTime({
   zone = ZONE,
   className,
 }: {
+  /** A YYYY-MM-DD day, an ISO moment string, or a Date. */
   value: string | Date
+  /** Leads the time inside the hover target, so "Created 4mo ago" shows the date wherever it is pointed at. */
   label?: string
   /** The zone a day starts in and a time is written in; Dallas by default, as every Aperia team works from it. */
   zone?: string

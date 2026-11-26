@@ -47,7 +47,11 @@ function InputGroupAddon({
   className,
   align = "inline-start",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+}: Omit<React.ComponentProps<"div">, "align"> & {
+  // Aperia: written out so the props table can describe it.
+  /** Where the addon sits: beside the input at its start or end, or above or below it. */
+  align?: "inline-start" | "inline-end" | "block-start" | "block-end"
+}) {
   return (
     <div
       role="group"

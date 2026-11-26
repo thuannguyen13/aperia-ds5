@@ -33,7 +33,10 @@ function Badge({
   asChild = false,
   ...props
 }: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+  VariantProps<typeof badgeVariants> & {
+    /** Renders the child, such as a link, in place of a `span`, and gives it the badge's look. */
+    asChild?: boolean
+  }) {
   const Comp = asChild ? Slot.Root : "span"
 
   return (

@@ -5,31 +5,49 @@ import { AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, BoldI
 const meta: Meta<typeof ToggleGroup> = {
   title: "Components/Actions/Toggle Group",
   component: ToggleGroup,
-  args: {
-    type: "single",
-    variant: "default",
-    size: "default",
-  },
   tags: ["autodocs"],
+  // Docgen cannot read these props' types, which come from Radix and from the toggle's variants, so they are written here.
   argTypes: {
     type: {
-      control: "select",
-      options: ["single", "multiple"],
+      control: false,
+      description: "`single` allows one option on at a time, and `multiple` allows several.",
+      table: { type: { summary: '"single" | "multiple"' } },
+    },
+    value: {
+      control: false,
+      description: "The options that are on. A string for `single`, and an array for `multiple`.",
+      table: { type: { summary: "string | string[]" } },
+    },
+    defaultValue: {
+      control: false,
+      description: "The options that start on, when the group holds its own state.",
+      table: { type: { summary: "string | string[]" } },
+    },
+    onValueChange: {
+      control: false,
+      description: "Called with the new value when people press an item.",
+      table: { type: { summary: "(value: string | string[]) => void" } },
     },
     variant: {
-      control: "select",
+      control: false,
       options: ["default", "outline"],
+      description: "The type of every toggle in the group.",
+      table: { type: { summary: '"default" | "outline"' }, defaultValue: { summary: '"default"' } },
     },
     size: {
-      control: "select",
+      control: false,
       options: ["sm", "default", "lg"],
+      description: "Sets the height of every toggle in the group.",
+      table: { type: { summary: '"default" | "sm" | "lg"' }, defaultValue: { summary: '"default"' } },
     },
+    spacing: { control: false },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof ToggleGroup>
 
+/** Four icon options, of which one is on. */
 export const Default: Story = {
   render: () => (
     <ToggleGroup type="single" defaultValue="center">
@@ -49,6 +67,7 @@ export const Default: Story = {
   ),
 }
 
+/** Several options can be on at once. */
 export const Multiple: Story = {
   render: () => (
     <ToggleGroup type="multiple">
@@ -65,6 +84,7 @@ export const Multiple: Story = {
   ),
 }
 
+/** The outline type. */
 export const Outline: Story = {
   render: () => (
     <ToggleGroup type="single" variant="outline" defaultValue="week">
@@ -75,6 +95,7 @@ export const Outline: Story = {
   ),
 }
 
+/** Spacing separates the toggles into buttons of their own. */
 export const WithSpacing: Story = {
   render: () => (
     <ToggleGroup type="single" spacing={1} defaultValue="b">
@@ -85,6 +106,7 @@ export const WithSpacing: Story = {
   ),
 }
 
+/** The three sizes. */
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-3">

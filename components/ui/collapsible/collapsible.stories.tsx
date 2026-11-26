@@ -14,63 +14,61 @@ const meta: Meta<typeof Collapsible> = {
   title: "Components/Containment/Collapsible",
   component: Collapsible,
   tags: ["autodocs"],
+  // No controls: the examples hold their own state.
+  argTypes: {
+    open: { control: false },
+    defaultOpen: { control: false },
+    onOpenChange: { control: false },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Collapsible>
 
+/** A section the app opens and closes, with a chevron that turns while it is open. */
 export const Default: Story = {
   render: () => {
     const [open, setOpen] = React.useState(false)
     return (
       <Collapsible open={open} onOpenChange={setOpen} className="w-72">
-        <div className="flex items-center justify-between rounded-lg border px-3 py-2">
-          <span className="text-sm font-medium">Advanced settings</span>
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium">Advanced Settings</span>
           <CollapsibleTrigger asChild>
             <Button variant="ghost" size="icon-sm">
               <ChevronDownIcon
                 className={`size-4 transition-transform ${open ? "rotate-180" : ""}`}
               />
+              <span className="sr-only">Toggle</span>
             </Button>
           </CollapsibleTrigger>
         </div>
-        <CollapsibleContent className="space-y-1 pt-1">
-          <div className="rounded-md border px-3 py-2 text-sm">
-            Enable debug mode
-          </div>
-          <div className="rounded-md border px-3 py-2 text-sm">
-            Show verbose logs
-          </div>
-          <div className="rounded-md border px-3 py-2 text-sm">
-            Disable cache
-          </div>
+        <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
+          <p>Enable debug mode</p>
+          <p>Show verbose logs</p>
+          <p>Disable cache</p>
         </CollapsibleContent>
       </Collapsible>
     )
   },
 }
 
+/** A section that starts open and keeps its own state. */
 export const DefaultOpen: Story = {
   render: () => (
     <Collapsible defaultOpen className="w-72">
-      <div className="flex items-center justify-between rounded-lg border px-3 py-2">
-        <span className="text-sm font-medium">Repository files</span>
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium">Repository Files</span>
         <CollapsibleTrigger asChild>
           <Button variant="ghost" size="icon-sm">
             <ChevronDownIcon className="size-4" />
+            <span className="sr-only">Toggle</span>
           </Button>
         </CollapsibleTrigger>
       </div>
-      <CollapsibleContent className="space-y-1 pt-1">
-        <div className="rounded-md border px-3 py-2 font-mono text-sm">
-          package.json
-        </div>
-        <div className="rounded-md border px-3 py-2 font-mono text-sm">
-          tsconfig.json
-        </div>
-        <div className="rounded-md border px-3 py-2 font-mono text-sm">
-          README.md
-        </div>
+      <CollapsibleContent className="pt-2 font-mono text-sm text-muted-foreground">
+        <p>package.json</p>
+        <p>tsconfig.json</p>
+        <p>README.md</p>
       </CollapsibleContent>
     </Collapsible>
   ),

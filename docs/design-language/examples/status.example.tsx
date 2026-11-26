@@ -11,6 +11,7 @@ import {
   TableRow,
   opensOnClick,
 } from "aperia-ds5"
+import { cn } from "@/lib/utils"
 import { DoDont, Example } from "../blocks"
 import { TitledCard } from "../recipes"
 import { AppStatusColors, STATES } from "./app-status"
@@ -82,6 +83,25 @@ function TaskTable({
   )
 }
 
+/** A record on a surface, its state shown by a badge or by filling the whole box. */
+function Account({ filled }: { filled: boolean }) {
+  const amber = STATES.review.className
+  return (
+    <div
+      className={cn(
+        "flex w-full max-w-64 flex-col items-start gap-2 surface p-4 text-left",
+        filled && amber
+      )}
+    >
+      <span className="font-semibold">Northwind Payments</span>
+      <span className={filled ? undefined : "text-muted-foreground"}>
+        Renewal due Dec 1
+      </span>
+      {!filled && <Status state="review" />}
+    </div>
+  )
+}
+
 function Card({ children }: { children: ReactNode }) {
   return (
     <div className="w-full max-w-xl">
@@ -91,7 +111,7 @@ function Card({ children }: { children: ReactNode }) {
 }
 
 export const statusExamples = {
-  "Where a status shows": (
+  Principles: (
     <Example
       caption="The same status in its own table column and as a property in the record's page header."
       className="flex-col items-stretch"
@@ -172,6 +192,22 @@ export const statusExamples = {
         </WithColors>
       }
       badNote="the state's color on the name and an icon, the state itself in plain gray"
+    />
+  ),
+  "Put status color only on a badge, a dot beside its word, or an alert": (
+    <DoDont
+      good={
+        <WithColors>
+          <Account filled={false} />
+        </WithColors>
+      }
+      bad={
+        <WithColors>
+          <Account filled />
+        </WithColors>
+      }
+      goodNote="A neutral surface with a badge."
+      badNote="The whole card in the status color."
     />
   ),
   "Give the status its own column or property": (

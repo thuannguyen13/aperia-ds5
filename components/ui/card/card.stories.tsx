@@ -1,6 +1,24 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "./card"
+import { ChevronDownIcon, PlusIcon } from "lucide-react"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardAction,
+  CardContent,
+  CardFooter,
+} from "./card"
 import { Button } from "../button/button"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../table/table"
 
 const meta: Meta<typeof Card> = {
   title: "Components/Containment/Card",
@@ -19,21 +37,107 @@ const meta: Meta<typeof Card> = {
 export default meta
 type Story = StoryObj<typeof Card>
 
+/** A title and a description over the content. */
 export const Default: Story = {
   args: { size: "default" },
-  render: ({ size }) => (
-    <Card size={size} className="w-80">
+  render: (args) => (
+    <Card size={args.size} className="w-80">
       <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card description goes here.</CardDescription>
+        <CardTitle>Details</CardTitle>
+        <CardDescription>The prospect's main facts.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-muted-foreground">Card content area.</p>
+        <p className="text-muted-foreground">Owner: Dana Whitfield</p>
       </CardContent>
     </Card>
   ),
 }
 
+const TASKS = [
+  { name: "Send the pricing proposal", due: "Nov 24, 2026" },
+  { name: "Review the signed agreement", due: "Nov 27, 2026" },
+]
+
+/** The card every Aperia page uses: a title with a count and an action on one row, and a table that runs to the edges. */
+export const Titled: Story = {
+  render: () => (
+    <Card className="w-[28rem] max-w-full gap-0 py-0">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+        <div className="flex min-h-8 flex-wrap content-center items-baseline gap-x-3">
+          <CardTitle role="heading" aria-level={2}>
+            Tasks
+          </CardTitle>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {TASKS.length}
+          </p>
+        </div>
+        <CardAction className="ml-auto flex items-center gap-2 self-center">
+          <Button variant="outline">
+            <PlusIcon />
+            Add Task
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="pl-4">Task</TableHead>
+            <TableHead className="pr-4">Due</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {TASKS.map((task) => (
+            <TableRow key={task.name}>
+              <TableCell className="pl-4">{task.name}</TableCell>
+              <TableCell className="pr-4">{task.due}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  ),
+}
+
+/** The title and a chevron are one button, and the content opens and closes under it. */
+export const Collapsible: Story = {
+  render: () => {
+    const [open, setOpen] = React.useState(true)
+    const contentId = React.useId()
+    return (
+      <Card className="w-[28rem] max-w-full gap-0 py-0">
+        <CardHeader className="flex items-center py-3">
+          <CardTitle role="heading" aria-level={2}>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={contentId}
+              onClick={() => setOpen(!open)}
+              className="flex min-h-8 items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              Notes
+              <ChevronDownIcon
+                aria-hidden
+                className={`size-4 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}
+              />
+            </button>
+          </CardTitle>
+        </CardHeader>
+        {/* `contents` only while open, as it would override `hidden`. */}
+        <div
+          id={contentId}
+          hidden={!open}
+          className={open ? "contents" : undefined}
+        >
+          <CardContent className="pb-4 text-muted-foreground">
+            Send the pricing proposal by Friday.
+          </CardContent>
+        </div>
+      </Card>
+    )
+  },
+}
+
+/** A footer under the content, here with the buttons that answer the card. */
 export const WithFooter: Story = {
   render: () => (
     <Card className="w-80">
@@ -52,23 +156,7 @@ export const WithFooter: Story = {
   ),
 }
 
-export const WithAction: Story = {
-  render: () => (
-    <Card className="w-80">
-      <CardHeader>
-        <CardTitle>Monthly Usage</CardTitle>
-        <CardDescription>Your plan resets on Jun 1.</CardDescription>
-        <CardAction>
-          <Button variant="ghost" size="sm">Upgrade</Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <p className="text-2xl font-semibold">82%</p>
-      </CardContent>
-    </Card>
-  ),
-}
-
+/** The small size, for a card in a narrow space. */
 export const Small: Story = {
   render: () => (
     <Card size="sm" className="w-72">
@@ -76,7 +164,7 @@ export const Small: Story = {
         <CardTitle>Small card</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-muted-foreground">Compact size variant.</p>
+        <p className="text-muted-foreground">Updated Nov 24, 2026</p>
       </CardContent>
     </Card>
   ),

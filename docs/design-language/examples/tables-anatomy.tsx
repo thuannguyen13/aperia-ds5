@@ -9,7 +9,7 @@ import {
   TableRow,
   opensOnClick,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { IconButton, TableGroupRow } from "../recipes"
 import { forceState, useForcedStates } from "../states"
 
@@ -78,6 +78,27 @@ function TableDrawing() {
 
 export const tablesAnatomy = (
   <Anatomy
+    legend={[
+      <AnatomyPart name="Surface">
+        The panel that holds the table on a page. In a card, the card is the
+        surface.
+      </AnatomyPart>,
+      <AnatomyPart name="Column headings">
+        One row of titles, one for each column, above the rows.
+      </AnatomyPart>,
+      <AnatomyPart name="Group row" optional>
+        A band that heads a group of rows, with the group's name and, at its
+        end, a total or buttons.
+      </AnatomyPart>,
+      <AnatomyPart name="Row">
+        One record, with one value for each column. Selecting it opens the
+        record.
+      </AnatomyPart>,
+      <AnatomyPart name="Row actions" optional>
+        The actions on one record, at the end of its row. A More actions button
+        opens them as a menu.
+      </AnatomyPart>,
+    ]}
     targets={{
       1: { selector: ".surface", side: "top" },
       2: { selector: "thead tr", side: "left" },

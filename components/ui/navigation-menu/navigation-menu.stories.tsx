@@ -25,6 +25,7 @@ const components: { title: string; description: string }[] = [
   { title: "Settings", description: "Configure your workspace." },
 ]
 
+/** Two items that open a panel of links, and one plain link. */
 export const Default: Story = {
   render: () => (
     <NavigationMenu>
@@ -72,6 +73,7 @@ export const Default: Story = {
   ),
 }
 
+/** Each panel opens under its own item, with no shared panel. */
 export const NoViewport: Story = {
   render: () => (
     <NavigationMenu viewport={false}>

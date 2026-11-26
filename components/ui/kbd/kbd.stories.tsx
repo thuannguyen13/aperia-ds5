@@ -23,8 +23,10 @@ const meta: Meta<typeof Kbd> = {
 export default meta
 type Story = StoryObj<typeof Kbd>
 
+/** One key. */
 export const Default: Story = {}
 
+/** Keys pressed together. */
 export const Group: Story = {
   render: () => (
     <KbdGroup>
@@ -35,6 +37,7 @@ export const Group: Story = {
   ),
 }
 
+/** A shortcut inside a sentence. */
 export const InText: Story = {
   render: () => (
     <p className="text-sm text-muted-foreground">
@@ -48,6 +51,7 @@ export const InText: Story = {
   ),
 }
 
+/** A shortcut after a tooltip's label. */
 export const InTooltip: Story = {
   render: () => (
     <div className="flex items-center justify-center p-16">

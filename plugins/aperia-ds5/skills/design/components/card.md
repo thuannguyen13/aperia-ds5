@@ -1,106 +1,26 @@
 # Card
 
-A card groups content that belongs together under a title, such as Details, Tasks, or Recent Activity. See [Cards and
+A card groups content that belongs together under a title, such as Details, Tasks, or Recent Activity. For a list that is
+the page's subject, put the table on the page. See [Tables](../patterns/tables.md) for where it sits, and [Cards and
 Tiles](../patterns/cards-and-tiles.md) for how cards sit on a page.
 
-## Anatomy
+## Principles
 
-A card has three parts, which are a header, its content, and a footer. The header holds a title, an optional figure,
-and an optional action. The footer, the figure, and the action show only on some cards. A Tasks card shows every part.
+- A card is a box with its title at the top left and its content under it.
+- On a phone, the action drops under the title.
+- A table runs to the edges of the card.
+- A footer holds a line about the whole card, such as when it was last updated.
 
-1. **Header**. It is the top row of the card, and it holds the title, an optional figure, and an optional action.
-2. **Title**. It is the card's name, such as "Tasks". It is a heading, and it is semibold.
-3. **Figure** (optional). It is a small number in muted text beside the title, such as a count of 3.
-4. **Action** (optional). It is a button at the right end of the header, such as Add.
-5. **Content**. It is the body of the card, under the header. It can be a table, a list, fields, or a chart.
-6. **Footer** (optional). It is a band at the bottom of the card, under a divider. It holds a line of muted text, such
-   as when the card was last updated.
+## The app decides
 
-## When to use
-
-Use a card for content that belongs together and has a name.
-
-Do not use a card for a whole page. See [Tables](../patterns/tables.md) for where a list's table sits.
-
-Do not put a card inside another card. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for how to set parts
-apart inside a card instead.
-
-## What is available
-
-A card comes in three types, titled, collapsible, and small. Every type has the titled header.
-
-### Titled card
-
-A titled card is the default card. Every card in an Aperia app has a titled header. Every header is the same height,
-so the first lines of cards side by side line up.
-
-### Collapsible card
-
-A collapsible card is a card whose content can be hidden. The title and a chevron (⌄) form one button. Selecting it
-opens and closes the content.
-
-### Small card
-
-A small card has tighter padding, `p-3` instead of `p-4`, and a smaller title.
-
-### Specs
-
-See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for the corner, edge, and shadow that the table
-names.
-
-| | Default | Small |
-|---|---|---|
-| Corners | Extra large corner | Extra large corner |
-| Padding | `p-4` | `p-3` |
-| Fill | Card | |
-| Edge | A border in the Border color and the Small shadow | |
-| Title | `text-base`, semibold | `text-sm`, semibold |
-| Header | A `min-h-8` row with `py-3` above and below it, so cards side by side line up | |
-| Content | Its own padding, `px-4` | |
-| Footer | Muted at 50% | |
-
-## How it looks and behaves
-
-The card adds no space between its parts. The header has a fixed height, and the content and the footer each carry
-their padding. When a part hides, such as the content of a collapsed card or an error that
-clears, its space goes with it. The other parts stay where they were.
-
-The header is one row, the same height on every card, so the first lines of cards side by side line up. The title, the
-figure, and the action share that row. Where they do not fit side by side, as on a phone, the action drops under the
-title and stays at the right.
-
-A card's title is semibold and one step below the page title, so a page has one top heading. The title is a heading at
-level 2, so screen reader users can jump between cards.
-
-A collapsible card's title is a button. It tells a screen reader whether the card is open and which content it
-controls.
-
-A card works with other parts as follows:
-
-- **Add.** An Add button sits in the action part of the header. An empty card has no Add in its header. Add sits in the
-  middle of the empty state instead. See [Cards and Tiles](../patterns/cards-and-tiles.md) for why.
-- **Table.** A table runs flush to the card's edges, with no top border. See [Tables](../patterns/tables.md) for the
-  column headings right under the header.
-- **Empty state.** An empty state fills an empty card, so the card keeps its place. See [Empty
-  States](../foundations/empty-states.md).
-
-### States
-
-A card has no hover, pressed, or disabled state of its own. Only the controls inside it react. A collapsible card has
-three states.
-
-| State | Look |
-|---|---|
-| Open | The content shows, and the chevron points down. |
-| Closed | The card is its header alone, and the chevron points right. |
-| Focus, from the keyboard | A halo in the focus color surrounds the title and the chevron. |
+- Which cards a page has, and what each holds.
+- Whether a card has a count, an action, a footer, or a chevron that collapses it.
 
 ## Rules
 
 ### 1. Head every card the same way
 
-Every card uses the card's own header, which keeps the title, figure, and action on one row. Cards then line up, and
-people find the same parts in the same place.
+Put the title, the count, and the action on the header's one row, so cards side by side have their first lines level.
 
 - **Do:** Put the title, a count, and Add on one row in the card's header.
 - **Don't:** Build a header by hand, such as a title as large as the page title with the count inside it and a button
@@ -108,49 +28,259 @@ people find the same parts in the same place.
 
 ### 2. Hide content with the title, not text buttons
 
-A collapsible card opens and closes from its title and chevron, so every card works the same way and no extra button
-takes room.
+Make the title and its chevron one button. Show and Hide buttons take room in the header and differ from card to card.
 
 - **Do:** Let people select the title and chevron to hide a card's table.
 - **Don't:** Add Show and Hide buttons to the header.
 
 ### 3. Put tabs inside the card
 
-Tabs that switch a card's content sit inside the card, under its header, so people see what the tabs control.
+Put the tabs under the header. Tabs above the card look as if they switch the page.
 
 - **Do:** Put Notes and Calls tabs inside the Activity card, under its title.
-- **Don't:** Float the tabs above the card, where they look like they switch the page.
+- **Don't:** Float Notes and Calls tabs above the Activity card.
 
-## In code
+## Composition
 
-Build the titled card in the app from `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, and
-`CardContent` from `aperia-ds5`. Write it once as the app's own component and use it for every card.
+- Build every card's header as the Titled example does, and a collapsible card's as the Collapsible example does.
+- `CardHeader` holds the title, the count, and `CardAction`. Give the card no gap or vertical padding of its own, so
+  hiding a part takes that part's space with it.
+- A [`Table`](table.md) goes straight inside the card, with no `CardContent`. Other content goes in `CardContent`.
+- [`Tabs`](tabs.md) go in `CardContent`.
+- Set parts apart inside a card without another card. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) 2.
+- An empty card holds an empty state. See [Empty States](../foundations/empty-states.md), and Cards and Tiles 1 for
+  where Add goes.
+- Give the card an `id` when a link elsewhere opens the page at it.
+- A box that is not a card but sits on the page like one takes the `surface` utility.
+
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:49855cdbe9c0 -->
+
+## Usage
 
 ```tsx
-<Card className="gap-0 py-0">
-  <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-    <div className="flex min-h-8 flex-wrap content-center items-baseline gap-x-3">
-      <CardTitle role="heading" aria-level={2}>Tasks</CardTitle>
-      <p className="text-sm text-muted-foreground tabular-nums">12</p>
-    </div>
-    <CardDescription className="order-last basis-full">Optional line under the title</CardDescription>
-    <CardAction className="ml-auto flex items-center gap-2 self-center">
-      <Button variant="outline">Add Task</Button>
-    </CardAction>
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "aperia-ds5"
+```
+
+```tsx
+<Card size="default" className="w-80">
+  <CardHeader>
+    <CardTitle>Details</CardTitle>
+    <CardDescription>The prospect's main facts.</CardDescription>
   </CardHeader>
-  <CardContent className="pb-4">…</CardContent>
+  <CardContent>
+    <p className="text-muted-foreground">Owner: Dana Whitfield</p>
+  </CardContent>
 </Card>
 ```
 
-- The card has `gap-0 py-0`, and each part brings its own space. Do not add `gap`, `space-y`, or vertical padding to
-  the card. A table goes straight inside the card with no `CardContent`. Other content goes in
-  `<CardContent className="pb-4">`.
-- The header is a wrapping row, not the grid that `CardHeader` has by default. On a phone the action drops under the
-  title, and `ml-auto` keeps it at the right.
-- For a collapsible card, put a `<button type="button">` inside `CardTitle` that holds the title and a
-  `ChevronDownIcon` (`size-4 text-muted-foreground transition-transform`, plus `-rotate-90` while closed). Give it
-  `aria-expanded` and `aria-controls` that names the content's `id`. Wrap the content in a `<div>` that is `hidden`
-  while closed and `className="contents"` while open. Start it open unless the page says otherwise.
-- Give the card an `id` when a link elsewhere opens the page at it.
-- Pass `size="sm"` to `Card` for the small card. Use the `surface` utility for an app's own box that should look like
-  a card.
+## Examples
+
+### Default
+
+A title and a description over the content.
+
+```tsx
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "aperia-ds5"
+
+export function CardDemo() {
+  return (
+    <Card size="default" className="w-80">
+      <CardHeader>
+        <CardTitle>Details</CardTitle>
+        <CardDescription>The prospect's main facts.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-muted-foreground">Owner: Dana Whitfield</p>
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+### Titled
+
+The card every Aperia page uses: a title with a count and an action on one row, and a table that runs to the edges.
+
+```tsx
+import { PlusIcon } from "lucide-react"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardAction,
+  Button,
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "aperia-ds5"
+
+const TASKS = [
+  { name: "Send the pricing proposal", due: "Nov 24, 2026" },
+  { name: "Review the signed agreement", due: "Nov 27, 2026" },
+]
+
+export function CardTitled() {
+  return (
+    <Card className="w-[28rem] max-w-full gap-0 py-0">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+        <div className="flex min-h-8 flex-wrap content-center items-baseline gap-x-3">
+          <CardTitle role="heading" aria-level={2}>
+            Tasks
+          </CardTitle>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {TASKS.length}
+          </p>
+        </div>
+        <CardAction className="ml-auto flex items-center gap-2 self-center">
+          <Button variant="outline">
+            <PlusIcon />
+            Add Task
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="pl-4">Task</TableHead>
+            <TableHead className="pr-4">Due</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {TASKS.map((task) => (
+            <TableRow key={task.name}>
+              <TableCell className="pl-4">{task.name}</TableCell>
+              <TableCell className="pr-4">{task.due}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  )
+}
+```
+
+### Collapsible
+
+The title and a chevron are one button, and the content opens and closes under it.
+
+```tsx
+import * as React from "react"
+import { ChevronDownIcon } from "lucide-react"
+import { Card, CardHeader, CardTitle, CardContent } from "aperia-ds5"
+
+export function CardCollapsible() {
+  const [open, setOpen] = React.useState(true)
+  const contentId = React.useId()
+  return (
+    <Card className="w-[28rem] max-w-full gap-0 py-0">
+      <CardHeader className="flex items-center py-3">
+        <CardTitle role="heading" aria-level={2}>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={contentId}
+            onClick={() => setOpen(!open)}
+            className="flex min-h-8 items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            Notes
+            <ChevronDownIcon
+              aria-hidden
+              className={`size-4 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}
+            />
+          </button>
+        </CardTitle>
+      </CardHeader>
+      {/* `contents` only while open, as it would override `hidden`. */}
+      <div
+        id={contentId}
+        hidden={!open}
+        className={open ? "contents" : undefined}
+      >
+        <CardContent className="pb-4 text-muted-foreground">
+          Send the pricing proposal by Friday.
+        </CardContent>
+      </div>
+    </Card>
+  )
+}
+```
+
+### With Footer
+
+A footer under the content, here with the buttons that answer the card.
+
+```tsx
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  Button,
+} from "aperia-ds5"
+
+export function CardWithFooter() {
+  return (
+    <Card className="w-80">
+      <CardHeader>
+        <CardTitle>Confirm action</CardTitle>
+        <CardDescription>This action cannot be undone.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-muted-foreground">
+          Are you sure you want to continue?
+        </p>
+      </CardContent>
+      <CardFooter className="justify-end gap-2">
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
+        <Button size="sm">Confirm</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+```
+
+### Small
+
+The small size, for a card in a narrow space.
+
+```tsx
+import { Card, CardHeader, CardTitle, CardContent } from "aperia-ds5"
+
+export function CardSmall() {
+  return (
+    <Card size="sm" className="w-72">
+      <CardHeader>
+        <CardTitle>Small card</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-muted-foreground">Updated Nov 24, 2026</p>
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"default" \| "sm"` | `"default"` | `"sm"` is for a card in a narrow space. |

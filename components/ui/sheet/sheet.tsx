@@ -7,7 +7,17 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
-function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
+function Sheet({
+  ...props
+}: React.ComponentProps<typeof SheetPrimitive.Root> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** Whether the sheet is open, for one the app opens and closes itself. */
+  open?: boolean
+  /** Whether it starts open, for one that keeps its own state. */
+  defaultOpen?: boolean
+  /** Called when it opens or closes. */
+  onOpenChange?: (open: boolean) => void
+}) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
@@ -76,7 +86,9 @@ function SheetContent({
   onOpenAutoFocus,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
+  /** The edge the sheet slides in from. */
   side?: "top" | "right" | "bottom" | "left"
+  /** Whether the × at the top right shows. */
   showCloseButton?: boolean
 }) {
   return (

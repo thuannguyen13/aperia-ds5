@@ -4,8 +4,7 @@ import { Button } from "../button/button"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { SortControl } from "./sort-control"
 import { sortRows, UNSORTED, type SortField, type SortState } from "./sort"
-import { TitledCard } from "@/docs/design-language/recipes/titled-card"
-import { EmptyValue } from "@/docs/design-language/recipes/empty-value"
+import { Card, CardAction, CardHeader, CardTitle } from "../card/card"
 import {
   Table,
   TableBody,
@@ -23,12 +22,7 @@ const meta: Meta<typeof SortControl> = {
   tags: ["!dev"],
   parameters: {
     layout: "padded",
-    docs: {
-      description: {
-        component:
-          "A button that opens a panel to sort a list by a field and a direction.",
-      },
-    },
+    docs: { usage: SortControlUsage },
   },
   argTypes: {
     fields: { control: false },
@@ -44,13 +38,13 @@ type Queue = {
   id: number
   name: string
   open: number
-  oldest: string | null
+  oldest: string
 }
 
 const QUEUES: Queue[] = [
   { id: 1, name: "Chargeback Review", open: 42, oldest: "2026-11-04" },
   { id: 2, name: "High-Risk Merchants", open: 7, oldest: "2026-11-19" },
-  { id: 3, name: "Pricing Exceptions", open: 0, oldest: null },
+  { id: 3, name: "Pricing Exceptions", open: 3, oldest: "2026-11-22" },
   { id: 4, name: "Queue 10", open: 15, oldest: "2026-11-11" },
   { id: 5, name: "Queue 9", open: 15, oldest: "2026-11-15" },
 ]
@@ -71,21 +65,58 @@ const FIELDS: SortField<Queue>[] = [
   },
 ]
 
-function Controlled({ initial = UNSORTED }: { initial?: SortState }) {
-  const [value, setValue] = useState(initial)
+function SortControlUsage() {
+  const [value, setValue] = useState(UNSORTED)
   return <SortControl fields={FIELDS} value={value} onChange={setValue} />
 }
 
-/** The list's own order: the arrow is disabled, and its tooltip says to choose a field. */
+/** The list in its own order. */
 export const Default: Story = {
-  render: () => <Controlled />,
+  render: function Render() {
+    const [value, setValue] = useState(UNSORTED)
+    return <SortControl fields={FIELDS} value={value} onChange={setValue} />
+  },
 }
 
+/** A column is chosen, and the button names it. */
 export const Sorted: Story = {
-  render: () => <Controlled initial={{ by: "open", direction: "desc" }} />,
+  render: function Render() {
+    const [value, setValue] = useState<SortState>({
+      by: "open",
+      direction: "desc",
+    })
+    return <SortControl fields={FIELDS} value={value} onChange={setValue} />
+  },
 }
 
-/** A list inside a card, with its Sort in the card's header. */
+function QueueTable({ rows }: { rows: Queue[] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead className="pl-4">Queue</TableHead>
+          <TableHead className="text-right">Open Alerts</TableHead>
+          <TableHead className="pr-4">Oldest Alert</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell className="pl-4">{row.name}</TableCell>
+            <TableCell className="text-right tabular-nums">
+              {row.open}
+            </TableCell>
+            <TableCell className="pr-4 tabular-nums">
+              {formatDate(row.oldest)}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+/** A list inside a card has its Sort in the card's header. */
 export const InACard: Story = {
   render: function Render() {
     const [value, setValue] = useState<SortState>({
@@ -93,48 +124,25 @@ export const InACard: Story = {
       direction: "asc",
     })
     return (
-      <div className="w-full max-w-2xl">
-        <TitledCard
-          title="Detection Queues"
-          figure={QUEUES.length}
-          action={
+      <Card className="w-full max-w-2xl gap-0 py-0">
+        <CardHeader className="flex items-center justify-between py-3">
+          <CardTitle>Detection Queues</CardTitle>
+          <CardAction>
             <SortControl
               fields={FIELDS}
               value={value}
               onChange={setValue}
               size="sm"
             />
-          }
-        >
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="pl-4">Queue</TableHead>
-                <TableHead className="text-right">Open Alerts</TableHead>
-                <TableHead className="pr-4">Oldest Alert</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {sortRows(QUEUES, FIELDS, value).map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell className="pl-4">{row.name}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {row.open}
-                  </TableCell>
-                  <TableCell className="pr-4 tabular-nums">
-                    {row.oldest ? formatDate(row.oldest) : <EmptyValue />}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TitledCard>
-      </div>
+          </CardAction>
+        </CardHeader>
+        <QueueTable rows={sortRows(QUEUES, FIELDS, value)} />
+      </Card>
     )
   },
 }
 
-/** A card whose list has both Sort and Add. */
+/** A card whose list has both Sort and Add. Sort comes first. */
 export const WithAdd: Story = {
   render: function Render() {
     const [value, setValue] = useState<SortState>({
@@ -142,39 +150,24 @@ export const WithAdd: Story = {
       direction: "asc",
     })
     return (
-      <div className="w-full max-w-2xl">
-        <TitledCard
-          title="Detection Queues"
-          figure={QUEUES.length}
-          action={
-            <>
-              <SortControl
-                fields={FIELDS}
-                value={value}
-                onChange={setValue}
-                size="sm"
-              />
-              <Button variant="outline" size="sm">
-                <PlusIcon />
-                Add Queue
-              </Button>
-            </>
-          }
-        >
-          <Table>
-            <TableBody>
-              {sortRows(QUEUES, FIELDS, value).map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell className="pl-4">{row.name}</TableCell>
-                  <TableCell className="pr-4 text-right tabular-nums">
-                    {row.open}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TitledCard>
-      </div>
+      <Card className="w-full max-w-2xl gap-0 py-0">
+        <CardHeader className="flex items-center justify-between py-3">
+          <CardTitle>Detection Queues</CardTitle>
+          <CardAction className="flex items-center gap-2">
+            <SortControl
+              fields={FIELDS}
+              value={value}
+              onChange={setValue}
+              size="sm"
+            />
+            <Button variant="outline" size="sm">
+              <PlusIcon />
+              Add Queue
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <QueueTable rows={sortRows(QUEUES, FIELDS, value)} />
+      </Card>
     )
   },
 }

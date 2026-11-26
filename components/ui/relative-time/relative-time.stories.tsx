@@ -9,22 +9,16 @@ const meta: Meta<typeof RelativeTime> = {
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
   component: RelativeTime,
   tags: ["!dev"],
-  args: { value: minutesAgo(3 * 24 * 60), label: undefined },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'How long ago something happened, such as "3d ago", with the exact date on hover.',
-      },
-    },
-  },
 }
 
 export default meta
 type Story = StoryObj<typeof RelativeTime>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: () => <RelativeTime value={minutesAgo(3 * 24 * 60)} />,
+}
 
+/** From just now to over a year ago. */
 export const Moments: Story = {
   render: () => (
     <ul className="flex flex-col gap-2 text-sm">
@@ -39,6 +33,7 @@ export const Moments: Story = {
   ),
 }
 
+/** Days, which have no time of day. */
 export const Days: Story = {
   render: () => (
     <ul className="flex flex-col gap-2 text-sm">
@@ -51,7 +46,7 @@ export const Days: Story = {
   ),
 }
 
-/** In a record's header line: "Created 4mo ago", the date on hover over all of it. */
+/** With a label, as in a record's header line. */
 export const WithLabel: Story = {
   render: () => (
     <p className="flex items-center gap-1.5 text-sm text-muted-foreground">

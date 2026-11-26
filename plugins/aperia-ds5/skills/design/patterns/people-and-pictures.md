@@ -1,84 +1,44 @@
 # People and Pictures
 
-A picture beside a record's name tells people which person, company, product, or team the record is. See
-[Files and Images](files-and-images.md) for choosing and uploading a picture.
+A picture beside a record's name tells people which person, company, product, or team the record is. See [Files and Images](files-and-images.md) for choosing and uploading a picture.
 
-## Anatomy
+## Principles
 
-People and pictures have five parts. The empty picture and the count show only sometimes. The parts are those of an
-opportunity record with its company's picture, an owner, an assignee that is empty, and a stack of sales reps.
+- A picture sits beside a record's name wherever the name shows, such as a table cell, a page header, a picker row, or a list of people.
+- A person shows a photo, or else their initials. A company, product, or team shows a logo on white, or else a monogram.
+- When a role has no one, an empty avatar stands for no one, with "No [role]" beside it, such as "No assignee".
+- A page header that shows several people shows a stack of up to three avatars, then "+N" for the people it leaves out.
+- Hovering over the stack, focusing it, or tapping it opens a card with one row for each person, with their avatar, name, and role.
+- A table cell does not hold a stack. See [Table](../components/table.md) for how it shows several names.
 
-1. **Record picture**. It is a square avatar for a company, product, or team. The square shows the logo, or a monogram
-   when there is no logo.
-2. **Person picture**. It is a circle avatar that sits beside a person's name. It holds the photo, or the person's
-   initials when there is no photo.
-3. **Empty picture** (optional). It is an avatar with a dashed outline that stands for no one. "No [role]" sits beside it.
-4. **People stack**. It is a button that holds up to three overlapping avatars of the people on a record. It opens a card
-   that lists everyone.
-5. **Count** (optional). It is a circle at the end of the stack that reads "+N", the number of people the stack leaves
-   out.
+## The app decides
 
-## What is available
+- The avatar colors, a short set of fill and text pairs for initials and monograms. See [Color](../foundations/color.md).
+- Which record's picture shows beside which name.
 
-Each kind of record has its own shape and content:
+## Choosing a size
 
-| Record | Shape | Content |
-|---|---|---|
-| Person | Circle | Their photo, or else their initials |
-| Company, product, or team | Square with rounded corners | A company or product shows its logo on white, or else a monogram. The white keeps a transparent logo visible in Dark. |
-| No one | Empty avatar with a dashed outline | "No [role]" beside it, such as "No assignee" |
-
-Pictures come in five sizes:
-
-| Size | Token | Use |
-|---|---|---|
-| Extra small | `size-5` | A picker row |
-| Small | `size-6` | Beside a name |
-| Default | `size-8` | The account entry in the sidebar |
-| Large | `size-10` | A logo thumbnail in a file picker |
-| Extra large | `size-12` | A page header |
-
-A picture smaller than `size-5`, such as one in a `size-4` chip, is sized by the app.
-
-## How it looks and behaves
-
-A picture sits beside a record's name wherever the name shows, such as a picker row (see [Pickers](pickers.md)), a table
-cell, a page header, or a list of people.
-
-A picture loads in two steps. The initials show at once. The photo or logo then fades in over them once it loads.
-Wherever the photo or logo fails to load, the initials stay.
-
-Initials and monograms take the app's avatar colors, a short set of fill and text pairs that the app sets. The record's
-id picks the pair. See [Color](../foundations/color.md) for the colors an app sets.
-
-A square's corners get smaller with its size, so a small square never reads as a circle. A picture has a thin inner
-border. In a stack, the avatars overlap, and each one has a ring in the page's background color that separates it from
-the next.
-
-A screen reader skips a picture that sits beside its name. A picture that stands alone is named.
-
-On a phone, pictures keep the sizes they have on a desktop. See [Screen Sizes](../foundations/screen-sizes.md) for every
-part on a phone.
-
-### A stack of people
-
-A page header that shows people shows a stack of up to three avatars, then "+N" for the people it leaves out. Hovering
-or focusing the stack opens a card, and so does a tap. The card has one row for each person, with their avatar, name, and role.
-A table cell does not hold a stack. See [Table](../components/table.md) for how it shows several names.
+| Size | Use |
+|---|---|
+| `xs` | A picker row |
+| `sm` | Beside a name |
+| `default` | The account entry in the sidebar |
+| `lg` | A logo thumbnail in a file picker |
+| `xl` | A page header |
+| Smaller than `xs`, such as a picture in a chip | The app sizes it |
 
 ## Rules
 
 ### 1. Show people as circles and companies, products, and teams as squares
 
-A person's picture is a circle and a company's, product's, or team's is a square, so people tell the kind of record at a
-glance.
+People tell the kind of record at a glance.
 
 - **Do:** Show Dana Whitfield in a circle and Acme Foods in a square.
 - **Don't:** Put a company in a circle, or round a circle's corners by hand to make a square.
 
 ### 2. Show a picture without a frame
 
-A picture has its thin inner border and no other edge, so it looks the same on any surface.
+Every picture looks the same on any surface, so it carries no edge of its own.
 
 - **Don't:** Add a ring, border, or shadow, such as a ring to mark the signed-in user.
 
@@ -91,26 +51,17 @@ A record has the same picture, initials, and colors on every page and in every p
 
 ### 4. Show no one as no one
 
-When a role has no one, show the empty avatar with "No [role]" beside it, so a blank does not look like a picture that
-failed to load.
+A blank does not look like a picture that failed to load.
 
 - **Do:** Name the role in the words, such as "No assignee" beside an empty avatar.
 - **Don't:** Leave a blank space where the picture goes.
 
-## In code
+## Composition
 
-- `Avatar` from `aperia-ds5`: `shape="square"` for companies, products and teams; `size` `xs`, `sm`, `default`, `lg`,
-  `xl`; `colors={{ fill, text }}` picked by the record's id; `empty` for no one; `label` when no name sits beside it.
-  A photo or logo is `AvatarImage` (a logo adds `className="bg-white object-contain"`), the initials `AvatarFallback`
-  (`initials(name)` from `aperia-ds5/format`). Never a `rounded-*` class, ring, border or shadow on it.
-- The app keeps one small adapter that maps a record to its picture (URL, letters, colors) and renders `Avatar`; every
-  page calls that.
-
-### People stack
-
-Build the people stack in the app from `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `AvatarGroup`,
-`AvatarGroupCount`, `ItemGroup`, `Item`, `ItemMedia`, `ItemContent`, and `ItemTitle` from `aperia-ds5`. Each avatar
-comes from the app's picture adapter. Companies and products are square.
+- An [`Avatar`](../components/avatar.md) is a picture. It takes `shape="square"` for companies, products, and teams, `colors` picked by the record's id, `empty` for no one, and `label` when no name sits beside it.
+- A photo or logo is `AvatarImage`, and a logo adds `className="bg-white object-contain"`. The initials are `AvatarFallback`, written with `initials(name)` from `aperia-ds5/format`.
+- The app keeps one small adapter that maps a record to its picture, with its URL, letters, and colors, and renders `Avatar`. Every page calls that adapter.
+- Build the people stack in the app from [`HoverCard`](../components/hover-card.md), `AvatarGroup`, `AvatarGroupCount`, and [`Item`](../components/item.md). Each avatar comes from the app's adapter.
 
 ```tsx
 <HoverCard open={open} onOpenChange={setOpen} openDelay={150} closeDelay={100}>
@@ -139,12 +90,6 @@ comes from the app's picture adapter. Companies and products are square.
 </HoverCard>
 ```
 
-- `RecordAvatar` in the snippet stands for the app's own picture adapter.
-- The stack shows the first three avatars, then a count such as +2 for the people it leaves out.
-- The button's accessible name lists every person and their role, so nothing hides behind the hover.
-- The card opens on hover and on keyboard focus. A hover card ignores touch, so on a pointer down with
-  `pointerType === "touch"`, remember whether it was open, and on click set it to the opposite. While a touch is in
-  progress, ignore `onOpenChange`.
-- With no one, the button holds `<Avatar size="sm" empty />`, its name reads "Sales Reps: No assignee", and the card
-  shows the muted "No assignee" line in place of the list.
-- The avatars are 24px (`sm`) in the header line, or 20px (`xs`) for a denser line. The card's rows stay 24px.
+- `RecordAvatar` stands for the app's adapter. The button's accessible name lists every person and their role, so nothing hides behind the hover.
+- A hover card ignores touch. On a pointer down with `pointerType === "touch"`, remember whether the card was open, and on click set it to the opposite. While a touch is in progress, ignore `onOpenChange`.
+- With no one, the button holds `<Avatar size="sm" empty />` and its name reads "Sales Reps: No assignee". The card shows the muted "No assignee" line in place of the list.

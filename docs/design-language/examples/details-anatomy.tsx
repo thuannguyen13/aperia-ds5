@@ -1,9 +1,9 @@
 import { CardContent } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { DetailRow, DetailSection, EmptyValue, TitledCard } from "../recipes"
 
-// The Anatomy drawing of the Details pattern page: a details card with two blocks of detail rows. The part list lives
-// in the page's Markdown; each part is marked in the order of that list.
+// The Anatomy drawing of the Details pattern page: a details card with two blocks of detail rows, with its legend. Each
+// part is marked in the order of PARTS.
 
 function DetailsDrawing() {
   return (
@@ -32,8 +32,30 @@ function DetailsDrawing() {
   )
 }
 
+/** The details card's parts, numbered like the drawing's markers. A row's label and value repeat in every row. */
+const PARTS = [
+  <AnatomyPart name="Card">The box that holds the details.</AnatomyPart>,
+  <AnatomyPart name="Card title">
+    The heading in the card's header, such as Prospect.
+  </AnatomyPart>,
+  <AnatomyPart name="Block heading" optional>
+    A short heading over one block of rows, such as Details or Billing.
+  </AnatomyPart>,
+  <AnatomyPart name="Detail row">
+    One fact, with its label and its value side by side.
+  </AnatomyPart>,
+  <AnatomyPart name="Label">Muted text that names the fact, such as Owner.</AnatomyPart>,
+  <AnatomyPart name="Value">
+    The fact, in the body color. A phone number, email, or website is a link.
+  </AnatomyPart>,
+  <AnatomyPart name="Empty value" optional>
+    A muted em dash that stands where a value is missing.
+  </AnatomyPart>,
+]
+
 export const detailsAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: '[data-slot="card"]', side: "right", align: "start" },
       2: { selector: '[data-slot="card-title"]', side: "top" },

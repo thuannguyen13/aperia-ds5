@@ -34,6 +34,7 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 }
 
 type PaginationLinkProps = {
+  /** Whether the link is the current page. */
   isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
@@ -65,7 +66,10 @@ function PaginationPrevious({
   className,
   text = "Previous",
   ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+}: React.ComponentProps<typeof PaginationLink> & {
+  /** The label beside the arrow, which shows from the `sm` width up. */
+  text?: string
+}) {
   return (
     <PaginationLink
       aria-label="Go to previous page"

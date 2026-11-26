@@ -16,9 +16,12 @@ const meta: Meta<typeof Alert> = {
     },
   },
   argTypes: {
+    // Docgen cannot read the type of a variant prop, so it is written here.
     variant: {
       control: "select",
       options: ["default", "destructive"],
+      description: "The type of alert. `destructive` is for an error.",
+      table: { type: { summary: '"default" | "destructive"' }, defaultValue: { summary: '"default"' } },
     },
   },
 }
@@ -26,10 +29,10 @@ const meta: Meta<typeof Alert> = {
 export default meta
 type Story = StoryObj<typeof Alert>
 
+/** An alert with an icon, a title, and a description. */
 export const Default: Story = {
-  args: { variant: "default" },
-  render: ({ variant }) => (
-    <Alert variant={variant}>
+  render: (args) => (
+    <Alert {...args}>
       <Terminal />
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>
@@ -39,10 +42,10 @@ export const Default: Story = {
   ),
 }
 
+/** An error, such as a failed save or an expired session. */
 export const Destructive: Story = {
-  args: { variant: "destructive" },
-  render: ({ variant }) => (
-    <Alert variant={variant}>
+  render: () => (
+    <Alert variant="destructive">
       <CircleAlert />
       <AlertTitle>Error</AlertTitle>
       <AlertDescription>
@@ -52,10 +55,10 @@ export const Destructive: Story = {
   ),
 }
 
+/** An alert with a button that acts on its message. */
 export const WithAction: Story = {
-  args: { variant: "default" },
-  render: ({ variant }) => (
-    <Alert variant={variant}>
+  render: () => (
+    <Alert>
       <Terminal />
       <AlertTitle>Update available</AlertTitle>
       <AlertDescription>
@@ -68,19 +71,19 @@ export const WithAction: Story = {
   ),
 }
 
+/** An alert with a title and nothing else. */
 export const TitleOnly: Story = {
-  args: { variant: "default" },
-  render: ({ variant }) => (
-    <Alert variant={variant}>
+  render: () => (
+    <Alert>
       <AlertTitle>Note</AlertTitle>
     </Alert>
   ),
 }
 
+/** An alert with no icon. */
 export const NoIcon: Story = {
-  args: { variant: "default" },
-  render: ({ variant }) => (
-    <Alert variant={variant}>
+  render: () => (
+    <Alert>
       <AlertTitle>No icon</AlertTitle>
       <AlertDescription>
         An alert without a leading icon — just text.

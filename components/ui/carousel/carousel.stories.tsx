@@ -16,6 +16,7 @@ const meta: Meta<typeof Carousel> = {
 export default meta
 type Story = StoryObj<typeof Carousel>
 
+/** One item at a time, with a button on each side. */
 export const Default: Story = {
   render: () => (
     <div className="px-14">
@@ -36,6 +37,7 @@ export const Default: Story = {
   ),
 }
 
+/** Several items in view, each a third of the width. */
 export const MultipleItems: Story = {
   render: () => (
     <div className="px-14">
@@ -59,6 +61,7 @@ export const MultipleItems: Story = {
   ),
 }
 
+/** Items that move up and down. */
 export const Vertical: Story = {
   render: () => (
     <div className="py-12">

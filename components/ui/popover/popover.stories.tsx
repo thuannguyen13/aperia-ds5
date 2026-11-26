@@ -8,16 +8,21 @@ import {
   PopoverDescription,
 } from "./popover"
 import { Button } from "../button/button"
+import { Field, FieldGroup, FieldLabel } from "../field/field"
+import { Input } from "../input/input"
 
 const meta: Meta<typeof Popover> = {
   title: "Components/Containment/Popover",
   component: Popover,
   tags: ["autodocs"],
+  // Their props get a table each on the component's page.
+  parameters: { docs: { subcomponents: { PopoverContent } } },
 }
 
 export default meta
 type Story = StoryObj<typeof Popover>
 
+/** A small group of fields in a panel under the button. */
 export const Default: Story = {
   render: () => (
     <Popover>
@@ -29,53 +34,47 @@ export const Default: Story = {
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the panel dimensions.</PopoverDescription>
         </PopoverHeader>
-        <div className="grid gap-2">
-          <div className="grid grid-cols-3 items-center gap-2">
-            <label className="text-sm">Width</label>
-            <input
-              defaultValue="100%"
-              className="col-span-2 rounded-md border px-2 py-1 text-sm"
-            />
-          </div>
-          <div className="grid grid-cols-3 items-center gap-2">
-            <label className="text-sm">Height</label>
-            <input
-              defaultValue="auto"
-              className="col-span-2 rounded-md border px-2 py-1 text-sm"
-            />
-          </div>
-        </div>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="width">Width</FieldLabel>
+            <Input id="width" defaultValue="100%" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="height">Height</FieldLabel>
+            <Input id="height" defaultValue="auto" />
+          </Field>
+        </FieldGroup>
       </PopoverContent>
     </Popover>
   ),
 }
 
-export const WithActions: Story = {
+/** A link to copy, in a panel that lines up with the start of the trigger. */
+export const ShareLink: Story = {
   render: () => (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline">Filters</Button>
+        <Button variant="outline">Share</Button>
       </PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
-          <PopoverTitle>Filter issues</PopoverTitle>
+          <PopoverTitle>Share Report</PopoverTitle>
+          <PopoverDescription>Anyone in your company can open it.</PopoverDescription>
         </PopoverHeader>
-        <div className="flex flex-col gap-2">
-          {["Status", "Priority", "Assignee", "Label"].map((filter) => (
-            <label key={filter} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="size-4 rounded border" />
-              {filter}
-            </label>
-          ))}
+        <div className="flex gap-2">
+          <Input
+            readOnly
+            aria-label="Link"
+            defaultValue="https://app.example.com/reports/q4"
+          />
+          <Button size="sm">Copy</Button>
         </div>
-        <Button size="sm" className="mt-2 w-full">
-          Apply filters
-        </Button>
       </PopoverContent>
     </Popover>
   ),
 }
 
+/** The four sides the panel opens on. */
 export const Sides: Story = {
   render: () => (
     <div className="flex items-center justify-center gap-4 p-16">

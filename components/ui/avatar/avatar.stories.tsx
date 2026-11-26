@@ -11,6 +11,11 @@ import {
 const meta: Meta<typeof Avatar> = {
   title: "Components/Files and Media/Avatar",
   component: Avatar,
+  parameters: {
+    docs: {
+      subcomponents: { AvatarGroup, AvatarGroupCount },
+    },
+  },
   args: {
     size: "default",
     shape: "circle",
@@ -19,35 +24,52 @@ const meta: Meta<typeof Avatar> = {
   argTypes: {
     size: {
       control: "select",
-      options: ["xs", "sm", "default", "lg", "xl"],
+      options: ["2xs", "xs", "sm", "default", "lg", "xl"],
+      description: "How big the avatar is. `2xs` (16px) is for a picture inside a field.",
+      table: {
+        type: { summary: '"2xs" | "xs" | "sm" | "default" | "lg" | "xl"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
-    shape: { control: "inline-radio", options: ["circle", "square"] },
+    shape: {
+      control: "inline-radio",
+      options: ["circle", "square"],
+      description:
+        "A circle for a person, a square for a company, product, or team.",
+      table: {
+        type: { summary: '"circle" | "square"' },
+        defaultValue: { summary: '"circle"' },
+      },
+    },
+    colors: { control: false },
+    empty: { control: "boolean" },
+    label: { control: "text" },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Avatar>
 
-export const WithImage: Story = {
-  args: { size: "default" },
-  render: ({ size, shape }) => (
-    <Avatar size={size} shape={shape} label="shadcn">
+/** A picture, with the person's initials under it until it loads. */
+export const Default: Story = {
+  render: (args) => (
+    <Avatar {...args} label="Dana Whitfield">
       <AvatarImage src="https://github.com/shadcn.png" />
-      <AvatarFallback>SC</AvatarFallback>
+      <AvatarFallback>DW</AvatarFallback>
     </Avatar>
   ),
 }
 
+/** A record with no picture shows its initials. */
 export const Fallback: Story = {
-  args: { size: "default" },
-  render: ({ size, shape }) => (
-    <Avatar size={size} shape={shape}>
+  render: (args) => (
+    <Avatar {...args}>
       <AvatarFallback>JD</AvatarFallback>
     </Avatar>
   ),
 }
 
-const SIZES = ["xs", "sm", "default", "lg", "xl"] as const
+const SIZES = ["2xs", "xs", "sm", "default", "lg", "xl"] as const
 
 // A logo with a transparent ground: a logo sits on white (className), so it shows in Dark too.
 const LOGO =
@@ -59,6 +81,7 @@ const LOGO =
 // An app's own colors, picked by the record's id; plain values here.
 const TEAL = { fill: "oklch(0.93 0.05 190)", text: "oklch(0.42 0.08 190)" }
 
+/** Six sizes, in a circle and in a square. */
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
@@ -136,6 +159,7 @@ function Matrix() {
 
 /** Every shape and size, in Light and then Dark. */
 export const ShapesAndStates: Story = {
+  tags: ["!autodocs"],
   parameters: { layout: "fullscreen" },
   render: () => (
     <div className="flex flex-wrap">
@@ -145,6 +169,18 @@ export const ShapesAndStates: Story = {
       <div className="dark bg-background p-6">
         <Matrix />
       </div>
+    </div>
+  ),
+}
+
+/** Initials in the app's own colors, and an empty avatar for no one, such as an unassigned owner. */
+export const ColorsAndEmpty: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Avatar colors={TEAL}>
+        <AvatarFallback>DW</AvatarFallback>
+      </Avatar>
+      <Avatar empty />
     </div>
   ),
 }
@@ -168,6 +204,7 @@ export const BrokenImage: Story = {
   ),
 }
 
+/** A badge on the avatar's corner, such as an online dot. */
 export const WithBadge: Story = {
   render: () => (
     <Avatar size="lg">
@@ -177,6 +214,7 @@ export const WithBadge: Story = {
   ),
 }
 
+/** Avatars that overlap, with a count for the rest. */
 export const Group: Story = {
   render: () => (
     <AvatarGroup>

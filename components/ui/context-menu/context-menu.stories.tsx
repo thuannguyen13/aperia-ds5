@@ -17,11 +17,13 @@ const meta: Meta<typeof ContextMenu> = {
   title: "Components/Actions/Context Menu",
   component: ContextMenu,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { ContextMenuItem } } },
 }
 
 export default meta
 type Story = StoryObj<typeof ContextMenu>
 
+/** A menu of actions for an item, opened by right-click, with a destructive item last. */
 export const Default: Story = {
   render: () => (
     <ContextMenu>
@@ -52,6 +54,7 @@ export const Default: Story = {
   ),
 }
 
+/** An item that opens a second menu. */
 export const WithSubMenu: Story = {
   render: () => (
     <ContextMenu>
@@ -75,6 +78,7 @@ export const WithSubMenu: Story = {
   ),
 }
 
+/** Items that switch an option on or off. */
 export const WithCheckboxItems: Story = {
   render: () => (
     <ContextMenu>

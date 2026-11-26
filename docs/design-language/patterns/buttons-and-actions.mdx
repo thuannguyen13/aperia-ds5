@@ -5,7 +5,6 @@ import { Example } from "../blocks"
 import * as Panels from "../examples/dialog.stories"
 import { buttonExamples } from "../examples/button"
 import { buttonsAndActionsAnatomy } from "../examples/buttons-and-actions-anatomy"
-import { buttonsAndActionsExamples } from "../examples/buttons-and-actions"
 import { SkillDoc } from "../skill-doc"
 
 <Meta title="Patterns/Editing/Buttons and Actions" />
@@ -16,7 +15,7 @@ export const frame = "block min-h-0 overflow-hidden p-0"
   source={source}
   after={{
     Anatomy: buttonsAndActionsAnatomy,
-    "How it looks and behaves": (
+    Principles: (
       <>
         <Example
           className={frame}
@@ -41,9 +40,5 @@ export const frame = "block min-h-0 overflow-hidden p-0"
     "Use one primary button per area": buttonExamples["Use one primary button per area"],
     "Choose the type by asking the questions in order":
       buttonExamples["Choose the type by asking the questions in order"],
-    "Order record actions the same on every record page":
-      buttonsAndActionsExamples["Order record actions the same on every record page"],
-    "Fold extra record actions into More actions":
-      buttonExamples["Show at most three record actions as buttons"],
   }}
 />

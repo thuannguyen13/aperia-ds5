@@ -1,6 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import source from "../../../plugins/aperia-ds5/skills/design/foundations/typography.md?raw"
 import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
 import { typographyExamples } from "../examples/foundations"
 import { typographyRuleExamples } from "../examples/typography-rules"
 
@@ -8,5 +9,17 @@ import { typographyRuleExamples } from "../examples/typography-rules"
 
 <SkillDoc
   source={source}
-  after={{ ...typographyExamples, ...typographyRuleExamples }}
+  after={{
+    Principles: (
+      <>
+        <Captioned caption="Every step of the type scale, with its size and line height read from the browser, and whether an Aperia app uses it.">
+          {typographyExamples["Type scale"]}
+        </Captioned>
+        <Captioned caption="Every weight, with its value read from the browser, and whether an Aperia app uses it.">
+          {typographyExamples.Weights}
+        </Captioned>
+      </>
+    ),
+    ...typographyRuleExamples,
+  }}
 />

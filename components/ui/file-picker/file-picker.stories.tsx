@@ -16,14 +16,6 @@ const meta: Meta<typeof FilePicker> = {
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
   component: FilePicker,
   tags: ["!dev"],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "A form field that lists attached files and uploads more as people pick them.",
-      },
-    },
-  },
   argTypes: {
     files: { control: false },
     onChange: { control: false },
@@ -69,6 +61,7 @@ const SAVED = [
   storedFile({ id: 2, name: "Northwind-W9.pdf", size: 164_000 }),
 ]
 
+/** Saved files above a drop zone that adds more. */
 export const Default: Story = {
   render: function Render() {
     const [files, setFiles] = useState<PickedFile[]>(SAVED)
@@ -91,6 +84,7 @@ export const Default: Story = {
   },
 }
 
+/** One image, such as a logo, before one is picked. */
 export const Empty: Story = {
   render: function Render() {
     const [files, setFiles] = useState<PickedFile[]>([])
@@ -190,6 +184,7 @@ export const States: Story = {
   },
 }
 
+/** At its limit, the drop zone goes away. */
 export const Full: Story = {
   render: function Render() {
     const [files, setFiles] = useState<PickedFile[]>(SAVED.slice(0, 1))
@@ -233,6 +228,7 @@ export const ImageReadOnly: Story = {
   ),
 }
 
+/** A disabled picker gives its reason under the drop zone. */
 export const DisabledWithReason: Story = {
   render: function Render() {
     const [files, setFiles] = useState<PickedFile[]>([])
@@ -255,6 +251,7 @@ export const DisabledWithReason: Story = {
   },
 }
 
+/** A read-only list shows downloads only, or the words in `none` when it has no files. */
 export const ReadOnly: Story = {
   render: () => (
     <div className="flex w-96 flex-col gap-6">

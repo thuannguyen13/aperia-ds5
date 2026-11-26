@@ -38,17 +38,20 @@ function CommandDialog({
   showCloseButton = false,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** Whether the dialog is open. */
+  open?: boolean
+  /** Called when the dialog opens or closes. */
+  onOpenChange?: (open: boolean) => void
+  /** The dialog's name for a screen reader. It does not show. */
   title?: string
+  /** The dialog's description for a screen reader. It does not show. */
   description?: string
   className?: string
   showCloseButton?: boolean
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       {/* 576px wide from sm; on a phone it fills the screen and its list takes the height left. */}
       <DialogContent
         className={cn(
@@ -57,6 +60,11 @@ function CommandDialog({
         )}
         showCloseButton={showCloseButton}
       >
+        {/* Aperia: inside the content, so the title belongs to the dialog and does not render on the page while it is closed. */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -66,7 +74,15 @@ function CommandDialog({
 function CommandInput({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+}: React.ComponentProps<typeof CommandPrimitive.Input> & {
+  // Aperia: cmdk's own props, written out so the props table can describe them.
+  /** Shown while the field is empty. */
+  placeholder?: string
+  /** The text typed, for a field the app controls. */
+  value?: string
+  /** Called with the text as people type. */
+  onValueChange?: (value: string) => void
+}) {
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
       <InputGroup className="h-8! rounded-lg! bg-control shadow-none! *:data-[slot=input-group-addon]:pl-2!">
@@ -148,7 +164,15 @@ function CommandItem({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Item>) {
+}: React.ComponentProps<typeof CommandPrimitive.Item> & {
+  // Aperia: cmdk's own props, written out so the props table can describe them.
+  /** The text the item is searched by. It defaults to the item's own text. */
+  value?: string
+  /** Called with the item's `value` when people choose it. */
+  onSelect?: (value: string) => void
+  /** Stops people from choosing the item. */
+  disabled?: boolean
+}) {
   return (
     <CommandPrimitive.Item
       data-slot="command-item"

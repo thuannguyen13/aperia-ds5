@@ -14,18 +14,18 @@ import {
 } from "./item"
 import { Button } from "../button/button"
 
+const logo =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#0058cc"/><path d="M20 34h24M32 22v24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`
+  )
+
 const meta: Meta<typeof Item> = {
   title: "Components/Containment/Item",
   component: Item,
   tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18672-198607)",
-      },
-    },
-  },
+  // Its props get a table each on the component's page.
+  parameters: { docs: { subcomponents: { ItemMedia } } },
   args: {
     variant: "default",
     size: "default",
@@ -58,11 +58,23 @@ const meta: Meta<typeof Item> = {
 export default meta
 type Story = StoryObj<typeof Item>
 
+/** A title and a description, with an action at the end. */
 export const Default: Story = {}
 
-export const Outline: Story = { args: { variant: "outline" } }
-
-export const Muted: Story = { args: { variant: "muted" } }
+export const Variants: Story = {
+  render: () => (
+    <div className="flex w-96 flex-col gap-2">
+      {(["default", "outline", "muted"] as const).map((variant) => (
+        <Item key={variant} variant={variant}>
+          <ItemContent>
+            <ItemTitle>Statement ready</ItemTitle>
+            <ItemDescription>{variant}</ItemDescription>
+          </ItemContent>
+        </Item>
+      ))}
+    </div>
+  ),
+}
 
 export const Sizes: Story = {
   render: () => (
@@ -84,6 +96,7 @@ export const Sizes: Story = {
   ),
 }
 
+/** An icon beside the text. */
 export const WithIcon: Story = {
   render: () => (
     <Item variant="outline" className="w-96">
@@ -103,14 +116,15 @@ export const WithIcon: Story = {
   ),
 }
 
+/** A picture in place of the icon. */
 export const WithImage: Story = {
   render: () => (
     <Item variant="outline" className="w-96">
       <ItemMedia variant="image">
-        <img src="https://github.com/shadcn.png" alt="shadcn" />
+        <img src={logo} alt="" />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>shadcn</ItemTitle>
+        <ItemTitle>Northwind Payments</ItemTitle>
         <ItemDescription>Invited you to the Billing workspace.</ItemDescription>
       </ItemContent>
       <ItemActions>
@@ -120,6 +134,7 @@ export const WithImage: Story = {
   ),
 }
 
+/** The whole item is a link. */
 export const AsLink: Story = {
   render: () => (
     <Item variant="outline" asChild className="w-96">
@@ -139,6 +154,7 @@ export const AsLink: Story = {
   ),
 }
 
+/** A row over the text, and a row under it. */
 export const WithHeaderAndFooter: Story = {
   render: () => (
     <Item variant="outline" className="w-96">
@@ -158,6 +174,7 @@ export const WithHeaderAndFooter: Story = {
   ),
 }
 
+/** Items in a group, with a separator between them. */
 export const Group: Story = {
   render: () => (
     <ItemGroup className="w-96">

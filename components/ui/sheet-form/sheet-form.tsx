@@ -52,10 +52,13 @@ export function FormSheet({
   onCloseAutoFocus,
   children,
 }: {
+  /** Whether the sheet is open. */
   open: boolean
+  /** Called when the sheet opens or closes. A save that went through closes it by calling `onOpenChange(false)`. */
   onOpenChange: (open: boolean) => void
   /** "Add Contact", "Edit Prospect". */
   title: React.ReactNode
+  /** A line under the title. Left out, nothing describes the sheet. */
   description?: React.ReactNode
   /** Widens it for a long form: `data-[side=right]:sm:max-w-2xl`. 576px by default. */
   className?: string
@@ -142,8 +145,11 @@ export function SheetForm({
   beside,
   children,
 }: {
+  /** The form's `useSheetForm`. */
   form: SheetFormStatus & { dirty?: boolean }
+  /** Called when people press the save button, or Enter in a field. */
   onSubmit: () => void
+  /** Whether the save is running. The fields and the buttons wait. */
   pending: boolean
   /** The save button's label, a verb and its object: "Save Changes", "Add Contact". */
   submit: string
@@ -152,6 +158,7 @@ export function SheetForm({
    * Validation). False still disables the button, for apps that set it.
    */
   ready?: boolean
+  /** Shows the record to someone who may not change it: disabled fields, and Close with `start` in the footer. */
   readOnly?: boolean
   /**
    * Set apart at the footer's start, such as the record's Delete, as a record's sheet keeps it off its row. Its

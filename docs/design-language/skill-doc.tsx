@@ -10,6 +10,7 @@ import { Anatomy } from "./anatomy"
 import { COMPONENTS, componentTitle, skillTitle, storyId } from "./site"
 import { LiveColor } from "./live-color"
 import CONVERTED from "./converted-pages.json"
+import PATTERN_COMPONENTS from "./pattern-components.json"
 
 // The skill's markdown is the source: these pages render it as it is and never copy its text.
 // Its links point at sibling files; here they open the matching page, or the file on GitHub.
@@ -64,6 +65,11 @@ export function pageOf(path: string) {
     for (const page of group.pages)
       if (page.dir === dir)
         return storyId(componentTitle(group.title, page.name))
+  // A pattern component has no home of its own: its file's link opens the page that shows its code.
+  const pattern =
+    dir &&
+    (PATTERN_COMPONENTS as Record<string, { pattern: string }>)[dir]?.pattern
+  if (pattern) return pageOf(pattern)
   const title = titleOf(path)
   const full = title && skillTitle(path, title)
   return full ? storyId(full) : undefined
@@ -250,7 +256,7 @@ const PlainCode = ({ className, ...props }: El<"code">) => (
   />
 )
 /** Inline code: a token (`--border`, `rounded-lg`, `shadow-md`, `text-sm`, `p-4`) is a live chip; anything else stays code. */
-const Code = (props: El<"code">) => {
+export const Code = (props: El<"code">) => {
   const plain = <PlainCode {...props} />
   // A fenced block carries a language class; only inline code can be a token.
   if (props.className || typeof props.children !== "string") return plain
@@ -330,9 +336,52 @@ function Table({ children, ...props }: El<"table">) {
   const tokens = headings.indexOf("Tokens")
   const light = headings.indexOf("In Light")
   const dark = headings.indexOf("In Dark")
+  const darkCell = "dark bg-background text-muted-foreground"
+  // A table with Token and Fits columns (Foundations › Color) gets the live In Light and In Dark columns beside them.
+  const token = headings.indexOf("Token")
+  if (
+    tokens < 0 &&
+    light < 0 &&
+    dark < 0 &&
+    token >= 0 &&
+    headings.includes("Fits")
+  )
+    return (
+      <TableFrame {...props}>
+        <thead>
+          <tr>
+            {cellsOf(headRow).map((cell, c) => (
+              <TH key={c}>{cell.props.children}</TH>
+            ))}
+            <TH>In Light</TH>
+            <TH className={darkCell}>In Dark</TH>
+          </tr>
+        </thead>
+        <tbody>
+          {rowsOf(body).map((row, r) => {
+            const cells = cellsOf(row)
+            const named = tokensIn(cells[token]?.props.children)
+            return (
+              <tr key={r}>
+                {cells.map((cell, c) => (
+                  <TD key={c} className={c === token ? "min-w-32" : "min-w-32"}>
+                    {cell.props.children}
+                  </TD>
+                ))}
+                <TD className="min-w-28">
+                  <LiveColor tokens={named} />
+                </TD>
+                <TD className={cx("min-w-28", darkCell)}>
+                  <LiveColor tokens={named} />
+                </TD>
+              </tr>
+            )
+          })}
+        </tbody>
+      </TableFrame>
+    )
   if (tokens < 0 || light < 0 || dark < 0)
     return <TableFrame {...props}>{children}</TableFrame>
-  const darkCell = "dark bg-background text-muted-foreground"
   return (
     <TableFrame {...props}>
       <thead>
@@ -717,24 +766,27 @@ function Sections({
       example.props.stack
     if (ruleRows && verdicts && !wide)
       return (
-        <div
-          key={i}
-          data-rule-row
-          className="mt-8 grid gap-x-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-        >
-          <div className="min-w-0 [&_h3]:mt-0">
-            <Markdown options={OPTIONS}>{verdicts.rest}</Markdown>
+        <React.Fragment key={i}>
+          <div
+            data-rule-row
+            className="mt-8 grid gap-x-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          >
+            <div className="min-w-0 [&_h3]:mt-0">
+              <Markdown options={OPTIONS}>{verdicts.rest}</Markdown>
+            </div>
+            <div className="skip-toc min-w-0">
+              <Verdicts
+                doText={verdicts.do}
+                dontText={verdicts.dont}
+                example={paired ? example : undefined}
+                column
+                className="mt-1 mb-4 md:my-0"
+              />
+            </div>
           </div>
-          <div className="skip-toc min-w-0">
-            <Verdicts
-              doText={verdicts.do}
-              dontText={verdicts.dont}
-              example={paired ? example : undefined}
-              column
-              className="mt-1 mb-4 md:my-0"
-            />
-          </div>
-        </div>
+          {/* A live example that is not a Do and Don't pair (a whole flow) sits under the rule's row. */}
+          {example && !paired && <div className="skip-toc my-6">{shown}</div>}
+        </React.Fragment>
       )
     return (
       // The text under the title is the page's lead: larger and quieter, as a docs page opens.

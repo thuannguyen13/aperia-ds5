@@ -1,4 +1,4 @@
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 
 // The Anatomy drawing of the Filters page: advanced filters with the Filter button's popover open, in its own framed
 // story (filters-anatomy.stories.tsx) because the popover renders outside an inline drawing. Each part is marked in the
@@ -10,6 +10,35 @@ const ROW = `${POPOVER} [role=group] ~ [role=group]`
 
 export const filtersAnatomy = (
   <Anatomy
+    legend={[
+      <AnatomyPart name="Filter button">
+        An outline button in the toolbar, with a filter icon. It opens the
+        popover.
+      </AnatomyPart>,
+      <AnatomyPart name="Count" optional>
+        A badge on the Filter button with the number of filters that are on.
+      </AnatomyPart>,
+      <AnatomyPart name="Filters">The popover's title, above the rows.</AnatomyPart>,
+      <AnatomyPart name="Column">
+        The first select in a row. It names the column that the filter is on.
+      </AnatomyPart>,
+      <AnatomyPart name="Operator">
+        A select that names how the column is compared, such as is or ≥.
+      </AnatomyPart>,
+      <AnatomyPart name="Value">
+        What the column is compared to, as a field to type in or a list of
+        choices.
+      </AnatomyPart>,
+      <AnatomyPart name="Remove">
+        The × icon button that ends a row. It removes that row.
+      </AnatomyPart>,
+      <AnatomyPart name="Add Filter">
+        A button at the bottom left of the popover that adds an empty row.
+      </AnatomyPart>,
+      <AnatomyPart name="Remove All">
+        A button at the bottom right of the popover that removes every filter.
+      </AnatomyPart>,
+    ]}
     story="design-language-examples-anatomy-filters--filters"
     title="Advanced filters with the Filter popover open"
     width={820}

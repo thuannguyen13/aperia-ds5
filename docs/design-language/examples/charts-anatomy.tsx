@@ -13,13 +13,13 @@ import {
   chartAxisProps,
   type ChartConfig,
 } from "@/components/ui/chart"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { TitledCard } from "../recipes"
 
 // The Anatomy drawing of the Charts page: a bar chart of created and won opportunities in a titled card, with the
-// tooltip open on one month. The chart is the one the page's In code section builds, from the same parts (the
+// tooltip open on one month. The chart is the one the page's Composition builds, from the same parts (the
 // `@/components/ui/chart` module is what the `aperia-ds5/chart` subpath publishes). Each part is marked in the order of
-// the part list in charts.md.
+// PARTS.
 
 const MONTHS = [
   { month: "Jun", created: 15, won: 5 },
@@ -88,8 +88,34 @@ function ChartDrawing() {
   )
 }
 
+/** The chart's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Card header">
+    The top row of the card, with a title that names what the chart counts and by
+    what, and a figure with the key number as text.
+  </AnatomyPart>,
+  <AnatomyPart name="Plot">
+    The area that draws the data, as bars or lines in the chart colors in order.
+  </AnatomyPart>,
+  <AnatomyPart name="Grid" optional>
+    Dashed lines across the plot, one at each value label.
+  </AnatomyPart>,
+  <AnatomyPart name="Axes">
+    The labels along the plot, with values up the left side and periods or groups
+    along the bottom.
+  </AnatomyPart>,
+  <AnatomyPart name="Legend" optional>
+    A row under the plot that names each series beside its color.
+  </AnatomyPart>,
+  <AnatomyPart name="Tooltip">
+    A small card over the plot that opens while someone points at a bar or a
+    point.
+  </AnatomyPart>,
+]
+
 export const chartsAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: "[data-slot=card-header]", side: "left" },
       2: { selector: ".recharts-bar-rectangle path", side: ["top", "right"] },

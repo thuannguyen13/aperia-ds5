@@ -16,6 +16,8 @@ const meta: Meta<typeof Marker> = {
     variant: {
       control: "select",
       options: ["default", "separator", "border"],
+      description: "The type of marker. `separator` draws a line on each side, and `border` a line under.",
+      table: { type: { summary: '"default" | "separator" | "border"' }, defaultValue: { summary: '"default"' } },
     },
   },
 }
@@ -23,16 +25,20 @@ const meta: Meta<typeof Marker> = {
 export default meta
 type Story = StoryObj<typeof Marker>
 
+/** A line of text, such as where a conversation began. */
 export const Default: Story = {}
 
+/** A label between two lines, such as a day. */
 export const Separator: Story = {
   args: { variant: "separator", children: <MarkerContent>Today</MarkerContent> },
 }
 
+/** A label with a line under it. */
 export const Border: Story = {
   args: { variant: "border", children: <MarkerContent>Earlier messages</MarkerContent> },
 }
 
+/** An icon before the text. */
 export const WithIcon: Story = {
   render: ({ variant }) => (
     <Marker variant={variant}>
@@ -44,6 +50,7 @@ export const WithIcon: Story = {
   ),
 }
 
+/** A link inside the text. */
 export const WithLink: Story = {
   render: ({ variant }) => (
     <Marker variant={variant}>
@@ -54,6 +61,7 @@ export const WithLink: Story = {
   ),
 }
 
+/** The whole marker as a link. */
 export const AsLink: Story = {
   render: ({ variant }) => (
     <Marker variant={variant} asChild>
@@ -64,6 +72,7 @@ export const AsLink: Story = {
   ),
 }
 
+/** A day marker above the first message of that day. */
 export const InConversation: Story = {
   args: { variant: "separator" },
   render: ({ variant }) => (

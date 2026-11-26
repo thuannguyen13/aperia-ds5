@@ -1,117 +1,261 @@
 # Table
 
-A table lets people scan records and compare them across columns. See [Tables](../patterns/tables.md) for when to use a
-table, how it sits on a page, and its toolbar.
+A table shows many records in rows and columns, so people can scan and compare them. For one record's own values, see [Details](../patterns/details.md), and for a list with search, filters, and pages, use a [Data Table](data-table.md). See [Tables](../patterns/tables.md) for where a table sits on a page.
 
-## Anatomy
+## Principles
 
-A table has six parts. The footer and the caption show only sometimes.
+- Column headings sit in one row above the rows, and a divider separates each row from the next.
+- A cell with several names shows a count, and selecting the count lists the names.
+- A record with a number shows the bare number in the table, such as "659". Its page shows the full name, such as "Opportunity #659".
 
-1. **Table**. It is the grid that lines records up in rows under shared columns. It fills the width of its box and
-   scrolls sideways when it is wider.
-2. **Column headings**. They are the titles of the columns, in one row above the rows. A divider sits under them. A
-   heading sorts the table only where the list turns that on. See [Sort](../patterns/sort.md) for sorting from a
-   heading.
-3. **Row**. It is one record, shown as a line of values. A divider sits under it.
-4. **Cell**. It is one value of a record in one column, such as a name, a number, or a badge.
-5. **Footer** (optional). It is a row at the bottom of the table that holds totals, with a divider above it.
-6. **Caption** (optional). It is a line of muted text under the table that names what the table holds.
+## The app decides
 
-## How it looks and behaves
-
-Headings are left-aligned, in medium weight and Title Case. Each row is separated from the next by a divider, and the
-last row has none. The heading row takes no hover. A list's toolbar sits above the table. See
-[List Toolbar](../patterns/list-toolbar.md) and [Filters](../patterns/filters.md) for it, and [Paging](../patterns/paging.md)
-for the count and page numbers below the rows.
-
-Values in a table follow these conventions:
-
-- A missing value is an em dash (—) in the muted text color. An em dash is different from 0. See
-  [Empty States](../foundations/empty-states.md).
-- Numbers, including amounts, are right-aligned in their column and use tabular figures, so digits line up. See
-  [Money and Numbers](../foundations/money-and-numbers.md).
-- A cell with several names shows a count. Selecting the count lists the names.
-- A band in the muted fill heads a group of rows. See [Tables](../patterns/tables.md) for grouped rows.
-- A record with a number shows the bare number in the table, such as "659". Its page shows the full name, such as
-  "Opportunity #659".
-
-A row takes the muted fill at 50% when the pointer is over it. A row that opens its record is reached with **Tab**,
-has the record's name as its label, and opens with **Enter** or **Space**. A control inside a row, such as a checkbox
-or a menu, keeps its own keys and clicks, and using it does not open the row. See
-[Selecting Rows](../patterns/selecting-rows.md) for a checkbox column.
-
-A row opens its record on the record's page, or in a sheet for a small record such as an option or a note. See
-[Tables](../patterns/tables.md) for which records open where, for where their Edit and Delete sit, and for the few rows
-that show a button.
-
-Column headings are real table headings, so a screen reader reads each cell with its column.
-
-A search or filter with no match shows the empty state "No Results". See [Filters](../patterns/filters.md) for filters
-on a phone and for their chips.
-
-### Specs
-
-| Part | Value |
-|---|---|
-| Heading row | `h-10` tall, medium weight |
-| Cell padding | `p-2` |
-| Text | `text-sm` |
-| Row lines | The divider |
-| Footer | Muted at 50%, medium weight, with a divider above it |
-| Caption | `text-sm`, muted text, `mt-4` below the table |
-| Hover | Muted at 50% |
-| Selected | Muted |
-
-### States
-
-A row that opens its record has four states. A table has no disabled row. A record that cannot be opened has no
-pointer and no focus.
-
-| State | Look |
-|---|---|
-| Default | Body text on the page or card fill, with a divider under the row. |
-| Hover | The row takes the muted color at 50%. |
-| Focus, from the keyboard | The row takes the muted color at 50%, with a focus-color line just inside its edge. |
-| Selected | The row takes the muted color. |
+- Which columns the table has.
+- Whether it has a footer with totals.
+- Whether it has a caption that names it.
 
 ## Rules
 
 ### 1. Make the whole row open its record
 
-A click anywhere on a row opens its record. **Enter** and **Space** on a focused row do the same. People do not have to
-aim, and the table holds no extra buttons.
+When a table lists records that open, the row is the target, so people do not have to aim at a name. See [Tables](../patterns/tables.md) for which records open on their own page and which in a sheet.
 
 - **Do:** Open the Task record on a click anywhere on its row, with the task's name in plain text.
 - **Don't:** Put an Open or View button on each row, or a link on the name only.
 
 ### 2. Keep table rows plain
 
-Rows are separated by dividers, and only the row under the pointer takes a tint. People can follow a row across, and no
-stripe looks like it means something.
+Give rows no stripe or fill of their own. Alternate colors look as if they mean something.
 
-- **Do:** Separate rows with dividers and tint a row in the muted fill on hover.
-- **Don't:** Alternate row colors.
+- **Do:** Show a Tasks table's rows on one fill, divided by lines.
+- **Don't:** Shade every other row of a Tasks table.
 
 ### 3. Show contact details as plain text
 
-Phone numbers, emails, and websites in a table are plain text in the body color, like every other value, so the row
-still opens its record. They link only on a record's page. See [Copy](../foundations/copy.md) for how they link there.
+Show phone numbers, emails, and websites in a table as plain text, so the row still opens its record. They link only on a record's page. See [Copy](../foundations/copy.md) for how they link there.
 
 - **Do:** Show "(214) 555-0142" and "dana@northwind.com" as plain text in a Contacts table.
 - **Don't:** Make a column of contact details underlined in the Link color.
 
 ### 4. Name a control in a cell by its row and its column
 
-A switch, checkbox, or select in a cell has an accessible name made of its row and its column, such as "Sales Rep: Prospects, Delete". A screen reader otherwise hears only "Email, switch".
+Name a switch, checkbox, or select in a cell "row, column", with the group in front when rows come in groups, such as "Sales Rep, Prospects, Delete". A screen reader otherwise hears only "Email, switch".
 
 - **Do:** Give the switch in the Email cell of "Deal changed stage" the name "Deal changed stage, Email".
 - **Don't:** Leave the control with no name, or name it "Email" in every row.
 
-## In code
+## Composition
 
-- `DataTable` from `aperia-ds5/data-table` for a list with search, filters and paging; the parts (`useDataTable`,
-  `DataTableContent` and the rest) for a different layout.
-- `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` from `aperia-ds5` for a simple table.
-- A row opens its record with `<TableRow {...opensOnClick(name, open)}>`.
-- In a titled card ([Card](card.md)), put the table straight inside (no wrapper, no padding) and pad the first and last
-  cells (`pl-4`, `pr-4`) so the columns line up with the card title.
+- Build a table from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, and `TableCell`. `TableFooter` and `TableCaption` are the optional parts.
+- Use `DataTable` from `aperia-ds5/data-table` for a list with search, filters, and pages. Build from its parts for a different layout.
+- Spread `opensOnClick(name, open)` on a `TableRow` that opens a record. A row with no controls inside uses `openable` instead.
+- In a titled card, put the table straight inside. See [Card](card.md).
+
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:f11c854b0166 -->
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "aperia-ds5"
+import { money } from "aperia-ds5/format"
+```
+
+```tsx
+<Table>
+  <TableCaption>Recent invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {invoices.map((inv) => (
+      <TableRow key={inv.id}>
+        <TableCell className="font-medium">{inv.id}</TableCell>
+        <TableCell>{inv.status}</TableCell>
+        <TableCell>{inv.method}</TableCell>
+        <TableCell className="text-right tabular-nums">
+          {money(inv.amount)}
+        </TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+```
+
+## Examples
+
+The examples share this code.
+
+```tsx
+const invoices = [
+  { id: "1001", status: "Paid", method: "Card", amount: 250 },
+  { id: "1002", status: "Pending", method: "PayPal", amount: 150 },
+  { id: "1003", status: "Unpaid", method: "Bank", amount: 350 },
+  { id: "1004", status: "Paid", method: "Card", amount: 450 },
+]
+```
+
+### Default
+
+Four columns, with a caption under the table and the amounts right-aligned.
+
+```tsx
+import {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "aperia-ds5"
+import { money } from "aperia-ds5/format"
+
+export function TableDemo() {
+  return (
+    <Table>
+      <TableCaption>Recent invoices</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((inv) => (
+          <TableRow key={inv.id}>
+            <TableCell className="font-medium">{inv.id}</TableCell>
+            <TableCell>{inv.status}</TableCell>
+            <TableCell>{inv.method}</TableCell>
+            <TableCell className="text-right tabular-nums">
+              {money(inv.amount)}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+```
+
+### With Footer
+
+A footer row with a total, and a badge for each status.
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+  Badge,
+  TableFooter,
+} from "aperia-ds5"
+import { money } from "aperia-ds5/format"
+
+export function TableWithFooter() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((inv) => (
+          <TableRow key={inv.id}>
+            <TableCell className="font-medium">{inv.id}</TableCell>
+            <TableCell>
+              <Badge
+                variant={
+                  inv.status === "Paid"
+                    ? "default"
+                    : inv.status === "Pending"
+                      ? "secondary"
+                      : "destructive"
+                }
+              >
+                {inv.status}
+              </Badge>
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              {money(inv.amount)}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={2}>Total</TableCell>
+          <TableCell className="text-right tabular-nums">
+            {money(invoices.reduce((sum, inv) => sum + inv.amount, 0))}
+          </TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  )
+}
+```
+
+### Opens Record
+
+A row that opens its record when people select it, press Enter, or press Space.
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  opensOnClick,
+  TableCell,
+} from "aperia-ds5"
+import { money } from "aperia-ds5/format"
+
+export function TableOpensRecord() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((inv) => (
+          <TableRow
+            key={inv.id}
+            {...opensOnClick(inv.id, () => alert(`Open ${inv.id}`))}
+          >
+            <TableCell className="font-medium">{inv.id}</TableCell>
+            <TableCell>{inv.status}</TableCell>
+            <TableCell className="text-right tabular-nums">
+              {money(inv.amount)}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+```

@@ -9,7 +9,15 @@ import { XIcon } from "lucide-react"
 
 function Dialog({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+}: React.ComponentProps<typeof DialogPrimitive.Root> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** Whether the dialog is open, for a dialog the app opens and closes itself. */
+  open?: boolean
+  /** Whether the dialog starts open, for a dialog that keeps its own state. */
+  defaultOpen?: boolean
+  /** Called when the dialog opens or closes. */
+  onOpenChange?: (open: boolean) => void
+}) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
@@ -53,6 +61,7 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** Whether the × at the top right shows. */
   showCloseButton?: boolean
 }) {
   return (
@@ -101,6 +110,7 @@ function DialogFooter({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Adds a Close button after the footer's own buttons. */
   showCloseButton?: boolean
 }) {
   return (

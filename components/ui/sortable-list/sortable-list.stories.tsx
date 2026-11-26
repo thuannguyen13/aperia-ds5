@@ -2,8 +2,9 @@ import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { TrashIcon } from "lucide-react"
 import { moveItem, SortableList, SortableRow } from "./sortable-list"
-import { IconButton } from "../icon-button/icon-button"
+import { Button } from "../button/button"
 import { Input } from "../input/input"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip"
 import {
   Table,
   TableBody,
@@ -21,12 +22,7 @@ const meta: Meta<typeof SortableList> = {
   component: SortableList,
   tags: ["!dev"],
   parameters: {
-    docs: {
-      description: {
-        component:
-          "A vertical list whose rows people reorder by dragging or with the keyboard.",
-      },
-    },
+    docs: { usage: SortableListUsage },
   },
   argTypes: {
     ids: { control: false },
@@ -46,6 +42,28 @@ const STAGES = [
   { id: 4, name: "Proposal", deals: 7 },
   { id: 5, name: "Negotiation", deals: 3 },
 ]
+
+function SortableListUsage() {
+  const [rows, setRows] = useState(STAGES)
+  return (
+    <SortableList
+      ids={rows.map((row) => row.id)}
+      name={(id) => rows.find((row) => row.id === id)?.name ?? "Row"}
+      onMove={(from, to) => setRows((was) => moveItem(was, from, to))}
+    >
+      {rows.map((stage) => (
+        <SortableRow key={stage.id} id={stage.id}>
+          {(row, handle) => (
+            <div {...row} className="flex items-center gap-2">
+              {handle(`Reorder ${stage.name}`)}
+              {stage.name}
+            </div>
+          )}
+        </SortableRow>
+      ))}
+    </SortableList>
+  )
+}
 
 /** A pipeline's stages in a table, reordered in place. */
 export const InATable: Story = {
@@ -99,7 +117,7 @@ const START: Item[] = [
   "Schedule the training call",
 ].map((title) => ({ key: draftKey("item"), title }))
 
-/** A task template's items on a form: each row edits in place, and new rows keep their key as they move. */
+/** A task template's items on a form. Each row edits in place. */
 export const OnAForm: Story = {
   render: function Render() {
     const [items, setItems] = useState(START)
@@ -139,16 +157,23 @@ export const OnAForm: Story = {
                       )
                     }
                   />
-                  <IconButton
-                    label={`Remove item ${index + 1}`}
-                    onClick={() =>
-                      setItems((was) =>
-                        was.filter((each) => each.key !== item.key)
-                      )
-                    }
-                  >
-                    <TrashIcon />
-                  </IconButton>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Remove item ${index + 1}`}
+                        onClick={() =>
+                          setItems((was) =>
+                            was.filter((each) => each.key !== item.key)
+                          )
+                        }
+                      >
+                        <TrashIcon />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Remove item {index + 1}</TooltipContent>
+                  </Tooltip>
                 </div>
               )}
             </SortableRow>

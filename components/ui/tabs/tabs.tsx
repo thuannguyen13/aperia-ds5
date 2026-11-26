@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
@@ -10,7 +10,17 @@ function Tabs({
   className,
   orientation = "horizontal",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Root>) {
+}: React.ComponentProps<typeof TabsPrimitive.Root> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** The `value` of the tab that is selected, for tabs the app controls. */
+  value?: string
+  /** The `value` of the tab that starts selected, for tabs that keep their own state. */
+  defaultValue?: string
+  /** Called with the `value` of the tab people select. */
+  onValueChange?: (value: string) => void
+  /** Whether the tabs run in a row or in a column. */
+  orientation?: "horizontal" | "vertical"
+}) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
@@ -43,8 +53,11 @@ function TabsList({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.List> &
-  VariantProps<typeof tabsListVariants>) {
+}: React.ComponentProps<typeof TabsPrimitive.List> & {
+  // Aperia: written out so the props table can describe it.
+  /** `"line"` marks the selected tab with an underline in place of a fill. */
+  variant?: "default" | "line"
+}) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
@@ -58,7 +71,13 @@ function TabsList({
 function TabsTrigger({
   className,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+}: React.ComponentProps<typeof TabsPrimitive.Trigger> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** Names the tab, and its `TabsContent` has the same `value`. */
+  value: string
+  /** Stops people from selecting the tab. */
+  disabled?: boolean
+}) {
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"

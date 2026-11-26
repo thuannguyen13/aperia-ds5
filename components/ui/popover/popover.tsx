@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils"
 
 function Popover({
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Root>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Root> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** Whether the popover is open, for one the app opens and closes itself. */
+  open?: boolean
+  /** Whether it starts open, for one that keeps its own state. */
+  defaultOpen?: boolean
+  /** Called when it opens or closes. */
+  onOpenChange?: (open: boolean) => void
+}) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
@@ -22,7 +30,15 @@ function PopoverContent({
   align = "center",
   sideOffset = 4,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** The side of the trigger the popover opens on. */
+  side?: "top" | "right" | "bottom" | "left"
+  /** How the popover lines up with the trigger along that side. */
+  align?: "start" | "center" | "end"
+  /** The space between the trigger and the popover, in pixels. */
+  sideOffset?: number
+}) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content

@@ -5,7 +5,11 @@
 import type { ReactNode } from "react"
 import { dayOf, dayRangeLabel, formatDate, money } from "@/lib/format"
 
-/** What a field holds, which sets its operators and the control its value is picked with. */
+/**
+ * What a field holds, which sets its operators and the control its value is picked with. Text: contains, does not
+ * contain, is, starts with, ends with. Number and money: =, ≠, >, ≥, <, ≤. Enum: is, is not. Day: is, is before, is
+ * after, is between. Boolean: is.
+ */
 export type FilterType =
   | "text"
   | "number"

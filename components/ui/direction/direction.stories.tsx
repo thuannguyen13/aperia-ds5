@@ -13,6 +13,8 @@ const meta: Meta<typeof DirectionProvider> = {
     dir: {
       control: "select",
       options: ["ltr", "rtl"],
+      description: "Whether content runs left to right or right to left.",
+      table: { type: { summary: '"ltr" | "rtl"' } },
     },
   },
   render: ({ dir }) => (
@@ -29,6 +31,8 @@ const meta: Meta<typeof DirectionProvider> = {
 export default meta
 type Story = StoryObj<typeof DirectionProvider>
 
+/** A slider that runs left to right. */
 export const Default: Story = {}
 
+/** The same slider, right to left. */
 export const RightToLeft: Story = { args: { dir: "rtl" } }

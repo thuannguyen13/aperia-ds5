@@ -1,12 +1,11 @@
 import { PlusIcon } from "lucide-react"
 import { Button, CardContent } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { StatTile, TitledCard } from "../recipes"
 import { TaskTable } from "./shared"
 
 // The Anatomy drawing of the Cards and Tiles page: the top of a record's page, a row of tiles with a main column of
-// cards under it and a side column beside. The part list lives in the page's Markdown; each part is marked in the
-// order of that list.
+// cards under it and a side column beside, with its legend. Each part is marked in the order of PARTS.
 
 const CONTACTS = ["Dana Whitfield", "Marcus Lee", "Priya Raman"]
 
@@ -47,8 +46,38 @@ function CardsAndTiles() {
 
 const FIRST = "[data-tiles] > div:first-child"
 
+/** The page's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Tile">A box that shows one number.</AnatomyPart>,
+  <AnatomyPart name="Label">
+    Small muted text above the number that says what it counts, such as
+    "Overdue Tasks".
+  </AnatomyPart>,
+  <AnatomyPart name="Number">The tile's figure.</AnatomyPart>,
+  <AnatomyPart name="Hint" optional>
+    A line of muted text under the number that says what it means, such as "Up
+    8% on last quarter".
+  </AnatomyPart>,
+  <AnatomyPart name="Card">
+    A box that groups related content under a title, such as Tasks.
+  </AnatomyPart>,
+  <AnatomyPart name="Card header">
+    The row at the top of a card, with its title, and optionally a count and an
+    action such as Add.
+  </AnatomyPart>,
+  <AnatomyPart name="Card content">
+    What the card holds under its header, such as a table, a list, fields, or a
+    chart.
+  </AnatomyPart>,
+  <AnatomyPart name="Side column" optional>
+    A narrow column of cards beside the main column, with related records and
+    people.
+  </AnatomyPart>,
+]
+
 export const cardsAndTilesAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: FIRST, side: "top" },
       2: { selector: `${FIRST} > span:nth-child(1)`, side: "left" },

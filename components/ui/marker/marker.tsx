@@ -24,6 +24,7 @@ function Marker({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof markerVariants> & {
+    /** Draws the child, such as a link, as the marker. */
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "div"

@@ -47,6 +47,7 @@ function Bubble({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
+    /** Which side the bubble sits on. Inside a `Message`, the message sets it. */
     align?: "start" | "end"
   }) {
   return (
@@ -65,6 +66,7 @@ function BubbleContent({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Draws the child, such as a button, as the bubble's content. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "div"
@@ -107,7 +109,9 @@ function BubbleReactions({
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Which end of the bubble the reactions sit at. */
   align?: "start" | "end"
+  /** Whether the reactions sit above or below the bubble. */
   side?: "top" | "bottom"
 }) {
   return (

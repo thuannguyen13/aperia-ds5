@@ -228,8 +228,20 @@ function packagePathOf(name, file) {
 // ---------------------------------------------------------------------------------------------------------------------
 // The site map's lead for a component, so the description has one home.
 
+/**
+ * The pattern components, which have no card in the Components index: each one's name and the page that holds its
+ * guidance (`docs/design-language/pattern-components.json`).
+ */
+const PATTERN_COMPONENTS = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, "docs/design-language/pattern-components.json"),
+    "utf8"
+  )
+)
+
 /** A component's site map entry (`name`, `lead`, `pattern`), read from site.ts's text. */
 function siteEntry(dir) {
+  if (PATTERN_COMPONENTS[dir]) return PATTERN_COMPONENTS[dir]
   const site = parseFile(path.join(ROOT, "docs/design-language/site.ts"))
   let entry
   const visit = (node) => {
@@ -280,8 +292,22 @@ const oneLine = (text) => text?.replace(/\s+/g, " ").trim() || undefined
 
 function typeText(tsType) {
   if (!tsType) return undefined
-  return oneLine(tsType.raw ?? tsType.name)
-    ?.replace(/\(\s+/g, "(")
+  // Members of an object type are separated by line breaks in the source, so each break becomes a ";" before the
+  // whitespace is collapsed.
+  const lines = (tsType.raw ?? tsType.name)
+    ?.replace(/\/\*\*.*?\*\//gs, "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+  let text = ""
+  lines?.forEach((line, at) => {
+    const keepsGoing =
+      /[{(\[,;|&<:]$|=>$/.test(lines[at - 1] ?? "") || /^[})\]|&>.:?]/.test(line)
+    text += `${at === 0 ? "" : keepsGoing ? " " : "; "}${line}`
+  })
+  return oneLine(text)
+    ?.replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
     .replace(/\s+\)/g, ")")
 }
 

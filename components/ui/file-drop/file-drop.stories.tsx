@@ -8,13 +8,6 @@ const meta: Meta<typeof FileDrop> = {
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
   component: FileDrop,
   tags: ["!dev"],
-  parameters: {
-    docs: {
-      description: {
-        component: "A zone where people drop files or click to choose them.",
-      },
-    },
-  },
   args: {
     id: "import-file",
     label: "File to import",
@@ -52,6 +45,7 @@ export const Default: Story = {
   },
 }
 
+/** A zone that takes several files at once. */
 export const Multiple: Story = {
   args: {
     id: "merchant-statements",
@@ -67,7 +61,7 @@ export const Multiple: Story = {
   ),
 }
 
-/** While the file is read, the zone waits; the hint says what it's doing. */
+/** While the file is read, the zone waits, and the hint says what is happening. */
 export const Reading: Story = {
   args: {
     disabled: true,
@@ -80,6 +74,7 @@ export const Reading: Story = {
   ),
 }
 
+/** A zone that waits on another choice gives its reason in place of the hint. */
 export const DisabledWithReason: Story = {
   args: {
     disabled: true,

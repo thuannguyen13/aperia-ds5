@@ -12,6 +12,7 @@ import {
 } from "@storybook/addon-docs/blocks"
 import { COMPONENTS, componentTitle } from "./site"
 import {
+  Code,
   DocTable,
   DocTD,
   DocTH,
@@ -110,6 +111,18 @@ type PropRow = {
   description?: string
 }
 
+/** Text whose `backticked` parts are drawn as inline code, as the Markdown pages draw them. */
+function Inline({ text }: { text?: string }) {
+  if (!text) return null
+  return (
+    <>
+      {text
+        .split(/`([^`]+)`/)
+        .map((part, at) => (at % 2 ? <Code key={at}>{part}</Code> : part))}
+    </>
+  )
+}
+
 /** One component's props, from the rows the Markdown prints, so both show the same types and words. */
 function PropsTable({ rows }: { rows: PropRow[] }) {
   const code = "font-mono text-[0.8125rem] text-foreground"
@@ -137,7 +150,9 @@ function PropsTable({ rows }: { rows: PropRow[] }) {
             </DocTD>
             <DocTD className={code}>{row.type}</DocTD>
             <DocTD className={code}>{row.default ?? "–"}</DocTD>
-            <DocTD>{row.description}</DocTD>
+            <DocTD>
+              <Inline text={row.description} />
+            </DocTD>
           </tr>
         ))}
       </tbody>
@@ -195,7 +210,7 @@ function DeveloperPage({
         <>
           {first.caption && (
             <p className="my-3 text-base leading-6.5 text-foreground/80">
-              {first.caption}
+              <Inline text={first.caption} />
             </p>
           )}
           <Canvas
@@ -224,7 +239,7 @@ function DeveloperPage({
             <HSub>{example.name}</HSub>
             {example.caption && (
               <p className="my-3 text-base leading-6.5 text-foreground/80">
-                {example.caption}
+                <Inline text={example.caption} />
               </p>
             )}
             <Canvas

@@ -125,20 +125,6 @@ export const ConfirmationError: Story = {
   ),
 }
 
-/** The failure as a toast after the confirmation closed, the page behind it as if nothing happened. */
-export const ClosedWithToast: Story = {
-  render: () => (
-    <div className="relative h-svh bg-background">
-      <div
-        role="status"
-        className="absolute top-4 right-4 w-72 rounded-lg bg-popover px-4 py-3 text-sm text-popover-foreground shadow-lg ring-[0.5px] ring-border"
-      >
-        Project failed to delete.
-      </div>
-    </div>
-  ),
-}
-
 export const AreYouSure: Story = {
   render: () => (
     <>

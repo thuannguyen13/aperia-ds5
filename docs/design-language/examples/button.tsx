@@ -1,13 +1,11 @@
 import {
-  MoreHorizontalIcon,
   PencilIcon,
   PlusIcon,
   Trash2Icon,
-  XIcon,
 } from "lucide-react"
 import { Badge, Button } from "aperia-ds5"
 import { DoDont, Example } from "../blocks"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { StateTable, forceState } from "../states"
 import { IconButton } from "./shared"
 
@@ -21,86 +19,36 @@ const TYPES = [
   ["secondary", "Secondary", "Proposal"],
 ] as const
 
+/** The button's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Container">
+    The filled shape that people press.
+  </AnatomyPart>,
+  <AnatomyPart name="Label">
+    The text that names the action. An icon button has none.
+  </AnatomyPart>,
+  <AnatomyPart name="Icon" optional>
+    A symbol before the label, such as a plus.
+  </AnatomyPart>,
+]
+
 export const buttonExamples = {
-  Primary: (
-    <Example caption="Two Primary buttons, the second with an icon.">
-      <Button>Add Contact</Button>
-      <Button>
-        <PlusIcon />
-        Add Task
-      </Button>
-    </Example>
-  ),
-  Outline: (
-    <Example caption="Outline buttons for Cancel, Edit with an icon, and Export.">
-      <Button variant="outline">Cancel</Button>
-      <Button variant="outline">
-        <PencilIcon />
-        Edit
-      </Button>
-      <Button variant="outline">Export</Button>
-    </Example>
-  ),
-  Ghost: (
-    <Example caption="Ghost icon buttons for Edit and Close, and a Ghost button with text.">
-      <IconButton label="Edit Task">
-        <PencilIcon />
-      </IconButton>
-      <IconButton label="Close">
-        <XIcon />
-      </IconButton>
-      <Button variant="ghost">Clear</Button>
-    </Example>
-  ),
-  Destructive: (
-    <Example caption="Destructive buttons for Delete, with an icon, and Remove.">
-      <Button variant="destructive">
-        <Trash2Icon />
-        Delete
-      </Button>
-      <Button variant="destructive">Remove</Button>
-    </Example>
-  ),
-  Link: (
-    <Example caption="A Link button for View All.">
-      <Button variant="link">View All</Button>
-    </Example>
-  ),
-  Secondary: (
-    <Example caption="Two filter chips, each a small, round Secondary button that clears its filter.">
-      <Button variant="secondary" size="sm" className="rounded-full">
-        Proposal
-        <XIcon data-icon="inline-end" />
-      </Button>
-      <Button variant="secondary" size="sm" className="rounded-full">
-        This Month
-        <XIcon data-icon="inline-end" />
-      </Button>
-    </Example>
-  ),
-  Sizes: (
-    <Example caption="The four sizes, smallest first.">
+  "Choosing a size": (
+    <Example caption="The text sizes, smallest first, then the icon sizes the table names.">
       <Button size="xs">Extra Small</Button>
       <Button size="sm">Small</Button>
       <Button>Default</Button>
       <Button size="lg">Large</Button>
-    </Example>
-  ),
-  "Icon button": (
-    <Example caption="Hover or focus a button to see its tooltip.">
-      <IconButton label="Edit Task">
+      <IconButton label="Add Task" variant="outline" size="icon">
+        <PlusIcon />
+      </IconButton>
+      <IconButton label="Edit Task" size="icon-sm">
         <PencilIcon />
-      </IconButton>
-      <IconButton label="Delete Task">
-        <Trash2Icon />
-      </IconButton>
-      <IconButton label="More Actions">
-        <MoreHorizontalIcon />
       </IconButton>
     </Example>
   ),
   Anatomy: (
-    <Anatomy zoom={2}>
+    <Anatomy zoom={2} legend={PARTS}>
       <Button data-anatomy="1" data-anatomy-side="bottom">
         <PlusIcon data-anatomy="3" data-icon="inline-start" />
         <span data-anatomy="2">Add Task</span>
@@ -163,40 +111,6 @@ export const buttonExamples = {
         </>
       }
       badNote="Secondary beside the main action"
-    />
-  ),
-  "Show at most three record actions as buttons": (
-    <DoDont
-      stack
-      good={
-        <>
-          <Button variant="outline">
-            <PencilIcon />
-            Edit
-          </Button>
-          <Button variant="outline">Send Email</Button>
-          <IconButton label="More actions" variant="outline" size="icon">
-            <MoreHorizontalIcon />
-          </IconButton>
-        </>
-      }
-      goodNote="Edit and one more, then More actions"
-      bad={
-        <>
-          <Button variant="outline">
-            <PencilIcon />
-            Edit
-          </Button>
-          <Button variant="outline">Send Email</Button>
-          <Button variant="outline">Convert</Button>
-          <Button variant="destructive">Close as Lost</Button>
-          <Button variant="destructive">
-            <Trash2Icon />
-            Delete
-          </Button>
-        </>
-      }
-      badNote="five record actions across the header"
     />
   ),
   "Say why a button is disabled": (

@@ -26,13 +26,17 @@ export function FileDrop({
   id: string
   /** What the input is for, read out by a screen reader. */
   label: string
+  /** The types the file dialog offers, as the input's `accept`, such as `.csv,.xlsx`. */
   accept?: string
+  /** Whether several files can be picked at once. Left off, only the first is taken. */
   multiple?: boolean
+  /** Whether the zone takes no file. Give a `reason` to say why. */
   disabled?: boolean
   /** Why the zone takes no file while it is disabled, in place of the hint. */
   reason?: string | null
   /** What may be picked, such as its types and size, under the zone. */
   hint?: React.ReactNode
+  /** Gets the picked or dropped files, one file when `multiple` is off. */
   onFiles: (files: File[]) => void
   className?: string
 }) {

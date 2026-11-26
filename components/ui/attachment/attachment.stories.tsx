@@ -23,6 +23,11 @@ const meta: Meta<typeof Attachment> = {
   title: "Components/Files and Media/Attachment",
   component: Attachment,
   tags: ["autodocs"],
+  parameters: {
+    docs: {
+      subcomponents: { AttachmentMedia, AttachmentTrigger },
+    },
+  },
   args: {
     state: "done",
     size: "default",
@@ -32,14 +37,31 @@ const meta: Meta<typeof Attachment> = {
     state: {
       control: "select",
       options: ["idle", "uploading", "processing", "error", "done"],
+      description: "Where the file is in its upload.",
+      table: {
+        type: {
+          summary: '"idle" | "uploading" | "processing" | "error" | "done"',
+        },
+        defaultValue: { summary: '"done"' },
+      },
     },
     size: {
       control: "select",
       options: ["default", "sm", "xs"],
+      description: "How big the attachment is.",
+      table: {
+        type: { summary: '"default" | "sm" | "xs"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
     orientation: {
       control: "select",
       options: ["horizontal", "vertical"],
+      description: "Whether the picture sits beside the name or above it.",
+      table: {
+        type: { summary: '"horizontal" | "vertical"' },
+        defaultValue: { summary: '"horizontal"' },
+      },
     },
   },
 }
@@ -47,6 +69,7 @@ const meta: Meta<typeof Attachment> = {
 export default meta
 type Story = StoryObj<typeof Attachment>
 
+/** A file with its icon, name, and type, and a button to remove it. */
 export const Default: Story = {
   render: ({ state, size, orientation }) => (
     <Attachment state={state} size={size} orientation={orientation}>
@@ -66,6 +89,7 @@ export const Default: Story = {
   ),
 }
 
+/** The five stages of an upload. */
 export const States: Story = {
   render: ({ size, orientation }) => (
     <div className="flex flex-col gap-3">
@@ -123,6 +147,7 @@ export const States: Story = {
   ),
 }
 
+/** Three sizes, largest first. */
 export const Sizes: Story = {
   render: ({ state }) => (
     <div className="flex flex-col gap-3">
@@ -141,6 +166,7 @@ export const Sizes: Story = {
   ),
 }
 
+/** The icon above the name, for a row of attachments. */
 export const Vertical: Story = {
   args: { orientation: "vertical" },
   render: ({ state, size, orientation }) => (
@@ -161,6 +187,7 @@ export const Vertical: Story = {
   ),
 }
 
+/** An image file shows a thumbnail in place of the icon. */
 export const WithImage: Story = {
   render: ({ state, size, orientation }) => (
     <Attachment state={state} size={size} orientation={orientation}>
@@ -178,6 +205,7 @@ export const WithImage: Story = {
   ),
 }
 
+/** An attachment that opens the file when people select it. */
 export const Clickable: Story = {
   render: ({ state, size, orientation }) => (
     <Attachment state={state} size={size} orientation={orientation}>
@@ -198,6 +226,7 @@ export const Clickable: Story = {
   ),
 }
 
+/** Attachments in one row that scrolls sideways. */
 export const Group: Story = {
   render: ({ size, orientation }) => (
     <AttachmentGroup className="max-w-md">

@@ -1,76 +1,46 @@
 # Global Search
 
-Global search lets people find a record of any kind from one field that opens with ⌘K.
+Global search finds a record of any kind from one dialog that opens with ⌘K. To narrow a single list, use the search in its [List Toolbar](list-toolbar.md).
 
-## Anatomy
+## Principles
 
-Global search has four parts, all inside one dialog. The key hint is hidden on a phone.
+- Global search opens as a dialog over the page, so people stay where they are.
+- The dialog has a search field at the top and the results below, grouped under a heading for each kind of record.
+- Only the kinds with matches show, in an order the app sets.
+- Opening a result closes the dialog, and on a phone it closes the sidebar too. Closing the dialog clears what was typed.
+- On a phone, the dialog fills the screen.
 
-1. **Search field**. It is a text field at the top of the dialog. A search icon sits at its start, and its placeholder
-   names what it searches, such as "Search prospects, contacts, and opportunities".
-2. **Kind heading**. It is a small muted title above each group of results, such as "Prospects", and names the kind of
-   record the group holds.
-3. **Result**. It is one row for one record. It holds the record's picture, its name with the matching part in bold,
-   and a line of detail in muted text.
-4. **Key hint** (optional). It is a line at the foot of the dialog. It reads ↑ ↓ Move, ↵ Open, ⌘↵ Open in New Tab, and
-   Esc Close.
+## The app decides
 
-## When to use
-
-Use global search to find a record of any kind, from any page. To narrow one list, use the search in that list's
-toolbar instead. See [List Toolbar](list-toolbar.md) for the list search.
-
-## How it looks and behaves
-
-Global search opens as the search dialog over the dimmed page, up to `max-w-xl` wide. See
-[Dialog](../components/dialog.md) for the four kinds of dialog and [Motion](../foundations/motion.md) for how it opens and
-closes.
-
-A divider separates the key hint from the results.
-
-Results are grouped by kind of record, in a fixed order that the app sets. Only kinds with matches show. A result
-highlights like a menu item when the pointer or the arrow keys reach it.
-
-The search runs after a short pause in typing. The list grows at once. It shrinks only after its height has held for
-about 0.3 seconds.
-
-When nothing matches, the dialog shows "No Results" with a search icon, once typing has paused for about 0.4 seconds. See
-[Empty States](../foundations/empty-states.md) for the empty state.
-
-Opening a result closes the dialog. On a phone, it also closes the sidebar. Closing the dialog clears what was typed.
-
-On a phone, global search fills the screen and hides the key hint. See
-[Screen Sizes](../foundations/screen-sizes.md) for every part on a phone.
+- Which kinds of record the search covers, and in what order.
+- Which detail line each kind shows.
+- Whether Search sits in the sidebar or in the top bar.
+- Whether the dialog has a key hint at its foot.
 
 ## Rules
 
 ### 1. Open global search from one place
 
-Global search is one dialog that Search in the shell and ⌘K both open, from any page, so people never leave what they
-are doing. Search sits in the sidebar, or in the top bar when the app has one. See [App Shell](../foundations/app-shell.md) for both.
+Search in the sidebar or the top bar, and ⌘K, open one dialog from any page. People lose their place when search is a page of its own. See [App Shell](../foundations/app-shell.md) for where Search sits.
 
-- **Don't:** Give global search a page of its own, or a second dialog for the same search.
+- **Don't:** Add a Search page, or a second dialog for the same search inside a list.
 
 ### 2. Show each result with its picture
 
-Each result shows the record's picture, its name with the match in bold, and a line of detail, so people tell similar
-records apart.
+A result shows the record's picture, its name with the match in bold, and a line of detail. People tell similar records apart.
 
 - **Do:** Put the stage and owner in a prospect's detail line, such as "Proposal · Dana Whitfield".
 - **Don't:** Show a plain list of names with no picture or detail.
 
 ### 3. Keep the results steady while typing
 
-While new results load, the last results stay on screen at reduced opacity, so the list holds still while people type.
+While new results load, keep the last results on screen at reduced opacity. The list grows at once and shrinks only after its height has held for 0.3 seconds. Show "No Results" only after typing has paused for 0.4 seconds.
 
 - **Don't:** Empty the list, or show "No Results", at every key.
 
-## In code
+## Composition
 
-- `SidebarSearch` (`onOpen`, `label`), first in the sidebar's menu in a `SidebarMenuItem`, opens the app's dialog on a click and on ⌘K
-  (Ctrl K off a Mac). `TopBarSearch` does the same from the top bar. Use one or the other.
-- Build the dialog from `CommandDialog` (`className="sm:max-w-xl"`) and `Command` with `shouldFilter={false}`, since the server already matched:
-  one `CommandGroup` per kind, each `CommandItem` with the app's `Avatar` adapter, the name with the match
-  `font-semibold`, and a muted detail line. Use `NoResults` for nothing found. Do not filter the server's results again
-  in the browser.
-- Render new results in a React transition and memoize rows, so a frame never blocks; aim for 60fps.
+- `SidebarSearch` goes first in the sidebar's menu, in a [`SidebarMenuItem`](../components/sidebar.md). In an app with a top bar, `TopBarSearch` takes its place in the [`TopBar`](../components/top-bar.md). Use one, never both. Each opens the app's dialog on a click and on ⌘K.
+- Build the dialog from a [`CommandDialog`](../components/command.md) holding a `Command` with `shouldFilter={false}`, because the server has already matched. Filtering again in the browser hides valid results. See [Motion](../foundations/motion.md) for rendering a list that changes while people type.
+- Each kind is a `CommandGroup`, and each result is a `CommandItem` with the record's [`Avatar`](../components/avatar.md) and the name marked with `matchRange`.
+- When nothing matches, render `NoResults`. See [Empty States](../foundations/empty-states.md).

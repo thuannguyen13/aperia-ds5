@@ -10,6 +10,8 @@ function Switch({
   size = "default",
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root> & {
+  // Aperia: written out so the props table can describe it.
+  /** The switch's size. */
   size?: "sm" | "default"
 }) {
   return (

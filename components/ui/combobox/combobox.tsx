@@ -75,7 +75,12 @@ function ComboboxInput({
   onBlur,
   ...props
 }: ComboboxPrimitive.Input.Props & {
+  // Aperia: written out so the props table can describe them.
+  /** Stops people from using the field. */
+  disabled?: boolean
+  /** Shows the chevron button that opens the list. */
   showTrigger?: boolean
+  /** Shows a clear button while an option is picked. */
   showClear?: boolean
 }) {
   // Aperia: the picked name is selected as the field takes focus, so typing replaces it rather than adding to it. Set
@@ -307,6 +312,8 @@ function ComboboxChip({
   showRemove = true,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
+  // Aperia: written out so the props table can describe it.
+  /** Shows the remove button. Leave it off for a chip people cannot remove, and give its reason in a `ReasonTooltip`. */
   showRemove?: boolean
 }) {
   return (

@@ -95,8 +95,11 @@ function TopBarSearch({
   label = "Search",
   className,
 }: {
+  /** Opens the app's search dialog. It runs on a click and on ⌘K. */
   onOpen: () => void
+  /** The button's text. */
   label?: string
+  /** Merged into the button's own classes. */
   className?: string
 }) {
   const shortcut = useSearchShortcut(onOpen)

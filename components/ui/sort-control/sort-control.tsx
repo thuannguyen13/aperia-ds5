@@ -20,7 +20,7 @@ const UNSORTED_VALUE = "default"
 /**
  * The one Sort a list has: one button that opens a panel with what to sort by and which way. It sits at the right end
  * of the list's toolbar (`ListToolbar`'s `sort`), or alone in a card's header for a list inside a card. Column headings
- * don't sort.
+ * sort only when the table turns heading sort on.
  *
  * The button reads "Sort" in the list's own order, and "Sort: <field>" with an arrow for the direction once sorted. In
  * the panel, "Default order" comes first, then each field; picking a field starts in that field's own direction
@@ -35,8 +35,9 @@ export function SortControl({
   iconOnly = false,
   className,
 }: {
-  /** What the list can sort by. A `SortField` works here as it is, its `read` unused. */
+  /** What the list can sort by. `starts` is the direction picking a field begins with, `desc` for an amount or a date. */
   fields: readonly SortOption[]
+  /** The field sorted by, empty for the list's own order, and which way. */
   value: SortState
   onChange: (value: SortState) => void
   /** `sm` in a card's header, to match the card's small Add button. */

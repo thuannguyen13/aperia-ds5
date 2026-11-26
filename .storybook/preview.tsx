@@ -172,7 +172,6 @@ const preview: Preview = {
             [
               "Buttons and Actions",
               "Forms in Sheets",
-              "Pickers",
               "Confirmations and Delete",
               "Files and Images",
             ],

@@ -15,9 +15,13 @@ type CarouselOptions = UseCarouselParameters[0]
 type CarouselPlugin = UseCarouselParameters[1]
 
 type CarouselProps = {
+  /** Embla's options, such as `{ align: "start", loop: true }`. */
   opts?: CarouselOptions
+  /** Embla's plugins, such as autoplay. */
   plugins?: CarouselPlugin
+  /** Whether the items move sideways or up and down. */
   orientation?: "horizontal" | "vertical"
+  /** Called with Embla's API, to read or set the position from outside. */
   setApi?: (api: CarouselApi) => void
 }
 

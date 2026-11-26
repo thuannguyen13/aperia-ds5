@@ -12,6 +12,13 @@ const meta: Meta<typeof Separator> = {
     orientation: {
       control: "select",
       options: ["horizontal", "vertical"],
+      description: "Whether the line runs across or down.",
+      table: { type: { summary: '"horizontal" | "vertical"' }, defaultValue: { summary: '"horizontal"' } },
+    },
+    decorative: {
+      control: "boolean",
+      description: "Whether screen readers skip the line. Set `false` when it divides content that people read as separate.",
+      table: { type: { summary: "boolean" }, defaultValue: { summary: "true" } },
     },
   },
 }
@@ -19,6 +26,7 @@ const meta: Meta<typeof Separator> = {
 export default meta
 type Story = StoryObj<typeof Separator>
 
+/** A line between two blocks of text. */
 export const Horizontal: Story = {
   render: () => (
     <div className="w-64">
@@ -29,6 +37,7 @@ export const Horizontal: Story = {
   ),
 }
 
+/** A line between items in a row. */
 export const Vertical: Story = {
   render: () => (
     <div className="flex h-8 items-center gap-3">
@@ -41,6 +50,7 @@ export const Vertical: Story = {
   ),
 }
 
+/** A line between two groups of a list. */
 export const InNav: Story = {
   render: () => (
     <div className="w-64 flex flex-col gap-1">

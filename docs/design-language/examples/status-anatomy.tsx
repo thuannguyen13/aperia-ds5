@@ -8,14 +8,13 @@ import {
   TableRow,
   opensOnClick,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { StatusDot } from "../recipes"
 import { AppStatusColors, STATES } from "./app-status"
 
 // The Anatomy drawing of the Status pattern page: a table of prospects with a Stage column (plain badges), a Status
 // column (colored badges in the app's status pairs, stood in for by brand.example.css), and an Import column (a dot
-// and a word). The part list lives in the page's Markdown; each part is marked in its last row, in the order of that
-// list.
+// and a word), with its legend. Each part is marked in its last row, in the order of PARTS.
 
 const ROWS = [
   {
@@ -80,8 +79,24 @@ function StatusDrawing() {
   )
 }
 
+/** The status's parts, numbered like the drawing's markers. A state shows as one of them. */
+const PARTS = [
+  <AnatomyPart name="Plain badge" optional>
+    A pill with the state's word, for a state with no color of its own.
+  </AnatomyPart>,
+  <AnatomyPart name="Colored badge" optional>
+    A pill with the state's word in one of the app's status pairs, for a state
+    that people must notice.
+  </AnatomyPart>,
+  <AnatomyPart name="Dot and word" optional>
+    A small dot in the state's color, then the word, for a condition inside a
+    line of text or a dense cell.
+  </AnatomyPart>,
+]
+
 export const statusAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: {
         selector: "tbody tr:last-child [data-variant=outline]",

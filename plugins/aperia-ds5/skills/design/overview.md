@@ -39,7 +39,7 @@ A page has a section only when it has something to say there.
 | Rules | The mistakes to avoid. Each rule has a number, a statement with its reason, and often a Do and a Don't. |
 | In code | Notes for developers and coding agents, which other readers can skip |
 
-A rule is cited by its page and its number, such as Sort 2. A rule's number never changes, and a removed rule's number
+A rule is cited by its page and its number, such as Sort 3. A rule's number never changes, and a removed rule's number
 is not used again.
 
 Some pages have newer sections after the lead, which are Principles, The app decides, Choosing a …, Rules, and

@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils"
 function TooltipProvider({
   delayDuration = 0,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+}: React.ComponentProps<typeof TooltipPrimitive.Provider> & {
+  // Aperia: written out so the props table can describe it.
+  /** How long people point at a trigger before its tooltip opens, in milliseconds. */
+  delayDuration?: number
+}) {
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"

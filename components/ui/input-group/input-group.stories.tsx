@@ -1,44 +1,57 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Search, Mail } from "lucide-react"
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupButton, InputGroupTextarea } from "./input-group"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "./input-group"
 
 const meta: Meta<typeof InputGroup> = {
   title: "Components/Text Inputs/Input Group",
   component: InputGroup,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { InputGroupAddon } } },
 }
 
 export default meta
 type Story = StoryObj<typeof InputGroup>
 
+/** An icon before the text. */
 export const WithLeadingIcon: Story = {
   render: () => (
     <InputGroup className="w-64">
       <InputGroupAddon align="inline-start">
-        <InputGroupText><Search /></InputGroupText>
+        <InputGroupText>
+          <Search />
+        </InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput placeholder="Search..." />
+      <InputGroupInput aria-label="Search" placeholder="Search..." />
     </InputGroup>
   ),
 }
 
+/** Fixed text before the input. */
 export const WithLeadingText: Story = {
   render: () => (
     <InputGroup className="w-64">
       <InputGroupAddon align="inline-start">
         <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput placeholder="example.com" />
+      <InputGroupInput aria-label="Website" placeholder="example.com" />
     </InputGroup>
   ),
 }
 
+/** A button after the input. */
 export const WithTrailingButton: Story = {
   render: () => (
     <InputGroup className="w-64">
-      <InputGroupInput placeholder="Enter email" type="email" />
+      <InputGroupInput aria-label="Email" placeholder="Enter email" type="email" />
       <InputGroupAddon align="inline-end">
-        <InputGroupButton>
+        <InputGroupButton aria-label="Send">
           <Mail />
         </InputGroupButton>
       </InputGroupAddon>
@@ -46,13 +59,14 @@ export const WithTrailingButton: Story = {
   ),
 }
 
+/** Text on both sides. */
 export const WithBothAddons: Story = {
   render: () => (
     <InputGroup className="w-72">
       <InputGroupAddon align="inline-start">
         <InputGroupText>$</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput placeholder="0.00" type="number" />
+      <InputGroupInput aria-label="Amount" placeholder="0.00" type="number" />
       <InputGroupAddon align="inline-end">
         <InputGroupText>USD</InputGroupText>
       </InputGroupAddon>
@@ -60,13 +74,18 @@ export const WithBothAddons: Story = {
   ),
 }
 
+/** A title above several lines of text. */
 export const WithTextarea: Story = {
   render: () => (
     <InputGroup className="w-72">
       <InputGroupAddon align="block-start">
         <InputGroupText>Note</InputGroupText>
       </InputGroupAddon>
-      <InputGroupTextarea placeholder="Write something..." rows={3} />
+      <InputGroupTextarea
+        aria-label="Note"
+        placeholder="Write something..."
+        rows={3}
+      />
     </InputGroup>
   ),
 }

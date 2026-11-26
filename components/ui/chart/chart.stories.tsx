@@ -21,15 +21,19 @@ import {
   ScatterChart,
   XAxis,
   YAxis,
-  CHART_MARGIN,
+} from "."
+import {
   ChartContainer,
-  ChartGrid,
   ChartLegend,
   ChartLegendContent,
+  type ChartConfig,
+} from "./chart"
+import {
+  CHART_MARGIN,
+  ChartGrid,
   ChartTip,
   chartAxisProps,
-  type ChartConfig,
-} from "."
+} from "./chart-defaults"
 import {
   Card,
   CardContent,
@@ -42,6 +46,25 @@ const meta: Meta<typeof ChartContainer> = {
   title: "Components/Charts/Chart",
   component: ChartContainer,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { ChartGrid, ChartTip } } },
+  argTypes: {
+    config: {
+      control: false,
+      description:
+        "Each series' label and color, keyed by its `dataKey`. A color shows as `var(--color-<key>)`.",
+      table: { type: { summary: "ChartConfig" } },
+    },
+    className: {
+      control: false,
+      description: "Sets the chart's size, such as `h-64 w-full`.",
+      table: { type: { summary: "string" } },
+    },
+    children: {
+      control: false,
+      description: "A chart, such as `BarChart`, with its series inside.",
+    },
+    initialDimension: { control: false, table: { disable: true } },
+  },
 }
 
 export default meta
@@ -358,7 +381,9 @@ const CHARTS = [
   { name: "Scatter", recharts: "ScatterChart", Demo: ScatterDemo },
 ]
 
+/** Every chart type in one grid. */
 export const Gallery: Story = {
+  tags: ["!autodocs"],
   parameters: { layout: "fullscreen" },
   render: () => (
     <div className="grid gap-4 p-6 md:grid-cols-2 xl:grid-cols-3">
@@ -379,14 +404,58 @@ export const Gallery: Story = {
   ),
 }
 
-export const BarChartExample: Story = { render: BarDemo }
-export const StackedBarChart: Story = { render: StackedBarDemo }
-export const HorizontalBarChart: Story = { render: HorizontalBarDemo }
-export const LineChartExample: Story = { render: LineDemo }
-export const StackedAreaChart: Story = { render: AreaDemo }
-export const ComposedBarLineChart: Story = { render: ComposedDemo }
-export const PieChartExample: Story = { render: () => <PieDemo /> }
-export const DonutChart: Story = { render: () => <PieDemo donut /> }
-export const RadarChartExample: Story = { render: RadarDemo }
-export const RadialBarChartExample: Story = { render: RadialBarDemo }
-export const ScatterChartExample: Story = { render: ScatterDemo }
+/** Bars side by side, one for each series. */
+export const BarChartExample: Story = { name: "Bar", render: BarDemo }
+
+/** Series stacked in one bar. */
+export const StackedBarChart: Story = {
+  name: "Stacked Bar",
+  render: StackedBarDemo,
+}
+
+/** Bars that run left to right, for a long list of categories. */
+export const HorizontalBarChart: Story = {
+  name: "Horizontal Bar",
+  render: HorizontalBarDemo,
+}
+
+/** A line for each series over time. */
+export const LineChartExample: Story = { name: "Line", render: LineDemo }
+
+/** Areas stacked on one another. */
+export const StackedAreaChart: Story = {
+  name: "Stacked Area",
+  render: AreaDemo,
+}
+
+/** Bars and a line on two axes. */
+export const ComposedBarLineChart: Story = {
+  name: "Bar and Line",
+  render: ComposedDemo,
+}
+
+/** A pie, and a donut with a hole in the middle. */
+export const PieChartExample: Story = {
+  name: "Pie and Donut",
+  render: () => (
+    <div className="flex flex-wrap justify-center gap-6">
+      <PieDemo />
+      <PieDemo donut />
+    </div>
+  ),
+}
+
+/** Series compared on several measures at once. */
+export const RadarChartExample: Story = { name: "Radar", render: RadarDemo }
+
+/** Rings that show each category against a full circle. */
+export const RadialBarChartExample: Story = {
+  name: "Radial Bar",
+  render: RadialBarDemo,
+}
+
+/** Points placed by two numbers, such as balance and utilization. */
+export const ScatterChartExample: Story = {
+  name: "Scatter",
+  render: ScatterDemo,
+}

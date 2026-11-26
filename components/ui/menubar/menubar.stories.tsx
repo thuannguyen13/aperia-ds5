@@ -18,11 +18,13 @@ const meta: Meta<typeof Menubar> = {
   title: "Components/Actions/Menubar",
   component: Menubar,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { MenubarItem } } },
 }
 
 export default meta
 type Story = StoryObj<typeof Menubar>
 
+/** A row of menus with items, shortcuts, checks, and a submenu. */
 export const Default: Story = {
   render: () => (
     <Menubar>

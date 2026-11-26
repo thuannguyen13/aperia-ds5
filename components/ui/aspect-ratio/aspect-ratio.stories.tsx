@@ -5,11 +5,19 @@ const meta: Meta<typeof AspectRatio> = {
   title: "Components/Files and Media/Aspect Ratio",
   component: AspectRatio,
   tags: ["autodocs"],
+  argTypes: {
+    ratio: {
+      control: "number",
+      description: "Width divided by height, such as `16 / 9`.",
+      table: { type: { summary: "number" }, defaultValue: { summary: "1" } },
+    },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof AspectRatio>
 
+/** An image held at 16 to 9. */
 export const Default: Story = {
   render: () => (
     <div className="w-72">
@@ -24,6 +32,7 @@ export const Default: Story = {
   ),
 }
 
+/** A ratio of 1. */
 export const Square: Story = {
   render: () => (
     <div className="w-48">
@@ -38,6 +47,7 @@ export const Square: Story = {
   ),
 }
 
+/** A ratio of 3 to 4. */
 export const Portrait: Story = {
   render: () => (
     <div className="w-48">
@@ -52,6 +62,7 @@ export const Portrait: Story = {
   ),
 }
 
+/** Space held at a ratio before the image loads. */
 export const Placeholder: Story = {
   render: () => (
     <div className="w-80">

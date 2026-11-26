@@ -52,10 +52,13 @@ export function RecordActions({
   deleteBlocked,
   actions = [],
 }: {
+  /** Called when people choose Edit. Without it there is no Edit. */
   onEdit?: () => void
+  /** Called when people choose Delete. Without it there is no Delete. */
   onDelete?: () => void
+  /** Shows Delete disabled, with the reason on hover: `true` gives the standard reason, a string gives its own. */
   deleteBlocked?: boolean | string | null
-  /** A false entry is left out. */
+  /** The record's other actions, in order. A false entry is left out. */
   actions?: (RecordAction | false | undefined | null)[]
 }) {
   const shown = actions.filter((action): action is RecordAction =>

@@ -11,10 +11,6 @@ import {
 } from "lucide-react"
 
 import { SidebarNotifications, SidebarSearch } from "../sidebar/sidebar-entries"
-import {
-  AppSidebar,
-  type AppPage,
-} from "@/docs/design-language/recipes/app-sidebar"
 import { AppAccount } from "./app-account"
 import { AppContent } from "./app-content"
 import { AppMain, AppPane } from "./app-main"
@@ -23,6 +19,7 @@ import { RecordActions } from "./record-actions"
 import { opensOnClick } from "./open-record"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
+import { TooltipProvider } from "../tooltip/tooltip"
 import { Button } from "../button/button"
 import { Card, CardHeader, CardTitle } from "../card/card"
 import { ListToolbar } from "../list-toolbar/list-toolbar"
@@ -37,7 +34,19 @@ import {
 } from "../command/command"
 import { DropdownMenuItem } from "../dropdown-menu/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
-import { SidebarProvider } from "../sidebar/sidebar"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
+} from "../sidebar/sidebar"
 import {
   TopBar,
   TopBarContent,
@@ -54,7 +63,8 @@ import {
   TableRow,
 } from "../table/table"
 
-// The app's sidebar is the docs example (docs/design-language/recipes/app-sidebar.tsx), as an app writes its own.
+type AppPage = { href: string; label: string; icon: React.ComponentType }
+
 const TODO: AppPage = { href: "/todo", label: "To Do", icon: CalendarCheckIcon }
 const PAGES: AppPage[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
@@ -94,10 +104,72 @@ const PROSPECTS = [
   },
 ]
 
-// Links in a story go nowhere.
+// Links in a story go nowhere. In an app this is its router's link.
 const StoryLink = ({ href, ...props }: React.ComponentProps<"a">) => (
   <a href={href} onClick={(event) => event.preventDefault()} {...props} />
 )
+
+// The app's own sidebar, as it writes it in components/layout/app-sidebar.tsx from the sidebar's parts.
+function DemoSidebar({
+  name,
+  entries,
+  currentPath,
+  account,
+}: {
+  name: string
+  /** A page, or an element such as `SidebarSearch`. */
+  entries: (AppPage | React.ReactElement)[]
+  currentPath: string
+  account: React.ReactNode
+}) {
+  return (
+    <Sidebar variant="inset" collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <StoryLink href="/">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+                  {name[0]}
+                </span>
+                <span className="font-semibold">{name}</span>
+              </StoryLink>
+            </SidebarMenuButton>
+            <SidebarTrigger />
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            {entries.map((entry, index) => (
+              <SidebarMenuItem
+                key={React.isValidElement(entry) ? index : entry.href}
+              >
+                {React.isValidElement(entry) ? (
+                  entry
+                ) : (
+                  <SidebarMenuButton
+                    asChild
+                    isActive={currentPath.startsWith(entry.href)}
+                    tooltip={entry.label}
+                  >
+                    <StoryLink href={entry.href}>
+                      <entry.icon />
+                      <span>{entry.label}</span>
+                    </StoryLink>
+                  </SidebarMenuButton>
+                )}
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>{account}</SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  )
+}
 
 const ACCOUNT = (
   <AppAccount
@@ -132,35 +204,30 @@ function Shell({
   return (
     <SidebarProvider className="h-svh min-h-0">
       {sidebar && (
-        <AppSidebar
+        <DemoSidebar
           name="Aperia Sales Portal"
           currentPath={path}
-          link={StoryLink}
-          groups={[
-            {
-              items: [
-                // With a top bar, Search sits there instead.
-                ...(topBar
-                  ? []
-                  : [<SidebarSearch onOpen={() => setSearching(true)} />]),
-                TODO,
-                // Notifications follows the user's To Do.
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <SidebarNotifications icon={BellIcon} unread={3} />
-                  </PopoverTrigger>
-                  <PopoverContent
-                    side="right"
-                    align="start"
-                    sideOffset={8}
-                    className="text-sm"
-                  >
-                    The app's notifications panel.
-                  </PopoverContent>
-                </Popover>,
-                ...PAGES,
-              ],
-            },
+          entries={[
+            // With a top bar, Search sits there instead.
+            ...(topBar
+              ? []
+              : [<SidebarSearch onOpen={() => setSearching(true)} />]),
+            TODO,
+            // Notifications follows the user's To Do.
+            <Popover>
+              <PopoverTrigger asChild>
+                <SidebarNotifications icon={BellIcon} unread={3} />
+              </PopoverTrigger>
+              <PopoverContent
+                side="right"
+                align="start"
+                sideOffset={8}
+                className="text-sm"
+              >
+                The app's notifications panel.
+              </PopoverContent>
+            </Popover>,
+            ...PAGES,
           ]}
           account={ACCOUNT}
         />
@@ -328,15 +395,16 @@ function Dark({ children }: { children: React.ReactNode }) {
   return children
 }
 
-const meta: Meta = {
+const meta: Meta<typeof AppMain> = {
   title: "Components/Navigation/App Shell",
+  component: AppMain,
+  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: {
-      description: {
-        component:
-          "The Aperia app shell, with a sidebar, a top bar, and panes that hold the pages.",
-      },
+      usage: ShellUsage,
+      // Their props get a table each on the component's page.
+      subcomponents: { AppHeader, PageHeader, AppAccount, RecordActions },
     },
   },
 }
@@ -344,22 +412,213 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-export const List: Story = { render: () => <ListPage /> }
+/** A record's page: the pane header's breadcrumb, then a page column that holds one page. */
+function ShellUsage() {
+  return (
+    <TooltipProvider>
+      <SidebarProvider>
+        {/* The app's own sidebar goes here, from its components/layout/app-sidebar.tsx. */}
+        <AppMain>
+          <AppPane>
+            <AppHeader crumbs={[{ label: "Prospects", href: "/prospects" }]}>
+              <AppContent>
+                <PageHeader title="Northwind Payments" />
+              </AppContent>
+            </AppHeader>
+          </AppPane>
+        </AppMain>
+      </SidebarProvider>
+    </TooltipProvider>
+  )
+}
 
-export const Record: Story = { render: () => <RecordPage /> }
+// A small sidebar of the app's own, so the examples below show only what they are about.
+function AppSidebar() {
+  return (
+    <Sidebar variant="inset" collapsible="icon">
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive tooltip="Prospects">
+                <Building2Icon />
+                <span>Prospects</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Settings">
+                <SettingsIcon />
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  )
+}
+
+/** A sidebar and one pane that holds a page. */
+export const SidebarAndPane: Story = {
+  name: "Sidebar and Pane",
+  render: () => (
+    <SidebarProvider className="h-96 min-h-0">
+      <AppSidebar />
+      <AppMain>
+        <AppPane>
+          <AppHeader crumbs={[]}>
+            <AppContent>
+              <PageHeader title="Prospects" />
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
+    </SidebarProvider>
+  ),
+}
+
+/** Beside a sidebar, the top bar holds only what applies to every page, such as Search. */
+export const TopBarBesideASidebar: Story = {
+  name: "Top Bar Beside a Sidebar",
+  render: () => (
+    <SidebarProvider className="h-96 min-h-0">
+      <AppSidebar />
+      <AppMain
+        topBar={
+          <TopBar>
+            <TopBarContent>
+              <TopBarSearch onOpen={() => {}} />
+            </TopBarContent>
+          </TopBar>
+        }
+      >
+        <AppPane>
+          <AppHeader crumbs={[]}>
+            <AppContent>
+              <PageHeader title="Prospects" />
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
+    </SidebarProvider>
+  ),
+}
+
+/** Without a sidebar, the top bar holds the logo, Search, and the account, and the pane header has no sidebar button. */
+export const TopBarAlone: Story = {
+  render: () => (
+    <SidebarProvider className="h-96 min-h-0">
+      <AppMain
+        topBar={
+          <TopBar>
+            <TopBarStart className="pr-4 text-sidebar-foreground">
+              <span className="text-sm font-semibold">Aperia Sales Portal</span>
+            </TopBarStart>
+            <TopBarContent>
+              <TopBarSearch onOpen={() => {}} />
+            </TopBarContent>
+            <TopBarEnd>
+              <AppAccount user={{ name: "Dana Whitfield" }} onSignOut={() => {}} />
+            </TopBarEnd>
+          </TopBar>
+        }
+      >
+        <AppPane>
+          <AppHeader sidebar={false} crumbs={[]}>
+            <AppContent>
+              <PageHeader title="Prospects" />
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
+    </SidebarProvider>
+  ),
+}
+
+/** A page header with a picture, a subtitle, a button, the record's menu, and its properties. */
+export const PageHeaderWithActions: Story = {
+  name: "Page Header with Actions",
+  render: () => (
+    <div className="w-[48rem] max-w-full">
+      <PageHeader
+        title="Northwind Payments"
+        subtitle="Card issuing and acquiring, Midwest region"
+        media={
+          <Avatar size="xl" shape="square">
+            <AvatarFallback>NP</AvatarFallback>
+          </Avatar>
+        }
+        actions={<Button>Mark as Won</Button>}
+        menu={<RecordActions onEdit={() => {}} onDelete={() => {}} />}
+        properties={[
+          ["Owner", "Dana Whitfield"],
+          ["Stage", <Badge variant="outline">Proposal</Badge>],
+          ["Monthly Volume", "$4,200,000"],
+        ]}
+      />
+    </div>
+  ),
+}
+
+/** The account alone, as in the end of a top bar. Its menu holds the app's own items, the theme, and Log Out. */
+export const Account: Story = {
+  render: () => (
+    <AppAccount
+      user={{ name: "Dana Whitfield" }}
+      items={
+        <DropdownMenuItem>
+          <BellIcon />
+          Notification Settings
+        </DropdownMenuItem>
+      }
+      onSignOut={() => {}}
+    />
+  ),
+}
+
+/** A record's actions: Edit, one more, and Delete, which shows disabled with its reason when the record is in use. */
+export const RecordActionsMenu: Story = {
+  name: "Record Actions",
+  render: () => (
+    <RecordActions
+      onEdit={() => {}}
+      onDelete={() => {}}
+      deleteBlocked
+      actions={[{ label: "Mark as Won", icon: CheckIcon, onSelect: () => {} }]}
+    />
+  ),
+}
+
+/** A sidebar with its Search entry, and one pane that holds a list page. */
+export const List: Story = {
+  tags: ["!autodocs"],
+  render: () => <ListPage />,
+}
+
+/** A record's page, with its page header and the pane header's breadcrumb back to the list. */
+export const Record: Story = {
+  tags: ["!autodocs"],
+  render: () => <RecordPage />,
+}
 
 /** A sidebar with a top bar above the pane, and Search in the top bar. */
 export const WithTopBar: Story = {
+  tags: ["!autodocs"],
   render: () => <ListPage topBar />,
 }
 
 /** A top bar alone, holding the logo, Search, and the account. */
 export const TopBarOnly: Story = {
+  tags: ["!autodocs"],
   render: () => <ListPage sidebar={false} />,
 }
 
+/** The same record's page in Dark. */
 export const RecordDark: Story = {
   name: "Record (Dark)",
+  tags: ["!autodocs"],
+  // In its own frame on the docs page, so its Dark does not reach the other examples.
+  parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
   render: () => (
     <Dark>
       <RecordPage />
@@ -367,7 +626,9 @@ export const RecordDark: Story = {
   ),
 }
 
+/** On a phone the sidebar is hidden, and the pane fills the screen. */
 export const Phone: Story = {
+  tags: ["!autodocs"],
   render: () => <RecordPage />,
   globals: { viewport: { value: "mobile1", isRotated: false } },
 }

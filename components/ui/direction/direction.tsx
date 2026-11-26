@@ -8,6 +8,7 @@ function DirectionProvider({
   direction,
   children,
 }: React.ComponentProps<typeof Direction.DirectionProvider> & {
+  /** The same as `dir`. It wins when both are set. */
   direction?: React.ComponentProps<typeof Direction.DirectionProvider>["dir"]
 }) {
   return (

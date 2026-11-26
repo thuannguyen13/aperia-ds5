@@ -1,11 +1,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont } from "../blocks"
 import { PeopleStack, type StackPerson } from "../recipes"
 
 // The Anatomy drawing of the People and Pictures page: an opportunity record's header and details, which show a
 // company's picture, an owner, no assignee, and a stack of sales reps. Drawn inline, since the stack's card opens only
-// on hover and is not part of the list. Each part is marked in the order of the part list in people-and-pictures.md.
+// on hover and is not part of the list. Each part is marked in the order of PARTS.
 // The rule examples of the page that are not in forms-and-values.tsx sit here too.
 
 // An app's own colors, picked by each record's id; plain values here.
@@ -77,8 +77,32 @@ function Record() {
   )
 }
 
+/** The parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Record picture">
+    A square avatar for a company, product, or team, with its logo or a
+    monogram.
+  </AnatomyPart>,
+  <AnatomyPart name="Person picture">
+    A circle avatar beside a person's name, with their photo or their initials.
+  </AnatomyPart>,
+  <AnatomyPart name="Empty picture" optional>
+    An avatar with a dashed outline that stands for no one, with "No [role]"
+    beside it.
+  </AnatomyPart>,
+  <AnatomyPart name="People stack">
+    A button of up to three overlapping avatars that opens a card listing
+    everyone.
+  </AnatomyPart>,
+  <AnatomyPart name="Count" optional>
+    A circle at the end of the stack that reads "+N", the number of people the
+    stack leaves out.
+  </AnatomyPart>,
+]
+
 export const peopleAndPicturesAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: "[data-anatomy='1']", side: "left" },
       2: { selector: "[data-anatomy='2']", side: "left" },

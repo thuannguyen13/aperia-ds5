@@ -14,14 +14,11 @@ import {
 const meta: Meta<typeof TopBar> = {
   title: "Components/Navigation/Top Bar",
   component: TopBar,
+  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
-    docs: {
-      description: {
-        component:
-          "The bar across the top of the app shell, with a start, a content area, and an end.",
-      },
-    },
+    // Its props get a table each on the component's page.
+    docs: { subcomponents: { TopBarSearch } },
   },
   // The shell's color, with the 8px around the bar that `AppMain` gives it.
   decorators: [
@@ -62,7 +59,7 @@ export const Default: Story = {
   ),
 }
 
-/** Beside a sidebar, the bar holds only what applies to every page, such as Search; the account stays in the sidebar. */
+/** Beside a sidebar, the bar holds only what applies to every page, such as Search. The account stays in the sidebar. */
 export const BesideASidebar: Story = {
   name: "Beside a Sidebar",
   render: () => (

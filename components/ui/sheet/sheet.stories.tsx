@@ -15,54 +15,52 @@ const meta: Meta<typeof Sheet> = {
   title: "Components/Containment/Sheet",
   component: Sheet,
   tags: ["autodocs"],
+  // Their props get a table each on the component's page.
+  parameters: { docs: { subcomponents: { SheetContent } } },
+  // No controls: an open sheet would cover the page.
+  argTypes: {
+    open: { control: false },
+    defaultOpen: { control: false },
+    onOpenChange: { control: false },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Sheet>
 
+/** Details beside the page, with a Close button in the footer. */
 export const Default: Story = {
   render: () => (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline">Open Sheet</Button>
+        <Button variant="outline">View Details</Button>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit issue</SheetTitle>
-          <SheetDescription>
-            Update the issue details. Changes are saved immediately.
-          </SheetDescription>
+          <SheetTitle>Northwind Payments</SheetTitle>
+          <SheetDescription>Card issuing and acquiring.</SheetDescription>
         </SheetHeader>
-        <div className="px-4 py-2">
-          <div className="grid gap-3">
-            <div className="grid gap-1">
-              <label className="text-sm font-medium">Title</label>
-              <input
-                defaultValue="Fix login redirect"
-                className="rounded-md border px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-              />
-            </div>
-            <div className="grid gap-1">
-              <label className="text-sm font-medium">Description</label>
-              <textarea
-                rows={4}
-                defaultValue="Users are being redirected to a 404 page after login."
-                className="rounded-md border px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-              />
-            </div>
+        <dl className="grid gap-3 px-4 py-2 text-sm">
+          <div>
+            <dt className="text-muted-foreground">Owner</dt>
+            <dd>Dana Whitfield</dd>
           </div>
-        </div>
+          <div>
+            <dt className="text-muted-foreground">Stage</dt>
+            <dd>Proposal</dd>
+          </div>
+        </dl>
         <SheetFooter>
           <SheetClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">Close</Button>
           </SheetClose>
-          <Button>Save changes</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>
   ),
 }
 
+/** A sheet from the left edge. */
 export const FromLeft: Story = {
   render: () => (
     <Sheet>
@@ -72,10 +70,10 @@ export const FromLeft: Story = {
       <SheetContent side="left">
         <SheetHeader>
           <SheetTitle>Navigation</SheetTitle>
-          <SheetDescription>Browse your workspace.</SheetDescription>
+          <SheetDescription>Go to a page.</SheetDescription>
         </SheetHeader>
         <nav className="px-4 py-2">
-          {["Dashboard", "Issues", "Reports", "Settings"].map((item) => (
+          {["Dashboard", "Prospects", "Pipeline", "Settings"].map((item) => (
             <button
               key={item}
               className="flex w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted"
@@ -89,6 +87,7 @@ export const FromLeft: Story = {
   ),
 }
 
+/** A sheet from the bottom edge. */
 export const FromBottom: Story = {
   render: () => (
     <Sheet>
@@ -97,9 +96,9 @@ export const FromBottom: Story = {
       </SheetTrigger>
       <SheetContent side="bottom">
         <SheetHeader>
-          <SheetTitle>Export data</SheetTitle>
+          <SheetTitle>Export Data</SheetTitle>
           <SheetDescription>
-            Choose a format to export your data.
+            Choose a format.
           </SheetDescription>
         </SheetHeader>
         <div className="flex gap-2 px-4 py-2">

@@ -15,42 +15,42 @@ const meta: Meta<typeof Drawer> = {
   title: "Components/Containment/Drawer",
   component: Drawer,
   tags: ["autodocs"],
+  // No controls: an open drawer would cover the page.
+  argTypes: {
+    open: { control: false },
+    onOpenChange: { control: false },
+    direction: { control: false },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Drawer>
 
+/** Details from the bottom of the screen, with Close in the footer. */
 export const Default: Story = {
   render: () => (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant="outline">Open Drawer</Button>
+        <Button variant="outline">View Details</Button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Edit record</DrawerTitle>
-          <DrawerDescription>
-            Make changes and save when you&apos;re done.
-          </DrawerDescription>
+          <DrawerTitle>Northwind Payments</DrawerTitle>
+          <DrawerDescription>Card issuing and acquiring.</DrawerDescription>
         </DrawerHeader>
-        <div className="px-4 pb-2">
-          <div className="grid gap-3">
-            <div className="grid gap-1">
-              <label className="text-sm font-medium" htmlFor="title">
-                Title
-              </label>
-              <input
-                id="title"
-                defaultValue="Q4 Report"
-                className="rounded-md border px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-              />
-            </div>
+        <dl className="grid gap-3 px-4 pb-2 text-sm">
+          <div>
+            <dt className="text-muted-foreground">Owner</dt>
+            <dd>Dana Whitfield</dd>
           </div>
-        </div>
+          <div>
+            <dt className="text-muted-foreground">Stage</dt>
+            <dd>Proposal</dd>
+          </div>
+        </dl>
         <DrawerFooter>
-          <Button>Save changes</Button>
           <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -58,6 +58,7 @@ export const Default: Story = {
   ),
 }
 
+/** A drawer from the left edge. */
 export const FromLeft: Story = {
   render: () => (
     <Drawer direction="left">
@@ -67,10 +68,10 @@ export const FromLeft: Story = {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Navigation</DrawerTitle>
-          <DrawerDescription>Browse available sections.</DrawerDescription>
+          <DrawerDescription>Go to a page.</DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-1 px-4">
-          {["Dashboard", "Issues", "Reports", "Settings"].map((item) => (
+          {["Dashboard", "Prospects", "Pipeline", "Settings"].map((item) => (
             <button
               key={item}
               className="rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted"

@@ -42,6 +42,8 @@ function ButtonGroupText({
   asChild = false,
   ...props
 }: React.ComponentProps<"div"> & {
+  // Aperia: written out so the props table can describe it.
+  /** Renders the child, such as a label, in place of a `div`. */
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "div"
@@ -61,7 +63,11 @@ function ButtonGroupSeparator({
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<typeof Separator>) {
+}: React.ComponentProps<typeof Separator> & {
+  // Aperia: written out so the props table can describe it.
+  /** `vertical` divides buttons in a row. Use `horizontal` in a vertical group. */
+  orientation?: "horizontal" | "vertical"
+}) {
   return (
     <Separator
       data-slot="button-group-separator"

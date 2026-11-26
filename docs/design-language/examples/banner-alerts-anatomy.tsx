@@ -7,13 +7,30 @@ import {
   Button,
   PageHeader,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 
 // The Anatomy drawing of the Banner Alerts page: an error banner alert with all four parts, under a page header. Each
-// part is marked in the order of the part list in banner-alerts.md.
+// part is marked in the order of PARTS.
+
+/** The banner alert's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Icon">
+    A small picture at the start that shows the type at a glance.
+  </AnatomyPart>,
+  <AnatomyPart name="Title">
+    A few words that name the situation, such as "Service Outage".
+  </AnatomyPart>,
+  <AnatomyPart name="Description" optional>
+    One or two sentences that say what happened and what people can do.
+  </AnatomyPart>,
+  <AnatomyPart name="Action" optional>
+    One button at the end, such as Try Again, or a close button.
+  </AnatomyPart>,
+]
 
 export const bannerAlertAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: "[data-slot=alert] > svg", side: "left" },
       2: {

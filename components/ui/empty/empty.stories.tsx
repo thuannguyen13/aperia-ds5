@@ -21,6 +21,7 @@ const meta: Meta<typeof Empty> = {
 export default meta
 type Story = StoryObj<typeof Empty>
 
+/** An icon, a title, a line of text, and two actions. */
 export const Default: Story = {
   render: () => (
     <Empty>
@@ -46,6 +47,7 @@ export const Default: Story = {
   ),
 }
 
+/** The same layout inside a border, for an area such as a file drop. */
 export const Outline: Story = {
   render: () => (
     <Empty className="border">
@@ -65,6 +67,7 @@ export const Outline: Story = {
   ),
 }
 
+/** A picture in place of the icon. */
 export const AvatarMedia: Story = {
   render: () => (
     <Empty>

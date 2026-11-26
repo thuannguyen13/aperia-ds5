@@ -14,14 +14,46 @@ import {
 } from "../alert-dialog/alert-dialog"
 import { IN_USE_DELETE } from "../app-shell/record-actions"
 import { Button } from "../button/button"
-import { Field, FieldError, FieldGroup, FieldLabel } from "../field/field"
-import { FormSection } from "@/docs/design-language/recipes/form-section"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "../field/field"
 import { Input } from "../input/input"
 import { Textarea } from "../textarea/textarea"
 import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 import { FormSheet, SheetForm } from "./sheet-form"
 import { useSheet } from "./use-sheet"
 import { useSheetForm, type FormSchema } from "./use-sheet-form"
+
+/** One titled part of a long form, with a line across the sheet above it. The first part has no line. */
+function FormSection({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <div className="-mx-4 border-t px-4 pt-5 first:border-t-0 first:pt-0">
+      <FieldSet>
+        <FieldLegend variant="legend" className="mb-4 font-semibold">
+          {title}
+        </FieldLegend>
+        {description && (
+          <FieldDescription className="-mt-3">{description}</FieldDescription>
+        )}
+        <FieldGroup>{children}</FieldGroup>
+      </FieldSet>
+    </div>
+  )
+}
 
 type Contact = { name: string; email: string; phone: string; notes: string }
 
@@ -237,6 +269,37 @@ function ContactSheet({
   )
 }
 
+/** The parts of a form sheet, as every form writes them. */
+function SheetFormUsage() {
+  const sheet = useSheet<Contact | null>(null)
+  const form = useSheetForm(EMPTY)
+  return (
+    <FormSheet
+      open={sheet.open}
+      onOpenChange={sheet.onOpenChange}
+      title="Add Contact"
+    >
+      <SheetForm
+        form={form}
+        onSubmit={() => {}}
+        pending={false}
+        submit="Add Contact"
+      >
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="contact-name">Name</FieldLabel>
+            <Input
+              id="contact-name"
+              value={form.draft.name}
+              onChange={(event) => form.set("name", event.target.value)}
+            />
+          </Field>
+        </FieldGroup>
+      </SheetForm>
+    </FormSheet>
+  )
+}
+
 const meta: Meta<typeof SheetForm> = {
   title: "Pattern Components/SheetForm",
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
@@ -247,10 +310,7 @@ const meta: Meta<typeof SheetForm> = {
     layout: "padded",
     docs: {
       story: { inline: false, height: "640px" },
-      description: {
-        component:
-          "The sheet people use to add or edit a record, with a form and a Cancel and save footer.",
-      },
+      usage: SheetFormUsage,
     },
   },
 }

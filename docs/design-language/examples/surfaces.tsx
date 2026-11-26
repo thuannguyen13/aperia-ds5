@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import {
-  Badge,
   Button,
   CardContent,
   Field,
@@ -29,7 +28,7 @@ import { StateCards, forceState, useForcedStates } from "../states"
 import { TitledCard } from "./shared"
 
 // Live examples for Surfaces and Elevation, keyed by the skill page's headings. Every fill here is a token class or a
-// component's own classes; the layers are drawn from the real Card, Input, Button, Table and Badge.
+// component's own classes; the layers are drawn from the real Card, Input, Button, and Table.
 
 // ─── Parts ────────────────────────────────────────────────────────────────
 
@@ -232,25 +231,6 @@ function Billing({ boxed }: { boxed: boolean }) {
   )
 }
 
-// An app's own status pair (the amber from brand.example.css): the library ships no status colors.
-const STATUS_AMBER = { backgroundColor: "#fbeed3", color: "#7a4c07" }
-
-/** A record on a surface, its state shown by a badge or by filling the whole box. */
-function Account({ filled }: { filled: boolean }) {
-  return (
-    <div
-      className="flex w-full max-w-64 flex-col items-start gap-2 surface p-4 text-left"
-      style={filled ? STATUS_AMBER : undefined}
-    >
-      <span className="font-semibold">Northwind Payments</span>
-      <span className={filled ? undefined : "text-muted-foreground"}>
-        Renewal due Dec 1
-      </span>
-      {!filled && <Badge style={STATUS_AMBER}>In Review</Badge>}
-    </div>
-  )
-}
-
 /** A dialog's foot: one primary action beside an outline one, or two primaries. */
 function Actions({ twoPrimary }: { twoPrimary: boolean }) {
   return (
@@ -434,14 +414,6 @@ export const surfacesExamples = {
       bad={<SortPanel sections={false} />}
       goodNote="Two sections, the divider from edge to edge."
       badNote="The divider stops at the inset and reads as one more row."
-    />
-  ),
-  "Show a status on a badge, not a filled area": (
-    <DoDont
-      good={<Account filled={false} />}
-      bad={<Account filled />}
-      goodNote="A neutral surface with a badge."
-      badNote="The whole card in the status color."
     />
   ),
   "Show what responds before the pointer reaches it": (

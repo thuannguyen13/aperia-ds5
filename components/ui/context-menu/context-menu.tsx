@@ -81,7 +81,9 @@ function ContextMenuItem({
   variant = "default",
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & {
+  /** Indents the item to line up with items that have an icon or a check. */
   inset?: boolean
+  /** `destructive` marks an item that deletes or removes something. */
   variant?: "default" | "destructive"
 }) {
   return (

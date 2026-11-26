@@ -3,13 +3,12 @@ import {
   Button,
   Card,
   CardContent,
-  Separator,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "aperia-ds5"
-import { DoDont, Example } from "../blocks"
+import { DoDont } from "../blocks"
 import { StateCards, forceState } from "../states"
 import { TaskTable, TitledCard, Wide } from "./shared"
 
@@ -20,29 +19,6 @@ const add = (
   </Button>
 )
 const count = <span>3</span>
-
-function Details() {
-  return (
-    <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-      <div>
-        <dt className="text-muted-foreground">Owner</dt>
-        <dd>Dana Whitfield</dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground">Stage</dt>
-        <dd>Proposal</dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground">Monthly Volume</dt>
-        <dd className="tabular-nums">$4,200,000</dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground">Next Step</dt>
-        <dd>Pricing review</dd>
-      </div>
-    </dl>
-  )
-}
 
 const note = (
   <CardContent className="pb-4 text-muted-foreground">
@@ -95,35 +71,6 @@ export const cardExamples = {
       ]}
     />
   ),
-  "@intro": (
-    <Example caption="A Details card: a title and fields, with no figure or action.">
-      <Wide>
-        <TitledCard title="Details">
-          <CardContent className="pb-4">
-            <Details />
-          </CardContent>
-        </TitledCard>
-      </Wide>
-    </Example>
-  ),
-  "Titled card": (
-    <Example caption="A Tasks card: a title, a count, an Add button, and a table that runs to the card's edges.">
-      <Wide>
-        <TitledCard title="Tasks" figure={count} action={add}>
-          <TaskTable />
-        </TitledCard>
-      </Wide>
-    </Example>
-  ),
-  "Collapsible card": (
-    <Example caption="Click the title to open and close it.">
-      <Wide>
-        <TitledCard title="Tasks" figure={count} collapsible>
-          <TaskTable />
-        </TitledCard>
-      </Wide>
-    </Example>
-  ),
   "Head every card the same way": (
     <DoDont
       stack
@@ -146,31 +93,6 @@ export const cardExamples = {
         </Wide>
       }
       badNote="its own header, as large as a page title"
-    />
-  ),
-  "Run a table to the card's edges": (
-    <DoDont
-      stack
-      good={
-        <Wide>
-          <TitledCard title="Tasks" figure={count}>
-            <TaskTable />
-          </TitledCard>
-        </Wide>
-      }
-      bad={
-        <Wide>
-          <TitledCard title="Tasks" figure={count}>
-            <Separator />
-            <div className="p-4">
-              <div className="rounded-lg border">
-                <TaskTable />
-              </div>
-            </div>
-          </TitledCard>
-        </Wide>
-      }
-      badNote="a line under the header and a box inside the card"
     />
   ),
   "Hide content with the title, not text buttons": (

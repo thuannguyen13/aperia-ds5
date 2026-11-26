@@ -205,8 +205,8 @@ export const tableExamples = {
       {inCard(<RowStates />)}
     </Example>
   ),
-  "How it looks and behaves": (
-    <Example caption="A Prospects table. A missing overdue count is an em dash, and the volumes are right-aligned with tabular figures.">
+  Principles: (
+    <Example caption="A Prospects table in a card.">
       <div className="w-full max-w-xl">
         <TitledCard title="Prospects" figure={count}>
           <Deals />

@@ -6,6 +6,7 @@ import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { formsInSheetsAnatomy } from "../examples/forms-in-sheets-anatomy"
 import { Captioned } from "../blocks"
+import { formsInSheetsExamples } from "../examples/forms-in-sheets"
 
 <Meta title="Patterns/Editing/Forms in Sheets" />
 
@@ -18,16 +19,17 @@ import { Captioned } from "../blocks"
   }
   after={{
     Anatomy: formsInSheetsAnatomy,
-    "What is available": (
-      <Captioned caption="A read-only sheet for a contact. The fields are disabled, and the footer holds Close and Delete.">
-        <Canvas of={SheetFormStories.ReadOnly} sourceState="none" />
-      </Captioned>
+    Principles: (
+      <>
+        <Captioned caption="A save with nothing typed. Each message sits under its field, and focus is on the first field in error.">
+          <Canvas of={SheetFormStories.FieldErrors} sourceState="none" />
+        </Captioned>
+        <Captioned caption="A read-only sheet for a contact. The fields are disabled, and the footer holds Close and Delete.">
+          <Canvas of={SheetFormStories.ReadOnly} sourceState="none" />
+        </Captioned>
+      </>
     ),
-    "How it looks and behaves": (
-      <Captioned caption="A save with nothing typed. Each message sits under its field, and focus is on the first field in error.">
-        <Canvas of={SheetFormStories.FieldErrors} sourceState="none" />
-      </Captioned>
-    ),
+    ...formsInSheetsExamples,
     "Split a long form with sections": (
       <Captioned caption="A form with two sections. The first has no line above its title, and the second has a line across the whole sheet.">
         <Canvas of={FormSectionStories.Sections} sourceState="none" />

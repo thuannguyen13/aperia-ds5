@@ -1,25 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Plus } from "lucide-react"
+import { Pencil, Plus, Trash2 } from "lucide-react"
 import { Button } from "./button"
+import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip"
 
 const meta: Meta<typeof Button> = {
   title: "Components/Actions/Button",
   component: Button,
   args: {
     children: "Button",
-    variant: "default",
-    size: "default",
     disabled: false,
   },
-  // Icon sizes are square, so a text label overflows them; show an icon and keep the text as its accessible name
-  render: ({ children, ...args }) =>
-    args.size?.startsWith("icon") ? (
-      <Button {...args} aria-label={typeof children === "string" ? children : undefined}>
-        <Plus />
-      </Button>
-    ) : (
-      <Button {...args}>{children}</Button>
-    ),
   parameters: {
     docs: {
       description: {
@@ -29,54 +20,116 @@ const meta: Meta<typeof Button> = {
   },
   argTypes: {
     asChild: { control: false },
+    // Docgen cannot read the types of the two variant props, so their types and descriptions are written here.
     variant: {
       control: "select",
       options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
+      description: "The type of button. `default` is the Primary button.",
+      table: {
+        type: { summary: '"default" | "outline" | "ghost" | "destructive" | "link" | "secondary"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
     size: {
       control: "select",
-      options: ["xs", "sm", "default", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+      // The controls offer the text sizes only: an icon size is square, so the label would overflow it. Sizes shows them.
+      options: ["xs", "sm", "default", "lg"],
+      description: "A text size, or an icon size for a button with an icon and no label.",
+      table: {
+        type: { summary: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
-    disabled: { control: "boolean" },
+    disabled: { control: "boolean", table: { type: { summary: "boolean" } }, description: "Stops the button from taking input." },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Button>
 
+/** A button with a text label. Use the controls to try the types and sizes. */
 export const Default: Story = {}
 
-export const Secondary: Story = { args: { variant: "secondary" } }
+/** The six types. Buttons and Actions says which type each action takes. */
+export const Variants: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Button>Primary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="link">Link</Button>
+      <Button variant="secondary">Secondary</Button>
+    </div>
+  ),
+}
 
-export const Outline: Story = { args: { variant: "outline" } }
-
-export const Ghost: Story = { args: { variant: "ghost" } }
-
-export const Destructive: Story = { args: { variant: "destructive" } }
-
-export const Link: Story = { args: { variant: "link" } }
-
+/** The text sizes and the icon sizes, smallest first. */
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <Button size="xs">xs</Button>
-      <Button size="sm">sm</Button>
-      <Button size="default">default</Button>
-      <Button size="lg">lg</Button>
-      <Button size="icon-xs" aria-label="Add">
+      <Button size="xs">Extra small</Button>
+      <Button size="sm">Small</Button>
+      <Button>Default</Button>
+      <Button size="lg">Large</Button>
+      <Button variant="ghost" size="icon-xs" aria-label="Add">
         <Plus />
       </Button>
-      <Button size="icon-sm" aria-label="Add">
+      <Button variant="ghost" size="icon-sm" aria-label="Add">
         <Plus />
       </Button>
-      <Button size="icon" aria-label="Add">
+      <Button variant="ghost" size="icon" aria-label="Add">
         <Plus />
       </Button>
-      <Button size="icon-lg" aria-label="Add">
+      <Button variant="ghost" size="icon-lg" aria-label="Add">
         <Plus />
       </Button>
     </div>
   ),
 }
 
+/** An icon before the label. `data-icon` tells the button which side its padding shortens on. */
+export const WithIcon: Story = {
+  render: () => (
+    <Button>
+      <Plus data-icon="inline-start" />
+      Add Task
+    </Button>
+  ),
+}
+
+/** An icon button, named by its tooltip. Disabled, it gives its reason in a `ReasonTooltip`. */
+export const IconButton: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="icon-sm" type="button" aria-label="Edit Task">
+            <Pencil />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Edit Task</TooltipContent>
+      </Tooltip>
+      <ReasonTooltip reason="This item is in use and cannot be deleted.">
+        <Button variant="ghost" size="icon-sm" type="button" aria-label="Delete Task" disabled>
+          <Trash2 />
+        </Button>
+      </ReasonTooltip>
+    </div>
+  ),
+}
+
+/** A button disabled for a reason: a disabled button inside a `ReasonTooltip`. */
+export const DisabledWithAReason: Story = {
+  name: "Disabled With a Reason",
+  render: () => (
+    <ReasonTooltip reason="This item is in use and cannot be deleted.">
+      <Button variant="outline" type="button" disabled>
+        Delete
+      </Button>
+    </ReasonTooltip>
+  ),
+}
+
+/** A button that cannot be used. */
 export const Disabled: Story = { args: { disabled: true } }

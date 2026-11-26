@@ -6,34 +6,34 @@ import { disabledExamples } from "../examples/forms-and-values"
 import { dependentFieldExample, roleLimitExamples } from "../examples/behavior"
 import { disabledWithAReasonAnatomy } from "../examples/disabled-with-a-reason-anatomy"
 import { SkillDoc } from "../skill-doc"
-import { PatternCode } from "../component-page"
 import { Captioned } from "../blocks"
 
 <Meta title="Foundations/States/Disabled With a Reason" />
 
 <SkillDoc
   source={source}
-  code={
-    <PatternCode
-      components={[{ name: "ReasonTooltip", stories: ReasonStories }]}
-    />
-  }
   after={{
-    ...roleLimitExamples,
     Anatomy: disabledWithAReasonAnatomy,
-    "What is available": (
+    Principles: (
       <>
         <Captioned caption="A disabled Remove Merchant button. Pointing at it opens the reason in a tooltip.">
           <Canvas of={ReasonStories.Default} sourceState="none" />
         </Captioned>
-        <Captioned caption="A picker where two queues cannot be picked. They keep their place, and pointing at one opens its reason.">
+        <Captioned caption="A list of queues where two cannot be picked. They keep their place, and pointing at one opens its reason.">
           <Canvas of={ReasonStories.InPicker} sourceState="none" />
         </Captioned>
         {dependentFieldExample}
+        {roleLimitExamples["How it looks and behaves"]}
       </>
     ),
     "Say why, every time": buttonExamples["Say why a button is disabled"],
     "Put a field's reason under it":
       disabledExamples["Put a field's reason under it"],
+    "Leave out what a role can never do":
+      roleLimitExamples["Leave out what a role can never do"],
+    "Show a record read-only to someone who cannot change it":
+      roleLimitExamples[
+        "Show a record read-only to someone who cannot change it"
+      ],
   }}
 />

@@ -49,6 +49,7 @@ function Button({
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
+    /** Renders the child, such as a link, in place of a `button`, and gives it the button's look. */
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"

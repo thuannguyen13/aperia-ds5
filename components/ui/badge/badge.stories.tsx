@@ -5,35 +5,31 @@ const meta: Meta<typeof Badge> = {
   title: "Components/Communication/Badge",
   component: Badge,
   tags: ["autodocs"],
-  args: {
-    variant: "default",
-    children: "Badge",
-  },
+  args: { children: "Badge" },
   argTypes: {
-    asChild: { control: false },
+    // Docgen cannot read the type of a variant prop, so it is written here.
     variant: {
       control: "select",
       options: ["default", "secondary", "destructive", "outline", "ghost", "link"],
+      description: "The type of badge. Apps color a badge with `className` when it shows a status.",
+      table: {
+        type: { summary: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "link"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
+    asChild: { control: false },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Badge>
 
+/** A short label beside other content. Use the controls to try the types. */
 export const Default: Story = {}
 
-export const Secondary: Story = { args: { variant: "secondary" } }
-
-export const Destructive: Story = { args: { variant: "destructive" } }
-
-export const Outline: Story = { args: { variant: "outline" } }
-
-export const Ghost: Story = { args: { variant: "ghost" } }
-
-export const Link: Story = { args: { variant: "link" } }
-
+/** The six types. */
 export const AllVariants: Story = {
+  name: "Variants",
   render: () => (
     <div className="flex flex-wrap gap-2">
       <Badge>Default</Badge>

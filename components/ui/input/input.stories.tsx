@@ -9,40 +9,99 @@ const meta: Meta<typeof Input> = {
     type: "text",
     placeholder: "Type something...",
   },
+  // The browser's `input` props, which docgen cannot read: the ones apps set.
   argTypes: {
     type: {
       control: "select",
       options: ["text", "email", "password", "number", "search", "url"],
+      table: {
+        type: { summary: "string" },
+        defaultValue: { summary: '"text"' },
+      },
+      description:
+        "The kind of text the field takes, such as `email` or `password`.",
     },
-    disabled: { control: "boolean" },
+    value: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The text, for a field the app controls. Pass it with `onChange`.",
+    },
+    defaultValue: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description:
+        "The text at the start, for a field that keeps its own state.",
+    },
+    onChange: {
+      control: false,
+      table: {
+        type: { summary: "(event: ChangeEvent<HTMLInputElement>) => void" },
+      },
+      description: "Called as people type.",
+    },
+    placeholder: {
+      control: "text",
+      table: { type: { summary: "string" } },
+      description:
+        "A hint of the format, shown while the field is empty. It is never the field's label.",
+    },
+    disabled: {
+      control: "boolean",
+      table: { type: { summary: "boolean" } },
+      description: "Stops people from typing in the field.",
+    },
+    "aria-invalid": {
+      control: false,
+      table: { type: { summary: "boolean" } },
+      description: "Marks the field as having an error.",
+    },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Input>
 
-export const Default: Story = {}
-
-export const Email: Story = {
-  args: { type: "email", placeholder: "you@example.com" },
+/** One line of text. */
+export const Default: Story = {
+  render: (args) => <Input aria-label="Name" {...args} />,
 }
 
-export const Password: Story = {
-  args: { type: "password", placeholder: "Enter password" },
+/** The text, email, and password types. */
+export const Types: Story = {
+  render: () => (
+    <div className="flex w-64 flex-col gap-2">
+      <Input aria-label="Name" type="text" placeholder="Jane Doe" />
+      <Input aria-label="Email" type="email" placeholder="you@example.com" />
+      <Input
+        aria-label="Password"
+        type="password"
+        placeholder="Enter password"
+      />
+    </div>
+  ),
 }
 
-export const Disabled: Story = {
-  args: { disabled: true, defaultValue: "Disabled value" },
-}
-
-export const Invalid: Story = {
-  args: { "aria-invalid": true, defaultValue: "Bad input" } as never,
-}
-
+/** A field that starts with text. */
 export const WithValue: Story = {
-  args: { defaultValue: "Pre-filled value" },
+  render: () => <Input aria-label="Name" defaultValue="Pre-filled value" />,
 }
 
+/** A field that people cannot change. */
+export const Disabled: Story = {
+  render: () => (
+    <Input aria-label="Name" disabled defaultValue="Disabled value" />
+  ),
+}
+
+/** A field with an error. */
+export const Invalid: Story = {
+  render: () => (
+    <Input aria-label="Name" aria-invalid defaultValue="Bad input" />
+  ),
+}
+
+/** A field that picks a file. */
 export const File: Story = {
-  args: { type: "file" },
+  render: () => <Input aria-label="File" type="file" />,
 }

@@ -10,61 +10,86 @@ import {
   DialogClose,
 } from "./dialog"
 import { Button } from "../button/button"
+import { Badge } from "../badge/badge"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../table/table"
+
+const ROWS = [
+  { name: "Northwind Payments", stage: "Proposal", ready: true },
+  { name: "Harbor Lane Bistro", stage: "Negotiation", ready: true },
+  { name: "Apex Digital Goods", stage: "Discovery", ready: false },
+]
 
 const meta: Meta<typeof Dialog> = {
   title: "Components/Containment/Dialog",
   component: Dialog,
+  // Their props get a table each on the component's page.
+  parameters: { docs: { subcomponents: { DialogContent, DialogFooter } } },
+  // No controls: an open dialog would cover the page.
+  argTypes: {
+    open: { control: false },
+    defaultOpen: { control: false },
+    onOpenChange: { control: false },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Dialog>
 
+/** A review dialog: rows to check before they save, wide on a screen and filling the screen on a phone. */
 export const Default: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Open Dialog</Button>
+        <Button variant="outline">Review Import</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-sm:inset-0 max-sm:h-dvh max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:rounded-none max-sm:ring-0 sm:max-w-6xl">
         <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
+          <DialogTitle>Review Import</DialogTitle>
           <DialogDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
+            2 of 3 rows are ready to save. Fix the row marked Error, or skip it.
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-3 py-2">
-          <div className="grid gap-1">
-            <label className="text-sm font-medium" htmlFor="name">
-              Name
-            </label>
-            <input
-              id="name"
-              defaultValue="John Doe"
-              className="rounded-md border px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
-          <div className="grid gap-1">
-            <label className="text-sm font-medium" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              defaultValue="john@example.com"
-              className="rounded-md border px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Stage</TableHead>
+              <TableHead>Row</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {ROWS.map((row) => (
+              <TableRow key={row.name}>
+                <TableCell>{row.name}</TableCell>
+                <TableCell>{row.stage}</TableCell>
+                <TableCell>
+                  <Badge variant={row.ready ? "outline" : "destructive"}>
+                    {row.ready ? "Ready" : "Error"}
+                  </Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>
           </DialogClose>
-          <Button>Save changes</Button>
+          <Button>Save 2 Rows</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   ),
 }
 
+/** A dialog with no × at the top right, so only its buttons close it. */
 export const WithoutCloseButton: Story = {
   render: () => (
     <Dialog>
@@ -73,36 +98,15 @@ export const WithoutCloseButton: Story = {
       </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Session expiring</DialogTitle>
+          <DialogTitle>Session Expiring</DialogTitle>
           <DialogDescription>
             Your session will expire in 5 minutes. Do you want to extend it?
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline">Sign out</Button>
-          <Button>Extend session</Button>
+          <Button variant="outline">Sign Out</Button>
+          <Button>Extend Session</Button>
         </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  ),
-}
-
-export const Informational: Story = {
-  render: () => (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Learn more</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>About this feature</DialogTitle>
-          <DialogDescription>
-            This feature allows you to analyze trends over time and generate
-            reports automatically. Data is refreshed every 24 hours from your
-            connected sources.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter showCloseButton />
       </DialogContent>
     </Dialog>
   ),

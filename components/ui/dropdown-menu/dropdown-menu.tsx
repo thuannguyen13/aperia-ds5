@@ -36,7 +36,13 @@ function DropdownMenuContent({
   align = "start",
   sideOffset = 4,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
+  // Aperia: written out so the props table can describe them.
+  /** Which edge of the trigger the menu lines up with. */
+  align?: "start" | "center" | "end"
+  /** The gap between the trigger and the menu, in pixels. */
+  sideOffset?: number
+}) {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
@@ -64,7 +70,9 @@ function DropdownMenuItem({
   variant = "default",
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
+  /** Indents the item to line up with items that have an icon or a check. */
   inset?: boolean
+  /** `destructive` marks an item that deletes or removes something. */
   variant?: "default" | "destructive"
 }) {
   return (

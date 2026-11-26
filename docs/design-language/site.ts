@@ -95,37 +95,30 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "button",
           name: "Button",
-          lead: "A button starts an action, such as saving a form or opening a sheet.",
         },
         {
           dir: "button-group",
           name: "Button Group",
-          lead: "A button group joins related buttons into one row with shared edges.",
         },
         {
           dir: "toggle",
           name: "Toggle",
-          lead: "A toggle is a button that stays pressed while its option is on.",
         },
         {
           dir: "toggle-group",
           name: "Toggle Group",
-          lead: "A toggle group is a row of toggles in which one or several options can be on.",
         },
         {
           dir: "dropdown-menu",
           name: "Dropdown Menu",
-          lead: "A dropdown menu lists actions or options under a button.",
         },
         {
           dir: "context-menu",
           name: "Context Menu",
-          lead: "A context menu lists the actions for an item when people right-click it.",
         },
         {
           dir: "menubar",
           name: "Menubar",
-          lead: "A menubar is a row of menus that stays on screen, as in a desktop app.",
         },
       ],
     },
@@ -135,52 +128,42 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "alert",
           name: "Alert",
-          lead: "An alert shows a message about a page or a section inside its content.",
         },
         {
           dir: "badge",
           name: "Badge",
-          lead: "A badge shows a short status, count, or label beside other content.",
         },
         {
           dir: "sonner",
           name: "Toast",
-          lead: "A toast confirms that an action finished, in a corner of the screen.",
         },
         {
           dir: "tooltip",
           name: "Tooltip",
-          lead: "A tooltip shows a short label for a control when people point at it or focus it.",
         },
         {
           dir: "hover-card",
           name: "Hover Card",
-          lead: "A hover card shows a preview of a linked record when people point at the link.",
         },
         {
           dir: "progress",
           name: "Progress",
-          lead: "A progress bar shows how much of a task is done.",
         },
         {
           dir: "spinner",
           name: "Spinner",
-          lead: "A spinner shows that an action is running, inside a button or a small area.",
         },
         {
           dir: "skeleton",
           name: "Skeleton",
-          lead: "A skeleton holds the shape of content while it loads.",
         },
         {
           dir: "empty",
           name: "Empty",
-          lead: "Empty is the layout that an empty state is built from, with an icon, a title, a line of text, and actions.",
         },
         {
           dir: "kbd",
           name: "Kbd",
-          lead: "Kbd shows a keyboard key or shortcut, such as ⌘K.",
         },
       ],
     },
@@ -190,17 +173,14 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "card",
           name: "Card",
-          lead: "A card groups the content and actions about one subject in a box.",
         },
         {
           dir: "item",
           name: "Item",
-          lead: "An item is one row of content with optional media, a title, a description, and actions.",
         },
         {
           dir: "dialog",
           name: "Dialog",
-          lead: "A dialog opens over the page to ask for a decision or a short input.",
         },
         {
           dir: "alert-dialog",
@@ -209,32 +189,26 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "sheet",
           name: "Sheet",
-          lead: "A sheet slides in from the side of the screen to hold a form or details without leaving the page.",
         },
         {
           dir: "drawer",
           name: "Drawer",
-          lead: "A drawer slides up from the bottom of the screen, mostly on a phone.",
         },
         {
           dir: "popover",
           name: "Popover",
-          lead: "A popover shows controls or content in a panel that opens from a button.",
         },
         {
           dir: "accordion",
           name: "Accordion",
-          lead: "An accordion is a list of headings that each open to show their content.",
         },
         {
           dir: "collapsible",
           name: "Collapsible",
-          lead: "A collapsible shows or hides one section of content.",
         },
         {
           dir: "tabs",
           name: "Tabs",
-          lead: "Tabs switch between views of related content in one place.",
         },
       ],
     },
@@ -244,7 +218,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "app-shell",
           name: "App Shell",
-          lead: "An app shell frames every page with a sidebar, a top bar, or both, and a main content area.",
         },
         {
           dir: "sidebar",
@@ -253,27 +226,22 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "top-bar",
           name: "Top Bar",
-          lead: "A top bar runs across the top of the shell and holds the app's logo, its pages, Search, and the account.",
         },
         {
           dir: "breadcrumb",
           name: "Breadcrumb",
-          lead: "A breadcrumb shows where a page sits in the app and links to the pages above it.",
         },
         {
           dir: "navigation-menu",
           name: "Navigation Menu",
-          lead: "A navigation menu is a row of links whose items can open panels of more links.",
         },
         {
           dir: "pagination",
           name: "Pagination",
-          lead: "Pagination moves between the pages of a long list.",
         },
         {
           dir: "command",
           name: "Command",
-          lead: "A command menu narrows a list of actions or records as people type.",
         },
       ],
     },
@@ -283,43 +251,34 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "checkbox",
           name: "Checkbox",
-          lead: "A checkbox turns one option on or off, or picks several options from a list.",
         },
         {
           dir: "radio-group",
           name: "Radio Group",
-          lead: "A radio group picks one option from a short list that is always in view.",
         },
         {
           dir: "switch",
           name: "Switch",
-          lead: "A switch turns a setting on or off, and the change applies at once.",
         },
         {
           dir: "select",
           name: "Select",
-          lead: "A select picks one option from a list that opens under it.",
         },
         {
           dir: "native-select",
           name: "Native Select",
-          lead: "A native select is the browser's own select, for places where the system list works better.",
         },
         {
           dir: "combobox",
           name: "Combobox",
-          lead: "A combobox picks one or several options from a list that people narrow by typing.",
-          pattern: "patterns/pickers.md",
         },
         {
           dir: "slider",
           name: "Slider",
-          lead: "A slider picks a value or a range by dragging along a track.",
         },
         {
           dir: "calendar",
           name: "Calendar",
-          lead: "A calendar picks a day or a span of days from a month grid.",
         },
         {
           dir: "date-picker",
@@ -333,32 +292,26 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "input",
           name: "Input",
-          lead: "An input takes one line of text.",
         },
         {
           dir: "input-group",
           name: "Input Group",
-          lead: "An input group joins an input with icons, text, or buttons inside one edge.",
         },
         {
           dir: "input-otp",
           name: "Input OTP",
-          lead: "An OTP input takes a one-time code, one character in each slot.",
         },
         {
           dir: "textarea",
           name: "Textarea",
-          lead: "A textarea takes several lines of text.",
         },
         {
           dir: "field",
           name: "Field",
-          lead: "A field puts a label, a control, help text, and an error together.",
         },
         {
           dir: "label",
           name: "Label",
-          lead: "A label names a control and focuses it when people click it.",
         },
       ],
     },
@@ -368,22 +321,18 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "avatar",
           name: "Avatar",
-          lead: "An avatar shows the picture of a person or a record, or its initials when it has none.",
         },
         {
           dir: "attachment",
           name: "Attachment",
-          lead: "An attachment shows a file added to a message, with its name and type.",
         },
         {
           dir: "carousel",
           name: "Carousel",
-          lead: "A carousel shows a set of items one view at a time, with buttons to move between them.",
         },
         {
           dir: "aspect-ratio",
           name: "Aspect Ratio",
-          lead: "Aspect Ratio keeps content, such as an image, at a set ratio of width to height.",
         },
       ],
     },
@@ -393,12 +342,10 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "table",
           name: "Table",
-          lead: "A table shows records in rows and columns.",
         },
         {
           dir: "data-table",
           name: "Data Table",
-          lead: "A data table is a table with sorting, filtering, column choice, and paging built in.",
           pattern: "patterns/tables.md",
         },
       ],
@@ -409,7 +356,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "chart",
           name: "Chart",
-          lead: "A chart shows numbers as bars, lines, or areas, with the shared axes, grid, and tooltip.",
         },
       ],
     },
@@ -419,17 +365,14 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "message",
           name: "Message",
-          lead: "A message is one turn in a chat, with the sender's picture and the text.",
         },
         {
           dir: "bubble",
           name: "Bubble",
-          lead: "A bubble holds the text of one chat message.",
         },
         {
           dir: "marker",
           name: "Marker",
-          lead: "A marker labels a point in a chat, such as Today or Conversation started.",
         },
       ],
     },
@@ -439,22 +382,18 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "separator",
           name: "Separator",
-          lead: "A separator draws a line between groups of content.",
         },
         {
           dir: "scroll-area",
           name: "Scroll Area",
-          lead: "A scroll area scrolls its content with a thin scrollbar.",
         },
         {
           dir: "resizable",
           name: "Resizable",
-          lead: "Resizable panels let people drag the line between two panels to change their sizes.",
         },
         {
           dir: "direction",
           name: "Direction",
-          lead: "Direction sets whether content runs left to right or right to left.",
         },
       ],
     },
@@ -532,7 +471,6 @@ export const PATTERNS: Section<SkillPage> = {
       pages: [
         { file: "patterns/buttons-and-actions.md" },
         { file: "patterns/forms-in-sheets.md" },
-        { file: "patterns/pickers.md" },
         { file: "patterns/confirmations-and-delete.md" },
         { file: "patterns/files-and-images.md" },
       ],

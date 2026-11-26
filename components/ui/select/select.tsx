@@ -30,6 +30,8 @@ function SelectTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  // Aperia: written out so the props table can describe it.
+  /** The trigger's size. */
   size?: "sm" | "default"
 }) {
   return (
@@ -99,7 +101,13 @@ function SelectItem({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Item>) {
+}: React.ComponentProps<typeof SelectPrimitive.Item> & {
+  // Aperia: Radix's own props, written out so the props table can describe them.
+  /** The value the select takes when people pick this option. */
+  value: string
+  /** Keeps the option from being picked. Give its reason in a `ReasonTooltip`. */
+  disabled?: boolean
+}) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"

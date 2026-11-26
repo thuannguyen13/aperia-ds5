@@ -29,7 +29,9 @@ function ToggleGroup({
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   VariantProps<typeof toggleVariants> & {
+    /** The gap between the toggles, in steps of 4px. */
     spacing?: number
+    /** The direction the toggles run in. */
     orientation?: "horizontal" | "vertical"
   }) {
   return (

@@ -119,6 +119,7 @@ export function FilePicker({
   accept?: string
   /** What may be picked, under the drop zone, such as "PDF or XLSX, up to 4 MB each." */
   hint?: React.ReactNode
+  /** Whether no file can be added. Give a `reason` to say why. */
   disabled?: boolean
   /** Why no file can be added while it is disabled, under the drop zone. */
   reason?: string | null
@@ -128,6 +129,7 @@ export function FilePicker({
   href: (id: FileId) => string
   /** Told as a file is taken off, so a waiting one can be deleted. */
   onRemove?: (file: PickedFile) => void
+  /** Lists the downloads only, with no trash buttons and no drop zone. */
   readOnly?: boolean
   /** What a read-only list with no files says, such as "No attachments". */
   none?: string

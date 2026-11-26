@@ -2,8 +2,7 @@ import { Meta, Canvas } from "@storybook/addon-docs/blocks"
 import source from "../../../plugins/aperia-ds5/skills/design/foundations/app-shell.md?raw"
 import * as AppShell from "../../../components/ui/app-shell/app-shell.stories"
 import { SkillDoc } from "../skill-doc"
-import { appShellAnatomy } from "../examples/pattern-anatomy"
-import { scaffoldExamples } from "../examples/scaffold.example"
+import { appShellAnatomy } from "../examples/app-shell-anatomy"
 import { Captioned } from "../blocks"
 
 <Meta title="Foundations/Layout/App Shell" />
@@ -11,8 +10,8 @@ import { Captioned } from "../blocks"
 <SkillDoc
   source={source}
   after={{
-    "Anatomy": appShellAnatomy,
-    "What is available": (
+    Anatomy: appShellAnatomy,
+    Principles: (
       <>
         <Captioned caption="A shell with a sidebar. Search is the first entry of the sidebar, and the pane starts at the top of the shell.">
           <Canvas
@@ -30,6 +29,5 @@ import { Captioned } from "../blocks"
         </Captioned>
       </>
     ),
-    "On a phone": scaffoldExamples["@intro"],
   }}
 />

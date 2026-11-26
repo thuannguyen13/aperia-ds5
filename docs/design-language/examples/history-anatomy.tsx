@@ -1,5 +1,5 @@
 import { ArrowRightIcon, PencilIcon, PlusIcon } from "lucide-react"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import {
   RecordActivity,
   Timeline,
@@ -9,7 +9,7 @@ import {
 } from "../recipes"
 
 // The Anatomy drawing of the History page: a record's history card with its first entries, drawn inline since the sheet
-// that View All opens is not part of it. Each part is marked in the order of the part list in history.md.
+// that View All opens is not part of it. Each part is marked in the order of PARTS.
 
 type Entry = {
   id: number
@@ -93,8 +93,45 @@ const CONTENT = "[data-slot=card-content] ol > li"
 const FIRST = `${CONTENT}:nth-child(1)`
 const SECOND = `${CONTENT}:nth-child(2)`
 
+/** The history card's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="History card">
+    A titled card on the record's page that holds the latest items as a timeline.
+  </AnatomyPart>,
+  <AnatomyPart name="Title">The card's heading, such as "Activity".</AnatomyPart>,
+  <AnatomyPart name="View All" optional>
+    An outline button at the end of the card's header that opens every item in a
+    sheet.
+  </AnatomyPart>,
+  <AnatomyPart name="Item">One thing that happened. Items run newest first.</AnatomyPart>,
+  <AnatomyPart name="Icon">
+    A small icon at the start of an item that shows its kind, such as an arrow
+    for a stage change.
+  </AnatomyPart>,
+  <AnatomyPart name="What happened">
+    A sentence that says what changed, such as "Changed stage from Demo to
+    Proposal".
+  </AnatomyPart>,
+  <AnatomyPart name="When">
+    The time since the item happened, such as "3d ago", under the sentence.
+  </AnatomyPart>,
+  <AnatomyPart name="Who" optional>
+    The name of the person who made the change, after the time. An item the app
+    made has no person.
+  </AnatomyPart>,
+  <AnatomyPart name="Note" optional>
+    A box with a muted fill under an item that holds the text of a note, three
+    lines at most.
+  </AnatomyPart>,
+  <AnatomyPart name="Line" optional>
+    A thin vertical divider under the icon that joins it to the next item's icon.
+    The last item has none.
+  </AnatomyPart>,
+]
+
 export const historyAnatomy = (
   <Anatomy
+    legend={PARTS}
     zoom={1.25}
     targets={{
       1: { selector: "[data-slot=card]", side: "top", align: "start" },

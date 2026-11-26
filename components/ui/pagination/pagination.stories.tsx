@@ -13,11 +13,16 @@ const meta: Meta<typeof Pagination> = {
   title: "Components/Navigation/Pagination",
   component: Pagination,
   tags: ["autodocs"],
+  // Their props get a table each on the component's page.
+  parameters: {
+    docs: { subcomponents: { PaginationLink, PaginationPrevious } },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Pagination>
 
+/** The current page is marked with `isActive`. */
 export const Default: Story = {
   render: () => (
     <Pagination>
@@ -44,6 +49,7 @@ export const Default: Story = {
   ),
 }
 
+/** Ellipses stand for the pages left out. */
 export const WithEllipsis: Story = {
   render: () => (
     <Pagination>

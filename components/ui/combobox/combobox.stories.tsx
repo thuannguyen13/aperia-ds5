@@ -1,8 +1,11 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { matches } from "@/lib/search"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Button } from "../button/button"
+import { Field, FieldDescription, FieldLabel } from "../field/field"
 import { InputGroupAddon } from "../input-group/input-group"
+import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../dialog/dialog"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../sheet/sheet"
 import {
@@ -27,13 +30,18 @@ import {
 const meta: Meta<typeof Combobox> = {
   title: "Components/Selection/Combobox",
   component: Combobox,
-  tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component: "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=21180-33376)",
-      },
-    },
+  parameters: { docs: { subcomponents: { ComboboxInput, ComboboxChip } } },
+  // Base UI's props, which docgen cannot read: the ones apps set.
+  argTypes: {
+    items: { control: false, table: { type: { summary: "Item[] | Group[]" } }, description: "The options, or groups of options. Items can be strings or objects." },
+    value: { control: false, table: { type: { summary: "Item | Item[] | null" } }, description: "The picked item, or an array of items with `multiple`. Pass it with `onValueChange` for a field the app controls." },
+    defaultValue: { control: false, table: { type: { summary: "Item | Item[] | null" } }, description: "The item picked at the start, for a field that keeps its own state." },
+    onValueChange: { control: false, table: { type: { summary: "(value, details) => void" } }, description: "Called with the new pick. `details.cancel()` stops the pick, as an Add row does." },
+    multiple: { control: false, table: { type: { summary: "boolean" } }, description: "Picks several items, which show as chips." },
+    filter: { control: false, table: { type: { summary: "(item, query) => boolean" } }, description: "Decides which items match what was typed. Use `matches` from the library for case, accents, and punctuation." },
+    itemToStringLabel: { control: false, table: { type: { summary: "(item) => string" } }, description: "The text of an item, for items that are objects." },
+    autoHighlight: { control: false, table: { type: { summary: "boolean" } }, description: "Highlights the first match as people type, so Enter picks it." },
+    disabled: { control: false, table: { type: { summary: "boolean" } }, description: "Stops people from using the field." },
   },
 }
 
@@ -47,30 +55,35 @@ const timezones = [
   { value: "Europe", items: ["London (GMT)", "Berlin (CET)"] },
 ]
 
+/** One option from a list, narrowed as people type. */
 export const Default: Story = {
   render: () => (
-    <Combobox items={states}>
-      <ComboboxInput placeholder="Select a state" className="w-64" />
-      <ComboboxContent>
-        <ComboboxEmpty>No states found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+    <Field className="w-64">
+      <FieldLabel htmlFor="state">State</FieldLabel>
+      <Combobox items={states}>
+        <ComboboxInput id="state" placeholder="Select a state" />
+        <ComboboxContent>
+          <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </Field>
   ),
 }
 
+/** A clear button shows while an option is picked. */
 export const WithClear: Story = {
   render: () => (
     <Combobox items={states} defaultValue="Texas">
       <ComboboxInput placeholder="Select a state" showClear className="w-64" />
       <ComboboxContent>
-        <ComboboxEmpty>No states found.</ComboboxEmpty>
+        <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
@@ -83,12 +96,13 @@ export const WithClear: Story = {
   ),
 }
 
+/** Options under labels. */
 export const WithGroups: Story = {
   render: () => (
     <Combobox items={timezones}>
       <ComboboxInput placeholder="Select timezone" className="w-64" />
       <ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+        <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
         <ComboboxList>
           {(group: (typeof timezones)[number], index: number) => (
             <ComboboxGroup key={group.value} items={group.items}>
@@ -118,7 +132,7 @@ const people = [
 ]
 type Person = (typeof people)[number]
 
-// A picture at the start of each option; the picked one shows at the start of the field.
+/** A picture at the start of each option, and the picked one at the start of the field. */
 export const WithMedia: Story = {
   render: () => {
     const anchor = useComboboxAnchor()
@@ -129,15 +143,15 @@ export const WithMedia: Story = {
           <ComboboxInput placeholder="Select a person" className="w-full">
             {picked && (
               <InputGroupAddon align="inline-start">
-                <Avatar size="xs" colors={picked.colors} className="size-4">
-                  <AvatarFallback className="text-[8px]!">{picked.initials}</AvatarFallback>
+                <Avatar size="2xs" colors={picked.colors}>
+                  <AvatarFallback>{picked.initials}</AvatarFallback>
                 </Avatar>
               </InputGroupAddon>
             )}
           </ComboboxInput>
         </div>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No people found.</ComboboxEmpty>
+          <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
           <ComboboxList>
             {(person: Person) => (
               <ComboboxItem key={person.id} value={person}>
@@ -155,6 +169,7 @@ export const WithMedia: Story = {
   },
 }
 
+/** Several options, each a chip in the field. */
 export const Multiple: Story = {
   render: () => {
     const anchor = useComboboxAnchor()
@@ -173,7 +188,7 @@ export const Multiple: Story = {
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No states found.</ComboboxEmpty>
+          <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
@@ -187,6 +202,78 @@ export const Multiple: Story = {
   },
 }
 
+type Product = { id: number; name: string; letters: string; kept?: string }
+
+const products: Product[] = [
+  { id: 21, name: "Ask Nanci", letters: "AN", kept: "This item is in use and cannot be removed." },
+  { id: 22, name: "Merchant Portal", letters: "MP" },
+  { id: 23, name: "Chargeback Shield", letters: "CS" },
+  { id: 24, name: "Payout Insights", letters: "PI" },
+  { id: 25, name: "Risk Monitor", letters: "RM" },
+]
+
+/** Records as chips, where a chip that cannot be removed says why on hover. */
+export const SeveralRecords: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<Product[]>([products[0], products[2]])
+    const anchor = useComboboxAnchor()
+    return (
+      <Field className="w-96 max-w-full">
+        <FieldLabel htmlFor="products">Products</FieldLabel>
+        <Combobox
+          multiple
+          items={products}
+          value={value}
+          // A kept product stays, whichever way the field tried to take it off.
+          onValueChange={(next: Product[]) =>
+            setValue([...next, ...value.filter((each) => each.kept && !next.includes(each))])
+          }
+          itemToStringLabel={(product: Product) => product.name}
+          filter={(product: Product, query) => matches(product.name, query.trim())}
+          autoHighlight
+        >
+          <ComboboxChips ref={anchor} className="w-full">
+            <ComboboxValue>
+              {(chips: Product[]) => (
+                <React.Fragment>
+                  {chips.map((product) => (
+                    <ComboboxChip key={product.id} className="pl-0.5" showRemove={!product.kept}>
+                      <ReasonTooltip reason={product.kept}>
+                        <Avatar size="2xs" shape="square">
+                          <AvatarFallback>{product.letters}</AvatarFallback>
+                        </Avatar>
+                        {product.name}
+                      </ReasonTooltip>
+                    </ComboboxChip>
+                  ))}
+                  <ComboboxChipsInput
+                    id="products"
+                    placeholder={chips.length === 0 ? "Pick products" : undefined}
+                  />
+                </React.Fragment>
+              )}
+            </ComboboxValue>
+          </ComboboxChips>
+          <ComboboxContent anchor={anchor}>
+            <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
+            <ComboboxList>
+              {(product: Product) => (
+                <ComboboxItem key={product.id} value={product}>
+                  <Avatar size="xs" shape="square">
+                    <AvatarFallback>{product.letters}</AvatarFallback>
+                  </Avatar>
+                  {product.name}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </Field>
+    )
+  },
+}
+
+/** A button opens the list, with its search inside. */
 export const WithTrigger: Story = {
   render: () => (
     <Combobox items={states} defaultValue="Florida">
@@ -195,7 +282,7 @@ export const WithTrigger: Story = {
       </ComboboxTrigger>
       <ComboboxContent>
         <ComboboxInput placeholder="Search states" showTrigger={false} />
-        <ComboboxEmpty>No states found.</ComboboxEmpty>
+        <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
@@ -208,31 +295,35 @@ export const WithTrigger: Story = {
   ),
 }
 
+/** A picker that waits on another pick says why in the line under it. */
 export const Disabled: Story = {
-  render: () => (
-    <Combobox items={states}>
-      <ComboboxInput placeholder="Select a state" disabled className="w-64" />
-      <ComboboxContent>
-        <ComboboxList>
-          {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
-  ),
+  render: () => {
+    const reasonId = React.useId()
+    return (
+      <Field className="w-72">
+        <FieldLabel htmlFor="contact">Contact</FieldLabel>
+        <Combobox items={[]} disabled>
+          <ComboboxInput
+            id="contact"
+            placeholder="Pick a contact"
+            disabled
+            aria-describedby={reasonId}
+          />
+        </Combobox>
+        <FieldDescription id={reasonId}>Pick a prospect first.</FieldDescription>
+      </Field>
+    )
+  },
 }
 
-const allStates = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+const allStates = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland"]
 
 function StateField() {
   return (
     <Combobox items={allStates}>
       <ComboboxInput id="state" placeholder="Select a state" className="w-full" />
       <ComboboxContent>
-        <ComboboxEmpty>No states found.</ComboboxEmpty>
+        <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
@@ -245,7 +336,7 @@ function StateField() {
   )
 }
 
-/** In a sheet, the list scrolls, and Escape closes the list before the sheet. */
+/** The list scrolls inside a sheet. */
 export const InASheet: Story = {
   name: "In a Sheet",
   render: () => (
@@ -254,19 +345,21 @@ export const InASheet: Story = {
         <Button variant="outline">Edit Address</Button>
       </SheetTrigger>
       <SheetContent aria-describedby={undefined}>
-        <SheetHeader className="border-b">
+        <SheetHeader>
           <SheetTitle>Edit Address</SheetTitle>
         </SheetHeader>
-        <div className="flex flex-col gap-2 p-4">
-          <label htmlFor="state" className="text-sm font-medium">State</label>
-          <StateField />
+        <div className="p-4">
+          <Field>
+            <FieldLabel htmlFor="state">State</FieldLabel>
+            <StateField />
+          </Field>
         </div>
       </SheetContent>
     </Sheet>
   ),
 }
 
-/** In a dialog, the list scrolls, and Escape closes the list before the dialog. */
+/** The list scrolls inside a dialog. */
 export const InADialog: Story = {
   name: "In a Dialog",
   render: () => (
@@ -278,10 +371,10 @@ export const InADialog: Story = {
         <DialogHeader>
           <DialogTitle>Edit Address</DialogTitle>
         </DialogHeader>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="state" className="text-sm font-medium">State</label>
+        <Field>
+          <FieldLabel htmlFor="state">State</FieldLabel>
           <StateField />
-        </div>
+        </Field>
       </DialogContent>
     </Dialog>
   ),

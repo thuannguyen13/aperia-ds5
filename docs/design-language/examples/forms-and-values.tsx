@@ -16,21 +16,13 @@ import {
   FileDrop,
   Input,
   MoneyInput,
-  NativeSelect,
-  NativeSelectOption,
 } from "aperia-ds5"
 import { HiddenValue, StatTile } from "../recipes"
 import { DoDont } from "../blocks"
-import { PROSPECTS as PROSPECT_RECORDS, ProspectPicker } from "./pickers"
 
 // Live Do / Don't pairs for the Patterns pages on forms, actions and values, keyed by the rule's heading.
 
 const narrow = "w-full max-w-60"
-
-const PROSPECTS = [
-  { id: "1", name: "First National Bank", detail: "Omaha, NE" },
-  { id: "2", name: "Harbor Freight Payments", detail: "Chicago, IL" },
-]
 
 function Labeled({
   id,
@@ -91,36 +83,6 @@ export const formsExamples = {
         />
       }
       badNote="no label, an instruction in the placeholder"
-    />
-  ),
-}
-
-export const pickerExamples = {
-  "Show each record's picture": (
-    <DoDont
-      good={
-        <Labeled id="do-prospect" label="Prospect">
-          <ProspectPicker
-            id="do-prospect"
-            prospects={PROSPECT_RECORDS}
-            value={1}
-            onChange={() => {}}
-          />
-        </Labeled>
-      }
-      goodNote="open it: each row has its logo and city"
-      bad={
-        <Labeled id="dont-prospect" label="Prospect">
-          <NativeSelect id="dont-prospect" defaultValue="1">
-            {PROSPECTS.map((p) => (
-              <NativeSelectOption key={p.id} value={p.id}>
-                {p.name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Labeled>
-      }
-      badNote="a plain list of names"
     />
   ),
 }

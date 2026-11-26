@@ -5,6 +5,7 @@ const meta: Meta<typeof ScrollArea> = {
   title: "Components/Layout/Scroll Area",
   component: ScrollArea,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { ScrollBar } } },
 }
 
 export default meta
@@ -29,6 +30,7 @@ const tags = [
   "wontfix",
 ]
 
+/** A list that scrolls up and down in a box of set height. */
 export const Default: Story = {
   render: () => (
     <ScrollArea className="h-56 w-64 rounded-lg border">
@@ -44,6 +46,7 @@ export const Default: Story = {
   ),
 }
 
+/** Content wider than the box, with a horizontal bar. */
 export const Horizontal: Story = {
   render: () => (
     <ScrollArea className="w-72 whitespace-nowrap rounded-lg border">
@@ -62,6 +65,7 @@ export const Horizontal: Story = {
   ),
 }
 
+/** A list of people that scrolls in a box. */
 export const TallContent: Story = {
   render: () => (
     <ScrollArea className="h-72 w-80 rounded-lg border">

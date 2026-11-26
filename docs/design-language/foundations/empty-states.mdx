@@ -1,9 +1,7 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks"
 import source from "../../../plugins/aperia-ds5/skills/design/foundations/empty-states.md?raw"
-import * as EmptyMessageStories from "../recipes/empty-message.stories"
 import * as EmptyValue from "../recipes/empty-value.stories"
 import { SkillDoc } from "../skill-doc"
-import { PatternCode } from "../component-page"
 import { Captioned } from "../blocks"
 import { missingValueExamples } from "../examples/page-patterns"
 import { emptyStateExamples } from "../examples/empty-state"
@@ -14,9 +12,8 @@ import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
 <SkillDoc
   source={source}
   after={{
-    ...emptyStateExamples,
-    "Show every empty value the same way": missingValueExamples["Show a missing value as a dash"],
-    "A missing value": (
+    Anatomy: emptyStatesAnatomy,
+    Principles: (
       <>
         <Captioned caption="A table of merchants. A missing value is a dash, 0 shows as 0, and an amount this user may not see shows as $XX,XXX.">
           <Canvas of={EmptyValue.InTable} sourceState="none" />
@@ -26,7 +23,19 @@ import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
         </Captioned>
       </>
     ),
-    "Anatomy": emptyStatesAnatomy,
+    "Choosing an empty state": (
+      <>
+        {emptyStateExamples["An empty container"]}
+        {emptyStateExamples["No matches"]}
+      </>
+    ),
+    "Use the empty state, never bare text":
+      emptyStateExamples["Use the empty state, never bare text"],
+    "Move Add into an empty card":
+      emptyStateExamples["Move Add into an empty card"],
+    "Say only what helps": emptyStateExamples["Say only what helps"],
+    "Never say who to ask": emptyStateExamples["Never say who to ask"],
+    "Show every empty value the same way":
+      missingValueExamples["Show a missing value as a dash"],
   }}
-  code={<PatternCode components={[{ name: "Empty State", stories: EmptyMessageStories }]} />}
 />

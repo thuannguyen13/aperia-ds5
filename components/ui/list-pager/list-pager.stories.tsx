@@ -9,12 +9,7 @@ const meta: Meta<typeof ListPager> = {
   tags: ["!dev"],
   parameters: {
     layout: "padded",
-    docs: {
-      description: {
-        component:
-          "The footer under a list, with its row count and links to its pages.",
-      },
-    },
+    docs: { usage: ListPagerUsage },
   },
   argTypes: { onPageChange: { control: false } },
 }
@@ -22,7 +17,20 @@ const meta: Meta<typeof ListPager> = {
 export default meta
 type Story = StoryObj<typeof ListPager>
 
-/** A long list on its second page: the range, then Previous, the page numbers, and Next. */
+function ListPagerUsage() {
+  const [page, setPage] = useState(1)
+  return (
+    <ListPager
+      page={page}
+      total={312}
+      noun={["merchant", "merchants"]}
+      onPageChange={setPage}
+      href={(to) => `?page=${to}`}
+    />
+  )
+}
+
+/** A long list on its second page. */
 export const Pages: Story = {
   render: function Render() {
     const [page, setPage] = useState(2)
@@ -37,7 +45,7 @@ export const Pages: Story = {
   },
 }
 
-/** Deep in a long list: the first and last pages stay, with an ellipsis for each run left out. */
+/** Deep in a long list, the first and last pages stay, with an ellipsis for each run left out. */
 export const MiddlePage: Story = {
   render: function Render() {
     const [page, setPage] = useState(7)
@@ -52,7 +60,7 @@ export const MiddlePage: Story = {
   },
 }
 
-/** The first page: Previous is disabled and says why. */
+/** On the first page, Previous is disabled and says why. */
 export const FirstPage: Story = {
   render: function Render() {
     const [page, setPage] = useState(1)
@@ -67,7 +75,7 @@ export const FirstPage: Story = {
   },
 }
 
-/** A list that fits one page: the count alone. */
+/** A list that fits one page shows its count alone. */
 export const OnePage: Story = {
   args: { page: 1, total: 6, noun: ["merchant", "merchants"] },
 }

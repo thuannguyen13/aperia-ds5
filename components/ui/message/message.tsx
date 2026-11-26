@@ -15,7 +15,10 @@ function Message({
   className,
   align = "start",
   ...props
-}: React.ComponentProps<"div"> & { align?: "start" | "end" }) {
+}: React.ComponentProps<"div"> & {
+  /** Which side the message sits on: `"start"` for the other person, `"end"` for the person using the app. */
+  align?: "start" | "end"
+}) {
   return (
     <div
       data-slot="message"

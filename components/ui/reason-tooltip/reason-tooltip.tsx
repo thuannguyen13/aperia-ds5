@@ -15,7 +15,9 @@ export function ReasonTooltip({
   reason,
   children,
 }: {
+  /** Why it cannot be used. Empty or left out, the content shows with no tooltip. */
   reason: string | null | undefined
+  /** The row, item, or control the reason is for. */
   children: ReactNode
 }) {
   const tap = useTapOpen()

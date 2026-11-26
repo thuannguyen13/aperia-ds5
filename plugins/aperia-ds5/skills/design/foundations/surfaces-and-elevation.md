@@ -44,13 +44,6 @@ A divider runs from its container's left edge to its right edge, and the content
 - **Do:** Split a popover into two sections that each keep the inset, so the divider spans the popover.
 - **Don't:** Draw a divider inside one padded box.
 
-### 4. Show a status on a badge, not a filled area
-
-A status color sits only on a badge, on a dot beside its word, or on an alert. A card, a row, a tile's number, and a switch never take it, because their content loses its contrast. See [Status](../patterns/status.md) for the colors.
-
-- **Do:** Show the state as a badge on a neutral surface.
-- **Don't:** Fill a whole card in the status color.
-
 ### 5. Show what responds before the pointer reaches it
 
 A touch screen has no hover and a keyboard never points, so anything that responds looks different at rest from something that does not.
@@ -72,5 +65,4 @@ Mark the element people see first by weight and size, then mute what is secondar
 - Give a menu `shadow-md`, a dialog and a sheet `shadow-lg`, and a row or card people drag `shadow-xl`. Write no shadow value of your own.
 - Dim the page behind a panel of your own with `bg-overlay`, and never blur it.
 - Take a corner from the component, such as [`Avatar`](../components/avatar.md) with `shape="square"` for a company's picture. Never square a picture with a radius class.
-- Show a status with [`Badge`](../components/badge.md). Put no `bg-status-*` class on a [`Card`](../components/card.md), a `TableRow`, or a tile.
 - Set a part apart inside a card with `bg-muted/50`, as `CardFooter` does. Use no `Card`, `surface`, or bordered box there.

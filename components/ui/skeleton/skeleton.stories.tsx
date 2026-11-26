@@ -5,15 +5,20 @@ const meta: Meta<typeof Skeleton> = {
   title: "Components/Communication/Skeleton",
   component: Skeleton,
   tags: ["autodocs"],
+  argTypes: {
+    className: { control: "text", table: { type: { summary: "string" } }, description: "Sets the shape and size, such as `h-4 w-48`." },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof Skeleton>
 
+/** One line of text that has not loaded yet. */
 export const Default: Story = {
   render: () => <Skeleton className="h-4 w-48" />,
 }
 
+/** The shape of a card with a picture, two lines, and a person. */
 export const Card: Story = {
   render: () => (
     <div className="flex flex-col gap-3 rounded-lg border p-4 w-72">
@@ -33,6 +38,7 @@ export const Card: Story = {
   ),
 }
 
+/** Five list items, each with a picture and two lines. */
 export const ListItems: Story = {
   render: () => (
     <div className="space-y-3 w-80">
@@ -49,6 +55,7 @@ export const ListItems: Story = {
   ),
 }
 
+/** A table of a header row and four rows. */
 export const Table: Story = {
   render: () => (
     <div className="w-[min(32rem,85vw)] space-y-2">

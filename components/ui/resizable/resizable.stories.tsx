@@ -9,11 +9,23 @@ const meta: Meta<typeof ResizablePanelGroup> = {
   title: "Components/Layout/Resizable",
   component: ResizablePanelGroup,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { ResizablePanel, ResizableHandle } } },
+  argTypes: {
+    orientation: {
+      control: false,
+      description: "Whether the panels sit side by side or one above the other.",
+      table: {
+        type: { summary: '"horizontal" | "vertical"' },
+        defaultValue: { summary: '"horizontal"' },
+      },
+    },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof ResizablePanelGroup>
 
+/** Two panels side by side. */
 export const Default: Story = {
   render: () => (
     <div className="h-48 w-[min(32rem,85vw)]">
@@ -37,6 +49,7 @@ export const Default: Story = {
   ),
 }
 
+/** Two panels, one above the other. */
 export const Vertical: Story = {
   render: () => (
     <div className="h-64 w-[min(32rem,85vw)]">
@@ -57,6 +70,7 @@ export const Vertical: Story = {
   ),
 }
 
+/** A main panel between two side panels, each with a smallest size. */
 export const ThreePanels: Story = {
   render: () => (
     <div className="h-48 w-[min(42rem,85vw)]">

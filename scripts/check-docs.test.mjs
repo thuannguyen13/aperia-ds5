@@ -205,3 +205,22 @@ test("an unconverted page gets none of the converted-only checks", () => {
   assert.equal(errors("hedge", old, "patterns/old.md").length, 0)
   assert.equal(errors("lead", old, "patterns/old.md").length, 0)
 })
+
+test("a converted page may have one Reference section, after Rules and before Composition", () => {
+  const ok = page(
+    "## Rules\n\n### 1. One\n\nText.\n\n## Reference\n\n### Voice\n\nText.\n\n## Composition\n\n- Use `Button`.\n"
+  )
+  assert.equal(found("structure", ok).length, 0)
+  const late = page(
+    "## Composition\n\n- Use `Button`.\n\n## Reference\n\n### Voice\n\nText.\n"
+  )
+  assert.equal(
+    found("structure", late).filter((m) => /out of order/.test(m)).length,
+    1
+  )
+  const twice = page("## Reference\n\nA.\n\n## Reference\n\nB.\n")
+  assert.equal(
+    found("structure", twice).filter((m) => /twice/.test(m)).length,
+    1
+  )
+})

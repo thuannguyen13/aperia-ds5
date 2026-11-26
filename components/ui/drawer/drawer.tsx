@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils"
 
 function Drawer({
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Root>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Root> & {
+  // Aperia: the library's own props, written out so the props table can describe them.
+  /** Whether the drawer is open, for one the app opens and closes itself. */
+  open?: boolean
+  /** Called when the drawer opens or closes. */
+  onOpenChange?: (open: boolean) => void
+  /** The edge the drawer slides in from. */
+  direction?: "top" | "right" | "bottom" | "left"
+}) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />
 }
 

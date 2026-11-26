@@ -20,7 +20,17 @@ function ResizablePanelGroup({
   )
 }
 
-function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
+function ResizablePanel({
+  ...props
+}: ResizablePrimitive.PanelProps & {
+  // Aperia: written out, so the docs read their types.
+  /** The panel's starting size, as a percentage of the group when a number. */
+  defaultSize?: number | string
+  /** The smallest size people can drag the panel to, in the same units. */
+  minSize?: number | string
+  /** The largest size people can drag the panel to, in the same units. */
+  maxSize?: number | string
+}) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
 }
 
@@ -29,6 +39,7 @@ function ResizableHandle({
   className,
   ...props
 }: ResizablePrimitive.SeparatorProps & {
+  /** Shows a grip on the line, so people see it can be dragged. */
   withHandle?: boolean
 }) {
   return (

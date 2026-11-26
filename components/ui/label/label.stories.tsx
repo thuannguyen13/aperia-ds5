@@ -7,25 +7,30 @@ const meta: Meta<typeof Label> = {
   title: "Components/Text Inputs/Label",
   component: Label,
   tags: ["autodocs"],
-  args: {
-    children: "Label text",
+  // Radix's props, which docgen cannot read: the ones apps set.
+  argTypes: {
+    htmlFor: {
+      control: false,
+      table: { type: { summary: "string" } },
+      description: "The `id` of the control the label names.",
+    },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Label>
 
-export const Default: Story = {}
-
+/** A label above an input. */
 export const WithInput: Story = {
   render: () => (
-    <div className="flex flex-col gap-1.5 w-64">
+    <div className="flex w-64 flex-col gap-1.5">
       <Label htmlFor="name">Full name</Label>
       <Input id="name" placeholder="Jane Doe" />
     </div>
   ),
 }
 
+/** A label beside a checkbox. */
 export const WithCheckbox: Story = {
   render: () => (
     <div className="flex items-center gap-2">

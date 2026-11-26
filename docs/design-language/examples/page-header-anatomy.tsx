@@ -7,7 +7,7 @@ import {
   RecordActions,
 } from "aperia-ds5"
 import { CheckIcon } from "lucide-react"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { PeopleStack, type StackPerson } from "../recipes"
 
 // The Anatomy drawing of the Page Header page: a record's header with every part, drawn inline since nothing opens a
@@ -24,8 +24,33 @@ const REPS: StackPerson[] = [
 
 const LINE = "[data-slot=page-header] > div"
 
+/** The page header's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Picture" optional>
+    An image at the start of the title's line, on a record's page.
+  </AnatomyPart>,
+  <AnatomyPart name="Title">The page's name, as a heading.</AnatomyPart>,
+  <AnatomyPart name="Subtitle" optional>
+    One line of muted text under the title, such as "Opportunity #659".
+  </AnatomyPart>,
+  <AnatomyPart name="Actions" optional>
+    The buttons at the end of the title's line, such as Send Proposal.
+  </AnatomyPart>,
+  <AnatomyPart name="Record actions" optional>
+    The buttons and the More actions (…) menu that follow the actions, such as
+    Edit and Delete.
+  </AnatomyPart>,
+  <AnatomyPart name="Properties" optional>
+    A row of facts under the title, each a small label over its value.
+  </AnatomyPart>,
+  <AnatomyPart name="People" optional>
+    A stack of pictures that shows who works on the record.
+  </AnatomyPart>,
+]
+
 export const pageHeaderAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: `${LINE} > :nth-child(1)`, side: "left" },
       2: {

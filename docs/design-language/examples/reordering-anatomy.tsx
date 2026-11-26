@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 
 // Reordering's anatomy: a pipeline's stages in a reorderable table, drawn inline since nothing opens a panel.
 
@@ -63,6 +63,20 @@ function Stages() {
 
 export const reorderingAnatomy = (
   <Anatomy
+    legend={[
+      <AnatomyPart name="List">
+        The group of rows that move among one another, such as a table body or
+        a stack of form rows. A row never leaves its list.
+      </AnatomyPart>,
+      <AnatomyPart name="Row">
+        One item of the list, such as a pipeline stage, with its own content
+        and its grip.
+      </AnatomyPart>,
+      <AnatomyPart name="Grip">
+        An icon button at the start of a row. People drag it with a pointer or
+        pick it up with the keyboard.
+      </AnatomyPart>,
+    ]}
     targets={{
       1: { selector: "[data-slot=table-body]", side: "bottom" },
       2: {

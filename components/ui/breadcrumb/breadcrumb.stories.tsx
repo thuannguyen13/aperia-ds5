@@ -18,6 +18,7 @@ const meta: Meta<typeof Breadcrumb> = {
 export default meta
 type Story = StoryObj<typeof Breadcrumb>
 
+/** The last crumb names the current page and is not a link. */
 export const Default: Story = {
   render: () => (
     <Breadcrumb>
@@ -27,17 +28,18 @@ export const Default: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/issues">Issues</BreadcrumbLink>
+          <BreadcrumbLink href="/prospects">Prospects</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Issue #42</BreadcrumbPage>
+          <BreadcrumbPage>Northwind Payments</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
   ),
 }
 
+/** An ellipsis in place of the crumbs left out. */
 export const WithEllipsis: Story = {
   render: () => (
     <Breadcrumb>

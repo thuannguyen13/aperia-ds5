@@ -1,5 +1,5 @@
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
@@ -62,8 +62,15 @@ function Item({
   size = "default",
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"div"> & {
+  // Aperia: written out so the props table can describe them.
+  /** Whether the item has no edge or fill (`default`), an edge (`outline`), or a fill (`muted`). */
+  variant?: "default" | "outline" | "muted"
+  /** The item's size. */
+  size?: "default" | "sm" | "xs"
+  /** Renders the item as its child, such as a link, so the whole item is that element. */
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return (
     <Comp
@@ -97,7 +104,11 @@ function ItemMedia({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) {
+}: React.ComponentProps<"div"> & {
+  // Aperia: written out so the props table can describe it.
+  /** What the media holds: an icon, or a picture. */
+  variant?: "default" | "icon" | "image"
+}) {
   return (
     <div
       data-slot="item-media"

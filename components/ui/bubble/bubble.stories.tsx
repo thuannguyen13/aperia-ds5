@@ -5,6 +5,7 @@ const meta: Meta<typeof Bubble> = {
   title: "Components/Chat/Bubble",
   component: Bubble,
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { BubbleContent, BubbleReactions } } },
   args: {
     variant: "default",
     align: "start",
@@ -14,36 +15,38 @@ const meta: Meta<typeof Bubble> = {
     variant: {
       control: "select",
       options: ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"],
+      description: "The type of bubble.",
+      table: {
+        type: { summary: '"default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive"' },
+        defaultValue: { summary: '"default"' },
+      },
     },
-    align: {
-      control: "select",
-      options: ["start", "end"],
-    },
+    align: { control: "select", options: ["start", "end"] },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Bubble>
 
+/** A bubble holding one line of a chat. */
 export const Default: Story = {}
 
-export const Secondary: Story = { args: { variant: "secondary" } }
-
-export const Muted: Story = { args: { variant: "muted" } }
-
-export const Tinted: Story = { args: { variant: "tinted" } }
-
-export const Outline: Story = { args: { variant: "outline" } }
-
-export const Ghost: Story = { args: { variant: "ghost" } }
-
-export const Destructive: Story = {
-  args: {
-    variant: "destructive",
-    children: <BubbleContent>We could not verify this transaction. Please try again.</BubbleContent>,
-  },
+/** The seven types, each holding the same text. */
+export const Variants: Story = {
+  render: ({ align }) => (
+    <div className="flex flex-col gap-3">
+      {(
+        ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const
+      ).map((variant) => (
+        <Bubble key={variant} variant={variant} align={align}>
+          <BubbleContent>Your card ending in 4821 was charged $42.10.</BubbleContent>
+        </Bubble>
+      ))}
+    </div>
+  ),
 }
 
+/** A bubble from the person using the app. */
 export const AlignEnd: Story = {
   args: {
     align: "end",
@@ -51,6 +54,7 @@ export const AlignEnd: Story = {
   },
 }
 
+/** A reaction on the bubble. */
 export const WithReactions: Story = {
   render: ({ variant, align }) => (
     <div className="flex flex-col py-4">
@@ -62,6 +66,7 @@ export const WithReactions: Story = {
   ),
 }
 
+/** A bubble that is a button, for a suggested reply. */
 export const AsButton: Story = {
   args: { variant: "outline" },
   render: ({ variant, align }) => (
@@ -73,6 +78,7 @@ export const AsButton: Story = {
   ),
 }
 
+/** Bubbles stacked from one sender. */
 export const Group: Story = {
   render: ({ variant, align }) => (
     <BubbleGroup className="w-96">

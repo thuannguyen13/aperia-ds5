@@ -10,11 +10,23 @@ const meta: Meta<typeof HoverCard> = {
   title: "Components/Communication/Hover Card",
   component: HoverCard,
   tags: ["autodocs"],
+  // Docgen cannot read the root's props, which come from Radix, so the ones apps set are written here.
+  argTypes: {
+    openDelay: {
+      description: "How long people point at the trigger before the card opens, in milliseconds.",
+      table: { type: { summary: "number" }, defaultValue: { summary: "700" } },
+    },
+    closeDelay: {
+      description: "How long after people move away before the card closes, in milliseconds.",
+      table: { type: { summary: "number" }, defaultValue: { summary: "300" } },
+    },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof HoverCard>
 
+/** A preview of a linked record, opened by pointing at the link. */
 export const Default: Story = {
   render: () => (
     <HoverCard>
@@ -46,6 +58,7 @@ export const Default: Story = {
   ),
 }
 
+/** A preview with a title, a summary, and facts, opened sooner and above its trigger. */
 export const WithDetails: Story = {
   render: () => (
     <HoverCard openDelay={200}>

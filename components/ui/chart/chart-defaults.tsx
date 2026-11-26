@@ -20,7 +20,12 @@ const CHART_AXIS = { tickLine: false, axisLine: false, tickMargin: 8 } as const
 const CHART_MARGIN = { top: 4, right: 8, bottom: 0, left: 0 } as const
 
 /** The dashed grid, horizontal by default. */
-function ChartGrid({ vertical = false }: { vertical?: boolean }) {
+function ChartGrid({
+  vertical = false,
+}: {
+  /** Draws the lines top to bottom instead, for a chart whose bars run left to right. */
+  vertical?: boolean
+}) {
   return (
     <RechartsPrimitive.CartesianGrid
       vertical={vertical}
@@ -39,7 +44,15 @@ function ChartTip({
   className,
   indicator = "dot",
   ...props
-}: React.ComponentProps<typeof ChartTooltipContent>) {
+}: React.ComponentProps<typeof ChartTooltipContent> & {
+  // Aperia: written out, so the docs read their types.
+  /** The mark beside each value: a dot, a line, or a dashed line. */
+  indicator?: "dot" | "line" | "dashed"
+  /** Leaves out the label above the values, as in a pie or a single bar. */
+  hideLabel?: boolean
+  /** The key whose value names each row, instead of the series' own key. */
+  nameKey?: string
+}) {
   return (
     <ChartTooltip
       content={

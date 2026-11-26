@@ -11,6 +11,7 @@ function NavigationMenu({
   viewport = true,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  /** Whether the panels open in one shared panel under the menu, or each under its own item. */
   viewport?: boolean
 }) {
   return (

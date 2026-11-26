@@ -1,5 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldSet, FieldLegend, FieldContent } from "./field"
+import {
+  Field,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldSet,
+  FieldLegend,
+  FieldContent,
+} from "./field"
 import { Input } from "../input/input"
 import { Checkbox } from "../checkbox/checkbox"
 import { Switch } from "../switch/switch"
@@ -11,10 +20,17 @@ const meta: Meta<typeof Field> = {
     orientation: "vertical",
   },
   tags: ["autodocs"],
+  parameters: { docs: { subcomponents: { FieldLegend, FieldError } } },
   argTypes: {
     orientation: {
       control: "select",
       options: ["vertical", "horizontal", "responsive"],
+      table: {
+        type: { summary: '"vertical" | "horizontal" | "responsive"' },
+        defaultValue: { summary: '"vertical"' },
+      },
+      description:
+        "Stacks the label over the control, or puts them on one line. `responsive` stacks on a narrow container.",
     },
   },
 }
@@ -22,8 +38,8 @@ const meta: Meta<typeof Field> = {
 export default meta
 type Story = StoryObj<typeof Field>
 
+/** A label over a control. */
 export const Default: Story = {
-  args: { orientation: "vertical" },
   render: ({ orientation }) => (
     <Field orientation={orientation} className="w-80">
       <FieldLabel htmlFor="email">Email Address</FieldLabel>
@@ -32,6 +48,7 @@ export const Default: Story = {
   ),
 }
 
+/** A line of help text under the control. */
 export const WithDescription: Story = {
   render: () => (
     <Field className="w-80">
@@ -42,16 +59,18 @@ export const WithDescription: Story = {
   ),
 }
 
+/** An error under the control, with the field marked invalid. */
 export const WithError: Story = {
   render: () => (
-    <Field className="w-80">
+    <Field data-invalid className="w-80">
       <FieldLabel htmlFor="pw">Password</FieldLabel>
-      <Input id="pw" type="password" aria-invalid="true" />
+      <Input id="pw" type="password" aria-invalid />
       <FieldError>Password must be at least 8 characters.</FieldError>
     </Field>
   ),
 }
 
+/** The label and the control on one line, as for a switch. */
 export const Horizontal: Story = {
   render: () => (
     <Field orientation="horizontal" className="w-80">
@@ -64,6 +83,7 @@ export const Horizontal: Story = {
   ),
 }
 
+/** Fields stacked with the same space between each. */
 export const FieldGroupExample: Story = {
   name: "FieldGroup",
   render: () => (
@@ -80,6 +100,7 @@ export const FieldGroupExample: Story = {
   ),
 }
 
+/** Related fields under one legend. */
 export const FieldSetExample: Story = {
   name: "FieldSet",
   render: () => (

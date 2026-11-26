@@ -74,9 +74,11 @@ export function SortableList({
   onMove,
   children,
 }: {
+  /** The rows' ids, in the list's current order. */
   ids: UniqueIdentifier[]
   /** What a screen reader calls a row as it moves, such as its name. */
   name: (id: UniqueIdentifier) => string
+  /** Gets the row's index before and after a move. `moveItem` applies it to an array. */
   onMove: (from: number, to: number) => void
   children: React.ReactNode
 }) {

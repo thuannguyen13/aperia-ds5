@@ -6,19 +6,21 @@ const meta: Meta<typeof Tabs> = {
   title: "Components/Containment/Tabs",
   component: Tabs,
   tags: ["autodocs"],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=21133-27311)",
-      },
-    },
+  // Their props get a table each on the component's page.
+  parameters: { docs: { subcomponents: { TabsList, TabsTrigger } } },
+  // No controls: each example sets its own tabs.
+  argTypes: {
+    value: { control: false },
+    defaultValue: { control: false },
+    onValueChange: { control: false },
+    orientation: { control: false },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Tabs>
 
+/** Tabs with a content area under each. */
 export const Default: Story = {
   render: () => (
     <Tabs defaultValue="account">
@@ -27,13 +29,14 @@ export const Default: Story = {
         <TabsTrigger value="password">Password</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
-      <TabsContent value="account">Account settings content.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="account">Account settings.</TabsContent>
+      <TabsContent value="password">Change your password.</TabsContent>
       <TabsContent value="settings">Manage your settings.</TabsContent>
     </Tabs>
   ),
 }
 
+/** The line variant, which underlines the selected tab. */
 export const Line: Story = {
   render: () => (
     <Tabs defaultValue="account">
@@ -42,13 +45,14 @@ export const Line: Story = {
         <TabsTrigger value="password">Password</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
-      <TabsContent value="account">Account settings content.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="account">Account settings.</TabsContent>
+      <TabsContent value="password">Change your password.</TabsContent>
       <TabsContent value="settings">Manage your settings.</TabsContent>
     </Tabs>
   ),
 }
 
+/** Tabs in a column beside their content. */
 export const Vertical: Story = {
   render: () => (
     <Tabs defaultValue="account" orientation="vertical">
@@ -57,13 +61,14 @@ export const Vertical: Story = {
         <TabsTrigger value="password">Password</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
-      <TabsContent value="account">Account settings content.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="account">Account settings.</TabsContent>
+      <TabsContent value="password">Change your password.</TabsContent>
       <TabsContent value="settings">Manage your settings.</TabsContent>
     </Tabs>
   ),
 }
 
+/** An icon before each label. */
 export const WithIcons: Story = {
   render: () => (
     <Tabs defaultValue="account">
@@ -77,12 +82,13 @@ export const WithIcons: Story = {
           Password
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="account">Account settings content.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="account">Account settings.</TabsContent>
+      <TabsContent value="password">Change your password.</TabsContent>
     </Tabs>
   ),
 }
 
+/** A tab people cannot select. */
 export const Disabled: Story = {
   render: () => (
     <Tabs defaultValue="account">
@@ -93,8 +99,8 @@ export const Disabled: Story = {
           Settings
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="account">Account settings content.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
+      <TabsContent value="account">Account settings.</TabsContent>
+      <TabsContent value="password">Change your password.</TabsContent>
       <TabsContent value="settings">Manage your settings.</TabsContent>
     </Tabs>
   ),

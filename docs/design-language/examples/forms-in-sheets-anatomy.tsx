@@ -1,14 +1,54 @@
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 
 // The Anatomy drawing of the Forms in Sheets page: the sheet that edits a contact, open over its list, in its own
-// framed story (forms-in-sheets-anatomy.stories.tsx) because a sheet renders outside an inline drawing. Each part is
-// marked in the order of the part list in forms-in-sheets.md.
+// framed story (forms-in-sheets-anatomy.stories.tsx) because a sheet renders outside an inline drawing. The page is in
+// the shared-rules form (converted-pages.json), so the part list lives here, not in forms-in-sheets.md.
 
 const SHEET = "[data-slot=sheet-content]"
 const FOOTER = `${SHEET} [data-slot=sheet-footer]`
 
+/** The page's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Sheet">
+    A panel that slides in from the right over the page, with the page dimmed
+    behind it. It holds a header, the form, and a footer.
+  </AnatomyPart>,
+  <AnatomyPart name="Title">
+    The text in the sheet's header that names the task, such as "Add Contact" or
+    "Edit Prospect".
+  </AnatomyPart>,
+  <AnatomyPart name="Close button">
+    An icon button (×) at the end of the header that closes the sheet, the same
+    as Cancel.
+  </AnatomyPart>,
+  <AnatomyPart name="Section" optional>
+    A titled group of fields in a long form, such as Details or Portfolio.
+  </AnatomyPart>,
+  <AnatomyPart name="Label">
+    The text above a field's control that names what goes there, such as
+    "Email". An optional field's label ends with "(Optional)".
+  </AnatomyPart>,
+  <AnatomyPart name="Control">
+    The input where people enter or pick the value, such as a text field or a
+    text area.
+  </AnatomyPart>,
+  <AnatomyPart name="Delete" optional>
+    A destructive button at the start of the footer. A small record that has no
+    page of its own shows it.
+  </AnatomyPart>,
+  <AnatomyPart name="Cancel">
+    A button without a fill at the right of the footer that closes the sheet. A
+    read-only sheet shows Close in its place.
+  </AnatomyPart>,
+  <AnatomyPart name="Save button">
+    The primary button at the end of the footer. Its label is a verb and its
+    object, such as "Save Changes" or "Add Contact".
+  </AnatomyPart>,
+]
+
 export const formsInSheetsAnatomy = (
   <Anatomy
+    legend={PARTS}
     story="design-language-examples-anatomy-forms-in-sheets--forms-in-sheets"
     title="The sheet that edits a contact, open over the contacts list"
     width={820}

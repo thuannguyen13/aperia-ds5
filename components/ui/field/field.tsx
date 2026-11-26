@@ -24,7 +24,11 @@ function FieldLegend({
   className,
   variant = "legend",
   ...props
-}: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+}: React.ComponentProps<"legend"> & {
+  // Aperia: written out so the props table can describe it.
+  /** `legend` titles the group. `label` is a smaller title, the size of a field's label. */
+  variant?: "legend" | "label"
+}) {
   return (
     <legend
       data-slot="field-legend"
@@ -179,6 +183,7 @@ function FieldError({
   errors,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Error objects from a form library. The field shows each distinct message. Children replace them. */
   errors?: Array<{ message?: string } | undefined>
 }) {
   const content = useMemo(() => {

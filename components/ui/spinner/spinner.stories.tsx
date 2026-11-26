@@ -15,15 +15,17 @@ const meta: Meta<typeof Spinner> = {
     },
   },
   argTypes: {
-    className: { control: "text" },
+    className: { control: "text", table: { type: { summary: "string" } }, description: "Sets the size with a `size-*` class, such as `size-6`." },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof Spinner>
 
+/** A spinner that shows work is running. */
 export const Default: Story = {}
 
+/** Five sizes, from `size-3` to `size-8`. */
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-4">
@@ -36,6 +38,7 @@ export const Sizes: Story = {
   ),
 }
 
+/** A spinner in a disabled button while an action runs. */
 export const InButton: Story = {
   render: () => (
     <div className="flex items-center gap-2">

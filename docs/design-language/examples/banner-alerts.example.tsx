@@ -121,7 +121,7 @@ export const bannerAlertExamples = {
       <Details />
     </Screen>
   ),
-  "What is available": (
+  Principles: (
     <Example
       caption="The three types: information, a warning in a color pair the app sets (amber here), and an error."
       className="flex-col items-stretch"
