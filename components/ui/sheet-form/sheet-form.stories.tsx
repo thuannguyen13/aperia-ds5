@@ -137,7 +137,8 @@ function ContactForm({
       submit={contact ? "Save Changes" : "Add Contact"}
       readOnly={readOnly}
       start={
-        contact && (
+        contact &&
+        !readOnly && (
           // The record's Delete and the confirmation it asks first, which opens over the sheet.
           <AlertDialog>
             <ReasonTooltip reason={deleteReason}>
@@ -394,7 +395,7 @@ export const DeleteBlocked: Story = {
   render: () => <ContactSheet contact={DANA} deleteReason={IN_USE_DELETE} />,
 }
 
-/** For someone who may not change it: the fields are disabled, and the footer holds Close and Delete. */
+/** For someone who may not change it: the fields are disabled, and the footer holds Close. */
 export const ReadOnly: Story = {
   render: () => <ContactSheet contact={DANA} readOnly />,
 }

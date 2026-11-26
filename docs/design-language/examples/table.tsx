@@ -238,7 +238,7 @@ export const tableExamples = {
       badNote="an Open button on each row"
     />
   ),
-  "Keep a row's actions in its More actions menu": (
+  "Put a row's actions in its More actions menu": (
     <DoDont
       stack
       good={inCard(

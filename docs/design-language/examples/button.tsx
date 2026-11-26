@@ -106,11 +106,11 @@ export const buttonExamples = {
       goodNote="Cancel is Outline, Save is the area's Primary"
       bad={
         <>
-          <Button variant="secondary">Cancel</Button>
+          <Button variant="ghost">Cancel</Button>
           <Button>Save</Button>
         </>
       }
-      badNote="Secondary beside the main action"
+      badNote="Ghost for Cancel beside the main action"
     />
   ),
   "Say why a button is disabled": (

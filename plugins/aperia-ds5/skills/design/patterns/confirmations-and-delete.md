@@ -41,12 +41,12 @@ Delete, Remove, and Revoke take the destructive color, and a step that deletes n
 - **Do:** Show Delete Project in the destructive color.
 - **Don't:** Show Delete in the default color, or Apply Template in the destructive color.
 
-### 3. Keep Delete on the record
+### 3. Keep an item's Delete in its fixed place
 
-A record has one Delete, where the record opens. A Delete on every row invites accidents. A note written inside a card is the exception. Its author deletes it from the note, and it still asks first, such as "Delete Note?". See [Forms in Sheets](forms-in-sheets.md) for which records have a page.
+An item's own view, its page header or its sheet's footer, holds its Delete. A row's Delete follows [Tables](tables.md) 3, and every Delete is confirmed.
 
 - **Do:** Put a record page's Delete last of its page header's actions, and a small record's Delete at the start of its sheet's footer.
-- **Don't:** Put a Delete button on every table row, or beside Save in the sheet's footer.
+- **Don't:** Put a Delete beside Save in a sheet's footer, or delete from a row with no confirmation.
 
 ## Composition
 

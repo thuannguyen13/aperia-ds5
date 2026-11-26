@@ -21,9 +21,9 @@ An area is a part of the screen with its own actions, which is a page header, a 
 |---|---|---|
 | Is it the one action that this area exists for? | Primary | Save, Add Prospect |
 | Does it delete, remove, or revoke? | Destructive | Delete, Remove Member, Revoke Access |
-| Does it take people somewhere else? | Link | View All |
+| Does it take people somewhere else? | Link | Go to Pipeline |
 | Is it repeated on every row, or part of another control? | Ghost | A row's Edit icon, the close (×) of a dialog or sheet |
-| None of the above | Outline | Cancel, Edit, Export, and Add in a card header |
+| None of the above | Outline | Cancel, Edit, Export, Add in a card header, and View All, which opens a sheet |
 
 ## Rules
 
@@ -38,8 +38,8 @@ A list toolbar belongs to its page header's area, so a list page has one Primary
 
 Stop at the first yes in Choosing a button type, so the same action has the same type on every screen. See [Confirmations and Delete](confirmations-and-delete.md) 2 for the one exception.
 
-- **Do:** Make Cancel beside Save an Outline button and View All a Link button.
-- **Don't:** Pick a type for its look, such as Secondary for Cancel or Ghost for Export in a page header.
+- **Do:** Make Cancel beside Save an Outline button, and View All an Outline button.
+- **Don't:** Pick a type for its look, such as Ghost for Cancel beside Save.
 
 ## Reference
 
@@ -52,7 +52,7 @@ Stop at the first yes in Choosing a button type, so the same action has the same
 | Card | At the right of the card's header | [Cards and Tiles](cards-and-tiles.md) |
 | Sheet | In the footer, Cancel then the save button at the right | [Forms in Sheets](forms-in-sheets.md) |
 | Dialog | At the bottom right, Cancel then the action | [Confirmations and Delete](confirmations-and-delete.md) 1 |
-| Table row | At the end of the row, in a More actions menu | [Tables](tables.md) |
+| Table row | At the end of the row, in a More actions menu, or directly when the row has 2 actions or fewer | [Tables](tables.md) 3 |
 
 ## Composition
 

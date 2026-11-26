@@ -38,21 +38,22 @@ In a card, the first divider is the one under the headings, so the table belongs
 - **Don't:** Put a border, divider, or header line between the card's title and the headings, which makes the card look
   split.
 
-### 3. Keep a row's actions in its More actions menu
+### 3. Put a row's actions in its More actions menu
 
-Put every action of a row in a More actions menu at the row's end, so every row stays one line of values. Show up to
-two actions that people use on most rows as icon buttons before the menu. Put a destructive action, such as Delete,
-last in the menu, after a divider. A row with no actions has no button.
+Put a row's actions in a More actions (⋯) menu at the row's end, so no one deletes data by accident. The app may bring
+out up to 2 actions that people use often, as icon buttons beside the More button. Put a destructive action last in the
+menu, after a divider. It is still confirmed. See [Confirmations and Delete](confirmations-and-delete.md).
 
-When something else already uses the row's click, the row holds one button and no menu. The button shows on hover and
-keyboard focus, and stays visible on a touch screen:
+A row with 2 actions or fewer shows them directly, with no menu, and the app may override this. A row with one action
+has no menu when something else already uses the row's click. The button shows on hover and keyboard focus, and stays
+visible on a touch screen, such as:
 
-- A task in a Tasks card holds Edit, because its checkbox ticks the task.
-- A note in a Notes card holds Delete, for the note's author, because the note's text is there to read and copy.
-- A line item in the Edit Line Items sheet holds Remove, because its fields take the click.
-- A status in a list's row holds a chevron beside the status badge, which opens the status change.
+- A task's Edit, because its checkbox ticks the task.
+- A note's Delete, for the note's author, because the note's text is there to read and copy.
+- A line item's Remove, because its fields take the click.
+- A status's chevron beside its badge, which opens the status change.
 
-- **Do:** Put Edit, Reassign, and Delete in a task row's More actions menu, and show Mark Complete before it.
+- **Do:** Put a row's Edit, Reassign, and Delete in the menu, and bring out Mark Complete beside it.
 - **Don't:** Line up an icon button for every action on each row, or add an Open or View button to a row.
 
 ## Composition

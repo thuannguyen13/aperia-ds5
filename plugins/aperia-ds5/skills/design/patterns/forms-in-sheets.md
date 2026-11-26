@@ -15,7 +15,7 @@ A form in a sheet adds or edits a record without leaving the page. To confirm an
 
 - Which fields and sections a form has.
 - Whether a form has a Delete, or a step before saving, such as an email's Preview.
-- Whether a person may only read a record, so its sheet opens read-only.
+- Which actions a role has, and so whether a sheet opens read-only. An action a person cannot use is hidden, or shown disabled with its reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 
 ## Choosing a container
 
