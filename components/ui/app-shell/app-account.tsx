@@ -179,12 +179,8 @@ export function AppAccount({
               {/* Aperia: a span, not shadcn's div, since it sits in a button; and no `leading-tight`. */}
               <span className="grid flex-1 text-left text-sm">
                 <span className="truncate font-medium">{user.name}</span>
-                {/* Aperia: a text detail is quieter than the name, in the sidebar's own text color, which reads on its
-                    fill (the owner is deciding this color). */}
                 {typeof detail === "string" ? (
-                  <span className="truncate text-xs text-sidebar-foreground/70">
-                    {detail}
-                  </span>
+                  <span className="truncate text-xs">{detail}</span>
                 ) : (
                   detail
                 )}
