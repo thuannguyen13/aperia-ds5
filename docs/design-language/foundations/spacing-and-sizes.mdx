@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../../plugins/aperia-ds5/skills/design/foundations/spacing-and-sizes.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
+import {
+  controlHeights,
+  sizesExamples,
+  spacingExamples,
+  spacingSteps,
+} from "../examples/foundations"
+
+<Meta title="Foundations/Visual/Spacing and Sizes" />
+
+<SkillDoc
+  source={source}
+  after={{
+    Principles: (
+      <>
+        <Captioned caption="The spacing steps and the unit each one multiplies, with every size read from the browser.">
+          {spacingSteps}
+        </Captioned>
+        <Captioned caption="The control heights and an example of each, with every height read from the browser.">
+          {controlHeights}
+        </Captioned>
+      </>
+    ),
+    ...spacingExamples,
+    ...sizesExamples,
+  }}
+/>

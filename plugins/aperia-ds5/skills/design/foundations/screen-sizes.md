@@ -1,6 +1,6 @@
 # Screen Sizes
 
-Screen sizes set where each part of a screen goes at phone, tablet, and desktop widths, so every task works on every device. See [Sizes](sizes.md) for the size of each control, which stays the same at every width.
+Screen sizes set where each part of a screen goes at phone, tablet, and desktop widths, so every task works on every device. See [Spacing and Sizes](spacing-and-sizes.md) for the size of each control, which stays the same at every width.
 
 ## What is available
 
@@ -59,11 +59,11 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 | Card header | An action that does not fit beside the title drops under it, at the right. | [Card](../components/card.md) |
 | Sheet's footer | A record's Delete takes a line of its own, above Cancel and the save button. | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | The buttons stack, with the action on top. | [Dialog](../components/dialog.md) |
-| Text typed in a field | It is `text-base` below `--breakpoint-md` and `text-sm` from `--breakpoint-md`, so a phone never zooms into the field. | [Typography](../styles/typography.md) |
+| Text typed in a field | It is `text-base` below `--breakpoint-md` and `text-sm` from `--breakpoint-md`, so a phone never zooms into the field. | [Typography](typography.md) |
 
 ### What stays the same
 
-A phone changes where parts sit, never the size of a control. Buttons, fields, and icon buttons keep their heights at every width. See [Sizes](sizes.md) for those heights.
+A phone changes where parts sit, never the size of a control. Buttons, fields, and icon buttons keep their heights at every width. See [Spacing and Sizes](spacing-and-sizes.md) for those heights.
 
 The page still scrolls as one, up and down. Only a wide table, or the line of filter chips, scrolls sideways inside its own box.
 

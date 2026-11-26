@@ -54,7 +54,7 @@ issue on aperia-ds5 before an app draws one.
 
 A chart sits in a titled card, with the plot under the card's header. The plot fills the card's width.
 
-The app sets the chart colors. See [Color](../styles/color.md) for the chart colors and what an app can change.
+The app sets the chart colors. See [Color](../foundations/color.md) for the chart colors and what an app can change.
 
 Labels follow [Money and Numbers](../foundations/money-and-numbers.md), with amounts in full and percentages with %. On
 a narrow chart, the labels get smaller and fewer. The first and last labels always show, so the axis still says what

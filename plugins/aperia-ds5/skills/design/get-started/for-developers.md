@@ -72,7 +72,7 @@ import { ThemeProvider } from "aperia-ds5/theme-provider"
 ```
 
 The app adds only its own status and chart colors after these lines. Its avatar colors live in its picture adapter. See
-[Color](../styles/color.md) for what an app can change.
+[Color](../foundations/color.md) for what an app can change.
 
 ## Load the font
 
@@ -81,7 +81,7 @@ loads Inter once, at its root, with the font loader it already uses. A Next.js a
 add a Google Fonts link to the page's head. Until Inter loads, or where it cannot load, text shows in the device's own font.
 
 Load the regular, medium, semibold, and bold weights, because the components use all four. See
-[Typography](../styles/typography.md) for where each weight goes.
+[Typography](../foundations/typography.md) for where each weight goes.
 
 ## Import components
 

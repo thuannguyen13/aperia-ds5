@@ -49,7 +49,7 @@ A picture loads in two steps. The initials show at once. The photo or logo then 
 Wherever the photo or logo fails to load, the initials stay.
 
 Initials and monograms take the app's avatar colors, a short set of fill and text pairs that the app sets. The record's
-id picks the pair. See [Color](../styles/color.md) for the colors an app sets.
+id picks the pair. See [Color](../foundations/color.md) for the colors an app sets.
 
 A square's corners get smaller with its size, so a small square never reads as a circle. A picture has a thin inner
 border. In a stack, the avatars overlap, and each one has a ring in the page's background color that separates it from

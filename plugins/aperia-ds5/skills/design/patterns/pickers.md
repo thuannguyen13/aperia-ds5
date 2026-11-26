@@ -47,7 +47,7 @@ The record picker comes in three variations:
 ### Finding a record
 
 Typing narrows the list in the same way as search everywhere else. Matching ignores case, accents, and punctuation. See
-[Motion](../styles/motion.md) for how a list that changes while people type behaves.
+[Motion](../foundations/motion.md) for how a list that changes while people type behaves.
 
 When nothing matches, a list with no Add row reads "Nothing matches." A list with an Add row keeps only that row,
 which holds what was typed. Before anything is typed, an empty list reads "None yet."

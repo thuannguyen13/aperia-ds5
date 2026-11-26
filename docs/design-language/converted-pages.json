@@ -1,1 +1,6 @@
-["components/sidebar.md", "foundations/page-layout.md"]
+[
+  "components/sidebar.md",
+  "foundations/page-layout.md",
+  "foundations/spacing-and-sizes.md",
+  "foundations/surfaces-and-elevation.md"
+]

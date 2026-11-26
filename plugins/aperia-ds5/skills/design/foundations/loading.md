@@ -28,7 +28,7 @@ The blocks are spaced like the page's sections, `gap-5` apart. See [Page Layout]
 width. A page that fills the full width loads at the full width too, so the column does not widen when the page lands.
 
 A list that changes while a person types keeps its last results on screen at reduced opacity while new ones load, so
-the list holds still. See [Global Search](../patterns/global-search.md) for its results and [Motion](../styles/motion.md)
+the list holds still. See [Global Search](../patterns/global-search.md) for its results and [Motion](motion.md)
 for the timing.
 
 ## Rules

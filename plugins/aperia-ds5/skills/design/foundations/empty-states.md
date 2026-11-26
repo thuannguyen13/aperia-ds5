@@ -166,4 +166,4 @@ A missing value shows as a muted em dash. An optional field that the user left e
 | Line | 14px, muted text |
 | Width | Up to 384px, centered |
 
-See [Border and Radius](../styles/border-and-radius.md) for the corner the Specs name.
+See [Surfaces and Elevation](surfaces-and-elevation.md) for the corner the Specs name.

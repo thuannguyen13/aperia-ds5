@@ -19,7 +19,7 @@ properties, and people show only when the page has them. The parts are those of 
 
 A page header keeps one height for its title's line and one order for its parts. From start to end, the title's line holds the picture, the title with its subtitle, the actions, and the record actions. The properties sit in a row under that line.
 
-Buttons on the title's line are `gap-2` apart. See [Sizes](../foundations/sizes.md) for the height of the title's line.
+Buttons on the title's line are `gap-2` apart. See [Spacing and Sizes](../foundations/spacing-and-sizes.md) for the height of the title's line.
 
 ### The subtitle
 

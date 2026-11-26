@@ -30,7 +30,7 @@ for (const s of sections) {
   for (const g of s.groups) inner.push(g.title, g.pages)
   order.push(s.title, inner)
 }
-const ROOTS = ["Get Started", "Foundations", "Styles", "Components", "Patterns", "Examples"]
+const ROOTS = ["Get Started", "Foundations", "Components", "Patterns", "Examples"]
 
 const byRoot = ROOTS.flatMap((root) => { const i = order.indexOf(root); return [root, order[i + 1]] })
 const text = JSON.stringify(byRoot, null, 2)

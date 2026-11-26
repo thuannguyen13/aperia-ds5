@@ -219,7 +219,7 @@ function SpecRow({
 function ColorToken({ role, token }: { role: string; token: string }) {
   return (
     <a
-      href="./?path=/docs/styles-color--docs"
+      href="./?path=/docs/foundations-visual-color--docs"
       target="_top"
       className="font-sans text-xs text-link hover:underline"
     >
@@ -323,7 +323,7 @@ export const typographyExamples = {
   ),
 }
 
-// ─── Spacing ───────────────────────────────────────────────────────────────
+// ─── Spacing ────────────────────────────────────────────────────────────────
 
 // The steps as Tailwind writes them, so each bar is exactly a step wide.
 const SPACE_STEPS = [
@@ -386,32 +386,34 @@ export const spacingExamples = {
     <DoDont
       good={<SpacedRow good />}
       bad={<SpacedRow good={false} />}
-      goodNote="Step 2 from field to field, and from field to the ×'s button"
-      badNote="the ×'s button pulled toward the field by a margin off the scale"
+      goodNote="One gap from field to field, and from the last field to the ×'s button."
+      badNote="The ×'s button pulled toward its field by a negative margin."
     />
   ),
-  "What is available": (
-    <SpecTable head={["Step", "Size", "Used for"]}>
-      <SpecRow
-        name="Unit"
-        code="--spacing"
-        read={cssVar("--spacing")}
-        note="Every step is a multiple of it"
-        sample={<span className="text-muted-foreground">—</span>}
-      />
-      {SPACE_STEPS.map((step) => (
-        <SpecRow
-          key={step.className}
-          name={step.name}
-          code={step.code}
-          read={(style) => px(style.width)}
-          note={step.use}
-          sample={<div className={`h-4 ${step.className} bg-primary/40`} />}
-        />
-      ))}
-    </SpecTable>
-  ),
 }
+
+/** The spacing steps, with each step's size read live. */
+export const spacingSteps = (
+  <SpecTable head={["Step", "Size", "Used for"]}>
+    <SpecRow
+      name="Unit"
+      code="--spacing"
+      read={cssVar("--spacing")}
+      note="Every step is a multiple of it"
+      sample={<span className="text-muted-foreground">—</span>}
+    />
+    {SPACE_STEPS.map((step) => (
+      <SpecRow
+        key={step.className}
+        name={step.name}
+        code={step.code}
+        read={(style) => px(style.width)}
+        note={step.use}
+        sample={<div className={`h-4 ${step.className} bg-primary/40`} />}
+      />
+    ))}
+  </SpecTable>
+)
 
 // ─── Border and Radius ─────────────────────────────────────────────────────
 
@@ -446,200 +448,67 @@ const CORNERS = [
 const radius: Read = (s) =>
   parseFloat(s.borderTopLeftRadius) > 999 ? "full" : px(s.borderTopLeftRadius)
 
-export const borderExamples = {
-  Radius: (
-    <SpecTable head={["Radius", "Value", "Used for"]}>
-      {CORNERS.map((corner) => (
-        <SpecRow
-          key={corner.name}
-          name={corner.name}
-          code={corner.className}
-          read={radius}
-          note={corner.use}
-          sample={<div className={`size-10 surface ${corner.className}`} />}
-        />
-      ))}
-    </SpecTable>
-  ),
-  Borders: (
-    <SpecTable head={["Border", "Value", "Used for"]}>
+/** The corner radii, each read live. */
+export const radiusTable = (
+  <SpecTable head={["Radius", "Value", "Used for"]}>
+    {CORNERS.map((corner) => (
       <SpecRow
-        name="Width"
-        code="--default-border-width"
-        read={cssVar("--default-border-width")}
-        note="Every border and divider"
-        sample={<div className="h-8 w-28 surface" />}
+        key={corner.name}
+        name={corner.name}
+        code={corner.className}
+        read={radius}
+        note={corner.use}
+        sample={<div className={`size-10 surface ${corner.className}`} />}
       />
-      <SpecRow
-        name="Border"
-        code="ring-border · border"
-        value={<ColorToken role="Border" token="--border" />}
-        note="Cards, tables, dialogs, sheets, and dividers"
-        sample={<div className="h-8 w-28 surface" />}
-      />
-      <SpecRow
-        name="Input"
-        code="ring-input"
-        value={<ColorToken role="Input" token="--input" />}
-        note="Fields, outline buttons, checkboxes, and radios"
-        sample={<Input placeholder="Input" className="w-28" />}
-      />
-      <SpecRow
-        name="Focus"
-        code="inset-ring-ring · ring-ring/50"
-        value={<ColorToken role="Ring" token="--ring" />}
-        note="Any control with keyboard focus"
-        sample={
-          <Input
-            placeholder="Focus"
-            className="w-28 ring-3 inset-ring-1 ring-ring/50 inset-ring-ring"
-          />
-        }
-      />
-      <SpecRow
-        name="Invalid"
-        code="aria-invalid"
-        value={<ColorToken role="Destructive" token="--destructive" />}
-        note="A field with an error"
-        sample={<Input placeholder="Invalid" aria-invalid className="w-28" />}
-      />
-    </SpecTable>
-  ),
-  "Use the thin border": (
-    <DoDont
-      good={
-        <div className="w-full max-w-56 surface p-4">
-          <div className="text-base font-semibold">Details</div>
-          <div className="text-sm text-muted-foreground">Owner</div>
-        </div>
-      }
-      bad={
-        <div
-          className="w-full max-w-56 rounded-xl bg-card p-4"
-          style={{ border: "1px solid #d4d4d8" }}
-        >
-          <div className="text-base font-semibold">Details</div>
-          <div className="text-sm text-muted-foreground">Owner</div>
-        </div>
-      }
-      goodNote="The thin border and a soft shadow."
-      badNote="A thick gray border."
+    ))}
+  </SpecTable>
+)
+
+/** The border width and the four kinds of border, each read live. */
+export const bordersTable = (
+  <SpecTable head={["Border", "Value", "Used for"]}>
+    <SpecRow
+      name="Width"
+      code="--default-border-width"
+      read={cssVar("--default-border-width")}
+      note="Every border and divider"
+      sample={<div className="h-8 w-28 surface" />}
     />
-  ),
-}
-
-// ─── Elevation ─────────────────────────────────────────────────────────────
-
-const SHADOWS = [
-  {
-    name: "Small",
-    token: "--shadow-sm",
-    className: "shadow-sm",
-    use: "Cards, fields, outline buttons, and tables on the page",
-  },
-  {
-    name: "Medium",
-    token: "--shadow-md",
-    className: "shadow-md",
-    use: "Menus, popovers, hover cards, and select lists",
-  },
-  {
-    name: "Large",
-    token: "--shadow-lg",
-    className: "shadow-lg",
-    use: "Dialogs, alert dialogs, and sheets",
-  },
-  {
-    name: "Extra large",
-    token: "--shadow-xl",
-    className: "shadow-xl",
-    use: "A row or card while it is dragged",
-  },
-]
-
-/** A sample drawn twice, on the Light page and on the Dark page, for a value that changes with the mode. */
-function InModes({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-2 gap-3">
-      {["", "dark"].map((mode) => (
-        <div key={mode} className={cn(mode, "rounded-lg bg-background p-3")}>
-          {children}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function Panel() {
-  return (
-    <div className="relative w-full max-w-48 rounded-xl bg-background p-4 shadow-lg ring-[0.5px] ring-border">
-      <div className="text-base font-medium">Delete Note?</div>
-      <div className="mt-1 text-xs text-muted-foreground">
-        This permanently deletes the note.
-      </div>
-    </div>
-  )
-}
-
-function Behind({ blur }: { blur?: boolean }) {
-  return (
-    <div className="relative grid h-40 w-full max-w-64 place-items-end overflow-hidden rounded-lg bg-card p-4 ring-[0.5px] ring-border">
-      <div className="absolute inset-0 grid gap-2 p-3">
-        <div className="text-sm font-semibold">Tasks</div>
-        <div className="text-xs">Send the pricing proposal</div>
-        <div className="text-xs">Review the signed agreement</div>
-        <div className="text-xs">Schedule onboarding</div>
-      </div>
-      <div
-        className="absolute inset-0 bg-overlay"
-        style={blur ? { backdropFilter: "blur(4px)" } : undefined}
-      />
-      <Panel />
-    </div>
-  )
-}
-
-export const elevationExamples = {
-  "What is available": (
-    <SpecTable head={["Shadow", "Used for"]} sample="Light and Dark">
-      {SHADOWS.map((shadow) => (
-        <SpecRow
-          key={shadow.name}
-          name={shadow.name}
-          code={shadow.className}
-          note={shadow.use}
-          sample={
-            <InModes>
-              <div
-                className={`h-10 w-20 rounded-xl bg-card ring-[0.5px] ring-border ${shadow.className}`}
-              />
-            </InModes>
-          }
-        />
-      ))}
-      <SpecRow
-        name="Overlay"
-        code="bg-overlay"
-        note="Behind dialogs and sheets, with no blur"
-        sample={
-          <InModes>
-            <div className="relative h-10 w-20 overflow-hidden rounded-xl bg-card ring-[0.5px] ring-border">
-              <div className="absolute inset-y-0 right-0 left-1/2 bg-overlay" />
-            </div>
-          </InModes>
-        }
-      />
-    </SpecTable>
-  ),
-  "Use one overlay without blur": (
-    <DoDont
-      good={<Behind />}
-      bad={<Behind blur />}
-      goodNote="The page dims and stays sharp."
-      badNote="A blurred backdrop."
+    <SpecRow
+      name="Border"
+      code="ring-border · border"
+      value={<ColorToken role="Border" token="--border" />}
+      note="Cards, tables, dialogs, sheets, and dividers"
+      sample={<div className="h-8 w-28 surface" />}
     />
-  ),
-}
+    <SpecRow
+      name="Input"
+      code="ring-input"
+      value={<ColorToken role="Input" token="--input" />}
+      note="Fields, outline buttons, checkboxes, and radios"
+      sample={<Input placeholder="Input" className="w-28" />}
+    />
+    <SpecRow
+      name="Focus"
+      code="inset-ring-ring · ring-ring/50"
+      value={<ColorToken role="Ring" token="--ring" />}
+      note="Any control with keyboard focus"
+      sample={
+        <Input
+          placeholder="Focus"
+          className="w-28 ring-3 inset-ring-1 ring-ring/50 inset-ring-ring"
+        />
+      }
+    />
+    <SpecRow
+      name="Invalid"
+      code="aria-invalid"
+      value={<ColorToken role="Destructive" token="--destructive" />}
+      note="A field with an error"
+      sample={<Input placeholder="Invalid" aria-invalid className="w-28" />}
+    />
+  </SpecTable>
+)
 
 // ─── Motion ────────────────────────────────────────────────────────────────
 
@@ -812,21 +681,23 @@ const CONTROL_SIZES = [
   },
 ]
 
+/** The control heights, each read live. */
+export const controlHeights = (
+  <SpecTable head={["Size", "Height", "Used for"]}>
+    {CONTROL_SIZES.map((size) => (
+      <SpecRow
+        key={size.name}
+        name={size.name}
+        code={size.code}
+        read={height}
+        note={size.use}
+        sample={size.sample}
+      />
+    ))}
+  </SpecTable>
+)
+
 export const sizesExamples = {
-  "Control heights": (
-    <SpecTable head={["Size", "Height", "Used for"]}>
-      {CONTROL_SIZES.map((size) => (
-        <SpecRow
-          key={size.name}
-          name={size.name}
-          code={size.code}
-          read={height}
-          note={size.use}
-          sample={size.sample}
-        />
-      ))}
-    </SpecTable>
-  ),
   "Give controls side by side one height": (
     <DoDont
       good={

@@ -28,7 +28,7 @@ import { DetailRow, DetailSection } from "../recipes"
 import { StateCards, forceState, useForcedStates } from "../states"
 import { TitledCard } from "./shared"
 
-// Live examples for Surfaces and Layers, keyed by the skill page's headings. Every fill here is a token class or a
+// Live examples for Surfaces and Elevation, keyed by the skill page's headings. Every fill here is a token class or a
 // component's own classes; the layers are drawn from the real Card, Input, Button, Table and Badge.
 
 // ─── Parts ────────────────────────────────────────────────────────────────
@@ -394,14 +394,14 @@ function OpeningRows({ marked }: { marked: boolean }) {
 }
 
 export const surfacesExamples = {
-  Layers: (
+  Principles: (
     <Captioned caption="A Details card with its Edit menu open, and a filter sheet over a dimmed page, in Light and in Dark. Each layer's name sits under it with the class that draws it.">
       <LightDark>
         <Layers />
       </LightDark>
     </Captioned>
   ),
-  "States on a surface": (
+  States: (
     <StateCards
       className="md:grid-cols-2"
       items={[

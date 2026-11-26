@@ -17,7 +17,7 @@ import { TitledCard } from "../recipes"
 // because the menu renders outside an inline drawing. Hidden from the sidebar.
 
 const meta: Meta = {
-  title: "Design Language/Examples/Anatomy Surfaces and Layers",
+  title: "Design Language/Examples/Anatomy Surfaces and Elevation",
   tags: ["!dev", "!autodocs"],
   parameters: { layout: "fullscreen" },
 }
@@ -64,6 +64,6 @@ function Layers() {
 }
 
 /** A Details card on the page, with a field in it and the Edit button's menu open over it. */
-export const SurfacesAndLayers: Story = {
+export const SurfacesAndElevation: Story = {
   render: () => <Layers />,
 }

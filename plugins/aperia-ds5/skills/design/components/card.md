@@ -22,7 +22,7 @@ Use a card for content that belongs together and has a name.
 
 Do not use a card for a whole page. See [Tables](../patterns/tables.md) for where a list's table sits.
 
-Do not put a card inside another card. See [Surfaces and Layers](../styles/surfaces-and-layers.md) for how to set parts
+Do not put a card inside another card. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for how to set parts
 apart inside a card instead.
 
 ## What is available
@@ -45,8 +45,8 @@ A small card has tighter padding, `p-3` instead of `p-4`, and a smaller title.
 
 ### Specs
 
-See [Border and Radius](../styles/border-and-radius.md) and [Elevation](../styles/elevation.md) for the corner, edge,
-and shadow that the table names.
+See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for the corner, edge, and shadow that the table
+names.
 
 | | Default | Small |
 |---|---|---|

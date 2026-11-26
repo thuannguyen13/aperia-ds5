@@ -1,7 +1,7 @@
 # Typography
 
 Typography sets the font, size, and weight of every heading, label, and line of text, from one scale. See
-[Copy](../foundations/copy.md) for what the words say and how they are capitalized, and [Sizes](../foundations/sizes.md)
+[Copy](../foundations/copy.md) for what the words say and how they are capitalized, and [Spacing and Sizes](spacing-and-sizes.md)
 for the heights the text sits in.
 
 ## What is available

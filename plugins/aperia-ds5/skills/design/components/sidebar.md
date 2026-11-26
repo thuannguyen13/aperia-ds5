@@ -27,7 +27,7 @@ A sidebar lets people move between the pages of an app and reach Search, Notific
 ### 1. Build the sidebar from the library's parts
 
 A sidebar built any other way has no rail and no phone panel, and its parts sit where no other Aperia app has them.
-See [Color](../styles/color.md) for the one sidebar color an app may change.
+See [Color](../foundations/color.md) for the one sidebar color an app may change.
 
 - **Do:** Build a sidebar with submenus from the library's parts too.
 - **Don't:** Build a sidebar from a plain panel and links, or give it a color of its own.

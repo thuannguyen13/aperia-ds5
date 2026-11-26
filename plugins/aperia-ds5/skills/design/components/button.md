@@ -108,8 +108,7 @@ An alert dialog asks before an action that cannot be undone. Its action button i
 something or cannot be taken back, and Primary otherwise. See [Confirmations and
 Delete](../patterns/confirmations-and-delete.md) for that choice.
 
-The corners, edges, and shadows that the Specs name are on [Border and Radius](../styles/border-and-radius.md) and
-[Elevation](../styles/elevation.md).
+The corners, edges, and shadows that the Specs name are on [Surfaces and Elevation](../foundations/surfaces-and-elevation.md).
 
 ### States
 

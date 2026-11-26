@@ -63,7 +63,7 @@ A dialog opens over a dimmed page, holds focus while it is open, and closes back
 1. The overlay dims the page behind the dialog. The page never blurs.
 2. The panel opens in the middle of the screen, except for global search, which sits a third of the way down. It fades
    in and grows from slightly under full size over the panel opening timing. With reduced motion, it only fades. See
-   [Motion](../styles/motion.md) for the timings.
+   [Motion](../foundations/motion.md) for the timings.
 3. Focus moves into the dialog. A screen reader reads the title, then the description.
 4. **Tab** moves between the dialog's controls and never leaves the dialog while it is open.
 5. Cancel is an Outline button. The action is Primary, or Destructive when it removes something. See

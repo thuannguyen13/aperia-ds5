@@ -10,13 +10,12 @@ QA, and developers. Coding agents read the same pages before they build a screen
 
 ## What is here
 
-The pages are grouped in six sections:
+The pages are grouped in five sections:
 
 | Section | What it covers | Pages |
 |---|---|---|
 | Get Started | How designers and developers start | [For Designers](get-started/for-designers.md) and [For Developers](get-started/for-developers.md) |
-| Foundations | The rules across every screen, grouped as Layout, Content Design, and States | Such as [App Shell](foundations/app-shell.md), [Accessibility](foundations/accessibility.md), [Page Layout](foundations/page-layout.md), [Copy](foundations/copy.md), and [Loading](foundations/loading.md) |
-| Styles | The visual values that every component uses | [Surfaces and Layers](styles/surfaces-and-layers.md), [Color](styles/color.md), [Typography](styles/typography.md), [Border and Radius](styles/border-and-radius.md), [Elevation](styles/elevation.md), [Motion](styles/motion.md), and [Icons](styles/icons.md) |
+| Foundations | The rules across every screen, grouped as Layout, Visual, Content Design, and States | Such as [App Shell](foundations/app-shell.md), [Accessibility](foundations/accessibility.md), [Color](foundations/color.md), [Surfaces and Elevation](foundations/surfaces-and-elevation.md), [Copy](foundations/copy.md), and [Loading](foundations/loading.md) |
 | Components | Each building block's home, grouped by what people do with it, with its guidance, live examples, and props. A pattern's components are on that pattern's page. | Such as [Button](components/button.md), [Card](components/card.md), and [Dialog](components/dialog.md) |
 | Patterns | How components combine into the parts of a screen, grouped as Navigation, Content, Lists, and Editing | Such as [Global Search](patterns/global-search.md), [Filters](patterns/filters.md), and [Forms in Sheets](patterns/forms-in-sheets.md) |
 | Examples | Screens of the Aperia apps before and after aperia-ds5 | [Titan and Sales Portal](examples/titan-and-sales-portal.md) |
@@ -77,7 +76,7 @@ Each value and each rule is defined in one place:
 ## What an app can change
 
 An app sets its own logo and product name, status colors, and chart colors. Everything else is the same in every app.
-That includes the sidebar color, unless the design system team agrees to a change. See [Color](styles/color.md)
+That includes the sidebar color, unless the design system team agrees to a change. See [Color](foundations/color.md)
 for the details.
 
 ## Proposing a change

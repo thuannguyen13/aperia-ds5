@@ -1,7 +1,7 @@
 # Icons
 
 Icons are line symbols from one shared set that let people recognize an action or an object by its picture. See
-[Color](color.md) for the color an icon takes and [Sizes](../foundations/sizes.md) for the size of an icon button.
+[Color](color.md) for the color an icon takes and [Spacing and Sizes](spacing-and-sizes.md) for the size of an icon button.
 
 ## When to use
 

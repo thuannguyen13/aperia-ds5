@@ -1,5 +1,5 @@
 // The docs' site map: every section, group and page in the order the sidebar shows them (Get Started, Foundations,
-// Styles, Components, Patterns, Examples). Index pages, links between
+// Components, Patterns, Examples). Index pages, links between
 // pages and each component's home read this list, so a page moves by changing it here, its .mdx Meta title, and the
 // sidebar order in .storybook/preview.tsx (`node scripts/sidebar-order.mjs --check` checks that the three agree).
 
@@ -42,7 +42,7 @@ export const GET_STARTED: Section<SkillPage> = {
 
 export const FOUNDATIONS: Section<SkillPage> = {
   title: "Foundations",
-  lead: "Foundations are the rules that apply across every screen, such as layout, content design, states, and accessibility.",
+  lead: "Foundations are the rules that apply across every screen, such as layout, color, type, content design, states, and accessibility.",
   pages: [{ file: "foundations/accessibility.md" }],
   groups: [
     {
@@ -51,8 +51,17 @@ export const FOUNDATIONS: Section<SkillPage> = {
         { file: "foundations/app-shell.md" },
         { file: "foundations/page-layout.md" },
         { file: "foundations/screen-sizes.md" },
-        { file: "foundations/spacing.md" },
-        { file: "foundations/sizes.md" },
+      ],
+    },
+    {
+      title: "Visual",
+      pages: [
+        { file: "foundations/color.md" },
+        { file: "foundations/typography.md" },
+        { file: "foundations/spacing-and-sizes.md" },
+        { file: "foundations/surfaces-and-elevation.md" },
+        { file: "foundations/motion.md" },
+        { file: "foundations/icons.md" },
       ],
     },
     {
@@ -73,20 +82,6 @@ export const FOUNDATIONS: Section<SkillPage> = {
         { file: "foundations/disabled-with-a-reason.md" },
       ],
     },
-  ],
-}
-
-export const STYLES: Section<SkillPage> = {
-  title: "Styles",
-  lead: "Styles are the visual values that every component uses, such as color, type, shape, elevation, motion, and icons.",
-  pages: [
-    { file: "styles/surfaces-and-layers.md" },
-    { file: "styles/color.md" },
-    { file: "styles/typography.md" },
-    { file: "styles/border-and-radius.md" },
-    { file: "styles/elevation.md" },
-    { file: "styles/motion.md" },
-    { file: "styles/icons.md" },
   ],
 }
 
@@ -556,13 +551,7 @@ export const EXAMPLES: Section<SkillPage> = {
   ],
 }
 
-export const SKILL_SECTIONS = [
-  GET_STARTED,
-  FOUNDATIONS,
-  STYLES,
-  PATTERNS,
-  EXAMPLES,
-]
+export const SKILL_SECTIONS = [GET_STARTED, FOUNDATIONS, PATTERNS, EXAMPLES]
 
 /** Every page of a section, with the group it sits in ("" for none). */
 export function pagesOf<P>(section: Section<P>) {

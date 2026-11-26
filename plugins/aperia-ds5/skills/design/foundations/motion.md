@@ -12,7 +12,7 @@ Motion has three movements. Each timing and curve is set once, as a token in the
 | A dialog's size | Grows from slightly under full size as it fades in | Shrinks to slightly under full size as it fades out |
 | The name row in the sidebar's header, as the sidebar folds to a rail | The rail time (`--rail-duration`) on the same easing | The same |
 
-See [Elevation](elevation.md) for the shadow of a panel and the overlay behind it, and [Dialog](../components/dialog.md) for how a dialog behaves.
+See [Surfaces and Elevation](surfaces-and-elevation.md) for the shadow of a panel and the overlay behind it, and [Dialog](../components/dialog.md) for how a dialog behaves.
 
 ## How it looks and behaves
 

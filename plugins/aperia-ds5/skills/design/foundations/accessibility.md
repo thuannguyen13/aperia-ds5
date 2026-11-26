@@ -20,7 +20,7 @@ so a keyboard can scroll it. See [Tables](../patterns/tables.md) for the scroll 
 ### Focus
 
 A control shows its focus line and halo only when a keyboard moves to it. A click does not show them. Every control in
-the library draws them. See [Border and Radius](../styles/border-and-radius.md) for the line.
+the library draws them. See [Surfaces and Elevation](surfaces-and-elevation.md) for the line.
 
 ### Names
 
@@ -46,12 +46,12 @@ and [People and Pictures](../patterns/people-and-pictures.md) for each case.
 
 A touch screen has no hover to show what responds, so a contact link is in the Link color at rest. It reads as a link
 without the underline that a hover adds. See [Details](../patterns/details.md) for contact links, and
-[Surfaces and Layers](../styles/surfaces-and-layers.md) for showing what responds before the pointer reaches it.
+[Surfaces and Elevation](surfaces-and-elevation.md) 5 for showing what responds before the pointer reaches it.
 
 ### Reduced motion
 
 When a person turns on reduced motion in their device settings, panels fade but no longer scale or slide. See
-[Motion](../styles/motion.md) for the motion of panels.
+[Motion](motion.md) for the motion of panels.
 
 ### Beyond these rules
 
@@ -63,7 +63,7 @@ removes one of the behaviors above.
 ### 1. Never use color as the only signal
 
 A badge, dot, row, or chart series that differs only by color is unreadable to people who cannot tell the colors apart.
-Each carries a word, an icon, or a legend as well. See [Color](../styles/color.md) for the status and chart colors.
+Each carries a word, an icon, or a legend as well. See [Color](color.md) for the status and chart colors.
 
 - **Do:** Pair every colored badge, dot, or chart series with a word, an icon, or a legend, such as the word Overdue in
   a red badge.

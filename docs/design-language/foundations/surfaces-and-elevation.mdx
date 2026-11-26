@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../../plugins/aperia-ds5/skills/design/foundations/surfaces-and-elevation.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
+import { bordersTable, radiusTable } from "../examples/foundations"
+import { surfacesExamples } from "../examples/surfaces"
+import { ElevationSamples } from "../examples/elevation-samples"
+import { surfacesAndElevationAnatomy } from "../examples/surfaces-and-elevation-anatomy"
+
+<Meta title="Foundations/Visual/Surfaces and Elevation" />
+
+<SkillDoc
+  source={source}
+  after={{
+    Anatomy: surfacesAndElevationAnatomy,
+    ...surfacesExamples,
+    "Choosing a layer": (
+      <Captioned caption="Each shadow step on a card, and the overlay over half a card, in Light on the left and Dark on the right.">
+        <ElevationSamples />
+      </Captioned>
+    ),
+    Composition: (
+      <>
+        <Captioned caption="The corner radii, each drawn on a surface with its radius read from the browser.">
+          {radiusTable}
+        </Captioned>
+        <Captioned caption="The border width and the four kinds of border, each drawn with its color role.">
+          {bordersTable}
+        </Captioned>
+      </>
+    ),
+  }}
+/>

@@ -38,8 +38,7 @@ pinned to the foot of the tile, so the hints in a row stay level whether or not 
 Numbers](../foundations/money-and-numbers.md) for how a tile's number is written, and [Screen
 Sizes](../foundations/screen-sizes.md) for how many tiles sit in a row at each width.
 
-A tile inside a card drops its own surface, because the card is already the surface. See [Surfaces and
-Layers](../styles/surfaces-and-layers.md) for why.
+A tile inside a card drops its own surface, because the card is already the surface. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for why.
 
 ### Cards
 
@@ -84,7 +83,7 @@ moves to the middle of the empty state, so it shows in one place.
 ### 2. Label what a tile's number counts
 
 A tile puts a label above its number, and the number stays in the body color, so the words carry the meaning and color
-stays for badges. See [Surfaces and Layers](../styles/surfaces-and-layers.md) for where status color goes.
+stays for badges. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) for where status color goes.
 
 - **Do:** Put "Overdue Tasks" above a 3 in the body color.
 - **Don't:** Show a bare number, or color the number red.

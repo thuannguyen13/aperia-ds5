@@ -5,6 +5,10 @@
 //   node scripts/check-docs.mjs --errors    errors only, no warnings
 // An error breaks the standard for certain. A warning is worth a look but can be right as it is (a rule with no live
 // example yet, a section a page adds of its own). It exits 1 when any error is found.
+// The pages listed in docs/design-language/converted-pages.json also get the writing checks of the template's Writing
+// section as errors: hedge words, contractions, sentences over 30 words, colons inside a sentence, retired rule numbers,
+// and a lead that names props, ARIA, or values. A citation of a rule ("Page Layout 5") is checked on every page.
+// scripts/check-docs.test.mjs holds a fail case and a pass case for each check (node --test scripts/check-docs.test.mjs).
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -67,6 +71,11 @@ const EXAMPLE = [
 // pages in this form are listed once, in docs/design-language/converted-pages.json, which SkillDoc reads too; a page
 // joins the list when it is converted, and the old checks keep applying to every other page.
 const CONVERTED = new Set(JSON.parse(read(join(DOCS, "converted-pages.json"))))
+/**
+ * The numbers of rules a page retired, by page (docs/design-language/retired-rules.json). A retired number never comes
+ * back: a new rule takes the next number after the page's highest, retired ones included.
+ */
+const RETIRED_RULES = JSON.parse(read(join(DOCS, "retired-rules.json")))
 const SHARED = [
   "Principles",
   "The app decides?",
@@ -98,7 +107,7 @@ const CLASS_OR_TOKEN =
 function layoutOf(file) {
   if (CONVERTED.has(file)) return SHARED
   if (file.startsWith("examples/")) return EXAMPLE
-  if (/^(foundations|styles|components|patterns)\//.test(file)) return STANDARD
+  if (/^(foundations|components|patterns)\//.test(file)) return STANDARD
   return undefined
 }
 
@@ -369,6 +378,242 @@ function sentenceSpans(text) {
   return spans.filter((s) => s.text.trim())
 }
 
+// ── The writing checks of a converted page ──────────────────────────────────────────────────────────────────────────
+
+/** Words the template's Writing section leaves out: the section a statement sits in says how binding it is. */
+const HEDGE =
+  /\b(?:should(?!n['’]t)|might|tr(?:y|ies|ying) to|consider(?:s|ed|ing)?|we recommend|recommended|ideally|whenever possible)\b/gi
+const SOFT_HEDGE = /\brequired\b/gi
+/** A component's name in a lead: `Combobox`, `Sidebar.Header`, or `<Button>`. Any other code span names a prop or a value. */
+const COMPONENT_NAME =
+  /^(?:<[A-Z]\w*\s*\/?>|[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)*)$/
+const ARIA = /\baria-[\w-]+|\brole=|\bARIA\b/g
+/** Words people used for a part before the shared names (template section 4), safe to flag without reading the context. */
+const PART_NAMES = [
+  [/\bside ?nav\b|\bleft panel\b/gi, "sidebar"],
+  [/\bnav(?:igation)? items?\b/gi, "entry"],
+  [/\bmini sidebar\b|\bicon bar\b/gi, "rail"],
+  [/\bapp bar\b|\bapp header\b/gi, "top bar, or pane header"],
+  [/\bcontent area\b|\bmain area\b/gi, "page column"],
+  [/\btitle bar\b/gi, "page header"],
+  [/\bfilter bar\b|\baction bar\b/gi, "list toolbar"],
+  [/\b(?:stat|KPI) cards?\b/gi, "tile"],
+  [/\buser menu\b|\bprofile menu\b/gi, "account"],
+  [/\bside panel\b|\bdrawers?\b/gi, "sheet"],
+  [/\bmodals?\b|\bpopups?\b/gi, "dialog"],
+  [/\bseparators?\b/gi, "divider"],
+  [/\bleft column\b|\bright column\b/gi, "main column, side column"],
+  [/\bform rows?\b/gi, "field"],
+  [/\bwidgets?\b/gi, "control"],
+  [/\b(?:breadcrumb|crumb) trail\b/gi, "breadcrumb"],
+]
+/** What follows a number that is a quantity, not a rule's number: "Sort 2 options". */
+const UNIT =
+  /^\s*(?:px|rem|ms|%|times|columns?|items?|rows?|options?|cards?|tiles?|lines?|pixels?|days?|minutes?|seconds?)\b/i
+
+/** The numbers of a page's rules: each `### N.` under Rules. */
+export function ruleNumbersOf(text) {
+  const numbers = new Set()
+  let inRules = false
+  let fence = false
+  for (const line of text.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence
+    if (fence) continue
+    if (line.startsWith("## ")) inRules = line.slice(3).trim() === "Rules"
+    const m = inRules && line.match(NUMBERED)
+    if (m) numbers.add(Number(m[1]))
+  }
+  return numbers
+}
+
+/** Words as a reader meets them: quoted UI text and code spans count, link targets do not. */
+const wordCount = (text) =>
+  text
+    .replace(/\]\([^)]*\)/g, "]")
+    .split(/\s+/)
+    .filter((w) => /\w/.test(w)).length
+
+/** The cells of a table row, each with its text; the divider row has none. */
+function cellsOf(line) {
+  if (/^\s*\|[\s:|-]+\|?\s*$/.test(line.text)) return []
+  return line.text
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((raw) => ({ n: line.n, raw }))
+}
+
+/**
+ * The writing rules of the template that a script can check, for a converted page. They stop at code spans, code
+ * blocks, quoted UI text, and link targets (maskOf). Contractions, colons inside a prose sentence, and the sentence
+ * length of prose are checked for every page by checkPage; this adds the same checks for table cells, the 30-word limit
+ * as an error, and the hedge words.
+ */
+function checkWriting(lines, blocks, add) {
+  const units = [
+    ...blocks.map((b) => ({
+      n: b.lines[0].n,
+      raw: joined(b),
+      block: b,
+      heading: b.heading,
+    })),
+    ...lines
+      .filter((l) => l.kind === "table")
+      .flatMap((l) => cellsOf(l).map((c) => ({ ...c, cell: true }))),
+  ]
+  for (const u of units) {
+    const masked = maskOf(u.raw)
+    const at = (offset) => (u.block ? lineAt(u.block, offset) : u.n)
+    for (const m of masked.matchAll(HEDGE))
+      add(
+        at(m.index),
+        "error",
+        "hedge",
+        `"${m[0]}": say what to do, because the section a statement sits in says how binding it is`
+      )
+    for (const m of masked.matchAll(SOFT_HEDGE))
+      add(
+        at(m.index),
+        "warning",
+        "hedge",
+        `"${m[0]}": the section a statement sits in says how binding it is`
+      )
+    for (const [pattern, name] of PART_NAMES)
+      for (const m of masked.matchAll(pattern))
+        add(
+          at(m.index),
+          "warning",
+          "part",
+          `"${m[0]}": the shared name is "${name}" (template, section 4)`
+        )
+    if (u.heading) {
+      // A heading is a sentence too: no colon. The page title may name its subject with one.
+      if (!/^# /.test(u.raw) && masked.slice(masked.indexOf(" ")).includes(":"))
+        add(
+          u.n,
+          "error",
+          "colon",
+          `colon in a heading: "${u.raw.slice(0, 60)}"`
+        )
+      continue
+    }
+    if (!u.cell) continue
+    // A table cell: contractions, a colon, and a sentence over the limit. A cell may be a phrase, so there is no check
+    // that it is a full sentence.
+    const noVerdicts = masked.replace(VERDICT_NAME, (m) => " ".repeat(m.length))
+    for (const m of noVerdicts.matchAll(CONTRACTION))
+      add(u.n, "error", "contraction", `"${m[0]}" in a table cell`)
+    for (const m of masked.replace(/\d:\d/g, "   ").matchAll(/:/g))
+      add(
+        u.n,
+        "error",
+        "colon",
+        `colon in a table cell: "${context(u.raw, m.index)}"`
+      )
+    for (const { text: sentence, at: offset } of sentenceSpans(masked)) {
+      const words = wordCount(u.raw.slice(offset, offset + sentence.length))
+      if (words > LONG)
+        add(
+          u.n,
+          "error",
+          "long",
+          `${words} words in a table cell (the limit is ${LONG}): "${u.raw.slice(offset, offset + 50).trim()}…"`
+        )
+    }
+  }
+}
+
+/**
+ * The lead of a converted page: it says what the subject is, so it names no prop (a code span that is not a component),
+ * no ARIA attribute, and no pixel or token value. Template, Lead.
+ */
+function checkLead(lead, add) {
+  for (const line of lead) {
+    const text = line.text.replace(/\]\([^)]*\)/g, "]")
+    for (const m of text.matchAll(/`([^`]+)`/g))
+      if (!COMPONENT_NAME.test(m[1]))
+        add(
+          line.n,
+          "error",
+          "lead",
+          `the lead names \`${m[1]}\`, which is not a component: a lead never lists props, values, ARIA, or behavior`
+        )
+    const plain = text.replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
+    for (const [pattern, what] of [
+      [ARIA, "ARIA"],
+      [HARD_CODED, "a value"],
+      [/(?<![\w-])--[a-z][\w-]*/g, "a token"],
+    ])
+      for (const m of plain.matchAll(pattern))
+        add(
+          line.n,
+          "error",
+          "lead",
+          `the lead names ${what} ("${m[0]}"): a lead never lists props, values, ARIA, or behavior`
+        )
+  }
+}
+
+/**
+ * Citations of a rule by page and number: "Page Layout 5" and "[Sort](sort.md) 2". The number must be a rule the page
+ * has. A page's name is its title, and a link names its page by its target.
+ */
+function checkCitations(file, blocks, ctx, add) {
+  if (!ctx.rules) return
+  const dir = dirname(join(SKILL, file))
+  const numbers = (list) => [...list.matchAll(/\d+/g)].map((m) => Number(m[0]))
+  const NUMS = String.raw`(\d+(?:(?:\s*,\s*|\s+and\s+|\s+or\s+)\d+)*)(?![\w%]|\.\d)`
+  const verify = (n, label, pages, list) => {
+    for (const number of numbers(list)) {
+      const known = pages.filter((p) => ctx.rules.has(p))
+      if (!known.length || known.some((p) => ctx.rules.get(p).has(number)))
+        continue
+      const retired = known.some((p) =>
+        (RETIRED_RULES[p] ?? []).map(Number).includes(number)
+      )
+      add(
+        n,
+        "error",
+        "citation",
+        `"${label} ${number}": ${known.length === 1 && !ctx.rules.get(known[0]).size ? "that page has no rules" : retired ? `rule ${number} of that page was retired` : `that page has no rule ${number}`}`
+      )
+    }
+  }
+  const titles = [...(ctx.titles?.keys() ?? [])].sort(
+    (a, b) => b.length - a.length
+  )
+  for (const block of blocks) {
+    const raw = joined(block)
+    const code = raw.replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
+    for (const m of code.matchAll(
+      new RegExp(String.raw`\[([^\]]+)\]\(([^)\s]+)\)\s+${NUMS}`, "g")
+    )) {
+      const [path] = m[2].split("#")
+      if (!path.endsWith(".md") || UNIT.test(code.slice(m.index + m[0].length)))
+        continue
+      const page = relative(SKILL, join(dir, path))
+      verify(lineAt(block, m.index), m[1], [page], m[3])
+    }
+    // The same form without a link: the page's title, then the number.
+    const plain = maskOf(
+      code.replace(/\[([^\]]*)\]\([^)]*\)/g, (m) => " ".repeat(m.length))
+    )
+    for (const title of titles) {
+      const words = title
+        .split(/\s+/)
+        .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      const re = new RegExp(
+        String.raw`(?<![\w-])${words.join(String.raw`\s+`)}\s+${NUMS}`,
+        "g"
+      )
+      for (const m of plain.matchAll(re)) {
+        if (UNIT.test(plain.slice(m.index + m[0].length))) continue
+        verify(lineAt(block, m.index), title, ctx.titles.get(title), m[1])
+      }
+    }
+  }
+}
+
 function checkPage(file, text, ctx) {
   const findings = []
   const add = (n, level, check, message) =>
@@ -462,6 +707,7 @@ function checkPage(file, text, ctx) {
           "lead",
           `lead is ${sentences.length} sentences; say what the subject is, and what to use instead when people often pick the wrong thing`
         )
+      if (CONVERTED.has(file)) checkLead(lead, add)
       if (sentences[0] && /^The\b/.test(sentences[0]))
         add(
           at,
@@ -493,7 +739,27 @@ function checkPage(file, text, ctx) {
       )
     }
     const examples = ctx.examples.get(file)
+    // A converted page keeps each surviving rule's number, so a gap is a retired rule, and the registry must say so.
+    if (CONVERTED.has(file)) {
+      const have = new Set(
+        ruleHeads.map((h) => Number(h.text.match(NUMBERED)?.[1]))
+      )
+      const known = new Set((RETIRED_RULES[file] ?? []).map(Number))
+      const top = Math.max(0, ...have)
+      for (let n = 1; n < top; n++)
+        if (!have.has(n) && !known.has(n))
+          add(
+            rules.n,
+            "warning",
+            "rules",
+            `rule ${n} is missing and not in retired-rules.json: add it there if the rule was retired`
+          )
+    }
     let lastNumber = 0
+    const seen = new Set()
+    const retired = new Set((RETIRED_RULES[file] ?? []).map(Number))
+    const numbers = ruleHeads.map((h) => Number(h.text.match(NUMBERED)?.[1]))
+    const highest = Math.max(0, ...numbers.filter(Number.isFinite), ...retired)
     ruleHeads.forEach((head, i) => {
       const stop = ruleHeads[i + 1]?.n ?? end
       const body = inRules.filter((l) => l.n > head.n && l.n < stop)
@@ -508,13 +774,23 @@ function checkPage(file, text, ctx) {
           `rule "${name}" needs a number: "### ${lastNumber + 1}. ${name}"`
         )
       else {
-        if (Number(number) <= lastNumber)
+        if (seen.has(number))
+          add(head.n, "error", "rules", `rule ${number} appears twice`)
+        else if (retired.has(Number(number)))
+          add(
+            head.n,
+            "error",
+            "rules",
+            `rule ${number} was retired (retired-rules.json) and never comes back: a new rule takes the next number, ${highest + 1}`
+          )
+        else if (Number(number) <= lastNumber)
           add(
             head.n,
             "error",
             "rules",
             `rule ${number} does not come after rule ${lastNumber}: numbers go up the page and are never reused`
           )
+        seen.add(number)
         lastNumber = Math.max(lastNumber, Number(number))
       }
       const firstVerdict = body.find(verdict)?.n ?? stop
@@ -626,9 +902,9 @@ function checkPage(file, text, ctx) {
       if (guidance && words >= LONG)
         add(
           lineAt(block, offset),
-          "warning",
+          words > LONG && CONVERTED.has(file) ? "error" : "warning",
           "long",
-          `${words} words: "${raw
+          `${words} words${words > LONG && CONVERTED.has(file) ? ` (the limit is ${LONG})` : ""}: "${raw
             .slice(offset, offset + 70)
             .replace(/\s+/g, " ")
             .trim()}…"`
@@ -680,7 +956,9 @@ function checkPage(file, text, ctx) {
 
   // A converted page: a few principles, a length near its target, and no class or token outside Composition, because
   // a value the component renders is not written down and a token's value lives in base.css.
+  checkCitations(file, blocks, ctx, add)
   if (CONVERTED.has(file)) {
+    checkWriting(lines, blocks, add)
     const principles = h2.find((h) => h.title === "Principles")
     if (principles) {
       const end = h2.find((h) => h.n > principles.n)?.n ?? Infinity
@@ -804,106 +1082,145 @@ const context = (text, at) =>
 
 // ── Run ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const args = process.argv.slice(2)
-const errorsOnly = args.includes("--errors")
-const only = args
-  .filter((a) => !a.startsWith("--"))
-  .map((a) =>
-    relative(
-      SKILL,
-      resolve(
-        ROOT,
-        a.startsWith("plugins/") || a.startsWith("/") ? a : join(SKILL, a)
+/** The checks added for converted pages, each with its own summary line. */
+const WRITING_CHECKS = [
+  ["hedge", "hedge words"],
+  ["contraction", "contractions"],
+  ["long", "sentences over 30 words"],
+  ["colon", "colons inside a sentence"],
+  ["rules", "rule numbers"],
+  ["citation", "rule citations"],
+  ["lead", "the lead"],
+  ["part", "part names"],
+]
+
+function main() {
+  const args = process.argv.slice(2)
+  const errorsOnly = args.includes("--errors")
+  const only = args
+    .filter((a) => !a.startsWith("--"))
+    .map((a) =>
+      relative(
+        SKILL,
+        resolve(
+          ROOT,
+          a.startsWith("plugins/") || a.startsWith("/") ? a : join(SKILL, a)
+        )
       )
     )
-  )
 
-const site = read(join(DOCS, "site.ts"))
-const inSite = new Set([
-  ...[...site.matchAll(/\b(?:file|guide|pattern): "([^"]+)"/g)].map(
-    (m) => m[1]
-  ),
-  // Every component's file, `components/<dir>.md`, is its home.
-  ...[...site.matchAll(/\bdir: "([^"]+)"/g)].map(
-    (m) => `components/${m[1]}.md`
-  ),
-])
-const ctx = {
-  generated: new Set(
-    walk(SKILL)
-      .filter((f) => f.endsWith(".md") && GENERATED.test(read(f)))
-      .map((f) => relative(SKILL, f))
-  ),
-  examples: examplesByPage(),
-  picked: pickedKeys(),
-  inSite,
-  sentences: [],
-  ruleHeads: [],
-}
-const pages = walk(SKILL)
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => relative(SKILL, f))
-  .filter((f) => !only.length || only.includes(f))
-  .sort()
-
-// Every page is read for the cross-page checks, but only the pages asked for are reported.
-const all = walk(SKILL)
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => relative(SKILL, f))
-  .sort()
-const findings = all
-  .flatMap((file) => checkPage(file, handWritten(read(join(SKILL, file))), ctx))
-  .filter((f) => pages.includes(f.file))
-
-// A rule stated on more than one page: the same rule heading, or sentences that share most of their words (a rule
-// copied and lightly reworded, such as "Each part of a card owns its space" and "Each part of a card brings its own
-// space").
-const SAME = 0.7
-const wordsOf = (key) => new Set(key.split(" "))
-function similar(a, b) {
-  let shared = 0
-  for (const w of a.words) if (b.words.has(w)) shared++
-  return shared / (a.words.size + b.words.size - shared)
-}
-function repeats(items, what) {
-  for (const item of items) item.words = wordsOf(item.key)
-  for (const item of items) {
-    if (!pages.includes(item.file)) continue
-    const others = new Set()
-    for (const other of items) {
-      if (other.file === item.file || others.has(other.file)) continue
-      if (Math.abs(other.words.size - item.words.size) > item.words.size * 0.5)
-        continue
-      if (other.key === item.key || similar(item, other) >= SAME)
-        others.add(other.file)
-    }
-    if (!others.size) continue
-    findings.push({
-      file: item.file,
-      n: item.n,
-      level: "warning",
-      check: "repeated",
-      message: `${what} also on ${[...others].join(", ")}: "${item.text.slice(0, 60)}${item.text.length > 60 ? "…" : ""}"`,
-    })
+  const site = read(join(DOCS, "site.ts"))
+  const inSite = new Set([
+    ...[...site.matchAll(/\b(?:file|guide|pattern): "([^"]+)"/g)].map(
+      (m) => m[1]
+    ),
+    // Every component's file, `components/<dir>.md`, is its home.
+    ...[...site.matchAll(/\bdir: "([^"]+)"/g)].map(
+      (m) => `components/${m[1]}.md`
+    ),
+  ])
+  // Every page is read for the cross-page checks, but only the pages asked for are reported.
+  const all = walk(SKILL)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => relative(SKILL, f))
+    .sort()
+  const texts = new Map(all.map((f) => [f, handWritten(read(join(SKILL, f)))]))
+  // The rule numbers of every page, and its title, so a citation such as "Page Layout 5" is checked against the page.
+  const rules = new Map()
+  const titles = new Map()
+  for (const [f, text] of texts) {
+    rules.set(f, ruleNumbersOf(text))
+    const title = text.match(/^# (.+)$/m)?.[1].trim()
+    if (title) titles.set(title, [...(titles.get(title) ?? []), f])
   }
-}
-repeats(ctx.ruleHeads, "rule heading")
-repeats(ctx.sentences, "sentence")
-findings.sort((a, b) => a.file.localeCompare(b.file) || a.n - b.n)
-const shown = findings.filter((f) => !errorsOnly || f.level === "error")
-let current
-for (const f of shown) {
-  if (f.file !== current) {
-    current = f.file
-    console.log(`\n${rel(join(SKILL, f.file))}`)
+  const ctx = {
+    generated: new Set(all.filter((f) => GENERATED.test(read(join(SKILL, f))))),
+    examples: examplesByPage(),
+    picked: pickedKeys(),
+    inSite,
+    rules,
+    titles,
+    sentences: [],
+    ruleHeads: [],
+  }
+  const pages = all.filter((f) => !only.length || only.includes(f))
+  const findings = all
+    .flatMap((file) => checkPage(file, texts.get(file), ctx))
+    .filter((f) => pages.includes(f.file))
+
+  // A rule stated on more than one page: the same rule heading, or sentences that share most of their words (a rule
+  // copied and lightly reworded, such as "Each part of a card owns its space" and "Each part of a card brings its own
+  // space").
+  const SAME = 0.7
+  const wordsOf = (key) => new Set(key.split(" "))
+  function similar(a, b) {
+    let shared = 0
+    for (const w of a.words) if (b.words.has(w)) shared++
+    return shared / (a.words.size + b.words.size - shared)
+  }
+  function repeats(items, what) {
+    for (const item of items) item.words = wordsOf(item.key)
+    for (const item of items) {
+      if (!pages.includes(item.file)) continue
+      const others = new Set()
+      for (const other of items) {
+        if (other.file === item.file || others.has(other.file)) continue
+        if (
+          Math.abs(other.words.size - item.words.size) >
+          item.words.size * 0.5
+        )
+          continue
+        if (other.key === item.key || similar(item, other) >= SAME)
+          others.add(other.file)
+      }
+      if (!others.size) continue
+      findings.push({
+        file: item.file,
+        n: item.n,
+        level: "warning",
+        check: "repeated",
+        message: `${what} also on ${[...others].join(", ")}: "${item.text.slice(0, 60)}${item.text.length > 60 ? "…" : ""}"`,
+      })
+    }
+  }
+  repeats(ctx.ruleHeads, "rule heading")
+  repeats(ctx.sentences, "sentence")
+  findings.sort((a, b) => a.file.localeCompare(b.file) || a.n - b.n)
+  const shown = findings.filter((f) => !errorsOnly || f.level === "error")
+  let current
+  for (const f of shown) {
+    if (f.file !== current) {
+      current = f.file
+      console.log(`\n${rel(join(SKILL, f.file))}`)
+    }
+    console.log(
+      `  ${String(f.n).padStart(4)}  ${f.level.padEnd(7)}  ${f.check.padEnd(11)}  ${f.message}`
+    )
+  }
+  const errors = findings.filter((f) => f.level === "error").length
+  const warnings = findings.length - errors
+  // One line per writing check. The checks that apply only to converted pages ran on the pages listed in
+  // converted-pages.json; the rest of the pages are reported by the checks above.
+  const converted = pages.filter((f) => CONVERTED.has(f)).length
+  console.log(`\nWriting checks, ${converted} converted page(s):`)
+  for (const [check, what] of WRITING_CHECKS) {
+    const own = findings.filter((f) => f.check === check)
+    const e = own.filter((f) => f.level === "error").length
+    console.log(
+      `  ${what.padEnd(26)} ${e} error(s), ${own.length - e} warning(s)`
+    )
   }
   console.log(
-    `  ${String(f.n).padStart(4)}  ${f.level.padEnd(7)}  ${f.check.padEnd(11)}  ${f.message}`
+    `\n${pages.length} page(s): ${errors} error(s), ${warnings} warning(s)${errorsOnly && warnings ? " (warnings hidden)" : ""}`
   )
+  process.exit(errors ? 1 : 0)
 }
-const errors = findings.filter((f) => f.level === "error").length
-const warnings = findings.length - errors
-console.log(
-  `\n${pages.length} page(s): ${errors} error(s), ${warnings} warning(s)${errorsOnly && warnings ? " (warnings hidden)" : ""}`
+
+// Run only as a script: scripts/check-docs.test.mjs imports the checks.
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 )
-process.exit(errors ? 1 : 0)
+  main()
+
+export { checkPage, CONVERTED, RETIRED_RULES }

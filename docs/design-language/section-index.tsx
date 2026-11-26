@@ -98,7 +98,7 @@ function Group({ title, cards }: { title?: string; cards: Card[] }) {
   )
 }
 
-/** The index of a section of skill pages (Foundations, Styles, Patterns, Examples). */
+/** The index of a section of skill pages (Foundations, Patterns, Examples). */
 export function SectionIndex({ section }: { section: Section<SkillPage> }) {
   const cards = (pages: SkillPage[]) =>
     pages

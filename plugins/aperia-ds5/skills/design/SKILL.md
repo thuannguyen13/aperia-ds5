@@ -30,7 +30,7 @@ When a case is not covered here, choose what keeps these five true.
 
 ## What the app owns
 
-An app sets **only** these ([styles/color.md](styles/color.md), What an app can change).
+An app sets **only** these ([foundations/color.md](foundations/color.md), What an app can change).
 
 - Its **logo and product name**, in the sidebar's top row. The sidebar itself is the shared Aperia navy.
 - Its **chart palette**, if it draws charts.
@@ -46,7 +46,7 @@ drift.
 ## The pages
 
 Every rule lives on one page; read the page before placing what it covers. Values live only in `aperia-ds5/base.css`.
-The pages are in six sections, the same as the Storybook sidebar. Every page has the same sections in one order, and
+The pages are in five sections, the same as the Storybook sidebar. Every page has the same sections in one order, and
 only the sections it has something to say in ([Overview](overview.md), How a page is laid out). A page about a thing
 with parts opens with Anatomy, which lists its parts by number, each optional part marked "(optional)". A component's
 States, under How it looks and behaves, names how it looks at rest, on hover, on focus, when pressed, and when
@@ -55,14 +55,14 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 - **Get Started**: [Overview](overview.md), [For Designers](get-started/for-designers.md) and
   [For Developers](get-started/for-developers.md).
 - **Foundations** (rules across every screen): [Accessibility](foundations/accessibility.md); Layout:
-  [App Shell](foundations/app-shell.md), [Page Layout](foundations/page-layout.md), [Screen Sizes](foundations/screen-sizes.md), [Spacing](foundations/spacing.md), [Sizes](foundations/sizes.md); Content Design:
+  [App Shell](foundations/app-shell.md), [Page Layout](foundations/page-layout.md), [Screen Sizes](foundations/screen-sizes.md); Visual:
+  [Color](foundations/color.md), [Typography](foundations/typography.md), [Spacing and Sizes](foundations/spacing-and-sizes.md),
+  [Surfaces and Elevation](foundations/surfaces-and-elevation.md), [Motion](foundations/motion.md),
+  [Icons](foundations/icons.md); Content Design:
   [Copy](foundations/copy.md), [Message Templates](foundations/copy-templates.md), [Money and
   Numbers](foundations/money-and-numbers.md); States: [Loading](foundations/loading.md), [Saving and
   Feedback](foundations/saving-and-feedback.md), [Errors and Validation](foundations/errors-and-validation.md), [Empty States](foundations/empty-states.md), [Disabled With a
   Reason](foundations/disabled-with-a-reason.md).
-- **Styles** (the visual values): [Surfaces and Layers](styles/surfaces-and-layers.md), [Color](styles/color.md),
-  [Typography](styles/typography.md), [Border and Radius](styles/border-and-radius.md), [Elevation](styles/elevation.md),
-  [Motion](styles/motion.md), [Icons](styles/icons.md).
 - **Components**: one file per component in [components/](components/), named after its folder in aperia-ds5
   (`components/date-picker.md`). Each file holds the component's lead and its guidance when it has any, then its usage,
   examples with code, and props, generated from the code. Read the copy in the app's
@@ -120,8 +120,8 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
    built in the app from these parts, the way the Examples pages show.
 4. **Apply the invariants** below, and the page for what you are placing: its pattern page, and its component page when
    there is one. [App Shell](foundations/app-shell.md) says which zone and which place each kind of thing goes in,
-   and [Buttons and Actions](patterns/buttons-and-actions.md) says where buttons go. For a part no page shows, follow
-   Styling something new on [Surfaces and Layers](styles/surfaces-and-layers.md).
+   and [Buttons and Actions](patterns/buttons-and-actions.md) says where buttons go. For a part no page shows, pick its layer
+   from [Surfaces and Elevation](foundations/surfaces-and-elevation.md), Choosing a layer.
 5. **Write the copy** by [Copy](foundations/copy.md), with the fixed wording in
    [Message Templates](foundations/copy-templates.md).
 6. **Measure alignment** in the browser (`getBoundingClientRect`). Check both themes and phone width.
@@ -135,9 +135,9 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
    state on the page) and `control` utilities. Never put a bordered box inside a bordered card: a table sits flush in
    its card.
 2. **The page is light gray and cards are white.** Sheets and dialogs share one fill. A list of rows in a sheet sits on
-   a surface ([Surfaces and Layers](styles/surfaces-and-layers.md)).
+   a surface ([Surfaces and Elevation](foundations/surfaces-and-elevation.md)).
 3. **One overlay for every floating panel** (`--overlay`). **Never blur.** Dialogs, alerts and sheets look alike.
-4. **Motion eases out:** panels open and close on the shared timing ([Motion](styles/motion.md)), a dialog growing
+4. **Motion eases out:** panels open and close on the shared timing ([Motion](foundations/motion.md)), a dialog growing
    slightly as it opens. Reduced motion only fades. Nothing pops in or snaps shut.
 5. **Card headers come from one recipe**, the titled card on [Card](components/card.md): title, optional figure and
    action on one `min-h-8` row, so every card's first line aligns. The header, content and footer each hold their own
@@ -162,7 +162,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 12. **Title Case** for titles, headings, tabs, table headers, labels, buttons, and a tooltip that names an action.
     Sentence case for sentences, descriptions, values, and a tooltip that says why.
 13. **What responds looks different at rest,** and everything clickable shows the pointer, rows and menu items included
-    ([Surfaces and Layers](styles/surfaces-and-layers.md), Showing what responds).
+    ([Surfaces and Elevation](foundations/surfaces-and-elevation.md) 5).
 14. **Controls keep their size on a phone** (`h-8`), and sheets fill the screen
     ([Screen Sizes](foundations/screen-sizes.md)). An icon button takes the height of the controls beside it, `size-8`
     beside a field and `size-7` on a row or in a card header ([Button](components/button.md)).

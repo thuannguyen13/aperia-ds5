@@ -23,7 +23,7 @@ toolbar instead. See [List Toolbar](list-toolbar.md) for the list search.
 ## How it looks and behaves
 
 Global search opens as the search dialog over the dimmed page, up to `max-w-xl` wide. See
-[Dialog](../components/dialog.md) for the four kinds of dialog and [Motion](../styles/motion.md) for how it opens and
+[Dialog](../components/dialog.md) for the four kinds of dialog and [Motion](../foundations/motion.md) for how it opens and
 closes.
 
 A divider separates the key hint from the results.

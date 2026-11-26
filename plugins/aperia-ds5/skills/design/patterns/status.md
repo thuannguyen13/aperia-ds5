@@ -1,6 +1,6 @@
 # Status
 
-Status shows which state a record is in, such as Draft, Active, or Overdue. See [Color](../styles/color.md) for the
+Status shows which state a record is in, such as Draft, Active, or Overdue. See [Color](../foundations/color.md) for the
 colors an app sets for it.
 
 ## Anatomy
@@ -50,7 +50,7 @@ A status sits in one of four places, and each place has one form of it:
 ### Status colors
 
 The library ships no status colors. Each app defines its own status pairs and their Dark values, and a colored badge
-takes its fill and text from one pair. See [Color](../styles/color.md) for what an app can change.
+takes its fill and text from one pair. See [Color](../foundations/color.md) for what an app can change.
 
 An app colors only the states that need attention and shows the others as plain badges. It gives each colored state one
 pair, chosen by what the state means. An app that defines a gray, blue, green, amber, and red pair could map its states

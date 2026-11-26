@@ -28,7 +28,7 @@ a change.
 
 Read the pages in this order:
 
-1. [Color](../styles/color.md) and [Typography](../styles/typography.md), for the values every screen uses.
+1. [Color](../foundations/color.md) and [Typography](../foundations/typography.md), for the values every screen uses.
 2. [Page Layout](../foundations/page-layout.md) and [App Shell](../foundations/app-shell.md), for the frame every page
    sits in.
 3. The pattern that matches the screen, such as [List Toolbar](../patterns/list-toolbar.md) or

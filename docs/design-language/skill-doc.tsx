@@ -862,11 +862,9 @@ export function SkillDoc({
     .replace(/^---\n[\s\S]*?\n---\n/, "")
     .replace(GENERATED, "\n")
   const [intro, ...parts] = body.split(/\n(?=## )/)
-  // A page of Foundations, Styles, Components, Patterns or Examples shows in tabs. Each section is optional, so the
+  // A page of Foundations, Components, Patterns or Examples shows in tabs. Each section is optional, so the
   // page's folder decides, not a heading: a page with no Overview section (rules only) still gets Guidelines and Code.
-  const tabbed = /^(foundations|styles|components|patterns|examples)\//.test(
-    here
-  )
+  const tabbed = /^(foundations|components|patterns|examples)\//.test(here)
   const panels: Record<Tab, string[]> = {
     overview: [],
     guidelines: [],

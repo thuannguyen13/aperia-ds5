@@ -1,7 +1,7 @@
 # Color
 
 Color gives each part of a screen its fill, text, edge, or dim by role, with one value for Light mode and one for Dark
-mode. See [Surfaces and Layers](surfaces-and-layers.md) for which fill each part sits on.
+mode. See [Surfaces and Elevation](surfaces-and-elevation.md) for which fill each part sits on.
 
 ## What is available
 
@@ -30,7 +30,7 @@ and In Dark columns show each color live, with the value the browser reads.
 | **Chart 1 to 6** `--chart-1` … `--chart-6` | A chart's series, in order | The app's chart palette | The same, with Chart 6 lightened |
 
 The neutrals are cool grays of one hue. The page, cards, fills, and text all use them. See
-[Typography](typography.md) for which text is foreground and which is muted, and [Border and Radius](border-and-radius.md)
+[Typography](typography.md) for which text is foreground and which is muted, and [Surfaces and Elevation](surfaces-and-elevation.md)
 for where Border and Input draw.
 
 Status colors, such as the colors for In Progress and Overdue, are not in this table. Each app sets its own. See "What
@@ -46,7 +46,7 @@ A color is never the only signal for a state or a chart series. See [Accessibili
 (rule 1) for the words and icons that go with a color.
 
 Every role has a Dark value, and the whole screen switches between Light and Dark at once. Shadows deepen in Dark. See
-[Elevation](elevation.md) for the shadow steps and the overlay.
+[Surfaces and Elevation](surfaces-and-elevation.md) for the shadow steps and the overlay.
 
 Muted text, the destructive red, and links reach a contrast of 4.5:1 on the page, on a muted fill, and on a highlighted
 menu row, not only on white. The focus line reaches 3:1 against every fill it sits on, in Light and in Dark.
@@ -60,7 +60,7 @@ divider, and focus line are white tints over the navy. In Dark, the sidebar is t
 A ghost button's hover is a tint of the text color. The tint is a little stronger in Dark, so it shows on any fill.
 
 A selected row or a pressed toggle takes the Muted fill, not the primary color. See
-[Surfaces and Layers](surfaces-and-layers.md) for every selected and current look.
+[Surfaces and Elevation](surfaces-and-elevation.md) for every selected and current look.
 
 ## Rules
 

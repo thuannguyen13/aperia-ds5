@@ -53,30 +53,38 @@ type Kind =
  */
 type Token = { expr: string; kind: Kind; owner: string; scope?: "sidebar" }
 
-const COLOR = "styles-color"
-const SPACING = "foundations-layout-spacing"
-const SIZES = "foundations-layout-sizes"
+const COLOR = "foundations-visual-color"
+const SPACING = "foundations-visual-spacing-and-sizes"
+const SIZES = "foundations-visual-spacing-and-sizes"
 const SCREENS = "foundations-layout-screen-sizes"
 
 const OWNERS: [RegExp, Kind, string][] = [
-  [/^--radius/, "radius", "styles-border-and-radius"],
-  [/^--default-border-width$/, "width", "styles-border-and-radius"],
-  [/^--shadow-color$/, "color", "styles-elevation"],
-  [/^--shadow/, "shadow", "styles-elevation"],
+  [/^--radius/, "radius", "foundations-visual-surfaces-and-elevation"],
+  [
+    /^--default-border-width$/,
+    "width",
+    "foundations-visual-surfaces-and-elevation",
+  ],
+  [/^--shadow-color$/, "color", "foundations-visual-surfaces-and-elevation"],
+  [/^--shadow/, "shadow", "foundations-visual-surfaces-and-elevation"],
   [/^--spacing$/, "space", SPACING],
-  [/^--(panel-in|panel-out|rail-duration)$/, "duration", "styles-motion"],
-  [/^--rail-ease$/, "ease", "styles-motion"],
-  [/^--(text|font|leading|tracking)/, "type", "styles-typography"],
+  [
+    /^--(panel-in|panel-out|rail-duration)$/,
+    "duration",
+    "foundations-visual-motion",
+  ],
+  [/^--rail-ease$/, "ease", "foundations-visual-motion"],
+  [/^--(text|font|leading|tracking)/, "type", "foundations-visual-typography"],
   [/^--breakpoint-/, "size", SCREENS],
   [/^--container-page-/, "size", SCREENS],
   [/^--container-/, "size", SIZES],
   [/^--sidebar-width/, "size", SIZES],
 ]
 
-/** Spacing between, inside, and around things, on the Spacing page. */
+/** Spacing between, inside, and around things, on the Spacing and Sizes page. */
 const SPACE =
   /^-?(p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left)-(\d+(?:\.\d+)?)$/
-/** The size of a thing, on the Sizes page: a step of the spacing scale, or a named width. */
+/** The size of a thing, on the Spacing and Sizes page: a step of the spacing scale, or a named width. */
 const SIZE =
   /^(h|w|size|min-h|min-w|max-h|max-w)-(?:(\d+(?:\.\d+)?)|(page-md|page-lg|popover-sm|popover-lg|3xs|2xs|xs|sm|md|lg|xl|[2-7]xl))$/
 /** Widths of the page itself, which Screen Sizes owns: the page column. */
@@ -98,21 +106,21 @@ export function tokenOf(name: string): Token | null {
     return {
       expr: m[1] === "full" ? "9999px" : `var(--radius-${m[1]})`,
       kind: "radius",
-      owner: "styles-border-and-radius",
+      owner: "foundations-visual-surfaces-and-elevation",
     }
   m = name.match(/^shadow-(sm|md|lg|xl)$/)
   if (m)
     return {
       expr: `var(--shadow-${m[1]})`,
       kind: "shadow",
-      owner: "styles-elevation",
+      owner: "foundations-visual-surfaces-and-elevation",
     }
   m = name.match(/^text-(xs|sm|base|lg|xl|[2-9]xl)$/)
   if (m)
     return {
       expr: `var(--text-${m[1]})`,
       kind: "type",
-      owner: "styles-typography",
+      owner: "foundations-visual-typography",
     }
   // A container query at a named width, such as `@min-page-md`.
   m = name.match(/^@(?:min|max)-(page-md|page-lg|popover-sm|popover-lg)$/)
