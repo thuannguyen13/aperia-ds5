@@ -142,7 +142,7 @@ export function SortableList({
   )
 }
 
-/** What a `SortableRow` hands its row element: spread it on the element. */
+/** What a `SortableRow` hands its row element: spread it on the element, and merge its `className` with the row's own. */
 export type SortableRowProps = {
   ref: (node: HTMLElement | null) => void
   style: React.CSSProperties
@@ -151,7 +151,8 @@ export type SortableRowProps = {
 
 /**
  * One row of a `SortableList`. Spread `row` on the row element and place `handle(label)`, the grip it is dragged by,
- * inside it; `label` names the row for a screen reader, as in "Reorder Demo".
+ * inside it; `label` names the row for a screen reader, as in "Reorder Demo". The grip has no tooltip, because one would
+ * stay where the drag began.
  */
 export function SortableRow({
   id,

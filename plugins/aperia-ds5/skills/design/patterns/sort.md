@@ -17,18 +17,11 @@ hand, use [Reordering](reordering.md).
 - Which columns the list sorts by.
 - Whether a table also sorts from its column headings.
 
-## Choosing a place
-
-| List | Where Sort sits |
-|---|---|
-| A table or a board on a page | At the right end of the list toolbar. See [List Toolbar](list-toolbar.md). |
-| A list inside a card | At the right end of the card's header, before Add. |
-
 ## Rules
 
 ### 1. Use one Sort per list
 
-Give every list the Sort control, so people find Sort in one place. A table that also sorts from its headings keeps the
+Sort a list with the one shared Sort control, so people find Sort in one place. A table that also sorts from its headings keeps the
 Sort control, because a phone, a board, and a list in a card have no headings to press.
 
 - **Do:** Turn heading sort on for a wide grid that people re-sort often, and keep the Sort control beside it.
@@ -40,6 +33,13 @@ People rarely flip the direction when each column starts the way they most often
 
 - **Do:** Start Monthly Volume at the largest amount and Created at the newest date.
 - **Don't:** Start an amount at the smallest.
+
+## Reference
+
+| List | Where Sort sits |
+|---|---|
+| A table or a board on a page | At the right end of the list toolbar. See [List Toolbar](list-toolbar.md). |
+| A list inside a card | At the right end of the card's header, before Add. |
 
 ## Composition
 

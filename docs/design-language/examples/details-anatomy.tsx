@@ -24,7 +24,7 @@ function DetailsDrawing() {
           </DetailSection>
           <DetailSection title="Billing">
             <DetailRow label="Plan">Growth</DetailRow>
-            <DetailRow label="Last Contacted">Nov 18, 2026</DetailRow>
+            <DetailRow label="Last Contacted">11/18/2026</DetailRow>
           </DetailSection>
         </CardContent>
       </TitledCard>

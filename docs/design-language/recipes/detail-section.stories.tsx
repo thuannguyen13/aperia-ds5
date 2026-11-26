@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { DetailRow, DetailSection, Fact } from "./detail-section"
+import { DetailRow, DetailSection } from "./detail-section"
+import { PageProperty } from "@/components/ui/app-shell/app-header"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
 import { Badge } from "@/components/ui/badge/badge"
 import { CardContent } from "@/components/ui/card/card"
@@ -129,23 +130,23 @@ export const Sections: Story = {
   ),
 }
 
-/** `Fact`: a row of label-over-value pairs in a `<dl>`, as a page header's properties. */
+/** `PageProperty`: a row of label-over-value pairs in a `<dl>`, as a page header's properties. */
 export const Facts: Story = {
   render: () => (
     <dl className="flex flex-wrap gap-x-8 gap-y-3">
-      <Fact label="Stage">
+      <PageProperty label="Stage">
         <Badge variant="outline">Proposal</Badge>
-      </Fact>
-      <Fact label="Owner">Dana Whitfield</Fact>
-      <Fact label="Annual Volume">
+      </PageProperty>
+      <PageProperty label="Owner">Dana Whitfield</PageProperty>
+      <PageProperty label="Annual Volume">
         <span className="tabular-nums">{money(4_200_000)}</span>
-      </Fact>
-      <Fact label="Close Date">
+      </PageProperty>
+      <PageProperty label="Close Date">
         <EmptyValue />
-      </Fact>
-      <Fact label="Priority">
+      </PageProperty>
+      <PageProperty label="Priority">
         <NoneText>No priority</NoneText>
-      </Fact>
+      </PageProperty>
     </dl>
   ),
 }

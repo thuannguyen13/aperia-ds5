@@ -14,7 +14,6 @@ Filters let people narrow a list to the rows that match the values they set on i
 - Filters add up. A row must pass every filter that is on, including several filters on one column.
 - On a phone, both forms move behind one Filter button beside the search, and the filters that are on show as chips on
   one line under it.
-- The count under the list follows the filters, such as "4 merchants". See [Paging](paging.md).
 
 ## The app decides
 
@@ -23,12 +22,10 @@ Filters let people narrow a list to the rows that match the values they set on i
 
 ## Choosing a form
 
-A list uses one form.
-
 | Situation | Form |
 |---|---|
-| Four filters or fewer, each a pick from a short list, a yes or no, or a span of dates | Simple filters |
-| More than four filters | Advanced filters |
+| 4 filters or fewer, each a pick from a short list, a yes or no, or a span of dates | Simple filters |
+| More than 4 filters | Advanced filters |
 | A filter on text, a number, or an amount, which needs a way to compare such as contains or ≥ | Advanced filters |
 | A filter that takes several values at once, such as Stage is Demo or Proposal | Advanced filters |
 | A long list of choices that people search, such as every owner in a large team | Advanced filters |

@@ -19,9 +19,9 @@ Reordering lets people set the order of a list's rows by hand, with a grip on ea
 
 ## Rules
 
-### 1. Drag by the grip, or move from the keyboard
+### 1. Give every row one grip and no other way to move
 
-Give every row one grip, so a keyboard user and a pointer user reorder the same way and the rows stay uncluttered.
+A keyboard user and a pointer user then reorder the same way, and the rows stay uncluttered.
 
 - **Do:** Give each row a grip and nothing else for moving.
 - **Don't:** Add Move Up and Move Down buttons, or arrows on every row.
@@ -39,7 +39,7 @@ Name the grip "Reorder" and the row's name, so a screen reader says what the gri
 puts an item in another list or place.
 
 - **Do:** Name the grip "Reorder Demo".
-- **Don't:** Use "Move" for changing a state. Write "Change to Demo".
+- **Don't:** Use "Move" for changing a state. See [Copy](../foundations/copy.md) for Move and Change.
 
 ## Composition
 

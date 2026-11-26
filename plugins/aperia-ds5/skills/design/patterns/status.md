@@ -1,6 +1,6 @@
 # Status
 
-Status shows which state a record is in, such as Draft, Active, or Overdue. See [Color](../foundations/color.md) for the colors an app sets for it.
+Status shows which state a record is in, such as Draft, Active, or Overdue.
 
 ## Principles
 
@@ -28,17 +28,10 @@ Status shows which state a record is in, such as Draft, Active, or Overdue. See 
 
 ### 1. Use one word and one color for each state
 
-A state has one word, one color, and one form in the whole app, so people learn it once. A table, the record's page header, a card, and a board column show the same badge for the same state.
+A table, the record's page header, a card, and a board column show the same badge for the same state, so people learn each state once.
 
 - **Do:** Show Overdue as the same red badge in a table and in a page header.
 - **Don't:** Write "Overdue" in one place and "Late" in another, or show Active green in the table and blue on the board.
-
-### 2. Use status color only for state
-
-A tinted heading or icon reads as a state that is not there. Keep decoration neutral.
-
-- **Do:** Show a state as a badge in the app's status colors that names it, such as "In Progress".
-- **Don't:** Tint a heading or an icon with a status color to decorate it.
 
 ### 3. Give the status its own column or property
 
@@ -49,10 +42,10 @@ The record's name stays the name, and the status can be sorted and filtered.
 
 ### 4. Put status color only on a badge, a dot beside its word, or an alert
 
-A card, a row, a tile's number, and a switch never take a status color, because their content loses its contrast.
+A card, a row, a tile's number, and a switch never take a status color, because their content loses its contrast. A tinted heading or icon reads as a state that is not there.
 
 - **Do:** Show the state as a badge on a neutral surface.
-- **Don't:** Fill a whole card in the status color, or write a state as red text or a red date.
+- **Don't:** Fill a whole card in the status color, tint a heading or an icon, or write a state as red text or a red date.
 
 ## Composition
 
@@ -81,4 +74,3 @@ const { label, className } = STAGE[record.stage]
 </span>
 ```
 
-- Put no `bg-status-*` class on a [`Card`](../components/card.md), a `TableRow`, or a tile.

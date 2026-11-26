@@ -21,7 +21,7 @@ Notifications tell people about changes to their records, in a panel that opens 
 
 ### 1. Open the record from the whole notification
 
-People reach the record with one click anywhere on the notification.
+A link on the sentence alone leaves the picture and the time as dead targets.
 
 - **Do:** Make the picture, the sentence, and the time part of one link.
 - **Don't:** Put a separate link or button inside the notification to reach the record.
@@ -39,4 +39,4 @@ An unread notification shows a dot with the text "Unread" for screen readers. Pe
 - Each notification is a link made from an [`Item`](../components/item.md), with an [`Avatar`](../components/avatar.md), the sentence, and `RelativeTime` under it. The sentence is muted, with the person and the record in the foreground color.
 - An empty tab is an [`Empty`](../components/empty.md) with a bell and the words "No Unread Notifications" or "No Notifications". Mark All as Read is disabled while nothing is unread.
 - A new notification calls `toastNotification`, which sends it through the app's one [`Toaster`](../components/sonner.md). See [Saving and Feedback](../foundations/saving-and-feedback.md) for the stack.
-- Notification Settings opens from the panel and from the account menu. It is a [`Table`](../components/table.md) of switches, with one row for each event and one column for each channel.
+- Notification Settings opens from the panel and from the account menu. It is a sheet with a [`Table`](../components/table.md) of switches, with one row for each event and one column for each channel.

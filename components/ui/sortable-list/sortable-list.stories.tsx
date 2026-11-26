@@ -54,7 +54,10 @@ function SortableListUsage() {
       {rows.map((stage) => (
         <SortableRow key={stage.id} id={stage.id}>
           {(row, handle) => (
-            <div {...row} className="flex items-center gap-2">
+            <div
+              {...row}
+              className={cn("flex items-center gap-2", row.className)}
+            >
               {handle(`Reorder ${stage.name}`)}
               {stage.name}
             </div>

@@ -22,7 +22,9 @@ export type FilterType =
 export type FilterChoice = {
   value: string
   text: string
+  /** A picture before the choice, such as a person's avatar. */
   media?: ReactNode
+  /** Replaces the text in a list, such as a badge. */
   label?: ReactNode
   /** How many rows it leaves, shown at the end of its row in a list. */
   count?: number

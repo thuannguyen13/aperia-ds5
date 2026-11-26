@@ -1,6 +1,6 @@
 # Charts
 
-Charts show how numbers change over time or compare across groups. For one number, use a [tile](cards-and-tiles.md). For exact figures to read, sort, or copy, use a [table](tables.md).
+Charts show how numbers change over time or compare across groups. For one number, use a [tile](cards-and-tiles.md). For exact figures to read, sort, or copy, use a [table](../components/table.md).
 
 ## Principles
 
@@ -36,7 +36,7 @@ A share of a whole is a stacked bar, because people compare the lengths of bars 
 
 ### 2. Color the series from the chart palette, in order
 
-The series take `chart-1`, `chart-2`, and on, in order. Every chart in the app then reads alike, and no color reads as a meaning it does not have. A funnel chart may skip a chart color, so two parts side by side stand apart.
+The series take `chart-1`, `chart-2`, and on, in order. Every chart in the app then reads alike, and no color reads as a meaning it does not have. A funnel chart may skip a chart color, so two parts side by side stand apart, such as the moved-on part and the lost part.
 
 - **Do:** Give Created `chart-1` and Won `chart-2` in every chart that shows them.
 - **Don't:** Pick a color outside the app's chart palette, a new color for each bar, or a status color for a series.
@@ -95,4 +95,4 @@ const config = {
 
 - A stacked bar gives each `Bar` the same `stackId`. A bar chart laid across is `<BarChart layout="vertical">`, with `<XAxis type="number">` and `<YAxis type="category">`.
 - A line is `<Line type="monotone" stroke="var(--color-rate)" strokeWidth={2} dot={false} />`.
-- The library has no funnel chart part. Build a funnel chart by hand, and it follows the same rules.
+- A funnel chart is `FunnelChart` with `Funnel` from `aperia-ds5/chart`, and it follows the same rules.

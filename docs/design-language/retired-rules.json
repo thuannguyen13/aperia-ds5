@@ -32,7 +32,8 @@
   "patterns/filters.md": [1, 2],
   "patterns/sort.md": [2],
   "patterns/paging.md": [2],
-  "patterns/tables.md": [],
+  "patterns/tables.md": [2, 4],
   "patterns/selecting-rows.md": [],
-  "patterns/reordering.md": []
+  "patterns/reordering.md": [],
+  "patterns/status.md": [2]
 }

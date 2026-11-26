@@ -4,7 +4,7 @@ A banner alert tells people about a state of the whole page, such as a closed re
 
 ## Principles
 
-- A banner alert is a section of its own, under the page header and above the page's content. On a list page, it sits between the page header and the list toolbar.
+- A banner alert is a section of its own, above the page's content. On a list page, it sits between the page header and the list toolbar.
 - A banner alert runs the full width of the page column.
 - A banner alert has an icon and a title, and it can have a description and one action.
 - A banner alert is one of three types, information, warning, or error, and each type has its own icon.
@@ -44,7 +44,7 @@ Use information for a limit on changes, such as a closed record. Use a warning f
 
 ### 3. Keep a lasting state's banner alert open
 
-When a state lasts, such as a closed record, its banner alert has no close button and goes away when the state ends. People who closed it forget why the page behaves as it does.
+When a state lasts, such as an outage, keep its banner alert until the state ends. People who close it forget why the page behaves as it does.
 
 - **Don't:** Add a close button to the banner alert of a closed record.
 

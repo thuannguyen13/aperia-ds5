@@ -21,7 +21,7 @@ Paging shows how many records a list holds and splits a long list into pages, in
 
 ### 1. Show the count under the list
 
-Show the list's count in its footer and nowhere else, so two counts never disagree.
+A second count, in the toolbar or the page header, can disagree with the footer after a filter.
 
 - **Do:** Write the count with the list's noun, such as "1–25 of 312 merchants".
 - **Don't:** Show a second count in the toolbar or the page header.

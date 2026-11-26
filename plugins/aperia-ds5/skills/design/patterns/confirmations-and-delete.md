@@ -4,9 +4,9 @@ A confirmation asks people to approve a change that cannot be undone, such as de
 
 ## Principles
 
-- A confirmation opens as a small alert dialog from the button that starts the change, and nothing changes until people press its action. It asks the change as a question, says the consequence in one line, and ends with Cancel and the named action.
+- A confirmation opens as a small alert dialog from the button that starts the change, and nothing changes until people press its action. It says the consequence in one line.
 - While the change runs, the action shows a spinner and Cancel is disabled. A failed change shows its error above the buttons, such as "Prospect failed to delete. Try again.", and the confirmation stays open.
-- A change that goes through closes the confirmation, and a toast states the result, such as "Prospect deleted." After a delete from a record's page, people land on its list.
+- A change that goes through closes the confirmation, and a toast says "Prospect deleted." After a delete from a record's page, people land on its list.
 - A confirmation opened from a small record's sheet sits over the sheet. Once the record is deleted, the sheet closes too.
 
 ## The app decides
@@ -43,7 +43,7 @@ Delete, Remove, and Revoke take the destructive color, and a step that deletes n
 
 ### 3. Keep Delete on the record
 
-A record has one Delete, where the record opens. A Delete on every row invites accidents. A note written inside a card is the exception. Its author deletes it from the note, and it still asks first, such as "Delete Note?". See [Tables](tables.md) for which records have a page.
+A record has one Delete, where the record opens. A Delete on every row invites accidents. A note written inside a card is the exception. Its author deletes it from the note, and it still asks first, such as "Delete Note?". See [Forms in Sheets](forms-in-sheets.md) for which records have a page.
 
 - **Do:** Put a record page's Delete last of its page header's actions, and a small record's Delete at the start of its sheet's footer.
 - **Don't:** Put a Delete button on every table row, or beside Save in the sheet's footer.

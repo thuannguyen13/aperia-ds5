@@ -6,8 +6,6 @@ Cards group a page's related content under titles, and tiles show the numbers pe
 
 - A tile shows one number, with a label above it and an optional hint under it. A bar can go under the number to show progress.
 - Tiles sit in a row under the page header, and the tiles in a row line up.
-- A card has a title, and an optional count and action, on one row, with its content under that row.
-- A page's cards sit in one column, or in a main column with a side column beside it. A phone has one column.
 - The main column holds the record's own content first, such as what is sold and its details. The work on the record follows, such as Tasks and Notes.
 - The side column holds related records and people, such as Contacts, with the history card last.
 
@@ -27,21 +25,21 @@ Cards group a page's related content under titles, and tiles show the numbers pe
 
 ### 1. Put Add in the header, beside the records
 
-Add sits at the right end of the card header. While the card has no records, Add moves to the middle of the empty state, so it shows in one place.
+Put Add in the card header's action, beside the title and the count. See [Empty States](../foundations/empty-states.md) 3 for an empty card.
 
 - **Do:** Put Add in the card header, beside the title and the count of Tasks.
-- **Don't:** Put Add under the list, or in both the header and the empty state.
+- **Don't:** Put Add under the list.
 
 ### 2. Label what a tile's number counts
 
-A tile puts a label above its number and keeps the number in the body color. The words carry the meaning, and status color stays on badges. See [Status](status.md) 4.
+Say what the number counts in its label, and keep the number in the body color. Status color stays on badges. See [Status](status.md) 4.
 
 - **Do:** Put "Overdue Tasks" above a 3 in the body color.
 - **Don't:** Show a bare number, or color the number red.
 
 ### 3. Use one page of cards, not page tabs
 
-A record's page is one scrolling page of cards, so people see the whole record and nothing hides behind a tab.
+Put a record's tasks, notes, and history in cards on one scrolling page. Content behind a tab is content people never see.
 
 - **Do:** Put a record's tasks, notes, and history in separate cards on one page.
 - **Don't:** Split the record into Tasks, Notes, and History views with tabs across the top of the page.
@@ -77,4 +75,4 @@ A record's page is one scrolling page of cards, so people see the whole record a
 </div>
 ```
 
-- See [Details](details.md) and [History](history.md) for those two cards.
+- See [Details](details.md) for the details card and [History](history.md) for the history card.

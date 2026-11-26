@@ -1,21 +1,5 @@
-// A record's facts: label and value rows in a detail sheet or card, and the label-over-value pair a header or a row of
-// facts uses. Missing values are `EmptyValue`; an empty optional field is `NoneText` ("No priority").
-
-/** A small label over its value, for a row of facts in a `<dl>`, such as a header's properties. */
-export function Fact({
-  label,
-  children,
-}: {
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="flex min-h-5 items-center">{children}</dd>
-    </div>
-  )
-}
+// A record's facts: label and value rows in a detail sheet or card. A fact, the label over its value, is `PageProperty`.
+// Missing values are `EmptyValue`; an empty optional field is `NoneText` ("No priority").
 
 /** One label and value, two columns, values left-aligned on one line so a column of them reads down. */
 export function DetailRow({

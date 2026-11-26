@@ -56,7 +56,7 @@ export function ListPager({
   pageSize?: number
   /** Gets the page a link moves to, to set `page`. */
   onPageChange: (page: number) => void
-  /** Each page's address, such as `(page) => \`?page=${page}\``. Left out, the links only call `onPageChange`. */
+  /** Each page's address, such as ?page=4 for page 4. Left out, the links only call `onPageChange`. */
   href?: (page: number) => string
   className?: string
 }) {

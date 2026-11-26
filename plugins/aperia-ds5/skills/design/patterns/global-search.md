@@ -4,7 +4,7 @@ Global search finds a record of any kind from one dialog that opens with ⌘K. T
 
 ## Principles
 
-- Global search opens as a dialog over the page, so people stay where they are.
+- Global search opens as a dialog over the page.
 - The dialog has a search field at the top and the results below, grouped under a heading for each kind of record.
 - Only the kinds with matches show, in an order the app sets.
 - Opening a result closes the dialog, and on a phone it closes the sidebar too. Closing the dialog clears what was typed.
@@ -14,7 +14,6 @@ Global search finds a record of any kind from one dialog that opens with ⌘K. T
 
 - Which kinds of record the search covers, and in what order.
 - Which detail line each kind shows.
-- Whether Search sits in the sidebar or in the top bar.
 - Whether the dialog has a key hint at its foot.
 
 ## Rules
@@ -34,7 +33,7 @@ A result shows the record's picture, its name with the match in bold, and a line
 
 ### 3. Keep the results steady while typing
 
-While new results load, keep the last results on screen at reduced opacity. The list grows at once and shrinks only after its height has held for 0.3 seconds. Show "No Results" only after typing has paused for 0.4 seconds.
+While new results load, keep the last results on screen at reduced opacity. See [Motion](../foundations/motion.md) 2 for when the list shrinks and shows "No Results".
 
 - **Don't:** Empty the list, or show "No Results", at every key.
 

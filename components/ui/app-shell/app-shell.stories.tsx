@@ -21,7 +21,7 @@ import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { TooltipProvider } from "../tooltip/tooltip"
 import { Button } from "../button/button"
-import { Card, CardHeader, CardTitle } from "../card/card"
+import { Card, CardContent, CardHeader, CardTitle } from "../card/card"
 import { ListToolbar } from "../list-toolbar/list-toolbar"
 import {
   Command,
@@ -354,7 +354,7 @@ function RecordPage() {
     >
       <PageHeader
         title="Northwind Payments"
-        subtitle="Card issuing and acquiring, Midwest region"
+        subtitle="Prospect #1042"
         media={
           <Avatar size="xl" shape="square">
             <AvatarFallback>NP</AvatarFallback>
@@ -374,10 +374,20 @@ function RecordPage() {
           ["Owner", "Dana Whitfield"],
           ["Stage", <Badge variant="outline">Proposal</Badge>],
           ["Monthly Volume", "$4,200,000"],
-          ["Next Step", "Pricing review, Dec 2"],
+          ["Next Step", "Pricing review, 12/02/2026"],
         ]}
       />
-      <ProspectsTable onOpen={() => {}} />
+      <Card>
+        <CardHeader>
+          <CardTitle>Details</CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+          <span className="text-muted-foreground">Source</span>
+          <span>Partner referral</span>
+          <span className="text-muted-foreground">Region</span>
+          <span>Midwest</span>
+        </CardContent>
+      </Card>
     </Shell>
   )
 }

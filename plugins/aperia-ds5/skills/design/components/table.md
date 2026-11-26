@@ -18,7 +18,7 @@ A table shows many records in rows and columns, so people can scan and compare t
 
 ### 1. Make the whole row open its record
 
-When a table lists records that open, the row is the target, so people do not have to aim at a name. See [Tables](../patterns/tables.md) for which records open on their own page and which in a sheet.
+When a table lists records that open, the row is the target, so people do not have to aim at a name. See [Forms in Sheets](../patterns/forms-in-sheets.md) for which records open on their own page and which in a sheet.
 
 - **Do:** Open the Task record on a click anywhere on its row, with the task's name in plain text.
 - **Don't:** Put an Open or View button on each row, or a link on the name only.

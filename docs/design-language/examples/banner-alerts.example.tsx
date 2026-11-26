@@ -52,7 +52,7 @@ function Stale() {
       <AlertTitle>Figures Out of Date</AlertTitle>
       <AlertDescription>
         Volume figures are from 11/22/2026. Today&apos;s figures arrive after
-        6:00 AM.
+        06:00 AM CST.
       </AlertDescription>
     </Alert>
   )
@@ -115,7 +115,7 @@ function Page({ children }: { children: ReactNode }) {
 
 export const bannerAlertExamples = {
   "@intro": (
-    <Screen caption="A closed opportunity: the banner under the page header says why the record cannot be changed, and stays while the record is closed.">
+    <Screen caption="A closed opportunity. The banner alert under the page header says why the record cannot be changed, and stays while the record is closed.">
       <Header />
       <Closed />
       <Details />

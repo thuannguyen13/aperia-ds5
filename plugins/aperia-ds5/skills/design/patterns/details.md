@@ -54,15 +54,7 @@ A table shows the facts of many records, one record to a row. See [Tables](table
 </section>
 ```
 
-- A fact is a label over its value, in a `dl` such as a page header's properties.
-
-```tsx
-<div className="flex min-w-0 flex-col gap-1">
-  <dt className="text-xs text-muted-foreground">Stage</dt>
-  <dd className="flex min-h-5 items-center">Proposal</dd>
-</div>
-```
-
-- A contact value is a `tel:`, `mailto:`, or website link, with `target="_blank"` for the website and `text-link hover:underline`. In a [`Table`](../components/table.md), the same values are plain text.
+- A fact is [`PageProperty`](../components/app-shell.md) in a `dl`, as in a page header's properties.
+- A contact value is a `tel:`, `mailto:`, or website link, with `target="_blank"` for the website and `text-link hover:underline`. In a [`Table`](../components/table.md), the same values are plain text. See [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) 5 for why a link looks like one at rest.
 - A missing value shows the empty value. See [Empty States](../foundations/empty-states.md), and [Money and Numbers](../foundations/money-and-numbers.md) for amounts.
 - See [Page Header](page-header.md) for facts in a record's header.

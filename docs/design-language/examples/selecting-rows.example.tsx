@@ -479,7 +479,7 @@ function Stack({ children }: { children: ReactNode }) {
 
 export const selectingRowsExamples = {
   "@intro": (
-    <Screen caption="Tick a row: the selection bar takes the place of Export and Add Merchant, and the search stays. Edit Selected sets one field on every ticked row. Tick Lumen Pharmacy or Summit Outfitters to see why Delete Selected cannot be used.">
+    <Screen caption="Ticking a row swaps Export and Add Merchant for the selection bar, and the search stays. Tick Lumen Pharmacy or Summit Outfitters to see why Delete Selected cannot be used.">
       <MerchantList />
     </Screen>
   ),

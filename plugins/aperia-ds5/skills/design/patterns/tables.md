@@ -5,10 +5,10 @@ Tables let people scan and compare records by their columns, on a list page or i
 
 ## Principles
 
-- A table on a list page sits under the list toolbar, on a surface of its own.
-- Each row stays on one line. Numbers, including amounts, are right-aligned in their column.
+- A table on a list page sits under the list toolbar, with no border around it.
+- Each row stays on one line.
 - A cell with no value shows the empty value. See [Empty States](../foundations/empty-states.md).
-- A row opens its record, on its own page or in a sheet.
+- A row opens its record, on its own page or in a sheet. See [Forms in Sheets](forms-in-sheets.md) for which.
 - A band heads each group of rows, with the group's name and, at its end, a total or buttons.
 - A table wider than its box scrolls sideways inside the box. On a phone, a table keeps every column, so the page never
   scrolls sideways.
@@ -24,7 +24,7 @@ Tables let people scan and compare records by their columns, on a list page or i
 | Content | View |
 |---|---|
 | Records that are the page's subject, such as prospects | A table on the page, under the list toolbar. See [List Toolbar](list-toolbar.md). |
-| Records that belong to the page's record and that people compare by columns, such as an opportunity's line items | A table in a card. The card's header holds Sort and Add, so the list needs no toolbar. |
+| Records that belong to the page's record and that people compare by columns, such as an opportunity's line items | A table in a card, with no toolbar. See [Sort](sort.md) for the card's header. |
 | A few items with no columns to compare, such as a record's tasks or notes | A list of rows in a card. |
 | One record's own values | Labeled values in a card, never a table. See [Details](details.md). |
 
@@ -37,13 +37,6 @@ In a card, the first divider is the one under the headings, so the table belongs
 - **Do:** Start the Tasks table's headings right under the title, with the first divider under the headings.
 - **Don't:** Put a border, divider, or header line between the card's title and the headings, which makes the card look
   split.
-
-### 2. Run a table to the card's edges
-
-The table fills the card's width and reaches its bottom edge, and its first column starts on the title's line.
-
-- **Do:** Run the Tasks table edge to edge, with its first column starting on the title's line.
-- **Don't:** Box a bordered table inside the card, which puts a border inside a border.
 
 ### 3. Keep a row's actions in its More actions menu
 
@@ -62,20 +55,14 @@ keyboard focus, and stays visible on a touch screen:
 - **Do:** Put Edit, Reassign, and Delete in a task row's More actions menu, and show Mark Complete before it.
 - **Don't:** Line up an icon button for every action on each row, or add an Open or View button to a row.
 
-### 4. Open a record by what it holds
-
-A record with its own related content, such as a prospect with contacts, activity, and line items, opens on its own
-page. A small record, such as an option, a note, or a task, opens in a sheet. A person who may not change it sees the
-sheet read-only. See [Forms in Sheets](forms-in-sheets.md) and
-[Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-
-- **Do:** Open a task in a sheet from its row, with Delete at the start of the sheet's footer.
-- **Don't:** Open a task on a page of its own that holds only its few fields.
-
 ## Composition
 
-- Build a table from [`Table`](../components/table.md). On a list page, give it the `surface` utility. In a card, put it
-  straight inside, as in [Card](../components/card.md).
+- A list page's table is [`DataTable`](../components/data-table.md) from `aperia-ds5/data-table`. Build one from its
+  parts only for a different layout, actions on selected rows, or server paging. A column of numbers takes
+  `meta: { align: "right" }`, so its heading stays over its numbers.
+- Build any other table from [`Table`](../components/table.md). In a card, put it straight inside, as in
+  [Card](../components/card.md).
+- See [Money and Numbers](../foundations/money-and-numbers.md) for how numbers line up.
 - In a card, pad the first and last cells `pl-4` and `pr-4`.
 - A control in a cell takes a name by its row and its column. See [Table](../components/table.md) 4.
 - A wide table on a list page renders `FullWidth`, which fills the width beside the sidebar.
@@ -95,8 +82,6 @@ table holds nothing to Tab to and its own scroll is out of the keyboard's reach.
   <Table>…</Table>
 </div>
 ```
-
-On a list page, add the `surface` utility to the region.
 
 ### Group row
 

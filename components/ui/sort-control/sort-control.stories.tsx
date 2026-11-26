@@ -125,7 +125,7 @@ export const InACard: Story = {
     })
     return (
       <Card className="w-full max-w-2xl gap-0 py-0">
-        <CardHeader className="flex items-center justify-between py-3">
+        <CardHeader className="py-3">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction>
             <SortControl
@@ -151,7 +151,7 @@ export const WithAdd: Story = {
     })
     return (
       <Card className="w-full max-w-2xl gap-0 py-0">
-        <CardHeader className="flex items-center justify-between py-3">
+        <CardHeader className="py-3">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction className="flex items-center gap-2">
             <SortControl

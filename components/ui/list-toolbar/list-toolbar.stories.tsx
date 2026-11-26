@@ -6,9 +6,16 @@ import { ListPager } from "../list-pager/list-pager"
 import { pageRows } from "../list-pager/paging"
 import { filterRows, type FilterField, type FilterRule } from "./filters"
 import { sortRows, UNSORTED, type SortField } from "../sort-control/sort"
+import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "../empty/empty"
+import {
+  Empty,
+  EmptyContent,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "../empty/empty"
 import {
   Table,
   TableBody,
@@ -18,7 +25,8 @@ import {
   TableRow,
 } from "../table/table"
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
-import { formatDate, money } from "@/lib/format"
+import { formatDate, initials, money } from "@/lib/format"
+import { matches } from "@/lib/search"
 
 const meta: Meta<typeof ListToolbar> = {
   title: "Pattern Components/ListToolbar",
@@ -121,7 +129,15 @@ const OWNER: FilterField<Prospect> = {
   label: "Owner",
   type: "enum",
   all: "All owners",
-  options: choices(["Dana Whitfield", "Marcus Lee", "Priya Raman"]),
+  options: ["Dana Whitfield", "Marcus Lee", "Priya Raman"].map((name) => ({
+    value: name,
+    text: name,
+    media: (
+      <Avatar size="xs" aria-hidden>
+        <AvatarFallback>{initials(name)}</AvatarFallback>
+      </Avatar>
+    ),
+  })),
   read: (row) => row.owner,
 }
 const VOLUME: FilterField<Prospect> = {
@@ -162,7 +178,7 @@ const SORT_FIELDS: SortField<Prospect>[] = [
 ]
 
 const matching = (query: string) => (row: Prospect) =>
-  row.name.toLowerCase().includes(query.trim().toLowerCase())
+  matches(row.name, query.trim())
 
 function ProspectTable({ rows }: { rows: Prospect[] }) {
   return (
@@ -183,7 +199,7 @@ function ProspectTable({ rows }: { rows: Prospect[] }) {
               <TableCell className="pl-4">{row.name}</TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
-                <Badge variant="secondary">{row.stage}</Badge>
+                <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {money(row.volume)}
@@ -471,6 +487,12 @@ export const EmptyList: Story = {
         </EmptyMedia>
         <EmptyTitle>No Prospects</EmptyTitle>
       </EmptyHeader>
+      <EmptyContent>
+        <Button>
+          <PlusIcon data-icon="inline-start" />
+          Add Prospect
+        </Button>
+      </EmptyContent>
     </Empty>
   ),
 }

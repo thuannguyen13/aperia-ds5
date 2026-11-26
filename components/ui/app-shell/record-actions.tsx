@@ -42,8 +42,8 @@ export type RecordAction = {
 /**
  * A record page's actions, the same on every record page, for `PageHeader`'s `menu`: Edit first, then the record's
  * other actions, then, set apart in red, what ends its work and Delete. Three actions or fewer are header buttons. With
- * four or more, the first two stay buttons and the rest, Delete included, go into a More actions menu (…). It is the
- * same at every width. Without `onDelete` there is no Delete. With `deleteBlocked`, Delete
+ * four or more, the first two stay buttons and the rest, Delete included, go into a More actions menu (…). Below 1024px
+ * every action goes into the More actions menu. Without `onDelete` there is no Delete. With `deleteBlocked`, Delete
  * shows disabled and says why on hover (`IN_USE_DELETE`, or the reason given), so a refused delete is never offered.
  */
 export function RecordActions({

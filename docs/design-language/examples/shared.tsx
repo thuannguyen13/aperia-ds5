@@ -15,14 +15,14 @@ export const TASKS = [
   {
     name: "Send the pricing proposal",
     owner: "Dana Whitfield",
-    due: "Nov 24, 2026",
+    due: "11/24/2026",
   },
   {
     name: "Review the signed agreement",
     owner: "Marcus Lee",
-    due: "Nov 27, 2026",
+    due: "11/27/2026",
   },
-  { name: "Schedule onboarding", owner: "Priya Raman", due: "Dec 2, 2026" },
+  { name: "Schedule onboarding", owner: "Priya Raman", due: "12/02/2026" },
 ]
 
 /**

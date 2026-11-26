@@ -4,12 +4,11 @@ A page header opens every page with its title, its key facts, and its actions. S
 
 ## Principles
 
-- The page header is the first section of a page, and its title is a heading.
-- The title is also the last crumb of the pane header's breadcrumb.
-- A record's header can show a picture before the title, a subtitle under it, and a row of properties under both.
+- A page header's title is a heading, with an optional picture before it and a subtitle under it.
+- A row of properties, each a label over its value, sits under the title.
 - A record's subtitle shows its parent record after its kind and number, then stacks of pictures such as its products and sales reps.
 - Actions sit at the end of the title's line, with the page's primary action last.
-- A record's actions follow them, and a record with many actions puts its later actions in a More actions (…) menu.
+- A record's actions follow the page's actions. On a phone, every record action sits in one More actions (…) menu.
 
 ## The app decides
 
@@ -21,7 +20,7 @@ A page header opens every page with its title, its key facts, and its actions. S
 
 ### 1. Name the page once
 
-The breadcrumb takes its last crumb from the page header's title, so the screen shows each name one time. A page may skip the page header when its own content already shows the record's name as a heading. Its breadcrumb still ends with that name.
+Write the page's name only in its page header's title. A page may skip the page header when its content already shows the record's name as a heading, and its breadcrumb still ends with that name.
 
 - **Don't:** Put the title in the pane header and again on the page, or repeat it on the first card.
 
@@ -33,7 +32,7 @@ Put tiles, toolbars, tabs, and cards after the page header. A list's filters and
 
 ### 3. Lead a record's subtitle with its kind and number
 
-A record's subtitle starts with its kind and number, such as "Opportunity #659", so people know what they are looking at. A table column shows the bare number.
+Write it as "Opportunity #659", so people know what they are looking at.
 
 - **Don't:** Write "Opportunity #659" in a table's column. Write "659".
 

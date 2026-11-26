@@ -6,7 +6,6 @@ A picture beside a record's name tells people which person, company, product, or
 
 - A picture sits beside a record's name wherever the name shows, such as a table cell, a page header, a picker row, or a list of people.
 - A person shows a photo, or else their initials. A company, product, or team shows a logo on white, or else a monogram.
-- When a role has no one, an empty avatar stands for no one, with "No [role]" beside it, such as "No assignee".
 - A page header that shows several people shows a stack of up to three avatars, then "+N" for the people it leaves out.
 - Hovering over the stack, focusing it, or tapping it opens a card with one row for each person, with their avatar, name, and role.
 - A table cell does not hold a stack. See [Table](../components/table.md) for how it shows several names.
@@ -20,12 +19,12 @@ A picture beside a record's name tells people which person, company, product, or
 
 | Size | Use |
 |---|---|
+| `2xs` | A picture inside a field, such as the picked record in a Combobox |
 | `xs` | A picker row |
 | `sm` | Beside a name |
-| `default` | The account entry in the sidebar |
+| `default` | The account in the sidebar |
 | `lg` | A logo thumbnail in a file picker |
 | `xl` | A page header |
-| Smaller than `xs`, such as a picture in a chip | The app sizes it |
 
 ## Rules
 
@@ -38,7 +37,7 @@ People tell the kind of record at a glance.
 
 ### 2. Show a picture without a frame
 
-Every picture looks the same on any surface, so it carries no edge of its own.
+Add no ring, border, or shadow to a picture. A frame added to one picture makes it differ from the same picture elsewhere.
 
 - **Don't:** Add a ring, border, or shadow, such as a ring to mark the signed-in user.
 

@@ -17,7 +17,7 @@ import {
   Input,
   MoneyInput,
 } from "aperia-ds5"
-import { HiddenValue, StatTile } from "../recipes"
+import { HiddenValue, StatTile, TitledCard } from "../recipes"
 import { DoDont } from "../blocks"
 
 // Live Do / Don't pairs for the Patterns pages on forms, actions and values, keyed by the rule's heading.
@@ -186,7 +186,7 @@ export const fileExamples = {
 const STAGES = ["Discovery", "Demo", "Proposal"]
 
 export const reorderExamples = {
-  "Drag by the grip, or move from the keyboard": (
+  "Give every row one grip and no other way to move": (
     <DoDont
       good={
         <ul className={`${narrow} flex flex-col`}>
@@ -244,12 +244,19 @@ export const cardTileExamples = {
   "Put Add in the header, beside the records": (
     <DoDont
       good={
-        <div className="flex w-full max-w-sm items-center justify-between">
-          <span className="font-semibold">Tasks</span>
-          <Button variant="outline">
-            <PlusIcon />
-            Add
-          </Button>
+        <div className="w-full max-w-sm">
+          <TitledCard
+            title="Tasks"
+            figure="3"
+            action={
+              <Button variant="outline">
+                <PlusIcon />
+                Add
+              </Button>
+            }
+          >
+            <div className="px-4 pb-4 text-sm">Send the pricing proposal</div>
+          </TitledCard>
         </div>
       }
       bad={

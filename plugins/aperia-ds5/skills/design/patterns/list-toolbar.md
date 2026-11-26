@@ -27,11 +27,11 @@ no matches.
 | List | Toolbar |
 |---|---|
 | A table or a board that is the page's subject | A list toolbar above the list. |
-| A short list inside a card | None. Sort and Add sit in the card's header. See [Sort](sort.md). |
+| A short list inside a card | None. See [Sort](sort.md) for where its Sort sits. |
 
 ## Rules
 
-### 1. Use the list toolbar for every list
+### 1. Use the list toolbar above every table or board
 
 A toolbar or a filter panel built by hand has no phone layout and puts its controls where no other Aperia app has them.
 See [Filters](filters.md) for the filters it holds.

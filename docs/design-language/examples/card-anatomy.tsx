@@ -44,7 +44,7 @@ function TasksCard() {
       >
         <TaskTable />
         <CardFooter className="text-muted-foreground">
-          Updated Nov 24, 2026
+          Updated 11/24/2026
         </CardFooter>
       </TitledCard>
     </div>

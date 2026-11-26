@@ -9,7 +9,7 @@ History shows what happened to a record, such as a stage change, a new note, or 
 - Under each item, the time shows as a relative time such as "3d ago". See [Copy](../foundations/copy.md) for how times are written.
 - A card with no items keeps its place and holds an empty state, such as "No Activity".
 - View All is an outline button at the end of the card's header. It opens every item in a sheet, and it shows only when the history has more items than the card shows.
-- A record's notes use the same card, titled Notes. Each item opens with the note's box, then says when and by whom. Add sits in the header beside View All while there are notes, and in the empty state while there are none.
+- A record's notes use the same card, titled Notes. Each item opens with the note's box, then says when and by whom. See [Cards and Tiles](cards-and-tiles.md) 1 for where Add sits.
 
 ## The app decides
 
@@ -20,7 +20,7 @@ History shows what happened to a record, such as a stage change, a new note, or 
 
 ### 1. Show the latest items, with View All
 
-The card shows as many items as [Page Layout](../foundations/page-layout.md) 5 sets. The card and the sheet draw their items the same way.
+Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest first, and draw the sheet's items the same way as the card's.
 
 - **Don't:** Let a long history scroll inside its card, or run the page on for screens.
 
@@ -53,7 +53,7 @@ The card shows as many items as [Page Layout](../foundations/page-layout.md) 5 s
 - The kind of item is the icon's `title` on hover and an `sr-only` text that a screen reader reads first.
 - A badge, such as a check on a finished task, sits over the icon's corner, out of the flow.
 - In an item that opens with a box, as in notes, add `mt-2` to the icon and `-mb-1.5` to the line. The icon then centers on the box's first line.
-- Build the history card as the titled card of [`Card`](../components/card.md), with a [`Sheet`](../components/sheet.md) for View All. The card's header is titled Activity, with View All and Add as its action.
+- Build the history card as the titled card of [`Card`](../components/card.md), with a [`Sheet`](../components/sheet.md) for View All. The card's header is titled Activity, with View All as its action.
 
 ```tsx
 <Card className="gap-0 py-0">

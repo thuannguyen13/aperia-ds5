@@ -13,7 +13,7 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 import { IconButton, TableGroupRow } from "../recipes"
 import { forceState, useForcedStates } from "../states"
 
-// The Anatomy drawing of the Tables pattern page: a table of records as it sits on a list page, on its own surface.
+// The Anatomy drawing of the Tables pattern page: a table of records as it sits on a list page.
 // The part list lives in the page's Markdown; each part is marked in the order of that list.
 
 const ROWS = [
@@ -26,7 +26,7 @@ const ROWS = [
 function TableDrawing() {
   useForcedStates()
   return (
-    <div className="w-[40rem] max-w-full overflow-clip surface">
+    <div className="w-[40rem] max-w-full overflow-clip">
       <Table>
         <TableHeader>
           <TableRow>
@@ -79,10 +79,6 @@ function TableDrawing() {
 export const tablesAnatomy = (
   <Anatomy
     legend={[
-      <AnatomyPart name="Surface">
-        The panel that holds the table on a page. In a card, the card is the
-        surface.
-      </AnatomyPart>,
       <AnatomyPart name="Column headings">
         One row of titles, one for each column, above the rows.
       </AnatomyPart>,
@@ -100,14 +96,13 @@ export const tablesAnatomy = (
       </AnatomyPart>,
     ]}
     targets={{
-      1: { selector: ".surface", side: "top" },
-      2: { selector: "thead tr", side: "left" },
-      3: { selector: "[data-slot=table-group-row]", side: "left" },
-      4: {
+      1: { selector: "thead tr", side: "left" },
+      2: { selector: "[data-slot=table-group-row]", side: "left" },
+      3: {
         selector: "tbody tr:not([data-slot=table-group-row]):nth-child(3)",
         side: "left",
       },
-      5: { selector: 'button[aria-label^="More actions"]', side: "right" },
+      4: { selector: 'button[aria-label^="More actions"]', side: "right" },
     }}
   >
     <TableDrawing />

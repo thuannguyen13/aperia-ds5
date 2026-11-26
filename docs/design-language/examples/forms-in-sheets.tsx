@@ -1,4 +1,4 @@
-import { Checkbox, Field, FieldLabel, Input } from "aperia-ds5"
+import { Checkbox, DatePicker, Field, FieldLabel } from "aperia-ds5"
 import { DoDont } from "../blocks"
 
 // Live Do / Don't pair of the Forms in Sheets page that no other page shares, keyed by the rule's heading.
@@ -12,7 +12,7 @@ function Reminder({ indented }: { indented: boolean }) {
       </Field>
       <Field className={indented ? "pl-6" : undefined}>
         <FieldLabel htmlFor={`reminder-${indented}`}>Reminder date</FieldLabel>
-        <Input id={`reminder-${indented}`} placeholder="MM/DD/YYYY" />
+        <DatePicker id={`reminder-${indented}`} value="" onChange={() => {}} />
       </Field>
     </div>
   )

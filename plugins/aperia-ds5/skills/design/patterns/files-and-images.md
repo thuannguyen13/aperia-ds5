@@ -4,7 +4,7 @@ Files and images let people attach files to a record and set its logo or picture
 
 ## Principles
 
-- A drop zone is a box with an upload icon that takes a dropped file, or opens the file chooser when selected. A hint under it says what it accepts.
+- A drop zone is a box with an upload icon that takes a dropped file, or opens the file chooser when selected.
 - Files on a form are listed above the drop zone. Each shows an icon or a thumbnail, its name, and its size. It downloads when selected, and a trash button takes it off.
 - Each file uploads as soon as it is picked, one at a time, with "Uploading" under its name. A file cannot be taken off while it uploads.
 - A file is refused before it uploads when it is empty, over the size limit, or past the number allowed. The server may refuse it too. A refused file stays in the list with its reason, such as "Q3 report.pdf is over 4 MB."

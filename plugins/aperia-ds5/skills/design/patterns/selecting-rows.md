@@ -7,8 +7,8 @@ Delete Selected. See [Tables](tables.md) for the table itself.
 
 - A checkbox starts every row, and Select all sits in the column headings. Select all shows a dash while only some of
   the rows on the page are selected.
-- Ticking the first row swaps the list's own actions for the selection bar, which holds the count, Clear Selection, and
-  the actions on the selected rows. Clearing the last row brings the list's actions back.
+- Ticking the first row swaps the list's own actions for the selection bar, with Clear Selection and the actions on the
+  selected rows. Clearing the last row brings the list's actions back.
 - The selection stays while people move between pages or change the sort. The bar's count includes the selected rows on
   other pages.
 - Export Selected downloads the selected records, and Edit Selected opens a sheet that sets one field to one value on
@@ -30,7 +30,7 @@ Delete Selected. See [Tables](tables.md) for the table itself.
 
 ### 1. Add checkboxes only for an action on several rows
 
-A list with no action for selected rows has no checkboxes, so a checkbox always leads somewhere.
+A checkbox with nothing to do after it leaves people guessing what ticking does.
 
 - **Do:** Bring up the actions on the selected rows as soon as a row is ticked.
 - **Don't:** Add checkboxes to a list that has nothing to do with a ticked row.
@@ -53,14 +53,14 @@ list while rows are selected.
 
 ### 4. Select the rows on the page shown
 
-Select all ticks the rows people can see.
+Nothing then happens to a record that people have not seen.
 
 - **Do:** Let Select all tick the rows in view, such as 4 of 57.
 - **Don't:** Let one tick select all 57 records, most of them on pages no one has opened.
 
 ### 5. Clear the selection when the search or filters change
 
-Every selected row stays one that people can see, and the bar's count matches the rows in view.
+A new search or filter can hide selected rows. Clearing the selection means every selected row is one people can see.
 
 - **Do:** Clear the selection when a search narrows the list.
 - **Don't:** Keep rows selected after a search or a filter hides them. Delete Selected would then remove records that
@@ -77,7 +77,7 @@ Every selected row stays one that people can see, and the bar's count matches th
   with "Save Changes". Its first field is a `Select` of the fields that can change together. The second field is the
   control that the record's own sheet uses for the chosen field.
 - Delete Selected opens an `AlertDialog` titled "Delete 3 Merchants?", with the action "Delete 3 Merchants". Its
-  description reads "This permanently deletes the 3 selected merchants." See
+  description reads "This permanently deletes 3 merchants." See
   [Message Templates](../foundations/copy-templates.md) for the toast that follows.
 - A blocked Delete Selected is `disabled`, inside `ReasonTooltip`. Build the reason with `plural` from
   `aperia-ds5/format`.

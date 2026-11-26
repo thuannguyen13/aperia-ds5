@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import { InboxIcon } from "lucide-react"
 import {
   Badge,
   PageHeader,
@@ -95,7 +94,7 @@ function Account({ filled }: { filled: boolean }) {
     >
       <span className="font-semibold">Northwind Payments</span>
       <span className={filled ? undefined : "text-muted-foreground"}>
-        Renewal due Dec 1
+        Renewal due 12/01/2026
       </span>
       {!filled && <Status state="review" />}
     </div>
@@ -166,32 +165,6 @@ export const statusExamples = {
         </WithColors>
       }
       badNote="Overdue in red in the table, Late in amber on the record"
-    />
-  ),
-  "Use status color only for state": (
-    <DoDont
-      good={
-        <WithColors>
-          <div className="grid w-full max-w-64 gap-2">
-            <span className="text-sm font-semibold">Northwind Payments</span>
-            <span className="justify-self-start">
-              <Status state="inProgress" />
-            </span>
-          </div>
-        </WithColors>
-      }
-      bad={
-        <WithColors>
-          <div className="grid w-full max-w-64 gap-2">
-            <span className="text-status-blue-foreground flex items-center gap-1.5 text-sm font-semibold">
-              <InboxIcon className="size-4" />
-              Northwind Payments
-            </span>
-            <span className="text-sm text-muted-foreground">In Progress</span>
-          </div>
-        </WithColors>
-      }
-      badNote="the state's color on the name and an icon, the state itself in plain gray"
     />
   ),
   "Put status color only on a badge, a dot beside its word, or an alert": (
