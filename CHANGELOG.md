@@ -19,6 +19,10 @@ instead of one of ours.
 | `PickField`, `DraftField`, `SAVED` | `Field` with `Select` |
 | `AddOption`, `useAdded`, `useAdding`, `useRefusedDraft`, `PickerAdd`, `DraftAdd`, `Drafting`, `PickerRefusal` | An Add item at the end of the `Combobox` list that opens `SheetForm` |
 | `keepScroll`, `useEscapeClosesList` | Nothing: `Combobox` works in a Sheet or Dialog by itself |
+| `AppSidebar`, `AppNavItem`, `AppNavGroup` | The app's own `components/layout/app-sidebar.tsx`, built from the Sidebar parts |
+| `SidebarToggle` | shadcn's `SidebarTrigger`, which now carries its label |
+| `AppSidebarSearch`, `AppSidebarNotifications`, `AppTopBarSearch` | Renamed `SidebarSearch`, `SidebarNotifications`, `TopBarSearch` |
+| `AppUser.role` | `AppAccount`'s `detail` |
 
 None of these were imported from `aperia-ds5` by Sales Portal or Titan, which each use their own local copies, so
 neither app breaks today. An app on `aperia-ds5` that used one changes as shown below.
@@ -164,6 +168,64 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   `matches`, `startsWith` and `matchRange` are unchanged exports (their source moved to `lib/search.ts`). `keepScroll`
   and `useEscapeClosesList` are deleted, because `Combobox` does their work now.
 
+- **Removed `AppSidebar`** with its types `AppNavItem` and `AppNavGroup`. An app writes its own
+  `components/layout/app-sidebar.tsx` from the Sidebar parts, which carry the Aperia look, so it matches every other
+  Aperia app. `SidebarSearch`, `SidebarNotifications`, `SidebarTrigger` and `AppAccount` cover the parts with behavior. The Sidebar page
+  shows the composition, and `docs/design-language/recipes/app-sidebar.tsx` is a full example. Sales Portal and Titan
+  already have their own `app-sidebar.tsx`, so neither changes.
+
+  ```tsx
+  // components/layout/app-sidebar.tsx in the app
+  <Sidebar variant="inset" collapsible="icon">
+    <SidebarHeader>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton asChild><Link href="/"><Logo /><span>Sales Portal</span></Link></SidebarMenuButton>
+          <SidebarTrigger />
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem><SidebarSearch onOpen={openSearch} /></SidebarMenuItem>
+            {PAGES.map((page) => (
+              <SidebarMenuItem key={page.href}>
+                <SidebarMenuButton asChild isActive={pathname.startsWith(page.href)} tooltip={page.label}>
+                  <Link href={page.href}><page.icon /><span>{page.label}</span></Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter><AppAccount user={user} detail={user.email} onSignOut={signOut} /></SidebarFooter>
+    <SidebarRail />
+  </Sidebar>
+  ```
+
+- **Breaking: `AppAccount` takes `detail`, and `AppUser` has no `role`.** `detail` is the line under the name, in the
+  sidebar row and in the menu's header: text (such as an email) or an element (such as a role `Badge`). The row
+  follows shadcn's `NavUser` with no gap between the name and the line: 52 tall with a text line, 56 with a badge, 48
+  with none. `user={{ name, role }}` becomes `user={{ name }} detail={<Badge variant="secondary">{role}</Badge>}`, or
+  `detail={email}`.
+- **Breaking: `SidebarToggle` is removed; shadcn's `SidebarTrigger` does its job.** It is named for what a click does
+  ("Open sidebar" or "Close sidebar", on a phone too), has a tooltip, and in `SidebarHeader` takes an entry's look. It
+  is 32px (`size="icon"`) where shadcn's is 28, in the pane header on a phone too. `<SidebarToggle rail />` becomes
+  `<SidebarTrigger />`.
+- **The header row lays itself out.** A `SidebarMenuItem` that holds a `SidebarTrigger` (as a direct child) lays out
+  the logo's `SidebarMenuButton` and the trigger, and hides the name on the rail. Drop `size="lg"` from the logo
+  button and delete its layout classes; leaving them in still works, and a plain `className` still overrides.
+- **Breaking: renames.** `AppSidebarSearch` → `SidebarSearch`, `AppSidebarNotifications` → `SidebarNotifications`,
+  `AppTopBarSearch` → `TopBarSearch`, each still imported from `"aperia-ds5"`.
+- **Code Connect:** the Figma `Sidebar` (`30513:3122`) connects to `Sidebar` and prints the parts composition
+  (`sidebar.figma.ts` replaces `app-sidebar.figma.ts`). The new Figma `Account` (`30602:1157`) connects to `AppAccount`.
+  In Figma, `Sidebar / AppSidebar` is named `Sidebar` again (its published name), and the footer is an `Account`
+  instance. Its `Detail` slot (with `Show Detail`) maps to `detail`, and its Hover, Active and Focused states match
+  the code. `Sidebar / Header Button` is 32px and is the Sidebar's `SidebarTrigger`.
+
 ### Added and changed with the cuts
 
 - **Added `DatePicker`** (and `type DayRange`). It is shadcn's Date Picker composition, an outline button that opens a
@@ -235,23 +297,21 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
     sidebar or for controls that apply to every page. It has three parts, `TopBarStart` (the logo and product name),
     `TopBarContent` (the pages, or Search) and `TopBarEnd` (Notifications and the account), with the jobs the
     sidebar's header, content and footer have. `end` is a shorthand for `TopBarEnd`.
-  - `AppAccount` is the account and its menu, taken out of `AppSidebar` so an app with a top bar alone has one. It goes
-    in `AppSidebar`'s new `account` slot, where it is a row with the picture, name and role, or in `TopBarEnd`, where it
-    is the picture alone. `AppSidebar`'s `user`, `accountItems`, `onSignOut`, `signingOut` and `themeToggle` still
-    work, as a shorthand for `account`.
+  - `AppAccount` is the account and its menu, so an app with a top bar alone has one. In `SidebarFooter` it is a row
+    with the picture, the name and its `detail` (built like shadcn's `NavUser`), and in `TopBarEnd` it is the picture
+    alone.
   - The sidebar's look now lives in shadcn's sidebar parts, so a sidebar an app builds from `SidebarHeader`,
-    `SidebarContent`, `SidebarGroup`, `SidebarMenuButton` and `SidebarFooter` looks like `AppSidebar`, which is built
-    only from them. An app that uses those parts directly gets the new spacing below, and the current page now inverts
+    `SidebarContent`, `SidebarGroup`, `SidebarMenuButton` and `SidebarFooter` looks like every other Aperia sidebar. An app that uses those parts directly gets the new spacing below, and the current page now inverts
     (`sidebar-primary` fill) where it took the `sidebar-accent` fill. The full-width entries, header and footer apply
-    to the open `inset` sidebar, which `AppSidebar` uses, through `--sidebar-gutter` on the sidebar, so an app's
+    to the open `inset` sidebar through `--sidebar-gutter` on the sidebar, so an app's
     `className` on those parts still overrides their padding. The current subpage (`SidebarMenuSubButton`) inverts like
     the current page. The Sidebar stories now build an Aperia sidebar from the parts (Default, Collapsed, With Group
     Labels, With Submenus, Loading), in place of shadcn's demos of the plain, floating and right-side variants. The
     Sidebar page's Anatomy names the sidebar's own parts (header, content, group label, menu entry, footer); Search,
     Notifications and the account are described as what those parts hold. The rail, the phone's sheet and the other variants keep
     8px at each side, so entries no longer touch the sheet's edges on a phone.
-  - `AppTopBarSearch` is Search in the top bar, a button that looks like a search field and opens the app's search
-    dialog, in place of `AppSidebarSearch`.
+  - `TopBarSearch` is Search in the top bar, a button that looks like a search field and opens the app's search
+    dialog, in place of `SidebarSearch`.
   - `AppPane` is one pane, a rounded panel in main content. Several side by side make a split view.
   - `AppHeader` (the pane header) gains `end`, a slot for controls that belong to the whole pane, and
     `sidebar={false}` for a shell without a sidebar.

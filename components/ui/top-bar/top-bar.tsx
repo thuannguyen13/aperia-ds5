@@ -1,6 +1,10 @@
 import * as React from "react"
+import { SearchIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useSearchShortcut } from "@/hooks/use-search-shortcut"
+import { Button } from "@/components/ui/button/button"
+import { Kbd } from "@/components/ui/kbd/kbd"
 
 /**
  * The top bar: a bar across the top of the shell, in the shell color, above Main Content. It has three parts, laid out
@@ -81,4 +85,35 @@ function TopBarEnd({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { TopBar, TopBarStart, TopBarContent, TopBarEnd }
+/**
+ * Search in the top bar: a button that looks like a search field and opens the app's search dialog on a click and on
+ * ⌘K (Ctrl K off a Mac). It is not a field: the typing happens in the dialog, which is the app's own. Use it in place
+ * of `SidebarSearch`, never beside it.
+ */
+function TopBarSearch({
+  onOpen,
+  label = "Search",
+  className,
+}: {
+  onOpen: () => void
+  label?: string
+  className?: string
+}) {
+  const shortcut = useSearchShortcut(onOpen)
+  return (
+    <Button
+      variant="outline"
+      onClick={onOpen}
+      className={cn(
+        "w-full max-w-72 justify-start font-normal text-muted-foreground",
+        className
+      )}
+    >
+      <SearchIcon data-icon="inline-start" />
+      {label}
+      <Kbd className="ml-auto max-md:hidden">{shortcut}</Kbd>
+    </Button>
+  )
+}
+
+export { TopBar, TopBarStart, TopBarContent, TopBarEnd, TopBarSearch }

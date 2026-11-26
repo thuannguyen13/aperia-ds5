@@ -13,8 +13,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  SidebarTrigger,
 } from "@/components/ui/sidebar/sidebar"
-import { SidebarToggle } from "@/components/ui/app-shell/sidebar-entries"
 
 // An app's sidebar, as the app writes it in its own `components/layout/app-sidebar.tsx`, built from the library's
 // sidebar parts (import them from "aperia-ds5"). The parts carry the Aperia look; what the sidebar holds is the app's.
@@ -26,7 +26,7 @@ export type AppPage = {
   icon: React.ComponentType
 }
 
-/** A run of entries with an optional label. An entry is a page, or an element such as `AppSidebarSearch`. */
+/** A run of entries with an optional label. An entry is a page, or an element such as `SidebarSearch`. */
 export type AppPageGroup = {
   label?: string
   items: (AppPage | React.ReactElement)[]
@@ -57,13 +57,9 @@ export function AppSidebar({
       <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col">
         <SidebarHeader>
           <SidebarMenu>
-            {/* The name fades as the rail narrows; the toggle rides the rail's edge. */}
-            <SidebarMenuItem className="flex items-center gap-1 group-data-[collapsible=icon]:gap-0">
-              <SidebarMenuButton
-                size="lg"
-                asChild
-                className="h-8 min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0"
-              >
+            {/* Beside the trigger, the logo and name fade as the rail narrows; the parts lay the row out. */}
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
                 <Link href="/">
                   <span className="flex size-6 shrink-0 items-center justify-center rounded bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
                     {name[0]}
@@ -71,7 +67,7 @@ export function AppSidebar({
                   <span className="font-semibold">{name}</span>
                 </Link>
               </SidebarMenuButton>
-              <SidebarToggle rail className="shrink-0" />
+              <SidebarTrigger />
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>

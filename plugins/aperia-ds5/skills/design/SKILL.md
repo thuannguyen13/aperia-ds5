@@ -13,7 +13,7 @@ wins.
 **Version.** This skill is written for **aperia-ds5 0.3.x** (0.3.0 and later). The plugin follows the
 library's `main` branch, so first read `version` in the app's `node_modules/aperia-ds5/package.json`, and read component
 files from that installed copy. If it is older, or a component
-this skill names (such as `AppSidebar` or `opensOnClick`) is not exported, tell the user to upgrade aperia-ds5 before you
+this skill names (such as `AppAccount` or `opensOnClick`) is not exported, tell the user to upgrade aperia-ds5 before you
 follow the component guidance; the look, copy and review rules still apply.
 
 ## Spirit
@@ -91,10 +91,11 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
    `data-slot`s. Check that the app loads Inter, such as with `next/font` or a Google Fonts link. Fix these first.
 2. **Find the sibling.** Before adding any control, find where the app already shows the same concept (an empty list, a
    delete, a picker, a person, a status). Use that pattern. If two differ, propose one and convert both.
-3. **Use the shell and the compositions**, not raw primitives. The shell ships in aperia-ds5: `AppSidebar`,
+3. **Use the shell and the compositions**, not raw primitives. The shell ships in aperia-ds5: `AppMain`, `AppPane`, `TopBar`, `AppAccount`,
    `AppHeader`, `AppContent` (the page column, `gap-5` between sections), `PageHeader` with `RecordActions`, and
-   `opensOnClick` for rows (wiring in [App Shell](foundations/app-shell.md)). Never rebuild the sidebar, top bar, pane
-   header or page header. The system-wide patterns ship in aperia-ds5 too, each named in its pattern page's In code:
+   `opensOnClick` for rows (wiring in [App Shell](foundations/app-shell.md)). The app's sidebar is its own
+   `components/layout/app-sidebar.tsx`, built from the Sidebar parts as [Sidebar](components/sidebar.md) shows. Never
+   rebuild the top bar, pane header or page header. The system-wide patterns ship in aperia-ds5 too, each named in its pattern page's In code:
    - cards and values: `NoResults`, `RelativeTime`;
    - lists: `ListToolbar` (search, filters, Sort, the list's actions), `SortControl`, `ListPager` (the count and pages);
    - forms: `FormSheet`, `SheetForm`, `MoneyInput`, `FileDrop`, `FilePicker`, `SortableList`, `ReasonTooltip`

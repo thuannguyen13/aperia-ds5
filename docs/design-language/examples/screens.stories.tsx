@@ -7,11 +7,13 @@ import {
   SettingsIcon,
 } from "lucide-react"
 import {
+  Badge,
   AppAccount,
   AppContent,
   AppHeader,
-  AppSidebarNotifications,
-  AppSidebarSearch,
+  SidebarNotifications,
+  SidebarSearch,
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandInput,
@@ -70,8 +72,8 @@ function Shell({
         groups={[
           {
             items: [
-              <AppSidebarSearch onOpen={() => setSearching(true)} />,
-              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              <SidebarSearch onOpen={() => setSearching(true)} />,
+              <SidebarNotifications icon={BellIcon} unread={3} />,
               ...GROUPS[0].items,
             ],
           },
@@ -80,16 +82,20 @@ function Shell({
         link={FrameLink}
         account={
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail={<Badge variant="secondary">Sales Manager</Badge>}
             onSignOut={() => {}}
           />
         }
       />
       <CommandDialog open={searching} onOpenChange={setSearching}>
-        <CommandInput placeholder="Search prospects, contacts, and opportunities" />
-        <CommandList>
-          <CommandEmpty>No Results</CommandEmpty>
-        </CommandList>
+        {/* `CommandDialog` is the panel alone: the field and the list need `Command` around them. */}
+        <Command>
+          <CommandInput placeholder="Search prospects, contacts, and opportunities" />
+          <CommandList>
+            <CommandEmpty>No Results</CommandEmpty>
+          </CommandList>
+        </Command>
       </CommandDialog>
       <SidebarInset className="min-h-0 overflow-hidden">
         <AppHeader crumbs={crumbs} link={FrameLink}>

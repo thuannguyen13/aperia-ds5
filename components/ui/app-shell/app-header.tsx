@@ -12,7 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb/breadcrumb"
-import { SidebarToggle } from "@/components/ui/app-shell/sidebar-entries"
+import { SidebarTrigger } from "@/components/ui/sidebar/sidebar"
 
 /** The page links in the shell: the app's router link (Next.js `Link`), or a plain `<a>` by default. */
 export type AppLinkComponent = React.ElementType
@@ -71,7 +71,7 @@ export function AppHeader({
           )}
         >
           {/* Wider than md the toggle lives in the rail's header. */}
-          {sidebar && <SidebarToggle className="-ml-1.5 md:hidden" />}
+          {sidebar && <SidebarTrigger className="-ml-1.5 md:hidden" />}
           {shown ? (
             <Breadcrumb className="min-w-0">
               <BreadcrumbList className="flex-nowrap text-base font-medium tracking-tight">

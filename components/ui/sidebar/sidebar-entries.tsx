@@ -1,71 +1,27 @@
 "use client"
 
 import * as React from "react"
-import { PanelLeftIcon, SearchIcon } from "lucide-react"
+import { SearchIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useSearchShortcut } from "@/hooks/use-search-shortcut"
+import { renderIcon, type IconProp } from "@/lib/icon"
 import { Kbd } from "@/components/ui/kbd/kbd"
 import {
   SidebarMenuBadge,
   SidebarMenuButton,
-  SidebarTrigger,
-  useSidebar,
 } from "@/components/ui/sidebar/sidebar"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip/tooltip"
-import { renderIcon, type IconProp } from "@/lib/icon"
 
-import { useSearchShortcut } from "./app-main"
-
-// The sidebar's entries with behavior of their own, which an app's sidebar, built from the Sidebar parts, places: the
-// toggle that collapses it, Search with its ⌘K shortcut, and Notifications with its unread count.
-
-/**
- * The sidebar's toggle, named for what a click does next. On the rail (`rail`) it is a menu button like its
- * neighbours; `AppHeader` uses the plain trigger below md, where the rail is a sheet.
- */
-export function SidebarToggle({
-  className,
-  rail = false,
-}: {
-  /** Classes for the button, such as its spacing in the header's row. */
-  className?: string
-  /** A menu button on the rail, in the sidebar's header; without it, the plain trigger the pane header shows. */
-  rail?: boolean
-}) {
-  const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
-  const label = (isMobile ? openMobile : open)
-    ? "Close sidebar"
-    : "Open sidebar"
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        {rail ? (
-          <SidebarMenuButton
-            aria-label={label}
-            onClick={toggleSidebar}
-            className={cn("w-auto", className)}
-          >
-            <PanelLeftIcon />
-          </SidebarMenuButton>
-        ) : (
-          <SidebarTrigger className={className} aria-label={label} />
-        )}
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  )
-}
+// Aperia: the sidebar's entries with behavior of their own, which an app's sidebar places in a `SidebarMenuItem`:
+// Search with its ⌘K shortcut, and Notifications with its unread count. They live beside sidebar.tsx, which stays
+// close to shadcn's file.
 
 /**
  * The sidebar's Search entry, first in the menu: opens the app's search dialog on a click and on ⌘K (Ctrl K off a
  * Mac). The dialog is the app's own, as it searches the app's records. A shell with a top bar shows Search there
- * instead, as `AppTopBarSearch`: an app has one or the other. It goes in a `SidebarMenuItem`, first in the menu.
+ * instead, as `TopBarSearch`: an app has one or the other. It goes in a `SidebarMenuItem`, first in the menu.
  */
-export function AppSidebarSearch({
+export function SidebarSearch({
   onOpen,
   label = "Search",
 }: {
@@ -91,7 +47,7 @@ export function AppSidebarSearch({
  * It forwards its props to the button, so the app's `PopoverTrigger asChild` (or sheet trigger) wraps it directly. It
  * goes in a `SidebarMenuItem`.
  */
-export function AppSidebarNotifications({
+export function SidebarNotifications({
   unread = 0,
   label = "Notifications",
   icon,

@@ -5,7 +5,6 @@ import { ChevronsUpDownIcon, LogOutIcon, MoonIcon, SunIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
-import { Badge } from "@/components/ui/badge/badge"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,8 +24,6 @@ import {
 /** Who is signed in, for the account menu. */
 export type AppUser = {
   name: string
-  /** Their role, under the name and in a badge. */
-  role?: string
   /** Their picture; initials on a circle when absent. */
   avatar?: React.ReactNode
 }
@@ -41,6 +38,11 @@ const initials = (name: string) =>
 
 export type AppAccountProps = {
   user: AppUser
+  /**
+   * The line under the name, in the row and in the menu: the user's email as text, or a role `Badge`. Nothing when
+   * absent.
+   */
+  detail?: React.ReactNode
   /** `DropdownMenuItem`s between the user and the theme, such as Notification Settings. */
   items?: React.ReactNode
   onSignOut?: () => void
@@ -54,13 +56,14 @@ export type AppAccountProps = {
 /**
  * The account: who is signed in, and the menu with the app's own items, the theme and Log Out. It sits in the user part
  * of either bar and takes its look from where it sits. In the sidebar's footer (`SidebarFooter`) it is a row with
- * the picture, the name and the role, and its menu opens to the right. Anywhere else, such
+ * the picture, the name and `detail`, and its menu opens to the right. Anywhere else, such
  * as the top bar's end (`TopBarEnd`), it is the picture alone, and its menu drops below it; that form needs no
  * `SidebarProvider`. The menu is the same in both. Put sheets opened from `items` outside the menu, which unmounts as
  * it closes.
  */
 export function AppAccount({
   user,
+  detail,
   items,
   onSignOut,
   signingOut = false,
@@ -82,12 +85,15 @@ export function AppAccount({
       sideOffset={8}
       className="w-56"
     >
-      <DropdownMenuLabel className="flex flex-col gap-1">
+      {/* The menu's header repeats the row's name and the detail under it, with no gap, as the row does. */}
+      <DropdownMenuLabel className="flex flex-col items-start">
         <span>{user.name}</span>
-        {user.role && (
+        {typeof detail === "string" ? (
           <span className="text-xs font-normal text-muted-foreground">
-            {user.role}
+            {detail}
           </span>
+        ) : (
+          detail
         )}
       </DropdownMenuLabel>
       {(items || themeToggle) && (
@@ -161,15 +167,29 @@ export function AppAccount({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" className="h-auto" tooltip={user.name}>
+            {/* The row is shadcn's NavUser: the picture, the name over `detail`, and the chevron. */}
+            <SidebarMenuButton
+              size="lg"
+              tooltip={user.name}
+              // Aperia: `h-auto` in place of the lg button's 48, so the row is 52 with a text `detail`: 8 above and
+              // below the 20px name and the 16px line, where shadcn's `leading-tight` squeezes both into 48.
+              className="h-auto data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
               {picture}
-              <span className="flex min-w-0 flex-col items-start gap-1">
-                <span className="max-w-36 truncate font-medium">
-                  {user.name}
-                </span>
-                {user.role && <Badge variant="secondary">{user.role}</Badge>}
+              {/* Aperia: a span, not shadcn's div, since it sits in a button; and no `leading-tight`. */}
+              <span className="grid flex-1 text-left text-sm">
+                <span className="truncate font-medium">{user.name}</span>
+                {/* Aperia: a text detail is quieter than the name, in the sidebar's own text color, which reads on its
+                    fill (the owner is deciding this color). */}
+                {typeof detail === "string" ? (
+                  <span className="truncate text-xs text-sidebar-foreground/70">
+                    {detail}
+                  </span>
+                ) : (
+                  detail
+                )}
               </span>
-              <ChevronsUpDownIcon className="ml-auto" />
+              <ChevronsUpDownIcon className="ml-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           {menu}

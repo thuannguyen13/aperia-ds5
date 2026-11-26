@@ -1,11 +1,6 @@
-export {
-  AppSidebarSearch,
-  AppSidebarNotifications,
-  SidebarToggle,
-} from "./sidebar-entries"
 export { AppAccount, type AppAccountProps, type AppUser } from "./app-account"
 export { AppContent, FullWidth } from "./app-content"
-export { AppMain, AppTopBarSearch, AppPane } from "./app-main"
+export { AppMain, AppPane } from "./app-main"
 export {
   type AppLinkComponent,
   AppHeader,

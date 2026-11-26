@@ -270,26 +270,58 @@ function Sidebar({
 function SidebarTrigger({
   className,
   onClick,
+  variant = "ghost",
+  // Aperia: 32px (`icon`), the height of the header's row, where shadcn's is 28 (`icon-sm`).
+  size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar()
+  const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
+  // Aperia: named for what a click does next, on a phone by the sheet's state, with the name in a tooltip too.
+  const label = (isMobile ? openMobile : open)
+    ? "Close sidebar"
+    : "Open sidebar"
+  // Aperia: in the sidebar's header it is an entry like its neighbours, which rides the rail's edge as the rail
+  // narrows; anywhere else, such as the pane header, it is a ghost icon button.
+  const inHeader = React.use(InSidebarHeader)
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event)
+    toggleSidebar()
+  }
 
   return (
-    <Button
-      data-sidebar="trigger"
-      data-slot="sidebar-trigger"
-      variant="ghost"
-      size="icon-sm"
-      className={cn(className)}
-      onClick={(event) => {
-        onClick?.(event)
-        toggleSidebar()
-      }}
-      {...props}
-    >
-      <PanelLeftIcon />
-      <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+    // The trigger is not beside itself: inside the header's row it keeps an entry's own look.
+    <BesideTrigger value={false}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          {inHeader ? (
+            <SidebarMenuButton
+              data-sidebar="trigger"
+              data-slot="sidebar-trigger"
+              aria-label={label}
+              className={cn("w-auto shrink-0", className)}
+              onClick={toggle}
+              {...props}
+            >
+              <PanelLeftIcon />
+            </SidebarMenuButton>
+          ) : (
+            <Button
+              data-sidebar="trigger"
+              data-slot="sidebar-trigger"
+              variant={variant}
+              size={size}
+              aria-label={label}
+              className={cn(className)}
+              onClick={toggle}
+              {...props}
+            >
+              <PanelLeftIcon />
+            </Button>
+          )}
+        </TooltipTrigger>
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    </BesideTrigger>
   )
 }
 
@@ -351,17 +383,22 @@ function SidebarInput({
  * like the entries, so a button at its end ends 8px in, on the line where every entry's end sits. On the rail, on a
  * phone and in the other variants, which have no 8px frame around them, it keeps 8px at each side.
  */
+// Aperia: whether a part renders inside a `SidebarHeader`, so `SidebarTrigger` there takes an entry's look.
+const InSidebarHeader = React.createContext(false)
+
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="sidebar-header"
-      data-sidebar="header"
-      className={cn(
-        "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
-        className
-      )}
-      {...props}
-    />
+    <InSidebarHeader value={true}>
+      <div
+        data-slot="sidebar-header"
+        data-sidebar="header"
+        className={cn(
+          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
+          className
+        )}
+        {...props}
+      />
+    </InSidebarHeader>
   )
 }
 
@@ -505,14 +542,34 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+// Aperia: whether a menu button sits in an item beside a `SidebarTrigger`, such as the header's logo and name.
+const BesideTrigger = React.createContext(false)
+
+function SidebarMenuItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"li">) {
+  // Aperia: an item whose children include a `SidebarTrigger` (the header's row with the logo) lays the two out in a
+  // row, and collapsed to the rail the trigger sits alone over the icons. The classes are plain and come before
+  // `className` in `cn()`, so an app's own classes win. Read at render, so the server sends the row laid out.
+  const besideTrigger = React.Children.toArray(children).some(
+    (child) => React.isValidElement(child) && child.type === SidebarTrigger
+  )
   return (
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("group/menu-item relative", className)}
+      className={cn(
+        "group/menu-item relative",
+        besideTrigger &&
+          "flex items-center gap-1 group-data-[collapsible=icon]:gap-0",
+        className
+      )}
       {...props}
-    />
+    >
+      <BesideTrigger value={besideTrigger}>{children}</BesideTrigger>
+    </li>
   )
 }
 
@@ -558,11 +615,12 @@ function SidebarMenuButton({
 } & VariantProps<typeof sidebarMenuButtonVariants> & {
     /** The entry's look; "outline" adds a border. */
     variant?: VariantProps<typeof sidebarMenuButtonVariants>["variant"]
-    /** The entry's height; "lg" fits a logo or a picture with two lines. */
+    /** The entry's height; "lg" fits a picture with two lines, such as the account. */
     size?: VariantProps<typeof sidebarMenuButtonVariants>["size"]
   }) {
   const Comp = asChild ? Slot.Root : "button"
   const { isMobile, state } = useSidebar()
+  const besideTrigger = React.use(BesideTrigger)
 
   const button = (
     <Comp
@@ -570,7 +628,14 @@ function SidebarMenuButton({
       data-sidebar="menu-button"
       data-size={size}
       data-active={isActive}
-      className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
+      className={cn(
+        sidebarMenuButtonVariants({ variant, size }),
+        // Aperia: beside a `SidebarTrigger`, the entry (the logo and name) takes the space the trigger leaves, with 4px
+        // after its logo; as the rail narrows its name is cut and fades, and collapsed it hides behind the trigger.
+        besideTrigger &&
+          "min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0",
+        className
+      )}
       {...props}
     />
   )

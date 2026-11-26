@@ -107,7 +107,7 @@ A page's sections change by the page column's width, so a page fits beside an op
   `Sheet` from the left (`SIDEBAR_WIDTH_MOBILE`, 18rem), and where `Input` and `Textarea` go from `text-base` to
   `md:text-sm`.
 - The components carry their phone layouts, so a page adds none. `AppHeader` hides all crumbs but the last two
-  (`max-sm:hidden`) and shows `SidebarToggle` below `md`. `PageHeader` puts `actions` on their own row
+  (`max-sm:hidden`) and shows `SidebarTrigger` below `md`. `PageHeader` puts `actions` on their own row
   (`max-sm:basis-full max-sm:flex-row-reverse max-sm:*:flex-1`) and `properties` in `grid-cols-2`. `RecordActions`
   renders buttons at `lg` and a More actions `DropdownMenu` below it.
 - `ListToolbar` renders the wide row (`max-sm:hidden`) and the phone rows (`sm:hidden`) both, so a control passed in

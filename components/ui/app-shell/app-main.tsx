@@ -1,32 +1,6 @@
 import * as React from "react"
 
-import { SearchIcon } from "lucide-react"
-
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button/button"
-import { Kbd } from "@/components/ui/kbd/kbd"
-
-/**
- * Opens the app's search on ⌘K (Ctrl K off a Mac), from anywhere on the page, and returns the hint a search trigger
- * shows for that shortcut.
- */
-export function useSearchShortcut(onOpen: () => void) {
-  const [mac, setMac] = React.useState(true)
-  const open = React.useRef(onOpen)
-  open.current = onOpen
-  React.useEffect(() => {
-    setMac(/Mac|iPhone|iPad/.test(navigator.platform))
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault()
-        open.current()
-      }
-    }
-    document.addEventListener("keydown", onKey)
-    return () => document.removeEventListener("keydown", onKey)
-  }, [])
-  return mac ? "⌘K" : "Ctrl K"
-}
 
 /**
  * The part of the shell beside the sidebar, or under nothing when the shell has no sidebar: the Top Bar, when the app
@@ -85,35 +59,4 @@ function AppPane({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/**
- * Search in the top bar: a button that looks like a search field and opens the app's search dialog on a click and on
- * ⌘K (Ctrl K off a Mac). It is not a field: the typing happens in the dialog, which is the app's own. Use it in place
- * of `AppSidebarSearch`, never beside it.
- */
-function AppTopBarSearch({
-  onOpen,
-  label = "Search",
-  className,
-}: {
-  onOpen: () => void
-  label?: string
-  className?: string
-}) {
-  const shortcut = useSearchShortcut(onOpen)
-  return (
-    <Button
-      variant="outline"
-      onClick={onOpen}
-      className={cn(
-        "w-full max-w-72 justify-start font-normal text-muted-foreground",
-        className
-      )}
-    >
-      <SearchIcon data-icon="inline-start" />
-      {label}
-      <Kbd className="ml-auto max-md:hidden">{shortcut}</Kbd>
-    </Button>
-  )
-}
-
-export { AppMain, AppTopBarSearch, AppPane }
+export { AppMain, AppPane }

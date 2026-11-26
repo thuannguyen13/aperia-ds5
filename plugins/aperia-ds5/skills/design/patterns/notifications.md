@@ -48,7 +48,7 @@ An unread notification shows a dot with the text "Unread" for screen readers, so
 
 ## In code
 
-- `AppSidebarNotifications` (`icon`, `unread`, `label`) in a `SidebarMenuItem` of the sidebar's menu, wrapped by the
+- `SidebarNotifications` (`icon`, `unread`, `label`) in a `SidebarMenuItem` of the sidebar's menu, wrapped by the
   app's `PopoverTrigger asChild`. It sits after Search, or after the page it follows, such as To Do.
 - The panel is a `Popover` (`side="right"`, `align="start"`), up to `w-96` (24rem) and never wider than the screen,
   that focuses itself on open. Header: `Tabs` `variant="line"`, a ghost Mark All as Read, and an icon button

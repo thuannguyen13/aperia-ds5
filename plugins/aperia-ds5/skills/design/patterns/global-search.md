@@ -67,8 +67,8 @@ While new results load, the last results stay on screen at reduced opacity, so t
 
 ## In code
 
-- `AppSidebarSearch` (`onOpen`, `label`), first in the sidebar's menu in a `SidebarMenuItem`, opens the app's dialog on a click and on ⌘K
-  (Ctrl K off a Mac). `AppTopBarSearch` does the same from the top bar. Use one or the other.
+- `SidebarSearch` (`onOpen`, `label`), first in the sidebar's menu in a `SidebarMenuItem`, opens the app's dialog on a click and on ⌘K
+  (Ctrl K off a Mac). `TopBarSearch` does the same from the top bar. Use one or the other.
 - Build the dialog from `CommandDialog` (`className="sm:max-w-xl"`) and `Command` with `shouldFilter={false}`, since the server already matched:
   one `CommandGroup` per kind, each `CommandItem` with the app's `Avatar` adapter, the name with the match
   `font-semibold`, and a muted detail line. Use `NoResults` for nothing found. Do not filter the server's results again

@@ -1,9 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Badge } from "../badge/badge"
 
 import { AppAccount } from "../app-shell/app-account"
-import { AppTopBarSearch } from "../app-shell/app-main"
 import { SidebarProvider } from "../sidebar/sidebar"
-import { TopBar, TopBarContent, TopBarEnd, TopBarStart } from "./top-bar"
+import {
+  TopBar,
+  TopBarContent,
+  TopBarEnd,
+  TopBarSearch,
+  TopBarStart,
+} from "./top-bar"
 
 const meta: Meta<typeof TopBar> = {
   title: "Components/Navigation/Top Bar",
@@ -43,11 +49,12 @@ export const Default: Story = {
         <span className="text-sm font-semibold">Aperia Sales Portal</span>
       </TopBarStart>
       <TopBarContent>
-        <AppTopBarSearch onOpen={() => {}} />
+        <TopBarSearch onOpen={() => {}} />
       </TopBarContent>
       <TopBarEnd>
         <AppAccount
-          user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+          user={{ name: "Dana Whitfield" }}
+          detail={<Badge variant="secondary">Sales Manager</Badge>}
           onSignOut={() => {}}
         />
       </TopBarEnd>
@@ -61,7 +68,7 @@ export const BesideASidebar: Story = {
   render: () => (
     <TopBar>
       <TopBarContent>
-        <AppTopBarSearch onOpen={() => {}} />
+        <TopBarSearch onOpen={() => {}} />
       </TopBarContent>
     </TopBar>
   ),

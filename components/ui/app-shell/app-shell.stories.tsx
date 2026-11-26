@@ -10,14 +10,14 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 
-import { AppSidebarNotifications, AppSidebarSearch } from "./sidebar-entries"
+import { SidebarNotifications, SidebarSearch } from "../sidebar/sidebar-entries"
 import {
   AppSidebar,
   type AppPage,
 } from "@/docs/design-language/recipes/app-sidebar"
 import { AppAccount } from "./app-account"
 import { AppContent } from "./app-content"
-import { AppMain, AppPane, AppTopBarSearch } from "./app-main"
+import { AppMain, AppPane } from "./app-main"
 import { AppHeader, PageHeader, type AppCrumbs } from "./app-header"
 import { RecordActions } from "./record-actions"
 import { opensOnClick } from "./open-record"
@@ -43,6 +43,7 @@ import {
   TopBarContent,
   TopBarEnd,
   TopBarStart,
+  TopBarSearch,
 } from "../top-bar/top-bar"
 import {
   Table,
@@ -100,7 +101,8 @@ const StoryLink = ({ href, ...props }: React.ComponentProps<"a">) => (
 
 const ACCOUNT = (
   <AppAccount
-    user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+    user={{ name: "Dana Whitfield" }}
+    detail={<Badge variant="secondary">Sales Manager</Badge>}
     items={
       <DropdownMenuItem>
         <BellIcon />
@@ -140,12 +142,12 @@ function Shell({
                 // With a top bar, Search sits there instead.
                 ...(topBar
                   ? []
-                  : [<AppSidebarSearch onOpen={() => setSearching(true)} />]),
+                  : [<SidebarSearch onOpen={() => setSearching(true)} />]),
                 TODO,
                 // Notifications follows the user's To Do.
                 <Popover>
                   <PopoverTrigger asChild>
-                    <AppSidebarNotifications icon={BellIcon} unread={3} />
+                    <SidebarNotifications icon={BellIcon} unread={3} />
                   </PopoverTrigger>
                   <PopoverContent
                     side="right"
@@ -190,7 +192,7 @@ function Shell({
                 </span>
               </TopBarStart>
               <TopBarContent>
-                <AppTopBarSearch onOpen={() => setSearching(true)} />
+                <TopBarSearch onOpen={() => setSearching(true)} />
               </TopBarContent>
               <TopBarEnd>{ACCOUNT}</TopBarEnd>
             </TopBar>
@@ -198,7 +200,7 @@ function Shell({
             topBar && (
               <TopBar>
                 <TopBarContent>
-                  <AppTopBarSearch onOpen={() => setSearching(true)} />
+                  <TopBarSearch onOpen={() => setSearching(true)} />
                 </TopBarContent>
               </TopBar>
             )

@@ -14,9 +14,9 @@ import {
   AppHeader,
   AppMain,
   AppPane,
-  AppSidebarNotifications,
-  AppSidebarSearch,
-  AppTopBarSearch,
+  SidebarNotifications,
+  SidebarSearch,
+  TopBarSearch,
   Badge,
   CardContent,
   ListToolbar,
@@ -84,7 +84,7 @@ export const AppShell: Story = {
         groups={[
           {
             items: [
-              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              <SidebarNotifications icon={BellIcon} unread={3} />,
               ...GROUPS[0].items,
             ],
           },
@@ -93,7 +93,8 @@ export const AppShell: Story = {
         link={Link}
         account={
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail={<Badge variant="secondary">Sales Manager</Badge>}
           />
         }
       />
@@ -101,7 +102,7 @@ export const AppShell: Story = {
         topBar={
           <TopBar>
             <TopBarContent>
-              <AppTopBarSearch onOpen={() => {}} />
+              <TopBarSearch onOpen={() => {}} />
             </TopBarContent>
           </TopBar>
         }
@@ -142,8 +143,8 @@ export const AppSidebarParts: Story = {
         groups={[
           {
             items: [
-              <AppSidebarSearch onOpen={() => {}} />,
-              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              <SidebarSearch onOpen={() => {}} />,
+              <SidebarNotifications icon={BellIcon} unread={3} />,
               ...LABELED_GROUPS[0].items,
             ],
           },
@@ -153,7 +154,8 @@ export const AppSidebarParts: Story = {
         link={Link}
         account={
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail={<Badge variant="secondary">Sales Manager</Badge>}
           />
         }
       />

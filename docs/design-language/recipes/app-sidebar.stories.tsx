@@ -14,9 +14,9 @@ import { AppContent } from "@/components/ui/app-shell/app-content"
 import { AppHeader } from "@/components/ui/app-shell/app-header"
 import { AppMain, AppPane } from "@/components/ui/app-shell/app-main"
 import {
-  AppSidebarNotifications,
-  AppSidebarSearch,
-} from "@/components/ui/app-shell/sidebar-entries"
+  SidebarNotifications,
+  SidebarSearch,
+} from "@/components/ui/sidebar/sidebar-entries"
 import { SidebarProvider } from "@/components/ui/sidebar/sidebar"
 
 const meta: Meta<typeof AppSidebar> = {
@@ -60,8 +60,8 @@ export const Default: Story = {
         groups={[
           {
             items: [
-              <AppSidebarSearch onOpen={() => {}} />,
-              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              <SidebarSearch onOpen={() => {}} />,
+              <SidebarNotifications icon={BellIcon} unread={3} />,
               ...PAGES,
             ],
           },
@@ -74,7 +74,8 @@ export const Default: Story = {
         ]}
         account={
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail="dana.whitfield@aperia.com"
             onSignOut={() => {}}
           />
         }

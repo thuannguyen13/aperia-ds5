@@ -202,11 +202,12 @@ two places to use.
   own fill. Text and icons placed straight on the bar take `text-sidebar-foreground`. The library has no ready-made top
   navigation, so an app with a top bar alone builds its logo in `TopBarStart` and its pages in `TopBarContent` from
   `aperia-ds5` components.
-- `AppAccount` (`user`, `items`, `onSignOut`, `signingOut`, `themeToggle`) is the account. It goes in the sidebar's
+- `AppAccount` (`user`, `detail`, `items`, `onSignOut`, `signingOut`, `themeToggle`) is the account. `detail` is the
+  line under the name, such as the user's email or a role `Badge`. It goes in the sidebar's
   `SidebarFooter`, or in `TopBarEnd` in a shell without a sidebar. In a `SidebarFooter` it is a row. Anywhere else it is the
   user's picture, which needs no `SidebarProvider`.
-- `AppTopBarSearch` (`onOpen`) is Search in the top bar. It opens the app's search dialog on a click and on ⌘K, as
-  `AppSidebarSearch` does. Use one or the other, never both.
+- `TopBarSearch` (`onOpen`) is Search in the top bar. It opens the app's search dialog on a click and on ⌘K, as
+  `SidebarSearch` does. Use one or the other, never both.
 - `AppPane` is one pane. A page puts `AppHeader` around `AppContent` inside it. Another kind of view, such as a chat,
   renders its own content in the pane.
 - `SidebarInset` in place of `AppMain` and `AppPane` still renders one pane beside the sidebar, as apps on 0.3.0 wire
@@ -218,5 +219,5 @@ two places to use.
   search `CommandDialog`, the notifications `Popover`, and toasts from `sonner` in the one `Toaster`.
 - `<FullWidth />` in a page lets it fill the width beside the sidebar. A wider sheet is `FormSheet` with
   `className="data-[side=right]:sm:max-w-6xl"`.
-- Below 768px, the sidebar renders as a `Sheet` from the left, opened by the `SidebarToggle` that `AppHeader` shows
+- Below 768px, the sidebar renders as a `Sheet` from the left, opened by the `SidebarTrigger` that `AppHeader` shows
   there. Below 640px (`max-sm`), a right `SheetContent` fills the screen.

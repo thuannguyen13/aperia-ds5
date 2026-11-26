@@ -5,11 +5,12 @@ import {
   AppAccount,
   AppContent,
   AppHeader,
-  AppSidebarSearch,
+  SidebarSearch,
   Avatar,
   AvatarFallback,
   Badge,
   Button,
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandInput,
@@ -101,7 +102,7 @@ function Shell({
           {
             ...GROUPS[0],
             items: [
-              <AppSidebarSearch onOpen={() => setSearching(true)} />,
+              <SidebarSearch onOpen={() => setSearching(true)} />,
               ...GROUPS[0].items,
             ],
           },
@@ -110,16 +111,20 @@ function Shell({
         link={FrameLink}
         account={
           <AppAccount
-            user={{ name: "Dana Ruiz", role: "Analyst" }}
+            user={{ name: "Dana Ruiz" }}
+            detail={<Badge variant="secondary">Analyst</Badge>}
             onSignOut={() => {}}
           />
         }
       />
       <CommandDialog open={searching} onOpenChange={setSearching}>
-        <CommandInput placeholder="Search merchants and queues" />
-        <CommandList>
-          <CommandEmpty>No Results</CommandEmpty>
-        </CommandList>
+        {/* `CommandDialog` is the panel alone: the field and the list need `Command` around them. */}
+        <Command>
+          <CommandInput placeholder="Search merchants and queues" />
+          <CommandList>
+            <CommandEmpty>No Results</CommandEmpty>
+          </CommandList>
+        </Command>
       </CommandDialog>
       <SidebarInset className="min-h-0 overflow-hidden">
         <AppHeader crumbs={crumbs} link={FrameLink}>

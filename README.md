@@ -192,19 +192,12 @@ router works through `link`):
 
 ```tsx
 import Link from "next/link"
-import { AppSidebar, AppSidebarSearch, AppAccount, AppMain, AppPane, AppHeader, AppContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppMain, AppPane, AppHeader, AppContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, built from the Sidebar parts
 
 <TooltipProvider>
   <SidebarProvider className="h-svh min-h-0">
-    <AppSidebar
-      brand={{ name: "Aperia Sales Portal", logo: <Logo /> }}
-      groups={[{ items: NAV }]}            // { href, label, icon }
-      currentPath={pathname}
-      link={Link}
-      search={<AppSidebarSearch onOpen={openSearch} />}
-      notifications={<YourNotifications />} // AppSidebarNotifications inside your popover
-      account={<AppAccount user={{ name: user.name, role: user.roleName }} onSignOut={signOut} />}
-    />
+    <AppSidebar />
     <AppMain>                              {/* topBar={<TopBar>…</TopBar>} for app-wide controls */}
       <AppPane>
         <AppHeader crumbs={crumbsBeforeTitle} link={Link}>
@@ -215,6 +208,9 @@ import { AppSidebar, AppSidebarSearch, AppAccount, AppMain, AppPane, AppHeader, 
   </SidebarProvider>
 </TooltipProvider>
 ```
+
+Build `app-sidebar.tsx` from the Sidebar parts: `Sidebar variant="inset" collapsible="icon"`, `SidebarHeader`,
+`SidebarContent`, and `SidebarFooter` with `AppAccount`. The Sidebar page shows the composition.
 
 `AppContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections.
 A board or wide table renders `<FullWidth />` to fill the pane.

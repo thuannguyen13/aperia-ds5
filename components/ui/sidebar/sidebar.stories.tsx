@@ -1,5 +1,6 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Badge } from "../badge/badge"
 import {
   BellIcon,
   Building2Icon,
@@ -31,16 +32,13 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
+  SidebarTrigger,
 } from "./sidebar"
 import { AppAccount } from "../app-shell/app-account"
 import { AppContent } from "../app-shell/app-content"
 import { AppHeader } from "../app-shell/app-header"
 import { AppMain, AppPane } from "../app-shell/app-main"
-import {
-  AppSidebarNotifications,
-  AppSidebarSearch,
-  SidebarToggle,
-} from "../app-shell/sidebar-entries"
+import { SidebarNotifications, SidebarSearch } from "./sidebar-entries"
 import {
   Collapsible,
   CollapsibleContent,
@@ -70,9 +68,8 @@ const meta: Meta<typeof Sidebar> = {
         SidebarMenuButton,
         SidebarMenuSubButton,
         SidebarMenuSkeleton,
-        SidebarToggle,
-        AppSidebarSearch,
-        AppSidebarNotifications,
+        SidebarSearch,
+        SidebarNotifications,
       },
     },
   },
@@ -108,13 +105,26 @@ function SidebarUsage({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
-        <SidebarHeader>{/* The logo, and SidebarToggle */}</SidebarHeader>
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <a href="/">
+                  {/* The app's 24px logo */}
+                  <span className="font-semibold">Aperia Sales Portal</span>
+                </a>
+              </SidebarMenuButton>
+              <SidebarTrigger />
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>{/* A SidebarMenu of the app's pages */}</SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail="dana.whitfield@aperia.com"
             onSignOut={() => {}}
           />
         </SidebarFooter>
@@ -141,12 +151,8 @@ function Shell({
       <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
           <SidebarMenu>
-            <SidebarMenuItem className="flex items-center gap-1 group-data-[collapsible=icon]:gap-0">
-              <SidebarMenuButton
-                size="lg"
-                asChild
-                className="h-8 min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0"
-              >
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
                 <a href="/" onClick={onClick}>
                   <span className="flex size-6 shrink-0 items-center justify-center rounded bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
                     A
@@ -154,14 +160,15 @@ function Shell({
                   <span className="font-semibold">Aperia Sales Portal</span>
                 </a>
               </SidebarMenuButton>
-              <SidebarToggle rail className="shrink-0" />
+              <SidebarTrigger />
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>{children}</SidebarContent>
         <SidebarFooter>
           <AppAccount
-            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            user={{ name: "Dana Whitfield" }}
+            detail={<Badge variant="secondary">Sales Manager</Badge>}
             onSignOut={() => {}}
           />
         </SidebarFooter>

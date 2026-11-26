@@ -9,11 +9,12 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import {
+  Badge,
   AppAccount,
   AppContent,
   AppHeader,
-  AppSidebarNotifications,
-  AppSidebarSearch,
+  SidebarNotifications,
+  SidebarSearch,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -78,12 +79,12 @@ function NotificationsOpen() {
           groups={[
             {
               items: [
-                <AppSidebarSearch onOpen={() => {}} />,
+                <SidebarSearch onOpen={() => {}} />,
                 GROUPS[0].items[0],
                 // Notifications follows the user's To Do.
                 <Popover>
                   <PopoverTrigger asChild>
-                    <AppSidebarNotifications icon={BellIcon} unread={3} />
+                    <SidebarNotifications icon={BellIcon} unread={3} />
                   </PopoverTrigger>
                   <PopoverContent
                     side="right"
@@ -102,7 +103,8 @@ function NotificationsOpen() {
           link={Link}
           account={
             <AppAccount
-              user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+              user={{ name: "Dana Whitfield" }}
+              detail={<Badge variant="secondary">Sales Manager</Badge>}
             />
           }
         />

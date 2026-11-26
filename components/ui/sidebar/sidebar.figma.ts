@@ -12,13 +12,13 @@ const instance = figma.selectedInstance
 const collapsed = instance.getPropertyValue("Collapsed") === "True"
 
 // The entries are SidebarMenuButton instances, named "Sidebar / SidebarMenuButton" when open and "nav/<Page>" on the
-// rail. The Search entry's own button sits in its "nav/Search" frame as "SidebarMenuButton" and is left out: the
-// snippet puts `AppSidebarSearch` first.
+// rail. Search is the first row, a "SidebarMenuItem" frame whose button is named "SidebarMenuButton", so it is left
+// out here: the snippet puts `SidebarSearch` first.
 const entries = instance.findLayers(
   (node) =>
     node.type === "INSTANCE" &&
     (node.name === "Sidebar / SidebarMenuButton" ||
-      (node.name.startsWith("nav/") && node.name !== "nav/Search"))
+      node.name.startsWith("nav/"))
 )
 const labels = entries.map((node) =>
   node.type === "INSTANCE" ? node.getString("Text") : ""
@@ -43,7 +43,7 @@ const unread =
 const item = (label: string) =>
   label === "Notifications"
     ? `<SidebarMenuItem>
-              <AppSidebarNotifications icon={BellIcon} unread={${unread}} />
+              <SidebarNotifications icon={BellIcon} unread={${unread}} />
             </SidebarMenuItem>`
     : `<SidebarMenuItem>
               <SidebarMenuButton asChild tooltip=${JSON.stringify(label)}>
@@ -55,43 +55,42 @@ const item = (label: string) =>
             </SidebarMenuItem>`
 const items = labels.map(item).join("\n            ")
 
-// Open only: the product name beside the "A" mark, and the user's name and role at the foot.
-// The rail has no product name, so the collapsed variant takes the fallback.
+// Open only: the product name beside the "A" mark. The rail has no product name, so the collapsed variant takes the
+// fallback. The first text layer is the name; the account's texts come after it, at the foot.
 const brandText = collapsed
   ? undefined
-  : instance.findLayers(
-      (node) =>
-        node.type === "TEXT" && node.name !== "A" && node.name !== "user name"
-    )[0]
+  : instance.findLayers((node) => node.type === "TEXT" && node.name !== "A")[0]
 const brand =
   brandText && brandText.type === "TEXT"
     ? brandText.textContent
     : "Product Name"
-const userText = instance.findText("user name")
-const userName = userText.type === "TEXT" ? userText.textContent : "User Name"
-const roleBadge = instance.findInstance("role badge")
-const role =
-  roleBadge.type === "INSTANCE" ? roleBadge.getString("Badge Text") : undefined
+
+// The footer's exposed "Account" instance (the Account set, 30602:1157) renders through its own template,
+// app-account.figma.ts, which reads the name and the role.
+const accountInstance = instance.findInstance("Account")
+const account =
+  accountInstance.type === "INSTANCE"
+    ? accountInstance.executeTemplate().example
+    : figma.code`<AppAccount user={{ name: "User Name" }} onSignOut={signOut} />`
 
 export default {
   id: "Sidebar",
   imports: [
-    'import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarRail, SidebarToggle, AppSidebarSearch, AppSidebarNotifications, AppAccount, AppMain } from "aperia-ds5"',
+    'import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarRail, SidebarTrigger, SidebarSearch, SidebarNotifications, AppAccount, AppMain } from "aperia-ds5"',
     'import { BellIcon } from "lucide-react"',
   ],
   example: figma.code`<SidebarProvider${collapsed ? " defaultOpen={false}" : ""}>
   <Sidebar variant="inset" collapsible="icon">
     <SidebarHeader>
       <SidebarMenu>
-        <SidebarMenuItem className="flex items-center gap-1">
-          {/* The full header row, which hides the name on the rail, is in the Sidebar page's app sidebar example. */}
-          <SidebarMenuButton size="lg" asChild>
+        <SidebarMenuItem>
+          <SidebarMenuButton asChild>
             <Link href="/">
               {/* The app's 24px logo */}
               <span className="font-semibold">${brand}</span>
             </Link>
           </SidebarMenuButton>
-          <SidebarToggle rail />
+          <SidebarTrigger />
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarHeader>
@@ -100,7 +99,7 @@ export default {
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <AppSidebarSearch onOpen={openSearch} />
+              <SidebarSearch onOpen={openSearch} />
             </SidebarMenuItem>
             {/* Replace PageIcon with each page's Lucide icon, the hrefs with the app's routes, and mark the current page with isActive. */}
             ${items}
@@ -109,7 +108,7 @@ export default {
       </SidebarGroup>
     </SidebarContent>
     <SidebarFooter>
-      <AppAccount user={{ name: ${JSON.stringify(userName)}${role ? `, role: ${JSON.stringify(role)}` : ""} }} onSignOut={signOut} />
+      ${account}
     </SidebarFooter>
     <SidebarRail />
   </Sidebar>
