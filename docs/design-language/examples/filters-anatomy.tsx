@@ -43,8 +43,9 @@ export const filtersAnatomy = (
     ]}
     story="design-language-examples-anatomy-filters--filters"
     title="Advanced filters with the Filter popover open"
-    width={820}
-    height={290}
+    panel
+    width={672}
+    height={280}
     targets={{
       1: {
         selector: "button[aria-haspopup=dialog]",

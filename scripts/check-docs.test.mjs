@@ -175,9 +175,7 @@ test("the lead names no prop, ARIA attribute, or value", () => {
   assert.equal(lead("A sidebar in #0058cc.").length, 1)
   assert.equal(lead("A sidebar with ARIA roles.").length, 1)
   assert.equal(
-    lead(
-      "For a yes or no, use a `Checkbox` or a `Switch`. See [Forms](forms.md) for 2 layouts."
-    ).length,
+    lead("A checkbox turns one option on or off, in a form that holds 2 layouts.").length,
     0
   )
   // No lead at all.
@@ -223,4 +221,72 @@ test("a converted page may have one Reference section, after Rules and before Co
     found("structure", twice).filter((m) => /twice/.test(m)).length,
     1
   )
+})
+
+/** A converted page with the given sections in front of Principles. */
+const withBefore = (before) =>
+  `# Fixture\n\nA fixture is a page for the tests.\n\n${before}## Principles\n\n- One.\n- Two.\n- Three.\n`
+
+test("When to use and When not to use sit between the lead and Principles, in that order", () => {
+  const ok = withBefore(
+    "## When to use\n\n- One case.\n\n## When not to use\n\n- Another case, a [Combobox](combobox.md).\n\n"
+  )
+  assert.equal(found("structure", ok).length, 0)
+  assert.equal(
+    found("structure", withBefore("## When to use\n\n- One case.\n\n")).length,
+    0
+  )
+  const swapped = withBefore(
+    "## When not to use\n\n- A.\n\n## When to use\n\n- B.\n\n"
+  )
+  assert.equal(
+    found("structure", swapped).filter((m) => /out of order/.test(m)).length,
+    1
+  )
+  const late = `${withBefore("")}\n## When to use\n\n- B.\n`
+  assert.equal(
+    found("structure", late).filter((m) => /out of order/.test(m)).length,
+    1
+  )
+  const twice = withBefore(
+    "## When to use\n\n- A.\n\n## When to use\n\n- B.\n\n"
+  )
+  assert.equal(
+    found("structure", twice).filter((m) => /twice/.test(m)).length,
+    1
+  )
+})
+
+test("a lead that points at another component is flagged, one that describes its subject passes", () => {
+  const flagged = (text) =>
+    found("lead", page("", text)).filter((m) => /the lead has/.test(m))
+  for (const lead of [
+    "A select picks one value from a list. Use a [Combobox](combobox.md) for long lists.",
+    "A select picks one value from a list, [Combobox](combobox.md) instead.",
+    "A select picks one value from a list. For more than 10 options, use a `Combobox`.",
+    "A select picks one value from a list. See the Combobox for long lists.",
+    "A select picks one value from a list. Use the Combobox for long lists.",
+    "A checkbox is a yes or no. Use an alternative for a choice.",
+    "Instead of a long list, a select picks one value.",
+  ])
+    assert.equal(flagged(lead).length > 0, true, lead)
+  for (const lead of [
+    "A select picks one value from a list.",
+    "A select is used by the user to pick one value from a list.",
+    "A `Select` shows its options in a menu, and a user opens it with the keyboard.",
+    "A select picks one value. Seeing the list needs a click.",
+    "A field is a label with a control. For a form, a field holds one value.",
+  ])
+    assert.equal(flagged(lead).length, 0, lead)
+})
+
+test("a converted component file may skip Principles, any other converted page may not", () => {
+  const COMPONENT = "components/fixture.md"
+  CONVERTED.add(COMPONENT)
+  const only =
+    "# Fixture\n\nA fixture is a page for the tests.\n\n## When to use\n\n- A case.\n\n## When not to use\n\n- Another case.\n"
+  const missing = (file) =>
+    found("structure", only, file).filter((m) => /missing/.test(m))
+  assert.equal(missing(COMPONENT).length, 0)
+  assert.equal(missing(PAGE).length, 1)
 })

@@ -1,6 +1,19 @@
 # Confirmations and Delete
 
-A confirmation asks people to approve a change that cannot be undone, such as deleting a record, before the app makes it. For a form or other content in a window, use a [Dialog](../components/dialog.md).
+A confirmation asks people to approve a change that cannot be undone, such as deleting a record, before the app makes it.
+
+## When to use
+
+- Deleting or removing something, such as Delete Prospect, Remove Member, or Revoke Access, takes a destructive confirmation.
+- A step that changes content without deleting a record, such as Apply Template, which replaces lines already there, takes a confirmation with the default action.
+- Dropping what was typed in a form takes "Discard Changes?", which a [`FormSheet`](../components/sheet-form.md) asks itself.
+
+## When not to use
+
+- A form or other content in a window takes a [Dialog](../components/dialog.md).
+- A save needs no confirmation. It goes through or is refused in place.
+- A change people can take back needs no confirmation. It saves at once and offers Undo. See [Saving and Feedback](../foundations/saving-and-feedback.md).
+- A status change that needs a reason takes the reason dialog. See [Dialog](../components/dialog.md).
 
 ## Principles
 
@@ -13,17 +26,6 @@ A confirmation asks people to approve a change that cannot be undone, such as de
 
 - Which records people may delete.
 - The words of the question, the consequence, and the action. See [Message Templates](../foundations/copy-templates.md).
-
-## Choosing a confirmation
-
-| Situation | Choice |
-|---|---|
-| Deleting or removing something, such as Delete Prospect, Remove Member, or Revoke Access | A destructive confirmation |
-| A step that changes content without deleting a record, such as Apply Template, which replaces lines already there | A confirmation with the default action |
-| Dropping what was typed in a form | "Discard Changes?", which a [`FormSheet`](../components/sheet-form.md) asks itself |
-| A save | No confirmation. It goes through or is refused in place. |
-| A change people can take back | No confirmation. It saves at once and offers Undo. See [Saving and Feedback](../foundations/saving-and-feedback.md). |
-| A status change that needs a reason | The reason dialog. See [Dialog](../components/dialog.md). |
 
 ## Rules
 

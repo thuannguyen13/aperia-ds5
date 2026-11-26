@@ -1,6 +1,6 @@
 # Empty States
 
-An empty state tells people that a list, a card, or a page has nothing in it, and what they can do about it. A single missing value in a table cell or a detail row shows a muted mark instead. See [Message Templates](copy-templates.md) for the words.
+An empty state tells people that a list, a card, or a page has nothing in it, and what they can do about it. A single missing value in a table cell or a detail row shows a muted mark.
 
 ## Principles
 
@@ -18,7 +18,7 @@ An empty state tells people that a list, a card, or a page has nothing in it, an
 
 ## Choosing an empty state
 
-Each case says what is empty and what shows in its place.
+Each case says what is empty and what shows in its place. See [Message Templates](copy-templates.md) for the words.
 
 | Case | Title | Line | Button |
 |---|---|---|---|

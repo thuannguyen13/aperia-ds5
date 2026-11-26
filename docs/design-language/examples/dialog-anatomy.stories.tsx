@@ -9,7 +9,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  PageHeader,
   Table,
   TableBody,
   TableCell,
@@ -17,8 +16,9 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
+import { WithoutDim } from "./anatomy-panel"
 
-// A plain dialog open over a list page, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`). The
+// A plain dialog open, alone in its frame, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`). The
 // dialog and its overlay render in a portal, outside an inline drawing. Hidden from the sidebar.
 
 const meta: Meta = {
@@ -49,12 +49,8 @@ function ListPage() {
     return () => clearTimeout(release)
   }, [])
   return (
-    // The dimmed page is one part of the drawing, so it sits inside a margin where its marker has room.
-    <div
-      className="m-10 h-[calc(100svh-5rem)] bg-background p-4"
-      data-anatomy="1"
-    >
-      <PageHeader title="Prospects" />
+    <div>
+      <WithoutDim />
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
@@ -100,7 +96,7 @@ function ListPage() {
   )
 }
 
-/** A review dialog open over the Prospects list: the dimmed page, the panel, its title, description, rows, and buttons. */
+/** A review dialog, open: the panel, its title, description, rows, and buttons. */
 export const Open: Story = {
   render: () => <ListPage />,
 }

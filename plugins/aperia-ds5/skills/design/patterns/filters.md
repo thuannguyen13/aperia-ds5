@@ -1,13 +1,12 @@
 # Filters
 
-Filters let people narrow a list to the rows that match the values they set on its columns. See
-[List Toolbar](list-toolbar.md) for the toolbar they sit in.
+Filters let people narrow a list to the rows that match the values they set on its columns.
 
 ## Principles
 
 - Every change to a filter applies at once, in both forms and on a phone, so there is no button to apply or show
   results.
-- Simple filters are controls on the toolbar, such as a select, a switch, or a date picker. Advanced filters are one
+- Simple filters are controls on the [list toolbar](list-toolbar.md), such as a select, a switch, or a date picker. Advanced filters are one
   Filter button that opens a popover of rows.
 - A row of advanced filters is a column, a way to compare, and a value. The Filter button shows how many filters are
   on.

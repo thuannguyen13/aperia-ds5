@@ -1,12 +1,19 @@
 # List Toolbar
 
-A list toolbar is the one row above a list with its search, filters, Sort, and actions. To find any record in the app,
-use [Global Search](global-search.md). See [Empty States](../foundations/empty-states.md) for a list with no records or
-no matches.
+A list toolbar is the one row above a list with its search, filters, Sort, and actions.
+
+## When to use
+
+- A table or a board that is the page's subject.
+
+## When not to use
+
+- A search across every kind of record takes [Global Search](global-search.md).
+- A short list inside a card has no toolbar. See [Sort](sort.md) for where its Sort sits.
 
 ## Principles
 
-- The list toolbar is a section of its own, between the page header and the list.
+- The list toolbar is a section of its own, between the page header and the list. See [Empty States](../foundations/empty-states.md) for a list with no records or no matches.
 - The search and the filters sit at the left end of the toolbar. Sort and the list's actions sit at the right end, with
   the primary action last.
 - The search names what it searches, such as "Search prospects", and finds rows in this list only.
@@ -21,13 +28,6 @@ no matches.
 - The list's actions, such as Import and Add Prospect.
 - Whether a control that only this app needs sits before Sort, such as a Board / Table switch.
 - Whether the list is a table or a board, such as opportunities by stage.
-
-## Choosing a toolbar
-
-| List                                          | Toolbar                                            |
-| --------------------------------------------- | -------------------------------------------------- |
-| A table or a board that is the page's subject | A list toolbar above the list.                     |
-| A short list inside a card                    | None. See [Sort](sort.md) for where its Sort sits. |
 
 ## Rules
 

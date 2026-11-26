@@ -1,6 +1,15 @@
 # Charts
 
-Charts show how numbers change over time or compare across groups. For one number, use a [tile](cards-and-tiles.md). For exact figures to read, sort, or copy, use a [table](../components/table.md).
+Charts show how numbers change over time or compare across groups.
+
+## When to use
+
+- A count, an amount, or a rate over time or per group, such as Opportunities by Month or Win Rate by Month.
+
+## When not to use
+
+- One number takes a [tile](cards-and-tiles.md).
+- Exact figures to read, sort, or copy take a [table](../components/table.md).
 
 ## Principles
 

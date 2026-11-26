@@ -1,6 +1,6 @@
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// The Anatomy drawing of the Confirmations and Delete page: a delete confirmation open over a record's page, in its own
+// The Anatomy drawing of the Confirmations and Delete page: a delete confirmation open and alone, in its own
 // framed story (confirmations-and-delete-anatomy.stories.tsx) because the dialog renders outside an inline drawing.
 // The page is in the shared-rules form (converted-pages.json), so the part list lives here, not in
 // confirmations-and-delete.md.
@@ -10,8 +10,8 @@ const DIALOG = "[data-slot=alert-dialog-content]"
 /** The page's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Dialog">
-    A small alert dialog, centered over a dimmed page, that holds focus until
-    people choose.
+    A small alert dialog, centered on the screen, that holds focus until people
+    choose.
   </AnatomyPart>,
   <AnatomyPart name="Title">
     The question that names the change, such as "Delete Prospect?".
@@ -33,9 +33,10 @@ export const confirmationsAndDeleteAnatomy = (
   <Anatomy
     legend={PARTS}
     story="design-language-examples-anatomy-confirmations-and-delete--confirmation"
-    title="A delete confirmation open over a record's page"
-    width={1040}
-    height={380}
+    title="A delete confirmation, open"
+    panel
+    width={640}
+    height={170}
     targets={{
       1: { selector: DIALOG, side: "left" },
       2: { selector: "[data-slot=alert-dialog-title]", side: "right" },

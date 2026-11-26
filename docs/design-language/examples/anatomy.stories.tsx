@@ -22,18 +22,11 @@ import {
   ListToolbar,
   PageHeader,
   SidebarProvider,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   TopBar,
   TopBarContent,
   type SortState,
 } from "aperia-ds5"
-import { formatDate } from "aperia-ds5/format"
-import { sortRows, type SortField } from "aperia-ds5/list"
+import { type SortField } from "aperia-ds5/list"
 import { TitledCard } from "../recipes"
 import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 
@@ -187,14 +180,7 @@ export const AppSidebarParts: Story = {
   ),
 }
 
-type Queue = { id: number; name: string; open: number; alerted: string }
-
-const QUEUES: Queue[] = [
-  { id: 1, name: "Chargeback Review", open: 42, alerted: "2026-11-04" },
-  { id: 2, name: "High-Risk Merchants", open: 7, alerted: "2026-11-19" },
-  { id: 3, name: "Pricing Exceptions", open: 15, alerted: "2026-11-11" },
-  { id: 4, name: "Refund Spikes", open: 3, alerted: "2026-11-21" },
-]
+type Queue = { name: string; open: number; alerted: string }
 
 const QUEUE_SORTS: SortField<Queue>[] = [
   { value: "name", label: "Name", read: (row) => row.name },
@@ -213,19 +199,23 @@ const QUEUE_SORTS: SortField<Queue>[] = [
 ]
 
 function SortedList() {
-  const [query, setQuery] = useState("")
   const [sort, setSort] = useState<SortState>({
     by: "alerted",
     direction: "desc",
   })
-  // The drawing shows the panel, so it opens once on load. It is the real panel: a choice reorders the rows.
+  // The drawing shows the panel, so it opens once on load. It is the real panel.
   const root = useRef<HTMLDivElement>(null)
   const opened = useRef(false)
   useEffect(() => {
     if (opened.current) return
     opened.current = true
-    root.current
-      ?.querySelector<HTMLButtonElement>('button[aria-label^="Sort"]')
+    // The toolbar renders the button twice (a phone's icon and a desktop's), one of them hidden: open the one that shows.
+    ;[
+      ...(root.current?.querySelectorAll<HTMLButtonElement>(
+        'button[aria-label^="Sort"]'
+      ) ?? []),
+    ]
+      .find((button) => button.getBoundingClientRect().width > 0)
       ?.click()
     // The open panel takes the keyboard focus into this frame. Hand it back to the docs page around the frame.
     const release = setTimeout(() => {
@@ -235,47 +225,11 @@ function SortedList() {
     }, 100)
     return () => clearTimeout(release)
   }, [])
-  const rows = sortRows(
-    QUEUES.filter((row) =>
-      row.name.toLowerCase().includes(query.toLowerCase())
-    ),
-    QUEUE_SORTS,
-    sort
-  )
   return (
-    <div ref={root} className="flex flex-col gap-5 p-6">
+    <div ref={root} className="w-[40rem] p-6">
       <ListToolbar
-        search={{
-          placeholder: "Search queues",
-          value: query,
-          onChange: setQuery,
-        }}
         sort={{ fields: QUEUE_SORTS, value: sort, onChange: setSort }}
       />
-      <div className="overflow-clip surface">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="pl-4">Name</TableHead>
-              <TableHead className="text-right">Open Alerts</TableHead>
-              <TableHead className="pr-4">Last Alert</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="pl-4">{row.name}</TableCell>
-                <TableCell className="text-right tabular-nums">
-                  {row.open}
-                </TableCell>
-                <TableCell className="pr-4 tabular-nums">
-                  {formatDate(row.alerted)}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
     </div>
   )
 }

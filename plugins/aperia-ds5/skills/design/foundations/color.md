@@ -1,6 +1,6 @@
 # Color
 
-Color gives each part of a screen its fill, text, border, or dim by role, in Light and in Dark. See [Surfaces and Elevation](surfaces-and-elevation.md) for which fill each part sits on.
+Color gives each part of a screen its fill, text, border, or dim by role, in Light and in Dark.
 
 ## Principles
 
@@ -18,6 +18,8 @@ Color gives each part of a screen its fill, text, border, or dim by role, in Lig
 - Its logo and product name.
 
 ## Choosing a role
+
+See [Surfaces and Elevation](surfaces-and-elevation.md) for which fill each part sits on.
 
 | Role | Token | Fits |
 |---|---|---|

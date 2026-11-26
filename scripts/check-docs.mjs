@@ -72,8 +72,9 @@ const EXAMPLE = [
   "In code",
 ]
 // A page in the shared-rules form (decided 2026-11-25) states what every app shares (Principles), what each app decides,
-// a choice between real options when it has one ("Choosing a layout"), the rules whose breaking is a real mistake, and
-// which components to use (Composition). Anatomy, States, live examples, and token values live in Storybook only. The
+// where it fits (When to use) and where another component fits instead (When not to use), a choice between a
+// component's own sizes, variants, or a page's layouts when it has one ("Choosing a layout"), the rules whose breaking
+// is a real mistake, and which components to use (Composition). Anatomy, States, live examples, and token values live in Storybook only. The
 // pages in this form are listed once, in docs/design-language/converted-pages.json, which SkillDoc reads too; a page
 // joins the list when it is converted, and the old checks keep applying to every other page.
 const CONVERTED = new Set(JSON.parse(read(join(DOCS, "converted-pages.json"))))
@@ -83,6 +84,8 @@ const CONVERTED = new Set(JSON.parse(read(join(DOCS, "converted-pages.json"))))
  */
 const RETIRED_RULES = JSON.parse(read(join(DOCS, "retired-rules.json")))
 const SHARED = [
+  "When to use?",
+  "When not to use?",
   "Principles",
   "The app decides?",
   "Choosing a …?",
@@ -96,7 +99,6 @@ const sharedKey = (title) =>
 /** Sections of the old form, which a converted page no longer has, with where their content went. */
 const MOVED = {
   Anatomy: "the drawing and its legend live in the .mdx (`after.Anatomy`)",
-  "When to use": 'a choice between real options is "Choosing a …"',
   "What is available": 'a choice between real options is "Choosing a …"',
   "How it looks and behaves":
     "a look or a behavior the component renders is not written down; a shared one is a principle, and live states are `after.States` in the .mdx",
@@ -112,7 +114,11 @@ const CLASS_OR_TOKEN =
 
 /** The sections a page must have, by its folder; undefined for a page with its own layout (Get Started, SKILL.md). */
 function layoutOf(file) {
-  if (CONVERTED.has(file)) return SHARED
+  // A component file may hold only When to use and When not to use: Principles is optional there (2026-11-26).
+  if (CONVERTED.has(file))
+    return file.startsWith("components/")
+      ? SHARED.map((s) => (s === "Principles" ? "Principles?" : s))
+      : SHARED
   if (file.startsWith("examples/")) return EXAMPLE
   if (/^(foundations|components|patterns)\//.test(file)) return STANDARD
   return undefined
@@ -531,10 +537,35 @@ function checkWriting(lines, blocks, add) {
 }
 
 /**
+ * The level of a lead that points at another component (decided 2026-11-26): the lead only describes its subject, and
+ * the alternatives go in "When not to use". A warning while the pages are being rewritten; "error" turns it on.
+ */
+const LEAD_ALTERNATIVES_LEVEL = "error"
+/** What a lead may not do (template, Lead): each pattern is tested on the lead's prose with code spans blanked out. */
+const LEAD_ALTERNATIVES = [
+  [/\[[^\]]+\]\([^)]*\)/, "a link"],
+  [/\binstead\b/i, '"instead"'],
+  [/\buse\s+(?:a|an|the)\b/i, '"use a/an/the"'],
+  [/(?:^|[.!?]\s+)See\b/, 'a sentence that starts with "See"'],
+  [/(?:^|[.!?]\s+)For\b[^.!?]*?,\s*use\b/i, 'a "For …, use" sentence'],
+]
+
+/**
  * The lead of a converted page: it says what the subject is, so it names no prop (a code span that is not a component),
- * no ARIA attribute, and no pixel or token value. Template, Lead.
+ * no ARIA attribute, and no pixel or token value, and it points at no other component. Template, Lead.
  */
 function checkLead(lead, add) {
+  const prose = lead.map((l) => l.text.replace(/`[^`]*`/g, "``")).join(" ")
+  for (const [pattern, what] of LEAD_ALTERNATIVES) {
+    const m = prose.match(pattern)
+    if (m)
+      add(
+        lead[0].n,
+        LEAD_ALTERNATIVES_LEVEL,
+        "lead",
+        `the lead has ${what} ("${m[0].trim()}"): a lead only describes its subject, and where another component fits goes in "When not to use"`
+      )
+  }
   for (const line of lead) {
     const text = line.text.replace(/\]\([^)]*\)/g, "]")
     for (const m of text.matchAll(/`([^`]+)`/g))
@@ -705,14 +736,14 @@ function checkPage(file, text, ctx) {
       const at = lead[0]?.n ?? title.n
       if (!sentences.length)
         add(title.n, "error", "lead", "no lead under the title")
-      // A lead is concise, not a set number of sentences (decided 2026-11-26): it says what the subject is and, where
-      // people often pick the wrong thing, what to use instead.
+      // A lead is concise, not a set number of sentences (decided 2026-11-26): it says what the subject is. Where
+      // another component fits goes in "When not to use".
       if (sentences.length > 3)
         add(
           at,
           "warning",
           "lead",
-          `lead is ${sentences.length} sentences; say what the subject is, and what to use instead when people often pick the wrong thing`
+          `lead is ${sentences.length} sentences; say what the subject is, and nothing more`
         )
       if (CONVERTED.has(file)) checkLead(lead, add)
       if (sentences[0] && /^The\b/.test(sentences[0]))

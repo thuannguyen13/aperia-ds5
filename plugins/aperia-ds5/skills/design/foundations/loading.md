@@ -1,6 +1,6 @@
 # Loading
 
-A loading state shows the shape of a page or a card in placeholder blocks while its data arrives. Never use a spinner for a page. See [Saving and Feedback](saving-and-feedback.md) for a button or a file at work.
+A loading state shows the shape of a page or a card in placeholder blocks while its data arrives.
 
 ## Principles
 
@@ -11,6 +11,8 @@ A loading state shows the shape of a page or a card in placeholder blocks while 
 - A list that changes while people type keeps its last results on screen, faded, while new ones load. See [Global Search](../patterns/global-search.md) for its results and [Motion](motion.md) for the timing.
 
 ## Choosing a layout
+
+See [Saving and Feedback](saving-and-feedback.md) for a button or a file at work.
 
 | Layout | Blocks |
 |---|---|

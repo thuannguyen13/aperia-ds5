@@ -169,8 +169,9 @@ export const sortAnatomy = (
     ]}
     story="design-language-examples-anatomy--sort"
     title="Sort open in a list's toolbar"
-    width={720}
-    height={340}
+    panel
+    width={640}
+    height={330}
     targets={{
       1: { selector: 'button[aria-label^="Sort"]', side: "top" },
       2: { selector: "[data-slot=popover-content] p", side: "right" },

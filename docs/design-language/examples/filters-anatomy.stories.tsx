@@ -1,18 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import {
-  ListToolbar,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-  type FilterField,
-  type FilterRule,
-} from "aperia-ds5"
-import { money } from "aperia-ds5/format"
-import { filterRows } from "aperia-ds5/list"
+import { ListToolbar, type FilterField, type FilterRule } from "aperia-ds5"
 
 // Advanced filters with the Filter button's popover open, drawn in its own frame for an Anatomy drawing (anatomy.tsx,
 // `story`). Hidden from the sidebar.
@@ -26,22 +14,8 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-type Prospect = { id: number; name: string; stage: string; volume: number }
-
-const PROSPECTS: Prospect[] = [
-  { id: 1, name: "Northwind Payments", stage: "Proposal", volume: 4_200_000 },
-  {
-    id: 2,
-    name: "Harbor Lane Bistro",
-    stage: "Negotiation",
-    volume: 1_850_000,
-  },
-  { id: 3, name: "Apex Digital Goods", stage: "Discovery", volume: 920_000 },
-  { id: 4, name: "Coastline Tickets", stage: "Proposal", volume: 640_000 },
-]
-
-const FIELDS: FilterField<Prospect>[] = [
-  { id: "name", label: "Name", type: "text", read: (row) => row.name },
+const FIELDS: FilterField[] = [
+  { id: "name", label: "Name", type: "text" },
   {
     id: "stage",
     label: "Stage",
@@ -50,23 +24,20 @@ const FIELDS: FilterField<Prospect>[] = [
       value: stage,
       text: stage,
     })),
-    read: (row) => row.stage,
   },
   {
     id: "volume",
     label: "Monthly Volume",
     type: "money",
-    read: (row) => row.volume,
   },
 ]
 
 function FilteredList() {
-  const [query, setQuery] = useState("")
   const [rules, setRules] = useState<FilterRule[]>([
     { field: "stage", operator: "is", values: ["Proposal", "Negotiation"] },
     { field: "volume", operator: "gte", values: ["1000000"] },
   ])
-  // The drawing shows the popover, so it opens once on load. It is the real popover: a change filters the rows.
+  // The drawing shows the popover, so it opens once on load. It is the real popover.
   const root = useRef<HTMLDivElement>(null)
   const opened = useRef(false)
   useEffect(() => {
@@ -83,45 +54,11 @@ function FilteredList() {
     }, 100)
     return () => clearTimeout(release)
   }, [])
-  const rows = filterRows(
-    PROSPECTS.filter((row) =>
-      row.name.toLowerCase().includes(query.toLowerCase())
-    ),
-    FIELDS,
-    rules
-  )
   return (
-    <div ref={root} className="flex flex-col gap-5 p-6">
+    <div ref={root} className="w-[42rem] p-6">
       <ListToolbar
-        search={{
-          placeholder: "Search prospects",
-          value: query,
-          onChange: setQuery,
-        }}
         filters={{ fields: FIELDS, value: rules, onChange: setRules }}
       />
-      <div className="overflow-clip surface">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="pl-4">Name</TableHead>
-              <TableHead>Stage</TableHead>
-              <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="pl-4">{row.name}</TableCell>
-                <TableCell>{row.stage}</TableCell>
-                <TableCell className="pr-4 text-right tabular-nums">
-                  {money(row.volume)}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
     </div>
   )
 }

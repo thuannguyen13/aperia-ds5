@@ -1,11 +1,10 @@
 # Selecting Rows
 
-Selecting rows lets people tick several records in a table and act on all of them at once, such as Export Selected or
-Delete Selected. See [Tables](tables.md) for the table itself.
+Selecting rows lets people tick several records in a table and act on all of them at once, such as Export Selected or Delete Selected.
 
 ## Principles
 
-- A checkbox starts every row, and Select all sits in the column headings. Select all shows a dash while only some of
+- A checkbox starts every row of a [table](tables.md), and Select all sits in the column headings. Select all shows a dash while only some of
   the rows on the page are selected.
 - Ticking the first row swaps the list's own actions for the selection bar, with Clear Selection and the actions on the
   selected rows. Clearing the last row brings the list's actions back.

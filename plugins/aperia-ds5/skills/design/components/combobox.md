@@ -1,6 +1,17 @@
 # Combobox
 
-A combobox picks one or several options from a list that people narrow by typing. For up to 10 options that are not records, use a [Select](select.md). For a yes or no, use a [Checkbox](checkbox.md) or a [Switch](switch.md).
+A combobox picks one or several options from a list that people narrow by typing.
+
+## When to use
+
+- A record, such as a prospect or a person.
+- More than 10 options.
+
+## When not to use
+
+- For up to 10 options that are not records, use a [Select](select.md).
+- For a yes or no, use a [Checkbox](checkbox.md) or a [Switch](switch.md).
+- For searching actions or records across the app, use a [Command](command.md).
 
 ## Principles
 
@@ -14,14 +25,6 @@ A combobox picks one or several options from a list that people narrow by typing
 - Whether options sit in groups under labels.
 - Whether people can clear the pick.
 - Whether people can add a record from the list.
-
-## Choosing a picker
-
-| Picker | Fits |
-|---|---|
-| [`Select`](select.md) | Up to 10 options that are not records, such as a stage or a reason |
-| `Combobox` | A record, such as a prospect or a person, or more than 10 options |
-| [`Checkbox`](checkbox.md) or [`Switch`](switch.md) | A yes or no |
 
 ## Rules
 

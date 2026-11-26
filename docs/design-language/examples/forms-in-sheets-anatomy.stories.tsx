@@ -18,18 +18,13 @@ import {
   FormSheet,
   Input,
   SheetForm,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Textarea,
   useSheetForm,
 } from "aperia-ds5"
 import { FormSection } from "../recipes"
+import { WithoutDim } from "./anatomy-panel"
 
-// A form in a sheet, open over its list, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`). The
+// A form in a sheet, open and alone in its frame, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`). The
 // sheet renders outside an inline drawing. Hidden from the sidebar.
 
 const meta: Meta = {
@@ -49,12 +44,6 @@ const DANA: Contact = {
   phone: "",
   notes: "",
 }
-
-const CONTACTS = [
-  { id: 1, name: "Dana Whitfield", role: "Finance Director" },
-  { id: 2, name: "Marcus Lee", role: "Operations Lead" },
-  { id: 3, name: "Priya Raman", role: "Controller" },
-]
 
 function ContactForm({ onDone }: { onDone: () => void }) {
   const form = useSheetForm(DANA)
@@ -149,26 +138,10 @@ function EditSheet() {
     return () => clearTimeout(release)
   }, [])
   return (
-    <div className="p-6">
-      <h2 className="mb-4 text-lg font-semibold">Contacts</h2>
-      <div className="overflow-clip surface">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="pl-4">Name</TableHead>
-              <TableHead>Role</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {CONTACTS.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="pl-4">{row.name}</TableCell>
-                <TableCell>{row.role}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+    <div>
+      <WithoutDim />
+      {/* The frame is wide enough for the sheet's own layout (sm and up); the sheet sits in its middle. */}
+      <style>{`[data-slot="sheet-content"] { right: auto !important; left: calc(50% - 12rem) !important; }`}</style>
       <FormSheet
         open={open}
         onOpenChange={setOpen}
@@ -180,7 +153,7 @@ function EditSheet() {
   )
 }
 
-/** The sheet that edits a contact, open over the contacts list, with its Delete at the footer's start. */
+/** The sheet that edits a contact, open, with its Delete at the footer's start. */
 export const FormsInSheets: Story = {
   render: () => <EditSheet />,
 }

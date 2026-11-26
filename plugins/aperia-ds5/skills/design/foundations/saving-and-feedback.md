@@ -1,10 +1,10 @@
 # Saving and Feedback
 
-Saving and feedback decide when each change is saved and how the app tells people that it went through or failed. See [Message Templates](copy-templates.md) for the words of each message, and [Loading](loading.md) for a page or a card that waits for its data.
+Saving and feedback decide when each change is saved and how the app tells people that it went through or failed.
 
 ## Principles
 
-- A change saves at once when the control that makes it also shows it. A change waits for a button when it needs a form, a reason, or a decision first. While a save runs, the control shows it is working.
+- A change saves at once when the control that makes it also shows it. A change waits for a button when it needs a form, a reason, or a decision first. While a save runs, the control shows it is working. See [Loading](loading.md) for a page or a card that waits for its data.
 - When a change goes through, a toast states the result, unless the screen already shows the change.
 - Toasts sit at the top right of the screen on a desktop and across the top on a phone. Three show at most. Past three, one toast says how many more arrived, such as "4 more new notifications."
 - A toast closes on its own, except an error toast, which stays until it is closed and has a close button.

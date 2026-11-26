@@ -1,12 +1,12 @@
 # Spacing and Sizes
 
-Spacing and sizes put parts the same distance apart and give controls the same heights on every screen. See [Page Layout](page-layout.md) for the space between a page's sections and [Screen Sizes](screen-sizes.md) for widths.
+Spacing and sizes put parts the same distance apart and give controls the same heights on every screen.
 
 ## Principles
 
-- Parts that belong together sit close, and groups sit further apart. An icon and its label sit close, two cards sit further apart, and two page sections sit further apart still.
+- Parts that belong together sit close, and groups sit further apart. An icon and its label sit close, two cards sit further apart, and two page sections sit further apart still. See [Page Layout](page-layout.md) for the space between a page's sections.
 - Every gap is a step of one scale, so the same gap repeats from screen to screen.
-- A field, a select, and a button of the default size are the same height, so they line up side by side.
+- A field, a select, and a button of the default size are the same height, so they line up side by side, on every screen width. See [Screen Sizes](screen-sizes.md) for widths.
 
 ## Rules
 

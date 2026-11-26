@@ -1,6 +1,6 @@
 # Files and Images
 
-Files and images let people attach files to a record and set its logo or picture, by dropping or choosing them. See [People and Pictures](people-and-pictures.md) for how a chosen picture shows.
+Files and images let people attach files to a record and set its logo or picture, by dropping or choosing them.
 
 ## Principles
 
@@ -43,7 +43,7 @@ A form cannot be saved while any file is uploading. The record would save withou
 ## Composition
 
 - Use [`FileDrop`](../components/file-drop.md) when the app reads the file itself. Its `hint` says what it accepts.
-- Use [`FilePicker`](../components/file-picker.md) for files on a form. One image, such as a logo, is `max={1}` with `accept="image/*"`.
+- Use [`FilePicker`](../components/file-picker.md) for files on a form. One image, such as a logo, is `max={1}` with `accept="image/*"`. See [People and Pictures](people-and-pictures.md) for how a chosen picture shows.
 - Hold the save while `isUploading(files)`. Send `storedIds(files)` with the form's other fields, and delete `stagedIds(files)` when the form closes unsaved. See [Forms in Sheets](forms-in-sheets.md) for the form.
 - Write sizes with `fileSize` and refusals with `fileRefusal`, so the server says the same words. See [Errors and Validation](../foundations/errors-and-validation.md) for the words of an error.
 - The app saves an image as it was picked. An app that needs a fixed size resizes the image in its own `upload`.

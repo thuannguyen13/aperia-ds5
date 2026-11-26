@@ -5,11 +5,10 @@ import {
   AlertDescription,
   AlertTitle,
   Button,
-  PageHeader,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// The Anatomy drawing of the Banner Alerts page: an error banner alert with all four parts, under a page header. Each
+// The Anatomy drawing of the Banner Alerts page: an error banner alert with all four parts. Each
 // part is marked in the order of PARTS.
 
 /** The banner alert's parts, numbered like the drawing's markers. */
@@ -46,8 +45,7 @@ export const bannerAlertAnatomy = (
       4: { selector: "[data-slot=alert-action] > button", side: "top" },
     }}
   >
-    <div className="@container flex w-[44rem] max-w-full flex-col gap-5 pb-4">
-      <PageHeader title="Acme Renewal" subtitle="Opportunity #659" />
+    <div className="@container w-[44rem] max-w-full">
       <Alert variant="destructive">
         <CircleAlertIcon />
         <AlertTitle>Service Outage</AlertTitle>

@@ -1,6 +1,6 @@
 # Errors and Validation
 
-Errors and validation tell people what went wrong, in the place they were working, so they can fix it. See [Message Templates](copy-templates.md) for failures, successes, and confirmations, and [Copy](copy.md) for the voice of every message.
+Errors and validation tell people what went wrong, in the place they were working, so they can fix it.
 
 ## Principles
 
@@ -15,7 +15,7 @@ Errors and validation tell people what went wrong, in the place they were workin
 
 ## Choosing a place for an error
 
-An error shows where the action happened.
+An error shows where the action happened. See [Message Templates](copy-templates.md) for failures, successes, and confirmations, and [Copy](copy.md) for the voice of every message.
 
 | Situation | Where the error shows |
 |---|---|

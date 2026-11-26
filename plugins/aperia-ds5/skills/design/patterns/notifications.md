@@ -1,6 +1,14 @@
 # Notifications
 
-Notifications tell people about changes to their records, in a panel that opens from the sidebar and in a toast for each new one. For a message about one page, use [Banner Alerts](banner-alerts.md).
+Notifications tell people about changes to their records, in a panel that opens from the sidebar and in a toast for each new one.
+
+## When to use
+
+- A change to a person's records, such as a new note or a changed stage.
+
+## When not to use
+
+- A message about one page takes a [banner alert](banner-alerts.md).
 
 ## Principles
 

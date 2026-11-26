@@ -1,6 +1,6 @@
 # Buttons and Actions
 
-Each action sits in a set place and takes a set button type, so people find the same action in the same place everywhere. See [Button](../components/button.md) for the button itself.
+Each action sits in a set place and takes a set button type, so people find the same action in the same place everywhere.
 
 ## Principles
 

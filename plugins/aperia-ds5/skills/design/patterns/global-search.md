@@ -1,6 +1,14 @@
 # Global Search
 
-Global search finds a record of any kind from one dialog that opens with ⌘K. To narrow a single list, use the search in its [List Toolbar](list-toolbar.md).
+Global search finds a record of any kind from one dialog that opens with ⌘K.
+
+## When to use
+
+- Finding a record of any kind, from any page.
+
+## When not to use
+
+- Narrowing a single list takes the search in its [List Toolbar](list-toolbar.md).
 
 ## Principles
 

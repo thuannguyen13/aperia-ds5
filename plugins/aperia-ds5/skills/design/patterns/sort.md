@@ -1,7 +1,14 @@
 # Sort
 
-Sort lets people put a list in the order they need, by choosing a column and a direction. For the order people save by
-hand, use [Reordering](reordering.md).
+Sort lets people put a list in the order they need, by choosing a column and a direction.
+
+## When to use
+
+- Putting a list in the order people need for reading, by a column and a direction.
+
+## When not to use
+
+- The order people save by hand takes [Reordering](reordering.md).
 
 ## Principles
 

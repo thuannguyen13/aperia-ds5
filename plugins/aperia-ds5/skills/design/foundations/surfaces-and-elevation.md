@@ -1,6 +1,6 @@
 # Surfaces and Elevation
 
-Surfaces and elevation set the fill, border, corner, and shadow of each part of a screen. They show which parts belong together, which part leads, and which part sits above another. See [Color](color.md) for the fills.
+Surfaces and elevation set the fill, border, corner, and shadow of each part of a screen. They show which parts belong together, which part leads, and which part sits above another.
 
 ## Principles
 
@@ -11,6 +11,8 @@ Surfaces and elevation set the fill, border, corner, and shadow of each part of 
 - Rows and items show hover, selection, and the keyboard's position with the muted fill. The primary color marks only a chosen option, such as a ticked checkbox.
 
 ## Choosing a layer
+
+See [Color](color.md) for the fills.
 
 | Layer | Fill | Shadow | Fits |
 |---|---|---|---|

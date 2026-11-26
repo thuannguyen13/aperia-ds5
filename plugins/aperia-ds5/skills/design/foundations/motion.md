@@ -1,6 +1,6 @@
 # Motion
 
-Motion sets how dialogs, sheets, and the sidebar move, and how a list that changes while people type settles. See [Loading](loading.md) for why a page keeps its layout when data arrives.
+Motion sets how dialogs, sheets, and the sidebar move, and how a list that changes while people type settles.
 
 ## Principles
 
@@ -27,4 +27,5 @@ When a list changes while people type, such as a search or a picker, grow it at 
 ## Composition
 
 - `Dialog`, `AlertDialog`, `Sheet`, and their overlays read the motion tokens already.
+- A page keeps its layout when its data arrives. See [Loading](loading.md).
 - A list that changes while people type has no token yet. Render its new results in a React transition and memoize its rows, so typing never stalls. See [Combobox](../components/combobox.md) for a list the server fills.

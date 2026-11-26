@@ -95,6 +95,7 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "button",
           name: "Button",
+          pattern: "patterns/buttons-and-actions.md",
         },
         {
           dir: "button-group",
@@ -128,14 +129,17 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "alert",
           name: "Alert",
+          pattern: "patterns/banner-alerts.md",
         },
         {
           dir: "badge",
           name: "Badge",
+          pattern: "patterns/status.md",
         },
         {
           dir: "sonner",
           name: "Toast",
+          pattern: "foundations/saving-and-feedback.md",
         },
         {
           dir: "tooltip",
@@ -152,14 +156,17 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "spinner",
           name: "Spinner",
+          pattern: "foundations/saving-and-feedback.md",
         },
         {
           dir: "skeleton",
           name: "Skeleton",
+          pattern: "foundations/loading.md",
         },
         {
           dir: "empty",
           name: "Empty",
+          pattern: "foundations/empty-states.md",
         },
         {
           dir: "kbd",
@@ -173,6 +180,7 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "card",
           name: "Card",
+          pattern: "patterns/cards-and-tiles.md",
         },
         {
           dir: "item",
@@ -181,14 +189,17 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "dialog",
           name: "Dialog",
+          pattern: "patterns/forms-in-sheets.md",
         },
         {
           dir: "alert-dialog",
           name: "Alert Dialog",
+          pattern: "patterns/confirmations-and-delete.md",
         },
         {
           dir: "sheet",
           name: "Sheet",
+          pattern: "patterns/forms-in-sheets.md",
         },
         {
           dir: "drawer",
@@ -218,14 +229,17 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "app-shell",
           name: "App Shell",
+          pattern: "foundations/app-shell.md",
         },
         {
           dir: "sidebar",
           name: "Sidebar",
+          pattern: "foundations/app-shell.md",
         },
         {
           dir: "top-bar",
           name: "Top Bar",
+          pattern: "foundations/app-shell.md",
         },
         {
           dir: "breadcrumb",
@@ -321,10 +335,12 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "avatar",
           name: "Avatar",
+          pattern: "patterns/people-and-pictures.md",
         },
         {
           dir: "attachment",
           name: "Attachment",
+          pattern: "patterns/files-and-images.md",
         },
         {
           dir: "carousel",
@@ -342,6 +358,7 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "table",
           name: "Table",
+          pattern: "patterns/tables.md",
         },
         {
           dir: "data-table",
@@ -356,6 +373,7 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "chart",
           name: "Chart",
+          pattern: "patterns/charts.md",
         },
       ],
     },

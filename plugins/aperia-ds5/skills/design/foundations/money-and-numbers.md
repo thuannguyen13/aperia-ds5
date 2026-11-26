@@ -1,6 +1,6 @@
 # Money and Numbers
 
-Amounts, counts, and percentages are written one way on every screen, so people read and compare figures the same way in fields, tables, and tiles. For a dollar amount people type, use a [`MoneyInput`](../components/money-input.md), never a number field.
+Amounts, counts, and percentages are written one way on every screen, so people read and compare figures the same way in fields, tables, and tiles.
 
 ## Principles
 
@@ -48,7 +48,7 @@ Write a negative amount in parentheses and in the destructive color. The parenth
 
 ## Composition
 
-- Use `MoneyInput` for an amount without a label and `MoneyField` for an amount with one. `value` and `onChange` take plain digits. A hidden amount is `MoneyField` with `reason`, which disables the field, shows XX,XXX after the $, and puts the reason under it.
+- Use [`MoneyInput`](../components/money-input.md) for an amount without a label and `MoneyField` for an amount with one. `value` and `onChange` take plain digits. A hidden amount is `MoneyField` with `reason`, which disables the field, shows XX,XXX after the $, and puts the reason under it.
 - Format with `aperia-ds5/format`.
 - `money(value)` shows cents only when the amount has them. Pass `{ cents: true }` or `{ cents: false }` to force one form.
 - `percent(part, whole)` is null when there is nothing to divide by, and `plural(count, one, many)` writes a count's noun.

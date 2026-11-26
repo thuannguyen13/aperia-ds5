@@ -1,10 +1,10 @@
 # History
 
-History shows what happened to a record, such as a stage change, a new note, or a finished task, newest first. See [Cards and Tiles](cards-and-tiles.md) for where the card sits on a record's page.
+History shows what happened to a record, such as a stage change, a new note, or a finished task, newest first.
 
 ## Principles
 
-- History is a titled card on a record's page, with its items as a timeline, newest first.
+- History is a titled card on a record's page, with its items as a timeline, newest first. See [Cards and Tiles](cards-and-tiles.md) for where the card sits on a record's page.
 - Each item has an icon for its kind, a sentence that says what happened, and under it when and by whom. An item the app made, such as an import, has no person.
 - Under each item, the time shows as a relative time such as "3d ago". See [Copy](../foundations/copy.md) for how times are written.
 - A card with no items keeps its place and holds an empty state, such as "No Activity".

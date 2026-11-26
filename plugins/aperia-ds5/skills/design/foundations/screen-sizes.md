@@ -1,6 +1,6 @@
 # Screen Sizes
 
-Screen sizes set where each part of a screen goes at phone, tablet, and desktop widths, so every task works on every device. See [Spacing and Sizes](spacing-and-sizes.md) for control heights, which stay the same at every width.
+Screen sizes set where each part of a screen goes at phone, tablet, and desktop widths, so every task works on every device.
 
 ## Principles
 
@@ -9,7 +9,7 @@ Screen sizes set where each part of a screen goes at phone, tablet, and desktop 
 - On a phone, a pane fills the screen from edge to edge with square corners, a sheet fills the screen, and toasts run across the top.
 - On a tablet, a record's actions fold into one More actions button. On a desktop they are buttons.
 - The shell and the shared components change by the window's width. An open sidebar narrows the page column, so a page's sections can change layout without the window changing.
-- A phone changes where parts sit, never the size of a control.
+- A phone changes where parts sit, never the size of a control. See [Spacing and Sizes](spacing-and-sizes.md) for control heights.
 
 ## Rules
 

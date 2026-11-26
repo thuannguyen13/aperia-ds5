@@ -1,6 +1,6 @@
 # Page Header
 
-A page header opens every page with its title, its key facts, and its actions. See [Page Layout](../foundations/page-layout.md) for the breadcrumb that its title fills.
+A page header opens every page with its title, its key facts, and its actions.
 
 ## Principles
 
@@ -20,7 +20,7 @@ A page header opens every page with its title, its key facts, and its actions. S
 
 ### 1. Name the page once
 
-Write the page's name only in its page header's title. A page may skip the page header when its content already shows the record's name as a heading, and its breadcrumb still ends with that name.
+Write the page's name only in its page header's title. See [Page Layout](../foundations/page-layout.md) for the breadcrumb that the title fills. A page may skip the page header when its content already shows the record's name as a heading, and its breadcrumb still ends with that name.
 
 - **Don't:** Put the title in the pane header and again on the page, or repeat it on the first card.
 

@@ -657,17 +657,20 @@ const TAB_LABEL: Record<Tab, string> = {
 // Which tab each section of a page goes in, by its heading. Every other section is a guideline.
 const TAB_OF: Record<string, Tab> = {
   "When to use": "overview",
+  "When not to use": "overview",
   "What is available": "overview",
   Anatomy: "overview",
   "In code": "code",
 }
 
-// Pages in the shared-rules form (Principles, The app decides, Choosing a …, Rules, Composition) are listed in
-// converted-pages.json, which check-docs reads too. Their Overview holds what every app shares and what each app
-// decides, Guidelines holds the rules, and Code holds Composition. The `.md` has no Anatomy or States: the `.mdx`
+// Pages in the shared-rules form (When to use, When not to use, Principles, The app decides, Choosing a …, Rules,
+// Composition) are listed in converted-pages.json, which check-docs reads too. Their Overview holds when the component
+// is for and when another one fits, what every app shares and what each app decides, Guidelines holds the rules, and Code holds Composition. The `.md` has no Anatomy or States: the `.mdx`
 // supplies them under these keys of `after` (the Anatomy drawing with its own `legend`), and they show under a heading
 // of their own, Anatomy first on the Overview and States last on Guidelines.
 const CONVERTED_TAB_OF = (heading: string): Tab =>
+  heading === "When to use" ||
+  heading === "When not to use" ||
   heading === "Principles" ||
   heading === "The app decides" ||
   /^Choosing an? /.test(heading)
@@ -901,12 +904,15 @@ export function SkillDoc({
   path,
   after = {},
   code,
+  guidance,
 }: {
   source: string
   /** The file's path from the skill's root, when `source` is not a file's exact text. */
   path?: string
   after?: Record<string, ReactNode>
   code?: ReactNode
+  /** The page that holds this file's guidance, shown as a labeled link beside the lead, not as part of it. */
+  guidance?: { title: string; href: string }
 }) {
   const here =
     path ??
@@ -962,6 +968,17 @@ export function SkillDoc({
         <article className="min-w-0">
           {/* The page's example opens its Overview tab, not the space above the tabs, so the lead and tabs sit together. */}
           <Sections text={intro} after={withoutIntro} intro />
+          {guidance && (
+            <p className="skip-toc mt-3 mb-0 text-sm text-muted-foreground">
+              <span className="mr-1.5">Guidance</span>
+              <SkillLink
+                href={guidance.href}
+                className="font-medium text-foreground underline underline-offset-2"
+              >
+                {guidance.title}
+              </SkillLink>
+            </p>
+          )}
           {tabbed && tabs.length > 1 && (
             <Tabs
               value={tab}

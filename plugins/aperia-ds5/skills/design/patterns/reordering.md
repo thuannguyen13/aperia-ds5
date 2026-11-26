@@ -1,7 +1,14 @@
 # Reordering
 
-Reordering lets people set the order of a list's rows by hand, with a grip on each row. To order a list for reading, use
-[Sort](sort.md).
+Reordering lets people set the order of a list's rows by hand, with a grip on each row.
+
+## When to use
+
+- Setting the order of a list's rows by hand, such as the stages of a pipeline, the items of a template, or the columns of a view.
+
+## When not to use
+
+- Ordering a list for reading takes [Sort](sort.md).
 
 ## Principles
 

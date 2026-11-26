@@ -1,6 +1,6 @@
 # Cards and Tiles
 
-Cards group a page's related content under titles, and tiles show the numbers people check at a glance. See [Card](../components/card.md) for a card's parts.
+Cards group a page's related content under titles, and tiles show the numbers people check at a glance.
 
 ## Principles
 

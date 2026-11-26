@@ -29,6 +29,8 @@ people only and live in Storybook.
 # Title
 Lead.
 
+## When to use         optional, bullets, on a component that has similar ones
+## When not to use     optional, bullets that each link the component that fits instead
 ## Principles          required, 3 to 6 bullets
 ## The app decides     optional, bullets
 ## Choosing a …        optional, one table
@@ -37,8 +39,10 @@ Lead.
 ## Composition         required on a component file with guidance, optional elsewhere
 ```
 
-A shared page holds nothing else. There is no Anatomy, How it looks and behaves, States, When to use, What is
-available, or In code. Anatomy, States, live examples, and token values live in Storybook only (section 5).
+A shared page holds nothing else. There is no How it looks and behaves, What is available, or In code. Anatomy
+opens the Overview, right under the lead, and States closes Guidelines, but both live in Storybook only (section 5),
+as do live examples and token values. The order is: lead, Anatomy, When to use, When not to use, Principles, The app
+decides, Choosing a …, Rules, Reference, Composition.
 
 `## Reference` (decided 2026-11-26) holds tables that people look up rather than choose from, such as Copy's element
 wordings and message templates. It sits after Rules, shows on the Guidelines tab, and is as binding as Rules.
@@ -47,6 +51,8 @@ wordings and message templates. It sits after Rules, shows on the Guidelines tab
 
 `overview.md` says it once, for every reader, under "How a page is laid out":
 - Principles and Rules make an app recognizably Aperia. Every app follows them.
+- When to use and When not to use say where a component fits. A bullet of When not to use sends the reader to the
+  component that fits.
 - A row of a "Choosing a …" table is a recommendation.
 - The app decides belongs to the app.
 
@@ -58,14 +64,31 @@ No page repeats it. No section says "recommended" or "required" about itself, an
 The lead is the text between the title and the first section.
 - It says concisely what the subject is: "An app shell frames every page with a sidebar, a top bar, or both, and a main
   content area."
-- Where people often pick the wrong thing, it says what to use instead: "For a yes or no, use a checkbox or a switch."
-- It may end with one "See [Page](…) for …" sentence that sends the reader to the page around it.
-- It has no sentence limit, but it is never a dump of props, values, ARIA, or behavior. `check-docs` warns past three
-  sentences.
+- It only describes its subject (decided 2026-11-26). It has no link, no "instead", no "use a …", no sentence that
+  starts with "See" or "For …, use". Where another component fits goes in "When not to use".
+- It is never a dump of props, values, ARIA, or behavior. `check-docs` warns past three sentences.
 - It never opens with "The" for something not yet introduced.
 
 A component's lead is also its Storybook description and its card in the Components index. It lives only in the
 component's file, and `site.ts` reads it from there.
+
+### When to use and When not to use
+
+Add both to a component that has similar ones, on the Overview tab after Anatomy.
+- **When to use** lists the cases the component is for, one bullet each.
+- **When not to use** lists the cases where another component fits, one bullet each. Each bullet names the case and
+  links the component that fits, the first time that component appears on the page.
+- A bullet is a plain sentence or a short phrase. It states no count unless the owner set one (see the counts below).
+
+```
+## When to use
+- People pick one value from a short list.
+- The list is fixed, so people do not search it.
+
+## When not to use
+- More than 10 options: use a [Combobox](combobox.md).
+- A yes or no: use a [Checkbox](checkbox.md) or a [Switch](switch.md).
+```
 
 ### Principles
 
@@ -86,17 +109,18 @@ in the account menu". A bullet may be a phrase.
 
 ### Choosing a …
 
-One section, named for the choice: "Choosing a layout", "Choosing a variant", "Choosing a panel". It is a table with
-the option and when it fits. Add it only when a reader really chooses between options.
+One section, named for the choice: "Choosing a layout", "Choosing a variant", "Choosing a size". It is a table with
+the option and when it fits. Add it only when a reader chooses among the subject's own options: its sizes, variants, kinds, layouts, layers,
+places or templates. A choice between this subject and a different component or page is When to use and When not to
+use.
 
-When a count decides the choice, the row states the count as a number, such as "More than 10 options" for `Combobox`
-over `Select`. Only the owner sets a count. A page never invents one: list the open question in the report.
+When a count decides the choice, the row states the count as a number, such as "Up to 10 options". Only the owner sets a count. A page never invents one: list the open question in the report.
 
 Counts the owner has set (2026-11-26):
 
 | Count | Its page |
 |---|---|
-| More than 10 options: `Combobox` instead of `Select` | The Combobox file's "Choosing a picker" |
+| More than 10 options: `Combobox` instead of `Select` | The Select file's "When not to use" |
 | A list on a page shows its latest 10 items, then View All | Page Layout 5 |
 
 A count that is not a choice between options, such as how many items a list shows, goes in the text of the rule it
@@ -151,7 +175,7 @@ Lead.
 ## Principles … ## Composition     only when the component has guidance (section 1)
 
 <!-- Generated by scripts/component-docs.mjs … hash:… -->
-See [Tables](../patterns/tables.md) for its guidance.     only when site.ts names a `pattern`
+Guidance: [Tables](../patterns/tables.md)     only when site.ts names a `pattern`
 ## Usage
 ## Examples
 ## Props
@@ -162,9 +186,9 @@ See [Tables](../patterns/tables.md) for its guidance.     only when site.ts name
 - **Below the marker**, generated by `node scripts/component-docs.mjs <dir>` from the stories and prop types: Usage,
   Examples, and Props. Never edit it. `node scripts/component-docs.mjs --check` fails on a stale or hand-edited part.
 - **The pattern link.** A component whose guidance is on a pattern page names that page in `site.ts` (`pattern`). The
-  script writes "See [Page](…) for its guidance." as the first line of the generated part, so it sits right under the
-  lead. Never write it by hand. A pattern component with no `site.ts` entry, such as `MoneyInput`, puts the link in the
-  "See …" sentence of its lead.
+  script writes "Guidance: [Page](…)" as the first line of the generated part. Storybook shows it as a small labeled
+  link under the lead, apart from it. Never write it by hand. A pattern component with no `site.ts` entry, such as `MoneyInput`, has no such link,
+  because the lead has no "See …" sentence.
 - **What the code says.** What a prop does, a limit, or an alternate prop form goes in the prop's JSDoc, which reaches
   the Props table. A component file never has a Limitations section.
 - **In Storybook.** A file with no guidance shows the title, the lead, then Usage, Examples, and Props, with no tabs.
@@ -197,9 +221,9 @@ see.
     coined one. The people who use an app are "people".
 12. Name what a word points at. Never "the rest", "the system", or an "it" that could mean two things. Introduce a
     thing before calling it "the".
-13. A lead says concisely what the subject is. Where people often pick the wrong thing, it says what to use instead,
-    such as "For a yes or no, use a checkbox or a switch." It may end with one "See [Page](…) for …" sentence. It has
-    no sentence limit and never lists props, values, ARIA, or behavior.
+13. A lead only describes its subject. It has no link, no "instead", no "use a …", and no sentence that starts with
+    "See" or "For …, use". Where another component fits goes in "When not to use". It never lists props, values,
+    ARIA, or behavior.
 14. A component's Storybook description is its lead, so rule 13 holds for it too.
 15. Use a colon only to introduce a list. Quoted text from the app keeps its own punctuation, such as "Sales Rep:
     Prospects".
@@ -260,7 +284,7 @@ Tabs for a page with guidance:
 
 | Tab | Holds |
 |---|---|
-| Overview | Anatomy (Storybook), Principles, The app decides, and Choosing a … |
+| Overview | Anatomy (Storybook), When to use, When not to use, Principles, The app decides, and Choosing a … |
 | Guidelines | Rules, each beside its live pair, then States (Storybook) |
 | Code | Composition, then a component's Usage, Examples, and Props |
 

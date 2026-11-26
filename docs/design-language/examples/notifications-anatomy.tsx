@@ -1,6 +1,6 @@
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// The Anatomy drawing of the Notifications page: the sidebar's Notifications entry with its panel open, in its own
+// The Anatomy drawing of the Notifications page: the Notifications entry with its panel open, alone, in its own
 // framed story (notifications-anatomy.stories.tsx) because the panel renders outside an inline drawing. The page is in
 // the shared-rules form (converted-pages.json), so the part list lives here, not in notifications.md.
 
@@ -52,9 +52,10 @@ export const notificationsAnatomy = (
   <Anatomy
     legend={PARTS}
     story="design-language-examples-anatomy-notifications--notifications"
-    title="The Notifications entry in the sidebar with its panel open"
-    width={900}
-    height={420}
+    title="The Notifications entry with its panel open"
+    panel
+    width={640}
+    height={320}
     targets={{
       1: { selector: 'button[aria-label^="Notifications"]', side: "left" },
       2: { selector: `${PANEL} > div`, side: "right", align: "start" },

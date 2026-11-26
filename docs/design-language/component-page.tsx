@@ -294,23 +294,23 @@ const ENTRIES =
   ) ?? []
 
 /**
- * A component's page source: its file, or its name and lead while it has none, with a link after the lead to the page
- * that holds its guidance (`pattern` in site.ts).
+ * A component's page source: its file, or its name and lead while it has none, and the link to the page that holds its
+ * guidance (`pattern` in site.ts), which `SkillDoc` shows as a labeled link apart from the lead.
  */
 function pageSource(dir: string, name: string) {
   const entry = ENTRIES.find((page) => page.dir === dir)
   const path = `components/${dir}.md`
   const file = fileText(path)
-  let source = file
+  const source = file
     ? file.replace(GENERATED, "\n")
     : `# ${entry?.name ?? name}\n\n${entry?.lead ?? ""}\n`
-  if (entry?.pattern) {
-    const href = file ? `../${entry.pattern}` : entry.pattern
-    const link = `See [${titleOf(entry.pattern) ?? entry.pattern}](${href}) for its guidance.`
-    const [intro, ...rest] = source.split(/\n(?=## )/)
-    source = [`${intro.trimEnd()}\n\n${link}\n`, ...rest].join("\n")
-  }
-  return { source, path: file ? path : undefined }
+  const guidance = entry?.pattern
+    ? {
+        title: titleOf(entry.pattern) ?? entry.pattern,
+        href: file ? `../${entry.pattern}` : entry.pattern,
+      }
+    : undefined
+  return { source, path: file ? path : undefined, guidance }
 }
 
 /** A component's home: its file in tabs, with the Code tab last. An .mdx passes its live examples in `after`. */
@@ -327,11 +327,12 @@ export function ComponentHome({
   after?: Record<string, ReactNode>
 }) {
   const folder = dir ?? guide?.match(/^components\/(.+)\.md$/)?.[1] ?? ""
-  const { source, path } = pageSource(folder, name)
+  const { source, path, guidance } = pageSource(folder, name)
   return (
     <SkillDoc
       source={source}
       path={path}
+      guidance={guidance}
       after={after}
       code={<ComponentCode />}
     />

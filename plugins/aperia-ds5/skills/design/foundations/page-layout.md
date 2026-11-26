@@ -1,11 +1,10 @@
 # Page Layout
 
-Page layout places a page's sections in the page column, the area under the pane header that scrolls. See
-[App Shell](app-shell.md) for the zones around the pane that holds the page.
+Page layout places a page's sections in the page column, the area under the pane header that scrolls.
 
 ## Principles
 
-- The pane header shows where people are. Its breadcrumb starts with the page's section and ends with the page's title.
+- The pane header shows where people are. Its breadcrumb starts with the page's section and ends with the page's title. See [App Shell](app-shell.md) for the zones around the pane.
 - The breadcrumb follows where a page sits, not how people reached it. A record that belongs to another record shows
   the parent record's page in its breadcrumb.
 - A page's sections stack in the page column in the order of the page's work, with the same space between each pair.

@@ -1,6 +1,6 @@
 # Typography
 
-Typography sets the font, size, and weight of every heading, label, and line of text, from one scale. See [Copy](copy.md) for what the words say and how they are capitalized.
+Typography sets the font, size, and weight of every heading, label, and line of text, from one scale.
 
 ## Principles
 
@@ -20,6 +20,6 @@ A need they do not cover is a proposal for this page, not a size set in one plac
 
 ## Composition
 
-- Use the components' own type, such as `PageHeader` for the page title and [`CardTitle`](../components/card.md) for a card's title, and restyle no heading per app.
+- Use the components' own type, such as `PageHeader` for the page title and [`CardTitle`](../components/card.md) for a card's title, and restyle no heading per app. See [Copy](copy.md) for what the words say and how they are capitalized.
 - Load Inter in the app. The library loads no font file and falls back to the device's own sans serif font. See [For Developers](../get-started/for-developers.md).
 - Set figures with `tabular-nums`. See [Money and Numbers](money-and-numbers.md) for why.

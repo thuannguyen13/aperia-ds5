@@ -1,11 +1,11 @@
 # App Shell
 
-An app shell frames every screen after sign-in with a sidebar, a top bar, or both, and main content, which holds the panes. See [Page Layout](page-layout.md) for the inside of a pane that holds a page, and [Screen Sizes](screen-sizes.md) for the zones at each width.
+An app shell frames every screen after sign-in with a sidebar, a top bar, or both, and main content, which holds the panes.
 
 ## Principles
 
-- Every screen after sign-in has the same zones in the same places. The sidebar and the top bar stay in place, and each pane scrolls by itself.
-- Main content holds one pane, or several side by side for a split view. The shell's zones stop at the pane, and what sits inside depends on the view it holds, such as a page or a chat.
+- Every screen after sign-in has the same zones in the same places. The sidebar and the top bar stay in place, and each pane scrolls by itself. See [Screen Sizes](screen-sizes.md) for the zones at each width.
+- Main content holds one pane, or several side by side for a split view. The shell's zones stop at the pane, and what sits inside depends on the view it holds, such as a page or a chat. See [Page Layout](page-layout.md) for the inside of a pane that holds a page.
 - A top bar alone holds the app's navigation. Beside a sidebar, it holds controls that apply to every page, such as Search.
 - The top bar has three parts, left to right, with the jobs of the sidebar's header, content, and footer, top to bottom. They hold the logo, the app's pages or Search, and Notifications and the account. The account sits in the last part of whichever bar holds the navigation.
 - The logo, the top bar's controls, and the pane header's breadcrumb line up across the zones in every setup.

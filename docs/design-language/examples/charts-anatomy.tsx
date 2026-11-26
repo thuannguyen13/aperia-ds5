@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import {
   Bar,
   BarChart,
@@ -7,7 +7,8 @@ import {
   ChartGrid,
   ChartLegend,
   ChartLegendContent,
-  ChartTip,
+  ChartTooltip,
+  ChartTooltipContent,
   XAxis,
   YAxis,
   chartAxisProps,
@@ -37,38 +38,28 @@ const CONFIG: ChartConfig = {
 
 const axis = chartAxisProps()
 
-/** A real pointer over the third month opens the tooltip; the drawing sends one move there once the chart has size. */
-function useOpenTooltip() {
-  const root = useRef<HTMLDivElement>(null)
+/**
+ * recharts dismisses an open tooltip on Escape, with a listener on the document. The drawing is a picture, so Escape
+ * must not change it: the key is stopped before it reaches that listener, except while a dialog or menu is open.
+ */
+function useKeepTooltipOpen() {
   useEffect(() => {
-    let tries = 0
-    const timer = setInterval(() => {
-      const wrapper = root.current?.querySelector(".recharts-wrapper")
-      const bar = root.current?.querySelectorAll(".recharts-bar-rectangle")[2]
-      tries += 1
-      if (root.current?.querySelector(".recharts-tooltip-wrapper")?.textContent)
-        return clearInterval(timer)
-      if (wrapper && bar) {
-        const box = bar.getBoundingClientRect()
-        wrapper.dispatchEvent(
-          new MouseEvent("mousemove", {
-            bubbles: true,
-            clientX: box.left + box.width / 2,
-            clientY: box.top + box.height / 2,
-          })
-        )
-      }
-      if (tries > 20) clearInterval(timer)
-    }, 150)
-    return () => clearInterval(timer)
+    const keep = (event: KeyboardEvent) => {
+      if (
+        event.key === "Escape" &&
+        !document.querySelector("[role=dialog], [role=menu]")
+      )
+        event.stopPropagation()
+    }
+    window.addEventListener("keydown", keep, true)
+    return () => window.removeEventListener("keydown", keep, true)
   }, [])
-  return root
 }
 
 function ChartDrawing() {
-  const root = useOpenTooltip()
+  useKeepTooltipOpen()
   return (
-    <div ref={root} className="w-[36rem] max-w-full">
+    <div className="w-[36rem] max-w-full">
       <TitledCard title="Opportunities by Month" figure="94 created">
         <div className="px-4 pb-4">
           <ChartContainer config={CONFIG} className="h-64 w-full">
@@ -76,7 +67,17 @@ function ChartDrawing() {
               <ChartGrid />
               <XAxis dataKey="month" {...axis} />
               <YAxis allowDecimals={false} {...axis} />
-              <ChartTip />
+              {/* Held open on the third month: the drawing has no pointer, and Escape cannot dismiss a tooltip that is `active`. */}
+              <ChartTooltip
+                active
+                defaultIndex={2}
+                content={
+                  <ChartTooltipContent
+                    indicator="dot"
+                    className="min-w-44 [&_.justify-between]:gap-6"
+                  />
+                }
+              />
               <ChartLegend content={<ChartLegendContent />} />
               <Bar dataKey="created" fill="var(--color-created)" radius={4} />
               <Bar dataKey="won" fill="var(--color-won)" radius={4} />

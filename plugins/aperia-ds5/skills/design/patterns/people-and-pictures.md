@@ -1,10 +1,10 @@
 # People and Pictures
 
-A picture beside a record's name tells people which person, company, product, or team the record is. See [Files and Images](files-and-images.md) for choosing and uploading a picture.
+A picture beside a record's name tells people which person, company, product, or team the record is.
 
 ## Principles
 
-- A picture sits beside a record's name wherever the name shows, such as a table cell, a page header, a picker row, or a list of people.
+- A picture sits beside a record's name wherever the name shows, such as a table cell, a page header, a picker row, or a list of people. See [Files and Images](files-and-images.md) for choosing and uploading a picture.
 - A person shows a photo, or else their initials. A company, product, or team shows a logo on white, or else a monogram.
 - A page header that shows several people shows a stack of up to three avatars, then "+N" for the people it leaves out.
 - Hovering over the stack, focusing it, or tapping it opens a card with one row for each person, with their avatar, name, and role.

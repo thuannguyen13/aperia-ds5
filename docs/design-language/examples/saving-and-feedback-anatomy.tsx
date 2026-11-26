@@ -27,6 +27,7 @@ export const savingAndFeedbackAnatomy = (
         is closed has one.
       </AnatomyPart>,
     ]}
+    panel
     width={420}
     height={110}
     targets={{

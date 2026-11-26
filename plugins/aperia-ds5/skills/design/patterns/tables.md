@@ -1,7 +1,15 @@
 # Tables
 
-Tables let people scan and compare records by their columns, on a list page or inside a card. See
-[Table](../components/table.md) for the table's own rules.
+Tables let people scan and compare records by their columns, on a list page or inside a card.
+
+## When to use
+
+- Records that people scan and compare by their columns, such as prospects or an opportunity's line items.
+
+## When not to use
+
+- A few items with no columns to compare, such as a record's tasks or notes, take a list of rows in a card.
+- One record's own values take labeled values in a card, never a table. See [Details](details.md).
 
 ## Principles
 
@@ -25,8 +33,6 @@ Tables let people scan and compare records by their columns, on a list page or i
 |---|---|
 | Records that are the page's subject, such as prospects | A table on the page, under the list toolbar. See [List Toolbar](list-toolbar.md). |
 | Records that belong to the page's record and that people compare by columns, such as an opportunity's line items | A table in a card, with no toolbar. See [Sort](sort.md) for the card's header. |
-| A few items with no columns to compare, such as a record's tasks or notes | A list of rows in a card. |
-| One record's own values | Labeled values in a card, never a table. See [Details](details.md). |
 
 ## Rules
 

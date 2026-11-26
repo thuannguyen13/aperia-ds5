@@ -9,15 +9,15 @@ import {
   CommandList,
   Kbd,
   KbdGroup,
-  PageHeader,
 } from "aperia-ds5"
+import { WithoutDim } from "./anatomy-panel"
 import {
   Marked,
   Picture,
   serverSearch,
 } from "./search-and-notifications.example"
 
-// Global search with its dialog open over a page, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`),
+// Global search with its dialog open, alone in its frame, drawn in its own frame for an Anatomy drawing (anatomy.tsx, `story`),
 // because the dialog renders outside an inline drawing. Hidden from the sidebar.
 
 const meta: Meta = {
@@ -45,16 +45,14 @@ function OpenSearch() {
     return () => clearTimeout(done)
   }, [])
   return (
-    <div data-ready={ready} className="flex flex-col gap-5 p-6">
-      <PageHeader
-        title="Prospects"
-        subtitle="Card issuing and acquiring, Midwest region"
-      />
+    <div data-ready={ready}>
+      <WithoutDim />
       <CommandDialog
         open
         onOpenChange={() => {}}
         title="Search"
         description="Search for a record in the app"
+        className="top-6"
       >
         <Command shouldFilter={false} label="Search" className="h-auto">
           <CommandInput
@@ -111,7 +109,7 @@ function OpenSearch() {
   )
 }
 
-/** Global search open over a page, with "nor" typed: three kinds of record, one result in each. */
+/** Global search open, with "nor" typed: three kinds of record, one result in each. */
 export const GlobalSearch: Story = {
   render: () => <OpenSearch />,
 }

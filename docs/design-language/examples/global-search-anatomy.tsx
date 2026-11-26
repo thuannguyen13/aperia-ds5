@@ -1,6 +1,6 @@
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// The Anatomy drawing of the Global Search page: the search dialog open over a page, in its own framed story
+// The Anatomy drawing of the Global Search page: the search dialog open and alone, in its own framed story
 // (global-search-anatomy.stories.tsx) because the dialog renders outside an inline drawing. The page is in the
 // shared-rules form (converted-pages.json), so the part list lives here, not in global-search.md.
 
@@ -31,9 +31,10 @@ export const globalSearchAnatomy = (
   <Anatomy
     legend={PARTS}
     story="design-language-examples-anatomy-global-search--global-search"
-    title="Global search open over a page"
-    width={760}
-    height={540}
+    title="Global search open"
+    panel
+    width={720}
+    height={375}
     targets={{
       1: {
         selector: `${DIALOG} [data-slot=command-input-wrapper]`,

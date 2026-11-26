@@ -1,6 +1,6 @@
 # Message Templates
 
-Message templates give each message an app shows the same words every time it asks, warns, refuses, fails, succeeds, or has nothing to show. They follow Aperia's User Interface Style Guide V4.3. See [Copy](copy.md) for the rules behind the wording.
+Message templates give each message an app shows the same words every time it asks, warns, refuses, fails, succeeds, or has nothing to show. They follow Aperia's User Interface Style Guide V4.3.
 
 ## Principles
 
@@ -15,6 +15,8 @@ Message templates give each message an app shows the same words every time it as
 - Which fix an instruction offers, such as "Try again."
 
 ## Choosing a template
+
+See [Copy](copy.md) for the rules behind the wording.
 
 Angle brackets mark what you fill in. \<Action\> is a present-tense verb. Examples such as "Acme Renewal" stand for any record.
 

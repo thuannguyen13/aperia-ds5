@@ -1,6 +1,21 @@
 # Forms in Sheets
 
-A form in a sheet adds or edits a record without leaving the page. To confirm an action, use an [Alert Dialog](../components/alert-dialog.md).
+A form in a sheet adds or edits a record without leaving the page.
+
+## When to use
+
+- Adding or editing a record, such as Add Contact or Edit Prospect, takes a sheet with the record's form.
+- Editing rows of amounts that add up, such as an opportunity's line items, takes a wider sheet with a titled card for each group of lines. The record's page shows the lines read-only.
+- Reading a small record, such as an option, a note, a line item, or a task, takes its sheet, read-only when the person may not change it.
+- Turning settings on and off, such as Notification Settings, takes a sheet with a table of switches and no save button, because each switch saves as it is flipped.
+
+## When not to use
+
+- Reading a record with its own related content, such as a prospect with contacts and activity, takes the record's own page.
+- Deleting or removing something, or a step whose consequence people must know first, takes an [Alert Dialog](../components/alert-dialog.md). See [Confirmations and Delete](confirmations-and-delete.md).
+- A short question that needs an answer before people go on takes a [Dialog](../components/dialog.md).
+- Changing a record's status with a reason takes a small panel under the status from a table row, or the reason dialog from the record's page or a board drop.
+- Bringing records in from a file takes a small panel under the Import button, then the review dialog.
 
 ## Principles
 
@@ -16,20 +31,6 @@ A form in a sheet adds or edits a record without leaving the page. To confirm an
 - Which fields and sections a form has.
 - Whether a form has a Delete, or a step before saving, such as an email's Preview.
 - Which actions a role has, and so whether a sheet opens read-only. An action a person cannot use is hidden, or shown disabled with its reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-
-## Choosing a container
-
-| Situation | Choice |
-|---|---|
-| Adding or editing a record, such as Add Contact or Edit Prospect | A sheet with the record's form |
-| Editing rows of amounts that add up, such as an opportunity's line items | A wider sheet with a titled card for each group of lines. The record's page shows the lines read-only. |
-| Reading a record with its own related content, such as a prospect with contacts and activity | The record's own page |
-| Reading a small record, such as an option, a note, a line item, or a task | Its sheet, read-only when the person may not change it |
-| Deleting or removing something, or a step whose consequence people must know first | A confirmation. See [Confirmations and Delete](confirmations-and-delete.md). |
-| A short question that needs an answer before people go on | A [Dialog](../components/dialog.md) |
-| Changing a record's status with a reason | A small panel under the status from a table row, or the reason dialog from the record's page or a board drop |
-| Turning settings on and off, such as Notification Settings | A sheet with a table of switches and no save button, because each switch saves as it is flipped |
-| Bringing records in from a file | A small panel under the Import button, then the review dialog |
 
 ## Rules
 

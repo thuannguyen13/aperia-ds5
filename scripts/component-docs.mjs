@@ -22,8 +22,8 @@
 //   of the first story. A story tagged "usage" is not an example.
 // - A story tagged "!autodocs" is left out.
 // - The lead comes from the component's file; a new file takes it from site.ts or `docs.description.component`.
-// - A component whose guidance is on another page names it in site.ts (`pattern`), and the generated part opens with a
-//   link to it.
+// - A component whose guidance is on another page names it in site.ts (`pattern`), and the generated part opens with
+//   a labeled link to it ("Guidance: [Page](…)"), never a sentence that reads as part of the lead.
 
 import fs from "node:fs"
 import path from "node:path"
@@ -930,10 +930,7 @@ const codeCell = (text) => (text ? `\`${cell(text)}\`` : "")
 export function toMarkdown(doc) {
   const out = []
   if (doc.pattern)
-    out.push(
-      `See [${doc.pattern.title}](../${doc.pattern.file}) for its guidance.`,
-      ""
-    )
+    out.push(`Guidance: [${doc.pattern.title}](../${doc.pattern.file})`, "")
   out.push(
     "## Usage",
     "",

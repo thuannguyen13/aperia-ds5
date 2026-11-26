@@ -2,20 +2,21 @@
 
 Paging shows how many records a list holds and splits a long list into pages, in a footer under the list.
 
+## When to use
+
+- A table of records, with its pages once the records run past one page.
+
+## When not to use
+
+- A timeline, such as a record's history, has no pages. It shows its latest 10, then View All. See [Page Layout](../foundations/page-layout.md) 5.
+- A list that people read as a whole, such as the lines of an order, has no pages. It shows every record.
+
 ## Principles
 
 - The footer sits under the list, with the count at its left end and the pages at its right end.
 - A list that fits one page shows its count alone, such as "6 merchants".
 - A page holds 25 records.
 - The count is the records that the search and the filters leave, such as "26–50 of 312 merchants".
-
-## Choosing a footer
-
-| List                                                              | Footer                                                                                               |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| A table of records                                                | The footer, with its pages once the records run past one page.                                       |
-| A timeline, such as a record's history                            | No pages. It shows its latest 10, then View All. See [Page Layout](../foundations/page-layout.md) 5. |
-| A list that people read as a whole, such as the lines of an order | No pages. It shows every record.                                                                     |
 
 ## Rules
 

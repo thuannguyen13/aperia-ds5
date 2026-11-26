@@ -26,8 +26,9 @@ export const disabledWithAReasonAnatomy = (
         field's usual description.
       </AnatomyPart>,
     ]}
-    width={680}
-    height={250}
+    panel
+    width={560}
+    height={260}
     targets={{
       1: { selector: "[tabindex='0'] button", side: "right" },
       2: { selector: "[data-slot=tooltip-content]", side: "right" },

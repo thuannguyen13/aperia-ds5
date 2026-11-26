@@ -1,6 +1,6 @@
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// The Anatomy drawing of the Forms in Sheets page: the sheet that edits a contact, open over its list, in its own
+// The Anatomy drawing of the Forms in Sheets page: the sheet that edits a contact, open and alone, in its own
 // framed story (forms-in-sheets-anatomy.stories.tsx) because a sheet renders outside an inline drawing. The page is in
 // the shared-rules form (converted-pages.json), so the part list lives here, not in forms-in-sheets.md.
 
@@ -50,9 +50,10 @@ export const formsInSheetsAnatomy = (
   <Anatomy
     legend={PARTS}
     story="design-language-examples-anatomy-forms-in-sheets--forms-in-sheets"
-    title="The sheet that edits a contact, open over the contacts list"
-    width={820}
-    height={625}
+    title="The sheet that edits a contact, open"
+    panel
+    width={640}
+    height={600}
     targets={{
       1: { selector: SHEET, side: "left", align: "start" },
       2: { selector: "[data-anatomy='2']", side: "top", align: "start" },

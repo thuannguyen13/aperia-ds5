@@ -1,6 +1,6 @@
 # Copy
 
-Copy rules make every piece of text in an Aperia app read in one voice and one format, following Aperia's User Interface Style Guide V4.3. They apply to any text people see, and to the way dates, times, amounts, and other values are written. See [Message Templates](copy-templates.md) for the wording of each message.
+Copy rules make every piece of text in an Aperia app read in one voice and one format, following Aperia's User Interface Style Guide V4.3. They apply to any text people see, and to the way dates, times, amounts, and other values are written.
 
 ## Principles
 
@@ -74,6 +74,8 @@ Show no internal label, so people see only the product.
 - **Don't:** Show "MVP", "Not in MVP", "Phase 2", "Demo Data", or "Mock" where a user can see it.
 
 ## Reference
+
+See [Message Templates](copy-templates.md) for the wording of each message.
 
 ### By element
 

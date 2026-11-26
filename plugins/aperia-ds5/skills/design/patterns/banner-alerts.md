@@ -1,6 +1,17 @@
 # Banner Alerts
 
-A banner alert tells people about a state of the whole page, such as a closed record or an outage, until that state ends. For the result of an action, use a [toast](../components/sonner.md).
+A banner alert tells people about a state of the whole page, such as a closed record or an outage, until that state ends.
+
+## When to use
+
+- A state holds for the whole page, such as a closed record, figures that are out of date, or a service that is down.
+
+## When not to use
+
+- The result of an action that needs nothing more, such as "Note added.", takes a [toast](../components/sonner.md). See [Saving and Feedback](../foundations/saving-and-feedback.md).
+- One field that holds a wrong value takes a message under the field. See [Errors and Validation](../foundations/errors-and-validation.md).
+- A control that saves on change and is refused, such as a switch in a grid, takes an alert above the grid that names the row. See [Errors and Validation](../foundations/errors-and-validation.md).
+- A role that may read a record but never change it takes nothing. The record shows without Edit or Delete. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 
 ## Principles
 
@@ -15,16 +26,6 @@ A banner alert tells people about a state of the whole page, such as a closed re
 - Which states of a page get a banner alert.
 - The color pair of the warning type. See [Status](status.md).
 - Whether a banner alert has a description and an action.
-
-## Choosing a message
-
-| Message | Use |
-|---|---|
-| A state holds for the whole page, such as a closed record, figures that are out of date, or a service that is down | A banner alert |
-| The result of an action that needs nothing more, such as "Note added." | A toast. See [Saving and Feedback](../foundations/saving-and-feedback.md). |
-| One field holds a wrong value | A message under the field. See [Errors and Validation](../foundations/errors-and-validation.md). |
-| A control that saves on change is refused, such as a switch in a grid | An alert above the grid that names the row. See [Errors and Validation](../foundations/errors-and-validation.md). |
-| A role may read a record but never change it | Nothing. The record shows without Edit or Delete. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md). |
 
 ## Rules
 

@@ -1,6 +1,14 @@
 # Details
 
-Details show the facts that describe one record, such as its owner, stage, phone number, and start date, as labels with their values. For many records, use a [table](../components/table.md). See [Card](../components/card.md) for the card that holds details.
+Details show the facts that describe one record, such as its owner, stage, phone number, and start date, as labels with their values.
+
+## When to use
+
+- The facts of one record, such as its owner, stage, and start date, in a details card or a page header.
+
+## When not to use
+
+- Many records take a [table](../components/table.md).
 
 ## Principles
 
@@ -40,6 +48,7 @@ A table shows the facts of many records, one record to a row. See [Tables](table
 
 ## Composition
 
+- A details card is built like every card. See [Card](../components/card.md).
 - Build detail rows in the app from a description list. A block is a `section` with an optional heading over a `dl` of rows.
 
 ```tsx

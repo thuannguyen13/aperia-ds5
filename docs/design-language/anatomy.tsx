@@ -234,6 +234,7 @@ export function Anatomy({
   width = 960,
   height = 560,
   title,
+  panel = false,
   className,
 }: {
   children?: ReactNode
@@ -246,6 +247,8 @@ export function Anatomy({
   height?: number
   /** The framed story's name, for a screen reader. */
   title?: string
+  /** The framed story is one panel (a dialog, a sheet, a menu), sized to it: no edge is drawn around the frame. */
+  panel?: boolean
   className?: string
 }) {
   const frame = React.useRef<HTMLDivElement>(null)
@@ -420,7 +423,11 @@ export function Anatomy({
             {story ? (
               <div
                 ref={stage}
-                className="relative shrink-0 overflow-hidden rounded-lg ring-[0.5px] ring-border"
+                inert
+                className={cn(
+                  "pointer-events-none relative shrink-0 overflow-hidden select-none",
+                  !panel && "rounded-lg ring-[0.5px] ring-border"
+                )}
                 style={{ width: width * scale, height: height * scale }}
               >
                 <iframe
@@ -429,7 +436,8 @@ export function Anatomy({
                   src={storySrc(story)}
                   onLoad={() => setLoaded((n) => n + 1)}
                   tabIndex={-1}
-                  className="absolute top-0 left-0 origin-top-left border-0"
+                  inert
+                  className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
                   style={{
                     width,
                     height,
@@ -438,7 +446,12 @@ export function Anatomy({
                 />
               </div>
             ) : (
-              <div ref={stage} className="min-w-0" style={{ zoom }}>
+              <div
+                ref={stage}
+                inert
+                className="pointer-events-none min-w-0 select-none"
+                style={{ zoom }}
+              >
                 {children}
               </div>
             )}

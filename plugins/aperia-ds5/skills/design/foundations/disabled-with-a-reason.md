@@ -1,6 +1,6 @@
 # Disabled With a Reason
 
-A disabled control tells people why it cannot be used right now. An action that a role can never take is left out instead of disabled. See [Message Templates](copy-templates.md) for the words of a reason.
+A disabled control tells people why it cannot be used right now. An action that a role can never take is left out, not disabled.
 
 ## Principles
 
@@ -17,7 +17,7 @@ A disabled control tells people why it cannot be used right now. An action that 
 
 ## Choosing a way to block an action
 
-Whether people see an action depends on why they cannot take it.
+Whether people see an action depends on why they cannot take it. See [Message Templates](copy-templates.md) for the words of a reason.
 
 | Situation | Choice |
 |---|---|
