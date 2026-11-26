@@ -1,6 +1,6 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks"
 import source from "../../../plugins/aperia-ds5/skills/design/foundations/empty-states.md?raw"
-import * as EmptyStateStories from "../../../components/ui/empty-state/empty-state.stories"
+import * as EmptyMessageStories from "../recipes/empty-message.stories"
 import * as EmptyValue from "../recipes/empty-value.stories"
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
@@ -28,5 +28,5 @@ import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
     ),
     "Anatomy": emptyStatesAnatomy,
   }}
-  code={<PatternCode components={[{ name: "EmptyState", stories: EmptyStateStories }]} />}
+  code={<PatternCode components={[{ name: "Empty State", stories: EmptyMessageStories }]} />}
 />

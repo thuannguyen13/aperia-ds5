@@ -12,31 +12,44 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb/breadcrumb"
-import { SidebarToggle, type AppLinkComponent } from "@/components/ui/app-shell/app-sidebar"
+import { SidebarToggle } from "@/components/ui/app-shell/sidebar-entries"
+
+/** The page links in the shell: the app's router link (Next.js `Link`), or a plain `<a>` by default. */
+export type AppLinkComponent = React.ElementType
 
 /** Crumbs before the page's own title. One without `href` names a level that has no page of its own. */
 export type AppCrumbs = { label: string; href?: string }[]
 
 const Crumb = React.createContext<HTMLElement | null>(null)
-const SetTrail = React.createContext<(trail: AppCrumbs | null) => void>(() => {})
+const SetTrail = React.createContext<(trail: AppCrumbs | null) => void>(
+  () => {}
+)
 
 /**
- * The top bar, the same on every page: the sidebar toggle (below md, where the rail is a sheet) and the breadcrumb,
- * nothing else. No title, status or filters: each page names itself in its own `PageHeader`, whose title fills the
- * breadcrumb's last crumb. `crumbs` are those before it, from the route: the section on a record's page, none on the
- * section's own page. Without `crumbs` (a page outside every section) the bar shows `fallback`, such as the product
- * name. Wrap the page content in it, inside `SidebarInset`.
+ * The pane header of a pane that holds a page, the same on every page: the sidebar toggle (below md, where the rail is
+ * a sheet), the breadcrumb, and `end`, a slot at the bar's end for controls that belong to the whole pane (empty by
+ * default). No page title, status, filters or page actions: each page names itself in its own `PageHeader`, whose
+ * title fills the breadcrumb's last crumb. Controls that apply to every page go in the `TopBar`. `crumbs` are those
+ * before the last crumb, from the route: the section on a record's page, none on the section's own page. Without
+ * `crumbs` (a page outside every section) the bar shows `fallback`, such as the product name. Wrap the page content in
+ * it, inside `AppPane`. Set `sidebar={false}` in a shell with no sidebar, so the bar shows no button to open one.
  */
 export function AppHeader({
   crumbs,
   fallback,
   link: Link = "a",
+  end,
+  sidebar = true,
   className,
   children,
 }: {
   crumbs?: AppCrumbs
   fallback?: React.ReactNode
   link?: AppLinkComponent
+  /** Controls that belong to the whole pane, at the end of the bar. A page's own actions go in `PageHeader`. */
+  end?: React.ReactNode
+  /** Whether the shell has a sidebar. Without one the bar shows no button to open it. */
+  sidebar?: boolean
   className?: string
   children: React.ReactNode
 }) {
@@ -49,16 +62,28 @@ export function AppHeader({
   return (
     <Crumb value={crumb}>
       <SetTrail value={setTrail}>
-        <header className={cn("flex h-14 shrink-0 items-center gap-2 border-b bg-background px-5", className)}>
+        <header
+          // The shell's 40px band, 4px above and below a 32px row (40.5px with the divider), so the breadcrumb sits on
+          // the line of the sidebar's logo without a top bar, and of its first entry with one.
+          className={cn(
+            "box-content flex min-h-8 shrink-0 items-center gap-2 border-b bg-background px-5 py-1",
+            className
+          )}
+        >
           {/* Wider than md the toggle lives in the rail's header. */}
-          <SidebarToggle className="-ml-1.5 md:hidden" />
+          {sidebar && <SidebarToggle className="-ml-1.5 md:hidden" />}
           {shown ? (
             <Breadcrumb className="min-w-0">
               <BreadcrumbList className="flex-nowrap text-base font-medium tracking-tight">
                 {shown.map((item, at, all) => (
                   <React.Fragment key={at}>
                     {/* On a phone a long trail would cut every crumb short, so it keeps only the nearest. */}
-                    <BreadcrumbItem className={cn("min-w-0", at < all.length - 1 && "max-sm:hidden")}>
+                    <BreadcrumbItem
+                      className={cn(
+                        "min-w-0",
+                        at < all.length - 1 && "max-sm:hidden"
+                      )}
+                    >
                       {item.href ? (
                         <BreadcrumbLink asChild>
                           <Link href={item.href} className="truncate">
@@ -69,14 +94,26 @@ export function AppHeader({
                         <span className="truncate">{item.label}</span>
                       )}
                     </BreadcrumbItem>
-                    <BreadcrumbSeparator className={cn(at < all.length - 1 && "max-sm:hidden")} />
+                    <BreadcrumbSeparator
+                      className={cn(at < all.length - 1 && "max-sm:hidden")}
+                    />
                   </React.Fragment>
                 ))}
                 <BreadcrumbItem ref={setCrumb} className="min-w-0" />
               </BreadcrumbList>
             </Breadcrumb>
           ) : (
-            <span className="text-base font-medium tracking-tight">{fallback}</span>
+            <span className="text-base font-medium tracking-tight">
+              {fallback}
+            </span>
+          )}
+          {end && (
+            <div
+              data-slot="app-header-end"
+              className="ml-auto flex shrink-0 items-center gap-2"
+            >
+              {end}
+            </div>
           )}
         </header>
         {children}
@@ -86,10 +123,16 @@ export function AppHeader({
 }
 
 /**
- * The top bar's last crumb alone, for a page that names its record in its content rather than a `PageHeader`.
+ * The pane header's last crumb alone, for a page that names its record in its content rather than a `PageHeader`.
  * `parents` replace the route's crumbs, for a page that sits under another record wherever it is opened from.
  */
-export function PageCrumb({ title, parents }: { title: string; parents?: AppCrumbs }) {
+export function PageCrumb({
+  title,
+  parents,
+}: {
+  title: string
+  parents?: AppCrumbs
+}) {
   const crumb = React.use(Crumb)
   const setTrail = React.use(SetTrail)
   // Compared by value: a page passes a new array each render.
@@ -99,11 +142,23 @@ export function PageCrumb({ title, parents }: { title: string; parents?: AppCrum
     setTrail(JSON.parse(trail))
     return () => setTrail(null)
   }, [trail, setTrail])
-  return crumb && createPortal(<BreadcrumbPage className="truncate font-medium">{title}</BreadcrumbPage>, crumb)
+  return (
+    crumb &&
+    createPortal(
+      <BreadcrumbPage className="truncate font-medium">{title}</BreadcrumbPage>,
+      crumb
+    )
+  )
 }
 
 /** A small label over its value, one of a `PageHeader`'s properties, or any row of facts in a `<dl>`. */
-export function PageProperty({ label, children }: { label: string; children: React.ReactNode }) {
+export function PageProperty({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <dt className="text-xs text-muted-foreground">{label}</dt>
@@ -113,7 +168,7 @@ export function PageProperty({ label, children }: { label: string; children: Rea
 }
 
 /**
- * Every page's header, in one layout: `media` (a 48px picture), the title, which is also the top bar's last crumb, and
+ * Every page's header, in one layout: `media` (a 48px picture), the title, which is also the pane header's last crumb, and
  * a one-line `subtitle` under it; `actions` (secondary buttons, then the primary) and `menu` (such as `RecordActions`)
  * at the end of the title's line; then `properties`, label over value. Filters, tiles, toolbars and tabs are content,
  * not header. The title's line is at least a button's height, so a page without actions lines up with one that has
@@ -142,15 +197,22 @@ export function PageHeader({
 }) {
   const shown = properties?.filter((pair) => pair !== false) ?? []
   return (
-    <header data-slot="page-header" className={cn("flex shrink-0 flex-col gap-4", className)}>
+    <header
+      data-slot="page-header"
+      className={cn("flex shrink-0 flex-col gap-4", className)}
+    >
       <PageCrumb title={title} parents={parents} />
       {/* Buttons 8px apart, the actions' and the menu's alike; the media keeps 14px to the title. */}
       <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-4">
         {media && <div className="mr-1.5 flex shrink-0">{media}</div>}
         <div className="flex min-w-0 flex-1 basis-0 flex-col">
           {/* A 36px line, the row's own height: the title starts at the same place with a subtitle or without. */}
-          <h1 className="text-2xl leading-9 font-semibold tracking-tight wrap-anywhere">{title}</h1>
-          {subtitle && <div className="text-sm text-muted-foreground">{subtitle}</div>}
+          <h1 className="text-2xl leading-9 font-semibold tracking-tight wrap-anywhere">
+            {title}
+          </h1>
+          {subtitle && (
+            <div className="text-sm text-muted-foreground">{subtitle}</div>
+          )}
         </div>
         {actions && (
           <div className="flex shrink-0 gap-2 max-sm:order-last max-sm:basis-full max-sm:flex-row-reverse max-sm:*:flex-1">

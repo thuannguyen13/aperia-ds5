@@ -85,7 +85,7 @@ An empty message covers one of three situations.
 | Situation | Template | Example |
 |---|---|---|
 | Nothing yet | The title is No \<Items\>. A second line, No \<items\> \<context\>, appears only when it adds whose, which, or what to do. | No Tasks · No tasks assigned to you. · No lost opportunities in this range. |
-| A search or filter finds nothing | The title is No Results. When there are filters to clear, add "No matching results." and Clear Filters. | No Results |
+| A search or filter finds nothing | The title is No Results. The line says what to change, which is the search, the filters, or both. Clear Filters shows when there are filters to clear. | Adjust your search criteria. · Adjust your filter criteria. · Adjust your search or filters. |
 | More than can be shown | Too many results to display. Narrow your criteria and search again. | |
 
 Empty states never hint at permissions or who to ask.
@@ -134,10 +134,11 @@ a template only for a business reason the app has recorded.
 
 ## In code
 
-- `ConfirmDialog` from aperia-ds5: `title` ("Delete Contact?"), `action` ("Delete Contact"), `cancel`, the message as
-  children, and `variant="default"` for a step that deletes no record, such as Apply Template.
+- `AlertDialog` from aperia-ds5: `AlertDialogTitle` ("Delete Contact?"), `AlertDialogAction` ("Delete Contact"),
+  `AlertDialogCancel`, the message as `AlertDialogDescription`, and `variant="destructive"` on the action, except for a
+  step that deletes no record, such as Apply Template.
 - `SheetForm` asks Discard Changes? itself, with the one-form wording above.
-- `EmptyState` (`title`, `description`) and `NoResults` (`onClear` adds the line and Clear Filters).
+- `EmptyTitle` and `EmptyDescription` for an empty state, and `NoResults` (`by` picks the line, and `onClear` adds Clear Filters).
 - `ReasonTooltip`, and the icon button recipe's reason on [Button](../components/button.md), for why something is
   disabled; `Spinner`
   in a working button that keeps its label; `HIDDEN_MONEY` from `aperia-ds5/format`.

@@ -16,7 +16,7 @@ const meta: Meta<typeof IconButton> = {
     docs: {
       description: {
         component:
-          "Every button that is only an icon. Its `label` is the tooltip and the accessible name, so a sighted user can read the action. Disabled for a `reason`, it stays focusable through `aria-disabled` and the tooltip says why instead; disabled with no reason it is a plain disabled button. Ghost and `icon-sm` by default, 40px square on a phone.",
+          "A button that is only an icon, with a tooltip that names its action.",
       },
     },
   },

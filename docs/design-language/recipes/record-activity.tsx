@@ -5,13 +5,13 @@ import { ClockIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button/button"
 import { CardContent } from "@/components/ui/card/card"
-import { EmptyState } from "@/components/ui/empty-state/empty-state"
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet/sheet"
+import { EmptyMessage } from "./empty-message"
 import { TitledCard } from "./titled-card"
 
 /** How many entries the card shows, about a screen's worth, so the page keeps one scroll. */
@@ -28,7 +28,7 @@ export function RecordActivity<T>({
   items,
   list,
   title = "Activity",
-  empty = <EmptyState icon={ClockIcon} title="No Activity" />,
+  empty = <EmptyMessage icon={ClockIcon} title="No Activity" />,
   add,
   latest = LATEST,
   id,

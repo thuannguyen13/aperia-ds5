@@ -17,7 +17,6 @@ import {
 import { FileDrop } from "../file-drop/file-drop"
 import { Spinner } from "../spinner/spinner"
 import { draftKey } from "@/lib/draft-key"
-import { plural } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { fileRefusal, fileSize } from "./file-size"
 
@@ -83,8 +82,8 @@ export type FilePickerChange = (
 /**
  * Files on a form, as attachments: each downloads, each can be taken off, and more are dropped or chosen in a
  * `FileDrop` up to `max`. Uploads go one at a time as they are picked, through `upload`, which returns the stored file
- * or the reason it was refused; a refused file stays in the list with its reason, in place. Read only, it lists the
- * downloads alone.
+ * or the reason it was refused; a refused file stays in the list with its reason, in place. An image shows as its
+ * thumbnail in place of a file icon. Read only, it lists the downloads alone.
  */
 export function FilePicker({
   id,
@@ -108,12 +107,15 @@ export function FilePicker({
   id: string
   /** What the field is called, so the drop zone says which field it is for. */
   label: string
+  /** The files on the form: stored, uploading and refused ones. */
   files: PickedFile[]
   /** Gets a change as a function of the files, since an upload finishes after the form has moved on. */
   onChange: FilePickerChange
+  /** The most files the form takes; one image such as a logo is `max` 1 with `accept` of `image/*`. */
   max: number
   /** The largest file taken, in bytes; a larger one is refused before it goes up. */
   maxSize?: number
+  /** The types the file dialog offers, as the input's `accept`, such as `image/*`. */
   accept?: string
   /** What may be picked, under the drop zone, such as "PDF or XLSX, up to 4 MB each." */
   hint?: React.ReactNode
@@ -159,7 +161,9 @@ export function FilePicker({
       }
       const refusal =
         room <= 0
-          ? `Up to ${plural(max, "file", "files")}.`
+          ? max === 1
+            ? "Only one file can be added."
+            : `Up to ${max} files.`
           : file.size === 0
             ? fileRefusal.empty(file.name)
             : maxSize !== undefined && file.size > maxSize
@@ -289,11 +293,8 @@ export function FilePicker({
   return (
     <div className="flex flex-col gap-2">
       {list}
-      {full ? (
-        <span className="text-sm text-muted-foreground">
-          Up to {plural(max, "file", "files")}.
-        </span>
-      ) : (
+      {/* Once the list is full nothing more can be added, so the zone and its hint give way to nothing. */}
+      {full ? null : (
         <FileDrop
           id={id}
           label={`${max > 1 ? "Upload files" : "Upload a file"} for ${label}`}

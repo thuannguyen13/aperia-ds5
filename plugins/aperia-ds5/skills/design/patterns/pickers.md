@@ -12,7 +12,7 @@ Pictures](people-and-pictures.md) for the picture of each kind of record.
    pick, such as "Pick a prospect".
 2. **Picked picture** (optional). It is the avatar at the start of the field. It shows the picture of the record that
    is picked, so it shows only once a record is picked.
-3. **List**. It is a panel that opens under the field and holds one row for each record. It shows about 14 rows before
+3. **List**. It is a panel that opens under the field and holds one row for each record. It shows about 12 rows before
    it scrolls.
 4. **Row**. It is one line of the list for one record. It holds the record's picture, name, detail, and badge.
 5. **Row picture**. It is the record's avatar at the start of the row.
@@ -49,7 +49,8 @@ The record picker comes in three variations:
 Typing narrows the list in the same way as search everywhere else. Matching ignores case, accents, and punctuation. See
 [Motion](../styles/motion.md) for how a list that changes while people type behaves.
 
-When nothing matches, the list reads "Nothing matches." Before anything is typed, an empty list reads "None yet."
+When nothing matches, a list with no Add row reads "Nothing matches." A list with an Add row keeps only that row,
+which holds what was typed. Before anything is typed, an empty list reads "None yet."
 
 A field with no options to pick says where options are added, in a line under it. An example is "No lost reasons yet.
 Add them in Settings." See [Empty States](../foundations/empty-states.md) for what an empty state never
@@ -126,14 +127,18 @@ removed has no remove button (×) and shows its reason on hover, so people do no
 
 ## In code
 
-- `EntityPicker` from `aperia-ds5` for every record: `items` (or `groups`), `value`, `onChange`, `placeholder`,
-  `multiple` for chips, `clearable` for an optional pick, `add` for the Add row, `disabled` with `reason` for the line
-  under it. Each item takes `reason` (why it cannot be picked) and `kept` (why its chip cannot come off). Put it in a
-  `Field` with `FieldLabel htmlFor={id}` and `FieldError`.
-- `PickField` for a short fixed list (`none` says what an empty list means). Records are never a `PickField`.
-- Add: pass `add={{ label: "Add Prospect", form: <ProspectForm /> }}` (a `PickerAdd`, built by the feature that owns
-  the record, for whoever may add one). The form is the record's one form; it reads `useAdded()` for what was typed
-  (`name`) and hands back the new id with `then`. The picker opens it in a sheet and picks the new record. A custom
-  list's Add row uses `AddOption` as its face.
-- An item that waits on the record being added is a `DraftField` (`draft`, `shown`, `add` with the item's form,
-  `onChange`); once saved with the record pass `saved`, and it reads `SAVED`.
+- A record picker is a `Combobox` from `aperia-ds5` in a `Field`, with `FieldLabel htmlFor={id}` and `FieldError`. Each
+  row is a `ComboboxItem` with the record's `Avatar`, name, detail, and `Badge`. Its `filter` uses `matches`, so search
+  ignores case, accents, and punctuation. Several records are `ComboboxChips`.
+- A short fixed list is a `Select` in a `Field`. Records are never a `Select`.
+- A row that cannot be picked is `disabled`, with its reason in a `ReasonTooltip` around its text. A chip that cannot be
+  removed has `showRemove={false}` and a `ReasonTooltip`.
+- The Add row is one more item at the end of the list, which `filter` always keeps. Picking it cancels the pick and opens
+  the record's own form in a `FormSheet`, through `useSheet` with what was typed. The form's save closes the sheet and
+  sets the new record's id as the field's value, which shows once the refreshed list holds the record. A picker inside
+  a form that an Add row opened is given no Add row.
+- A drafted item is a `Select` that offers only its Add row. The `Select`'s value stays as it was when the Add row is
+  picked, so the row is never the value. The row opens the item's form in a `FormSheet`, and the form hands back the
+  draft instead of saving it.
+- A picker that cannot be used yet is disabled, with its reason in a `FieldDescription` whose `id` is in the field's
+  `aria-describedby`.

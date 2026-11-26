@@ -13,7 +13,7 @@ const meta: Meta<typeof StatTile> = {
     docs: {
       description: {
         component:
-          "One number on a surface: what it counts above, the number, and what it means below when that needs saying. Use it for a page's headline figures, in a grid 16px apart. `plain` drops the surface for tiles inside a card. Money is written in full (`money()`), never shortened to $1.8M.",
+          "One headline number on a surface, with what it counts above it.",
       },
     },
   },

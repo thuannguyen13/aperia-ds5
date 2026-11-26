@@ -5,7 +5,7 @@ Tables let people scan and compare records by their columns, on a list page or i
 
 ## Anatomy
 
-A table on a list page has five parts. The group row and the row's button show only sometimes.
+A table on a list page has five parts. The group row and the row's actions show only sometimes.
 
 1. **Surface**. It is the panel that holds the table on a page, with the card fill, a thin border, and a small shadow. In
    a card, the card is the surface.
@@ -13,8 +13,8 @@ A table on a list page has five parts. The group row and the row's button show o
 3. **Group row** (optional). It is a band with a muted fill that heads a group of rows. It holds the group's name and, at
    its end, a total or buttons.
 4. **Row**. It is one record, with one value for each column. Selecting it opens the record.
-5. **Row button** (optional). It is a button inside a row, shown only when the row's click is already taken. An
-   example is the chevron beside a status badge, which opens the status change.
+5. **Row actions** (optional). They are the actions on one record, at the end of its row. A More actions button with
+   three dots opens them as a menu. Up to two actions that people use often show as icon buttons before it.
 
 ## When to use
 
@@ -62,10 +62,23 @@ A small record is also read in its sheet. A person who may not change it gets th
 Edit and Delete sit where the record opens. A record with its own page has them in the page header. A small record has
 them in its sheet, with Delete at the start of the footer.
 
-### Buttons on a row
+### Actions on a row
 
-A row shows a button only when its click is already taken by something else. Such a button appears on hover and keyboard
-focus, and it stays visible on a touch screen. These rows are the cases:
+A row's click opens its record. A row also holds the actions that people take on a record without opening it. These
+actions sit at the end of the row.
+
+- Every action sits in a More actions menu by default. The menu's button is an icon button with three dots, and it
+  shows on every row.
+- Up to two actions that people use on most rows can show outside the menu, as icon buttons before the More actions
+  button. Every other action stays in the menu.
+- A destructive action, such as Delete, comes last in the menu, after a divider.
+- Open and View are never row actions, because the row's click opens the record.
+- A row with no actions has no button.
+
+Selecting a button on a row runs only that button's action. It does not open the record.
+
+Some rows hold one button and no menu, because something else already uses the row's click. Such a button appears on
+hover and keyboard focus, and it stays visible on a touch screen. These rows are the cases:
 
 | Row | What takes the row's click | The row's button |
 |---|---|---|
@@ -93,13 +106,13 @@ the card and table read as one.
 - **Do:** Run the Tasks table edge to edge, with its first column starting on the title's line.
 - **Don't:** Box a bordered table inside the card, which puts a border inside a border.
 
-### 3. Add a row button only when the row's click is taken
+### 3. Keep a row's actions in its More actions menu
 
-A row's click opens its record, so a row holds no button to open, view, or edit it. A button on a row means that
-something else took the row's click.
+A row's actions sit in a More actions menu at the end of the row, so every row stays one line of values that people
+can scan. Up to two actions that people use on most rows can show as icon buttons before the menu.
 
-- **Do:** Let a click on a task's row open its record, with no Open or Edit button on the row.
-- **Don't:** Put an Open, View, Edit, or Delete button on a row whose click is free.
+- **Do:** Put Edit, Reassign, and Delete in a task row's More actions menu, and show Mark Complete before it.
+- **Don't:** Line up an icon button for every action on each row, or add an Open or View button to a row.
 
 ## In code
 

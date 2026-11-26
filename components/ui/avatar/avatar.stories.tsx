@@ -134,8 +134,7 @@ function Matrix() {
   )
 }
 
-/** Every shape and size: a person with a photo, initials, an app's colors and no one; a company's logo, monogram,
- *  colors and none. Light, then Dark. */
+/** Every shape and size, in Light and then Dark. */
 export const ShapesAndStates: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (

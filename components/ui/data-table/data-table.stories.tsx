@@ -264,7 +264,7 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     docs: {
       description: {
         component:
-          "Import from `aperia-ds5/data-table`. A data table is a list: the same toolbar (`ListToolbar`, with the search, the filters, the Columns menu in its slot, Sort, and the list's actions), the table, and the count and pages under it (`ListPager`). Pass `columns` and `data`, then `search`, `filters` (each field's `id` a column's id), `sort` (each `value` a column's id) and `actions`. Column headings are plain text: the list sorts from Sort, not from its headings. For a different layout, see Build your own. [View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18719-212930)",
+          "A list shown as a table, with search, filters, sort, and pages. Import it from `aperia-ds5/data-table`. [View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=18719-212930)",
       },
     },
   },
@@ -275,7 +275,6 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     search: { placeholder: "Search merchants" },
     filters: { fields: filterFields },
     sort: sortFields,
-    columnsMenu: true,
   },
   argTypes: {
     columns: {
@@ -304,6 +303,7 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     },
     actions: { control: false },
     columnsMenu: { control: "boolean" },
+    headingSort: { control: "boolean" },
     filterColumn: { table: { disable: true } },
     filterPlaceholder: { table: { disable: true } },
   },
@@ -353,9 +353,36 @@ export const PlainColumns: Story = {
     ],
     filters: undefined,
     sort: undefined,
-    columnsMenu: false,
   },
 }
+
+/** A heading and the Sort button set one sort, so each shows the other's change. */
+export const HeadingSort: Story = {
+  args: {
+    headingSort: true,
+    columns: [
+      { accessorKey: "merchant", header: "Merchant" },
+      { accessorKey: "email", header: "Email" },
+      {
+        accessorKey: "volume",
+        header: "Volume",
+        meta: { align: "right" },
+        cell: ({ row }) => (
+          <span className="tabular-nums">
+            {new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD",
+              maximumFractionDigits: 0,
+            }).format(row.getValue<number>("volume"))}
+          </span>
+        ),
+      },
+    ],
+  },
+}
+
+/** The Columns menu before Sort, which shows and hides columns. */
+export const WithColumnsMenu: Story = { args: { columnsMenu: true } }
 
 export const Empty: Story = { args: { data: [] } }
 

@@ -39,8 +39,8 @@ A finger cannot hover, so a tap shows what a hover shows on a desktop:
 - A tap on a relative time, such as "3d ago", shows its exact date.
 - A tap on a stack of people's pictures opens the card with each person's name.
 
-Five pieces of the library open on a tap. They are `ReasonTooltip`, a blocked menu item, a blocked button in a record's
-header actions, Delete in `SheetDelete`, and `RelativeTime`. A plain `Tooltip` or `HoverCard` opens on hover and keyboard focus
+Four pieces of the library open on a tap. They are `ReasonTooltip`, a blocked menu item, a blocked button in a record's
+header actions, and `RelativeTime`. A plain `Tooltip` or `HoverCard` opens on hover and keyboard focus
 only, so a tap shows nothing. See [Disabled With a Reason](disabled-with-a-reason.md), [History](../patterns/history.md),
 and [People and Pictures](../patterns/people-and-pictures.md) for each case.
 
@@ -104,7 +104,7 @@ A finger cannot hover, so anything that a hover explains, such as a reason or an
 - The components come from Radix, which handles keyboard use, focus, and ARIA roles. Use them as they are.
 - `opensOnClick(label, open)` makes a table row focusable and opens it with Enter or Space.
 - A disabled control that says why uses `aria-disabled` instead of `disabled`, so it stays focusable.
-- `ReasonTooltip`, `BlockedMenuItem`, a blocked `RecordActions` button, `SheetDelete` and `RelativeTime` already open
+- `ReasonTooltip`, `BlockedMenuItem`, a blocked `RecordActions` button, and `RelativeTime` already open
   on a tap, through one internal hook, `useTapOpen`, that the package does not export. Radix's own `Tooltip` and
   `HoverCard` open on hover and focus only, so a tooltip or card the app adds also opens on a tap. On a pointer down
   with `pointerType === "touch"`, toggle it open, as the people stack on

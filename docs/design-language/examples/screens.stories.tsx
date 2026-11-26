@@ -7,9 +7,9 @@ import {
   SettingsIcon,
 } from "lucide-react"
 import {
+  AppAccount,
   AppContent,
   AppHeader,
-  AppSidebar,
   AppSidebarNotifications,
   AppSidebarSearch,
   CommandDialog,
@@ -19,8 +19,8 @@ import {
   SidebarInset,
   SidebarProvider,
   type AppCrumbs,
-  type AppNavGroup,
 } from "aperia-ds5"
+import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 import { ProspectsPage } from "./list-page.example"
 import { RecordPageContent } from "./record-page.example"
 import { DashboardPage } from "./dashboard.example"
@@ -38,7 +38,7 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const GROUPS: AppNavGroup[] = [
+const GROUPS: AppPageGroup[] = [
   {
     items: [
       { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
@@ -66,14 +66,24 @@ function Shell({
   return (
     <SidebarProvider className="h-svh min-h-0">
       <AppSidebar
-        brand={{ name: "Aperia Sales Portal" }}
-        groups={GROUPS}
+        name="Aperia Sales Portal"
+        groups={[
+          {
+            items: [
+              <AppSidebarSearch onOpen={() => setSearching(true)} />,
+              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              ...GROUPS[0].items,
+            ],
+          },
+        ]}
         currentPath={path}
         link={FrameLink}
-        search={<AppSidebarSearch onOpen={() => setSearching(true)} />}
-        notifications={<AppSidebarNotifications icon={BellIcon} unread={3} />}
-        user={{ name: "Dana Whitfield", role: "Sales Manager" }}
-        onSignOut={() => {}}
+        account={
+          <AppAccount
+            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            onSignOut={() => {}}
+          />
+        }
       />
       <CommandDialog open={searching} onOpenChange={setSearching}>
         <CommandInput placeholder="Search prospects, contacts, and opportunities" />

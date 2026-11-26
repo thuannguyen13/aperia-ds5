@@ -27,7 +27,12 @@ import {
   type RowData,
   type SortingState,
 } from "@tanstack/react-table"
-import { Columns3Icon } from "lucide-react"
+import {
+  ArrowDownWideNarrowIcon,
+  ArrowUpDownIcon,
+  ArrowUpNarrowWideIcon,
+  Columns3Icon,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { ListPager } from "@/components/ui/list-pager/list-pager"
@@ -210,7 +215,10 @@ type DataTableToolbarProps<TData extends RowData> = {
   sort?: readonly SortOption[]
   /** The list's own buttons, such as Export or Add Merchant, at the right end with the primary last. */
   actions?: React.ReactNode
-  /** The Columns menu, which shows and hides columns, in the toolbar's slot before Sort. On by default. */
+  /**
+   * The Columns menu, in the toolbar's slot before Sort. Off by default. It only shows and hides columns: it does not
+   * save a view or reorder columns, which an app builds for itself when a list needs them.
+   */
   columnsMenu?: boolean
   /** What a row is, one and many, for the count in the phone's filter sheet: ["merchant", "merchants"]. */
   noun?: readonly [string, string]
@@ -221,8 +229,9 @@ type DataTableToolbarProps<TData extends RowData> = {
 
 /**
  * A data table's toolbar: `ListToolbar`, the same toolbar every list has, run by the table's state. The search and the
- * filters sit on the left; the slot (`children`), the Columns menu, Sort and `actions` sit on the right. On a phone it
- * folds as `ListToolbar` does. Column headings don't sort; Sort does.
+ * filters sit on the left; the slot (`children`), the Columns menu when `columnsMenu` is set, Sort and `actions` sit on
+ * the right. On a phone it
+ * folds as `ListToolbar` does. Sort sets the table's one sort; `DataTableContent` can let column headings set it too.
  */
 function DataTableToolbar<TData extends RowData>({
   table,
@@ -230,7 +239,7 @@ function DataTableToolbar<TData extends RowData>({
   filters,
   sort,
   actions,
-  columnsMenu = true,
+  columnsMenu = false,
   noun,
   children,
   className,
@@ -329,9 +338,10 @@ function DataTableToolbar<TData extends RowData>({
 }
 
 /**
- * A data table: `DataTableToolbar` (the list's toolbar: search, filters, the Columns menu, Sort and the list's actions),
- * the table, and `DataTablePagination` (the count and the pages) under it. Column headings are plain text; the list
- * sorts from Sort. Built only from the parts this module exports, so a table built from them looks the same.
+ * A data table: `DataTableToolbar` (the list's toolbar: search, filters, Sort and the list's actions),
+ * the table, and `DataTablePagination` (the count and the pages) under it. The list sorts from Sort. Column headings
+ * are plain text unless `headingSort` is set, which lets the headings `sort` names set the same sort. Built only from
+ * the parts this module exports, so a table built from them looks the same.
  */
 function DataTable<TData extends RowData>({
   columns,
@@ -341,7 +351,8 @@ function DataTable<TData extends RowData>({
   filters,
   sort,
   actions,
-  columnsMenu = true,
+  columnsMenu = false,
+  headingSort = false,
   children,
   filterColumn,
   filterPlaceholder,
@@ -358,8 +369,14 @@ function DataTable<TData extends RowData>({
   sort?: readonly SortOption[]
   /** The list's own buttons, such as Export or Add Merchant, at the toolbar's right end with the primary last. */
   actions?: React.ReactNode
-  /** The Columns menu in the toolbar. On by default. */
+  /** The Columns menu in the toolbar, which shows and hides columns. Off by default. */
   columnsMenu?: boolean
+  /**
+   * Lets each column heading that `sort` names sort the table too. Off by default. A heading and the Sort button set
+   * one sort, so a change in either shows in both. The first press on a heading sorts in the field's own direction and
+   * the next flips it. For a table people re-sort while they work, on a desktop.
+   */
+  headingSort?: boolean
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
   children?: React.ReactNode
   /** @deprecated Use `search={{ placeholder, column }}`. */
@@ -390,7 +407,7 @@ function DataTable<TData extends RowData>({
       >
         {children}
       </DataTableToolbar>
-      <DataTableContent table={table} />
+      <DataTableContent table={table} sort={headingSort ? sort : undefined} />
       <DataTablePagination table={table} noun={noun} />
     </div>
   )
@@ -421,31 +438,124 @@ function DataTableFilter<TData extends RowData>({
 }
 
 /**
+ * Whether a column lines up at the right, as a column of numbers does: `meta: { align: "right" }` on its definition.
+ * It moves the heading and the cells together, so a heading that sorts stays over its numbers.
+ */
+const alignsRight = (column: { columnDef: { meta?: unknown } }) =>
+  (column.columnDef.meta as { align?: string } | undefined)?.align === "right"
+
+/**
+ * A column heading that sorts: a ghost button with the heading's text and an arrow. It sets the table's one sort, the
+ * same one Sort sets, so the Sort button names the column as soon as the heading is pressed. The first press sorts in
+ * the field's own direction (`starts`), and the next press flips it. "Default order" stays in Sort's panel.
+ */
+function SortHeading<TData extends RowData>({
+  table,
+  field,
+  children,
+}: {
+  table: DataTableInstance<TData>
+  field: SortOption
+  children: React.ReactNode
+}) {
+  const sorted = table.store.state.sorting[0]
+  const direction =
+    sorted?.id === field.value ? (sorted.desc ? "desc" : "asc") : undefined
+  const Arrow = !direction
+    ? ArrowUpDownIcon
+    : direction === "asc"
+      ? ArrowUpNarrowWideIcon
+      : ArrowDownWideNarrowIcon
+  return (
+    <Button
+      variant="ghost"
+      // Pulled out by its own padding, so the heading's text stays on the column's line.
+      className="-mx-2.5"
+      onClick={() =>
+        table.setSorting([
+          {
+            id: field.value,
+            desc: direction
+              ? direction === "asc"
+              : (field.starts ?? "asc") === "desc",
+          },
+        ])
+      }
+    >
+      {children}
+      <Arrow
+        data-icon="inline-end"
+        className={cn(!direction && "text-muted-foreground")}
+      />
+    </Button>
+  )
+}
+
+/**
  * The table: its heading row, its rows, and, when the search and filters leave no rows, `NoResults` with Clear Filters.
- * Headings are plain text.
+ * Headings are plain text. With `sort` (the list's sort fields), each heading whose column a field names sorts the
+ * table when pressed, and every other heading stays plain.
  */
 function DataTableContent<TData extends RowData>({
   table,
+  sort,
   className,
 }: {
   table: DataTableInstance<TData>
+  /** The sort fields whose headings sort the table. Leave out for plain headings. */
+  sort?: readonly SortOption[]
   className?: string
 }) {
   const rows = table.getRowModel().rows
   // Rows the search or a filter left out, as opposed to a table with no rows at all.
   const narrowed = rows.length === 0 && table.getCoreRowModel().rows.length > 0
+  const state = table.store.state
+  // The toolbar's filters hold rules; a search is the global filter or a plain value on one column.
+  const filtering = state.columnFilters.some(
+    (filter) => isColumnRules(filter.value) && filter.value.rules.length > 0
+  )
+  const searching =
+    Boolean(state.globalFilter) ||
+    state.columnFilters.some((filter) => !isColumnRules(filter.value))
+  const narrowedBy =
+    searching && filtering ? "both" : filtering ? "filters" : "search"
+  const sorted = state.sorting[0]
   return (
     <Table className={className}>
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead key={header.id}>
-                {header.isPlaceholder ? null : (
-                  <table.FlexRender header={header} />
-                )}
-              </TableHead>
-            ))}
+            {headerGroup.headers.map((header) => {
+              const field = sort?.find(
+                (each) => each.value === header.column.id
+              )
+              const content = header.isPlaceholder ? null : (
+                <table.FlexRender header={header} />
+              )
+              return (
+                <TableHead
+                  key={header.id}
+                  className={cn(alignsRight(header.column) && "text-right")}
+                  aria-sort={
+                    field
+                      ? sorted?.id !== field.value
+                        ? "none"
+                        : sorted.desc
+                          ? "descending"
+                          : "ascending"
+                      : undefined
+                  }
+                >
+                  {field && content ? (
+                    <SortHeading table={table} field={field}>
+                      {content}
+                    </SortHeading>
+                  ) : (
+                    content
+                  )}
+                </TableHead>
+              )
+            })}
           </TableRow>
         ))}
       </TableHeader>
@@ -457,7 +567,10 @@ function DataTableContent<TData extends RowData>({
               data-state={row.getIsSelected() && "selected"}
             >
               {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>
+                <TableCell
+                  key={cell.id}
+                  className={cn(alignsRight(cell.column) && "text-right")}
+                >
                   <table.FlexRender cell={cell} />
                 </TableCell>
               ))}
@@ -471,6 +584,7 @@ function DataTableContent<TData extends RowData>({
             >
               {narrowed ? (
                 <NoResults
+                  by={narrowedBy}
                   onClear={() => {
                     table.setGlobalFilter("")
                     table.setColumnFilters([])

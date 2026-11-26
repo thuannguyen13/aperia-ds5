@@ -1,46 +1,54 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
-  Sidebar,
-  SidebarProvider,
-  SidebarTrigger,
-  SidebarContent,
-  SidebarHeader,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarMenuBadge,
-  SidebarMenuAction,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-  SidebarMenuSubButton,
-  SidebarMenuSkeleton,
-  SidebarInset,
-  SidebarRail,
-  SidebarInput,
-} from "./sidebar"
-import { Separator } from "@/components/ui/separator/separator"
-import {
-  HomeIcon,
-  InboxIcon,
-  SearchIcon,
-  SettingsIcon,
-  UsersIcon,
+  BellIcon,
+  Building2Icon,
+  CalendarCheckIcon,
   ChevronRightIcon,
-  MoreHorizontalIcon,
-  BotIcon,
-  BookOpenIcon,
-  SquareTerminalIcon,
-  FrameIcon,
-  PieChartIcon,
-  MapIcon,
+  LayoutDashboardIcon,
+  PlusIcon,
+  SettingsIcon,
+  SquareKanbanIcon,
+  UsersIcon,
 } from "lucide-react"
 
-// CSS transform trick: makes fixed-position children treat this div as their
-// containing block instead of the viewport, so the sidebar stays within the frame.
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+  SidebarRail,
+} from "./sidebar"
+import { AppAccount } from "../app-shell/app-account"
+import { AppContent } from "../app-shell/app-content"
+import { AppHeader } from "../app-shell/app-header"
+import { AppMain, AppPane } from "../app-shell/app-main"
+import {
+  AppSidebarNotifications,
+  AppSidebarSearch,
+  SidebarToggle,
+} from "../app-shell/sidebar-entries"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../collapsible/collapsible"
+
+// CSS transform trick: makes fixed-position children treat this div as their containing block instead of the
+// viewport, so the sidebar stays within the frame.
 const SidebarFrame = ({ children }: { children: React.ReactNode }) => (
   <div style={{ transform: "scale(1)", height: 600, overflow: "hidden" }}>
     {children}
@@ -50,10 +58,23 @@ const SidebarFrame = ({ children }: { children: React.ReactNode }) => (
 const meta: Meta<typeof Sidebar> = {
   title: "Components/Navigation/Sidebar",
   component: Sidebar,
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
-    docs: { story: { height: "600px" } },
+    docs: {
+      story: { height: "600px" },
+      // The page's Usage: the parts of a sidebar, in their places.
+      usage: SidebarUsage,
+      // Their props get a table each on the component's page.
+      subcomponents: {
+        SidebarProvider,
+        SidebarMenuButton,
+        SidebarMenuSubButton,
+        SidebarMenuSkeleton,
+        SidebarToggle,
+        AppSidebarSearch,
+        AppSidebarNotifications,
+      },
+    },
   },
   decorators: [
     (Story) => (
@@ -67,372 +88,266 @@ const meta: Meta<typeof Sidebar> = {
 export default meta
 type Story = StoryObj<typeof Sidebar>
 
-const navItems = [
-  { title: "Home", icon: HomeIcon, isActive: true },
-  { title: "Inbox", icon: InboxIcon, badge: "3" },
-  { title: "Search", icon: SearchIcon },
-  { title: "Team", icon: UsersIcon },
-  { title: "Settings", icon: SettingsIcon },
+// Links in a story go nowhere.
+const onClick = (event: React.MouseEvent) => event.preventDefault()
+
+const PAGES = [
+  { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
+  {
+    href: "/prospects",
+    label: "Prospects",
+    icon: Building2Icon,
+    current: true,
+  },
+  { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon, count: 12 },
 ]
 
-export const Default: Story = {
-  render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2 px-2 py-1">
-            <div className="size-6 rounded-md bg-primary" />
-            <span className="text-sm font-semibold">Aperia</span>
-          </div>
-        </SidebarHeader>
-        <Separator/>
+/** A sidebar's parts in their places, inside the provider beside the app's panes: the page's Usage. */
+function SidebarUsage({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <Sidebar variant="inset" collapsible="icon">
+        <SidebarHeader>{/* The logo, and SidebarToggle */}</SidebarHeader>
         <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Application</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton isActive={item.isActive}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                    {item.badge && (
-                      <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
-                    )}
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
+          <SidebarGroup>{/* A SidebarMenu of the app's pages */}</SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <div className="px-2 py-1 text-xs text-muted-foreground">v2.4.1</div>
+          <AppAccount
+            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            onSignOut={() => {}}
+          />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <span className="text-sm font-medium">Home</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
+      <AppMain>{children}</AppMain>
     </SidebarProvider>
-  ),
+  )
 }
 
-export const IconCollapsible: Story = {
-  render: () => (
-    <SidebarProvider defaultOpen={false} style={{ height: "100%" }}>
-      <Sidebar collapsible="icon">
+/**
+ * The setup the examples share: the provider, the sidebar's header with the logo and the rail's toggle, its footer
+ * with the account, and the pane beside it. Each example fills the sidebar's content.
+ */
+function Shell({
+  open = true,
+  children,
+}: {
+  open?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <SidebarProvider defaultOpen={open} style={{ height: "100%" }}>
+      <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
-          <div className="flex items-center gap-2 px-2 py-1">
-            <div className="size-6 shrink-0 rounded-md bg-primary" />
-            <span className="text-sm font-semibold group-data-[collapsible=icon]:hidden">Aperia</span>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      isActive={item.isActive}
-                      tooltip={item.title}
-                    >
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <span className="text-sm font-medium">Dashboard</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  ),
-}
-
-export const Floating: Story = {
-  render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <Sidebar variant="floating">
-        <SidebarHeader>
-          <div className="px-2 py-1 text-sm font-semibold">Aperia</div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton isActive={item.isActive}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <span className="text-sm font-medium">Dashboard</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  ),
-}
-
-export const Inset: Story = {
-  render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <Sidebar variant="inset">
-        <SidebarHeader>
-          <div className="px-2 py-1 text-sm font-semibold">Aperia</div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton isActive={item.isActive}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <span className="text-sm font-medium">Dashboard</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  ),
-}
-
-const navMain = [
-  {
-    title: "Playground",
-    icon: SquareTerminalIcon,
-    isActive: true,
-    items: [{ title: "History" }, { title: "Starred" }, { title: "Settings" }],
-  },
-  {
-    title: "Models",
-    icon: BotIcon,
-    items: [{ title: "Genesis" }, { title: "Explorer" }, { title: "Quantum" }],
-  },
-  {
-    title: "Documentation",
-    icon: BookOpenIcon,
-    items: [
-      { title: "Introduction" },
-      { title: "Get Started" },
-      { title: "Tutorials" },
-      { title: "Changelog" },
-    ],
-  },
-  {
-    title: "Settings",
-    icon: SettingsIcon,
-    items: [
-      { title: "General" },
-      { title: "Team" },
-      { title: "Billing" },
-      { title: "Limits" },
-    ],
-  },
-]
-
-const projects = [
-  { name: "Design Engineering", icon: FrameIcon },
-  { name: "Sales & Marketing", icon: PieChartIcon },
-  { name: "Travel", icon: MapIcon },
-]
-
-export const WithSubmenus: Story = {
-  render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2 px-2 py-1">
-            <div className="size-6 rounded-md bg-primary" />
-            <span className="text-sm font-semibold">Acme Inc</span>
-          </div>
-          <SidebarInput placeholder="Search..." />
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
-            <SidebarMenu>
-              {navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton isActive={item.isActive}>
-                    <item.icon />
-                    <span>{item.title}</span>
-                    <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                  </SidebarMenuButton>
-                  <SidebarMenuSub>
-                    {item.items.map((sub) => (
-                      <SidebarMenuSubItem key={sub.title}>
-                        <SidebarMenuSubButton>
-                          <span>{sub.title}</span>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-          <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
-            <SidebarMenu>
-              {projects.map((item) => (
-                <SidebarMenuItem key={item.name}>
-                  <SidebarMenuButton>
-                    <item.icon />
-                    <span>{item.name}</span>
-                  </SidebarMenuButton>
-                  <SidebarMenuAction showOnHover>
-                    <MoreHorizontalIcon />
-                    <span className="sr-only">More</span>
-                  </SidebarMenuAction>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <UsersIcon />
-                <span>User Account</span>
+            <SidebarMenuItem className="flex items-center gap-1 group-data-[collapsible=icon]:gap-0">
+              <SidebarMenuButton
+                size="lg"
+                asChild
+                className="h-8 min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0"
+              >
+                <a href="/" onClick={onClick}>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+                    A
+                  </span>
+                  <span className="font-semibold">Aperia Sales Portal</span>
+                </a>
               </SidebarMenuButton>
+              <SidebarToggle rail className="shrink-0" />
             </SidebarMenuItem>
           </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>{children}</SidebarContent>
+        <SidebarFooter>
+          <AppAccount
+            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            onSignOut={() => {}}
+          />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <span className="text-sm font-medium">Dashboard</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
+      <AppMain>
+        <AppPane>
+          <AppHeader fallback="Prospects">
+            <AppContent>
+              <p className="text-sm text-muted-foreground">
+                The page's content.
+              </p>
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
     </SidebarProvider>
+  )
+}
+
+/** One page's entry: its icon and name, filled when it is the current page, with a count at its end when it has one. */
+function Entry({ page }: { page: (typeof PAGES)[number] }) {
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton asChild isActive={page.current} tooltip={page.label}>
+        <a href={page.href} onClick={onClick}>
+          <page.icon />
+          <span>{page.label}</span>
+        </a>
+      </SidebarMenuButton>
+      {page.count !== undefined && (
+        <SidebarMenuBadge>{page.count}</SidebarMenuBadge>
+      )}
+    </SidebarMenuItem>
+  )
+}
+
+/** A sidebar built from its parts, with the current page filled and the account in the footer. */
+export const Default: Story = {
+  render: () => (
+    <Shell>
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {PAGES.map((page) => (
+              <Entry key={page.href} page={page} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </Shell>
   ),
 }
 
-export const WithSkeleton: Story = {
+/** Collapsed to the rail: each entry shows its icon, and its name in a tooltip. The account shows its picture. */
+export const Collapsed: Story = {
   render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <Sidebar>
-        <SidebarHeader>
-          <SidebarMenuSkeleton showIcon />
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Loading...</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <SidebarMenuItem key={i}>
-                    <SidebarMenuSkeleton showIcon />
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <span className="text-sm font-medium">Loading</span>
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <Shell open={false}>
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {PAGES.map((page) => (
+              <Entry key={page.href} page={page} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </Shell>
   ),
 }
 
-export const RightSide: Story = {
+/** Groups with labels, the second with an action at the label's end that ends on the entries' right-hand line. */
+export const WithGroupLabels: Story = {
   render: () => (
-    <SidebarProvider style={{ height: "100%" }}>
-      <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center justify-end gap-2 border-b px-4">
-          <span className="text-sm font-medium">Dashboard</span>
-          <Separator orientation="vertical" className="ml-2 h-4" />
-          <SidebarTrigger className="-mr-1" />
-        </header>
-        <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted-foreground">
-          Main content area
-        </div>
-      </SidebarInset>
-      <Sidebar side="right">
-        <SidebarHeader>
-          <div className="px-2 py-1 text-sm font-semibold">Details</div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton isActive={item.isActive}>
-                      <item.icon />
-                      <span>{item.title}</span>
+    <Shell>
+      <SidebarGroup>
+        <SidebarGroupLabel>Sales</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {PAGES.map((page) => (
+              <Entry key={page.href} page={page} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarGroupAction title="Add Team">
+          <PlusIcon />
+          <span className="sr-only">Add Team</span>
+        </SidebarGroupAction>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <Entry page={{ href: "/teams", label: "Teams", icon: UsersIcon }} />
+            <Entry
+              page={{
+                href: "/settings",
+                label: "Settings",
+                icon: SettingsIcon,
+              }}
+            />
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </Shell>
+  ),
+}
+
+const SECTIONS = [
+  {
+    label: "Prospects",
+    icon: Building2Icon,
+    open: true,
+    pages: ["All Prospects", "My Prospects", "Archived"],
+  },
+  {
+    label: "Notifications",
+    icon: BellIcon,
+    open: false,
+    pages: ["Unread", "All"],
+  },
+]
+
+/** Entries that open a list of subpages, each in a `Collapsible`. The current subpage is filled. */
+export const WithSubmenus: Story = {
+  render: () => (
+    <Shell>
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {SECTIONS.map((section) => (
+              <Collapsible
+                key={section.label}
+                asChild
+                defaultOpen={section.open}
+                className="group/collapsible"
+              >
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton tooltip={section.label}>
+                      <section.icon />
+                      <span>{section.label}</span>
+                      <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                     </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarRail />
-      </Sidebar>
-    </SidebarProvider>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      {section.pages.map((page, at) => (
+                        <SidebarMenuSubItem key={page}>
+                          <SidebarMenuSubButton
+                            asChild
+                            isActive={section.open && at === 0}
+                          >
+                            <a href="#" onClick={onClick}>
+                              <span>{page}</span>
+                            </a>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
+                </SidebarMenuItem>
+              </Collapsible>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </Shell>
+  ),
+}
+
+/** While the app loads its pages, each entry is a skeleton at the entry's own height. */
+export const Loading: Story = {
+  render: () => (
+    <Shell>
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {Array.from({ length: 5 }).map((_, at) => (
+              <SidebarMenuItem key={at}>
+                <SidebarMenuSkeleton showIcon />
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </Shell>
   ),
 }

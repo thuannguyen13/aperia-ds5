@@ -5,7 +5,14 @@ import {
   Badge,
   Button,
   Checkbox,
-  ConfirmDialog,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   Field,
   FieldError,
   FieldGroup,
@@ -350,22 +357,31 @@ function MerchantList() {
           />
         )}
       </FormSheet>
-      <ConfirmDialog
-        open={confirming}
-        onOpenChange={setConfirming}
-        title={`Delete ${titled(count)}?`}
-        action={`Delete ${titled(count)}`}
-        onConfirm={() => {
-          const gone = new Set(selected.map((row) => row.original.id))
-          table.resetRowSelection()
-          setData((rows) => rows.filter((row) => !gone.has(row.id)))
-          setConfirming(false)
-          toast(`${plural(gone.size, ...NOUN)} deleted.`)
-        }}
-      >
-        This permanently deletes the{" "}
-        {plural(count, ...NOUN).replace(/^(\d+) /, "$1 selected ")}.
-      </ConfirmDialog>
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{`Delete ${titled(count)}?`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently deletes the{" "}
+              {plural(count, ...NOUN).replace(/^(\d+) /, "$1 selected ")}.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => {
+                const gone = new Set(selected.map((row) => row.original.id))
+                table.resetRowSelection()
+                setData((rows) => rows.filter((row) => !gone.has(row.id)))
+                toast(`${plural(gone.size, ...NOUN)} deleted.`)
+              }}
+            >
+              {`Delete ${titled(count)}`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <Toaster />
     </>
   )

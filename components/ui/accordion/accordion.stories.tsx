@@ -17,7 +17,7 @@ type Story = StoryObj<typeof Accordion>
 
 export const Default: Story = {
   render: () => (
-    <Accordion type="single" collapsible className="w-full max-w-md">
+    <Accordion type="single" collapsible className="w-[min(28rem,85vw)]">
       <AccordionItem value="item-1">
         <AccordionTrigger>What is Aperia?</AccordionTrigger>
         <AccordionContent>
@@ -44,7 +44,7 @@ export const Default: Story = {
 
 export const MultipleOpen: Story = {
   render: () => (
-    <Accordion type="multiple" className="w-full max-w-md">
+    <Accordion type="multiple" className="w-[min(28rem,85vw)]">
       <AccordionItem value="item-1">
         <AccordionTrigger>Section One</AccordionTrigger>
         <AccordionContent>Content for section one.</AccordionContent>
@@ -63,7 +63,7 @@ export const MultipleOpen: Story = {
 
 export const DefaultOpen: Story = {
   render: () => (
-    <Accordion type="single" defaultValue="item-1" collapsible className="w-full max-w-md">
+    <Accordion type="single" defaultValue="item-1" collapsible className="w-[min(28rem,85vw)]">
       <AccordionItem value="item-1">
         <AccordionTrigger>Open by default</AccordionTrigger>
         <AccordionContent>

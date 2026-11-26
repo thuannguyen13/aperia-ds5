@@ -41,8 +41,8 @@ A list that changes while people type, such as a search or a picker, grows at on
 - The panels already move this way: `styles/base.css` sets `--panel-in`, `--panel-out`, `--rail-duration` and
   `--rail-ease` on `Dialog`, `AlertDialog`, `Sheet` and their overlays, with the closing curve beside them (Panel
   motion), and turns off scale and slide under `prefers-reduced-motion`. The dialog's scale is its `zoom-in-97` /
-  `zoom-out-97` classes. `AppSidebar` reads `--rail-duration` and `--rail-ease` on the header row that holds the
-  name and the toggle.
+  `zoom-out-97` classes. The sidebar's width, and the padding of `SidebarHeader`, `SidebarContent`, and `SidebarGroup`,
+  move on `--rail-duration` and `--rail-ease` as it collapses.
 - Lists that change while you type have no token yet: shrink after the height holds for about 300ms, and show "nothing
   found" after typing pauses for about 400ms. Render new results in a React transition and memoize rows, so a frame
   never blocks. Aim for 60fps at normal speed.

@@ -64,16 +64,14 @@ A disabled control looks disabled and shows its reason until the reason clears:
 6. A Delete that is blocked stays where it would be. That is a header button, a More actions menu item, or the Delete in
    a sheet. See [Confirmations and Delete](../patterns/confirmations-and-delete.md) and
    [Page Header](../patterns/page-header.md).
-7. A locked switch is disabled, with a lock icon after its word and its reason in a tooltip. See
-   [Switches in a Grid](../patterns/switches-in-a-grid.md).
+7. A locked switch is disabled, with its reason in a tooltip.
 8. A picker row or chip that cannot be picked or removed keeps its place and shows its reason in a tooltip. See
    [Pickers](../patterns/pickers.md).
 9. A field that waits on another pick is disabled. Its placeholder stays. Its note says what to do first, such as
    "Pick a prospect first." Once the pick is made, the field is enabled and its note goes away.
 10. A control with no reason to give renders as it is, with no tooltip. A read-only sheet shows no reason on its fields,
     because Close in place of the save button says that nothing in it changes. A switch whose value is still loading is
-    disabled with no reason. See [Forms in Sheets](../patterns/forms-in-sheets.md) and
-    [Switches in a Grid](../patterns/switches-in-a-grid.md).
+    disabled with no reason. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 
 An action that is left out leaves no gap. The actions around it close up and keep their order.
 
@@ -146,15 +144,15 @@ the place of the save button, so no one types a change that cannot be saved.
 - `ReasonTooltip` (`reason`) around anything that cannot be picked, removed or changed; with no reason it renders its
   content as it is.
 - An icon button shows its reason as the tooltip while disabled (the icon button recipe on
-  [Button](../components/button.md)). `SheetDelete` and `RecordActions` block Delete with
+  [Button](../components/button.md)). `RecordActions` blocks Delete with
   `IN_USE_DELETE`. These stay focusable through `aria-disabled` rather than `disabled`.
-- A field's line is `useFieldNote` (returns the note and the id for `aria-describedby`); `EntityPicker`, `PickField`,
-  `MoneyField`, `FileDrop`, `FilePicker` and `ImagePicker` take `reason` themselves.
-- `EntityPicker` items (`reason`, `kept`) carry their own reasons. A switch in a grid shows its reason with a lock, as
-  the flag switch recipe on [Switches in a Grid](../patterns/switches-in-a-grid.md) does.
+- A field's line is the `FieldDescription` under it, with its `id` in the field's `aria-describedby`. While the field is
+  disabled, the description holds the reason. `MoneyField`, `FileDrop` and `FilePicker` take `reason` themselves.
+- A picker's row or chip carries its own reason in a `ReasonTooltip` (see [Pickers](../patterns/pickers.md)). A switch in
+  a grid is a `Switch` inside a `ReasonTooltip`.
 - `IN_USE_DELETE` is exported; write the changed and removed phrases as they are above.
 - Leave out what a role can never do: `RecordActions` without `onEdit` or `onDelete`, a `false` entry in its `actions`,
-  `EntityPicker` without `add`, and `EmptyState` without `action`. An option row spreads nothing instead of
+  a picker without its Add row, and an empty state without its action. An option row spreads nothing instead of
   `opensOnClick` when the sheet would hold nothing for the viewer.
 - Block what cannot happen now: `RecordActions`' `deleteBlocked`, or `blocked` (the reason) on an action.
   `BlockedMenuItem` (`reason`) is a blocked item in any `DropdownMenu`; it stays focusable through `aria-disabled` and

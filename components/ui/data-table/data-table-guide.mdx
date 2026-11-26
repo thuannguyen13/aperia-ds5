@@ -7,7 +7,7 @@ import * as DataTableStories from "./data-table.stories"
 
 Use `DataTable` first. Build your own only when a screen needs one of these:
 
-- A different layout: no Columns menu, no pagination, or the table inside a card.
+- A different layout: no pagination, or the table inside a card.
 - Actions on the selected rows, such as export or bulk edit.
 - State the app owns: server-side paging, sorting or filtering, or selection that other parts of the page read.
 
@@ -97,14 +97,14 @@ toolbar's filters apply. The [TanStack Table docs](https://tanstack.com/table/la
 |---|---|
 | `DataTable` | The ready table: the toolbar, the table, and the count and pages |
 | `useDataTable` | No UI. Returns a table with search, filter, sort, visibility, selection and paging state |
-| `DataTableToolbar` | The list's toolbar (`ListToolbar`): search, filters, the Columns menu in its slot, Sort, and `actions` |
+| `DataTableToolbar` | The list's toolbar (`ListToolbar`): search, filters, Sort, and `actions`, with the Columns menu in its slot when `columnsMenu` is set |
 | `DataTableContent` | The table: the heading row, the rows, and No Results with Clear Filters when nothing matches |
-| `DataTableViewOptions` | The Columns menu that shows and hides columns; `DataTableToolbar` puts it in its slot |
+| `DataTableViewOptions` | The Columns menu, off by default. It shows and hides columns and nothing more: a saved view or a column order is the app's own to build |
 | `DataTablePagination` | The count and the pages (`ListPager`) |
 | `dataTableFeatures` | The TanStack feature set the parts expect, for `useTable` |
 | `dataTableDefaultColumn` | The column filter the toolbar's filters need, for `useTable` |
 | `DataTableFilter` | Deprecated. Use `DataTableToolbar`'s `search` |
-| `DataTableColumnHeader` | Deprecated. Headings do not sort; write `header: "Merchant"` |
+| `DataTableColumnHeader` | Deprecated. Write `header: "Merchant"`, and pass `headingSort` to `DataTable`, or `sort` to `DataTableContent`, to let headings sort |
 
 Everything else from `@tanstack/react-table` is re-exported from `aperia-ds5/data-table`, so one import line covers a
 table.

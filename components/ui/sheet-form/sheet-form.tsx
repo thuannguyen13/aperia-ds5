@@ -1,8 +1,17 @@
 "use client"
 
 import { createContext, useContext, useEffect, useRef, useState } from "react"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "../alert-dialog/alert-dialog"
 import { Button } from "../button/button"
-import { ConfirmDialog } from "../confirm-dialog/confirm-dialog"
 import { FieldError } from "../field/field"
 import {
   Sheet,
@@ -51,8 +60,8 @@ export function FormSheet({
   /** Widens it for a long form: `data-[side=right]:sm:max-w-2xl`. 576px by default. */
   className?: string
   /**
-   * Where focus goes as the sheet closes, Radix's hook: call `event.preventDefault()` and focus something else, as a
-   * picker's Add sheet gives focus back to the picker it opened from.
+   * Where focus goes as the sheet closes, Radix's hook: call `event.preventDefault()` and focus something else, such as
+   * the field a sheet was opened from.
    */
   onCloseAutoFocus?: (event: Event) => void
   children: React.ReactNode
@@ -84,16 +93,25 @@ export function FormSheet({
           {children}
         </SheetContent>
       </Sheet>
-      <ConfirmDialog
-        open={asking}
-        onOpenChange={setAsking}
-        title="Discard Changes?"
-        action="Discard Changes"
-        cancel="Continue Editing"
-        onConfirm={() => onOpenChange(false)}
-      >
-        What you entered in this form is lost.
-      </ConfirmDialog>
+      <AlertDialog open={asking} onOpenChange={setAsking}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Discard Changes?</AlertDialogTitle>
+            <AlertDialogDescription>
+              What you entered in this form is lost.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Continue Editing</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => onOpenChange(false)}
+            >
+              Discard Changes
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </GuardContext>
   )
 }
@@ -110,8 +128,8 @@ export function FormSheet({
  * `readOnly` shows a record to someone who may not change it, such as one who may only delete it: the fields stay
  * disabled and the footer holds Close and `start` alone.
  *
- * Closing gives focus back to what opened the sheet. A form opened from somewhere that returns focus itself, such as a
- * picker's Add sheet, sits inside `OpenerReturnsFocus` and leaves it to that.
+ * Closing gives focus back to what opened the sheet. A form opened from somewhere that returns focus itself sits inside
+ * `OpenerReturnsFocus` and leaves it to that.
  */
 export function SheetForm({
   form,
@@ -135,7 +153,10 @@ export function SheetForm({
    */
   ready?: boolean
   readOnly?: boolean
-  /** Set apart at the footer's start, such as the record's `SheetDelete`, as a record's sheet keeps it off its row. */
+  /**
+   * Set apart at the footer's start, such as the record's Delete, as a record's sheet keeps it off its row. Its
+   * buttons are disabled while the save runs. Close the sheet yourself once a delete went through.
+   */
   start?: React.ReactNode
   /** Between Cancel and the save, a step taken before saving, such as an email's Preview. */
   beside?: React.ReactNode
@@ -180,6 +201,9 @@ export function SheetForm({
       noValidate
       className="flex min-h-0 flex-1 flex-col"
       onSubmit={(event) => {
+        // A submit that did not start on this form is not this form's. React bubbles a submit through portals, so a
+        // form in a popover in this sheet, or the form of a sheet opened over this one, reaches here too.
+        if (event.target !== event.currentTarget) return
         event.preventDefault()
         if (!readOnly) onSubmit()
       }}
@@ -207,7 +231,15 @@ export function SheetForm({
           !form.refusal && "border-t"
         )}
       >
-        {start && <div className="mr-auto max-sm:basis-full">{start}</div>}
+        {/* Disabled while the save runs, so a Delete there cannot start under it. */}
+        {start && (
+          <fieldset
+            disabled={pending}
+            className="mr-auto min-w-0 max-sm:basis-full"
+          >
+            {start}
+          </fieldset>
+        )}
         <SheetClose asChild>
           {/* Read-only, focus starts on Close rather than the first button in the footer, a red Delete. */}
           <Button

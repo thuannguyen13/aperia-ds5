@@ -38,14 +38,16 @@ A card, a list, or a page has no records yet, its content did not load, or the p
 
 ### No matches
 
-A search or a set of filters matches nothing. The list shows an empty state with a search icon:
+A search or a set of filters matches nothing. The list shows an empty state with a search icon and the title "No
+Results". The line says what to change, and it depends on what narrowed the list:
 
-| Part | Content |
-|---|---|
-| Title | "No Results" |
-| Line and action | "No matching results." and Clear Filters, only where there are filters to clear. A search with no filters shows the title alone. |
+| What narrowed the list | Line | Action |
+|---|---|---|
+| A search | "Adjust your search criteria." | None |
+| Filters | "Adjust your filter criteria." | Clear Filters |
+| A search and filters | "Adjust your search or filters." | Clear Filters |
 
-The app-wide search dialog shows the same title. See [Global Search](../patterns/global-search.md) for when it shows.
+The app-wide search dialog shows the same title and the line for a search. See [Global Search](../patterns/global-search.md) for when it shows.
 
 ## How it looks and behaves
 
@@ -89,7 +91,8 @@ A list with no records at all shows an empty state in place of the toolbar and t
 
 A search or a set of filters that matches nothing keeps the list toolbar, so people can change the search or the filters. The list shows "No Results" in place of the table, and the footer with the count and the pages is gone.
 
-- **Do:** Show "No Results" under the toolbar, with Clear Filters when filters are on.
+- **Do:** Show "No Results" under the toolbar, with "Adjust your filter criteria." and Clear Filters when filters are
+  on.
 - **Don't:** Show the empty state of a list with no records, such as "No Prospects", for a search that matches nothing.
 
 ### 6. Say only what helps
@@ -122,19 +125,28 @@ A missing value shows as a muted em dash. An optional field that the user left e
 
 ## In code
 
-- `EmptyState` from `aperia-ds5` for an empty card, list, or page: `icon`, `title`, `description`, `action`,
-  `actionClassName` for buttons side by side, and `className` to place it (a page's own `surface flex-1`, nothing
-  inside a card, `p-4` in a picker). It is built from `Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`,
-  `EmptyDescription`, and `EmptyContent` in `aperia-ds5`.
-- `icon` takes the icon (`icon={InboxIcon}`) or an element (`icon={<InboxIcon />}`). A server component passes the
-  element, because aperia-ds5's components are client components and only an element can reach them from the server.
-- An empty list renders `EmptyState` in place of both `ListToolbar` and the table, with the list's adding actions as
-  its `action` and `actionClassName="flex-row flex-wrap justify-center"`.
-- `NoResults` from `aperia-ds5` when nothing matches. `onClear` adds "No matching results." and Clear Filters.
+- Build an empty card, list, or page from `Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, and
+  `EmptyContent` in `aperia-ds5`. The class on `Empty` places it: a page's own `surface flex-1`, nothing inside a card,
+  `p-4` in a picker. A class on `EmptyContent` puts buttons side by side.
+- An empty list renders the empty state in place of both `ListToolbar` and the table, with the list's adding actions in
+  `EmptyContent` with `className="flex-row flex-wrap justify-center"`.
+- `NoResults` from `aperia-ds5` when nothing matches. `by` (`"search"`, `"filters"`, or `"both"`) picks the line, and
+  `onClear` adds Clear Filters where there are filters to clear.
 - Build the empty value and the "No [field]" text in the app as muted spans. Use them in tables, detail rows, and
   headers alike.
 
 ```tsx
+{/* An empty card: the icon, the title, no line, and the action that fills it. */}
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
+    <EmptyTitle>No Tasks</EmptyTitle>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button variant="outline"><PlusIcon />Add Task</Button>
+  </EmptyContent>
+</Empty>
+
 {/* A missing value: an em dash with no spaces around it. Different from 0. */}
 <span className="text-muted-foreground">—</span>
 

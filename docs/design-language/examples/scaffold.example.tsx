@@ -11,7 +11,7 @@ import { Badge, Button, ToggleGroup, ToggleGroupItem } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Screen } from "./before-after"
 
-// The Scaffold page's diagram: the screen's regions (sidebar, top bar, page column, and sheet), drawn small from the shell's
+// The Scaffold page's diagram: the screen's regions (sidebar, pane header, page column, and sheet), drawn small from the shell's
 // own tokens (the sidebar navy, the page background, the border, the overlay, the panel shadow), on a desktop and on
 // a phone. The frames are inert: a picture of a screen, not one to use.
 
@@ -81,8 +81,8 @@ function Rail({ className }: { className?: string }) {
   )
 }
 
-/** The top bar: the breadcrumb, and on a phone the button that opens the sidebar. */
-function TopBar({ phone = false }: { phone?: boolean }) {
+/** The pane header: the breadcrumb, and on a phone the button that opens the sidebar. */
+function PaneHeader({ phone = false }: { phone?: boolean }) {
   return (
     // pr-16 keeps the crumbs clear of the region's label at the bar's end.
     <div className="relative flex h-9 shrink-0 items-center gap-1.5 border-b pr-16 pl-3 text-xs font-medium">
@@ -205,8 +205,8 @@ function Desktop({ layer }: { layer: Layer }) {
       <Rail className="w-36 shrink-0" />
       <Tag className="bottom-12 left-2">Sidebar</Tag>
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <TopBar />
-        <Tag className="top-1.5 right-2">Top bar</Tag>
+        <PaneHeader />
+        <Tag className="top-1.5 right-2">Pane header</Tag>
         <PageColumn />
         <Tag className="right-2 bottom-2">Page column</Tag>
       </div>
@@ -230,8 +230,8 @@ function Desktop({ layer }: { layer: Layer }) {
 function Phone({ layer }: { layer: Layer }) {
   return (
     <div className="relative mx-auto flex h-80 w-44 flex-col overflow-hidden rounded-xl bg-background ring-[0.5px] ring-border">
-      <TopBar phone />
-      <Tag className="top-1.5 right-1.5">Top bar</Tag>
+      <PaneHeader phone />
+      <Tag className="top-1.5 right-1.5">Pane header</Tag>
       <PageColumn phone />
       <Tag className="right-1.5 bottom-2">Page column</Tag>
       {layer === "sheet" && (

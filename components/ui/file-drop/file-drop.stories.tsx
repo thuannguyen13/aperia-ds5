@@ -11,8 +11,7 @@ const meta: Meta<typeof FileDrop> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Where a file is picked: dropped on the zone, or chosen by clicking it or pressing Space on it. The one look of picking a file in every app; what happens to the file stays with the caller (`onFiles`). What it accepts goes under it as `hint`; disabled with a `reason`, the reason shows there instead. For files that upload and list on a form, use `FilePicker`, which is built on it.",
+        component: "A zone where people drop files or click to choose them.",
       },
     },
   },

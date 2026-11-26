@@ -22,8 +22,9 @@ for an icon's size.
 
 ### Fixed heights
 
-The top bar and the sidebar's header are `h-14` high. A card's header is the same height, so the headers line up
-across the screen. A sheet's header has the same minimum height, `min-h-14`, and grows taller with a description.
+The sidebar's header, the top bar, and the pane header are each `h-10` high. Each is a row `h-8` high with `py-1` above
+and below it, so the sidebar lines up with the top bar and the breadcrumb in every setup. A card's header is `h-14` high. A sheet's header has
+the same minimum height, `min-h-14`, and grows taller with a description.
 
 A page header can show a `size-12` picture beside its title, such as a record's avatar.
 
@@ -75,4 +76,4 @@ Controls on one row share one height, so their edges and text line up across the
 - An icon button (the recipe on [Button](../components/button.md)) takes the `icon` size beside a field and `icon-sm` on a
   row or in a card header.
 - `AppContent` is the page column (`max-w-360`, with `p-5`); render `<FullWidth />` in a page that needs the whole width.
-  `AppHeader`'s bar is `h-14`.
+  `AppHeader`'s bar is a `min-h-8` row with `py-1`.

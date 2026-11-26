@@ -15,11 +15,12 @@ export const pickersAnatomy = (
     height={290}
     targets={{
       1: {
-        selector: "[data-slot=entity-picker-anchor] [data-slot=input-group]",
+        selector: "[data-slot=field] [data-slot=input-group]",
         side: "right",
       },
       2: {
-        selector: "[data-slot=entity-picker-anchor] [data-slot=avatar]",
+        selector:
+          "[data-slot=field] [data-slot=input-group] [data-slot=avatar]",
         side: "left",
       },
       3: { selector: LIST, side: "bottom" },

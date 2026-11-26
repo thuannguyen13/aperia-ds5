@@ -11,7 +11,7 @@ const meta: Meta<typeof ListSkeleton> = {
     docs: {
       description: {
         component:
-          "A list page while it loads, in the page's own shape so nothing moves when it lands: the title and its buttons, any stat tiles, the toolbar (search, filters, count and Sort), then the table's header and rows at their real heights, or a board's columns. Render it inside `AppContent`, as the page would be (in Next.js, the route's `loading.tsx`), and pass the page's own sizes: its title's width, its filters, its columns' shares, its row height, and `fullWidth` when the page renders `<FullWidth />`. A screen reader hears \"Loading\".",
+          "A placeholder in the shape of a list page while the page loads.",
       },
     },
   },

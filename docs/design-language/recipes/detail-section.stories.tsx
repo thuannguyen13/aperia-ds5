@@ -15,7 +15,7 @@ const meta: Meta<typeof DetailSection> = {
     docs: {
       description: {
         component:
-          "A record's facts. `DetailSection` is a block of `DetailRow`s, label and value in two columns with the values on one line so they read down, in a detail card or sheet; its heading is optional inside a tab, which names it. `Fact` is a small label over its value, for a row of facts in a `<dl>`, such as a header's properties. A missing value is `EmptyValue` (—); an empty optional field is `NoneText` (\"No priority\").",
+          "A block of labeled facts about a record, with each label beside its value.",
       },
     },
   },

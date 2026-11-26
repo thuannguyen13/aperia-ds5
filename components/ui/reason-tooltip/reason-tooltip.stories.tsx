@@ -19,7 +19,7 @@ const meta: Meta<typeof ReasonTooltip> = {
     docs: {
       description: {
         component:
-          "Says, on hover, why something can't be picked, removed or changed. Wrap the disabled thing: a disabled control or row turns pointer events off, so the tooltip's own span takes them back. With no `reason` it renders its content as it is, so a caller can pass the reason only while it applies. Prefer it to a disabled control with no explanation; an icon-only button uses `IconButton`'s `reason` instead.",
+          "A tooltip that says why something cannot be picked, removed, or changed.",
       },
     },
   },

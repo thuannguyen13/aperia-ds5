@@ -7,6 +7,7 @@ import {
   Field,
   FieldLabel,
   Input,
+  Label,
   PageHeader,
   ReasonTooltip,
   Select,
@@ -16,6 +17,7 @@ import {
   SelectValue,
   SortableList,
   SortableRow,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -29,7 +31,7 @@ import {
   moveItem,
   opensOnClick,
 } from "aperia-ds5"
-import { FlagSwitch, TableGroupRow, TitledCard } from "../recipes"
+import { TableGroupRow, TitledCard } from "../recipes"
 import { cn } from "@/lib/utils"
 import { BeforeAfter, Screen } from "./before-after"
 
@@ -282,12 +284,22 @@ function RolesCard() {
                           )}
                         >
                           {row.kind === "switch" ? (
-                            <FlagSwitch
-                              on={value === true}
-                              label={label}
-                              reason={reason}
-                              onChange={(on) => change(role.id, row.id, on)}
-                            />
+                            <ReasonTooltip reason={reason}>
+                              <Label>
+                                <Switch
+                                  size="sm"
+                                  checked={value === true}
+                                  aria-label={
+                                    reason ? `${label}. ${reason}` : label
+                                  }
+                                  disabled={Boolean(reason)}
+                                  onCheckedChange={(on) =>
+                                    change(role.id, row.id, on)
+                                  }
+                                />
+                                {value === true ? "Yes" : "No"}
+                              </Label>
+                            </ReasonTooltip>
                           ) : (
                             <ReasonTooltip reason={reason}>
                               <Select

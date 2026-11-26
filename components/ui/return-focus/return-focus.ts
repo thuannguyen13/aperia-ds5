@@ -9,6 +9,8 @@ import { createContext, useContext, useEffect } from "react"
 // A menu's or list's items go when it closes; the button that opened it is the one to return to.
 const POPUP = '[role="menu"], [role="listbox"]'
 const DIALOG = '[role="dialog"], [role="alertdialog"]'
+// A search field that goes with its popup as a key picks from it: the search in a Combobox's popup and a Command's.
+const CLOSES_ON_PICK = '[data-slot="combobox-content"], [data-slot="command"]'
 const FOCUSABLE =
   'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
@@ -25,6 +27,19 @@ if (typeof document !== "undefined" && !listening) {
     (event) => {
       if (!(event.target instanceof Element) || event.target.closest(POPUP))
         return
+      opener = event.target.closest<HTMLElement>(FOCUSABLE)
+    },
+    true
+  )
+  // Aperia: Enter and Space are presses too, such as Enter on a picker's Add row, which keeps focus in the picker's
+  // field. Focus that came back to that field from a closed confirm was not counted, as focus moving into a dialog.
+  // A key in a popup's own search is not: the search goes as the popup closes, and what opened the popup stays the one.
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return
+      if (!(event.target instanceof HTMLElement)) return
+      if (event.target.closest(`${POPUP}, ${CLOSES_ON_PICK}`)) return
       opener = event.target.closest<HTMLElement>(FOCUSABLE)
     },
     true
@@ -51,6 +66,19 @@ if (typeof document !== "undefined" && !listening) {
 /** What the user last pressed or focused outside a menu, read as a dialog opens: the element it returns focus to. */
 export const lastOpener = () => opener
 
+/**
+ * What a confirm returns focus to. Usually what was last pressed, such as a row's icon or a sheet's Delete. A confirm
+ * a key opened inside a sheet, such as Escape asking before discarding changes, was pressed from nowhere: the last
+ * press is the page's button behind the sheet, so it returns to the field the user was typing in.
+ */
+export function openedFrom() {
+  const pressed = lastOpener()
+  if (pressed?.closest(DIALOG)) return pressed
+  const active = document.activeElement
+  if (active instanceof HTMLElement && active.closest(DIALOG)) return active
+  return pressed
+}
+
 /** Focuses `element` as a dialog closes, if it is still on the page; true when it did. */
 export function returnFocus(element: HTMLElement | null) {
   if (!element?.isConnected) return false
@@ -59,8 +87,8 @@ export function returnFocus(element: HTMLElement | null) {
 }
 
 /**
- * True around a form whose opener gives focus back itself, such as a picker's Add sheet, which returns focus to the
- * picker rather than to the page behind both forms. Render `<OpenerReturnsFocus value>` around the form it opens.
+ * True around a form whose opener gives focus back itself, such as a sheet that returns focus to the field it opened
+ * from rather than to the page behind it. Render `<OpenerReturnsFocus value>` around the form it opens.
  */
 export const OpenerReturnsFocus = createContext(false)
 

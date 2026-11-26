@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { TrendingUpIcon } from "lucide-react"
 import {
-  DayRangeFields,
-  EmptyState,
+  DatePicker,
   PageHeader,
   Select,
   SelectContent,
@@ -27,7 +26,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 import { dayRangeLabel, isDay, money, percent } from "@/lib/format"
-import { StatTile, TitledCard } from "../recipes"
+import { EmptyMessage, StatTile, TitledCard } from "../recipes"
 import { BeforeAfter, Screen } from "./before-after"
 
 // Sales Portal's dashboard as an example: one date range sets the span, the subtitle states it, and every tile and
@@ -114,7 +113,7 @@ function ChartCard({
         {months.length > 0 ? (
           children
         ) : (
-          <EmptyState icon={TrendingUpIcon} title="No Opportunities" />
+          <EmptyMessage icon={TrendingUpIcon} title="No Opportunities" />
         )}
       </div>
     </TitledCard>
@@ -162,11 +161,11 @@ export function DashboardPage() {
           </SelectContent>
         </Select>
         {range === "custom" && (
-          <DayRangeFields
-            label="Custom range"
-            from={from}
-            to={to}
-            onChange={(nextFrom, nextTo) => {
+          <DatePicker
+            mode="range"
+            aria-label="Custom range"
+            value={{ from, to }}
+            onChange={({ from: nextFrom, to: nextTo }) => {
               setFrom(nextFrom)
               setTo(nextTo)
               if (isDay(nextFrom) && isDay(nextTo))

@@ -4,7 +4,7 @@ import { TitledCard } from "./titled-card"
 import { Button } from "@/components/ui/button/button"
 import { CardContent } from "@/components/ui/card/card"
 import { DetailRow, DetailSection } from "./detail-section"
-import { EmptyState } from "@/components/ui/empty-state/empty-state"
+import { EmptyMessage } from "./empty-message"
 import { EmptyValue } from "./empty-value"
 import {
   Table,
@@ -26,7 +26,7 @@ const meta: Meta<typeof TitledCard> = {
     docs: {
       description: {
         component:
-          'Heads every card: a title, an optional figure such as a count, an action at the right and a description under it, on one 2rem row so cards side by side line up. The header is 56px and owns its space: a table follows it straight to the card\'s edges (first cells `pl-4`, last `pr-4`), and padded content brings its own padding (`<CardContent className="pb-4">`). `collapsible` turns the title and a chevron into one disclosure button; never Show or Hide text buttons.',
+          "A card headed by a title, with an optional figure, an action, and a description.",
       },
     },
   },
@@ -189,7 +189,7 @@ export const Empty: Story = {
   args: { title: "Tasks" },
   render: (args) => (
     <TitledCard {...args}>
-      <EmptyState
+      <EmptyMessage
         icon={InboxIcon}
         title="No Tasks"
         description="No tasks assigned to you."

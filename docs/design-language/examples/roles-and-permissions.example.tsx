@@ -7,7 +7,15 @@ import {
   BlockedMenuItem,
   Button,
   Checkbox,
-  ConfirmDialog,
+  Label,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -23,6 +31,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -31,7 +40,7 @@ import {
   TableRow,
   Toaster,
 } from "aperia-ds5"
-import { FlagSwitch, TableGroupRow, TitledCard } from "../recipes"
+import { TableGroupRow, TitledCard } from "../recipes"
 import { cn } from "@/lib/utils"
 import { BeforeAfter, Screen } from "./before-after"
 
@@ -239,18 +248,32 @@ export function RolesExample() {
           </Table>
         </TitledCard>
       </div>
-      <ConfirmDialog
+      <AlertDialog
         open={deleting !== null}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Delete Role?"
-        action="Delete Role"
-        onConfirm={() => {
-          setRoles((was) => was.filter((role) => role.id !== deleting?.id))
-          setDeleting(null)
-        }}
       >
-        This permanently deletes {deleting?.name}.
-      </ConfirmDialog>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Role?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently deletes {deleting?.name}.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() =>
+                setRoles((was) =>
+                  was.filter((role) => role.id !== deleting?.id)
+                )
+              }
+            >
+              Delete Role
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <Toaster />
     </Screen>
   )
@@ -275,12 +298,18 @@ export function RolesExample() {
                   )}
                 >
                   {row.kind === "switch" ? (
-                    <FlagSwitch
-                      on={value === true}
-                      label={label}
-                      reason={reason}
-                      onChange={(on) => change(role, row, on)}
-                    />
+                    <ReasonTooltip reason={reason}>
+                      <Label>
+                        <Switch
+                          size="sm"
+                          checked={value === true}
+                          aria-label={reason ? `${label}. ${reason}` : label}
+                          disabled={Boolean(reason)}
+                          onCheckedChange={(on) => change(role, row, on)}
+                        />
+                        {value === true ? "Yes" : "No"}
+                      </Label>
+                    </ReasonTooltip>
                   ) : (
                     <LevelPicker
                       value={value as Level}
@@ -366,11 +395,15 @@ function NotificationGroup({
                 key={channel}
                 className={i === CHANNELS.length - 1 ? "pr-4" : undefined}
               >
-                <FlagSwitch
-                  on={value[key] ?? false}
-                  label={`${event.feature}: ${event.label}, ${channel}`}
-                  onChange={(on) => onChange(key, on, event)}
-                />
+                <Label>
+                  <Switch
+                    size="sm"
+                    checked={value[key] ?? false}
+                    aria-label={`${event.feature}: ${event.label}, ${channel}`}
+                    onCheckedChange={(on) => onChange(key, on, event)}
+                  />
+                  {value[key] ? "Yes" : "No"}
+                </Label>
               </TableCell>
             )
           })}
@@ -507,18 +540,25 @@ export function RolesBeforeAfter() {
                 <TableRow className="hover:bg-transparent">
                   <TableCell className="pl-4">Task due today</TableCell>
                   <TableCell>
-                    <FlagSwitch
-                      on={on}
-                      label="Tasks: Task due today, In App"
-                      onChange={setOn}
-                    />
+                    <Label>
+                      <Switch
+                        size="sm"
+                        checked={on}
+                        aria-label="Tasks: Task due today, In App"
+                        onCheckedChange={setOn}
+                      />
+                      {on ? "Yes" : "No"}
+                    </Label>
                   </TableCell>
                   <TableCell className="pr-4">
-                    <FlagSwitch
-                      on={false}
-                      label="Tasks: Task due today, Email"
-                      onChange={() => {}}
-                    />
+                    <Label>
+                      <Switch
+                        size="sm"
+                        checked={false}
+                        aria-label="Tasks: Task due today, Email"
+                      />
+                      No
+                    </Label>
                   </TableCell>
                 </TableRow>
               </TableBody>

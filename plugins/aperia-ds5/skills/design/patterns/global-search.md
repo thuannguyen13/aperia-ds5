@@ -46,8 +46,8 @@ On a phone, global search fills the screen and hides the key hint. See
 
 ### 1. Open global search from one place
 
-Global search is one dialog that the Search entry in the sidebar and ⌘K both open, from any page, so people never leave
-what they are doing. See [App Shell](app-shell.md) for the Search entry.
+Global search is one dialog that Search in the shell and ⌘K both open, from any page, so people never leave what they
+are doing. Search sits in the sidebar, or in the top bar when the app has one. See [App Shell](../foundations/app-shell.md) for both.
 
 - **Don't:** Give global search a page of its own, or a second dialog for the same search.
 
@@ -67,8 +67,8 @@ While new results load, the last results stay on screen at reduced opacity, so t
 
 ## In code
 
-- `AppSidebarSearch` (`onOpen`, `label`) in `AppSidebar`'s `search` opens the app's dialog on a click and on ⌘K
-  (Ctrl K off a Mac).
+- `AppSidebarSearch` (`onOpen`, `label`), first in the sidebar's menu in a `SidebarMenuItem`, opens the app's dialog on a click and on ⌘K
+  (Ctrl K off a Mac). `AppTopBarSearch` does the same from the top bar. Use one or the other.
 - Build the dialog from `CommandDialog` (`className="sm:max-w-xl"`) and `Command` with `shouldFilter={false}`, since the server already matched:
   one `CommandGroup` per kind, each `CommandItem` with the app's `Avatar` adapter, the name with the match
   `font-semibold`, and a muted detail line. Use `NoResults` for nothing found. Do not filter the server's results again

@@ -32,6 +32,15 @@ Items with no value count as lowest. They come first when ascending and last whe
 Names sort as people read them. Capitals and accents do not split them, and "Queue 10" follows "Queue 9". Rows that tie
 keep their order.
 
+A table can also sort from its column headings. This is off by default. It is for a table that people re-sort while
+they work, such as a grid of amounts and dates on a desktop.
+
+- A heading that sorts shows an arrow after its text. A heading that does not sort stays plain.
+- Pressing a heading sorts by that column, in the column's own direction. Pressing it again flips the direction.
+- A heading and the Sort control set one order. Pressing a heading changes the column that the Sort button names, and
+  a choice in the Sort panel moves the arrow to that column's heading.
+- Default order is chosen in the Sort panel only.
+
 On a phone, Sort is an icon button at the end of the search's line. It shows a dot while the list is sorted, and it
 opens the same panel. See [Screen Sizes](../foundations/screen-sizes.md) for every part on a phone.
 
@@ -40,9 +49,12 @@ opens the same panel. See [Screen Sizes](../foundations/screen-sizes.md) for eve
 ### 1. Use one Sort per list
 
 A list has one Sort control, at the right end of its toolbar. Every list uses the shared control, so people find Sort
-in one place and every list sorts the same way.
+in one place and every list sorts the same way. A table that also sorts from its headings keeps the Sort control,
+because a phone, a board, and a list in a card have no headings to press.
 
-- **Don't:** Make column headings sort when clicked, or build the app its own sort dropdown.
+- **Do:** Turn heading sort on for a wide grid that people re-sort often, and keep the Sort control beside it.
+- **Don't:** Sort from the headings alone, build the app its own sort dropdown, or let a heading and the Sort button
+  show different orders.
 
 ### 2. Name the sort on its button
 
@@ -70,4 +82,7 @@ names start A to Z, so people rarely flip the direction.
   size="sm" … />` then `<Button variant="outline" size="sm">…</Button>` in `CardAction`).
 - Sort with `sortRows(rows, fields, value)` from `aperia-ds5/list`, the same fields on the server. A `SortField` adds
   `read`, a row's value; null, undefined or "" sorts lowest. `UNSORTED` is the default order.
-- Do not make `TableHead`s sortable.
+- To let headings sort too, pass `headingSort` to `DataTable` from `aperia-ds5/data-table`, or `sort` to
+  `DataTableContent` in a table built from the parts. Each heading that a sort field names becomes a button, and the
+  table's one sort drives the headings and `SortControl` together. A column of numbers takes
+  `meta: { align: "right" }`, so its heading stays over its numbers. Do not build a sortable `TableHead` by hand.

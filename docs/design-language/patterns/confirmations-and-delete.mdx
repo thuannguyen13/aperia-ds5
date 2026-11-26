@@ -1,8 +1,7 @@
 import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks"
 import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.stories"
 import source from "../../../plugins/aperia-ds5/skills/design/patterns/confirmations-and-delete.md?raw"
-import * as ConfirmStories from "../../../components/ui/confirm-dialog/confirm-dialog.stories"
-import * as SheetDeleteStories from "../../../components/ui/sheet-delete/sheet-delete.stories"
+import * as ConfirmStories from "../examples/confirmations.stories"
 import { Captioned, DoDont } from "../blocks"
 import * as Panels from "../examples/dialog.stories"
 import { SkillDoc } from "../skill-doc"
@@ -15,11 +14,11 @@ export const frame = "block min-h-0 overflow-hidden p-0"
 
 <SkillDoc
   source={source}
-  code={<PatternCode components={[{ name: "ConfirmDialog", stories: ConfirmStories }, { name: "SheetDelete", stories: SheetDeleteStories }]} />}
+  code={<PatternCode components={[{ name: "Confirmation", stories: ConfirmStories }]} />}
   after={{
     "What is available": (
       <Captioned caption="A non-destructive confirmation. Apply Template adds tasks, so its action is primary.">
-        <Canvas of={ConfirmStories.Positive} sourceState="none" />
+        <Canvas of={ConfirmStories.NonDestructive} sourceState="none" />
       </Captioned>
     ),
     Anatomy: confirmationsAndDeleteAnatomy,

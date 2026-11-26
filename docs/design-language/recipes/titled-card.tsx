@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
  * row so every card's first line lines up, and an optional description under it.
  *
  * Each part owns its space; the card adds no gap or vertical padding. The header is 56px (12px above and below its 2rem
- * row, the height of the top bar and a sheet header), a table follows it straight to the card's edges, and padded
+ * row, the height of the pane header and a sheet header), a table follows it straight to the card's edges, and padded
  * content brings its own padding (`<CardContent className="pb-4">`). So hiding a part, such as a collapsed card's
  * content, takes exactly that part's space with it, and nothing has to add space back.
  *

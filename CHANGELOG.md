@@ -1,5 +1,303 @@
 # Changelog
 
+## 0.4.0 (not released yet)
+
+### Breaking: components removed
+
+The library keeps fewer components. Where shadcn already covers a need, apps use shadcn's component or composition
+instead of one of ours.
+
+| Removed | Use instead |
+| --- | --- |
+| `EmptyState` | `Empty` with `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription` and `EmptyContent` |
+| `ImagePicker`, `ImagePreview`, `IMAGE_FORMATS`, `resizeImage`, `ImageFormat` | `FilePicker` with `max={1}` and `accept="image/*"` |
+| `ConfirmDialog` | `AlertDialog` with its parts |
+| `SheetDelete` | A destructive `Button` in `AlertDialogTrigger`, in `SheetForm`'s `start` |
+| `DayRangeFields` | `DatePicker` with `mode="range"` |
+| `useFieldNote`, `describedBy` | `FieldDescription`, with its `id` in the field's `aria-describedby` |
+| `EntityPicker`, `EntityItem`, `EntityGroup`, `EntityPicture` | `Combobox` (`ComboboxChips` for several records) |
+| `PickField`, `DraftField`, `SAVED` | `Field` with `Select` |
+| `AddOption`, `useAdded`, `useAdding`, `useRefusedDraft`, `PickerAdd`, `DraftAdd`, `Drafting`, `PickerRefusal` | An Add item at the end of the `Combobox` list that opens `SheetForm` |
+| `keepScroll`, `useEscapeClosesList` | Nothing: `Combobox` works in a Sheet or Dialog by itself |
+
+None of these were imported from `aperia-ds5` by Sales Portal or Titan, which each use their own local copies, so
+neither app breaks today. An app on `aperia-ds5` that used one changes as shown below.
+
+- **Removed `EmptyState`.** Build an empty state from the `Empty` parts. The Empty States page shows the composition.
+  `EmptyState`'s `icon` prop becomes an `EmptyMedia` with `variant="icon"`. `NoResults` is unchanged.
+
+  ```tsx
+  <Empty>
+    <EmptyHeader>
+      <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
+      <EmptyTitle>No Tasks</EmptyTitle>
+    </EmptyHeader>
+    <EmptyContent><Button>Add Task</Button></EmptyContent>
+  </Empty>
+  ```
+
+- **Removed `ImagePicker`, `ImagePreview`, `IMAGE_FORMATS`, `resizeImage` and `ImageFormat`.** An image is a file, so a
+  logo is a `FilePicker` limited to one file. A picked or saved image shows as a 40px thumbnail with its Remove button.
+  The wide preview with a placeholder icon, the fixed logo, cover and email sizes, and the data URL output are gone,
+  and `FilePicker` uploads the file as picked. Resizing to a fixed size is the app's own code: copy `resizeImage` from
+  0.3.0-rc.3 and call it inside `upload`.
+
+  ```tsx
+  <FilePicker id="logo" label="Logo" files={files} onChange={setFiles}
+    max={1} accept="image/*" hint="PNG, JPEG, WebP or SVG."
+    upload={async (file) => {
+      const logo = await resizeImage(file, IMAGE_FORMATS.logo) // the app's own copy
+      return save(logo) // StoredFile, or a refusal string
+    }}
+    href={(id) => `/files/${id}`} />
+  ```
+
+- **Removed `ConfirmDialog` and `SheetDelete`.** A confirmation is `AlertDialog` with its parts. A sheet's Delete is a
+  destructive `Button` in `AlertDialogTrigger`, in `SheetForm`'s `start`, inside `ReasonTooltip` when it is blocked
+  (Confirmations and Delete page). `AlertDialogAction` is primary by default, so a removal passes
+  `variant="destructive"`. The `pending` prop is gone. A blocked Delete is now a disabled button inside
+  `ReasonTooltip`, so the focus ring is on the wrapper and the cursor is not `not-allowed`.
+
+  ```tsx
+  <AlertDialog open={open} onOpenChange={setOpen}>
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+        <AlertDialogDescription>This permanently deletes Dana Whitfield.</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogAction variant="destructive" onClick={() => deleteContact(id)}>Delete Contact</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+  ```
+
+- **Removed `DayRangeFields`.** Use `DatePicker` with `mode="range"`, which has the same YYYY-MM-DD values and an empty
+  string for an open end. People now pick days in a calendar, with no typed date fields. An open start ("Until …") can
+  no longer be picked. For that, use an "is before" filter.
+
+  ```tsx
+  // before
+  <DayRangeFields label="Requested" from={from} to={to} onChange={(f, t) => set(f, t)} />
+  // after: a screen reader hears "Requested 11/01/2026–11/30/2026"
+  <DatePicker
+    mode="range"
+    aria-label="Requested"
+    value={{ from, to }}
+    onChange={({ from, to }) => set(from, to)}
+  />
+  ```
+
+- **Removed the exports `useFieldNote` and `describedBy`.** `FieldNote` is now internal to the library, like
+  `IconButton`. Write a disabled field's reason as its `FieldDescription`, with the description's `id` in the field's
+  `aria-describedby`.
+
+  ```tsx
+  const noteId = useId()
+  <SelectTrigger id="merchant" aria-describedby={noteId}>…</SelectTrigger>
+  <FieldDescription id={noteId}>
+    {disabled ? "Pick a prospect first." : "Only merchants boarded for this prospect."}
+  </FieldDescription>
+  ```
+
+- **Removed the picker family: `EntityPicker`, `PickField`, `DraftField`, `SAVED`, `AddOption` and the helpers
+  around them.** A record picker is shadcn's `Combobox`, and a short fixed list is a `Field` with a `Select`. The
+  Pickers page shows both, and how an Add row at the end of the list opens the record's form in a `SheetForm` and picks
+  the saved record. Lost with them: the note "Added. It cannot be picked here." (a saved record the list never shows
+  now leaves an id the field cannot display, with no note), the automatic "no Add inside Add" (an app passes no Add
+  row to pickers inside a form an Add row opened), `DraftField`'s "Added. Edit it on its own page." (an app builds a
+  drafted item from `Select` and `SheetForm`), and the "Nothing matches." line (a list with an Add row always has that
+  row). `useAdded` and `useAdding` are gone too: the form takes the typed name as a prop.
+
+  A record picker, in place of `EntityPicker`:
+
+  ```tsx
+  <Combobox items={prospects} value={picked} onValueChange={(p) => onChange(p?.id ?? null)}
+    itemToStringLabel={(p) => p.name} filter={(p, q) => matches(p.name, q.trim())}>
+    <ComboboxInput placeholder="Find a prospect" />
+    <ComboboxContent>
+      <ComboboxEmpty>Nothing matches.</ComboboxEmpty>
+      <ComboboxList>
+        {(p) => (
+          <ComboboxItem key={p.id} value={p}>
+            <Avatar className="size-6"><AvatarFallback>{initials(p.name)}</AvatarFallback></Avatar>
+            {p.name}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+  ```
+
+  A short fixed list, in place of `PickField`:
+
+  ```tsx
+  <Field>
+    <FieldLabel htmlFor="stage">Stage</FieldLabel>
+    <Select value={stage} onValueChange={setStage}>
+      <SelectTrigger id="stage"><SelectValue placeholder="Pick a stage" /></SelectTrigger>
+      <SelectContent>
+        <SelectItem value="open">Open</SelectItem>
+        <SelectItem value="won" disabled>Won</SelectItem>
+      </SelectContent>
+    </Select>
+  </Field>
+  ```
+
+  Adding a record from a picker, in place of `add` and `AddOption`: put an Add item at the end of `items`. Picking it
+  calls `details.cancel()` and opens the form in a `FormSheet` through `useSheet`. When the form saves, close the
+  sheet and pick the new id. The Pickers page's Code tab shows the whole field, about 43 lines beyond a plain picker.
+
+  ```tsx
+  const sheet = useSheet("")
+  <Combobox items={[...prospects, ADD]} value={picked}
+    onValueChange={(next, details) => next === ADD
+      ? (details.cancel(), sheet.show(typed)) : onChange(next?.id ?? null)}
+    filter={(row, q) => row === ADD || matches(row.name, q.trim())}>…</Combobox>
+  <FormSheet open={sheet.open} onOpenChange={sheet.onOpenChange} title="Add Prospect">
+    <ProspectForm key={sheet.key} name={sheet.record}
+      onSaved={(id) => { sheet.onOpenChange(false); onChange(id) }} />
+  </FormSheet>
+  ```
+
+  `matches`, `startsWith` and `matchRange` are unchanged exports (their source moved to `lib/search.ts`). `keepScroll`
+  and `useEscapeClosesList` are deleted, because `Combobox` does their work now.
+
+### Added and changed with the cuts
+
+- **Added `DatePicker`** (and `type DayRange`). It is shadcn's Date Picker composition, an outline button that opens a
+  `Popover` with a `Calendar`, for one day (`mode="single"`, the default) or a span of days (`mode="range"`).
+  - It is controlled. Values are YYYY-MM-DD strings, with an empty string for none, and a span is `{ from, to }`. Dates
+    show as MM/DD/YYYY.
+  - The calendar icon is at the right end of the field, as `Select`'s chevron is, so date fields line up with other
+    fields. It takes `Field`'s error, disabled and width states like a `Select`.
+  - The calendar has month and year lists in its caption, shows one month below the `md` breakpoint and two above it
+    for a span, and has Clear under it while there is a value.
+  - A calendar marks today in the library's time zone (Chicago, as `today()` in `aperia-ds5/format`), not the
+    browser's. Opening it puts focus on the picked day, or on today.
+  - The trigger's name for a screen reader is its label and then the date shown, or "No date", whether the label comes
+    from `aria-label`, `aria-labelledby` or a `FieldLabel`.
+  - The first day picked in a span leaves the end open. A span saved with only its end keeps that end when a start on
+    or before it is picked.
+- **Changed: an `AlertDialogAction` whose `onClick` returns a Promise keeps the dialog open until the Promise settles.
+  Before, the dialog closed at once. This changes existing dialogs.** To close at once, return nothing. While the
+  Promise runs, the action shows a spinner, Cancel is disabled and Escape does not close the dialog. A rejection keeps
+  the dialog open with the new `error` prop ("<label> failed. Try again.") above the buttons, and logs the cause with
+  `console.error` in development. Closing the dialog for any reason drops a running action's result. Closing returns
+  focus to what opened the dialog.
+- **Changed: `SheetForm` disables what sits in `start` while it saves**, so a Delete there cannot be pressed during a
+  save. A read-only sheet does not disable it.
+- **Changed: a date span on a filter chip reads "from 11/01/2026 to 11/30/2026", "from 11/01/2026" or "until
+  11/30/2026"**, in place of "is between …". Stored filter values and matching are unchanged.
+- **Changed: `ListToolbar` picks every date in a filter with `DatePicker`**, in place of typed date fields. "Is
+  between" takes a span, and an open start can no longer be picked. Use "is before" for that. A saved open start still
+  shows and still matches.
+- **Changed: `Combobox` works inside a Sheet and a Dialog.** Its list takes clicks and wheel scroll there, and Escape
+  closes the list before the sheet or dialog. Escape on a closed list inside a sheet or dialog no longer clears the
+  picked value, so Continue Editing returns to a form that still has its pick. On a page, Escape still clears it.
+- **Changed: a single-pick `Combobox` selects its text when it takes focus**, so typing replaces the pick.
+- **Changed: `Combobox` rows are as tall as `Select`'s rows** (4px taller than before), and the list shows about 12 rows
+  before it scrolls, where it showed about 8. The chip input's placeholder is muted, and after a chip the input takes
+  no width until it is focused.
+- **Changed: `SheetForm` ignores a submit that started in another form**, such as a form in a popover inside the sheet
+  or the form of a sheet opened over it, so it no longer saves the sheet.
+- **Changed: a sheet that takes focus over another sheet no longer selects the first field's text.** The caret goes to
+  the end, as it does over a page.
+- **Changed: focus return counts Enter and Space as presses**, as it counts a click, so a sheet opened with the keyboard
+  returns focus to what was pressed, also after a confirm closed in between. A key pressed in a `Combobox`'s or
+  `Command`'s own search does not count, so focus returns to what opened that popup.
+- **Changed: `Calendar` has no fill of its own**, so it shows the fill of what it sits on and looks the same alone and
+  in a `DatePicker`.
+- **Changed: `FilePicker` no longer shows "Up to N files." under a full list**, because nothing more can be added. A
+  file picked past the limit is still refused, in words that fit the limit: "Up to 5 files." or "Only one file can be
+  added."
+
+### Other changes
+
+- **Docs: Switches in a Grid removed.** A switch in a grid is a `Switch` with its label in a `Table` (the Switch page's
+  In a Table story). The Table page's rule 4 names each control in a cell by its row and its column. Nothing in the
+  package changes.
+- **Docs: one file per component.** Each component's file in the design skill (`skills/design/components/<dir>.md`)
+  holds its guidance, then its usage, examples with code, and props, generated from the code. Storybook renders the
+  component's page from it, and agents read it from the installed package. `reference/components/` is gone. Converted
+  so far: Date Picker, Alert Dialog, Money Input, and Sidebar (every Sidebar prop now has a description, and its
+  examples share one setup).
+- **Combobox: With Media story.** A picture at the start of each option, and the picked one's at the start of the field.
+- **NoResults** says what to change: "Adjust your search criteria.", "Adjust your filter criteria.", or "Adjust your
+  search or filters.", chosen by the new `by` (`"search"`, `"filters"`, `"both"`). It replaces "No matching results."
+  A search alone now shows its line, where it showed the title alone. Clear Filters shows only with filters. `DataTable`
+  passes `by` itself.
+- **Shell zones.** The shell is now named in five zones: App Shell, Sidebar, Top Bar, Main Content, and Pane. An app
+  has a sidebar, a top bar, or both. The bar with the breadcrumb, called the top bar until now, is the pane header.
+  - `AppMain` lays out the top bar and main content beside the sidebar, or alone in a shell without one.
+  - `TopBar` is the top bar, a bar in the sidebar color above main content, for the navigation of an app without a
+    sidebar or for controls that apply to every page. It has three parts, `TopBarStart` (the logo and product name),
+    `TopBarContent` (the pages, or Search) and `TopBarEnd` (Notifications and the account), with the jobs the
+    sidebar's header, content and footer have. `end` is a shorthand for `TopBarEnd`.
+  - `AppAccount` is the account and its menu, taken out of `AppSidebar` so an app with a top bar alone has one. It goes
+    in `AppSidebar`'s new `account` slot, where it is a row with the picture, name and role, or in `TopBarEnd`, where it
+    is the picture alone. `AppSidebar`'s `user`, `accountItems`, `onSignOut`, `signingOut` and `themeToggle` still
+    work, as a shorthand for `account`.
+  - The sidebar's look now lives in shadcn's sidebar parts, so a sidebar an app builds from `SidebarHeader`,
+    `SidebarContent`, `SidebarGroup`, `SidebarMenuButton` and `SidebarFooter` looks like `AppSidebar`, which is built
+    only from them. An app that uses those parts directly gets the new spacing below, and the current page now inverts
+    (`sidebar-primary` fill) where it took the `sidebar-accent` fill. The full-width entries, header and footer apply
+    to the open `inset` sidebar, which `AppSidebar` uses, through `--sidebar-gutter` on the sidebar, so an app's
+    `className` on those parts still overrides their padding. The current subpage (`SidebarMenuSubButton`) inverts like
+    the current page. The Sidebar stories now build an Aperia sidebar from the parts (Default, Collapsed, With Group
+    Labels, With Submenus, Loading), in place of shadcn's demos of the plain, floating and right-side variants. The
+    Sidebar page's Anatomy names the sidebar's own parts (header, content, group label, menu entry, footer); Search,
+    Notifications and the account are described as what those parts hold. The rail, the phone's sheet and the other variants keep
+    8px at each side, so entries no longer touch the sheet's edges on a phone.
+  - `AppTopBarSearch` is Search in the top bar, a button that looks like a search field and opens the app's search
+    dialog, in place of `AppSidebarSearch`.
+  - `AppPane` is one pane, a rounded panel in main content. Several side by side make a split view.
+  - `AppHeader` (the pane header) gains `end`, a slot for controls that belong to the whole pane, and
+    `sidebar={false}` for a shell without a sidebar.
+  - The shell's spacing follows the Figma App Shell spec, so the zones line up with or without a top bar:
+    - The sidebar's header, the top bar, and the pane header are one band, 40px tall (4px around a 32px row). With a
+      top bar, the logo sits on the line of the top bar's controls. Without one, it sits on the line of the
+      breadcrumb. The sidebar's header was 56px.
+    - The first menu entry starts 12px under the sidebar's header, so under a top bar it sits on the line of the
+      breadcrumb.
+    - The sidebar has no dividers: the ones under its header and above the account menu are gone.
+    - Menu entries run the sidebar's width, so the current page's fill ends 8px from the pane. They sat 8px further in.
+    - The sidebar's parts line up on two edges, 16px from the window and 16px from the pane. The collapse button's icon, the ⌘K hint, the
+      unread count, and the account's chevron end on one line, and the account's picture starts on the line of the
+      menu icons. The account button reaches the sidebar's foot, so its fill ends on the pane's bottom edge.
+    - The pane header is 40.5px with its divider. It was 56px.
+    - The collapsed rail keeps its buttons 16px from the window's edge, and the pane starts 8px closer to it. As the
+      sidebar collapses and opens, the entries' side padding moves with its width, on `--rail-duration` and
+      `--rail-ease`, which the sidebar's width now uses too, in place of 200ms linear.
+  - No code breaks: `SidebarInset` around `AppHeader` still renders one pane beside the sidebar.
+  - Docs: App Shell is now one page under Foundations, Layout, and takes Scaffold's place and its "Where each thing
+    goes" table. The sidebar's parts and behavior have their own Sidebar page under Components, Navigation. The pane
+    header moved to Page Layout. Rules that moved: App Shell 2 is Sidebar 1, App Shell 3 is Page Layout 8, and
+    Scaffold 1 and 2 are App Shell 5 and 6.
+
+- **DataTable** `headingSort`, off by default: each column heading that `sort` names sorts the table when pressed. A
+  heading and the Sort button set one sort, so pressing a heading changes what the button names, and a choice in Sort
+  moves the heading's arrow. The first press uses the field's `starts` direction and the next press flips it. For a
+  table people re-sort while they work. `DataTableContent` takes the same fields as `sort`. A column with
+  `meta: { align: "right" }` lines its heading and cells up at the right.
+
+- **DataTable** `columnsMenu` is off by default. The Columns menu only shows and hides columns, with no saved view and
+  no column order, so a list shows it only when it asks for it. A table that relied on the default passes
+  `columnsMenu`.
+
+### Figma
+
+- **Sidebar:** the 14 sample sidebars (`Sidebar 01.` to `Sidebar 14.`) are removed. The one sidebar is
+  `Sidebar / AppSidebar` (open and collapsed), which matches `AppSidebar`; the App Shell uses it. The sidebar's
+  building parts (`SidebarMenuButton`, `SidebarMenuItem`, `SidebarGroup` and the rest) stay. A file that placed a
+  sample sidebar keeps it, but Swap library finds no match for it: replace it with `Sidebar / AppSidebar`.
+- **Variables:** the colors of `2. Theme` (each `-light` and `-dark` value, and the shadow colors) no longer show
+  in pickers, because they do not switch with the mode. Pick colors from `3. Mode` or `1. TailwindCSS`. Layers
+  that already use a Theme color keep it.
+- **Effect styles:** `shadow/sm`, `shadow/md`, `shadow/lg`, `shadow/xl`, `focus/control` and
+  `focus/control-destructive` describe the surfaces each is for.
+
 ## 0.3.0
 
 The shared Aperia look moves into the library, from Sales Portal's `globals.css`, and matches the Figma library
@@ -32,7 +330,7 @@ Migrate a table:
 4. Add filters with `filters={{ fields }}` (`FilterField`, each `id` a column's id; `form: "simple"` for fixed
    controls). They are stored in TanStack's `columnFilters` as `{ type, rules }`.
 5. Put the list's buttons in `actions` and any other control in `children` (the toolbar's slot, before the Columns
-   menu). `columnsMenu={false}` hides the Columns menu.
+   menu). `columnsMenu` shows the Columns menu, which is off by default from 0.4.0.
 6. A hand-built table puts `DataTableToolbar` where its own toolbar was, in place of `DataTableFilter` (deprecated) and
    `DataTableViewOptions`, which now sits in the toolbar's slot. A table on TanStack's `useTable` that filters its own
    rows passes `defaultColumn: dataTableDefaultColumn<Row>()`.

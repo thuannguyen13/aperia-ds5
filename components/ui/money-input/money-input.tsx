@@ -25,10 +25,10 @@ const group = (raw: string) => {
 const clean = (text: string) => text.replace(/[^\d.]/g, "")
 
 /**
- * A dollar amount: a $ before the number and thousands separators in it. The value it holds, and passes to
- * `onChange`, stays plain digits ("1234567"), so what is validated and saved is unchanged. With `amountHidden` the
- * viewer may not see or set it: the field is disabled, empty, shows the hidden shape and is named as hidden. Every
- * field for an amount that can be hidden goes through here, so that is wired once.
+ * A dollar amount: a $ before the number and thousands separators in it, added as it is typed with the caret kept in
+ * place. The value it holds, and passes to `onChange`, stays plain digits ("1234567"), so what is validated and saved
+ * is unchanged. With `amountHidden` the viewer may not see or set it: the field is disabled, empty, shows the hidden
+ * shape and is named as hidden. Every field for an amount that can be hidden goes through here, so that is wired once.
  */
 export function MoneyInput({
   value,
@@ -41,8 +41,11 @@ export function MoneyInput({
   ComponentProps<typeof InputGroupInput>,
   "value" | "onChange" | "type"
 > & {
+  /** The amount as plain digits and a point, such as "1234567.5", or "" for none. */
   value: string
+  /** Called with the new amount as plain digits, without the $ and commas. */
   onChange: (value: string) => void
+  /** Hides the amount from a viewer who may not see it, and disables the field. */
   amountHidden?: boolean
   /** Added to the field's name while the amount is hidden, so a screen reader says so. */
   hiddenLabel?: string
@@ -111,10 +114,17 @@ export function MoneyField({
   ComponentProps<typeof MoneyInput>,
   "id" | "disabled" | "amountHidden" | "aria-label"
 > & {
+  /** The amount as plain digits, as MoneyInput's `value`. */
+  value: string
+  /** Called with the new amount as plain digits. */
+  onChange: (value: string) => void
+  /** The field's id, which its label points at. */
   id: string
+  /** The field's label, such as "Deal Value". */
   label: string
   /** A line under the field while it can be set, such as what the amount covers. */
   description?: React.ReactNode
+  /** The error under the field, which also marks the field invalid. */
   error?: string
   /** Why the viewer may not see or set the amount. */
   reason?: string | null

@@ -37,7 +37,7 @@ const meta: Meta<typeof TimelineEntry> = {
     docs: {
       description: {
         component:
-          "A record's history as a timeline, the one look of Activity on every record's page: `Timeline` around `TimelineEntry`s, each led by an icon on a line that threads them and stops at the last. An entry says what happened (`TimelineSaid`, the changed values in the body color), then when and who (`TimelineWhen`), then any note in its box (with `boxed`, so the icon sits on the box's first line). What each entry says stays with the app. Put it in `RecordActivity`.",
+          "A record's history as a timeline of entries, each led by an icon.",
       },
     },
   },

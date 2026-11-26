@@ -25,7 +25,7 @@ const meta: Meta<typeof TableGroupRow> = {
     docs: {
       description: {
         component:
-          "Heads a group of rows in one table: a quiet band across it holding the group's name, on the table's first-column line (`pl-4`, as the first cells in a `TitledCard`). `leading` sits before the name, such as a logo; `trailing` at the end, such as the group's total or buttons. `colSpan` is the table's column count. Use it in place of zebra stripes or a table per group.",
+          "A band across a table that holds the name of a group of rows.",
       },
     },
   },
@@ -136,10 +136,7 @@ const PROSPECTS = [
   },
 ]
 
-/**
- * A logo before the name and the group's total at the end. `className="pr-4"` puts the total on the last column's
- * line, as the cell pads only its start.
- */
+/** A logo before the name and the group's total at the end. */
 export const WithLeadingAndTrailing: Story = {
   args: { className: "pr-4" },
   render: ({ colSpan, className }) => (

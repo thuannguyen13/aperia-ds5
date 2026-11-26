@@ -1,3 +1,4 @@
+import * as React from "react"
 import type { ReactNode } from "react"
 import {
   ArgTypes,
@@ -5,23 +6,259 @@ import {
   Controls,
   Description,
   Primary,
+  Source,
   Stories,
   useOf,
 } from "@storybook/addon-docs/blocks"
 import { COMPONENTS, componentTitle } from "./site"
-import { SkillDoc, fileText } from "./skill-doc"
+import {
+  DocTable,
+  DocTD,
+  DocTH,
+  GENERATED,
+  SkillDoc,
+  fileText,
+  hasGenerated,
+  titleOf,
+} from "./skill-doc"
+import { cn as cx } from "aperia-ds5/utils"
 
-// A component's one home, one page per component: its guidance (when it has a skill page) in the
-// Overview and Guidelines tabs, and its live stories and props in the Code tab. A component with a skill page gets an
-// .mdx attached to its stories (`<Meta of>`), which replaces the generated page; every other component gets
-// `ComponentPage`, set as the docs page in .storybook/preview.tsx.
+// A component's one home, one page per component, rendered from its file in the skill (`components/<dir>.md`): the
+// title and lead, its guidance in the Overview and Guidelines tabs, and its Code tab. The Code tab is the developer page
+// when the file has a generated part, and Storybook's stories and props otherwise. `ComponentPage` is the docs page set
+// in .storybook/preview.tsx; a component whose page adds live examples to its guidance attaches an .mdx to its stories
+// (`<Meta of>`) that renders `ComponentHome`.
 
 // Headings inside Storybook's blocks, sized to the page's own.
 const BLOCK_HEADINGS =
-  "mt-8 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-10 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-[-0.014em]"
+  "mt-8 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-10 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-[-0.014em] [&_h4]:mt-8 [&_h4]:mb-2 [&_h4]:text-base [&_h4]:font-semibold"
 
-/** The live part of a component's home: its description, first story with its controls, then every story. */
+// ---------------------------------------------------------------------------------------------------------------------
+// The developer page: a preview with its code, Usage, Examples with code, and Props. Its content comes from
+// scripts/component-docs.mjs, which reads the stories file and the prop types; the same script writes the Markdown that
+// ships for agents, so the page and the Markdown cannot differ.
+
+/** What scripts/component-docs.mjs reads from a stories file. */
+type ComponentDocs = {
+  title: string
+  component?: string
+  description?: string
+  pattern?: { file: string; title: string }
+  import: string
+  usage: string
+  shared: string
+  examples: { key: string; name: string; caption?: string; code: string }[]
+  props: { component: string; rows: PropRow[] }[]
+}
+
+// Each stories file's docs, loaded when its page opens (the Vite plugin in .storybook/main.ts answers the query).
+const DOCS = import.meta.glob<ComponentDocs>(
+  "../../components/ui/**/*.stories.tsx",
+  { query: "?component-docs", import: "default" }
+)
+
+/** Whether a component's file has a generated part, which makes its Code tab the developer page. */
+const isDeveloperPage = (dir?: string) =>
+  Boolean(dir && hasGenerated(fileText(`components/${dir}.md`)))
+
+/** A stories file's path, as Storybook gives it (`./components/ui/x/x.stories.tsx`), as DOCS keys it. */
+const docsKey = (fileName?: string) =>
+  fileName ? `../../${fileName.replace(/^\.\//, "")}` : undefined
+const dirOf = (fileName?: string) => fileName?.split("/").at(-2)
+
+function useComponentDocs(fileName?: string) {
+  const key = docsKey(fileName)
+  const load = key ? DOCS[key] : undefined
+  // Undefined while it loads; null when there are none, such as before Storybook restarts with the plugin.
+  const [docs, setDocs] = React.useState<ComponentDocs | null | undefined>(
+    load ? undefined : null
+  )
+  React.useEffect(() => {
+    let live = true
+    if (!load) setDocs(null)
+    else
+      load().then(
+        (loaded) =>
+          live && setDocs(Array.isArray(loaded?.examples) ? loaded : null),
+        () => live && setDocs(null)
+      )
+    return () => {
+      live = false
+    }
+  }, [load])
+  return docs
+}
+
+type Resolved = {
+  type: string
+  csfFile?: { moduleExports: Record<string, unknown> }
+  preparedMeta?: {
+    parameters?: { fileName?: string }
+  }
+}
+
+/**
+ * A component's developer page, from its stories file: the first example with its code one click away, Usage, every
+ * other example with its caption and code, and Props (the component's table with its controls, then one table per
+ * subcomponent). `level` is the heading level of its sections: 2 on the component's home, 3 inside a pattern page.
+ */
+type PropRow = {
+  name: string
+  type?: string
+  default?: string
+  required: boolean
+  description?: string
+}
+
+/** One component's props, from the rows the Markdown prints, so both show the same types and words. */
+function PropsTable({ rows }: { rows: PropRow[] }) {
+  const code = "font-mono text-[0.8125rem] text-foreground"
+  return (
+    // Wide enough that each column stays readable; on a phone the table scrolls inside its frame.
+    <DocTable className="min-w-[40rem]">
+      <thead>
+        <tr>
+          <DocTH>Prop</DocTH>
+          <DocTH>Type</DocTH>
+          <DocTH>Default</DocTH>
+          <DocTH>Description</DocTH>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.name}>
+            <DocTD className={cx(code, "whitespace-nowrap")}>
+              {row.name}
+              {row.required && (
+                <span className="text-destructive" aria-label="required">
+                  *
+                </span>
+              )}
+            </DocTD>
+            <DocTD className={code}>{row.type}</DocTD>
+            <DocTD className={code}>{row.default ?? "–"}</DocTD>
+            <DocTD>{row.description}</DocTD>
+          </tr>
+        ))}
+      </tbody>
+    </DocTable>
+  )
+}
+
+/**
+ * The first story's controls, under its preview: only the props with a working control, since the Props section lists
+ * every prop. Shows nothing when no prop has a control.
+ */
+function PreviewControls({ story }: { story: unknown }) {
+  const resolved = useOf(story as never, ["story"]) as {
+    story: { argTypes: Record<string, { control?: unknown }> }
+  }
+  const include = Object.entries(resolved.story.argTypes)
+    // Storybook keeps `control: false` as `{ disable: true }`.
+    .filter(
+      ([, argType]) =>
+        argType.control && !(argType.control as { disable?: boolean }).disable
+    )
+    .map(([name]) => name)
+  if (!include.length) return null
+  // Storybook's table is wider than a phone; it scrolls inside its own box, not the page.
+  return (
+    <div className="overflow-x-auto p-px">
+      <Controls of={story as never} include={include} />
+    </div>
+  )
+}
+
+/**
+ * A component's developer page, from its stories file: the first example with its controls and its code one click
+ * away, Usage, every other example with its caption and code, and Props (one table per component, the subcomponents
+ * after it). `level` is the heading level of its sections: 2 on the component's home, 3 inside a pattern page.
+ */
+function DeveloperPage({
+  docs,
+  resolved,
+  level,
+}: {
+  docs: ComponentDocs
+  resolved: Resolved
+  level: 2 | 3
+}) {
+  const H = `h${level}` as "h2" | "h3"
+  const HSub = `h${level + 1}` as "h3" | "h4"
+  const stories = resolved.csfFile?.moduleExports ?? {}
+  const [first, ...rest] = docs.examples
+  const tables = docs.props.filter((part) => part.rows.length > 0)
+  const source = (code: string) => ({ code, language: "tsx" as const })
+  return (
+    <>
+      {first && stories[first.key] ? (
+        <>
+          {first.caption && (
+            <p className="my-3 text-base leading-6.5 text-foreground/80">
+              {first.caption}
+            </p>
+          )}
+          <Canvas
+            of={stories[first.key]}
+            source={source(first.code)}
+            sourceState="hidden"
+          />
+          <PreviewControls story={stories[first.key]} />
+        </>
+      ) : null}
+      <H>Usage</H>
+      <Source code={docs.import} language="tsx" />
+      <Source code={docs.usage} language="tsx" />
+      {rest.length > 0 && <H>Examples</H>}
+      {rest.length > 0 && docs.shared && (
+        <>
+          <p className="my-3 text-base leading-6.5 text-foreground/80">
+            The examples share this code.
+          </p>
+          <Source code={docs.shared} language="tsx" />
+        </>
+      )}
+      {rest.map((example) =>
+        stories[example.key] ? (
+          <section key={example.key}>
+            <HSub>{example.name}</HSub>
+            {example.caption && (
+              <p className="my-3 text-base leading-6.5 text-foreground/80">
+                {example.caption}
+              </p>
+            )}
+            <Canvas
+              of={stories[example.key]}
+              source={source(example.code)}
+              sourceState="hidden"
+            />
+          </section>
+        ) : null
+      )}
+      {tables.length > 0 && <H>Props</H>}
+      {tables.map((part) => (
+        <section key={part.component}>
+          {docs.props.length > 1 && <HSub>{part.component}</HSub>}
+          <PropsTable rows={part.rows} />
+        </section>
+      ))}
+    </>
+  )
+}
+
+/** The live part of a component's home: the developer page when its file has a generated part, else Storybook's. */
 export function ComponentCode() {
+  const resolved = useOf("meta") as Resolved
+  const fileName = resolved.preparedMeta?.parameters?.fileName
+  const dir = dirOf(fileName)
+  const developer = isDeveloperPage(dir)
+  const docs = useComponentDocs(developer ? fileName : undefined)
+  if (developer && docs !== null)
+    return (
+      <div className={BLOCK_HEADINGS}>
+        {docs && <DeveloperPage docs={docs} resolved={resolved} level={2} />}
+      </div>
+    )
   return (
     <div className={BLOCK_HEADINGS}>
       <Description />
@@ -32,47 +269,71 @@ export function ComponentCode() {
   )
 }
 
-/** The site map's entry for a sidebar title. */
-function entryOf(title: string) {
-  for (const group of COMPONENTS.groups ?? [])
-    for (const page of group.pages)
-      if (componentTitle(group.title, page.name) === title) return page
-  return undefined
-}
-/** The site map's entry whose guidance is a skill page. */
-const entryOfGuide = (guide: string) =>
-  COMPONENTS.groups
-    ?.flatMap((group) => group.pages)
-    .find((page) => page.guide === guide)
+/** Every component in the site map, with its sidebar title. */
+const ENTRIES =
+  COMPONENTS.groups?.flatMap((group) =>
+    group.pages.map((page) => ({
+      ...page,
+      title: componentTitle(group.title, page.name),
+    }))
+  ) ?? []
 
-/** A guided component's home, for its attached .mdx: the skill page in tabs, with the stories in Code. */
+/**
+ * A component's page source: its file, or its name and lead while it has none, with a link after the lead to the page
+ * that holds its guidance (`pattern` in site.ts).
+ */
+function pageSource(dir: string, name: string) {
+  const entry = ENTRIES.find((page) => page.dir === dir)
+  const path = `components/${dir}.md`
+  const file = fileText(path)
+  let source = file
+    ? file.replace(GENERATED, "\n")
+    : `# ${entry?.name ?? name}\n\n${entry?.lead ?? ""}\n`
+  if (entry?.pattern) {
+    const href = file ? `../${entry.pattern}` : entry.pattern
+    const link = `See [${titleOf(entry.pattern) ?? entry.pattern}](${href}) for its guidance.`
+    const [intro, ...rest] = source.split(/\n(?=## )/)
+    source = [`${intro.trimEnd()}\n\n${link}\n`, ...rest].join("\n")
+  }
+  return { source, path: file ? path : undefined }
+}
+
+/** A component's home: its file in tabs, with the Code tab last. An .mdx passes its live examples in `after`. */
 export function ComponentHome({
   guide,
+  dir,
+  name = "",
   after,
 }: {
-  guide: string
+  /** The component's file from the skill's root (`components/sidebar.md`), as an .mdx names it. */
+  guide?: string
+  dir?: string
+  name?: string
   after?: Record<string, ReactNode>
 }) {
+  const folder = dir ?? guide?.match(/^components\/(.+)\.md$/)?.[1] ?? ""
+  const { source, path } = pageSource(folder, name)
   return (
     <SkillDoc
-      source={fileText(guide)}
+      source={source}
+      path={path}
       after={after}
       code={<ComponentCode />}
-      component={entryOfGuide(guide)?.dir}
+      component={folder || undefined}
     />
   )
 }
 
-/** The generated home of a component with no skill page: its name, its lead from the site map, and the Code. */
+/** The docs page of every component: its home, found by its sidebar title in the site map. */
 export function ComponentPage() {
-  const meta = useOf("meta")
-  const title = meta.type === "meta" ? meta.preparedMeta.title : ""
-  const entry = entryOf(title)
-  if (entry?.guide) return <ComponentHome guide={entry.guide} />
-  const name = entry?.name ?? title.split("/").pop()
-  const source = `# ${name}\n\n${entry?.lead ?? ""}\n`
+  const meta = useOf("meta") as Resolved & {
+    preparedMeta?: { title?: string }
+  }
+  const title = meta.preparedMeta?.title ?? ""
+  const entry = ENTRIES.find((page) => page.title === title)
+  const dir = entry?.dir ?? dirOf(meta.preparedMeta?.parameters?.fileName)
   return (
-    <SkillDoc source={source} code={<ComponentCode />} component={entry?.dir} />
+    <ComponentHome dir={dir} name={entry?.name ?? title.split("/").pop()} />
   )
 }
 
@@ -84,6 +345,52 @@ const storyName = (key: string) =>
   key
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/^./, (c) => c.toUpperCase())
+
+/** One component a pattern ships: the developer page in the pilot, else its description, props, and every story. */
+function PatternComponent({
+  name,
+  stories,
+}: {
+  name: string
+  stories: StoriesFile
+}) {
+  const resolved = useOf(stories, ["meta"]) as Resolved
+  const fileName = resolved.preparedMeta?.parameters?.fileName
+  const dir = dirOf(fileName)
+  const developer = isDeveloperPage(dir)
+  const docs = useComponentDocs(developer ? fileName : undefined)
+  if (developer && docs !== null)
+    return (
+      <section>
+        <h2>{name}</h2>
+        {/* The component's lead, from its file, as plain text. */}
+        {docs?.description && (
+          <p className="my-3 text-base leading-6.5 text-foreground/80">
+            {docs.description
+              .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+              .replace(/`([^`]+)`/g, "$1")}
+          </p>
+        )}
+        {docs && <DeveloperPage docs={docs} resolved={resolved} level={3} />}
+      </section>
+    )
+  return (
+    <section>
+      <h2>{name}</h2>
+      <Description of={stories} />
+      <ArgTypes of={stories} />
+      {Object.keys(stories)
+        .filter((key) => key !== "default" && !key.startsWith("__"))
+        .map((key) => (
+          <div key={key}>
+            <h3>{storyName(key)}</h3>
+            <Description of={stories[key]} />
+            <Canvas of={stories[key]} />
+          </div>
+        ))}
+    </section>
+  )
+}
 
 /**
  * The components a pattern ships, on its page's Code tab: each one's name, description, props, and every story. A
@@ -98,20 +405,7 @@ export function PatternCode({
   return (
     <div className={BLOCK_HEADINGS}>
       {components.map(({ name, stories }) => (
-        <section key={name}>
-          <h2>{name}</h2>
-          <Description of={stories} />
-          <ArgTypes of={stories} />
-          {Object.keys(stories)
-            .filter((key) => key !== "default" && !key.startsWith("__"))
-            .map((key) => (
-              <div key={key}>
-                <h3>{storyName(key)}</h3>
-                <Description of={stories[key]} />
-                <Canvas of={stories[key]} />
-              </div>
-            ))}
-        </section>
+        <PatternComponent key={name} name={name} stories={stories} />
       ))}
     </div>
   )

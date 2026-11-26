@@ -92,7 +92,7 @@ An app sets only three kinds of color. Every other value on this page is shared 
 | Chart colors | The app | Its series, Chart 1 to 6. Check them against the status colors, so a series never reads as a state. See [Charts](../patterns/charts.md). |
 | Avatar colors | The app, a short set of fill and text pairs | The initials and monograms of pictures, picked by the record, each pair with its own Dark pair. See [People and Pictures](../patterns/people-and-pictures.md). |
 
-An app also sets its own logo and product name. See [App Shell](../patterns/app-shell.md) for where they sit. An app loads
+An app also sets its own logo and product name. See [Sidebar](../components/sidebar.md) for where they sit. An app loads
 the shared font itself. See [Typography](typography.md) for the font.
 
 Every other value is shared by all apps, in two groups.

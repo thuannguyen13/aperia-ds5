@@ -9,7 +9,7 @@ import { sortRows, UNSORTED, type SortField } from "../sort-control/sort"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
-import { EmptyState } from "../empty-state/empty-state"
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "../empty/empty"
 import { EmptyValue } from "@/docs/design-language/recipes/empty-value"
 import {
   Table,
@@ -32,7 +32,7 @@ const meta: Meta<typeof ListToolbar> = {
     docs: {
       description: {
         component:
-          "Every list page's one toolbar, a section of the page above its table or board: the search and the filters on the left; then, at the right end, `layout` (a Board and Table switch), one Sort (`SortControl`, sorted with `sortRows`), and `actions`, the list's own buttons such as Import and Add Merchant, the primary last. It holds nothing else: the count is under the list (`ListPager`), and a control that picks the list's scope, such as a report date, is the app's own.\n\nFilters are one model in two forms. A list describes what it can filter by (`FilterField`: an id, a label and a type, `text`, `number`, `money`, `enum`, `day` or `boolean`), and holds the filters on as `FilterRule`s (a field, an operator, its values). **Advanced** (the default): one Filter button counts the filters on and opens them in a popover as rows of Column, Operator and Value, each changed in place (a new column starts that filter over) and removed with ×, with Add Filter and Remove All under them. **Simple** (`form: \"simple\"`), for a list with four filters or fewer: each field is a fixed select, switch or From and To on the row, one click to pick. Apply the rules with `filterRows`, or send them to the server.\n\nOn a phone, in either form, the filters go behind one Filter icon button that counts those on, beside a Sort icon button. They are set in a sheet from the bottom that opens on one line per filter, a tap opening that filter alone, and those on show as chips that clear on a tap. When nothing matches, the list shows `NoResults` with Clear Filters.",
+          "The one toolbar of a list page, with search, filters, sort, and the list's own actions.",
       },
     },
   },
@@ -246,6 +246,9 @@ function MerchantList({
       {matched.length === 0 ? (
         <NoResults
           className="surface"
+          by={
+            query && rules.length ? "both" : rules.length ? "filters" : "search"
+          }
           onClear={() => {
             setQuery("")
             setRules([])
@@ -313,10 +316,7 @@ export const Default: Story = {
   render: () => <MerchantList />,
 }
 
-/**
- * Filters on: an enum of two choices, a number and a text. The button counts them; its popover shows each as a row
- * of Column, Operator and Value, each changed in place, with Add Filter and Remove All.
- */
+/** Three filters on, counted by the Filter button, with the popover open. */
 export const FiltersOn: Story = {
   render: () => (
     <MerchantList
@@ -350,10 +350,7 @@ export const Paged: Story = {
   render: () => <MerchantList pageSize={4} />,
 }
 
-/**
- * The list's own actions in `actions`, at the right end after Sort with the primary last. On a phone they take the first
- * row. The toolbar lays them out and knows nothing about them.
- */
+/** The list's own actions at the right end, after Sort, with the primary last. */
 export const WithActions: Story = {
   render: () => (
     <MerchantList
@@ -556,6 +553,9 @@ function ProspectsList({
       {rows.length === 0 ? (
         <NoResults
           className="surface"
+          by={
+            query && rules.length ? "both" : rules.length ? "filters" : "search"
+          }
           onClear={() => {
             setQuery("")
             setRules([])
@@ -604,7 +604,7 @@ function ProspectsList({
   )
 }
 
-/** Simple filters, for a list with four filters or fewer: each is a select on the row, one click to pick, its choices counted. */
+/** Simple filters, each a select on the row. */
 export const Simple: Story = {
   render: () => <ProspectsList />,
 }
@@ -621,7 +621,7 @@ export const SimpleOn: Story = {
   ),
 }
 
-/** Nothing matches: `NoResults`, with Clear Filters back to the whole list. */
+/** A search that matches nothing: `NoResults` with the line for a search. Filters add Clear Filters. */
 export const NoMatch: Story = {
   render: () => <ProspectsList initialQuery="Acme" />,
 }
@@ -733,9 +733,16 @@ export const WithSlot: Story = {
   },
 }
 
-/** The list itself is empty, not filtered: an `EmptyState`, and no toolbar, since there is nothing to search. */
+/** The list itself is empty, not filtered: an empty state built from `Empty`, and no toolbar, since there is nothing to search. */
 export const EmptyList: Story = {
   render: () => (
-    <EmptyState icon={Building2Icon} title="No Prospects" className="surface" />
+    <Empty className="surface">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Building2Icon />
+        </EmptyMedia>
+        <EmptyTitle>No Prospects</EmptyTitle>
+      </EmptyHeader>
+    </Empty>
   ),
 }

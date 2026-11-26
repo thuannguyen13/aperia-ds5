@@ -36,7 +36,7 @@ A dialog comes in four kinds. Each kind has its own width, its own layout on a p
 
 | Kind | Use for | Type | Width | On a phone | Component |
 |---|---|---|---|---|---|
-| Confirmation | Asking before a delete, a removal, or a step whose consequence people must know first, such as "Delete Project?" | Alert dialog | Up to `max-w-sm` | `max-w-xs` wide, in the middle of the screen, with its buttons stacked | `ConfirmDialog`. See [Confirmations and Delete](../patterns/confirmations-and-delete.md). |
+| Confirmation | Asking before a delete, a removal, or a step whose consequence people must know first, such as "Delete Project?" | Alert dialog | Up to `max-w-sm` | `max-w-xs` wide, in the middle of the screen, with its buttons stacked | `AlertDialog`. See [Confirmations and Delete](../patterns/confirmations-and-delete.md). |
 | Reason | Picking a new status and writing the reason for it, such as "Change to Lost?" | Alert dialog | Up to `max-w-sm` | `max-w-xs` wide, in the middle of the screen, with its buttons stacked | The reason dialog that the app builds. |
 | Search | Finding any record in the app from the sidebar or ⌘K | Plain dialog | Up to `max-w-xl`, a third of the way down the screen | Fills the screen | The app's search dialog, a command list inside a dialog. See [Global Search](../patterns/global-search.md). |
 | Review | Checking many rows in a wide table before they save, such as the rows of an imported file | Plain dialog | Up to `max-w-6xl` | Fills the screen | One dialog for every step. |
@@ -109,8 +109,8 @@ question they are answering.
 
 - `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`,
   `DialogClose` from `aperia-ds5`. `showCloseButton={false}` drops the ×.
-- A confirmation is `ConfirmDialog` from `aperia-ds5`, never an `AlertDialog` built in the app. Its `variant` is
-  `"destructive"` by default.
+- A confirmation is `AlertDialog` from `aperia-ds5`. Its `AlertDialogAction` takes `variant="destructive"` for a change
+  that removes.
 - A reason dialog is an `AlertDialog` that the app builds, with the reason field above its buttons.
 - A search dialog is `CommandDialog` with `className="sm:max-w-xl"`, as on [Global Search](../patterns/global-search.md).
 - A review dialog is one `DialogContent` for every step, full screen below `sm`.

@@ -64,8 +64,9 @@ export function moveItem<T>(items: readonly T[], from: number, to: number) {
 /**
  * A vertical list whose rows reorder by dragging their handle, or from the keyboard: Space on the handle picks a row
  * up, the arrows move it, Space drops it and Escape puts it back, each step read out. `onMove` gets the row's index
- * before and after. Each row is a `SortableRow`. In a table, put the list in its own `TableBody`: a held row stops at
- * the edge of its body.
+ * before and after (`moveItem` applies it to an array). Each row is a `SortableRow`. A row added on a form takes a
+ * `draftKey` (`@/lib/draft-key`) as its id so it keeps its identity as it moves. In a table, put the list in its own
+ * `TableBody`: a held row stops at the edge of its body.
  */
 export function SortableList({
   ids,

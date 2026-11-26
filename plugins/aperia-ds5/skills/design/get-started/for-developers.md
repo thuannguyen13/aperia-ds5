@@ -104,7 +104,7 @@ so every app gets the library's fixes.
 
 Read the pages in this order:
 
-1. [App Shell](../patterns/app-shell.md), for the sidebar, the top bar, and the page column.
+1. [App Shell](../foundations/app-shell.md), for the sidebar, the top bar, and the pane.
 2. [Page Layout](../foundations/page-layout.md), for the parts of a page.
 3. The pattern that matches the screen, such as [List Toolbar](../patterns/list-toolbar.md) or
    [Forms in Sheets](../patterns/forms-in-sheets.md).

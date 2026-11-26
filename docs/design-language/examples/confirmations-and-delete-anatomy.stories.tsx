@@ -4,7 +4,14 @@ import {
   Avatar,
   AvatarFallback,
   Badge,
-  ConfirmDialog,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   PageHeader,
   RecordActions,
 } from "aperia-ds5"
@@ -52,15 +59,22 @@ function RecordPage() {
           ["Monthly Volume", "$1,850,000"],
         ]}
       />
-      <ConfirmDialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Delete Prospect?"
-        action="Delete Prospect"
-        onConfirm={() => {}}
-      >
-        This permanently deletes Harbor Lane Bistro and its 3 contacts.
-      </ConfirmDialog>
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently deletes Harbor Lane Bistro and its 3 contacts.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="destructive">
+              Delete Prospect
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

@@ -24,7 +24,7 @@ reason, or a decision first. Find the change in this table:
 | Change | When it saves | Why |
 |---|---|---|
 | A filter, a sort, or a search on a list | It applies at once, with no button to apply. It is kept in the page's address, not saved to a record. | The list is the result, and it changes as people choose. See [Filters](../patterns/filters.md). |
-| A switch in a grid, such as a notification setting | At once, as it is flipped | The grid has no Save button. See [Switches in a Grid](../patterns/switches-in-a-grid.md). |
+| A switch in a grid, such as a notification setting | At once, as it is flipped | The grid has no Save button. |
 | A pick in a grid, such as a role's level | At once, as it is picked | The grid has no Save button. |
 | A ticked task | At once, as the box is ticked | Ticking a task is one click and easy to take back. |
 | A new order of options | At once, as the row is dropped. Inside a form, it saves with the form. | What people see is the saved order. See [Reordering](../patterns/reordering.md). |
@@ -161,11 +161,11 @@ each other and no more than three show at once.
   `Toaster` from `aperia-ds5` once, at the app's root. It places the stack (top right, across the top on a phone) and
   shows three toasts at most. An error toast that stays is `toast.error(message, { duration: Infinity, closeButton:
   true })`.
-- A confirmation that saves: `ConfirmDialog`'s `onConfirm` may return a Promise. While it runs, the action shows a
+- A confirmation that saves: the `onClick` of `AlertDialogAction` may return a Promise. While it runs, the action shows a
   spinner and Cancel is disabled. When it fails, the dialog stays open with the error above its buttons.
 - The reason dialog of a status change is an `AlertDialog` built in the app, with `Spinner`
   (`data-icon="inline-start"`) in the action, Cancel `disabled`, and the close ignored while pending, as the reason dialog
   on [Dialog](../components/dialog.md) is built.
-- A switch in a grid: the flag switch on [Switches in a Grid](../patterns/switches-in-a-grid.md), `disabled` while it
+- A switch in a grid: a `Switch` in a [Table](../components/table.md) cell, `disabled` while it
   saves. A refusal sets it back and shows an `Alert` (`variant="destructive"`) above the table.
 - Files: hold the save while `isUploading(files)`, and delete `stagedIds(files)` when the form closes unsaved.

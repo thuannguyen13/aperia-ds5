@@ -26,7 +26,7 @@ const meta: Meta<typeof SortControl> = {
     docs: {
       description: {
         component:
-          "A list's one Sort: one button that opens a panel with what to sort by, then Ascending and Descending once a field is picked. The button reads \"Sort\" in the list's own order and \"Sort: <field>\" with an arrow once sorted; `iconOnly` draws an icon with a dot while sorted, for a phone. It sits at the right end of `ListToolbar` (its `sort`), before the list's actions, or alone in a card's header for a list inside a card. Column headings do not sort. Picking a field starts in that field's `starts` direction (highest or newest first for amounts and dates, A to Z otherwise), and every choice applies at once. `sortRows(rows, fields, value)` sorts with the same fields: ties keep their order and an empty value sorts lowest.",
+          "A button that opens a panel to sort a list by a field and a direction.",
       },
     },
   },
@@ -85,10 +85,7 @@ export const Sorted: Story = {
   render: () => <Controlled initial={{ by: "open", direction: "desc" }} />,
 }
 
-/**
- * A list inside a card has its Sort in the card's header, before Add when the card has one (see `WithAdd`). A queue with no open alerts has no oldest one: it
- * sorts lowest, so first when ascending.
- */
+/** A list inside a card, with its Sort in the card's header. */
 export const InACard: Story = {
   render: function Render() {
     const [value, setValue] = useState<SortState>({
@@ -137,7 +134,7 @@ export const InACard: Story = {
   },
 }
 
-/** A card whose list has both: Sort first, Add last, so Add keeps its place at the far end of every card. */
+/** A card whose list has both Sort and Add. */
 export const WithAdd: Story = {
   render: function Render() {
     const [value, setValue] = useState<SortState>({

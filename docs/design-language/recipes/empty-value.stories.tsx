@@ -20,7 +20,7 @@ const meta: Meta<typeof EmptyValue> = {
     docs: {
       description: {
         component:
-          '`EmptyValue` is a missing value: a muted em dash with no spaces around it, in tables, detail rows and headers alike, and different from 0. `NoneText` is an empty optional field where its value would show, "No [field]" in muted text. `HiddenValue` is an amount the viewer may not see: the shape of a figure ("$XX,XXX"), so a column keeps its width, read to a screen reader as "Amount hidden".',
+          "The muted marks for a missing value, an empty optional field, and a hidden amount.",
       },
     },
   },

@@ -10,16 +10,19 @@ const meta: Meta<typeof MoneyInput> = {
   tags: ["!dev"],
   parameters: {
     docs: {
-      description: {
-        component:
-          'A dollar amount: a $ before the number and thousands separators as it is typed, with the caret kept in place. The value it holds and passes to `onChange` stays plain digits ("1234567"), so what is validated and saved never carries a comma. With `amountHidden` the viewer may not see or set the amount: the field is disabled, empty, shows the hidden shape "XX,XXX" and a screen reader hears that it is hidden. `MoneyField` is the labeled field: its `reason` hides the amount and says why under it, `error` shows in place.',
-      },
+      // Its props get a table too.
+      subcomponents: { MoneyField },
     },
   },
   args: { amountHidden: false, placeholder: "0" },
   argTypes: {
     amountHidden: { control: "boolean" },
-    placeholder: { control: "text" },
+    // Docgen cannot read the props MoneyInput passes on to the input.
+    placeholder: {
+      control: "text",
+      description: "Shown while the field is empty, such as 0.",
+      table: { type: { summary: "string" } },
+    },
     value: { control: false },
     onChange: { control: false },
   },
@@ -28,24 +31,20 @@ const meta: Meta<typeof MoneyInput> = {
 export default meta
 type Story = StoryObj<typeof MoneyInput>
 
+/** A money field holding 1250000, which it shows as $1,250,000. */
 export const Default: Story = {
   render: function Render(args) {
     const [value, setValue] = useState("1250000")
     return (
-      <div className="flex w-72 flex-col gap-2">
-        <Field>
-          <FieldLabel htmlFor="deal-value">Deal Value</FieldLabel>
-          <MoneyInput
-            {...args}
-            id="deal-value"
-            value={value}
-            onChange={setValue}
-          />
-        </Field>
-        <p className="text-xs text-muted-foreground">
-          Saved as <code className="tabular-nums">{value || "(empty)"}</code>
-        </p>
-      </div>
+      <Field className="w-72">
+        <FieldLabel htmlFor="deal-value">Deal Value</FieldLabel>
+        <MoneyInput
+          {...args}
+          id="deal-value"
+          value={value}
+          onChange={setValue}
+        />
+      </Field>
     )
   },
 }
@@ -68,6 +67,7 @@ export const InATable: Story = {
   },
 }
 
+/** MoneyField, which adds the label and a description under the field. */
 export const Labeled: Story = {
   render: function Render() {
     const [value, setValue] = useState("48000")
@@ -85,6 +85,7 @@ export const Labeled: Story = {
   },
 }
 
+/** An error under the field, which also marks the field invalid. */
 export const WithError: Story = {
   render: function Render() {
     const [value, setValue] = useState("")
@@ -102,7 +103,7 @@ export const WithError: Story = {
   },
 }
 
-/** The viewer may not see the amount: hidden shape, disabled, and the reason under it. */
+/** An amount the viewer may not see, shown as its hidden shape in a disabled field with the reason under it. */
 export const Hidden: Story = {
   render: () => (
     <div className="w-72">

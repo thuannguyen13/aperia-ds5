@@ -4,14 +4,19 @@
 
 import figma from "figma"
 
-const button = figma.selectedInstance.findInstance("Sidebar / SidebarMenuButton")
-const buttonCode = button.type === "INSTANCE" ? button.executeTemplate().example : undefined
+const button = figma.selectedInstance.findInstance(
+  "Sidebar / SidebarMenuButton"
+)
+const buttonCode =
+  button.type === "INSTANCE" ? button.executeTemplate().example : undefined
 
 let template
 if (figma.selectedInstance.getPropertyValue("Submenu") === "True") {
   template = {
     id: "SidebarMenuItem",
-    imports: ['import { SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton } from "aperia-ds5"'],
+    imports: [
+      'import { SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton } from "aperia-ds5"',
+    ],
     example: figma.code`<SidebarMenuItem>
         ${buttonCode}
         <SidebarMenuSub>

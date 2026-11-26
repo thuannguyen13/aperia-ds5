@@ -9,7 +9,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  EmptyState,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -33,7 +32,7 @@ import {
   TabsTrigger,
   matchRange,
 } from "aperia-ds5"
-import { IconButton } from "../recipes"
+import { EmptyMessage, IconButton } from "../recipes"
 import { initials } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { BeforeAfter, Screen } from "./before-after"
@@ -285,7 +284,7 @@ function NotificationList({
   onOpen: (id: number) => void
 }) {
   if (notes.length === 0)
-    return <EmptyState icon={BellIcon} title={empty} className="py-10" />
+    return <EmptyMessage icon={BellIcon} title={empty} className="py-10" />
   return (
     <ItemGroup className="gap-0 p-1 has-data-[size=sm]:gap-0">
       {notes.map((note) => (
@@ -495,7 +494,7 @@ export function SearchAndNotificationsBeforeAfter() {
             </Command>
           </div>
           <div className="overflow-hidden rounded-xl bg-popover ring-[0.5px] ring-border">
-            <EmptyState
+            <EmptyMessage
               icon={BellIcon}
               title="No Unread Notifications"
               className="py-6"

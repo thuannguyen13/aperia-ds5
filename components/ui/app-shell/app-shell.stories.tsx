@@ -10,13 +10,14 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 
+import { AppSidebarNotifications, AppSidebarSearch } from "./sidebar-entries"
 import {
   AppSidebar,
-  AppSidebarNotifications,
-  AppSidebarSearch,
-  type AppNavGroup,
-} from "./app-sidebar"
+  type AppPage,
+} from "@/docs/design-language/recipes/app-sidebar"
+import { AppAccount } from "./app-account"
 import { AppContent } from "./app-content"
+import { AppMain, AppPane, AppTopBarSearch } from "./app-main"
 import { AppHeader, PageHeader, type AppCrumbs } from "./app-header"
 import { RecordActions } from "./record-actions"
 import { opensOnClick } from "./open-record"
@@ -26,6 +27,7 @@ import { Button } from "../button/button"
 import { Card, CardHeader, CardTitle } from "../card/card"
 import { ListToolbar } from "../list-toolbar/list-toolbar"
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -35,7 +37,13 @@ import {
 } from "../command/command"
 import { DropdownMenuItem } from "../dropdown-menu/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
-import { SidebarInset, SidebarProvider } from "../sidebar/sidebar"
+import { SidebarProvider } from "../sidebar/sidebar"
+import {
+  TopBar,
+  TopBarContent,
+  TopBarEnd,
+  TopBarStart,
+} from "../top-bar/top-bar"
 import {
   Table,
   TableBody,
@@ -45,16 +53,13 @@ import {
   TableRow,
 } from "../table/table"
 
-const GROUPS: AppNavGroup[] = [
-  {
-    items: [
-      { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
-      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
-      { href: "/prospects", label: "Prospects", icon: Building2Icon },
-      { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
-      { href: "/settings", label: "Settings", icon: SettingsIcon },
-    ],
-  },
+// The app's sidebar is the docs example (docs/design-language/recipes/app-sidebar.tsx), as an app writes its own.
+const TODO: AppPage = { href: "/todo", label: "To Do", icon: CalendarCheckIcon }
+const PAGES: AppPage[] = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
+  { href: "/prospects", label: "Prospects", icon: Building2Icon },
+  { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
+  { href: "/settings", label: "Settings", icon: SettingsIcon },
 ]
 
 const PROSPECTS = [
@@ -93,11 +98,30 @@ const StoryLink = ({ href, ...props }: React.ComponentProps<"a">) => (
   <a href={href} onClick={(event) => event.preventDefault()} {...props} />
 )
 
+const ACCOUNT = (
+  <AppAccount
+    user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+    items={
+      <DropdownMenuItem>
+        <BellIcon />
+        Notification Settings
+      </DropdownMenuItem>
+    }
+    onSignOut={() => {}}
+  />
+)
+
 function Shell({
   path,
   crumbs,
+  topBar,
+  sidebar = true,
   children,
 }: {
+  /** Search in a top bar above the pane, in place of the sidebar's Search entry. */
+  topBar?: boolean
+  /** Without a sidebar, the top bar holds the logo, Search and the account. */
+  sidebar?: boolean
   path: string
   crumbs?: AppCrumbs
   children: React.ReactNode
@@ -105,53 +129,88 @@ function Shell({
   const [searching, setSearching] = React.useState(false)
   return (
     <SidebarProvider className="h-svh min-h-0">
-      <AppSidebar
-        brand={{ name: "Aperia Sales Portal" }}
-        groups={GROUPS}
-        currentPath={path}
-        link={StoryLink}
-        notificationsAfter="/todo"
-        search={<AppSidebarSearch onOpen={() => setSearching(true)} />}
-        notifications={
-          <Popover>
-            <PopoverTrigger asChild>
-              <AppSidebarNotifications icon={BellIcon} unread={3} />
-            </PopoverTrigger>
-            <PopoverContent
-              side="right"
-              align="start"
-              sideOffset={8}
-              className="text-sm"
-            >
-              The app's notifications panel.
-            </PopoverContent>
-          </Popover>
-        }
-        user={{ name: "Dana Whitfield", role: "Sales Manager" }}
-        accountItems={
-          <DropdownMenuItem>
-            <BellIcon />
-            Notification Settings
-          </DropdownMenuItem>
-        }
-        onSignOut={() => {}}
-      />
+      {sidebar && (
+        <AppSidebar
+          name="Aperia Sales Portal"
+          currentPath={path}
+          link={StoryLink}
+          groups={[
+            {
+              items: [
+                // With a top bar, Search sits there instead.
+                ...(topBar
+                  ? []
+                  : [<AppSidebarSearch onOpen={() => setSearching(true)} />]),
+                TODO,
+                // Notifications follows the user's To Do.
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <AppSidebarNotifications icon={BellIcon} unread={3} />
+                  </PopoverTrigger>
+                  <PopoverContent
+                    side="right"
+                    align="start"
+                    sideOffset={8}
+                    className="text-sm"
+                  >
+                    The app's notifications panel.
+                  </PopoverContent>
+                </Popover>,
+                ...PAGES,
+              ],
+            },
+          ]}
+          account={ACCOUNT}
+        />
+      )}
       <CommandDialog open={searching} onOpenChange={setSearching}>
-        <CommandInput placeholder="Search" />
-        <CommandList>
-          <CommandEmpty>No Results</CommandEmpty>
-          <CommandGroup heading="Prospects">
-            {PROSPECTS.map((row) => (
-              <CommandItem key={row.id}>{row.name}</CommandItem>
-            ))}
-          </CommandGroup>
-        </CommandList>
+        {/* `CommandDialog` is the panel alone: the field and the list need `Command` around them. */}
+        <Command>
+          <CommandInput placeholder="Search" />
+          <CommandList>
+            <CommandEmpty>No Results</CommandEmpty>
+            <CommandGroup heading="Prospects">
+              {PROSPECTS.map((row) => (
+                <CommandItem key={row.id}>{row.name}</CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
       </CommandDialog>
-      <SidebarInset className="min-h-0 overflow-hidden">
-        <AppHeader crumbs={crumbs} link={StoryLink}>
-          <AppContent>{children}</AppContent>
-        </AppHeader>
-      </SidebarInset>
+      <AppMain
+        topBar={
+          !sidebar ? (
+            <TopBar>
+              <TopBarStart className="pr-4 text-sidebar-foreground">
+                <span className="flex size-6 items-center justify-center rounded bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+                  A
+                </span>
+                <span className="text-sm font-semibold">
+                  Aperia Sales Portal
+                </span>
+              </TopBarStart>
+              <TopBarContent>
+                <AppTopBarSearch onOpen={() => setSearching(true)} />
+              </TopBarContent>
+              <TopBarEnd>{ACCOUNT}</TopBarEnd>
+            </TopBar>
+          ) : (
+            topBar && (
+              <TopBar>
+                <TopBarContent>
+                  <AppTopBarSearch onOpen={() => setSearching(true)} />
+                </TopBarContent>
+              </TopBar>
+            )
+          )
+        }
+      >
+        <AppPane>
+          <AppHeader crumbs={crumbs} link={StoryLink} sidebar={sidebar}>
+            <AppContent>{children}</AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
     </SidebarProvider>
   )
 }
@@ -196,10 +255,16 @@ function ProspectsTable({ onOpen }: { onOpen: (name: string) => void }) {
   )
 }
 
-function ListPage() {
+function ListPage({
+  topBar,
+  sidebar,
+}: {
+  topBar?: boolean
+  sidebar?: boolean
+}) {
   const [opened, setOpened] = React.useState<string | null>(null)
   return (
-    <Shell path="/prospects" crumbs={[]}>
+    <Shell path="/prospects" crumbs={[]} topBar={topBar} sidebar={sidebar}>
       <PageHeader
         title="Prospects"
         subtitle={
@@ -268,7 +333,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "The Aperia app shell: `AppSidebar` (brand, search with ⌘K, pages, notifications, account), `AppHeader` (sidebar toggle and breadcrumb only), `PageHeader` (title, subtitle, actions, properties) with `RecordActions`, and `opensOnClick` for rows that open their record. Routes, the link component and the user come in as props.",
+          "The Aperia app shell, with a sidebar, a top bar, and panes that hold the pages.",
       },
     },
   },
@@ -280,6 +345,16 @@ type Story = StoryObj
 export const List: Story = { render: () => <ListPage /> }
 
 export const Record: Story = { render: () => <RecordPage /> }
+
+/** A sidebar with a top bar above the pane, and Search in the top bar. */
+export const WithTopBar: Story = {
+  render: () => <ListPage topBar />,
+}
+
+/** A top bar alone, holding the logo, Search, and the account. */
+export const TopBarOnly: Story = {
+  render: () => <ListPage sidebar={false} />,
+}
 
 export const RecordDark: Story = {
   name: "Record (Dark)",

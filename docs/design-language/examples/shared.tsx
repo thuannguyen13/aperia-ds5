@@ -9,8 +9,7 @@ import {
   opensOnClick,
 } from "aperia-ds5"
 
-export { EmptyState } from "aperia-ds5"
-export { IconButton, TitledCard } from "../recipes"
+export { EmptyMessage, IconButton, TitledCard } from "../recipes"
 
 export const TASKS = [
   {

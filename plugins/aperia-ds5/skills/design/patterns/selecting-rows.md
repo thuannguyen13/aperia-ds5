@@ -166,8 +166,8 @@ matches the rows in view.
 - Edit Selected opens `FormSheet` (`title` "Edit 3 Merchants") with `SheetForm` (`submit` "Save Changes"). Its first
   field is a `Select` of the fields that can change together. The second field is the control that the record's own
   sheet uses for the chosen field.
-- Delete Selected opens `ConfirmDialog` with `title` "Delete 3 Merchants?", `action` "Delete 3 Merchants", and the
-  line "This permanently deletes the 3 selected merchants." as `children`.
+- Delete Selected opens an `AlertDialog` with the title "Delete 3 Merchants?", the action "Delete 3 Merchants", and the
+  line "This permanently deletes the 3 selected merchants." as its description.
 - A blocked Delete Selected is `disabled`, inside `ReasonTooltip` with the reason. Build the reason with `plural` from
   `aperia-ds5/format`, so one record reads "is" and several read "are".
 

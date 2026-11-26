@@ -1,12 +1,12 @@
 import { PlusIcon } from "lucide-react"
 import { Button, CardContent, PageHeader } from "aperia-ds5"
-import { Anatomy } from "../anatomy"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { DetailRow, DetailSection, StatTile, TitledCard } from "../recipes"
 import { TaskTable } from "./shared"
 
-// The Anatomy drawing of the Page Layout page: a record's page inside the page column, from its page header down. Each
-// section is marked in the order of the part list in page-layout.md: the page header, the row of tiles, the main
-// column, and the side column. The spacing between them is the page column's `gap-5`, and `gap-4` between cards.
+// The Anatomy drawing of the Page Layout page: a record's page inside the page column, from its page header down, with
+// its legend. The page is in the shared-rules form (converted-pages.json), so the part list lives here, not in
+// page-layout.md. The spacing between the sections is the page column's `gap-5`, and `gap-4` between cards.
 
 const CONTACTS = ["Dana Whitfield", "Marcus Lee", "Priya Raman"]
 
@@ -60,8 +60,28 @@ function RecordPage() {
   )
 }
 
+/** The page's parts, numbered like the drawing's markers. */
+const PARTS = [
+  <AnatomyPart name="Page header">
+    The page's title, its actions, and its key facts, first on every page.
+  </AnatomyPart>,
+  <AnatomyPart name="Tiles" optional>
+    A row of boxes, each with one number that people check at a glance, such as
+    Open Tasks.
+  </AnatomyPart>,
+  <AnatomyPart name="Main column">
+    The wider column of cards, with the page's own content and work, such as
+    Details and Tasks.
+  </AnatomyPart>,
+  <AnatomyPart name="Side column" optional>
+    A narrow column of cards at the right, with related records and people, such
+    as Contacts.
+  </AnatomyPart>,
+]
+
 export const pageLayoutAnatomy = (
   <Anatomy
+    legend={PARTS}
     targets={{
       1: { selector: "[data-slot=page-header]", side: "left" },
       2: { selector: "[data-tiles]", side: "left" },

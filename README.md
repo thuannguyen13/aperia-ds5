@@ -146,8 +146,8 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
 />
 ```
 
-The table draws the list toolbar (search, filters, Sort, and a Columns menu), the table, and the count and pages
-under it. Headings do not sort when clicked; Sort does. For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
+The table draws the list toolbar (search, filters, and Sort), the table, and the count and pages
+under it. Sort sets the order; `headingSort` lets the column headings set it too, off by default. For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
 
 ### Package exports
 
@@ -187,12 +187,12 @@ the same box as the components.
 
 ## App shell
 
-Every Aperia app uses the same sidebar, top bar and page header. Wire them once in the app's layout (Next.js shown; any
+Every Aperia app uses the same shell: a sidebar, a top bar or both, and a pane that holds the page. Wire them once in the app's layout (Next.js shown; any
 router works through `link`):
 
 ```tsx
 import Link from "next/link"
-import { AppSidebar, AppSidebarSearch, AppHeader, AppContent, SidebarInset, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppSidebar, AppSidebarSearch, AppAccount, AppMain, AppPane, AppHeader, AppContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
 
 <TooltipProvider>
   <SidebarProvider className="h-svh min-h-0">
@@ -203,14 +203,15 @@ import { AppSidebar, AppSidebarSearch, AppHeader, AppContent, SidebarInset, Side
       link={Link}
       search={<AppSidebarSearch onOpen={openSearch} />}
       notifications={<YourNotifications />} // AppSidebarNotifications inside your popover
-      user={{ name: user.name, role: user.roleName }}
-      onSignOut={signOut}
+      account={<AppAccount user={{ name: user.name, role: user.roleName }} onSignOut={signOut} />}
     />
-    <SidebarInset className="min-h-0 overflow-hidden">
-      <AppHeader crumbs={crumbsBeforeTitle} link={Link}>
-        <AppContent>{children}</AppContent>
-      </AppHeader>
-    </SidebarInset>
+    <AppMain>                              {/* topBar={<TopBar>…</TopBar>} for app-wide controls */}
+      <AppPane>
+        <AppHeader crumbs={crumbsBeforeTitle} link={Link}>
+          <AppContent>{children}</AppContent>
+        </AppHeader>
+      </AppPane>
+    </AppMain>
   </SidebarProvider>
 </TooltipProvider>
 ```

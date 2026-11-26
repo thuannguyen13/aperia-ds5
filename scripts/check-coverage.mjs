@@ -20,7 +20,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const UI_DIR = join(__dirname, "..", "components", "ui")
 const FILE_URL = "https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id="
 
-// Figma page per component folder, same IDs as the page list in CLAUDE.md.
+// Figma page per component folder. CLAUDE.md points here for these page IDs.
 // Checked against the Figma API: every template node sits on its folder's page.
 // Folders with no Figma page (attachment, bubble, marker, message,
 // native-select) are left out and render "—".

@@ -10,8 +10,15 @@ import {
   XIcon,
 } from "lucide-react"
 import { Button } from "../button/button"
-import { DayRangeFields } from "../day-range-fields/day-range-fields"
-import { EmptyState } from "../empty-state/empty-state"
+import { DatePicker } from "../date-picker/date-picker"
+import {
+  Empty,
+  EmptyDescription,
+  EmptyContent,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "../empty/empty"
 import { Field, FieldLabel } from "../field/field"
 import { IconButton } from "../icon-button/icon-button"
 import {
@@ -46,6 +53,7 @@ import { FilterBuilder } from "./filter-builder"
 import { FILTER_ICONS, FilterValueEditor, withOperator } from "./filter-value"
 import {
   OPERATORS,
+  describeRule,
   describeValues,
   isComplete,
   newRule,
@@ -71,7 +79,7 @@ export type ListFilters = {
    * `advanced` (the default): one Filter button that counts the filters on and opens them in a popover as rows of
    * Column, Operator and Value, where a row's column can change in place. `simple`: every field is a fixed control on
    * the row, one click to pick, for a list with four filters or fewer. An enum is a select of one choice, a boolean a
-   * switch, and a day a From and To. Text, number and amount fields need advanced filters.
+   * switch, and a day a date picker of a span of days. Text, number and amount fields need advanced filters.
    */
   form?: "advanced" | "simple"
 }
@@ -180,10 +188,7 @@ export function ListToolbar({
       return field.type === "boolean"
         ? field.label
         : describeValues(field, rule)
-    const operator = OPERATORS[field.type].find(
-      (each) => each.value === rule.operator
-    )
-    return `${field.label} ${operator?.label ?? ""} ${describeValues(field, rule)}`
+    return `${field.label} ${describeRule(field, rule)}`
   }
 
   return (
@@ -400,10 +405,7 @@ export function ListToolbar({
                   <RowList>
                     {shownRows.map((rule) => {
                       const field = fieldOf(rule)!
-                      const values = describeValues(field, rule)
-                      const operator = OPERATORS[field.type].find(
-                        (each) => each.value === rule.operator
-                      )
+                      const values = describeRule(field, rule)
                       return (
                         // The row opens the filter; its own × removes it, as on a desktop filter row.
                         <div
@@ -415,14 +417,7 @@ export function ListToolbar({
                             className="min-w-0 flex-1 hover:bg-transparent focus-visible:bg-transparent focus-visible:outline-none"
                             onClick={() => setStep(rule.id!)}
                           >
-                            <Summary
-                              label={field.label}
-                              value={
-                                values
-                                  ? `${operator?.label ?? ""} ${values}`
-                                  : ""
-                              }
-                            />
+                            <Summary label={field.label} value={values} />
                           </StepRow>
                           <IconButton
                             label="Remove Filter"
@@ -469,7 +464,7 @@ const spanRule = (
     ? { field: field.id, operator: "between", values: [from, to] }
     : null
 
-/** A fixed filter on the toolbar's row: a select of one choice, a switch, or a From and To. */
+/** A fixed filter on the toolbar's row: a select of one choice, a switch, or a span of days. */
 function FilterDropdown({
   field,
   rule,
@@ -495,11 +490,13 @@ function FilterDropdown({
     )
   if (field.type === "day")
     return (
-      <DayRangeFields
-        label={field.label}
-        from={rule?.values[0] ?? ""}
-        to={rule?.values[1] ?? ""}
-        onChange={(from, to) => onChange(spanRule(field, from, to))}
+      <DatePicker
+        mode="range"
+        // Its name while no day is picked, as a select shows its name.
+        placeholder={field.label}
+        aria-label={`Filter by ${field.label}`}
+        value={{ from: rule?.values[0] ?? "", to: rule?.values[1] ?? "" }}
+        onChange={({ from, to }) => onChange(spanRule(field, from, to))}
       />
     )
   if (field.type !== "enum") return null
@@ -535,7 +532,7 @@ function FilterDropdown({
   )
 }
 
-/** A fixed filter in the phone's sheet: its choices as radios, a switch, or a From and To under its name. */
+/** A fixed filter in the phone's sheet: its choices as radios, a switch, or a span of days under its name. */
 function SheetDropdown({
   field,
   rule,
@@ -568,14 +565,13 @@ function SheetDropdown({
             {field.label}
           </p>
         )}
-        <DayRangeFields
-          label={field.label}
-          labelledBy={bare ? undefined : id}
-          // One width for From and To, so the two fields line up one under the other.
-          className="[&_label]:w-8"
-          from={rule?.values[0] ?? ""}
-          to={rule?.values[1] ?? ""}
-          onChange={(from, to) => onChange(spanRule(field, from, to))}
+        <DatePicker
+          mode="range"
+          aria-label={bare ? field.label : undefined}
+          aria-labelledby={bare ? undefined : id}
+          className="w-full"
+          value={{ from: rule?.values[0] ?? "", to: rule?.values[1] ?? "" }}
+          onChange={({ from, to }) => onChange(spanRule(field, from, to))}
         />
       </div>
     )
@@ -726,30 +722,43 @@ function RuleEditor({
   )
 }
 
+const NO_RESULTS_LINE = {
+  search: "Adjust your search criteria.",
+  filters: "Adjust your filter criteria.",
+  both: "Adjust your search or filters.",
+} as const
+
 /**
- * What a search finds nothing for. With `onClear`, a list's way back: "No matching results." and Clear Filters, which
- * clears them all; without it (a search with no filters), the title alone.
+ * What a search or a set of filters finds nothing for: "No Results" and a line that says what to change. `by` names
+ * what narrowed the list: a search, filters, or both. Left out, it is both with `onClear` and a search without.
+ * `onClear` adds Clear Filters, a list's way back, where there are filters to clear.
  */
 export function NoResults({
+  by,
   onClear,
   className,
 }: {
+  by?: keyof typeof NO_RESULTS_LINE
   onClear?: () => void
   className?: string
 }) {
+  const narrowedBy = by ?? (onClear ? "both" : "search")
   return (
-    <EmptyState
-      className={className}
-      icon={SearchIcon}
-      title="No Results"
-      description={onClear && "No matching results."}
-      action={
-        onClear && (
+    <Empty className={className}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <SearchIcon />
+        </EmptyMedia>
+        <EmptyTitle>No Results</EmptyTitle>
+        <EmptyDescription>{NO_RESULTS_LINE[narrowedBy]}</EmptyDescription>
+      </EmptyHeader>
+      {onClear && narrowedBy !== "search" && (
+        <EmptyContent>
           <Button variant="outline" onClick={onClear}>
             Clear Filters
           </Button>
-        )
-      }
-    />
+        </EmptyContent>
+      )}
+    </Empty>
   )
 }

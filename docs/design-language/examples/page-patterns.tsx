@@ -1,13 +1,8 @@
 import type { ReactNode } from "react"
-import { SearchIcon } from "lucide-react"
 import {
   Avatar,
   AvatarFallback,
-  Button,
   CardContent,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Item,
   ItemContent,
   ItemDescription,
@@ -23,34 +18,10 @@ import {
   ListSkeleton,
   NoneText,
 } from "../recipes"
-import { cn } from "@/lib/utils"
 import { DoDont } from "../blocks"
-import { TaskTable, TitledCard, Wide } from "./shared"
+import { TitledCard, Wide } from "./shared"
 
 // Live Do / Don't pairs for the Patterns pages on the app's frame, pages and lists, keyed by each page's rule heading.
-
-/** A small page: its header, a toolbar and a card, stacked with `gap` (20px) or touching. */
-function MiniPage({ gap }: { gap: boolean }) {
-  return (
-    <div
-      className={cn("flex w-full max-w-2xl flex-col", gap ? "gap-5" : "gap-0")}
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold tracking-tight">Tasks</h2>
-        <Button>Add Task</Button>
-      </div>
-      <InputGroup className="max-w-56">
-        <InputGroupAddon>
-          <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupInput placeholder="Search tasks" aria-label="Search tasks" />
-      </InputGroup>
-      <TitledCard title="Open Tasks">
-        <TaskTable />
-      </TitledCard>
-    </div>
-  )
-}
 
 const PEOPLE = [
   { name: "Dana Whitfield", role: "Sales Manager" },
@@ -125,15 +96,6 @@ function Details({ right }: { right: boolean }) {
 }
 
 export const pageLayoutExamples = {
-  "Space sections evenly": (
-    <DoDont
-      stack
-      good={<MiniPage gap />}
-      bad={<MiniPage gap={false} />}
-      goodNote="the header, the search and the card 20px apart"
-      badNote="sections touching"
-    />
-  ),
   "Put content on its title's line": (
     <DoDont
       good={<Contacts aligned />}

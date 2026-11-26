@@ -10,7 +10,6 @@ import {
 import {
   Badge,
   Button,
-  EmptyState,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -34,7 +33,7 @@ import {
   type FilterRule,
   type SortField,
 } from "aperia-ds5"
-import { ListSkeleton, MoneyValue } from "../recipes"
+import { EmptyMessage, ListSkeleton, MoneyValue } from "../recipes"
 import { BeforeAfter, Screen } from "./before-after"
 
 type Prospect = {
@@ -220,7 +219,7 @@ export function ListPageExample() {
       ) : state === "empty" ? (
         <>
           {header}
-          <EmptyState
+          <EmptyMessage
             icon={Building2Icon}
             title="No Prospects"
             className="surface"
@@ -251,6 +250,13 @@ export function ListPageExample() {
           {rows.length === 0 ? (
             <NoResults
               className="surface"
+              by={
+                query && rules.length
+                  ? "both"
+                  : rules.length
+                    ? "filters"
+                    : "search"
+              }
               onClear={() => {
                 setQuery("")
                 setRules([])

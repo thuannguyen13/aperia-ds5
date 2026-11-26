@@ -9,9 +9,9 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import {
+  AppAccount,
   AppContent,
   AppHeader,
-  AppSidebar,
   AppSidebarNotifications,
   AppSidebarSearch,
   Popover,
@@ -19,8 +19,8 @@ import {
   PopoverTrigger,
   SidebarInset,
   SidebarProvider,
-  type AppNavGroup,
 } from "aperia-ds5"
+import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 import { NotificationsPanel } from "./search-and-notifications.example"
 
 // The Notifications entry in the sidebar with its panel open, drawn in its own frame for an Anatomy drawing
@@ -35,7 +35,7 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const GROUPS: AppNavGroup[] = [
+const GROUPS: AppPageGroup[] = [
   {
     items: [
       { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
@@ -74,28 +74,37 @@ function NotificationsOpen() {
     <div ref={root}>
       <SidebarProvider className="h-svh min-h-0">
         <AppSidebar
-          brand={{ name: "Aperia Sales Portal" }}
-          groups={GROUPS}
+          name="Aperia Sales Portal"
+          groups={[
+            {
+              items: [
+                <AppSidebarSearch onOpen={() => {}} />,
+                GROUPS[0].items[0],
+                // Notifications follows the user's To Do.
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <AppSidebarNotifications icon={BellIcon} unread={3} />
+                  </PopoverTrigger>
+                  <PopoverContent
+                    side="right"
+                    align="start"
+                    sideOffset={8}
+                    className="w-96 gap-0 rounded-xl bg-transparent p-0 shadow-none ring-0"
+                  >
+                    <NotificationsPanel />
+                  </PopoverContent>
+                </Popover>,
+                ...GROUPS[0].items.slice(1),
+              ],
+            },
+          ]}
           currentPath="/prospects"
           link={Link}
-          notificationsAfter="/todo"
-          search={<AppSidebarSearch onOpen={() => {}} />}
-          notifications={
-            <Popover>
-              <PopoverTrigger asChild>
-                <AppSidebarNotifications icon={BellIcon} unread={3} />
-              </PopoverTrigger>
-              <PopoverContent
-                side="right"
-                align="start"
-                sideOffset={8}
-                className="w-96 gap-0 rounded-xl bg-transparent p-0 shadow-none ring-0"
-              >
-                <NotificationsPanel />
-              </PopoverContent>
-            </Popover>
+          account={
+            <AppAccount
+              user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+            />
           }
-          user={{ name: "Dana Whitfield", role: "Sales Manager" }}
         />
         <SidebarInset className="min-h-0 overflow-hidden">
           <AppHeader crumbs={[]} link={Link}>

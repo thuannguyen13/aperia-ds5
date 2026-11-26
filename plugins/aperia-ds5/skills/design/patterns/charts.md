@@ -118,7 +118,7 @@ total goes in the card header's figure. The page's headline numbers go in tiles 
   series or more.
 - Format axis amounts with `money` from `aperia-ds5/format` and give that axis `width="auto"`, so a full amount fits.
 - Put the chart in the titled card from [Card](../components/card.md), in `<div className="px-4 pb-4">`. With no data,
-  render `EmptyState` there instead.
+  render an empty state built from `Empty` there instead.
 
 ```tsx
 // AppCard is the app's own titled card, built once as Card shows.

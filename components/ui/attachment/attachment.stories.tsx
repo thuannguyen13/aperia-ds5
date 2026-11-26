@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { FileTextIcon, FileSpreadsheetIcon, XIcon, RotateCwIcon, CircleAlertIcon } from "lucide-react"
+import {
+  FileTextIcon,
+  FileSpreadsheetIcon,
+  XIcon,
+  RotateCwIcon,
+  CircleAlertIcon,
+} from "lucide-react"
 import {
   Attachment,
   AttachmentGroup,
@@ -155,7 +161,7 @@ export const Vertical: Story = {
   ),
 }
 
-export const ImagePreview: Story = {
+export const WithImage: Story = {
   render: ({ state, size, orientation }) => (
     <Attachment state={state} size={size} orientation={orientation}>
       <AttachmentMedia variant="image">

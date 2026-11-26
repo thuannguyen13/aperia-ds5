@@ -10,7 +10,7 @@ const meta: Meta<typeof StatusDot> = {
     docs: {
       description: {
         component:
-          "A condition inside a line of text or a dense cell: a small dot in the state's deep color, then the word in body text. `dot` is the app's class for the pair's deep color. The colors here stand in for an app's brand file.",
+          "A small dot and a word that show a condition inside a line of text or a dense cell.",
       },
     },
   },

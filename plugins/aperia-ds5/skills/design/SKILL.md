@@ -10,8 +10,9 @@ interactions. Apps differ in their features, not their look. This skill tells yo
 sets for itself. Defaults from shadcn/ui are not this language: where this skill and a default differ, this skill
 wins.
 
-**Version.** This skill is written for **aperia-ds5 0.3.x** (0.3.0 and later). It is delivered separately from the
-library, so first read `version` in the app's `node_modules/aperia-ds5/package.json`. If it is older, or a component
+**Version.** This skill is written for **aperia-ds5 0.3.x** (0.3.0 and later). The plugin follows the
+library's `main` branch, so first read `version` in the app's `node_modules/aperia-ds5/package.json`, and read component
+files from that installed copy. If it is older, or a component
 this skill names (such as `AppSidebar` or `opensOnClick`) is not exported, tell the user to upgrade aperia-ds5 before you
 follow the component guidance; the look, copy and review rules still apply.
 
@@ -54,7 +55,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 - **Get Started**: [Overview](overview.md), [For Designers](get-started/for-designers.md) and
   [For Developers](get-started/for-developers.md).
 - **Foundations** (rules across every screen): [Accessibility](foundations/accessibility.md); Layout:
-  [Scaffold](foundations/scaffold.md), [Page Layout](foundations/page-layout.md), [Screen Sizes](foundations/screen-sizes.md), [Spacing](foundations/spacing.md), [Sizes](foundations/sizes.md); Content Design:
+  [App Shell](foundations/app-shell.md), [Page Layout](foundations/page-layout.md), [Screen Sizes](foundations/screen-sizes.md), [Spacing](foundations/spacing.md), [Sizes](foundations/sizes.md); Content Design:
   [Copy](foundations/copy.md), [Message Templates](foundations/copy-templates.md), [Money and
   Numbers](foundations/money-and-numbers.md); States: [Loading](foundations/loading.md), [Saving and
   Feedback](foundations/saving-and-feedback.md), [Errors and Validation](foundations/errors-and-validation.md), [Empty States](foundations/empty-states.md), [Disabled With a
@@ -62,12 +63,16 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 - **Styles** (the visual values): [Surfaces and Layers](styles/surfaces-and-layers.md), [Color](styles/color.md),
   [Typography](styles/typography.md), [Border and Radius](styles/border-and-radius.md), [Elevation](styles/elevation.md),
   [Motion](styles/motion.md), [Icons](styles/icons.md).
-- **Components** (one building block in depth; every other building block's props and live examples are in
-  Storybook): [Button](components/button.md), [Card](components/card.md), [Dialog](components/dialog.md),
-  [Table](components/table.md). A pattern's components (such as `ListToolbar` or `ReasonTooltip`) are on that pattern's
-  page.
+- **Components**: one file per component in [components/](components/), named after its folder in aperia-ds5
+  (`components/date-picker.md`). Each file holds the component's lead and its guidance when it has any, then its usage,
+  examples with code, and props, generated from the code. Read the copy in the app's
+  `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/components/<dir>.md`, so what you read matches the version
+  the app has installed. A component whose guidance is on a pattern page links to it at the top of its file. Converted
+  so far: [Date Picker](components/date-picker.md), [Alert Dialog](components/alert-dialog.md),
+  [Money Input](components/money-input.md), [Sidebar](components/sidebar.md); guidance only: [Button](components/button.md),
+  [Card](components/card.md), [Dialog](components/dialog.md), [Table](components/table.md).
 - **Patterns** (how components combine into the parts of a screen; whole screens are in Examples): Navigation:
-  [App Shell](patterns/app-shell.md), [Global Search](patterns/global-search.md), [Notifications](patterns/notifications.md); Content:
+  [Global Search](patterns/global-search.md), [Notifications](patterns/notifications.md); Content:
   [Page Header](patterns/page-header.md), [Banner Alerts](patterns/banner-alerts.md),
   [Cards and Tiles](patterns/cards-and-tiles.md), [Charts](patterns/charts.md), [Details](patterns/details.md),
   [Status](patterns/status.md), [History](patterns/history.md), [People and Pictures](patterns/people-and-pictures.md); Lists:
@@ -75,7 +80,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
   [Tables](patterns/tables.md), [Selecting Rows](patterns/selecting-rows.md), [Reordering](patterns/reordering.md); Editing:
   [Buttons and Actions](patterns/buttons-and-actions.md), [Forms in Sheets](patterns/forms-in-sheets.md),
   [Pickers](patterns/pickers.md), [Confirmations and Delete](patterns/confirmations-and-delete.md),
-  [Files and Images](patterns/files-and-images.md), [Switches in a Grid](patterns/switches-in-a-grid.md).
+  [Files and Images](patterns/files-and-images.md).
 - **Examples**: [Titan and Sales Portal](examples/titan-and-sales-portal.md), the two apps before and after
   aperia-ds5.
 
@@ -88,12 +93,12 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
    delete, a picker, a person, a status). Use that pattern. If two differ, propose one and convert both.
 3. **Use the shell and the compositions**, not raw primitives. The shell ships in aperia-ds5: `AppSidebar`,
    `AppHeader`, `AppContent` (the page column, `gap-5` between sections), `PageHeader` with `RecordActions`, and
-   `opensOnClick` for rows (wiring in [App Shell](patterns/app-shell.md)). Never rebuild the sidebar, top bar or page
-   header. The system-wide patterns ship in aperia-ds5 too, each named in its pattern page's In code:
-   - cards and values: `EmptyState`, `NoResults`, `RelativeTime`;
-   - lists: `ListToolbar` (search, filters, Sort, the list's actions), `SortControl`, `ListPager` (the count and pages), `DayRangeFields`;
-   - forms and confirms: `FormSheet`, `SheetForm`, `SheetDelete`, `ConfirmDialog`, `EntityPicker`, `PickField`,
-     `DraftField`, `AddOption`, `MoneyInput`, `FileDrop`, `FilePicker`, `ImagePicker`, `SortableList`, `ReasonTooltip`;
+   `opensOnClick` for rows (wiring in [App Shell](foundations/app-shell.md)). Never rebuild the sidebar, top bar, pane
+   header or page header. The system-wide patterns ship in aperia-ds5 too, each named in its pattern page's In code:
+   - cards and values: `NoResults`, `RelativeTime`;
+   - lists: `ListToolbar` (search, filters, Sort, the list's actions), `SortControl`, `ListPager` (the count and pages);
+   - forms: `FormSheet`, `SheetForm`, `MoneyInput`, `FileDrop`, `FilePicker`, `SortableList`, `ReasonTooltip`
+     (pickers are shadcn's `Combobox` and `Select`, as [Pickers](patterns/pickers.md) shows);
    - formatters in `aperia-ds5/format` (dates, times, money, "3d ago"), and sorting, filtering and paging in
      `aperia-ds5/list`.
    Use them; never rebuild or copy one in the app. When the app needs a system-wide pattern the library lacks, raise
@@ -108,13 +113,12 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
      [History](patterns/history.md);
    - the scroll table and table group row on [Tables](patterns/tables.md), the selection bar on
      [Selecting Rows](patterns/selecting-rows.md), the status dot on [Status](patterns/status.md), the people stack on
-     [People and Pictures](patterns/people-and-pictures.md), the list skeleton on [Loading](foundations/loading.md), and
-     the flag switch on [Switches in a Grid](patterns/switches-in-a-grid.md).
+     [People and Pictures](patterns/people-and-pictures.md), and the list skeleton on [Loading](foundations/loading.md).
    Build a recipe once in the app and reuse it on every screen; never import it from aperia-ds5, which does not ship
    it. Feature patterns (status changes, notes, boards, import wizards, settings lists) are
    built in the app from these parts, the way the Examples pages show.
 4. **Apply the invariants** below, and the page for what you are placing: its pattern page, and its component page when
-   there is one. [Scaffold](foundations/scaffold.md) says which region and which place each kind of thing goes in,
+   there is one. [App Shell](foundations/app-shell.md) says which zone and which place each kind of thing goes in,
    and [Buttons and Actions](patterns/buttons-and-actions.md) says where buttons go. For a part no page shows, follow
    Styling something new on [Surfaces and Layers](styles/surfaces-and-layers.md).
 5. **Write the copy** by [Copy](foundations/copy.md), with the fixed wording in
@@ -137,7 +141,7 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 5. **Card headers come from one recipe**, the titled card on [Card](components/card.md): title, optional figure and
    action on one `min-h-8` row, so every card's first line aligns. The header, content and footer each hold their own
    space (the header its height, the content its padding), never a gap on the card. Card titles are semibold and smaller than the page title.
-6. **Empty means `EmptyState`:** an icon and "No [Items]". A second line only when it says what the title cannot (whose,
+6. **Empty means the `Empty` parts:** an icon and "No [Items]". A second line only when it says what the title cannot (whose,
    which range, what to do). Never bare text, and never a line that repeats the title.
 7. **Every record's picture is the ds5 `Avatar`.** People are circles; companies, products and teams are
    `shape="square"`. A photo or logo goes in `AvatarImage`, the initials in `AvatarFallback`. Pictures have no frame
@@ -148,8 +152,8 @@ disabled. Rules are numbered and cited by page and number ("Sort 2"); each has a
 9. **Status color means state,** from the app's tinted pairs (a pale fill with deep text), one word and one color per
    state across screens ([Status](patterns/status.md)). It sits only on a badge, a dot beside its word, or an alert, never
    on a tile's number, a row, or a switch. Never use solid primary buttons as status pills.
-10. **Tables show, sheets edit.** A row opens its record. Edit and Delete live on the record page, or in the sheet for a
-    small record, not on the row ([Tables](patterns/tables.md), A page or a sheet for the record).
+10. **Tables show, sheets edit.** A row opens its record. A row's actions sit in a More actions menu at its end, with
+    at most two frequent ones as icon buttons before it ([Tables](patterns/tables.md), Actions on a row).
 11. **Errors in place:** an error shows where its action happened, such as beside its field, above a form's or dialog's
     buttons, or above the grid for a control that saves on change. The form stays open with what was typed. A toast
     shows an error only when nothing on screen holds it, and then it stays until closed. See Message Templates. Toasts
@@ -178,9 +182,9 @@ Run the app (`npm run dev`) and take the screenshots with any browser you can dr
 where you work, do not call the screen done: end your reply by saying the screenshot review did not run, and list the
 lines below for the user to check in their browser.
 
-- [ ] **The top bar holds the breadcrumb only** (and the sidebar toggle on a phone): no title, status chips, dates,
-      filters or buttons.
-- [ ] **One title.** The page names itself once, in `PageHeader`; it is not repeated in the top bar or a card.
+- [ ] **The pane header holds the breadcrumb** (and the sidebar toggle on a phone): no page title, status chips,
+      filters or page buttons. A control that changes every page sits in the top bar (`TopBar`).
+- [ ] **One title.** The page names itself once, in `PageHeader`; it is not repeated in the pane header or a card.
 - [ ] **Rows open records.** A click anywhere on a row opens it. No per-row "Open" or "View" button, and no row whose
       name alone is a link.
 - [ ] **Cards use the titled card recipe.** No card draws its own header, and a collapsible card uses its disclosure,
@@ -194,7 +198,7 @@ lines below for the user to check in their browser.
 - [ ] The only colors the app sets are its status, chart and avatar colors, the app loads Inter, and no app CSS
       restyles an aperia-ds5 component.
 - [ ] No border thicker than `--default-border-width` on a surface, and no bordered box inside a card.
-- [ ] Every empty or no-match state is `EmptyState`, and its second line adds something.
+- [ ] Every empty or no-match state is built from `Empty`, and its second line adds something.
 - [ ] Every icon-only button has a tooltip.
 - [ ] An action the role can never take is left out; one blocked for now is disabled with its reason
       ([Disabled With a Reason](foundations/disabled-with-a-reason.md)).

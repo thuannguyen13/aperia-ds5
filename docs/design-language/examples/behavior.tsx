@@ -2,22 +2,37 @@ import { useId, useState } from "react"
 import { toast } from "aperia-ds5"
 import { EllipsisIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   BlockedMenuItem,
   Button,
   Checkbox,
-  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Field,
+  FieldDescription,
   FieldError,
+  FieldGroup,
   FieldLabel,
+  Label,
   FormSheet,
   IN_USE_DELETE,
   Input,
   RecordActions,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Sheet,
   SheetContent,
   SheetFooter,
@@ -25,13 +40,13 @@ import {
   SheetTitle,
   SheetForm,
   Spinner,
+  Switch,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
   useSheet,
   useSheetForm,
 } from "aperia-ds5"
-import { FlagSwitch } from "../recipes"
 import { DoDont, Example } from "../blocks"
 
 // Live examples for Saving and Feedback and for Disabled With a Reason, keyed by the page's headings. The toasts here
@@ -39,7 +54,7 @@ import { DoDont, Example } from "../blocks"
 
 const noop = () => {}
 
-/** Two channels of one notification, each a flag switch, with an optional Save button under them for a Don't. */
+/** Two channels of one notification, each a switch, with an optional Save button under them for a Don't. */
 function Channels({
   withSave = false,
   onFlip,
@@ -58,14 +73,18 @@ function Channels({
       ).map(([key, label]) => (
         <div key={key} className="flex items-center gap-3">
           <span className="w-14 text-muted-foreground">{label}</span>
-          <FlagSwitch
-            on={value[key]}
-            label={`Pipeline: Opportunity assignment, ${label}`}
-            onChange={(on) => {
-              setValue((was) => ({ ...was, [key]: on }))
-              onFlip?.(on)
-            }}
-          />
+          <Label>
+            <Switch
+              size="sm"
+              checked={value[key]}
+              aria-label={`Pipeline: Opportunity assignment, ${label}`}
+              onCheckedChange={(on) => {
+                setValue((was) => ({ ...was, [key]: on }))
+                onFlip?.(on)
+              }}
+            />
+            {value[key] ? "Yes" : "No"}
+          </Label>
         </div>
       ))}
       {withSave && <Button className="mt-3">Save Changes</Button>}
@@ -110,16 +129,22 @@ function TickWithQuestion() {
         }
       />
       <FieldLabel htmlFor={id}>Send Proposal</FieldLabel>
-      <ConfirmDialog
-        open={asking}
-        onOpenChange={setAsking}
-        title="Mark Task as Done?"
-        action="Mark as Done"
-        variant="default"
-        onConfirm={() => setDone(true)}
-      >
-        You are marking Send Proposal as done.
-      </ConfirmDialog>
+      <AlertDialog open={asking} onOpenChange={setAsking}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Mark Task as Done?</AlertDialogTitle>
+            <AlertDialogDescription>
+              You are marking Send Proposal as done.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => setDone(true)}>
+              Mark as Done
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Field>
   )
 }
@@ -254,6 +279,68 @@ export const savingExamples = {
     />
   ),
 }
+
+const MERCHANTS: Record<string, string[]> = {
+  "Northwind Payments": ["Lone Star Grocers", "Bayou Auto Parts"],
+  "Blue Harbor Bank": ["Pecan Street Coffee"],
+}
+
+// A field that waits on another: while no prospect is picked, the Merchant field is disabled and its description is
+// the reason.
+function DependentField() {
+  const [prospect, setProspect] = useState<string>()
+  const noteId = useId()
+  const disabled = !prospect
+  return (
+    <FieldGroup className="w-80">
+      <Field>
+        <FieldLabel htmlFor="dependent-prospect">Prospect</FieldLabel>
+        <Select value={prospect} onValueChange={setProspect}>
+          <SelectTrigger id="dependent-prospect" className="w-full">
+            <SelectValue placeholder="Pick a prospect" />
+          </SelectTrigger>
+          <SelectContent>
+            {Object.keys(MERCHANTS).map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field data-disabled={disabled || undefined}>
+        <FieldLabel htmlFor="dependent-merchant">Merchant</FieldLabel>
+        <Select key={prospect} disabled={disabled}>
+          <SelectTrigger
+            id="dependent-merchant"
+            className="w-full"
+            aria-describedby={noteId}
+          >
+            <SelectValue placeholder="Pick a merchant" />
+          </SelectTrigger>
+          <SelectContent>
+            {(prospect ? MERCHANTS[prospect] : []).map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <FieldDescription id={noteId}>
+          {disabled
+            ? "Pick a prospect first."
+            : "Only merchants boarded for this prospect."}
+        </FieldDescription>
+      </Field>
+    </FieldGroup>
+  )
+}
+
+export const dependentFieldExample = (
+  <Example caption="A Merchant field that waits on a Prospect. Its note says so until a prospect is picked.">
+    <DependentField />
+  </Example>
+)
 
 export const roleLimitExamples = {
   "How it looks and behaves": (

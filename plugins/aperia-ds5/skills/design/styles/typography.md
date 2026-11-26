@@ -35,7 +35,7 @@ find its role and use the step and weight the role names.
 | A stat tile's figure | 2XL | Semibold |
 | Card title | Base (SM in a small card) | Semibold |
 | Dialog and sheet titles | Base | Medium |
-| The breadcrumb in the top bar | Base | Medium |
+| The breadcrumb in the pane header | Base | Medium |
 | Body text, muted text, and figures | SM | Regular |
 | Buttons, labels, tabs, and table headings | SM | Medium |
 | What a person types in a field | Base on a phone, SM on a larger screen | Regular |

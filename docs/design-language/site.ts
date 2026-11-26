@@ -5,13 +5,21 @@
 
 /** A page that renders a skill file, named by its path from the skill's root. */
 export type SkillPage = { file: string }
-/** A library component's home, named by its folder under components/ui. */
+/**
+ * A library component's home, named by its folder under components/ui. Its file in the skill,
+ * `components/<dir>.md`, holds its title, its lead, its guidance when it has any, and its generated usage, examples and
+ * props.
+ */
 export type ComponentPage = {
   dir: string
   name: string
-  lead: string
-  /** The skill page that holds its guidance, shown in the home's Overview and Guidelines tabs. */
-  guide?: string
+  /**
+   * The lead, read from the component's file. A component whose file does not hold its lead yet keeps it here until
+   * the docs fan-out moves it.
+   */
+  lead?: string
+  /** The page that holds the component's guidance when its own file does not, such as a pattern page. */
+  pattern?: string
 }
 export type Group<P> = { title: string; pages: P[] }
 export type Section<P> = {
@@ -40,7 +48,7 @@ export const FOUNDATIONS: Section<SkillPage> = {
     {
       title: "Layout",
       pages: [
-        { file: "foundations/scaffold.md" },
+        { file: "foundations/app-shell.md" },
         { file: "foundations/page-layout.md" },
         { file: "foundations/screen-sizes.md" },
         { file: "foundations/spacing.md" },
@@ -93,7 +101,6 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "button",
           name: "Button",
           lead: "A button starts an action, such as saving a form or opening a sheet.",
-          guide: "components/button.md",
         },
         {
           dir: "button-group",
@@ -189,7 +196,6 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "card",
           name: "Card",
           lead: "A card groups the content and actions about one subject in a box.",
-          guide: "components/card.md",
         },
         {
           dir: "item",
@@ -200,12 +206,10 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "dialog",
           name: "Dialog",
           lead: "A dialog opens over the page to ask for a decision or a short input.",
-          guide: "components/dialog.md",
         },
         {
           dir: "alert-dialog",
           name: "Alert Dialog",
-          lead: "An alert dialog asks people to confirm an action and closes only from its buttons.",
         },
         {
           dir: "sheet",
@@ -245,12 +249,16 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "app-shell",
           name: "App Shell",
-          lead: "An app shell frames every page with a sidebar, a top bar, and a page column.",
+          lead: "An app shell frames every page with a sidebar, a top bar, or both, and a main content area.",
         },
         {
           dir: "sidebar",
           name: "Sidebar",
-          lead: "A sidebar lists the app's pages down the left side of the screen.",
+        },
+        {
+          dir: "top-bar",
+          name: "Top Bar",
+          lead: "A top bar runs across the top of the shell and holds the app's logo, its pages, Search, and the account.",
         },
         {
           dir: "breadcrumb",
@@ -306,6 +314,7 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "combobox",
           name: "Combobox",
           lead: "A combobox picks one or several options from a list that people narrow by typing.",
+          pattern: "patterns/pickers.md",
         },
         {
           dir: "slider",
@@ -318,9 +327,8 @@ export const COMPONENTS: Section<ComponentPage> = {
           lead: "A calendar picks a day or a span of days from a month grid.",
         },
         {
-          dir: "day-range-fields",
-          name: "Day Range Fields",
-          lead: "Day range fields pick a span of days with a From and a To, and either one can stay empty.",
+          dir: "date-picker",
+          name: "Date Picker",
         },
       ],
     },
@@ -391,12 +399,12 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "table",
           name: "Table",
           lead: "A table shows records in rows and columns.",
-          guide: "components/table.md",
         },
         {
           dir: "data-table",
           name: "Data Table",
           lead: "A data table is a table with sorting, filtering, column choice, and paging built in.",
+          pattern: "patterns/tables.md",
         },
       ],
     },
@@ -458,6 +466,36 @@ export const COMPONENTS: Section<ComponentPage> = {
   ],
 }
 
+// Each component's file, so its lead is written once, in the file.
+const COMPONENT_FILES = import.meta.glob<string>(
+  "../../plugins/aperia-ds5/skills/design/components/*.md",
+  { query: "?raw", import: "default", eager: true }
+)
+
+/** A component's file in the skill (`components/<dir>.md`), or undefined when it has none. */
+export const componentFileText = (dir: string) =>
+  COMPONENT_FILES[`../../plugins/aperia-ds5/skills/design/components/${dir}.md`]
+
+/** A file's lead as plain text: its first paragraph, without link targets or a closing "See …" sentence. */
+function plainLead(text: string) {
+  const paragraph = text
+    .split(/\n\s*\n/)
+    .find((block) => block.trim() && !block.trim().startsWith("#"))
+  return paragraph
+    ?.replace(/\s*\n\s*/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s*See [^.]+\.$/, "")
+    .trim()
+}
+
+for (const group of COMPONENTS.groups ?? [])
+  for (const page of group.pages) {
+    const file = componentFileText(page.dir)
+    const lead = file && plainLead(file)
+    if (lead) page.lead = lead
+  }
+
 export const PATTERNS: Section<SkillPage> = {
   title: "Patterns",
   lead: "Patterns show how components combine into the parts of a screen that every Aperia app shares, such as a list's toolbar or a record's history.",
@@ -465,7 +503,6 @@ export const PATTERNS: Section<SkillPage> = {
     {
       title: "Navigation",
       pages: [
-        { file: "patterns/app-shell.md" },
         { file: "patterns/global-search.md" },
         { file: "patterns/notifications.md" },
       ],
@@ -503,7 +540,6 @@ export const PATTERNS: Section<SkillPage> = {
         { file: "patterns/pickers.md" },
         { file: "patterns/confirmations-and-delete.md" },
         { file: "patterns/files-and-images.md" },
-        { file: "patterns/switches-in-a-grid.md" },
       ],
     },
   ],

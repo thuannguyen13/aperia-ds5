@@ -4,6 +4,9 @@ import * as React from "react"
 
 import { FieldDescription } from "../field/field"
 
+// Internal to the library's own fields (MoneyInput, FileDrop). Not exported from the barrel: an
+// app writes its field's line as a FieldDescription with its id in the field's aria-describedby.
+
 /**
  * The line under a field: why it's disabled while it is, such as "Pick a prospect first.", in place of its
  * description. The field keeps its placeholder, which says what goes in it, so the reason is never said there.

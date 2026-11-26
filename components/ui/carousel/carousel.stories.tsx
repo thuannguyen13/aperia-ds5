@@ -19,7 +19,7 @@ type Story = StoryObj<typeof Carousel>
 export const Default: Story = {
   render: () => (
     <div className="px-14">
-      <Carousel className="w-full max-w-sm">
+      <Carousel className="w-[min(24rem,70vw)]">
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index}>
@@ -41,7 +41,7 @@ export const MultipleItems: Story = {
     <div className="px-14">
       <Carousel
         opts={{ align: "start" }}
-        className="w-full max-w-lg"
+        className="w-[min(32rem,70vw)]"
       >
         <CarouselContent>
           {Array.from({ length: 6 }).map((_, index) => (
@@ -62,7 +62,7 @@ export const MultipleItems: Story = {
 export const Vertical: Story = {
   render: () => (
     <div className="py-12">
-      <Carousel orientation="vertical" className="w-full max-w-xs">
+      <Carousel orientation="vertical" className="w-[min(20rem,70vw)]">
         <CarouselContent className="h-48">
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index}>

@@ -8,7 +8,7 @@ import {
   StickyNoteIcon,
 } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
-import { EmptyState } from "@/components/ui/empty-state/empty-state"
+import { EmptyMessage } from "./empty-message"
 import {
   Timeline,
   TimelineEntry,
@@ -123,7 +123,7 @@ const meta: Meta<typeof RecordActivity<Entry>> = {
     docs: {
       description: {
         component:
-          "A record's history in a card, newest first, so the page keeps one scroll: the latest ten on the page and, past that, View All in the header opening every entry in a sheet. `list` draws the entries it's given, usually a `Timeline`, the same in the card and the sheet. Notes are the same card titled Notes, with their own empty state and `add`: Add sits in the header while there are notes, and in the empty state while there are none.",
+          "A card with a record's history, newest first, and a sheet that shows every entry.",
       },
     },
   },
@@ -200,7 +200,7 @@ export const Notes: Story = {
       list={notes}
       add={addNote}
       empty={
-        <EmptyState icon={StickyNoteIcon} title="No Notes" action={addNote} />
+        <EmptyMessage icon={StickyNoteIcon} title="No Notes" action={addNote} />
       }
     />
   ),
@@ -215,7 +215,7 @@ export const NotesEmpty: Story = {
       list={notes}
       add={addNote}
       empty={
-        <EmptyState icon={StickyNoteIcon} title="No Notes" action={addNote} />
+        <EmptyMessage icon={StickyNoteIcon} title="No Notes" action={addNote} />
       }
     />
   ),

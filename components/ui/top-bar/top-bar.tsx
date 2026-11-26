@@ -1,0 +1,84 @@
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+/**
+ * The top bar: a bar across the top of the shell, in the shell color, above Main Content. It has three parts, laid out
+ * left to right, with the jobs the sidebar's header, content and footer have top to bottom: `TopBarStart` (the logo and
+ * product name), `TopBarContent` (the pages, or Search) and `TopBarEnd` (Notifications and the account). Without a
+ * sidebar it holds the app's navigation. Beside a sidebar it holds controls that apply to every page, such as Search.
+ * Pass it to `AppMain`'s `topBar`.
+ *
+ * The bar is the shell's 40px band, 4px above and below a 32px row, the band of the sidebar's header and the pane
+ * header. It has no padding at its sides, so its content starts and ends on the pane's edges. Below md, where `AppMain`
+ * has no padding, it takes 8px at each side so nothing touches the screen's edge.
+ *
+ * It sets no text color, because a control keeps the text color around it and would turn white on its own white fill.
+ * Text and icons placed straight on the bar take `text-sidebar-foreground`.
+ *
+ * `end` is a shorthand for a `TopBarEnd`: with it, the children are the bar's content.
+ */
+function TopBar({
+  end,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"header"> & {
+  /** What sits at the right end of the bar, as a `TopBarEnd`. */
+  end?: React.ReactNode
+}) {
+  return (
+    <header
+      data-slot="top-bar"
+      className={cn(
+        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:px-2",
+        className
+      )}
+      {...props}
+    >
+      {end === undefined ? (
+        children
+      ) : (
+        <>
+          <TopBarContent>{children}</TopBarContent>
+          <TopBarEnd>{end}</TopBarEnd>
+        </>
+      )}
+    </header>
+  )
+}
+
+/** The start of the bar: the app's logo and product name, in a shell without a sidebar. */
+function TopBarStart({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="top-bar-start"
+      className={cn("flex shrink-0 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+/** The middle of the bar, which takes the room the start and end leave: the app's pages, Search, or both. */
+function TopBarContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="top-bar-content"
+      className={cn("flex min-w-0 flex-1 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+/** The end of the bar: Notifications and the account (`AppAccount`), ending on the pane's right edge. */
+function TopBarEnd({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="top-bar-end"
+      className={cn("ml-auto flex shrink-0 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+export { TopBar, TopBarStart, TopBarContent, TopBarEnd }

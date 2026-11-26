@@ -4,6 +4,7 @@ import {
   AlignLeftIcon,
   AlignRightIcon,
   BoldIcon,
+  CalendarIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   FileTextIcon,
@@ -535,11 +536,11 @@ export const THUMBS: Record<string, ReactNode> = {
       ))}
     </div>
   ),
-  "day-range-fields": (
-    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-      From <Control className="w-20 text-foreground">11/01</Control>
-      To <Control className="w-20">—</Control>
-    </div>
+  "date-picker": (
+    <Control className="text-foreground">
+      <CalendarIcon className="size-4 text-muted-foreground" />
+      11/01/2026–11/30/2026
+    </Control>
   ),
   // Text inputs
   input: <Input placeholder="name@example.com" className="w-48" />,

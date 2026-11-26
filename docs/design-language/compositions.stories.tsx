@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { InboxIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import {
   Button,
-  EmptyState,
   Field,
   FieldLabel,
   Input,
@@ -14,7 +13,13 @@ import {
   TableRow,
   opensOnClick,
 } from "aperia-ds5"
-import { FormSection, IconButton, StatTile, TitledCard } from "./recipes"
+import {
+  EmptyMessage,
+  FormSection,
+  IconButton,
+  StatTile,
+  TitledCard,
+} from "./recipes"
 
 // The Aperia patterns aperia-ds5 ships, which every app uses instead of building its own.
 
@@ -102,10 +107,10 @@ export const TitledCardCollapsible: Story = {
 }
 
 export const Empty: Story = {
-  name: "EmptyState",
+  name: "EmptyMessage",
   render: () => (
     <TitledCard title="Tasks">
-      <EmptyState
+      <EmptyMessage
         icon={InboxIcon}
         title="No Tasks"
         description="No tasks assigned to you."

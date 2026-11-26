@@ -1,7 +1,7 @@
 import { InboxIcon, PlusIcon } from "lucide-react"
-import { Button, EmptyState } from "aperia-ds5"
+import { Button } from "aperia-ds5"
 import { Anatomy } from "../anatomy"
-import { TitledCard } from "../recipes"
+import { EmptyMessage, TitledCard } from "../recipes"
 
 // The Anatomy drawing of the Empty States page: an empty Tasks card with its empty state inside, Add moved into the
 // empty state. Each part is marked in the order of the part list in empty-states.md.
@@ -10,7 +10,7 @@ function EmptyCard() {
   return (
     <div className="w-[34rem] max-w-full">
       <TitledCard title="Tasks">
-        <EmptyState
+        <EmptyMessage
           icon={InboxIcon}
           title="No Tasks"
           description="No tasks assigned to you."

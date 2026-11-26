@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Field, FieldLabel, FieldTitle, FieldDescription, FieldError, FieldGroup, FieldSet, FieldLegend, FieldContent } from "./field"
+import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldSet, FieldLegend, FieldContent } from "./field"
 import { Input } from "../input/input"
 import { Checkbox } from "../checkbox/checkbox"
+import { Switch } from "../switch/switch"
 
 const meta: Meta<typeof Field> = {
   title: "Components/Text Inputs/Field",
@@ -24,8 +25,8 @@ type Story = StoryObj<typeof Field>
 export const Default: Story = {
   args: { orientation: "vertical" },
   render: ({ orientation }) => (
-    <Field orientation={orientation} className="max-w-xs">
-      <FieldLabel htmlFor="email">Email address</FieldLabel>
+    <Field orientation={orientation} className="w-80">
+      <FieldLabel htmlFor="email">Email Address</FieldLabel>
       <Input id="email" type="email" placeholder="you@example.com" />
     </Field>
   ),
@@ -33,7 +34,7 @@ export const Default: Story = {
 
 export const WithDescription: Story = {
   render: () => (
-    <Field className="max-w-xs">
+    <Field className="w-80">
       <FieldLabel htmlFor="username">Username</FieldLabel>
       <Input id="username" placeholder="johndoe" />
       <FieldDescription>This will be your public display name.</FieldDescription>
@@ -43,7 +44,7 @@ export const WithDescription: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <Field className="max-w-xs">
+    <Field className="w-80">
       <FieldLabel htmlFor="pw">Password</FieldLabel>
       <Input id="pw" type="password" aria-invalid="true" />
       <FieldError>Password must be at least 8 characters.</FieldError>
@@ -53,12 +54,12 @@ export const WithError: Story = {
 
 export const Horizontal: Story = {
   render: () => (
-    <Field orientation="horizontal" className="max-w-sm">
-      <FieldTitle>Notifications</FieldTitle>
+    <Field orientation="horizontal" className="w-80">
       <FieldContent>
+        <FieldLabel htmlFor="notifications">Notifications</FieldLabel>
         <FieldDescription>Receive email updates.</FieldDescription>
       </FieldContent>
-      <Checkbox defaultChecked />
+      <Switch id="notifications" defaultChecked />
     </Field>
   ),
 }
@@ -66,13 +67,13 @@ export const Horizontal: Story = {
 export const FieldGroupExample: Story = {
   name: "FieldGroup",
   render: () => (
-    <FieldGroup className="max-w-xs">
+    <FieldGroup className="w-80">
       <Field>
-        <FieldLabel htmlFor="first">First name</FieldLabel>
+        <FieldLabel htmlFor="first">First Name</FieldLabel>
         <Input id="first" placeholder="Jane" />
       </Field>
       <Field>
-        <FieldLabel htmlFor="last">Last name</FieldLabel>
+        <FieldLabel htmlFor="last">Last Name</FieldLabel>
         <Input id="last" placeholder="Doe" />
       </Field>
     </FieldGroup>
@@ -82,15 +83,15 @@ export const FieldGroupExample: Story = {
 export const FieldSetExample: Story = {
   name: "FieldSet",
   render: () => (
-    <FieldSet className="max-w-xs">
+    <FieldSet className="w-80">
       <FieldLegend>Preferences</FieldLegend>
       <Field orientation="horizontal">
-        <FieldTitle>Marketing emails</FieldTitle>
-        <Checkbox />
+        <Checkbox id="marketing" />
+        <FieldLabel htmlFor="marketing">Marketing Emails</FieldLabel>
       </Field>
       <Field orientation="horizontal">
-        <FieldTitle>Product updates</FieldTitle>
-        <Checkbox defaultChecked />
+        <Checkbox id="updates" defaultChecked />
+        <FieldLabel htmlFor="updates">Product Updates</FieldLabel>
       </Field>
     </FieldSet>
   ),

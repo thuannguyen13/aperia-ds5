@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useId, useRef } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   Button,
   Field,
+  FieldDescription,
   FieldGroup,
   FieldLabel,
   Input,
@@ -10,8 +11,6 @@ import {
   Select,
   SelectTrigger,
   SelectValue,
-  describedBy,
-  useFieldNote,
 } from "aperia-ds5"
 import { Trash2Icon } from "lucide-react"
 
@@ -29,10 +28,7 @@ export default meta
 type Story = StoryObj
 
 function TaskPage() {
-  const { describes, note } = useFieldNote({
-    disabled: true,
-    reason: "Pick a prospect first.",
-  })
+  const noteId = useId()
   const root = useRef<HTMLDivElement>(null)
   // The drawing shows the tooltip, so a tap opens it once on load (the tooltip stays open until a tap elsewhere). It is
   // the real tooltip.
@@ -64,12 +60,14 @@ function TaskPage() {
             <SelectTrigger
               id="anatomy-contact"
               className="w-full"
-              aria-describedby={describedBy(describes)}
+              aria-describedby={noteId}
             >
               <SelectValue placeholder="Pick a contact" />
             </SelectTrigger>
           </Select>
-          {note}
+          <FieldDescription id={noteId}>
+            Pick a prospect first.
+          </FieldDescription>
         </Field>
       </FieldGroup>
       <div className="pt-6">

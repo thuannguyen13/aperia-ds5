@@ -9,10 +9,17 @@ import {
   XIcon,
 } from "lucide-react"
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   Badge,
   Button,
   CardContent,
-  ConfirmDialog,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -35,7 +42,7 @@ import {
 import { cn } from "@/lib/utils"
 import { DoDont, Example } from "../blocks"
 import { DocTable, DocTD, DocTH } from "../skill-doc"
-import { EmptyState, IconButton, TitledCard, Wide } from "./shared"
+import { EmptyMessage, IconButton, TitledCard, Wide } from "./shared"
 import { AppStatusColors, STATES } from "./app-status"
 
 // Live examples for the Foundations pages, keyed by the skill files' headings. base.css is the only place a value
@@ -877,12 +884,12 @@ export const iconsExamples = {
       ))}
       <SpecRow
         name="Empty state"
-        code="EmptyState"
+        code="Empty"
         read={iconSize}
         note="The icon above an empty state's title"
         sample={
           <div className="w-40">
-            <EmptyState icon={InboxIcon} title="No Tasks" />
+            <EmptyMessage icon={InboxIcon} title="No Tasks" />
           </div>
         }
       />
@@ -953,7 +960,7 @@ export const copyExamples = {
         <Wide>
           <TitledCard title="Tasks">
             <CardContent className="pb-4">
-              <EmptyState
+              <EmptyMessage
                 icon={InboxIcon}
                 title="No Tasks"
                 description="No tasks assigned to you."
@@ -966,7 +973,7 @@ export const copyExamples = {
         <Wide>
           <TitledCard title="Tasks">
             <CardContent className="pb-4">
-              <EmptyState
+              <EmptyMessage
                 icon={InboxIcon}
                 title="No Tasks"
                 description="No tasks yet."
@@ -1002,17 +1009,20 @@ function Confirm({
       <Button variant="outline" onClick={() => setOpen(true)}>
         {action}
       </Button>
-      <ConfirmDialog
-        open={open}
-        onOpenChange={setOpen}
-        title={title}
-        action={action}
-        cancel={cancel}
-        variant={variant}
-        onConfirm={() => setOpen(false)}
-      >
-        {message}
-      </ConfirmDialog>
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{title}</AlertDialogTitle>
+            <AlertDialogDescription>{message}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{cancel ?? "Cancel"}</AlertDialogCancel>
+            <AlertDialogAction variant={variant ?? "destructive"}>
+              {action}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 }
@@ -1048,7 +1058,7 @@ export const templateExamples = {
       className="grid gap-6 sm:grid-cols-2"
       caption="An empty state titled No Tasks with its second line, and No Results with Clear Filters."
     >
-      <EmptyState
+      <EmptyMessage
         icon={InboxIcon}
         title="No Tasks"
         description="No tasks assigned to you."

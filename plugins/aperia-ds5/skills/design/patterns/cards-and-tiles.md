@@ -51,7 +51,7 @@ empty, Add moves to the middle of the empty state, and the header has none. See 
 States](../foundations/empty-states.md) for the empty state.
 
 A row in a card shows a button only when the row's click is already taken, such as a task whose checkbox ticks it. See
-[Tables](tables.md), Buttons on a row, for every such row. See [Tables](tables.md) for a table in a card and
+[Tables](tables.md), Actions on a row, for every such row. See [Tables](tables.md) for a table in a card and
 [Charts](charts.md) for a chart in a card.
 
 ### A page of cards

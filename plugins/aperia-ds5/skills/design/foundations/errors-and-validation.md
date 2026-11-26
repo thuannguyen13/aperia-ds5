@@ -193,6 +193,7 @@ does.
   the red border and halo itself.
 - Leave `SheetForm`'s `ready` at its default, so the save button stays enabled.
 - Trim text values with `.trim()` in the schema (zod's `z.string().trim()`), except a password.
-- A confirmation that fails: `ConfirmDialog`'s `onConfirm` returns a Promise that rejects, and the dialog shows `error`.
+- A confirmation that fails: the `onClick` of `AlertDialogAction` returns a Promise that rejects, and the dialog shows
+  `error`.
 - An error that nothing on screen holds: `toast.error(message)` from `aperia-ds5`, which stays until it is closed.
 - A page-wide problem: `Alert` with `variant="destructive"`, as on [Banner Alerts](../patterns/banner-alerts.md).

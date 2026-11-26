@@ -1,10 +1,9 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks"
 import source from "../../../plugins/aperia-ds5/skills/design/foundations/disabled-with-a-reason.md?raw"
 import * as ReasonStories from "../../../components/ui/reason-tooltip/reason-tooltip.stories"
-import * as FieldNoteStories from "../../../components/ui/field-note/field-note.stories"
 import { buttonExamples } from "../examples/button"
 import { disabledExamples } from "../examples/forms-and-values"
-import { roleLimitExamples } from "../examples/behavior"
+import { dependentFieldExample, roleLimitExamples } from "../examples/behavior"
 import { disabledWithAReasonAnatomy } from "../examples/disabled-with-a-reason-anatomy"
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
@@ -14,7 +13,11 @@ import { Captioned } from "../blocks"
 
 <SkillDoc
   source={source}
-  code={<PatternCode components={[{ name: "ReasonTooltip", stories: ReasonStories }, { name: "FieldNote", stories: FieldNoteStories }]} />}
+  code={
+    <PatternCode
+      components={[{ name: "ReasonTooltip", stories: ReasonStories }]}
+    />
+  }
   after={{
     ...roleLimitExamples,
     Anatomy: disabledWithAReasonAnatomy,
@@ -26,9 +29,7 @@ import { Captioned } from "../blocks"
         <Captioned caption="A picker where two queues cannot be picked. They keep their place, and pointing at one opens its reason.">
           <Canvas of={ReasonStories.InPicker} sourceState="none" />
         </Captioned>
-        <Captioned caption="A Merchant field that waits on a Prospect. Its note says so until a prospect is picked.">
-          <Canvas of={FieldNoteStories.DependentField} sourceState="none" />
-        </Captioned>
+        {dependentFieldExample}
       </>
     ),
     "Say why, every time": buttonExamples["Say why a button is disabled"],

@@ -35,7 +35,7 @@ Pictures come in five sizes:
 | Extra small | `size-5` | A picker row |
 | Small | `size-6` | Beside a name |
 | Default | `size-8` | The account entry in the sidebar |
-| Large | `size-10` | A logo preview in an image picker |
+| Large | `size-10` | A logo thumbnail in a file picker |
 | Extra large | `size-12` | A page header |
 
 A picture smaller than `size-5`, such as one in a `size-4` chip, is sized by the app.

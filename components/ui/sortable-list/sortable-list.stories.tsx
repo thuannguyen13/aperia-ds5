@@ -24,7 +24,7 @@ const meta: Meta<typeof SortableList> = {
     docs: {
       description: {
         component:
-          'A vertical list whose rows reorder by dragging their grip, or from the keyboard: Space on the grip picks a row up, the arrows move it, Space drops it and Escape puts it back, and each step is read out ("Demo dropped at position 2 of 5."). A held row lifts with the dragging shadow and stays within its list; Escape while holding never closes the sheet around it. `onMove(from, to)` gets the row\'s index before and after (`moveItem` applies it to an array). Each row is a `SortableRow`, which hands its element `row` props to spread and `handle(label)` to place. Rows added on a form take a `draftKey` so they keep their identity as they move. In a table, put the list in its own `TableBody`.',
+          "A vertical list whose rows people reorder by dragging or with the keyboard.",
       },
     },
   },

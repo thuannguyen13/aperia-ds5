@@ -1,11 +1,24 @@
-import { useEffect, useTransition } from "react"
+import { useEffect, useRef, useTransition } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Trash2Icon } from "lucide-react"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../alert-dialog/alert-dialog"
+import { IN_USE_DELETE } from "../app-shell/record-actions"
 import { Button } from "../button/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "../field/field"
 import { FormSection } from "@/docs/design-language/recipes/form-section"
 import { Input } from "../input/input"
 import { Textarea } from "../textarea/textarea"
-import { IN_USE_DELETE, SheetDelete } from "../sheet-delete/sheet-delete"
+import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 import { FormSheet, SheetForm } from "./sheet-form"
 import { useSheet } from "./use-sheet"
 import { useSheetForm, type FormSchema } from "./use-sheet-form"
@@ -51,6 +64,7 @@ function ContactForm({
   pending: held = false,
   readOnly = false,
   deleteReason,
+  remove,
   submitOnMount = false,
 }: {
   contact: Contact | null
@@ -59,6 +73,8 @@ function ContactForm({
   pending?: boolean
   readOnly?: boolean
   deleteReason?: string
+  /** Stands in for the app's delete action. Without it, the delete goes through at once. */
+  remove?: () => Promise<void>
   submitOnMount?: boolean
 }) {
   const form = useSheetForm(contact ?? EMPTY)
@@ -90,15 +106,35 @@ function ContactForm({
       readOnly={readOnly}
       start={
         contact && (
-          <SheetDelete
-            title="Delete Contact?"
-            action="Delete Contact"
-            onDelete={onDone}
-            pending={pending}
-            reason={deleteReason}
-          >
-            This permanently deletes {contact.name}.
-          </SheetDelete>
+          // The record's Delete and the confirmation it asks first, which opens over the sheet.
+          <AlertDialog>
+            <ReasonTooltip reason={deleteReason}>
+              <AlertDialogTrigger asChild>
+                {/* SheetForm disables it while the save runs. */}
+                <Button variant="destructive" disabled={Boolean(deleteReason)}>
+                  <Trash2Icon data-icon="inline-start" />
+                  Delete
+                </Button>
+              </AlertDialogTrigger>
+            </ReasonTooltip>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This permanently deletes {contact.name}.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  variant="destructive"
+                  onClick={remove ? () => remove().then(onDone) : onDone}
+                >
+                  Delete Contact
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         )
       }
     >
@@ -171,6 +207,7 @@ function ContactSheet({
   pending?: boolean
   readOnly?: boolean
   deleteReason?: string
+  remove?: () => Promise<void>
   submitOnMount?: boolean
 }) {
   const sheet = useSheet<Contact | null>(contact)
@@ -212,7 +249,7 @@ const meta: Meta<typeof SheetForm> = {
       story: { inline: false, height: "640px" },
       description: {
         component:
-          "The sheet every record is added or edited in. `FormSheet` is the sheet: from the right, a 56px header with the title, and the check before closing: it waits while a save runs and asks Discard Changes? once something was typed. `SheetForm` is its body and footer: the fields scroll, the footer holds Cancel and the save, a save in progress disables the fields and shows a spinner beside the save's label. `useSheetForm` holds the draft and the messages: a failed check or a refusal shows beside its field and moves focus there, a refusal no field shows sits above the buttons, and the sheet stays open with what was typed. No toast for an error. `useSheet` keys each opening, so every opening is a fresh form.",
+          "The sheet people use to add or edit a record, with a form and a Cancel and save footer.",
       },
     },
   },
@@ -273,6 +310,23 @@ export const Saving: Story = {
 /** An existing record: its Delete sits at the footer's start and asks first. */
 export const EditWithDelete: Story = {
   render: () => <ContactSheet contact={DANA} />,
+}
+
+/** A delete that fails once, so the confirmation shows its error and stays open until pressed again. */
+export const DeleteFailsOnce: Story = {
+  render: function Render() {
+    const tries = useRef(0)
+    return (
+      <ContactSheet
+        contact={DANA}
+        remove={async () => {
+          await wait(800)
+          tries.current += 1
+          if (tries.current === 1) throw new Error("Server error")
+        }}
+      />
+    )
+  },
 }
 
 /** A record in use: Delete stays focusable and says why on hover or focus. */

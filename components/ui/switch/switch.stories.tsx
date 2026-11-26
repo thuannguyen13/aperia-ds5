@@ -1,7 +1,16 @@
+import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Switch } from "./switch"
 import { Label } from "../label/label"
 import { Field, FieldContent, FieldDescription, FieldTitle } from "../field/field"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../table/table"
 
 const meta: Meta<typeof Switch> = {
   title: "Components/Selection/Switch",
@@ -72,4 +81,60 @@ export const Sizes: Story = {
       </div>
     </div>
   ),
+}
+
+const EVENTS = ["Task due today", "Deal changed stage", "Prospect assigned to me"]
+const CHANNELS = ["In App", "Email"]
+
+// Each switch is named by its row and its column, so a screen reader hears more than "Email, switch".
+export const InATable: Story = {
+  name: "In a Table",
+  render: () => (
+    <Table className="max-w-md">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Event</TableHead>
+          {CHANNELS.map((channel) => (
+            <TableHead key={channel}>{channel}</TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {EVENTS.map((event, row) => (
+          <TableRow key={event}>
+            <TableCell>{event}</TableCell>
+            {CHANNELS.map((channel, column) => (
+              <TableCell key={channel}>
+                <InTableSwitch
+                  label={`${event}, ${channel}`}
+                  defaultChecked={(row + column) % 2 === 0}
+                />
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+}
+
+function InTableSwitch({
+  label,
+  defaultChecked,
+}: {
+  label: string
+  defaultChecked: boolean
+}) {
+  const [checked, setChecked] = useState(defaultChecked)
+  return (
+    <Label>
+      <Switch
+        size="sm"
+        checked={checked}
+        onCheckedChange={setChecked}
+        aria-label={label}
+      />
+      {checked ? "Yes" : "No"}
+    </Label>
+  )
 }

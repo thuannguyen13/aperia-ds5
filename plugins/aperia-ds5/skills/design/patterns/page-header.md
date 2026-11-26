@@ -1,6 +1,6 @@
 # Page Header
 
-A page header tells people which page they are on, gives the page's key facts, and offers the page's actions, at the top of every page. See [App Shell](app-shell.md) for the breadcrumb that its title fills.
+A page header tells people which page they are on, gives the page's key facts, and offers the page's actions, at the top of every page. See [Page Layout](../foundations/page-layout.md) for the breadcrumb that its title fills.
 
 ## Anatomy
 
@@ -8,7 +8,7 @@ A page header has seven parts. Only the title always shows. The picture, subtitl
 properties, and people show only when the page has them. The parts are those of a record's header that has all seven.
 
 1. **Picture** (optional). It is an image at the start of the title's line, on a record's page. A person's picture is a circle, and a company's or product's is a square.
-2. **Title**. It is the page's name as a heading. It is also the last crumb of the breadcrumb in the top bar.
+2. **Title**. It is the page's name as a heading. It is also the last crumb of the breadcrumb in the pane header.
 3. **Subtitle** (optional). It is one line of muted text under the title. A record's subtitle gives its kind and number, such as "Opportunity #659".
 4. **Actions** (optional). They are the buttons at the end of the title's line, outline buttons first and the page's primary action last, such as Export Report.
 5. **Record actions** (optional). They are the buttons and the More actions (…) menu that follow the actions on a record's page, such as Edit, Mark as Won, and Delete.
@@ -41,13 +41,13 @@ On a phone, the record actions stay on the title's line. The other buttons take 
 
 A page's name is written in its header's title, and the breadcrumb takes its last crumb from that title, so the screen shows each name one time. A page may skip the page header when its own content already shows the record's name as a heading. That page still ends its breadcrumb with the record's name.
 
-- **Don't:** Put the title in the top bar and again on the page, or repeat it on the first card.
+- **Don't:** Put the title in the pane header and again on the page, or repeat it on the first card.
 
 ### 2. Keep the header to the page's name, actions, and facts
 
 The header holds the title, subtitle, actions, and properties. Tiles, toolbars, tabs, and cards come after it, so the header stays about the page. A list's filters and actions sit in its toolbar. See [List Toolbar](list-toolbar.md) for the toolbar.
 
-- **Don't:** Put a filter in the header, such as a label over a field. Move it to the list's toolbar, so controls stay where people look for them.
+- **Don't:** Put a filter in the header, such as a label over a field.
 
 ### 3. Lead a record with its kind and number
 

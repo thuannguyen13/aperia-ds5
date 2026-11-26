@@ -130,29 +130,14 @@ export const sortAnatomy = (
 export const appShellAnatomy = (
   <Anatomy
     story="design-language-examples-anatomy--app-shell"
-    title="An app shell on a record's page"
+    title="An app shell with a sidebar and a top bar"
     width={800}
     height={520}
     targets={{
-      1: { selector: "[data-slot=sidebar-inner]", side: "top" },
-      2: { selector: "[data-slot=sidebar-header]", side: "left" },
-      3: {
-        selector: "[data-slot=sidebar-menu-item]:has([aria-label=Search])",
-        side: "left",
-      },
-      4: {
-        selector:
-          "[data-slot=sidebar-menu-item]:has([aria-label^=Notifications])",
-        side: "left",
-      },
-      5: {
-        selector: '[data-slot=sidebar-menu-item]:has(a[href="/dashboard"])',
-        side: "left",
-      },
-      6: { selector: "[data-slot=sidebar-footer]", side: "left" },
-      7: { selector: "[data-slot=sidebar-inset] > header", side: "top" },
-      8: { selector: "[data-slot=breadcrumb]", side: "top" },
-      9: { selector: "#content", side: "right" },
+      1: { selector: "[data-slot=sidebar-inner]", side: "left" },
+      2: { selector: "[data-slot=top-bar]", side: "top" },
+      3: { selector: "[data-slot=app-main-content]", side: "bottom" },
+      4: { selector: "[data-slot=app-pane]", side: "right" },
     }}
   />
 )

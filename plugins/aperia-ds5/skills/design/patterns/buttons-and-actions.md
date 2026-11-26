@@ -16,8 +16,8 @@ of a record's page with a card, with the More actions menu open.
 4. **More actions menu** (optional). It is a list of the folded record actions, such as Mark as Won, Close as Lost, and
    Delete, in the same order as the buttons. A divider sets the destructive actions apart.
 5. **Add** (optional). It is an outline button at the right end of a card's header, such as Add Task, that adds a record to the card's list.
-6. **Row action** (optional). It is a ghost icon button at the end of a row, such as the Edit pencil beside a task's
-   checkbox.
+6. **Row action** (optional). It is a ghost icon button at the end of a row, such as a task's Edit pencil or a table
+   row's More actions button.
 
 ## What is available
 
@@ -51,7 +51,7 @@ Where an action goes depends on its container:
 | Card | Add sits at the right of the card header. While the card is empty, Add moves to the middle of the empty state, and the header has none. A row in a card shows a button only when the row's click is already taken, such as a task's Edit beside its checkbox. See [Tables](tables.md) for those rows. |
 | Sheet | Cancel, then Save, sit at the right of the footer. A small record's Delete sits at the start of the footer, on the left, away from Save. See [Forms in Sheets](forms-in-sheets.md). |
 | Dialog | Cancel, then the action, sit at the bottom right. The action is named after the change, such as "Delete Project", not OK. See [Confirmations and Delete](confirmations-and-delete.md) for a destructive action. |
-| Table | A row holds no button to open, view, or edit it. The row opens its record, and Edit and Delete sit where the record opens, on its page or in its sheet. See [Tables](tables.md). |
+| Table | A row's actions sit in a More actions menu at the end of the row, with up to two frequent actions as icon buttons before it. The row opens its record, so no row has an Open or View button. See [Tables](tables.md). |
 
 See [Screen Sizes](../foundations/screen-sizes.md) for where each container's buttons go on a phone.
 
@@ -110,11 +110,12 @@ action, Delete included, goes into the More actions (…) menu in the same order
 
 ### 5. Keep a page's actions on the title's line
 
-A page's actions sit on the title's line in its page header, never in the top bar. The top bar holds only the sidebar
-button and the breadcrumb, so every page has one place for its actions.
+A page's actions sit on the title's line in its page header, never in the pane header or the top bar. The pane header
+holds the breadcrumb, and the top bar holds controls that apply to every page, so a page has one place for its own
+actions.
 
 - **Do:** Put a record's Edit and Delete in its page header.
-- **Don't:** Put an action in the top bar beside the breadcrumb.
+- **Don't:** Put a page's action in the pane header beside the breadcrumb.
 
 ## In code
 
@@ -124,4 +125,4 @@ button and the breadcrumb, so every page has one place for its actions.
   tooltip and the accessible name, and the reason is the tooltip while disabled (it stays focusable with
   `aria-disabled`).
 - A record's page actions are `RecordActions` in `PageHeader`'s `menu`, which shows three buttons at most; a sheet's
-  footer is `SheetForm`; a dialog's buttons come with `ConfirmDialog`.
+  footer is `SheetForm`; a confirmation's buttons are `AlertDialogCancel` and `AlertDialogAction`.

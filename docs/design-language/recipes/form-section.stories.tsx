@@ -27,7 +27,7 @@ const meta: Meta<typeof FormSection> = {
     docs: {
       description: {
         component:
-          "One titled part of a sheet's form, such as a prospect's Details or Portfolio: a line across the whole sheet, then a semibold title above the field labels, then its fields. The first section has no line, as the sheet's header draws one. Sections sit in a `FieldGroup` inside the sheet's `p-4` form; the line steps out of that padding to reach the sheet's edges.",
+          "One titled part of a sheet's form, with its fields under the title.",
       },
     },
   },

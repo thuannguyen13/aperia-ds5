@@ -9,16 +9,18 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import {
+  AppAccount,
   AppContent,
   AppHeader,
-  AppSidebar,
+  AppMain,
+  AppPane,
   AppSidebarNotifications,
   AppSidebarSearch,
+  AppTopBarSearch,
   Badge,
   CardContent,
   ListToolbar,
   PageHeader,
-  SidebarInset,
   SidebarProvider,
   Table,
   TableBody,
@@ -26,12 +28,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  type AppNavGroup,
+  TopBar,
+  TopBarContent,
   type SortState,
 } from "aperia-ds5"
 import { formatDate } from "aperia-ds5/format"
 import { sortRows, type SortField } from "aperia-ds5/list"
 import { TitledCard } from "../recipes"
+import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 
 // Compositions that lay out by the window, drawn in their own frame for an Anatomy drawing (anatomy.tsx, `story`), so
 // they show as on a desktop at every width of the docs page. Hidden from the sidebar.
@@ -45,7 +49,7 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const GROUPS: AppNavGroup[] = [
+const GROUPS: AppPageGroup[] = [
   {
     items: [
       { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
@@ -57,46 +61,126 @@ const GROUPS: AppNavGroup[] = [
   },
 ]
 
+// The Sidebar page's drawing shows a group with a label, so every part of a sidebar is marked.
+const LABELED_GROUPS: AppPageGroup[] = [
+  { items: GROUPS[0].items.filter((item) => item.href !== "/settings") },
+  {
+    label: "Workspace",
+    items: GROUPS[0].items.filter((item) => item.href === "/settings"),
+  },
+]
+
 // Links in the drawing go nowhere.
 const Link = ({ href, ...props }: ComponentProps<"a">) => (
   <a href={href} onClick={(event) => event.preventDefault()} {...props} />
 )
 
-/** The app shell on a record's page: the sidebar with every part, the top bar with a two-crumb trail, and the page. */
+/** The app shell on a record's page: the sidebar, a top bar with Search, and one pane with a two-crumb trail. */
 export const AppShell: Story = {
   render: () => (
     <SidebarProvider className="h-svh min-h-0">
       <AppSidebar
-        brand={{ name: "Aperia Sales Portal" }}
-        groups={GROUPS}
+        name="Aperia Sales Portal"
+        groups={[
+          {
+            items: [
+              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              ...GROUPS[0].items,
+            ],
+          },
+        ]}
         currentPath="/prospects/101"
         link={Link}
-        search={<AppSidebarSearch onOpen={() => {}} />}
-        notifications={<AppSidebarNotifications icon={BellIcon} unread={3} />}
-        user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+        account={
+          <AppAccount
+            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+          />
+        }
       />
-      <SidebarInset className="min-h-0 overflow-hidden">
-        <AppHeader
-          crumbs={[{ label: "Prospects", href: "/prospects" }]}
-          link={Link}
-        >
-          <AppContent>
-            <PageHeader
-              title="Northwind Payments"
-              subtitle="Card issuing and acquiring, Midwest region"
-              properties={[
-                ["Owner", "Dana Whitfield"],
-                ["Stage", <Badge variant="outline">Proposal</Badge>],
-              ]}
-            />
-            <TitledCard title="Details">
-              <CardContent className="pb-4 text-sm text-muted-foreground">
-                Monthly volume of $4,200,000 across three card programs.
-              </CardContent>
-            </TitledCard>
-          </AppContent>
-        </AppHeader>
-      </SidebarInset>
+      <AppMain
+        topBar={
+          <TopBar>
+            <TopBarContent>
+              <AppTopBarSearch onOpen={() => {}} />
+            </TopBarContent>
+          </TopBar>
+        }
+      >
+        <AppPane>
+          <AppHeader
+            crumbs={[{ label: "Prospects", href: "/prospects" }]}
+            link={Link}
+          >
+            <AppContent>
+              <PageHeader
+                title="Northwind Payments"
+                subtitle="Card issuing and acquiring, Midwest region"
+                properties={[
+                  ["Owner", "Dana Whitfield"],
+                  ["Stage", <Badge variant="outline">Proposal</Badge>],
+                ]}
+              />
+              <TitledCard title="Details">
+                <CardContent className="pb-4 text-sm text-muted-foreground">
+                  Monthly volume of $4,200,000 across three card programs.
+                </CardContent>
+              </TitledCard>
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
+    </SidebarProvider>
+  ),
+}
+
+/** The sidebar with every part, in a shell with no top bar, so Search is the sidebar's first entry. */
+export const AppSidebarParts: Story = {
+  render: () => (
+    <SidebarProvider className="h-svh min-h-0">
+      <AppSidebar
+        name="Aperia Sales Portal"
+        groups={[
+          {
+            items: [
+              <AppSidebarSearch onOpen={() => {}} />,
+              <AppSidebarNotifications icon={BellIcon} unread={3} />,
+              ...LABELED_GROUPS[0].items,
+            ],
+          },
+          LABELED_GROUPS[1],
+        ]}
+        currentPath="/prospects/101"
+        link={Link}
+        account={
+          <AppAccount
+            user={{ name: "Dana Whitfield", role: "Sales Manager" }}
+          />
+        }
+      />
+      <AppMain>
+        <AppPane>
+          <AppHeader
+            crumbs={[{ label: "Prospects", href: "/prospects" }]}
+            link={Link}
+          >
+            <AppContent>
+              <PageHeader
+                title="Northwind Payments"
+                subtitle="Card issuing and acquiring, Midwest region"
+                properties={[
+                  ["Owner", "Dana Whitfield"],
+                  ["Stage", <Badge variant="outline">Proposal</Badge>],
+                ]}
+              />
+              <TitledCard title="Details">
+                <CardContent className="pb-4 text-sm text-muted-foreground">
+                  Monthly volume of $4,200,000 across three card programs.
+                </CardContent>
+              </TitledCard>
+            </AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
     </SidebarProvider>
   ),
 }

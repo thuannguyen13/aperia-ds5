@@ -29,7 +29,7 @@ type Story = StoryObj<typeof Command>
 
 export const Default: Story = {
   render: () => (
-    <Command className="max-w-sm rounded-lg border shadow-md">
+    <Command className="w-[min(24rem,85vw)] rounded-lg border shadow-md">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
@@ -67,7 +67,7 @@ export const Default: Story = {
 
 export const WithFiles: Story = {
   render: () => (
-    <Command className="max-w-sm rounded-lg border shadow-md">
+    <Command className="w-[min(24rem,85vw)] rounded-lg border shadow-md">
       <CommandInput placeholder="Search files..." />
       <CommandList>
         <CommandEmpty>No files found.</CommandEmpty>

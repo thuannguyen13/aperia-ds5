@@ -2,9 +2,9 @@ import { useState, type ComponentProps, type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ExternalLinkIcon, ListChecksIcon, StoreIcon } from "lucide-react"
 import {
+  AppAccount,
   AppContent,
   AppHeader,
-  AppSidebar,
   AppSidebarSearch,
   Avatar,
   AvatarFallback,
@@ -32,11 +32,11 @@ import {
   pageRows,
   sortRows,
   type AppCrumbs,
-  type AppNavGroup,
   type FilterField,
   type FilterRule,
   type SortField,
 } from "aperia-ds5"
+import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 import {
   Bar,
   BarChart,
@@ -68,7 +68,7 @@ type Story = StoryObj
 
 const REPORT_DATE = "Report date 11/22/2026"
 
-const GROUPS: AppNavGroup[] = [
+const GROUPS: AppPageGroup[] = [
   {
     label: "Risk",
     items: [
@@ -96,13 +96,24 @@ function Shell({
   return (
     <SidebarProvider className="h-svh min-h-0">
       <AppSidebar
-        brand={{ name: "Foresight" }}
-        groups={GROUPS}
+        name="Foresight"
+        groups={[
+          {
+            ...GROUPS[0],
+            items: [
+              <AppSidebarSearch onOpen={() => setSearching(true)} />,
+              ...GROUPS[0].items,
+            ],
+          },
+        ]}
         currentPath={path}
         link={FrameLink}
-        search={<AppSidebarSearch onOpen={() => setSearching(true)} />}
-        user={{ name: "Dana Ruiz", role: "Analyst" }}
-        onSignOut={() => {}}
+        account={
+          <AppAccount
+            user={{ name: "Dana Ruiz", role: "Analyst" }}
+            onSignOut={() => {}}
+          />
+        }
       />
       <CommandDialog open={searching} onOpenChange={setSearching}>
         <CommandInput placeholder="Search merchants and queues" />
@@ -174,7 +185,7 @@ function QueuesPage() {
         noun={["queue", "queues"]}
       />
       {rows.length === 0 ? (
-        <NoResults className="surface" onClear={() => setQuery("")} />
+        <NoResults className="surface" by="search" />
       ) : (
         <>
           <div className="overflow-x-auto surface">
@@ -464,6 +475,9 @@ function MerchantsPage() {
       {matched.length === 0 ? (
         <NoResults
           className="surface"
+          by={
+            query && rules.length ? "both" : rules.length ? "filters" : "search"
+          }
           onClear={() => {
             setQuery("")
             setRules([])

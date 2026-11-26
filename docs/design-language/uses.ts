@@ -83,9 +83,14 @@ for (const text of Object.values(DOCS)) {
   }
 }
 
-/** A page's "## In code" section. */
+/** A page's "## In code" section, or "## Composition" on a page in the shared-rules form (converted-pages.json). */
 const inCode = (text: string) =>
-  text.split(/\n(?=## )/).find((part) => part.startsWith("## In code")) ?? ""
+  text
+    .split(/\n(?=## )/)
+    .find(
+      (part) =>
+        part.startsWith("## In code") || part.startsWith("## Composition")
+    ) ?? ""
 
 /** The component folders a skill page uses, in the order it first names them. */
 function dirsOf(file: string) {

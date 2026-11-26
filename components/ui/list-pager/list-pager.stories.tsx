@@ -12,7 +12,7 @@ const meta: Meta<typeof ListPager> = {
     docs: {
       description: {
         component:
-          'The footer under a list: its count, and its pages when the rows run past one: Previous, the page numbers (the first, the last, and the page shown with one either side, with an ellipsis for each run left out), and Next, so people can jump to any page. One page reads "6 merchants"; more read "26–50 of 312 merchants". `href` gives each page its address. `total` counts the rows the search and filters leave. Keep `page` in the URL, go back to page 1 when the search, a filter or the sort changes, and cut the rows with `pageRows(rows, page)` from `aperia-ds5/list`, on the server or the client. Pages hold 25 rows (`PAGE_SIZE`). With no rows it renders nothing, since the list shows `NoResults`.',
+          "The footer under a list, with its row count and links to its pages.",
       },
     },
   },

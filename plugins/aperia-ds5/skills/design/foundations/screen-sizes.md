@@ -24,13 +24,15 @@ The shared components already carry these layouts, so most screens need no phone
 
 ### Regions at each size
 
-Each region of the scaffold changes as the window narrows. See [Scaffold](scaffold.md) for the regions themselves.
+Each zone of the app shell changes as the window narrows. See [App Shell](app-shell.md) for the zones themselves.
 
 | Region | Phone | Tablet | Desktop |
 |---|---|---|---|
-| Sidebar | Hidden. The button at the start of the top bar opens it as a 288px panel from the left. | Hidden below `--breakpoint-md`, as on a phone. From `--breakpoint-md`, it shows at `--sidebar-width` or as a rail of `--sidebar-width-icon`. | `--sidebar-width` wide, or a rail of icons `--sidebar-width-icon` wide |
-| Top bar | `h-14` tall. The breadcrumb keeps its last two crumbs. | `h-14` tall, with the whole breadcrumb | `h-14` tall, with the whole breadcrumb |
-| Page column | Fills the window under the top bar, with `p-5` around it | Fills the space beside the sidebar, or the whole window while the sidebar is hidden, with `p-5` around it | Centered and up to `max-w-360` wide, with `p-5` around it |
+| Sidebar | Hidden. The button at the start of the pane header opens it as a 288px panel from the left. | Hidden below `--breakpoint-md`, as on a phone. From `--breakpoint-md`, it shows at `--sidebar-width` or as a rail of `--sidebar-width-icon`. | `--sidebar-width` wide, or a rail of icons `--sidebar-width-icon` wide |
+| Top bar | Across the top of the screen, `h-10` tall with `px-2` at its sides | Above the pane, `h-10` tall | Above the pane, `h-10` tall |
+| Pane | Fills the screen from edge to edge, with square corners | A rounded panel, `p-2` in from the window's edges | A rounded panel, `p-2` in from the window's edges |
+| Pane header | A row `h-8` tall with `py-1` around it. The breadcrumb keeps its last two crumbs. | The same row, with the whole breadcrumb | The same row, with the whole breadcrumb |
+| Page column | Fills the window under the pane header, with `p-5` around it | Fills the space beside the sidebar, or the whole window while the sidebar is hidden, with `p-5` around it | Centered and up to `max-w-360` wide, with `p-5` around it |
 | Sheet | Fills the screen, with square corners | In from the window's edges by `right-4`, three quarters of the window wide, up to `max-w-xl` for a form | In from the window's edges by `right-4`, `max-w-xl` wide for a form |
 | Dialog | A confirmation or a dialog that asks for a reason sits in the middle, `max-w-xs` wide and at least `1rem` from each side. A search or a review dialog fills the screen. | In the middle, up to `max-w-sm` wide | In the middle, up to `max-w-sm` wide |
 | Toast | Across the top of the screen, `1rem` from each side | At the top right of the window | At the top right of the window |
@@ -50,7 +52,7 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 | Filters | They are set in a sheet from the bottom, up to 85% of the screen's height. The chips sit on one line that scrolls sideways. | [Filters](../patterns/filters.md) |
 | Sort | It is an icon button that shows a dot while the list is sorted. | [Sort](../patterns/sort.md) |
 | Table | It keeps every column and scrolls sideways inside its box. | [Tables](../patterns/tables.md) |
-| Grid of switches | A grid too wide for the screen, such as roles and their permissions, scrolls sideways inside its card. It can instead show one column at a time, with a select above the table that picks the column. | [Switches in a Grid](../patterns/switches-in-a-grid.md) |
+| Grid of switches | A grid too wide for the screen, such as roles and their permissions, scrolls sideways inside its card. It can instead show one column at a time, with a select above the table that picks the column. | [Table](../components/table.md) |
 | Pager | The pages move under the count when they do not fit beside it. Previous and Next show their arrows without words. | [Paging](../patterns/paging.md) |
 | Row of tiles | The tiles sit two to a row until the page column is `@min-page-md` wide. | [Cards and Tiles](../patterns/cards-and-tiles.md) |
 | Grid of cards | The cards stack in one column until the page column is `@min-page-lg` wide. | [Cards and Tiles](../patterns/cards-and-tiles.md) |
@@ -113,7 +115,7 @@ A page's sections change by the page column's width, so a page fits beside an op
   `max-h-[85dvh]`.
 - `SheetContent side="right"` fills the screen below `sm` (`max-sm:inset-0`). `SheetForm` is `sm:max-w-xl` and puts its
   `start` on its own line (`max-sm:basis-full`). `DialogContent` is `max-w-[calc(100%-2rem)] sm:max-w-sm`;
-  `AlertDialogContent`, which `ConfirmDialog` uses, is `max-w-xs sm:max-w-sm`. Both footers are
+  `AlertDialogContent`, which a confirmation uses, is `max-w-xs sm:max-w-sm`. Both footers are
   `flex-col-reverse sm:flex-row`.
 - `Table` scrolls inside its container (`overflow-x-auto`); a table on the page or in a card uses the scroll table
   recipe on [Tables](../patterns/tables.md). `PaginationPrevious` and `PaginationNext` hide their words below `sm`,

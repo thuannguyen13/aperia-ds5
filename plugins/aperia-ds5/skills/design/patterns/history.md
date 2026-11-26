@@ -98,7 +98,12 @@ Build the history card in the app as a titled card from [Card](../components/car
   {/* The titled card's header, titled Activity, with View All and Add as its action.
       ActivityTimeline is the app's own timeline, built from the recipe above. */}
   <CardContent className="pb-4">
-    {items.length === 0 ? <EmptyState icon={ClockIcon} title="No Activity" /> : <ActivityTimeline items={items.slice(0, 10)} />}
+    {items.length === 0 ? <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon"><ClockIcon /></EmptyMedia>
+          <EmptyTitle>No Activity</EmptyTitle>
+        </EmptyHeader>
+      </Empty> : <ActivityTimeline items={items.slice(0, 10)} />}
   </CardContent>
   <Sheet open={open} onOpenChange={setOpen}>
     <SheetContent aria-describedby={undefined} side="right" className="data-[side=right]:sm:max-w-xl">

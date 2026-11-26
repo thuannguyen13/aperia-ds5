@@ -17,7 +17,7 @@ import {
   CommandItem,
   CommandList,
 } from "../command/command"
-import { DayRangeFields } from "../day-range-fields/day-range-fields"
+import { DatePicker } from "../date-picker/date-picker"
 import { Input } from "../input/input"
 import {
   InputGroup,
@@ -55,7 +55,7 @@ export function withOperator(
 
 /**
  * Where a filter's value is picked, by its type: a list of choices (several for an enum, searchable), a text
- * or number field, an amount, a day, or a From and To. Every change applies at once; `onDone` closes what holds it,
+ * or number field, an amount, a day, or a span of days. Every change applies at once; `onDone` closes what holds it,
  * after a single pick or Enter.
  */
 export function FilterValueEditor({
@@ -141,22 +141,21 @@ export function FilterValueEditor({
 
   if (field.type === "day") {
     return rule.operator === "between" ? (
-      <DayRangeFields
-        label={field.label}
-        className="[&_label]:w-8"
-        from={rule.values[0] ?? ""}
-        to={rule.values[1] ?? ""}
-        onChange={(from, to) => set([from, to])}
+      <DatePicker
+        mode="range"
+        aria-label={field.label}
+        className={sheet ? "w-full" : "w-56"}
+        autoFocus={autoFocus}
+        value={{ from: rule.values[0] ?? "", to: rule.values[1] ?? "" }}
+        onChange={({ from, to }) => set([from, to])}
       />
     ) : (
-      <Input
-        type="date"
+      <DatePicker
         aria-label={field.label}
         className={sheet ? "w-full" : "w-40"}
         autoFocus={autoFocus}
         value={rule.values[0] ?? ""}
-        onChange={(event) => set([event.target.value])}
-        onKeyDown={enter}
+        onChange={(day) => set([day])}
       />
     )
   }

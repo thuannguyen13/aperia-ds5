@@ -184,6 +184,28 @@ export function describeValues(
   }
 }
 
+/**
+ * What a rule says after its column's name on a chip: "is High, Critical", "from 11/01/2026 to 11/30/2026". A span of
+ * days reads "from" and "to", and a span with one end open reads "from 11/01/2026" or "until 11/30/2026". Empty when
+ * there is no value.
+ */
+export function describeRule(
+  field: Pick<FilterField, "type" | "options">,
+  rule: FilterRule
+): string {
+  const values = describeValues(field, rule)
+  if (!values) return ""
+  if (field.type === "day" && rule.operator === "between") {
+    const [from = "", to = ""] = rule.values
+    if (from && to) return `from ${formatDate(from)} to ${formatDate(to)}`
+    return from ? `from ${formatDate(from)}` : `until ${formatDate(to)}`
+  }
+  const operator = OPERATORS[field.type].find(
+    (each) => each.value === rule.operator
+  )
+  return `${operator?.label ?? ""} ${values}`
+}
+
 const asDay = (raw: FilterValue) =>
   raw instanceof Date
     ? dayOf(raw)

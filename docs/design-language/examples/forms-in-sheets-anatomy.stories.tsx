@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Trash2Icon } from "lucide-react"
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
   Field,
   FieldGroup,
   FieldLabel,
   FormSheet,
   Input,
-  SheetDelete,
   SheetForm,
   Table,
   TableBody,
@@ -56,13 +66,28 @@ function ContactForm({ onDone }: { onDone: () => void }) {
       pending={false}
       submit="Save Changes"
       start={
-        <SheetDelete
-          title="Delete Contact?"
-          action="Delete Contact"
-          onDelete={onDone}
-        >
-          This permanently deletes {DANA.name}.
-        </SheetDelete>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="destructive">
+              <Trash2Icon data-icon="inline-start" />
+              Delete
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This permanently deletes {DANA.name}.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction variant="destructive" onClick={onDone}>
+                Delete Contact
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       }
     >
       <FieldGroup>

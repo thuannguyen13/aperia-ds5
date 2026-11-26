@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { TrendingUpIcon } from "lucide-react"
-import { EmptyState } from "aperia-ds5"
 import {
   Bar,
   BarChart,
@@ -23,7 +22,7 @@ import {
 } from "@/components/ui/chart"
 import { money } from "@/lib/format"
 import { DoDont, Example } from "../blocks"
-import { TitledCard } from "../recipes"
+import { EmptyMessage, TitledCard } from "../recipes"
 import { chartsAnatomy } from "./charts-anatomy"
 
 // Charts in cards, drawn from the chart parts: the four forms, and the Do / Don't pairs for the Charts page's rules.
@@ -248,7 +247,7 @@ export const chartsExamples = {
     <Example caption="A chart with nothing to count in its span keeps its card and shows the empty state in place of the plot.">
       <div className="w-full max-w-xl">
         <ChartCard title="Opportunities by Month">
-          <EmptyState icon={TrendingUpIcon} title="No Opportunities" />
+          <EmptyMessage icon={TrendingUpIcon} title="No Opportunities" />
         </ChartCard>
       </div>
     </Example>

@@ -51,7 +51,7 @@ export const ListItems: Story = {
 
 export const Table: Story = {
   render: () => (
-    <div className="w-full max-w-lg space-y-2">
+    <div className="w-[min(32rem,85vw)] space-y-2">
       <div className="flex gap-4">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-4 w-32" />

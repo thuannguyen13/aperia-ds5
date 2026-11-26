@@ -65,7 +65,7 @@ const meta: Meta<typeof PeopleStack> = {
     docs: {
       description: {
         component:
-          'The people of a record in its page header: avatars, three at most, then "+N". A card listing everyone (avatar, name, role) opens on hover, keyboard focus and tap, and the button’s accessible name lists them all. Pass each person as data (name, picture URL, the app’s colors by id); companies and products are `shape: "square"`. With no one it draws the empty avatar and `empty` ("No assignee") is what it says.',
+          "The avatars of the people on a record, with a card that lists everyone.",
       },
     },
   },

@@ -8,7 +8,7 @@ and how parts group into boxes. See [Color](color.md) for the value of each fill
 A screen has four layers, each a fill that parts of the screen sit on, and the panel shows only while it is open. The
 parts are those of a Details card with a field in it and an Edit menu open over it.
 
-1. **Page**. It is the fill under the whole screen. The page column, the top bar, and the list toolbar sit on it.
+1. **Page**. It is the fill under the whole screen. The page column, the pane header, and the list toolbar sit on it.
 2. **Surface**. It is a box with its own fill, edge, and shadow that holds content, such as a card. A surface sits on the
    page.
 3. **Control**. It is a part that people operate, such as a field, with a white fill in Light. It sits on a surface, on
@@ -21,7 +21,7 @@ Pick the layer of each part from this table. A layer comes with the edge and the
 
 | Layer | Fill | Edge and shadow | What sits there |
 |---|---|---|---|
-| Page | Background, a light gray | No edge and no shadow | The page column, the top bar, and the list toolbar |
+| Page | Background, a light gray | No edge and no shadow | The page column, the pane header, and the list toolbar |
 | Surface | Card, white in Light | A border in the Border color and the Small shadow | Cards, a table or an empty state on the page, and a list of rows in a sheet or a dialog |
 | Control | Control, white in Light | A border in the Input color and the Small shadow | Fields, outline buttons, checkboxes, radios, and the chosen tab |
 | Panel | Background for a dialog, a sheet, or a drawer. Popover for a menu, a popover, or a list that opens from a field. | A border in the Border color, with the Large shadow and the overlay for a dialog or a sheet, or the Medium shadow for a menu | Dialogs, sheets, drawers, menus, popovers, and select and combobox lists |
@@ -236,7 +236,7 @@ The filter sheet on a phone shows the five steps at work:
   `bg-status-*` class on a `Card`, a `TableRow` or a tile.
 - States, as drawn: `TableRow` is `hover:bg-muted/50` and `data-[state=selected]:bg-muted`; menu rows are
   `focus:bg-accent` (`--accent` is `--muted`); a `CommandItem` is `data-selected:bg-muted`; the sidebar's current page
-  is `data-active` on `AppSidebar`'s menu buttons. A ticked `Checkbox` or `RadioGroupItem` and a `Switch` that is on are
+  is `data-active` on the sidebar's `SidebarMenuButton`. A ticked `Checkbox` or `RadioGroupItem` and a `Switch` that is on are
   `data-checked:bg-primary`. The chosen `TabsTrigger` is `data-active:bg-control`, or a
   `bg-foreground` line in `variant="line"`.
 - The name cell of a row that opens is `font-medium`. A row in a list on a surface that opens ends with a

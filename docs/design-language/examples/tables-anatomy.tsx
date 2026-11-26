@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon, MoreHorizontalIcon } from "lucide-react"
 import {
   Badge,
   Table,
@@ -22,7 +22,7 @@ const ROWS = [
   { name: "Cedar Credit Union", stage: "Negotiation", volume: "$650,000" },
 ]
 
-/** The first row shows its button as it does under the pointer; the other rows hold none. */
+/** Every row ends with its More actions button. The first row is drawn as it looks under the pointer. */
 function TableDrawing() {
   useForcedStates()
   return (
@@ -32,11 +32,12 @@ function TableDrawing() {
           <TableRow>
             <TableHead className="pl-4">Prospect</TableHead>
             <TableHead>Stage</TableHead>
-            <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right">Monthly Volume</TableHead>
+            <TableHead className="w-0 pr-4" />
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableGroupRow colSpan={3} trailing="$6,650,000" className="pr-4">
+          <TableGroupRow colSpan={4} trailing="$6,650,000" className="pr-4">
             Texas
           </TableGroupRow>
           {ROWS.map((row, index) => (
@@ -59,8 +60,13 @@ function TableDrawing() {
                   )}
                 </span>
               </TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">
+              <TableCell className="text-right tabular-nums">
                 {row.volume}
+              </TableCell>
+              <TableCell className="w-0 pr-4">
+                <IconButton label={`More actions for ${row.name}`}>
+                  <MoreHorizontalIcon />
+                </IconButton>
               </TableCell>
             </TableRow>
           ))}
@@ -80,7 +86,7 @@ export const tablesAnatomy = (
         selector: "tbody tr:not([data-slot=table-group-row]):nth-child(3)",
         side: "left",
       },
-      5: { selector: 'button[aria-label^="Change stage"]', side: "bottom" },
+      5: { selector: 'button[aria-label^="More actions"]', side: "right" },
     }}
   >
     <TableDrawing />

@@ -1,7 +1,7 @@
 import { CircleAlertIcon, InboxIcon, PlusIcon, SearchIcon } from "lucide-react"
 import { Button } from "aperia-ds5"
 import { DoDont, Example } from "../blocks"
-import { EmptyState, TitledCard, Wide } from "./shared"
+import { EmptyMessage, TitledCard, Wide } from "./shared"
 
 function InCard({
   children,
@@ -28,7 +28,7 @@ export const emptyStateExamples = {
   "An empty container": (
     <Example caption="A card whose tasks did not load: Failed to Load with an alert icon and Try Again, and no line.">
       <InCard>
-        <EmptyState
+        <EmptyMessage
           icon={CircleAlertIcon}
           title="Failed to Load"
           action={<Button variant="outline">Try Again</Button>}
@@ -39,10 +39,10 @@ export const emptyStateExamples = {
   "No matches": (
     <Example caption="A list of prospects that a filter leaves empty: No Results with a search icon, a line, and Clear Filters.">
       <InCard title="Prospects">
-        <EmptyState
+        <EmptyMessage
           icon={SearchIcon}
           title="No Results"
-          description="No matching results."
+          description="Adjust your filter criteria."
           action={<Button variant="outline">Clear Filters</Button>}
         />
       </InCard>
@@ -52,13 +52,13 @@ export const emptyStateExamples = {
     <DoDont
       good={
         <InCard>
-          <EmptyState icon={InboxIcon} title="No Tasks" action={addTask} />
+          <EmptyMessage icon={InboxIcon} title="No Tasks" action={addTask} />
         </InCard>
       }
       bad={
         <Wide>
           <TitledCard title="Tasks" action={addTask}>
-            <EmptyState icon={InboxIcon} title="No Tasks" />
+            <EmptyMessage icon={InboxIcon} title="No Tasks" />
           </TitledCard>
         </Wide>
       }
@@ -68,12 +68,12 @@ export const emptyStateExamples = {
     <DoDont
       good={
         <InCard>
-          <EmptyState icon={InboxIcon} title="No Tasks" />
+          <EmptyMessage icon={InboxIcon} title="No Tasks" />
         </InCard>
       }
       bad={
         <InCard>
-          <EmptyState
+          <EmptyMessage
             icon={InboxIcon}
             title="No Tasks"
             description="No tasks yet."
@@ -87,7 +87,7 @@ export const emptyStateExamples = {
     <DoDont
       good={
         <InCard>
-          <EmptyState icon={InboxIcon} title="No Tasks" />
+          <EmptyMessage icon={InboxIcon} title="No Tasks" />
         </InCard>
       }
       bad={
@@ -101,12 +101,12 @@ export const emptyStateExamples = {
     <DoDont
       good={
         <InCard>
-          <EmptyState icon={InboxIcon} title="No Tasks" />
+          <EmptyMessage icon={InboxIcon} title="No Tasks" />
         </InCard>
       }
       bad={
         <InCard>
-          <EmptyState
+          <EmptyMessage
             icon={InboxIcon}
             title="No Tasks"
             description="Ask your administrator for access to see tasks."

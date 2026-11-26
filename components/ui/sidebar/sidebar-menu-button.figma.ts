@@ -12,7 +12,9 @@ if (type === "Badge") {
   const badge = figma.selectedInstance.getString("Badge Text")
   template = {
     id: "SidebarMenuButton",
-    imports: ['import { SidebarMenuButton, SidebarMenuBadge } from "aperia-ds5"'],
+    imports: [
+      'import { SidebarMenuButton, SidebarMenuBadge } from "aperia-ds5"',
+    ],
     example: figma.code`<SidebarMenuButton>
         {/* Place an icon here */}
         <span>${figma.helpers.react.renderChildren(label)}</span>

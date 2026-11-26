@@ -9,7 +9,9 @@ A table has six parts. The footer and the caption show only sometimes.
 
 1. **Table**. It is the grid that lines records up in rows under shared columns. It fills the width of its box and
    scrolls sideways when it is wider.
-2. **Column headings**. They are the titles of the columns, in one row above the rows. A divider sits under them.
+2. **Column headings**. They are the titles of the columns, in one row above the rows. A divider sits under them. A
+   heading sorts the table only where the list turns that on. See [Sort](../patterns/sort.md) for sorting from a
+   heading.
 3. **Row**. It is one record, shown as a line of values. A divider sits under it.
 4. **Cell**. It is one value of a record in one column, such as a name, a number, or a badge.
 5. **Footer** (optional). It is a row at the bottom of the table that holds totals, with a divider above it.
@@ -97,6 +99,13 @@ still opens its record. They link only on a record's page. See [Copy](../foundat
 
 - **Do:** Show "(214) 555-0142" and "dana@northwind.com" as plain text in a Contacts table.
 - **Don't:** Make a column of contact details underlined in the Link color.
+
+### 4. Name a control in a cell by its row and its column
+
+A switch, checkbox, or select in a cell has an accessible name made of its row and its column, such as "Sales Rep: Prospects, Delete". A screen reader otherwise hears only "Email, switch".
+
+- **Do:** Give the switch in the Email cell of "Deal changed stage" the name "Deal changed stage, Email".
+- **Don't:** Leave the control with no name, or name it "Email" in every row.
 
 ## In code
 

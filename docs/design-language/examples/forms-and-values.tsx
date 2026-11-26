@@ -8,18 +8,20 @@ import {
   Avatar,
   AvatarFallback,
   Button,
-  EntityPicker,
+  Combobox,
+  ComboboxInput,
   Field,
+  FieldDescription,
   FieldLabel,
   FileDrop,
   Input,
   MoneyInput,
   NativeSelect,
   NativeSelectOption,
-  Switch,
 } from "aperia-ds5"
-import { FlagSwitch, HiddenValue, StatTile } from "../recipes"
+import { HiddenValue, StatTile } from "../recipes"
 import { DoDont } from "../blocks"
+import { PROSPECTS as PROSPECT_RECORDS, ProspectPicker } from "./pickers"
 
 // Live Do / Don't pairs for the Patterns pages on forms, actions and values, keyed by the rule's heading.
 
@@ -29,13 +31,6 @@ const PROSPECTS = [
   { id: "1", name: "First National Bank", detail: "Omaha, NE" },
   { id: "2", name: "Harbor Freight Payments", detail: "Chicago, IL" },
 ]
-
-const prospectItems = PROSPECTS.map((p) => ({
-  id: p.id,
-  name: p.name,
-  detail: p.detail,
-  picture: { shape: "square" as const, fallback: p.name.slice(0, 1) },
-}))
 
 function Labeled({
   id,
@@ -105,11 +100,10 @@ export const pickerExamples = {
     <DoDont
       good={
         <Labeled id="do-prospect" label="Prospect">
-          <EntityPicker
+          <ProspectPicker
             id="do-prospect"
-            items={prospectItems}
-            value="1"
-            placeholder="Pick a prospect"
+            prospects={PROSPECT_RECORDS}
+            value={1}
             onChange={() => {}}
           />
         </Labeled>
@@ -136,15 +130,18 @@ export const disabledExamples = {
     <DoDont
       good={
         <Labeled id="do-contact" label="Contact">
-          <EntityPicker
-            id="do-contact"
-            items={[]}
-            value=""
-            placeholder="Pick a contact"
-            disabled
-            reason="Pick a prospect first."
-            onChange={() => {}}
-          />
+          <Combobox items={[]} disabled>
+            <ComboboxInput
+              id="do-contact"
+              placeholder="Pick a contact"
+              disabled
+              aria-describedby="do-contact-reason"
+              className="w-full"
+            />
+          </Combobox>
+          <FieldDescription id="do-contact-reason">
+            Pick a prospect first.
+          </FieldDescription>
         </Labeled>
       }
       bad={
@@ -256,22 +253,6 @@ export const reorderExamples = {
         </ul>
       }
       badNote="Move Up / Move Down buttons"
-    />
-  ),
-}
-
-export const switchExamples = {
-  "Show the word, not only the color": (
-    <DoDont
-      good={
-        <FlagSwitch
-          on
-          label="Prospect assigned to me, Email"
-          onChange={() => {}}
-        />
-      }
-      bad={<Switch checked aria-label="Prospect assigned to me, Email" />}
-      badNote="the state is only its color"
     />
   ),
 }

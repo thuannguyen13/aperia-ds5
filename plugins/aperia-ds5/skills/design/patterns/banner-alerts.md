@@ -60,7 +60,7 @@ working. When two apply, show the one that stops the most work. An error comes b
 before information.
 
 - **Do:** Show only the outage when a record is closed and the file service is down.
-- **Don't:** Stack two banner alerts, or put one in the top bar, above the page header, or inside a card.
+- **Don't:** Stack two banner alerts, or put one in the pane header, above the page header, or inside a card.
 
 ### 2. Match the type to how much it stops
 

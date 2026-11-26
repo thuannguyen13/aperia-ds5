@@ -20,7 +20,7 @@ const meta: Meta<typeof FilePicker> = {
     docs: {
       description: {
         component:
-          "Files on a form, listed as `Attachment`s above a `FileDrop`. Each picked file uploads at once, one at a time, through `upload`, which returns the stored file or the reason it was refused: an uploading file shows a spinner and holds the save back (`isUploading`), a refused one stays in the list with its reason in red, a stored one downloads from anywhere on it and comes off with its trash button. `maxSize` and `max` refuse a file before it goes up. Read only, or without `upload`, it lists the downloads alone, or `none` when there are none. `inline` lays them out as small chips where height is short. Helpers: `storedFile` lists a saved file, `storedIds` and `stagedIds` give what a save sends and what a closed form throws away, and `fileSize` writes a size in words.",
+          "A form field that lists attached files and uploads more as people pick them.",
       },
     },
   },
@@ -52,6 +52,13 @@ const upload: UploadFile = (file) =>
   )
 
 const href = () => "#"
+
+/** A stand-in picture, drawn once, so the stories need no network. */
+const LOGO =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><circle cx="32" cy="32" r="22" fill="#0f766e"/><path d="M20 34h24M32 22v24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>'
+  )
 
 const SAVED = [
   storedFile({
@@ -92,6 +99,35 @@ export const Empty: Story = {
         <FieldLabel htmlFor="answer-logo">Merchant Logo</FieldLabel>
         <FilePicker
           id="answer-logo"
+          label="Merchant Logo"
+          files={files}
+          onChange={setFiles}
+          max={1}
+          maxSize={4 * MB}
+          accept="image/*"
+          hint="An image, up to 4 MB."
+          upload={upload}
+          href={href}
+        />
+      </Field>
+    )
+  },
+}
+
+/** A single image, such as a logo, shown as its thumbnail. */
+export const SingleImage: Story = {
+  render: function Render() {
+    const [files, setFiles] = useState<PickedFile[]>([
+      {
+        ...storedFile({ id: 3, name: "Northwind-logo.svg", size: 2_400 }),
+        preview: LOGO,
+      },
+    ])
+    return (
+      <Field className="w-96">
+        <FieldLabel htmlFor="merchant-logo">Merchant Logo</FieldLabel>
+        <FilePicker
+          id="merchant-logo"
           label="Merchant Logo"
           files={files}
           onChange={setFiles}
@@ -172,6 +208,29 @@ export const Full: Story = {
       </Field>
     )
   },
+}
+
+/** An image on a form that cannot change it: the thumbnail and its download, with no trash button or drop zone. */
+export const ImageReadOnly: Story = {
+  render: () => (
+    <Field className="w-96">
+      <FieldLabel>Merchant Logo</FieldLabel>
+      <FilePicker
+        id="read-logo"
+        label="Merchant Logo"
+        files={[
+          {
+            ...storedFile({ id: 3, name: "Northwind-logo.svg", size: 2_400 }),
+            preview: LOGO,
+          },
+        ]}
+        onChange={() => {}}
+        max={1}
+        readOnly
+        href={href}
+      />
+    </Field>
+  ),
 }
 
 export const DisabledWithReason: Story = {

@@ -192,6 +192,27 @@ function storySrc(id: string) {
 }
 
 /**
+ * One item of an Anatomy legend on a page in the shared-rules form: the part's name, "(optional)" when it shows only
+ * sometimes, and what the part is.
+ */
+export function AnatomyPart({
+  name,
+  optional = false,
+  children,
+}: {
+  name: string
+  optional?: boolean
+  children: ReactNode
+}) {
+  return (
+    <>
+      <strong className="font-semibold text-foreground">{name}</strong>
+      {optional && " (optional)"}. {children}
+    </>
+  )
+}
+
+/**
  * An anatomy drawing. Pass the live example as `children`, with `data-anatomy="n"` on its parts (and, optionally,
  * `data-anatomy-side="bottom left"` for where the marker goes first and `data-anatomy-align="start"` for where along
  * that edge). `targets` names a part by selector instead, for a part inside a component. Where a selector matches
@@ -199,7 +220,9 @@ function storySrc(id: string) {
  *
  * `story` draws a story in its own frame instead, `width` × `height` and scaled to fit, for a composition that lays out
  * by the window (the app shell). `zoom` enlarges a small example. `legend` is the numbered list under the drawing: on a
- * skill page, `SkillDoc` fills it from the Anatomy section's list, so the text lives only in the Markdown.
+ * skill page, `SkillDoc` fills it from the Anatomy section's list, so the text lives only in the Markdown. A page in the
+ * shared-rules form (converted-pages.json) has no Anatomy in its Markdown, so its drawing carries its own `legend`,
+ * written with `AnatomyPart`.
  */
 export function Anatomy({
   children,

@@ -21,7 +21,7 @@ const meta: Meta<typeof ScrollTable> = {
     docs: {
       description: {
         component:
-          "A table that can be wider than its box, in a region that scrolls it sideways. A table with nothing to Tab to can't be scrolled from the keyboard, so the region takes focus and a name (`label`): Tab to it, then use the arrow keys. `className` styles the region, as `surface` does for a table on the page itself. Inside a `TitledCard` it needs no class.",
+          "A table in a region that scrolls it sideways when it is wider than its box.",
       },
     },
   },

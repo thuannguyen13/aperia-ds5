@@ -11,8 +11,7 @@ const meta: Meta<typeof LengthCount> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "How much of a long field's limit is used, once 90% of it is: \"1,850 / 2,000\", right-aligned under the field. Put it after the field with the input's `maxLength`, so the limit is met while typing rather than refused after the save. Hidden before 90%, so a short note carries no number.",
+        component: "A count of how much of a long field's limit is used.",
       },
     },
   },

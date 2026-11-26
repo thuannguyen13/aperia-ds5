@@ -1,8 +1,15 @@
-import { PencilIcon, Trash2Icon } from "lucide-react"
+import {
+  CheckIcon,
+  MoreHorizontalIcon,
+  PencilIcon,
+  Trash2Icon,
+  UserPlusIcon,
+} from "lucide-react"
 import {
   Badge,
   Button,
   Separator,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -170,6 +177,27 @@ function RowStates() {
   )
 }
 
+function NamedSwitch({ name }: { name?: string }) {
+  return (
+    <Table className="w-72">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Event</TableHead>
+          <TableHead>Email</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Deal changed stage</TableCell>
+          <TableCell>
+            <Switch size="sm" defaultChecked aria-label={name} />
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}
+
 export const tableExamples = {
   Anatomy: tableAnatomy,
   States: (
@@ -185,6 +213,14 @@ export const tableExamples = {
         </TitledCard>
       </div>
     </Example>
+  ),
+  "Name a control in a cell by its row and its column": (
+    <DoDont
+      stack
+      good={<NamedSwitch name="Deal changed stage, Email" />}
+      bad={<NamedSwitch />}
+      badNote="a switch with no name"
+    />
   ),
   "Make the whole row open its record": (
     <DoDont
@@ -202,16 +238,35 @@ export const tableExamples = {
       badNote="an Open button on each row"
     />
   ),
-  "Edit and delete on the record's page": (
+  "Keep a row's actions in its More actions menu": (
     <DoDont
       stack
-      good={inCard(<TaskTable />)}
+      good={inCard(
+        <TaskTable
+          extra={(t) => (
+            <span className="inline-flex">
+              <IconButton label={`Mark ${t.name} complete`}>
+                <CheckIcon />
+              </IconButton>
+              <IconButton label={`More actions for ${t.name}`}>
+                <MoreHorizontalIcon />
+              </IconButton>
+            </span>
+          )}
+        />
+      )}
       bad={inCard(
         <TaskTable
           extra={(t) => (
             <span className="inline-flex">
+              <IconButton label={`Mark ${t.name} complete`}>
+                <CheckIcon />
+              </IconButton>
               <IconButton label={`Edit ${t.name}`}>
                 <PencilIcon />
+              </IconButton>
+              <IconButton label={`Reassign ${t.name}`}>
+                <UserPlusIcon />
               </IconButton>
               <IconButton label={`Delete ${t.name}`}>
                 <Trash2Icon />
@@ -220,6 +275,7 @@ export const tableExamples = {
           )}
         />
       )}
+      badNote="an icon button for every action"
     />
   ),
   "Put the column headings right under the card header": (

@@ -22,7 +22,7 @@ export const Default: Story = {
         mode="single"
         selected={date}
         onSelect={setDate}
-        className="rounded-lg border"
+        className="w-fit surface"
       />
     )
   },
@@ -37,7 +37,7 @@ export const RangeSelection: Story = {
         selected={range}
         onSelect={setRange}
         numberOfMonths={2}
-        className="rounded-lg border"
+        className="w-fit surface"
       />
     )
   },
@@ -52,7 +52,7 @@ export const WithDropdownCaption: Story = {
         selected={date}
         onSelect={setDate}
         captionLayout="dropdown"
-        className="rounded-lg border"
+        className="w-fit surface"
       />
     )
   },
@@ -67,7 +67,7 @@ export const NoOutsideDays: Story = {
         selected={date}
         onSelect={setDate}
         showOutsideDays={false}
-        className="rounded-lg border"
+        className="w-fit surface"
       />
     )
   },

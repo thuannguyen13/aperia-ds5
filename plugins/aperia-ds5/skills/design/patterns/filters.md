@@ -8,7 +8,7 @@ Filters let people narrow a list to the rows that match, by setting a value on o
 Filters come in two forms, simple filters on the toolbar and advanced filters behind a Filter button. Advanced filters
 have nine parts, the button in the list's toolbar and the eight parts of the popover that the button opens. The count
 shows only while a filter is on. Column, Operator, Value, and Remove repeat in every row. Simple filters have no parts
-of their own, since each is a select, a switch, or a From and To on the toolbar.
+of their own, since each is a select, a switch, or a date picker on the toolbar.
 
 1. **Filter button**. It is an outline button in the toolbar, with a filter icon. It opens the popover.
 2. **Count** (optional). It is a badge on the Filter button that gives the number of filters that are on.
@@ -73,8 +73,8 @@ Each kind of column offers its own ways to compare:
 | Dates | is, is before, is after, is between |
 | Yes or No | is |
 
-Choices are a list, with a search when there are many. Picking several choices matches any of them. "Is between" takes
-a From and a To. Either one can stay empty to leave that end open.
+Choices are a list, with a search when there are many. Picking several choices matches any of them. A date is picked
+from a date picker, and "is between" takes a span of days. A span with only its first day picked leaves its end open.
 
 Filters add up, so a row must pass every one, including several filters on one column. Text matches without regard to
 capitals, so "acme" finds "Acme Payments".
@@ -82,14 +82,14 @@ capitals, so "acme" finds "Acme Payments".
 ### Simple filters
 
 A select's first choice narrows nothing, such as "All products". A yes or no filter is a switch with its label, such as
-"Assigned to me". A span of dates is a From and a To. Either one can stay empty, so "before" and "after" need no other
-control.
+"Assigned to me". A span of dates is a date picker. A span with only its first day picked leaves its end open, so
+"from a day on" needs no other control.
 
 ### Clearing filters
 
-Both forms clear the same ways. A simple filter goes back to its first choice, such as "All products". Advanced filters
-have Remove All. The count under the list follows both forms, such as "4 merchants". See [Paging](paging.md) for the
-count.
+Both forms clear the same ways. A simple filter goes back to its first choice, such as "All products". A date filter
+has Clear under its calendar. Advanced filters have Remove All. The count under the list follows both forms, such as
+"4 merchants". See [Paging](paging.md) for the count.
 
 ### On a phone
 
@@ -112,8 +112,8 @@ says "No filters to clear." See [Screen Sizes](../foundations/screen-sizes.md) f
 
 ### When nothing matches
 
-When nothing matches, the list shows "No Results", with "No matching results." and Clear Filters, which clears every
-filter in either form. See [Empty States](../foundations/empty-states.md) for the empty state.
+When nothing matches, the list shows "No Results", with a line that says what to change and Clear Filters, which
+clears every filter in either form. See [Empty States](../foundations/empty-states.md) for the empty state.
 
 ## Rules
 
@@ -147,6 +147,6 @@ outgrows simple filters moves every filter to advanced filters.
 - A `FilterRule` is `{ field, operator, values, id? }`, all strings, so the filters fit in the page's address. Advanced
   filters give each rule an `id`, so one column can hold several rules. Simple filters hold one rule per column. Apply
   them with `filterRows(rows, fields, rules)` from `aperia-ds5/list`, or send them to the server.
-- When nothing matches, render `NoResults` with `onClear` (Clear Filters). Pass `shown`, `total` and `noun` so the phone's
+- When nothing matches, render `NoResults` with `by` (what narrowed the list) and `onClear` (Clear Filters). Pass `shown`, `total` and `noun` so the phone's
   sheet reads right.
 - A day span for a list is a `day` filter.

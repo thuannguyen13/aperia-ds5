@@ -1,0 +1,232 @@
+"use client"
+
+import * as React from "react"
+import { CalendarIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { dayRangeLabel, formatDate, today } from "@/lib/format"
+import { Button } from "../button/button"
+import { Calendar } from "../calendar/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
+
+/** A span of days, each YYYY-MM-DD or "" to leave that end open. */
+export type DayRange = { from: string; to: string }
+
+type DatePickerProps = Omit<
+  React.ComponentProps<"button">,
+  "value" | "onChange" | "children"
+> & {
+  /** Picks one day, or a span of days. */
+  mode?: "single" | "range"
+  /** The picked day, as YYYY-MM-DD, or { from, to } for a range. "" for none. */
+  value: string | DayRange
+  /** Called with the new day, or the new range. */
+  onChange: (value: never) => void
+  /** Shown while nothing is picked. Defaults to the date format. */
+  placeholder?: string
+  /** Stops the field from opening. */
+  disabled?: boolean
+}
+
+type DatePickerSingleProps = Omit<
+  DatePickerProps,
+  "mode" | "value" | "onChange"
+> & {
+  mode?: "single"
+  value: string
+  onChange: (day: string) => void
+}
+
+type DatePickerRangeProps = Omit<
+  DatePickerProps,
+  "mode" | "value" | "onChange"
+> & {
+  mode: "range"
+  value: DayRange
+  onChange: (range: DayRange) => void
+}
+
+// A YYYY-MM-DD day as the calendar's local midnight, and back. Not through `dayOf`, which reads the day in Dallas: the
+// calendar's midnight is the browser's, and in a zone ahead of Dallas it falls on the day before there.
+const toDate = (day: string) => {
+  if (!day) return undefined
+  const [y, m, d] = day.split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
+const toDay = (date: Date | undefined) =>
+  date
+    ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+    : ""
+
+/**
+ * A field that opens a calendar to pick a day, or a span of days with `mode="range"`. It holds nothing itself: `value`
+ * and `onChange` are YYYY-MM-DD days, "" for none. A range's first pick sets its start and leaves its end open; the
+ * second sets the end. Clear, under the calendar while there is a value, empties it. The month and year are lists in the
+ * calendar's caption, so a far date is a few clicks away. Its accessible name is its label, then the date shown, or
+ * "No date" while there is none; the label is an `aria-label`, an `aria-labelledby`, or a `FieldLabel` for its `id`.
+ */
+function DatePicker(props: DatePickerSingleProps): React.JSX.Element
+function DatePicker(props: DatePickerRangeProps): React.JSX.Element
+function DatePicker({
+  mode = "single",
+  value,
+  onChange,
+  placeholder,
+  className,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  ref,
+  ...props
+}: DatePickerProps) {
+  const [open, setOpen] = React.useState(false)
+  // Aperia: a label (an `aria-label`, `aria-labelledby`, or a <label> for its `id`) would replace the date as the
+  // button's name, so a screen reader would hear "Due Date, button" and never the day. The name is the label, then the
+  // shown date, or "No date" while there is none.
+  const uid = React.useId()
+  const ownLabelId = `${uid}-label`
+  const valueId = `${uid}-value`
+  const trigger = React.useRef<HTMLButtonElement>(null)
+  const setTrigger = (node: HTMLButtonElement | null) => {
+    trigger.current = node
+    if (typeof ref === "function") ref(node)
+    else if (ref) ref.current = node
+  }
+  const [forLabels, setForLabels] = React.useState("")
+  React.useLayoutEffect(() => {
+    if (ariaLabel || ariaLabelledBy || !props.id) return setForLabels("")
+    // The <label for> elements of its id, which `labels` finds. Each gets an id, if it has none, to be named by it.
+    const labels = Array.from(trigger.current?.labels ?? [])
+    labels.forEach((label, index) => {
+      if (!label.id) label.id = `${uid}-for-${index}`
+    })
+    setForLabels(labels.map((label) => label.id).join(" "))
+  }, [ariaLabel, ariaLabelledBy, props.id, uid])
+  const labelledBy = ariaLabel ? ownLabelId : ariaLabelledBy || forLabels
+  const range = mode === "range" ? (value as DayRange) : null
+  const day = mode === "range" ? "" : (value as string)
+  const shown = range
+    ? dayRangeLabel(range.from || null, range.to || null)
+    : day && formatDate(day)
+  const set = (next: string | DayRange) =>
+    (onChange as (next: string | DayRange) => void)(next)
+  // The month and year lists reach 100 years back and 10 ahead: birth dates, and plans and renewals years out.
+  const year = new Date().getFullYear()
+  const caption = {
+    // Aperia: today is the library's day (in Chicago, as `today()` in aperia-ds5/format), not the browser's.
+    today: toDate(today()),
+    captionLayout: "dropdown",
+    startMonth: new Date(year - 100, 0),
+    endMonth: new Date(year + 10, 11),
+  } as const
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          data-slot="date-picker"
+          className={cn(
+            // Aperia: the field look (as Input and SelectTrigger) on shadcn's outline trigger.
+            "justify-start text-left font-normal hover:bg-control disabled:cursor-not-allowed disabled:bg-foreground/4 disabled:text-muted-foreground/70 disabled:opacity-100 aria-expanded:bg-control dark:disabled:bg-control dark:disabled:text-foreground dark:disabled:opacity-50 [&>svg]:text-muted-foreground",
+            className
+          )}
+          {...props}
+          ref={setTrigger}
+          aria-labelledby={labelledBy ? `${labelledBy} ${valueId}` : undefined}
+        >
+          {shown ? (
+            <span id={valueId}>{shown}</span>
+          ) : (
+            <span className="text-muted-foreground">
+              {placeholder ?? (range ? "MM/DD/YYYY–MM/DD/YYYY" : "MM/DD/YYYY")}
+            </span>
+          )}
+          {/* The name's parts that do not show. A hidden element still names what points at it. */}
+          {ariaLabel && (
+            <span id={ownLabelId} hidden>
+              {ariaLabel}
+            </span>
+          )}
+          {!shown && (
+            <span id={valueId} hidden>
+              {range ? "No dates" : "No date"}
+            </span>
+          )}
+          {/* Aperia: at the right end, where SelectTrigger keeps its chevron. */}
+          <CalendarIcon
+            data-icon="inline-end"
+            className="pointer-events-none ml-auto size-4 text-muted-foreground"
+          />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-auto gap-0 p-0"
+        align="start"
+        // Aperia: focus lands on the picked day, or today, not on the previous month button. The calendar keeps that
+        // day in the tab order (tabindex 0). Focused here, not by the calendar's `autoFocus`, which fires before the
+        // popover takes focus over a sheet or dialog, whose focus trap then takes it back.
+        onOpenAutoFocus={(event) => {
+          event.preventDefault()
+          ;(event.currentTarget as HTMLElement)
+            .querySelector<HTMLElement>("td[data-day] button[tabindex='0']")
+            ?.focus()
+        }}
+      >
+        {range ? (
+          <Calendar
+            mode="range"
+            defaultMonth={toDate(range.from || range.to)}
+            // A range with no start, from an app's own state, shows only on the trigger: the calendar starts a new one.
+            selected={
+              range.from
+                ? { from: toDate(range.from), to: toDate(range.to) }
+                : undefined
+            }
+            onSelect={(next) => {
+              const from = toDay(next?.from)
+              // The calendar makes a first pick a one-day span; here it is the start, with the end left open, or the
+              // saved end kept when the start is on or before it.
+              const to = range.from
+                ? toDay(next?.to)
+                : range.to && from && from <= range.to
+                  ? range.to
+                  : ""
+              set({ from, to })
+            }}
+            numberOfMonths={2}
+            {...caption}
+            // Aperia: one month on a phone, where two stack taller than the screen.
+            className="max-md:[&_.rdp-month+.rdp-month]:hidden"
+          />
+        ) : (
+          <Calendar
+            mode="single"
+            defaultMonth={toDate(day)}
+            selected={toDate(day)}
+            onSelect={(next) => {
+              set(toDay(next))
+              setOpen(false)
+            }}
+            {...caption}
+          />
+        )}
+        {shown && (
+          <div className="flex justify-end p-2 pt-0">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                set(range ? { from: "", to: "" } : "")
+                setOpen(false)
+              }}
+            >
+              Clear
+            </Button>
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export { DatePicker }

@@ -98,14 +98,14 @@ confirmation tells people the record is gone.
 
 ## In code
 
-- `ConfirmDialog` from `aperia-ds5`: `title` (the question), `action` (the named action), the one line on the
-  consequence as `children`, `variant` (`"destructive"` by default, `"default"` for a step that deletes no record, such
-  as Apply Template), `onConfirm`, and `cancel` to rename Cancel. Its buttons are `type="button"`, so it never submits a
-  form it opens in, and it returns focus to its opener. Never build a confirmation from a raw `AlertDialog`.
-- `onConfirm` may return a Promise. While it runs, `ConfirmDialog` shows the action's spinner and disables Cancel.
-  When it fails, the dialog stays open and shows the error above its buttons.
+- `AlertDialog` from `aperia-ds5`: `AlertDialogTitle` (the question), `AlertDialogDescription` (the one line on the
+  consequence), `AlertDialogCancel`, and `AlertDialogAction` (the named action) with `variant="destructive"`, or the
+  default primary for a step that deletes no record, such as Apply Template. Its buttons are `type="button"`, so it
+  never submits a form it opens in, and it returns focus to its opener.
+- The `onClick` of `AlertDialogAction` may return a Promise. While it runs, the dialog shows the action's spinner and
+  disables Cancel. When it fails, the dialog stays open and shows the error above its buttons.
 - After a delete from a record's page, navigate to the list the record came from, then `toast("Prospect deleted.")`.
-- A record sheet's Delete is `SheetDelete` in `SheetForm`'s `start`, with its own confirm. Close the sheet yourself
-  once the delete went through. When it cannot be deleted pass `reason` (`IN_USE_DELETE` for one in use); it stays
-  focusable through `aria-disabled` and its tooltip says why.
+- A record sheet's Delete is a destructive `Button` in `AlertDialogTrigger`, with its confirmation, in `SheetForm`'s
+  `start`, which disables it while the sheet saves. Close the sheet yourself once the delete went through. When it
+  cannot be deleted, disable it inside `ReasonTooltip` with the reason (`IN_USE_DELETE` for one in use).
 - A record page's Delete is the last of `RecordActions`; `deleteBlocked` blocks it with `IN_USE_DELETE` or a reason.

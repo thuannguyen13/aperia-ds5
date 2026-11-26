@@ -27,9 +27,9 @@ The panel opens from the sidebar, and each notification leads to its record:
 5. Opening a notification marks it read at once. It also closes the panel and opens its record.
 6. A tab with no notifications shows a bell with "No Unread Notifications" on the Unread tab, or "No Notifications" on the All tab.
 7. A new notification also shows as a toast, with the same picture and sentence, that links to its record. It joins the one stack of toasts that save confirmations and errors use. See [Saving and Feedback](../foundations/saving-and-feedback.md) for where the stack sits and how many toasts it shows.
-8. Notification Settings opens from the settings button in the panel and from the account menu. See [Switches in a Grid](switches-in-a-grid.md) for the settings grid.
+8. Notification Settings opens from the settings button in the panel and from the account menu. Its settings are a [Table](../components/table.md) of switches, with one row for each event and one column for each channel.
 
-On a phone, Notifications sits in the sidebar's panel, which the button at the start of the top bar opens. A new notification's toast runs across the top of the screen. See [Screen Sizes](../foundations/screen-sizes.md) for every part on a phone.
+On a phone, Notifications sits in the sidebar's panel, which the button at the start of the pane header opens. A new notification's toast runs across the top of the screen. See [Screen Sizes](../foundations/screen-sizes.md) for every part on a phone.
 
 ## Rules
 
@@ -48,14 +48,14 @@ An unread notification shows a dot with the text "Unread" for screen readers, so
 
 ## In code
 
-- `AppSidebarNotifications` (`icon`, `unread`, `label`) in `AppSidebar`'s `notifications`, wrapped by the app's
-  `PopoverTrigger asChild`; `notificationsAfter` places it after a page.
+- `AppSidebarNotifications` (`icon`, `unread`, `label`) in a `SidebarMenuItem` of the sidebar's menu, wrapped by the
+  app's `PopoverTrigger asChild`. It sits after Search, or after the page it follows, such as To Do.
 - The panel is a `Popover` (`side="right"`, `align="start"`), up to `w-96` (24rem) and never wider than the screen,
   that focuses itself on open. Header: `Tabs` `variant="line"`, a ghost Mark All as Read, and an icon button
   "Notification Settings" (the icon button recipe on [Button](../components/button.md)).
 - Each notification is an `Item` (`size="sm"`) linking to its record: `Avatar`, the sentence in `text-muted-foreground`
   with names `text-foreground font-medium`, `RelativeTime` under it, and the unread dot with an sr-only "Unread".
-- Empty tabs are `EmptyState` with a bell icon.
+- Empty tabs are an empty state built from `Empty`, with a bell icon.
 - A new notification calls `toastNotification({ media, message, label, onOpen, onMore })` from `aperia-ds5`, which
   shows it in the app's one `Toaster` (top right, three at most). Past three, it shows one toast instead, such as
   "4 more new notifications.".

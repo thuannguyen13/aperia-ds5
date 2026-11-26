@@ -21,7 +21,15 @@ const config: StorybookConfig = {
     options: {},
   },
   async viteFinal(config) {
-    config.plugins = [...(config.plugins ?? []), react({ exclude: /\.mdx?$/ }), tailwindcss()]
+    // A component home's usage, examples' code and props, read from its stories file by the script that also writes
+    // the Markdown for agents (`?component-docs`, loaded by docs/design-language/component-page.tsx).
+    const { componentDocsPlugin } = await import("../scripts/component-docs.mjs")
+    config.plugins = [
+      componentDocsPlugin(),
+      ...(config.plugins ?? []),
+      react({ exclude: /\.mdx?$/ }),
+      tailwindcss(),
+    ]
     // The skill's compositions (docs/design-language) import "aperia-ds5" as an app would; point it at the source,
     // not dist/, so they share the stories' React contexts (tooltip, sidebar).
     config.resolve = {

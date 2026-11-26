@@ -14,7 +14,7 @@ const meta: Meta<typeof RelativeTime> = {
     docs: {
       description: {
         component:
-          'How long ago something happened, as "3d ago", with the exact date on hover (and the time and zone for a moment), so a relative date can always be checked. Use it for every "when" in a list, a timeline or a header. A YYYY-MM-DD day reads in days; a moment under a day old reads "Just now", "5m ago" or "3h ago". `label` leads it inside the hover target: "Created 4mo ago".',
+          'How long ago something happened, such as "3d ago", with the exact date on hover.',
       },
     },
   },

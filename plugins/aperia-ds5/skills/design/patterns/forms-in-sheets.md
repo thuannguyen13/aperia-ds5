@@ -29,7 +29,7 @@ A task opens in a sheet, a dialog, or a page of its own, depending on what peopl
 | Deleting or removing something, or a step whose consequence people must know first | A confirmation, which is a dialog. See [Confirmations and Delete](confirmations-and-delete.md). | It must be answered before the change happens. |
 | A short question that needs an answer before people go on | A dialog. See [Dialog](../components/dialog.md) for the four kinds of dialog. | It holds one decision and closes. |
 | Changing a record's status with a reason | A small panel under the status from a table row, or the reason dialog from the record's page or a board drop | A status change is not a record form, so it never opens a sheet. |
-| Turning settings on and off, such as Notification Settings | A sheet of switches with no save button. See [Switches in a Grid](switches-in-a-grid.md). | Each switch saves as it is flipped. |
+| Turning settings on and off, such as Notification Settings | A sheet of switches with no save button. | Each switch saves as it is flipped. |
 | Bringing records in from a file | A small panel under the Import button, then the review dialog | The review saves nothing, and the list refreshes when the dialog closes. |
 
 ## What is available
