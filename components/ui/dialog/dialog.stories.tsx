@@ -10,6 +10,7 @@ import {
   DialogClose,
 } from "./dialog"
 import { Button } from "../button/button"
+import { Card } from "../card/card"
 import { Badge } from "../badge/badge"
 import {
   Table,
@@ -56,28 +57,30 @@ export const Default: Story = {
             2 of 3 rows are ready to save. Fix the row marked Error, or skip it.
           </DialogDescription>
         </DialogHeader>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Stage</TableHead>
-              <TableHead>Row</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {ROWS.map((row) => (
-              <TableRow key={row.name}>
-                <TableCell>{row.name}</TableCell>
-                <TableCell>{row.stage}</TableCell>
-                <TableCell>
-                  <Badge variant={row.ready ? "outline" : "destructive"}>
-                    {row.ready ? "Ready" : "Error"}
-                  </Badge>
-                </TableCell>
+        <Card>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Stage</TableHead>
+                <TableHead>Row</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {ROWS.map((row) => (
+                <TableRow key={row.name}>
+                  <TableCell>{row.name}</TableCell>
+                  <TableCell>{row.stage}</TableCell>
+                  <TableCell>
+                    <Badge variant={row.ready ? "outline" : "destructive"}>
+                      {row.ready ? "Ready" : "Error"}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>

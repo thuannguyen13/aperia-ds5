@@ -33,6 +33,7 @@ export const globalSearchAnatomy = (
     story="design-language-examples-anatomy-global-search--global-search"
     title="Global search open"
     panel
+    raised
     width={720}
     height={375}
     targets={{

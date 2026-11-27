@@ -38,10 +38,10 @@ export function TaskTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Task</TableHead>
+          <TableHead>Task</TableHead>
           {!extra && <TableHead>Owner</TableHead>}
-          <TableHead className={extra ? undefined : "pr-4"}>Due</TableHead>
-          {extra && <TableHead className="pr-4" />}
+          <TableHead>Due</TableHead>
+          {extra && <TableHead />}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -50,14 +50,10 @@ export function TaskTable({
             key={t.name}
             {...(extra ? {} : opensOnClick(t.name, () => {}))}
           >
-            <TableCell className="pl-4">{t.name}</TableCell>
+            <TableCell>{t.name}</TableCell>
             {!extra && <TableCell>{t.owner}</TableCell>}
-            <TableCell className={extra ? undefined : "pr-4"}>
-              {t.due}
-            </TableCell>
-            {extra && (
-              <TableCell className="pr-4 text-right">{extra(t)}</TableCell>
-            )}
+            <TableCell>{t.due}</TableCell>
+            {extra && <TableCell className="text-right">{extra(t)}</TableCell>}
           </TableRow>
         ))}
       </TableBody>

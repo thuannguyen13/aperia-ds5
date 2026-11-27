@@ -56,25 +56,21 @@ function TaskTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Task</TableHead>
+          <TableHead>Task</TableHead>
           <TableHead>Owner</TableHead>
-          {!inName && <TableHead className="pr-4">Status</TableHead>}
+          {!inName && <TableHead>Status</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>
         {TASKS.map((task) => (
           <TableRow key={task.name} {...opensOnClick(task.name, () => {})}>
-            <TableCell className="pl-4">
+            <TableCell>
               {inName
                 ? `${task.name} (${STATES[task.state].label})`
                 : task.name}
             </TableCell>
-            <TableCell className={inName ? "pr-4" : undefined}>
-              {task.owner}
-            </TableCell>
-            {!inName && (
-              <TableCell className="pr-4">{status(task.state)}</TableCell>
-            )}
+            <TableCell>{task.owner}</TableCell>
+            {!inName && <TableCell>{status(task.state)}</TableCell>}
           </TableRow>
         ))}
       </TableBody>

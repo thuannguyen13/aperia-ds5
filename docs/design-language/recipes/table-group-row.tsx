@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils"
 import { TableCell, TableRow } from "@/components/ui/table/table"
 
 /**
- * The row that heads a group of rows in one table: a quiet band across the table holding the group's name, on the
- * table's first-column line (`pl-4`, as the first cells in a `TitledCard`). `leading` sits before the name, such as a
+ * The row that heads a group of rows in one table: a quiet band across the table holding the group's name, in a
+ * table inside a card, where the card pads its edges. `leading` sits before the name, such as a
  * logo; `trailing` at its end, such as the group's total or buttons. `colSpan` is the table's column count.
  */
 export function TableGroupRow({
@@ -25,12 +25,7 @@ export function TableGroupRow({
     <TableRow data-slot="table-group-row" className="bg-muted hover:bg-muted">
       <TableCell
         colSpan={colSpan}
-        className={cn(
-          "pl-4 text-xs font-medium text-muted-foreground",
-          // A trailing part ends on the last column's pr-4 line.
-          trailing !== undefined && "pr-4",
-          className
-        )}
+        className={cn("text-xs font-medium text-muted-foreground", className)}
       >
         {trailing === undefined && leading === undefined ? (
           children

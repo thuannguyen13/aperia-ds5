@@ -39,6 +39,7 @@ import {
   TableHeader,
   TableRow,
   Toaster,
+  Card,
 } from "aperia-ds5"
 import { TableGroupRow, TitledCard } from "../recipes"
 import { cn } from "@/lib/utils"
@@ -223,15 +224,9 @@ export function RolesExample() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-4">Permission</TableHead>
-                {roles.map((role, i) => (
-                  <TableHead
-                    key={role.id}
-                    className={cn(
-                      i === roles.length - 1 && "pr-4",
-                      narrowHidden(role)
-                    )}
-                  >
+                <TableHead>Permission</TableHead>
+                {roles.map((role) => (
+                  <TableHead key={role.id} className={narrowHidden(role)}>
                     <RoleHeading
                       role={role}
                       onDelete={() => setDeleting(role)}
@@ -284,19 +279,13 @@ export function RolesExample() {
         <TableGroupRow colSpan={roles.length + 1}>{area}</TableGroupRow>
         {ROWS.filter((row) => row.area === area).map((row) => (
           <TableRow key={row.id} className="hover:bg-transparent">
-            <TableCell className="pl-4">{row.label}</TableCell>
-            {roles.map((role, i) => {
+            <TableCell>{row.label}</TableCell>
+            {roles.map((role) => {
               const value = grid[role.id]?.[row.id] ?? "None"
               const label = `${role.name}: ${row.area}, ${row.label}`
               const reason = lockedFor(role, row)
               return (
-                <TableCell
-                  key={role.id}
-                  className={cn(
-                    i === roles.length - 1 && "pr-4",
-                    narrowHidden(role)
-                  )}
-                >
+                <TableCell key={role.id} className={narrowHidden(role)}>
                   {row.kind === "switch" ? (
                     <ReasonTooltip reason={reason}>
                       <Label>
@@ -348,14 +337,9 @@ function NotificationTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Event</TableHead>
-          {CHANNELS.map((channel, i) => (
-            <TableHead
-              key={channel}
-              className={i === CHANNELS.length - 1 ? "pr-4" : undefined}
-            >
-              {channel}
-            </TableHead>
+          <TableHead>Event</TableHead>
+          {CHANNELS.map((channel) => (
+            <TableHead key={channel}>{channel}</TableHead>
           ))}
         </TableRow>
       </TableHeader>
@@ -387,14 +371,11 @@ function NotificationGroup({
       <TableGroupRow colSpan={CHANNELS.length + 1}>{feature}</TableGroupRow>
       {EVENTS.filter((event) => event.feature === feature).map((event) => (
         <TableRow key={event.id} className="hover:bg-transparent">
-          <TableCell className="pl-4">{event.label}</TableCell>
-          {CHANNELS.map((channel, i) => {
+          <TableCell>{event.label}</TableCell>
+          {CHANNELS.map((channel) => {
             const key = `${event.id}:${channel}`
             return (
-              <TableCell
-                key={channel}
-                className={i === CHANNELS.length - 1 ? "pr-4" : undefined}
-              >
+              <TableCell key={channel}>
                 <Label>
                   <Switch
                     size="sm"
@@ -450,7 +431,7 @@ export function NotificationSettingsExample() {
                 <AlertDescription>{refusal}</AlertDescription>
               </Alert>
             )}
-            <div className="overflow-hidden surface">
+            <Card>
               <NotificationTable
                 value={value}
                 onChange={(key, on, event) => {
@@ -465,7 +446,7 @@ export function NotificationSettingsExample() {
                   setValue((was) => ({ ...was, [key]: on }))
                 }}
               />
-            </div>
+            </Card>
           </div>
         </SheetContent>
       </Sheet>
@@ -526,19 +507,19 @@ export function RolesBeforeAfter() {
               turn it on.
             </AlertDescription>
           </Alert>
-          <div className="overflow-hidden surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">Event</TableHead>
+                  <TableHead>Event</TableHead>
                   <TableHead>In App</TableHead>
-                  <TableHead className="pr-4">Email</TableHead>
+                  <TableHead>Email</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableGroupRow colSpan={3}>Tasks</TableGroupRow>
                 <TableRow className="hover:bg-transparent">
-                  <TableCell className="pl-4">Task due today</TableCell>
+                  <TableCell>Task due today</TableCell>
                   <TableCell>
                     <Label>
                       <Switch
@@ -550,7 +531,7 @@ export function RolesBeforeAfter() {
                       {on ? "Yes" : "No"}
                     </Label>
                   </TableCell>
-                  <TableCell className="pr-4">
+                  <TableCell>
                     <Label>
                       <Switch
                         size="sm"
@@ -563,7 +544,7 @@ export function RolesBeforeAfter() {
                 </TableRow>
               </TableBody>
             </Table>
-          </div>
+          </Card>
         </>
       }
     />

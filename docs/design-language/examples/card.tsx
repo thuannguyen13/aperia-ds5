@@ -3,6 +3,13 @@ import {
   Button,
   Card,
   CardContent,
+  PageHeader,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tabs,
   TabsContent,
   TabsList,
@@ -25,6 +32,46 @@ const note = (
     Send the pricing proposal by Friday.
   </CardContent>
 )
+
+const PROSPECTS = [
+  ["Northwind Payments", "Proposal"],
+  ["Contoso Retail", "Discovery"],
+  ["Fabrikam Foods", "Demo"],
+]
+
+/** The Prospects page: its table in a card with no header under the page header, or in a card titled Prospects. */
+function ProspectsPage({ titled }: { titled: boolean }) {
+  const table = (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Name</TableHead>
+          <TableHead>Stage</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {PROSPECTS.map(([name, stage]) => (
+          <TableRow key={name}>
+            <TableCell className="font-medium">{name}</TableCell>
+            <TableCell>{stage}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+  return (
+    <Wide>
+      <div className="flex flex-col gap-4 text-left">
+        <PageHeader title="Prospects" />
+        {titled ? (
+          <TitledCard title="Prospects">{table}</TitledCard>
+        ) : (
+          <Card className="gap-0 py-0">{table}</Card>
+        )}
+      </div>
+    </Wide>
+  )
+}
 
 export const cardExamples = {
   // A collapsible card's states, each the real card: Focus marks the title's button with the focus state's own styles.
@@ -172,6 +219,14 @@ export const cardExamples = {
         </Wide>
       }
       badNote="tabs floating above the card"
+    />
+  ),
+  "Give a card a header only when its group needs a name": (
+    <DoDont
+      good={<ProspectsPage titled={false} />}
+      bad={<ProspectsPage titled />}
+      goodNote="The page header names the list, and its card has no header."
+      badNote="Prospects twice, on the page and on its card."
     />
   ),
 }

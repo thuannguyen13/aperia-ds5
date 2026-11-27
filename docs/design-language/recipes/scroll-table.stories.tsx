@@ -78,25 +78,29 @@ const MERCHANTS = [
   },
 ]
 
-function MerchantTable() {
+/** `onPage`: the table sits straight on the page, so its first and last cells take the 16px line themselves. Inside a
+ * Card, the card sets that line. */
+function MerchantTable({ onPage = false }: { onPage?: boolean }) {
+  const first = onPage ? "pl-4" : undefined
+  const last = onPage ? "pr-4" : undefined
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Merchant</TableHead>
+          <TableHead className={first}>Merchant</TableHead>
           <TableHead>MID</TableHead>
           <TableHead>MCC</TableHead>
           <TableHead>City</TableHead>
           <TableHead>Boarded</TableHead>
           <TableHead className="text-right">Monthly Volume</TableHead>
           <TableHead className="text-right">Chargebacks</TableHead>
-          <TableHead className="pr-4">Queue</TableHead>
+          <TableHead className={last}>Queue</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {MERCHANTS.map((m) => (
           <TableRow key={m.mid}>
-            <TableCell className="pl-4">{m.name}</TableCell>
+            <TableCell className={first}>{m.name}</TableCell>
             <TableCell className="tabular-nums">{m.mid}</TableCell>
             <TableCell className="tabular-nums">{m.mcc}</TableCell>
             <TableCell>{m.city}</TableCell>
@@ -109,7 +113,7 @@ function MerchantTable() {
             <TableCell className="text-right tabular-nums">
               {m.chargebacks}
             </TableCell>
-            <TableCell className="pr-4">{m.queue ?? <EmptyValue />}</TableCell>
+            <TableCell className={last}>{m.queue ?? <EmptyValue />}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -122,7 +126,7 @@ export const Default: Story = {
   args: { className: "surface" },
   render: (args) => (
     <ScrollTable {...args}>
-      <MerchantTable />
+      <MerchantTable onPage />
     </ScrollTable>
   ),
 }

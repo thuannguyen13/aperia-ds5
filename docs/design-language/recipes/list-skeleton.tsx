@@ -1,4 +1,5 @@
 import { FullWidth } from "@/components/ui/app-shell/app-content"
+import { Card } from "@/components/ui/card/card"
 import { Skeleton } from "@/components/ui/skeleton/skeleton"
 
 /**
@@ -109,7 +110,7 @@ export function ListSkeleton({
           ))}
         </div>
       ) : (
-        <div className="overflow-clip surface">
+        <Card className="gap-0 py-0">
           {/* px-4, as a table on a page starts its first column on the card's 16px inset. */}
           <div className="flex h-10 items-center gap-4 border-b px-4">
             {columns.map((share, at) => (
@@ -135,7 +136,7 @@ export function ListSkeleton({
               ))}
             </div>
           ))}
-        </div>
+        </Card>
       )}
       {/* The count under the list, as ListPager draws it. */}
       {!board && (

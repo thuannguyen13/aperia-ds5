@@ -81,15 +81,15 @@ export const Titled: Story = {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Task</TableHead>
-            <TableHead className="pr-4">Due</TableHead>
+            <TableHead>Task</TableHead>
+            <TableHead>Due</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {TASKS.map((task) => (
             <TableRow key={task.name}>
-              <TableCell className="pl-4">{task.name}</TableCell>
-              <TableCell className="pr-4">{task.due}</TableCell>
+              <TableCell>{task.name}</TableCell>
+              <TableCell>{task.due}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -146,10 +146,14 @@ export const WithFooter: Story = {
         <CardDescription>This action cannot be undone.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-muted-foreground">Are you sure you want to continue?</p>
+        <p className="text-muted-foreground">
+          Are you sure you want to continue?
+        </p>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline" size="sm">Cancel</Button>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
         <Button size="sm">Confirm</Button>
       </CardFooter>
     </Card>

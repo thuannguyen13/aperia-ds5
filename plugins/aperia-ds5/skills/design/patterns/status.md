@@ -44,7 +44,7 @@ The record's name stays the name, and the status can be sorted and filtered.
 
 A card, a row, a tile's number, and a switch never take a status color, because their content loses its contrast. A tinted heading or icon reads as a state that is not there.
 
-- **Do:** Show the state as a badge on a neutral surface.
+- **Do:** Show the state as a badge on a neutral fill.
 - **Don't:** Fill a whole card in the status color, tint a heading or an icon, or write a state as red text or a red date.
 
 ## Composition

@@ -25,7 +25,7 @@ See [Surfaces and Elevation](surfaces-and-elevation.md) for which fill each part
 |---|---|---|
 | Background | `--background` | The page behind the cards, and the fill of dialogs and sheets |
 | Foreground | `--foreground` | Body text and headings |
-| Card | `--card` | Cards, and tables or empty states that sit on the page |
+| Card | `--card` | Cards, and boxes built like them, such as a tile |
 | Popover | `--popover` | Menus, popovers, and lists that open over the page |
 | Control | `--control` | The fill of fields, outline buttons, checkboxes, radios, and the chosen tab |
 | Primary | `--primary` | The main button, and the mark of a chosen option, such as a ticked checkbox, a picked radio, or a switch that is on |

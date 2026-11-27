@@ -59,17 +59,17 @@ function TaskTable() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Task</TableHead>
+          <TableHead>Task</TableHead>
           <TableHead>Owner</TableHead>
-          <TableHead className="pr-4">Due</TableHead>
+          <TableHead>Due</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {TASKS.map((t) => (
           <TableRow key={t.name} {...opensOnClick(t.name, () => {})}>
-            <TableCell className="pl-4">{t.name}</TableCell>
+            <TableCell>{t.name}</TableCell>
             <TableCell>{t.owner}</TableCell>
-            <TableCell className="pr-4">{t.due}</TableCell>
+            <TableCell>{t.due}</TableCell>
           </TableRow>
         ))}
       </TableBody>

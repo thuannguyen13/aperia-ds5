@@ -94,19 +94,19 @@ function QueueTable({ rows }: { rows: Queue[] }) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Queue</TableHead>
+          <TableHead>Queue</TableHead>
           <TableHead className="text-right">Open Alerts</TableHead>
-          <TableHead className="pr-4">Oldest Alert</TableHead>
+          <TableHead>Oldest Alert</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
-            <TableCell className="pl-4">{row.name}</TableCell>
+            <TableCell>{row.name}</TableCell>
             <TableCell className="text-right tabular-nums">
               {row.open}
             </TableCell>
-            <TableCell className="pr-4 tabular-nums">
+            <TableCell className="tabular-nums">
               {formatDate(row.oldest)}
             </TableCell>
           </TableRow>

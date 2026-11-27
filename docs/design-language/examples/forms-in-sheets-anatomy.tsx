@@ -52,6 +52,7 @@ export const formsInSheetsAnatomy = (
     story="design-language-examples-anatomy-forms-in-sheets--forms-in-sheets"
     title="The sheet that edits a contact, open"
     panel
+    raised
     width={640}
     height={600}
     targets={{

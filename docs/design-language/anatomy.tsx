@@ -235,6 +235,7 @@ export function Anatomy({
   height = 560,
   title,
   panel = false,
+  raised = false,
   className,
 }: {
   children?: ReactNode
@@ -249,6 +250,8 @@ export function Anatomy({
   title?: string
   /** The framed story is one panel (a dialog, a sheet, a menu), sized to it: no edge is drawn around the frame. */
   panel?: boolean
+  /** The panel floats over the page (a dialog, a sheet, a popup): the frame is white, so the panel's edge and shadow read. */
+  raised?: boolean
   className?: string
 }) {
   const frame = React.useRef<HTMLDivElement>(null)
@@ -417,6 +420,7 @@ export function Anatomy({
             ref={frame}
             className={cn(
               "relative flex min-h-32 items-center justify-center overflow-hidden rounded-xl bg-background p-10 text-sm text-foreground ring-[0.5px] ring-border",
+              raised && "bg-card",
               className
             )}
           >

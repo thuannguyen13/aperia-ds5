@@ -81,17 +81,17 @@ function LinesCard() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Product</TableHead>
+            <TableHead>Product</TableHead>
             <TableHead>Rate</TableHead>
-            <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right">Monthly Volume</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {LINES.map((line) => (
             <TableRow key={line.product}>
-              <TableCell className="pl-4">{line.product}</TableCell>
+              <TableCell>{line.product}</TableCell>
               <TableCell className="tabular-nums">{line.rate}</TableCell>
-              <TableCell className="pr-4 text-right">
+              <TableCell className="text-right">
                 <MoneyValue value={line.volume} />
               </TableCell>
             </TableRow>
@@ -361,18 +361,16 @@ export function RecordPageBeforeAfter() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">Disposition</TableHead>
-                  <TableHead className="pr-4">Report Date</TableHead>
+                  <TableHead>Disposition</TableHead>
+                  <TableHead>Report Date</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow>
-                  <TableCell className="pl-4">
+                  <TableCell>
                     <Badge variant="secondary">Unworked</Badge>
                   </TableCell>
-                  <TableCell className="pr-4 tabular-nums">
-                    10/28/2026
-                  </TableCell>
+                  <TableCell className="tabular-nums">10/28/2026</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

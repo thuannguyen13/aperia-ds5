@@ -10,13 +10,13 @@ const PARTS = [
     The fill under the whole screen. The page column, the pane header, and the
     list toolbar sit on it.
   </AnatomyPart>,
-  <AnatomyPart name="Surface">
-    A box with its own fill, border, and shadow that holds content, such as a
-    card. It sits on the page.
+  <AnatomyPart name="Card">
+    A box with its own fill, border, and shadow that holds a group of items. It
+    sits on the page or in a panel.
   </AnatomyPart>,
   <AnatomyPart name="Control">
-    A part that people operate, such as a field. It sits on a surface, on the
-    page, or in a panel.
+    A part that people operate, such as a field. It sits on the page, in a card,
+    or in a panel.
   </AnatomyPart>,
   <AnatomyPart name="Panel" optional>
     A menu, popover, dialog, or sheet that opens above every other layer.

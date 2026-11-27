@@ -36,6 +36,7 @@ import {
   type FilterField,
   type FilterRule,
   type SortField,
+  Card,
 } from "aperia-ds5"
 import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 import {
@@ -193,18 +194,18 @@ function QueuesPage() {
         <NoResults className="surface" by="search" />
       ) : (
         <>
-          <div className="overflow-x-auto surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">Detection Queue</TableHead>
+                  <TableHead>Detection Queue</TableHead>
                   <TableHead className="text-right">
                     Alerted Merchants
                   </TableHead>
                   <TableHead className="text-right">Unworked</TableHead>
                   <TableHead className="text-right">In Progress</TableHead>
                   <TableHead className="text-right">Worked</TableHead>
-                  <TableHead className="pr-4 text-right">% Worked</TableHead>
+                  <TableHead className="text-right">% Worked</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -213,9 +214,7 @@ function QueuesPage() {
                     key={row.name}
                     {...opensOnClick(`Open ${row.name}`, () => {})}
                   >
-                    <TableCell className="pl-4 font-medium">
-                      {row.name}
-                    </TableCell>
+                    <TableCell className="font-medium">{row.name}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {count(row.alerted)}
                     </TableCell>
@@ -228,14 +227,14 @@ function QueuesPage() {
                     <TableCell className="text-right tabular-nums">
                       {count(row.worked)}
                     </TableCell>
-                    <TableCell className="pr-4 text-right tabular-nums">
+                    <TableCell className="text-right tabular-nums">
                       {percent(row.worked, row.alerted)}
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
           <ListPager
             page={1}
             total={rows.length}
@@ -491,16 +490,16 @@ function MerchantsPage() {
         />
       ) : (
         <>
-          <div className="overflow-x-auto surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">MID</TableHead>
+                  <TableHead>MID</TableHead>
                   <TableHead>Merchant Name</TableHead>
                   <TableHead className="text-right">MCC</TableHead>
                   <TableHead>Detection Queue</TableHead>
                   <TableHead>MC Band</TableHead>
-                  <TableHead className="pr-4 text-right">MC Score</TableHead>
+                  <TableHead className="text-right">MC Score</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -509,9 +508,7 @@ function MerchantsPage() {
                     key={row.mid}
                     {...opensOnClick(`Open ${row.name}`, () => {})}
                   >
-                    <TableCell className="pl-4 tabular-nums">
-                      {row.mid}
-                    </TableCell>
+                    <TableCell className="tabular-nums">{row.mid}</TableCell>
                     <TableCell className="font-medium">{row.name}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {row.mcc}
@@ -520,14 +517,14 @@ function MerchantsPage() {
                     <TableCell>
                       <Badge variant="secondary">{row.band}</Badge>
                     </TableCell>
-                    <TableCell className="pr-4 text-right tabular-nums">
+                    <TableCell className="text-right tabular-nums">
                       {row.score}
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
           <ListPager
             page={page}
             total={matched.length}
@@ -613,17 +610,17 @@ function AlertStatusCard() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Disposition</TableHead>
+            <TableHead>Disposition</TableHead>
             <TableHead>Report Date</TableHead>
             <TableHead>Last Alerted</TableHead>
             <TableHead>Detection Queue</TableHead>
-            <TableHead className="pr-4">Violated Parameters</TableHead>
+            <TableHead>Violated Parameters</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {ALERTS.map((alert) => (
             <TableRow key={alert.reported}>
-              <TableCell className="pl-4">
+              <TableCell>
                 <Badge variant="secondary">{alert.status}</Badge>
               </TableCell>
               <TableCell className="tabular-nums">
@@ -633,7 +630,7 @@ function AlertStatusCard() {
                 {formatDate(alert.alerted)}
               </TableCell>
               <TableCell>{alert.queue}</TableCell>
-              <TableCell className="pr-4">{alert.parameters}</TableCell>
+              <TableCell>{alert.parameters}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -671,17 +668,17 @@ function TransactionsCard() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Month</TableHead>
+            <TableHead>Month</TableHead>
             <TableHead className="text-right">Sales</TableHead>
             <TableHead className="text-right">Sales Amount</TableHead>
             <TableHead className="text-right">Refunds</TableHead>
-            <TableHead className="pr-4 text-right">Chargebacks</TableHead>
+            <TableHead className="text-right">Chargebacks</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {TRANSACTIONS.map((row) => (
             <TableRow key={row.month}>
-              <TableCell className="pl-4">{row.month}</TableCell>
+              <TableCell>{row.month}</TableCell>
               <TableCell className="text-right tabular-nums">
                 {count(row.sales)}
               </TableCell>
@@ -691,7 +688,7 @@ function TransactionsCard() {
               <TableCell className="text-right">
                 <MoneyValue value={row.refunds} />
               </TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">
+              <TableCell className="text-right tabular-nums">
                 {count(row.chargebacks)}
               </TableCell>
             </TableRow>

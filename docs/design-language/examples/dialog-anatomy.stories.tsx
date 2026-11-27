@@ -15,6 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Card,
 } from "aperia-ds5"
 import { WithoutDim } from "./anatomy-panel"
 
@@ -60,30 +61,32 @@ function ListPage() {
               it.
             </DialogDescription>
           </DialogHeader>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Stage</TableHead>
-                <TableHead>Row</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {ROWS.map((row) => (
-                <TableRow key={row.name}>
-                  <TableCell>{row.name}</TableCell>
-                  <TableCell>{row.stage}</TableCell>
-                  <TableCell>
-                    {row.ready ? (
-                      <Badge variant="outline">Ready</Badge>
-                    ) : (
-                      <Badge variant="destructive">Error</Badge>
-                    )}
-                  </TableCell>
+          <Card>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Stage</TableHead>
+                  <TableHead>Row</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {ROWS.map((row) => (
+                  <TableRow key={row.name}>
+                    <TableCell>{row.name}</TableCell>
+                    <TableCell>{row.stage}</TableCell>
+                    <TableCell>
+                      {row.ready ? (
+                        <Badge variant="outline">Ready</Badge>
+                      ) : (
+                        <Badge variant="destructive">Error</Badge>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
               Cancel

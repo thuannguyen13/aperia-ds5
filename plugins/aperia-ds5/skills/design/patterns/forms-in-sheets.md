@@ -41,13 +41,6 @@ The form adds and edits the record wherever that happens, such as a list, a page
 - **Do:** Open the same add form from a Prospect picker as from the prospects list.
 - **Don't:** Add a smaller "quick add" form beside the full one.
 
-### 2. Split a long form with sections
-
-A long form groups its fields under section titles, each with a divider across the sheet. A sheet of line items is the one exception, and it uses a titled card for each group.
-
-- **Do:** Put a section title and a divider across the sheet over each group, such as Details and Portfolio.
-- **Don't:** Put boxes or cards inside the sheet to group fields.
-
 ### 3. Indent a field under the checkbox that reveals it
 
 When a checked checkbox reveals a field, show the field under it, indented to the start of the checkbox's label. The indent shows that the field belongs to the checkbox.

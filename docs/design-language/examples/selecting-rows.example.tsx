@@ -37,6 +37,7 @@ import {
   Toaster,
   useSheetForm,
   type FormSchema,
+  Card,
 } from "aperia-ds5"
 import {
   DataTableContent,
@@ -144,9 +145,6 @@ const bulkSchema: FormSchema<BulkDraft> = {
         }
   },
 }
-
-// The table's first and last cells on the page's 16px line, as on Tables.
-const EDGES = "[&_tr>*:first-child]:pl-4 [&_tr>*:last-child]:pr-4"
 
 const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
   {
@@ -333,9 +331,7 @@ function MerchantList() {
           )
         }
       />
-      <div className="overflow-x-auto surface">
-        <DataTableContent table={table} className={EDGES} />
-      </div>
+      <DataTableContent table={table} />
       <DataTablePagination table={table} noun={NOUN} className="py-0" />
       <FormSheet
         open={editing}
@@ -407,15 +403,15 @@ function Rows({
         ? "indeterminate"
         : false)
   return (
-    <div className="overflow-x-auto surface">
+    <Card>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-0 pl-4">
+            <TableHead className="w-0">
               <Checkbox aria-label="Select All on This Page" checked={header} />
             </TableHead>
             <TableHead>Merchant</TableHead>
-            <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right">Monthly Volume</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -423,13 +419,13 @@ function Rows({
             const on = ticked.includes(row.id)
             return (
               <TableRow key={row.id} data-state={on ? "selected" : undefined}>
-                <TableCell className="pl-4">
+                <TableCell>
                   <Checkbox aria-label={`Select ${row.name}`} checked={on} />
                 </TableCell>
                 <TableCell className="font-medium whitespace-normal">
                   {row.name}
                 </TableCell>
-                <TableCell className="pr-4 text-right tabular-nums">
+                <TableCell className="text-right tabular-nums">
                   {money(row.volume)}
                 </TableCell>
               </TableRow>
@@ -437,7 +433,7 @@ function Rows({
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

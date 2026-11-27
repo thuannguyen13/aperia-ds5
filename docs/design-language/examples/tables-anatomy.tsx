@@ -1,6 +1,7 @@
 import { ChevronDownIcon, MoreHorizontalIcon } from "lucide-react"
 import {
   Badge,
+  Card,
   Table,
   TableBody,
   TableCell,
@@ -27,20 +28,20 @@ function TableDrawing() {
   useForcedStates()
   return (
     // On a phone the drawing drops Monthly Volume and the stage button and shrinks, so the marker of Row actions has room.
-    <div className="w-[40rem] max-w-full overflow-clip max-sm:[zoom:0.8]">
+    <Card className="w-[40rem] max-w-full max-sm:[zoom:0.8]">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Prospect</TableHead>
+            <TableHead>Prospect</TableHead>
             <TableHead>Stage</TableHead>
             <TableHead className="text-right max-sm:hidden">
               Monthly Volume
             </TableHead>
-            <TableHead className="w-0 pr-4" />
+            <TableHead className="w-0" />
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableGroupRow colSpan={4} trailing="$6,650,000" className="pr-4">
+          <TableGroupRow colSpan={4} trailing="$6,650,000">
             Texas
           </TableGroupRow>
           {ROWS.map((row, index) => (
@@ -49,7 +50,7 @@ function TableDrawing() {
               {...opensOnClick(row.name, () => {})}
               {...(index === 0 ? forceState("hover") : {})}
             >
-              <TableCell className="pl-4">{row.name}</TableCell>
+              <TableCell>{row.name}</TableCell>
               <TableCell>
                 <span className="inline-flex items-center gap-1">
                   <Badge variant="outline">{row.stage}</Badge>
@@ -67,7 +68,7 @@ function TableDrawing() {
               <TableCell className="text-right tabular-nums max-sm:hidden">
                 {row.volume}
               </TableCell>
-              <TableCell className="w-0 pr-4">
+              <TableCell className="w-0">
                 <IconButton label={`More actions for ${row.name}`}>
                   <MoreHorizontalIcon />
                 </IconButton>
@@ -76,7 +77,7 @@ function TableDrawing() {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

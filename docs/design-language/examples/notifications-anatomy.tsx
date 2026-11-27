@@ -54,6 +54,7 @@ export const notificationsAnatomy = (
     story="design-language-examples-anatomy-notifications--notifications"
     title="The Notifications entry with its panel open"
     panel
+    raised
     width={640}
     height={320}
     targets={{

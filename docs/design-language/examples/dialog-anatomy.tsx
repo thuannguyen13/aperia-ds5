@@ -34,6 +34,7 @@ export const dialogAnatomy = (
     story="design-language-examples-anatomy-dialog--open"
     title="A review dialog, open"
     panel
+    raised
     width={720}
     height={330}
     legend={PARTS}

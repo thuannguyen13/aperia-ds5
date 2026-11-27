@@ -9,6 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Card,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 
@@ -24,7 +25,7 @@ const STAGES = [
 function Stages() {
   const [rows, setRows] = useState(STAGES)
   return (
-    <div className="w-[28rem] max-w-full overflow-hidden surface">
+    <Card className="w-[28rem] max-w-full">
       <Table>
         <TableHeader>
           <TableRow>
@@ -57,7 +58,7 @@ function Stages() {
           </SortableList>
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

@@ -3,9 +3,13 @@
 // drawing takes the panel with the dim hidden: the panel keeps its fill, edge, shadow, radius and width, and nothing
 // is drawn around it.
 
-/** Hides the dim behind an open dialog, alert dialog, command dialog or sheet. Render it once in the story. */
+/**
+ * Hides the dim behind an open dialog, alert dialog, command dialog or sheet, and clears the page's gray, so the drawing's
+ * frame (white, `raised` on the drawing) shows behind the panel and its edge and shadow read. Render it once in the story.
+ */
 export function WithoutDim() {
   return (
-    <style>{`[data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"] { display: none !important; }`}</style>
+    <style>{`[data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"] { display: none !important; }
+html, body, #storybook-root { background: transparent !important; }`}</style>
   )
 }

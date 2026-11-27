@@ -295,10 +295,10 @@ function ProspectsTable({ onOpen }: { onOpen: (name: string) => void }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Name</TableHead>
+            <TableHead>Name</TableHead>
             <TableHead>Owner</TableHead>
             <TableHead>Stage</TableHead>
-            <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right">Monthly Volume</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -308,12 +308,12 @@ function ProspectsTable({ onOpen }: { onOpen: (name: string) => void }) {
               key={row.id}
               {...opensOnClick(`Open ${row.name}`, () => onOpen(row.name))}
             >
-              <TableCell className="pl-4 font-medium">{row.name}</TableCell>
+              <TableCell className="font-medium">{row.name}</TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">
+              <TableCell className="text-right tabular-nums">
                 {row.volume}
               </TableCell>
             </TableRow>

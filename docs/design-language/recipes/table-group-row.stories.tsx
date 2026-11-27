@@ -78,9 +78,9 @@ function Head() {
   return (
     <TableHeader>
       <TableRow>
-        <TableHead className="pl-4">Merchant</TableHead>
+        <TableHead>Merchant</TableHead>
         <TableHead>Owner</TableHead>
-        <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+        <TableHead className="text-right">Monthly Volume</TableHead>
       </TableRow>
     </TableHeader>
   )
@@ -93,9 +93,9 @@ function Rows({
 }) {
   return merchants.map((m) => (
     <TableRow key={m.name} {...opensOnClick(m.name, () => {})}>
-      <TableCell className="pl-4">{m.name}</TableCell>
+      <TableCell>{m.name}</TableCell>
       <TableCell>{m.owner}</TableCell>
-      <TableCell className="pr-4 text-right tabular-nums">
+      <TableCell className="text-right tabular-nums">
         {money(m.volume)}
       </TableCell>
     </TableRow>
@@ -138,7 +138,6 @@ const PROSPECTS = [
 
 /** A logo before the name and the group's total at the end. */
 export const WithLeadingAndTrailing: Story = {
-  args: { className: "pr-4" },
   render: ({ colSpan, className }) => (
     <TitledCard title="Merchants by Prospect" figure="4">
       <Table>
@@ -175,7 +174,6 @@ export const WithLeadingAndTrailing: Story = {
 
 /** Buttons that act on the group sit at its end. */
 export const WithButtons: Story = {
-  args: { className: "pr-4" },
   render: ({ colSpan, className }) => (
     <TitledCard title="Merchants by Queue" figure="5">
       <Table>

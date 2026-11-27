@@ -95,7 +95,7 @@ match the app's version. Every link here is relative to that folder.
 | Confirming a delete | [`AlertDialog`](components/alert-dialog.md) ([Confirmations and Delete](patterns/confirmations-and-delete.md)) |
 | A search or a review of many rows | [`Dialog`](components/dialog.md) |
 | Something that cannot be used now | The control, disabled, inside [`ReasonTooltip`](components/reason-tooltip.md) |
-| Related content under a title | The titled card recipe of [`Card`](components/card.md) |
+| A group of items people scan or act on | [`Card`](components/card.md), with a header only when nothing else names the group (Card 6) |
 | Nothing to show | The [`Empty`](components/empty.md) parts, or `NoResults` when a search or filters match nothing |
 | A message about the whole page | [`Alert`](components/alert.md) |
 | A record's state | [`Badge`](components/badge.md) |
@@ -141,7 +141,8 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] A row has an Open button, or an icon button for every action ([Table](components/table.md) 1,
       [Tables](patterns/tables.md) 3).
 - [ ] A list or card with nothing in it shows bare text ([Empty States](foundations/empty-states.md) 1).
-- [ ] A card draws its own header, or has Show and Hide buttons ([Card](components/card.md) 1, 2).
+- [ ] A card draws its own header, has Show and Hide buttons, or repeats the page's or panel's title ([Card](components/card.md) 1, 2, 6).
+- [ ] A card sits inside another card ([Card](components/card.md), When not to use).
 - [ ] Status color sits on a tile's number, a row, or a switch ([Status](patterns/status.md) 4).
 - [ ] Something differs from its neighbors by color alone ([Accessibility](foundations/accessibility.md) 1).
 - [ ] A picture has a frame, or a company's picture is a circle

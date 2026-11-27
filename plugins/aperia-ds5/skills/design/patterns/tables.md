@@ -13,7 +13,6 @@ Tables let people scan and compare records by their columns, on a list page or i
 
 ## Principles
 
-- A table on a list page sits under the list toolbar, with no border around it.
 - Each row stays on one line.
 - A cell with no value shows the empty value. See [Empty States](../foundations/empty-states.md).
 - A row opens its record, on its own page or in a sheet. See [Forms in Sheets](forms-in-sheets.md) for which.
@@ -31,7 +30,7 @@ Tables let people scan and compare records by their columns, on a list page or i
 
 | Content | View |
 |---|---|
-| Records that are the page's subject, such as prospects | A table on the page, under the list toolbar. See [List Toolbar](list-toolbar.md). |
+| Records that are the page's subject, such as prospects | A table in a white box, under the list toolbar, which [`DataTable`](../components/data-table.md) draws. See [Card](../components/card.md) and [List Toolbar](list-toolbar.md). |
 | Records that belong to the page's record and that people compare by columns, such as an opportunity's line items | A table in a card, with no toolbar. See [Sort](sort.md) for the card's header. |
 
 ## Rules
@@ -64,13 +63,12 @@ visible on a touch screen, such as:
 
 ## Composition
 
-- A list page's table is [`DataTable`](../components/data-table.md) from `aperia-ds5/data-table`. Build one from its
+- A list page's table is `DataTable` from `aperia-ds5/data-table`. Build one from its
   parts only for a different layout, actions on selected rows, or server paging. A column of numbers takes
   `meta: { align: "right" }`, so its heading stays over its numbers.
 - Build any other table from [`Table`](../components/table.md). In a card, put it straight inside, as in
   [Card](../components/card.md).
 - See [Money and Numbers](../foundations/money-and-numbers.md) for how numbers line up.
-- In a card, pad the first and last cells `pl-4` and `pr-4`.
 - A control in a cell takes a name by its row and its column. See [Table](../components/table.md) 4.
 - A wide table on a list page renders `FullWidth`, which fills the width beside the sidebar.
 
@@ -97,7 +95,7 @@ can be reordered.
 
 ```tsx
 <TableRow className="bg-muted hover:bg-muted">
-  <TableCell colSpan={columnCount} className="pl-4 pr-4 text-xs font-medium text-muted-foreground">
+  <TableCell colSpan={columnCount} className="text-xs font-medium text-muted-foreground">
     <div className="flex items-center justify-between gap-3">
       <span className="flex items-center gap-1.5">{logo}Acme Bank</span>
       <span className="flex items-center gap-1 tabular-nums">$48,500</span>

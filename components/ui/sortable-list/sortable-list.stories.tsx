@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { TrashIcon } from "lucide-react"
 import { moveItem, SortableList, SortableRow } from "./sortable-list"
 import { Button } from "../button/button"
+import { Card } from "../card/card"
 import { Input } from "../input/input"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip"
 import {
@@ -73,7 +74,7 @@ export const InATable: Story = {
   render: function Render() {
     const [rows, setRows] = useState(STAGES)
     return (
-      <div className="w-[28rem] overflow-hidden surface">
+      <Card className="w-[28rem]">
         <Table>
           <TableHeader>
             <TableRow>
@@ -106,7 +107,7 @@ export const InATable: Story = {
             </SortableList>
           </TableBody>
         </Table>
-      </div>
+      </Card>
     )
   },
 }

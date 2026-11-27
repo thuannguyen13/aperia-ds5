@@ -71,21 +71,21 @@ export const InTable: Story = {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-4">Merchant</TableHead>
+              <TableHead>Merchant</TableHead>
               <TableHead>MCC</TableHead>
               <TableHead className="text-right">Chargebacks</TableHead>
-              <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+              <TableHead className="text-right">Monthly Volume</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {MERCHANTS.map((m) => (
               <TableRow key={m.name}>
-                <TableCell className="pl-4">{m.name}</TableCell>
+                <TableCell>{m.name}</TableCell>
                 <TableCell className="tabular-nums">{m.mcc}</TableCell>
                 <TableCell className="text-right tabular-nums">
                   {m.chargebacks === null ? <EmptyValue /> : m.chargebacks}
                 </TableCell>
-                <TableCell className="pr-4 text-right tabular-nums">
+                <TableCell className="text-right tabular-nums">
                   {m.hidden ? (
                     <HiddenValue />
                   ) : m.volume === null ? (

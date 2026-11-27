@@ -92,7 +92,7 @@ function StagesCard() {
           <TableRow>
             <TableHead className="w-10 pl-2" />
             <TableHead>Name</TableHead>
-            <TableHead className="pr-4 text-right">In Use</TableHead>
+            <TableHead className="text-right">In Use</TableHead>
           </TableRow>
         </TableHeader>
         {GROUPS.map((group) => {
@@ -123,7 +123,7 @@ function StagesCard() {
                           <TableCell>
                             <Badge variant="outline">{stage.name}</Badge>
                           </TableCell>
-                          <TableCell className="pr-4 text-right tabular-nums">
+                          <TableCell className="text-right tabular-nums">
                             {stage.inUse}
                           </TableCell>
                         </TableRow>
@@ -156,8 +156,8 @@ function ReasonsCard() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Name</TableHead>
-            <TableHead className="pr-4 text-right">In Use</TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead className="text-right">In Use</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -166,8 +166,8 @@ function ReasonsCard() {
               key={reason.name}
               {...opensOnClick(`Open ${reason.name}`, () => {})}
             >
-              <TableCell className="pl-4">{reason.name}</TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">
+              <TableCell>{reason.name}</TableCell>
+              <TableCell className="text-right tabular-nums">
                 {reason.inUse}
               </TableCell>
             </TableRow>
@@ -247,15 +247,9 @@ function RolesCard() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-4">Permission</TableHead>
-              {ROLES.map((role, i) => (
-                <TableHead
-                  key={role.id}
-                  className={cn(
-                    i === ROLES.length - 1 && "pr-4",
-                    narrowHidden(role.id)
-                  )}
-                >
+              <TableHead>Permission</TableHead>
+              {ROLES.map((role) => (
+                <TableHead key={role.id} className={narrowHidden(role.id)}>
                   {role.name}
                 </TableHead>
               ))}
@@ -267,8 +261,8 @@ function RolesCard() {
                 <TableGroupRow colSpan={ROLES.length + 1}>{area}</TableGroupRow>
                 {PERMISSIONS.filter((row) => row.area === area).map((row) => (
                   <TableRow key={row.id} className="hover:bg-transparent">
-                    <TableCell className="pl-4">{row.label}</TableCell>
-                    {ROLES.map((role, i) => {
+                    <TableCell>{row.label}</TableCell>
+                    {ROLES.map((role) => {
                       const value = grid[role.id][row.id]
                       const label = `${role.name}: ${row.area}, ${row.label}`
                       const reason =
@@ -278,10 +272,7 @@ function RolesCard() {
                       return (
                         <TableCell
                           key={role.id}
-                          className={cn(
-                            i === ROLES.length - 1 && "pr-4",
-                            narrowHidden(role.id)
-                          )}
+                          className={narrowHidden(role.id)}
                         >
                           {row.kind === "switch" ? (
                             <ReasonTooltip reason={reason}>

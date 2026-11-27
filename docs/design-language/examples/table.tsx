@@ -42,9 +42,9 @@ function Contacts({ links }: { links: boolean }) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Name</TableHead>
+          <TableHead>Name</TableHead>
           <TableHead>Phone</TableHead>
-          <TableHead className="pr-4">Email</TableHead>
+          <TableHead>Email</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -53,11 +53,11 @@ function Contacts({ links }: { links: boolean }) {
             key={c.name}
             {...(links ? {} : opensOnClick(c.name, () => {}))}
           >
-            <TableCell className="pl-4">{c.name}</TableCell>
+            <TableCell>{c.name}</TableCell>
             <TableCell className="tabular-nums">
               {links ? <span className={link}>{c.phone}</span> : c.phone}
             </TableCell>
-            <TableCell className="pr-4">
+            <TableCell>
               {links ? <span className={link}>{c.email}</span> : c.email}
             </TableCell>
           </TableRow>
@@ -95,16 +95,16 @@ function Deals() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Prospect</TableHead>
+          <TableHead>Prospect</TableHead>
           <TableHead>Stage</TableHead>
           <TableHead>Overdue</TableHead>
-          <TableHead className="pr-4 text-right">Volume</TableHead>
+          <TableHead className="text-right">Volume</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {DEALS.map((d) => (
           <TableRow key={d.name} {...opensOnClick(d.name, () => {})}>
-            <TableCell className="pl-4">{d.name}</TableCell>
+            <TableCell>{d.name}</TableCell>
             <TableCell>
               <Badge variant="outline">{d.stage}</Badge>
             </TableCell>
@@ -120,7 +120,7 @@ function Deals() {
                 <span className="text-muted-foreground">None</span>
               )}
             </TableCell>
-            <TableCell className="pr-4 text-right tabular-nums">
+            <TableCell className="text-right tabular-nums">
               {d.volume}
             </TableCell>
           </TableRow>
@@ -153,9 +153,9 @@ function RowStates() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">State</TableHead>
+          <TableHead>State</TableHead>
           <TableHead>Task</TableHead>
-          <TableHead className="pr-4">Owner</TableHead>
+          <TableHead>Owner</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -165,11 +165,9 @@ function RowStates() {
             {...opensOnClick(`${row.state} row`, () => {})}
             {...row.props}
           >
-            <TableCell className="pl-4 text-muted-foreground">
-              {row.state}
-            </TableCell>
+            <TableCell className="text-muted-foreground">{row.state}</TableCell>
             <TableCell>Send the pricing proposal</TableCell>
-            <TableCell className="pr-4">Dana Whitfield</TableCell>
+            <TableCell>Dana Whitfield</TableCell>
           </TableRow>
         ))}
       </TableBody>

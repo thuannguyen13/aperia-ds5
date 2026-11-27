@@ -9,6 +9,7 @@ import { sortRows, UNSORTED, type SortField } from "../sort-control/sort"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
+import { Card } from "../card/card"
 import {
   Empty,
   EmptyContent,
@@ -182,21 +183,21 @@ const matching = (query: string) => (row: Prospect) =>
 
 function ProspectTable({ rows }: { rows: Prospect[] }) {
   return (
-    <div className="overflow-clip surface">
+    <Card>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Prospect</TableHead>
+            <TableHead>Prospect</TableHead>
             <TableHead>Owner</TableHead>
             <TableHead>Stage</TableHead>
             <TableHead className="text-right">Annual Volume</TableHead>
-            <TableHead className="pr-4">Last Updated</TableHead>
+            <TableHead>Last Updated</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.map((row) => (
             <TableRow key={row.id}>
-              <TableCell className="pl-4">{row.name}</TableCell>
+              <TableCell>{row.name}</TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>
@@ -204,14 +205,14 @@ function ProspectTable({ rows }: { rows: Prospect[] }) {
               <TableCell className="text-right tabular-nums">
                 {money(row.volume)}
               </TableCell>
-              <TableCell className="pr-4 tabular-nums">
+              <TableCell className="tabular-nums">
                 {formatDate(row.updated)}
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

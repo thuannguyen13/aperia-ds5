@@ -59,6 +59,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Card } from "@/components/ui/card/card"
 import { Input } from "@/components/ui/input"
 import {
   Table,
@@ -488,7 +489,7 @@ function SortHeading<TData extends RowData>({
 }
 
 /**
- * The table: its heading row, its rows, and, when the search and filters leave no rows, `NoResults` with Clear Filters.
+ * The table on a surface: its heading row, its rows, and, when the search and filters leave no rows, `NoResults` with Clear Filters.
  * Headings are plain text. With `sort` (the list's sort fields), each heading whose column a field names sorts the
  * table when pressed, and every other heading stays plain.
  */
@@ -517,83 +518,86 @@ function DataTableContent<TData extends RowData>({
     searching && filtering ? "both" : filtering ? "filters" : "search"
   const sorted = state.sorting[0]
   return (
-    <Table className={className}>
-      <TableHeader>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <TableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => {
-              const field = sort?.find(
-                (each) => each.value === header.column.id
-              )
-              const content = header.isPlaceholder ? null : (
-                <table.FlexRender header={header} />
-              )
-              return (
-                <TableHead
-                  key={header.id}
-                  className={cn(alignsRight(header.column) && "text-right")}
-                  aria-sort={
-                    field
-                      ? sorted?.id !== field.value
-                        ? "none"
-                        : sorted.desc
-                          ? "descending"
-                          : "ascending"
-                      : undefined
-                  }
-                >
-                  {field && content ? (
-                    <SortHeading table={table} field={field}>
-                      {content}
-                    </SortHeading>
-                  ) : (
-                    content
-                  )}
-                </TableHead>
-              )
-            })}
-          </TableRow>
-        ))}
-      </TableHeader>
-      <TableBody>
-        {rows.length ? (
-          rows.map((row) => (
-            <TableRow
-              key={row.id}
-              data-state={row.getIsSelected() && "selected"}
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  className={cn(alignsRight(cell.column) && "text-right")}
-                >
-                  <table.FlexRender cell={cell} />
-                </TableCell>
-              ))}
+    // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar and pager stay on the page.
+    <Card>
+      <Table className={className}>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => {
+                const field = sort?.find(
+                  (each) => each.value === header.column.id
+                )
+                const content = header.isPlaceholder ? null : (
+                  <table.FlexRender header={header} />
+                )
+                return (
+                  <TableHead
+                    key={header.id}
+                    className={cn(alignsRight(header.column) && "text-right")}
+                    aria-sort={
+                      field
+                        ? sorted?.id !== field.value
+                          ? "none"
+                          : sorted.desc
+                            ? "descending"
+                            : "ascending"
+                        : undefined
+                    }
+                  >
+                    {field && content ? (
+                      <SortHeading table={table} field={field}>
+                        {content}
+                      </SortHeading>
+                    ) : (
+                      content
+                    )}
+                  </TableHead>
+                )
+              })}
             </TableRow>
-          ))
-        ) : (
-          <TableRow className="hover:bg-transparent">
-            <TableCell
-              colSpan={table.getVisibleLeafColumns().length}
-              className={cn(!narrowed && "h-24 text-center")}
-            >
-              {narrowed ? (
-                <NoResults
-                  by={narrowedBy}
-                  onClear={() => {
-                    table.setGlobalFilter("")
-                    table.setColumnFilters([])
-                  }}
-                />
-              ) : (
-                "No results."
-              )}
-            </TableCell>
-          </TableRow>
-        )}
-      </TableBody>
-    </Table>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {rows.length ? (
+            rows.map((row) => (
+              <TableRow
+                key={row.id}
+                data-state={row.getIsSelected() && "selected"}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(alignsRight(cell.column) && "text-right")}
+                  >
+                    <table.FlexRender cell={cell} />
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableRow className="hover:bg-transparent">
+              <TableCell
+                colSpan={table.getVisibleLeafColumns().length}
+                className={cn(!narrowed && "h-24 text-center")}
+              >
+                {narrowed ? (
+                  <NoResults
+                    by={narrowedBy}
+                    onClear={() => {
+                      table.setGlobalFilter("")
+                      table.setColumnFilters([])
+                    }}
+                  />
+                ) : (
+                  "No results."
+                )}
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </Card>
   )
 }
 

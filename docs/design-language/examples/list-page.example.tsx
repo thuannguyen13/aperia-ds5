@@ -32,6 +32,7 @@ import {
   type FilterField,
   type FilterRule,
   type SortField,
+  Card,
 } from "aperia-ds5"
 import { EmptyMessage, ListSkeleton, MoneyValue } from "../recipes"
 import { BeforeAfter, Screen } from "./before-after"
@@ -129,14 +130,14 @@ type State = "list" | "none" | "empty" | "loading"
 
 function ProspectsTable({ rows }: { rows: Prospect[] }) {
   return (
-    <div className="overflow-x-auto surface">
+    <Card>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4">Name</TableHead>
+            <TableHead>Name</TableHead>
             <TableHead>Owner</TableHead>
             <TableHead>Stage</TableHead>
-            <TableHead className="pr-4 text-right">Monthly Volume</TableHead>
+            <TableHead className="text-right">Monthly Volume</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -145,19 +146,19 @@ function ProspectsTable({ rows }: { rows: Prospect[] }) {
               key={row.id}
               {...opensOnClick(`Open ${row.name}`, () => {})}
             >
-              <TableCell className="pl-4 font-medium">{row.name}</TableCell>
+              <TableCell className="font-medium">{row.name}</TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
-              <TableCell className="pr-4 text-right">
+              <TableCell className="text-right">
                 <MoneyValue value={row.volume} />
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 
@@ -349,11 +350,11 @@ export function ListPageBeforeAfter() {
               <InputGroupInput aria-label="Search" placeholder="Search MID" />
             </InputGroup>
           </div>
-          <div className="overflow-x-auto surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">
+                  <TableHead>
                     MID <ArrowUpDownIcon className="inline size-3.5" />
                   </TableHead>
                   <TableHead>
@@ -365,10 +366,8 @@ export function ListPageBeforeAfter() {
               <TableBody>
                 {MERCHANTS.map((row) => (
                   <TableRow key={row.mid}>
-                    <TableCell className="pl-4 tabular-nums">
-                      {row.mid}
-                    </TableCell>
-                    <TableCell className="pr-4">
+                    <TableCell className="tabular-nums">{row.mid}</TableCell>
+                    <TableCell>
                       <span className="flex flex-wrap items-center gap-2">
                         <a href="#" className="text-link">
                           {row.name}
@@ -383,7 +382,7 @@ export function ListPageBeforeAfter() {
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
         </>
       }
       after={
@@ -398,12 +397,12 @@ export function ListPageBeforeAfter() {
             total={2}
             noun={["merchant", "merchants"]}
           />
-          <div className="overflow-x-auto surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">MID</TableHead>
-                  <TableHead className="pr-4">Merchant Name</TableHead>
+                  <TableHead>MID</TableHead>
+                  <TableHead>Merchant Name</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -412,15 +411,13 @@ export function ListPageBeforeAfter() {
                     key={row.mid}
                     {...opensOnClick(`Open ${row.name}`, () => {})}
                   >
-                    <TableCell className="pl-4 tabular-nums">
-                      {row.mid}
-                    </TableCell>
-                    <TableCell className="pr-4">{row.name}</TableCell>
+                    <TableCell className="tabular-nums">{row.mid}</TableCell>
+                    <TableCell>{row.name}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
           <ListPager
             page={1}
             total={2}

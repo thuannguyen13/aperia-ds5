@@ -35,6 +35,7 @@ export const confirmationsAndDeleteAnatomy = (
     story="design-language-examples-anatomy-confirmations-and-delete--confirmation"
     title="A delete confirmation, open"
     panel
+    raised
     width={640}
     height={170}
     targets={{

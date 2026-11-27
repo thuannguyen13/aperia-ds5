@@ -44,6 +44,8 @@ function NotificationsOpen() {
   }, [])
   return (
     <div ref={root}>
+      {/* The drawing's frame is white (`raised`), so the page's gray is cleared behind the panel. */}
+      <style>{`html, body, #storybook-root { background: transparent !important; }`}</style>
       <SidebarProvider className="min-h-0 w-auto">
         {/* The entry alone, on the sidebar's own fill, with the panel beside it. */}
         <SidebarMenu className="w-56 rounded-xl bg-sidebar p-2 text-sidebar-foreground">

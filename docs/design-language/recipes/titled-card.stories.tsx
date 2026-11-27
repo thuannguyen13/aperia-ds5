@@ -77,25 +77,25 @@ const PROSPECTS = [
   },
 ]
 
-/** The first and last cells sit on the card title's line: `pl-4` and `pr-4`. */
+/** The table goes straight inside the card, so its first and last cells sit on the card title's line. */
 function ProspectTable() {
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Prospect</TableHead>
+          <TableHead>Prospect</TableHead>
           <TableHead>Owner</TableHead>
           <TableHead>Stage</TableHead>
-          <TableHead className="pr-4 text-right">Annual Volume</TableHead>
+          <TableHead className="text-right">Annual Volume</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {PROSPECTS.map((p) => (
           <TableRow key={p.name} {...opensOnClick(p.name, () => {})}>
-            <TableCell className="pl-4">{p.name}</TableCell>
+            <TableCell>{p.name}</TableCell>
             <TableCell>{p.owner}</TableCell>
             <TableCell>{p.stage}</TableCell>
-            <TableCell className="pr-4 text-right tabular-nums">
+            <TableCell className="text-right tabular-nums">
               {money(p.volume)}
             </TableCell>
           </TableRow>

@@ -31,6 +31,7 @@ import {
   TabsList,
   TabsTrigger,
   matchRange,
+  Card,
 } from "aperia-ds5"
 import { EmptyMessage, IconButton } from "../recipes"
 import { initials } from "@/lib/format"
@@ -434,12 +435,12 @@ export function SearchAndNotificationsBeforeAfter() {
             </InputGroupAddon>
             <InputGroupInput aria-label="Search" defaultValue="nor" />
           </InputGroup>
-          <div className="overflow-hidden surface">
+          <Card>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">Name</TableHead>
-                  <TableHead className="pr-4">Type</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Type</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -449,13 +450,13 @@ export function SearchAndNotificationsBeforeAfter() {
                   ["Northwind Card Issuing", "Opportunity"],
                 ].map(([name, type]) => (
                   <TableRow key={name}>
-                    <TableCell className="pl-4">{name}</TableCell>
-                    <TableCell className="pr-4">{type}</TableCell>
+                    <TableCell>{name}</TableCell>
+                    <TableCell>{type}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
           <div className="rounded-xl bg-popover p-3 ring-[0.5px] ring-border">
             <p className="mb-2 font-semibold">Notifications</p>
             <p className="text-muted-foreground">No data</p>

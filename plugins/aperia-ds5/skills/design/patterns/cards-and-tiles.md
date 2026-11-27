@@ -16,9 +16,11 @@ Cards group a page's related content under titles, and tiles show the numbers pe
 
 ## Choosing a box
 
+See [Card](../components/card.md) for when a group of items takes a card.
+
 | Content | Use |
 |---|---|
-| Content that belongs together and has a name, such as Details, Tasks, or Recent Activity | A card |
+| A group of records or values, such as Details, Tasks, or Recent Activity | A card |
 | One number that people check at a glance, such as Open Prospects or Overdue Tasks | A tile |
 
 ## Rules
@@ -46,7 +48,7 @@ Put a record's tasks, notes, and history in cards on one scrolling page. Content
 
 ## Composition
 
-- Build every card, the details card too, as the titled card recipe of [`Card`](../components/card.md).
+- Build every card, the details card too, as the titled card recipe of `Card`.
 - Build the tile in the app from plain elements with the `surface` utility. A bar under the number is a [`Progress`](../components/progress.md).
 
 ```tsx
@@ -59,7 +61,7 @@ Put a record's tasks, notes, and history in cards on one scrolling page. Content
 ```
 
 - The hint has `mt-auto`, so the hints of a row of tiles stay level whether or not a tile has a bar.
-- A tile inside a card drops `surface px-4 py-3`, because the card is the surface.
+- A tile inside a card drops `surface px-4 py-3`. See Card's When not to use.
 - A row of tiles is two to a row, then four from `@min-page-md`. See [Screen Sizes](../foundations/screen-sizes.md) for the widths.
 
 ```tsx

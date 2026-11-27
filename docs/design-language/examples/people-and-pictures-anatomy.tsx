@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "aperia-ds5"
+import { Avatar, AvatarFallback, AvatarImage, Card } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont } from "../blocks"
 import { PeopleStack, type StackPerson } from "../recipes"
@@ -45,7 +45,7 @@ function Row({
 
 function Record() {
   return (
-    <div className="w-[28rem] max-w-full surface px-4 pt-4 pb-1.5">
+    <Card className="w-[28rem] max-w-full gap-0 px-4 pt-4 pb-1.5">
       <div className="mb-4 flex items-center gap-3">
         <Avatar size="xl" shape="square" data-anatomy="1">
           <AvatarImage src={LOGO} className="bg-white object-contain" />
@@ -73,7 +73,7 @@ function Record() {
       <Row label="Sales Reps">
         <PeopleStack title="Sales Reps" empty="No sales rep" people={REPS} />
       </Row>
-    </div>
+    </Card>
   )
 }
 

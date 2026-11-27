@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import { ChevronRightIcon, PlusIcon } from "lucide-react"
+import { ChevronRightIcon } from "lucide-react"
 import {
   Button,
   CardContent,
@@ -23,8 +23,7 @@ import {
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Captioned, DoDont } from "../blocks"
-import { DetailRow, DetailSection } from "../recipes"
-import { StateCards, forceState, useForcedStates } from "../states"
+import { StateCards, forceState } from "../states"
 import { TitledCard } from "./shared"
 
 // Live examples for Surfaces and Elevation, keyed by the skill page's headings. Every fill here is a token class or a
@@ -115,29 +114,6 @@ function Panel({
   )
 }
 
-/** The phone's filter sheet: its lines on one surface, or loose on the panel. The second line is under the pointer. */
-function FilterSheet({ onSurface }: { onSurface: boolean }) {
-  useForcedStates()
-  return (
-    <Panel title="Filters">
-      <div
-        className={cn(
-          "flex flex-col divide-y",
-          onSurface && "overflow-hidden surface"
-        )}
-      >
-        {FILTERS.map((filter, i) => (
-          <FilterLine key={filter.label} {...filter} hover={i === 1} />
-        ))}
-      </div>
-      <Button variant="ghost" className="mt-2 -ml-2.5 self-start">
-        <PlusIcon data-icon="inline-start" />
-        Add Filter
-      </Button>
-    </Panel>
-  )
-}
-
 /** The layers of one screen, each named with the class that draws it. */
 function Layers() {
   return (
@@ -160,7 +136,7 @@ function Layers() {
           <Menu className="absolute top-12 right-3 z-10" />
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <Caption name="Surface" token="surface" />
+          <Caption name="Card" token="Card" />
           <Caption name="Control" token="control" />
           <Caption name="Menu" token="bg-popover shadow-md" />
         </div>
@@ -210,24 +186,6 @@ function LightDark({ children }: { children: ReactNode }) {
         </div>
       </TooltipProvider>
     </Unstyled>
-  )
-}
-
-/** A billing card's values, straight in its content or inside a second box. */
-function Billing({ boxed }: { boxed: boolean }) {
-  const rows = (
-    <DetailSection>
-      <DetailRow label="Plan">Growth</DetailRow>
-      <DetailRow label="Billing">Monthly</DetailRow>
-      <DetailRow label="Seats">12</DetailRow>
-    </DetailSection>
-  )
-  return (
-    <TitledCard title="Billing" className="w-full max-w-72 text-left">
-      <CardContent className="pb-4">
-        {boxed ? <div className="surface p-3">{rows}</div> : rows}
-      </CardContent>
-    </TitledCard>
   )
 }
 
@@ -390,22 +348,6 @@ export const surfacesExamples = {
         { label: "Focus on a row", node: <Rows state="focus" /> },
         { label: "Highlighted in a menu", node: <Menu /> },
       ]}
-    />
-  ),
-  "Put a list of rows on a surface": (
-    <DoDont
-      good={<FilterSheet onSurface />}
-      bad={<FilterSheet onSurface={false} />}
-      goodNote="The filters on one surface, a divider between rows."
-      badNote="Rows loose on the sheet's gray fill, where the hover barely shows."
-    />
-  ),
-  "Give each group one surface": (
-    <DoDont
-      good={<Billing boxed={false} />}
-      bad={<Billing boxed />}
-      goodNote="The card is the one frame."
-      badNote="A surface inside the card."
     />
   ),
   "Run every divider edge to edge": (

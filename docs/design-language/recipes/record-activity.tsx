@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react"
 import { ClockIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button/button"
-import { CardContent } from "@/components/ui/card/card"
+import { Card, CardContent } from "@/components/ui/card/card"
 import {
   Sheet,
   SheetContent,
@@ -82,7 +82,7 @@ export function RecordActivity<T>({
               <SheetTitle>{title}</SheetTitle>
             </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              {list(items)}
+              <Card className="px-4">{list(items)}</Card>
             </div>
           </SheetContent>
         </Sheet>
