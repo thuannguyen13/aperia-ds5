@@ -341,17 +341,18 @@ function Table({ children, ...props }: El<"table">) {
   const headings = headRow
     ? cellsOf(headRow).map((cell) => textOf(cell).trim())
     : []
-  // An Options table (page-template.md, Options): each row's value, drawn live in a column at its start.
+  // An Options table (page-template.md, Options): each row's value, drawn live in a last column. A picture never leads a
+  // row: people read the value and what it is for first.
   const live = React.useContext(Live)
   if (live && headRow)
     return (
       <TableFrame {...props}>
         <thead>
           <tr>
-            <TH>Example</TH>
             {cellsOf(headRow).map((cell, c) => (
               <TH key={c}>{cell.props.children}</TH>
             ))}
+            <TH>Example</TH>
           </tr>
         </thead>
         <tbody>
@@ -360,17 +361,8 @@ function Table({ children, ...props }: El<"table">) {
             const value = textOf(cells[0]?.props.children).trim()
             return (
               <tr key={r}>
-                <TD className="align-middle whitespace-nowrap">
-                  <Unstyled>
-                    <TooltipProvider>
-                      <span className="flex items-center text-sm text-foreground">
-                        {live[value]}
-                      </span>
-                    </TooltipProvider>
-                  </Unstyled>
-                </TD>
                 {cells.map((cell, c) => (
-                  // The last column, For, keeps a reading width; on a phone the table scrolls sideways instead.
+                  // The For column keeps a reading width; on a phone the table scrolls sideways instead.
                   <TD
                     key={c}
                     className={cx(
@@ -381,6 +373,15 @@ function Table({ children, ...props }: El<"table">) {
                     {cell.props.children}
                   </TD>
                 ))}
+                <TD className="align-middle whitespace-nowrap">
+                  <Unstyled>
+                    <TooltipProvider>
+                      <span className="flex items-center text-sm text-foreground">
+                        {live[value]}
+                      </span>
+                    </TooltipProvider>
+                  </Unstyled>
+                </TD>
               </tr>
             )
           })}

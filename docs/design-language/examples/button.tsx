@@ -1,4 +1,4 @@
-import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react"
+import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { Badge, Button, Input } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
@@ -12,7 +12,7 @@ const TYPES = [
   ["ghost", "Ghost", "Clear"],
   ["destructive", "Destructive", "Delete"],
   ["link", "Link", "View All"],
-  ["secondary", "Secondary", "Proposal"],
+  ["secondary", "Secondary", "Back"],
 ] as const
 
 /** The button's parts, numbered like the drawing's markers. */
@@ -34,12 +34,7 @@ export const buttonExamples = {
     <LiveOptions
       items={{
         default: <Button>Save</Button>,
-        secondary: (
-          <Button variant="secondary" size="sm">
-            Stage: Won
-            <XIcon data-icon="inline-end" />
-          </Button>
-        ),
+        secondary: <Button variant="secondary">Back</Button>,
         outline: <Button variant="outline">Cancel</Button>,
         ghost: <Button variant="ghost">Clear All</Button>,
         link: <Button variant="link">Show More</Button>,

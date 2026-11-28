@@ -118,12 +118,14 @@ Add it to a component that comes in variants or sizes. It shows every option bef
 - A column between them may say what tells the options apart, such as a variant's emphasis or a size's height in
   pixels. A height is written here because people match a size to the controls beside it.
 - Options recommends nothing. "Choosing a …" does, with the reason.
+- Storybook adds each value's live look as the table's last column (section 5).
 
 ### Choosing a …
 
 One section per choice, named for it: "Choosing a layout", "Choosing a variant", "Choosing a size". Two choices sit
-one after the other, right after Options. Each is a table with the case and the option that fits it, and the reason
-when a reader would ask why. Add it only when a reader chooses among the subject's own options: its sizes, variants, kinds, layouts, layers,
+one after the other, right after Options. Each is a table of rules with their reasons. A row states the rule as an
+instruction, such as "Use `ghost` for an action on every row", never as a question. When rules could overlap, the
+table runs in order and the first rule that fits decides. Add it only when a reader chooses among the subject's own options: its sizes, variants, kinds, layouts, layers,
 places or templates. A choice between this subject and a different component or page is When to use and When not to
 use.
 
@@ -284,7 +286,8 @@ today for the same part, which a converted page replaces.
    "Anatomy" heading. Each legend item is "**Name** (optional). What it is.", a short phrase.
 3. **States.** Key the live `StateCards` or `StateTable` as `States`. `SkillDoc` shows them last on Guidelines.
    **Options.** Key a `LiveOptions` (`blocks.tsx`) to each Options table's `###` heading, with one live element per
-   value. `SkillDoc` draws each in a column at the start of its row, so the table is never copied.
+   value. `SkillDoc` draws each in the last column of its row, so the table is never copied. An example, a preview, or
+   a thumbnail is never the first column of any table: people read the value and what it is for first.
 4. **Rules beside their pairs.** On a converted page, `SkillDoc` lays each rule out as one row: the heading and text on
    the left, and its Do and Don't on the right, stacked, each with its half of the live pair. On a narrow screen, the
    row stacks. A pair keyed with `stack`, which is too wide for half the page, keeps the text above it and runs full

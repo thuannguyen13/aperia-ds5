@@ -36,11 +36,11 @@ A button starts an action, such as saving a form, opening a sheet, or deleting a
 
 | Variant | Emphasis | For |
 |---|---|---|
-| `default` | High | The Primary button, for the one action an area exists for, such as Save |
-| `secondary` | Medium | A chip that shows a choice people made, such as a filter that is on |
-| `outline` | Medium | Every other action in an area, such as Cancel, Export, or View All |
+| `default` | High | The Primary button, such as Save |
+| `secondary` | Medium, above Outline | A strong second action beside the Primary, such as Back beside Send Request |
+| `outline` | Medium | Every other action, such as Cancel or Export |
 | `ghost` | Low | An action on every row, or part of another control, such as a sheet's × |
-| `link` | Low | A text action that goes to another page or shows more, such as Show More |
+| `link` | Low | A text action that goes somewhere or shows more, such as Show More |
 | `destructive` | Medium, in red | An action that loses saved data or work for good, such as Delete Project |
 
 ### Sizes
@@ -49,7 +49,7 @@ A button starts an action, such as saving a form, opening a sheet, or deleting a
 |---|---|---|
 | `xs` | 24 | A text action in a line of small text, such as Show More |
 | `sm` | 28 | An action inside part of a form or a popover, such as Add Filter |
-| `default` | 32 | Every other text button. A field is as tall, so the two line up. |
+| `default` | 32 | Every other text button, as tall as a field |
 | `lg` | 36 | One action alone on a screen built around it |
 | `icon-xs` | 24 | An icon button inside a field, such as a combobox's clear × |
 | `icon-sm` | 28 | An icon button on a table row or a list's item |
@@ -58,25 +58,26 @@ A button starts an action, such as saving a form, opening a sheet, or deleting a
 
 ## Choosing a variant
 
-Ask the questions in order, and stop at the first yes.
+The rules run in order, and the first one that fits decides.
 
-| Question, in order | Variant | Example | Why |
-|---|---|---|---|
-| Does it lose saved data or work for good, as [Confirmations and Delete](../patterns/confirmations-and-delete.md) 2 defines? | `destructive` | Delete Project, Remove Member, Discard Changes | Red kept for real losses still stops people. |
-| Is it the one action the area exists for? | `default` | Save, Add Prospect | One filled button shows where a task ends. |
-| Does it go to another page, or show more text in place? | `link` | Go to Pipeline, Show More | It reads as text to follow, not a step to finish. |
-| Is it on every row, or part of another control? | `ghost` | A row's Edit, the × of a dialog | An edge on every row turns a table into a grid of boxes. |
-| None of the above | `outline` | Cancel, Edit, Export, View All, Add in a card's header | Its edge shows on the gray page and sheet, where a Secondary fill disappears. |
+| Rule, in order | Example | Why |
+|---|---|---|
+| Use `destructive` for an action that loses saved data or work for good, as [Confirmations and Delete](../patterns/confirmations-and-delete.md) 2 defines. | Delete Project, Remove Member, Discard Changes | Red kept for real losses still stops people. |
+| Use `default` for the one action the area exists for. | Save, Add Prospect | One filled button shows where a task ends. |
+| Use `secondary` for a second action beside the Primary that people take nearly as often, on a card or in a popover. | Back beside Send Request | Its fill gives it more weight than an edge. In Light, it nearly matches the gray page, a sheet, and a dialog. |
+| Use `link` for an action that goes to another page or shows more text in place. | Go to Pipeline, Show More | It reads as text to follow, not a step to finish. |
+| Use `ghost` for an action on every row, or one that is part of another control. | A row's Edit, the × of a dialog | An edge on every row turns a table into a grid of boxes. |
+| Use `outline` for every other action. | Cancel, Edit, Export, View All, Add in a card's header | Its edge shows on every surface, the gray page and sheet included. |
 
 ## Choosing a size
 
-| Where the button sits | Size | Why |
-|---|---|---|
-| A page header, a list toolbar, a card's header, or a sheet's or a dialog's footer | `default`, or `icon` | It is a field's height, so the row lines up. |
-| A table row or a list's item | `icon-sm` | Short rows fit more records on the screen. |
-| Under a form's or a popover's rows, adding one more, such as Add Term | `sm` | It reads as part of the list it grows. |
-| Under a note cut to three lines | `xs` | It is no taller than the text, and still large enough to tap. |
-| A screen with one action and nothing beside it, such as a sign-in page | `default` or `lg` | `lg` is taller than a field, so it breaks any row it joins. |
+| Rule | Why |
+|---|---|
+| Use `default`, or `icon` for an icon button, in a page header, a list toolbar, a card's header, and a sheet's or a dialog's footer. | It is a field's height, so the row lines up. |
+| Use `icon-sm` for an icon button on a table row or a list's item. | Short rows fit more records on the screen. |
+| Use `sm` for an action under a form's or a popover's rows that adds one more, such as Add Term. | It reads as part of the list it grows. |
+| Use `xs` for Show More under a note cut to three lines. | It is no taller than the text, and still large enough to tap. |
+| Use `lg` only for an action alone on a screen built around it, such as a sign-in page. | It is taller than a field, so it breaks any row it joins. |
 
 ## Rules
 
