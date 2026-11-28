@@ -117,3 +117,19 @@ export function DoDont({
     </Unstyled>
   )
 }
+
+/**
+ * The live look of each value in an Options table (page-template.md, Options), keyed by the value as the table's first
+ * column writes it ("default", "icon-sm"). Keyed to the table's `###` heading in `after`, it is drawn by SkillDoc in a
+ * column at the start of each row, so the table's words stay in the Markdown alone. On its own it shows the values in a
+ * row.
+ */
+export function LiveOptions({ items }: { items: Record<string, ReactNode> }) {
+  return (
+    <Example>
+      {Object.entries(items).map(([value, element]) => (
+        <span key={value}>{element}</span>
+      ))}
+    </Example>
+  )
+}

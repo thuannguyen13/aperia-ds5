@@ -290,3 +290,25 @@ test("a converted component file may skip Principles, any other converted page m
   assert.equal(missing(COMPONENT).length, 0)
   assert.equal(missing(PAGE).length, 1)
 })
+
+test("Options comes before Choosing a …, and each choice has one section of its own", () => {
+  const options = "## Options\n\n### Variants\n\n| Variant | For |\n|---|---|\n| `default` | Save |\n\n"
+  const variant = "## Choosing a variant\n\n| Case | Variant |\n|---|---|\n| Save | `default` |\n\n"
+  const size = "## Choosing a size\n\n| Case | Size |\n|---|---|\n| A page | `default` |\n\n"
+  const structure = (body) => found("structure", page(body))
+  assert.equal(structure(options + variant + size).length, 0)
+  assert.equal(structure(options).length, 0)
+  assert.equal(
+    structure(variant + options).filter((m) => /out of order/.test(m)).length,
+    1
+  )
+  assert.equal(
+    structure(options + size + size).filter((m) => /twice/.test(m)).length,
+    1
+  )
+  const late = page(`## Rules\n\n### 1. One\n\nText.\n\n${options}`)
+  assert.equal(
+    found("structure", late).filter((m) => /out of order/.test(m)).length,
+    1
+  )
+})

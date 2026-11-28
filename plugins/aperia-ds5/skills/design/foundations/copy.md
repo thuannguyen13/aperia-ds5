@@ -145,6 +145,8 @@ Each action has one word.
 | Opt out / opt-out | The verb and the adjective, as in "Opt out of notifications" and "Notification Opt-Out" | |
 | 24-hour / 24 hours | The modifier and the length of time, as in "24-hour override period" and "Cancel within 24 hours." | |
 
+Delete, Remove, and Revoke stay the words for an action that takes something away. Its color follows [Confirmations and Delete](../patterns/confirmations-and-delete.md) 2, not the word, so Remove Tag is plain.
+
 ### Dates, times, and values
 
 | Value | Write | Not |

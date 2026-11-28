@@ -59,7 +59,7 @@ When a checked checkbox reveals a field, show the field under it, indented to th
 - Build a form section from `FieldSet`, `FieldLegend`, `FieldDescription`, and `FieldGroup` of [`Field`](../components/field.md):
 
 ```tsx
-<div className="-mx-4 border-t px-4 pt-5 first:border-t-0 first:pt-0">
+<div className="border-t pt-5 first:border-t-0 first:pt-0">
   <FieldSet>
     <FieldLegend variant="legend" className="mb-4 font-semibold">Portfolio</FieldLegend>
     <FieldDescription className="-mt-3">Optional line under the title</FieldDescription>

@@ -24,7 +24,7 @@ A part dropped from a phone leaves a task that needs a desktop.
 
 Only a wide table or a line of filter chips scrolls sideways, inside its own box. A fixed width or a long unbroken word pushes the page past the screen's edge. A value too long for its space follows one of four rules:
 
-- Short single content, such as a name, an email, an ID, a title, or a chip, stays on one line and ends in "…". It never wraps.
+- Short single content stays on one line and ends in "…". It never wraps. That is a name, an email, an ID, a chip, a menu item, a table cell's text, and every title, a page's too.
 - A record's own details, such as the values in its detail rows, show in full and wrap, even a website with no spaces. A value cut elsewhere is read whole here.
 - Long-form content, such as a comment or a note, shows at most three lines, ends in "…", and has Show More in place.
 - Text people must read whole wraps in full and is never cut. That is errors, help text, alert and confirmation text, descriptions under titles, and empty states. An amount never breaks either, so a tile's figure shrinks to fit. See [Cards and Tiles](../patterns/cards-and-tiles.md).

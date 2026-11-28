@@ -19,7 +19,7 @@ export function Timeline({
 }
 
 /**
- * One item: its icon (with `title` on hover and read aloud, and an optional `badge` over its corner), then `children`
+ * One item: its icon, on the card title's line (with `title` on hover and read aloud, and an optional `badge` over its corner), then `children`
  * beside it, usually `TimelineSaid` and `TimelineWhen`. A list whose items open with a box (`boxed`, as notes do)
  * drops each icon the box's 8px padding to center it on the first line of text, and each line reaches the same 8px
  * further down to meet the next icon.
@@ -44,12 +44,14 @@ export function TimelineEntry({
 }) {
   return (
     <li className="flex gap-4">
-      <div className="flex flex-col items-center">
+      {/* 20px wide, 6px of it empty at the end: the icon starts on the card title's line, and the line under it is the
+          icon's center. */}
+      <div className="flex flex-col items-center pr-1.5">
         {/* The icon is the node, centered on the line; a badge sits over its corner, out of the flow, so an item without
             one keeps the same layout. */}
         <span
           className={cn(
-            "relative flex size-5 shrink-0 items-center justify-center text-muted-foreground",
+            "relative flex h-5 w-3.5 shrink-0 items-center justify-center text-muted-foreground",
             boxed && "mt-2"
           )}
           title={title}

@@ -1,7 +1,7 @@
 {
   "patterns/global-search.md": [],
   "patterns/notifications.md": [],
-  "patterns/buttons-and-actions.md": [3, 4, 5],
+  "patterns/buttons-and-actions.md": [1, 2, 3, 4, 5],
   "patterns/forms-in-sheets.md": [2],
   "patterns/confirmations-and-delete.md": [4],
   "patterns/files-and-images.md": [2, 3],

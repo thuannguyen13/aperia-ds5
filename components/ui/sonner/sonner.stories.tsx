@@ -64,6 +64,23 @@ export const Error: Story = {
   ),
 }
 
+/** An error that offers its fix as an action. The close button comes after the action, at the right edge. */
+export const ErrorWithAction: Story = {
+  name: "Error With an Action",
+  render: () => (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast.error("Report export failed.", {
+          action: { label: "Try Again", onClick: () => {} },
+        })
+      }
+    >
+      Error toast
+    </Button>
+  ),
+}
+
 const people = [
   ["Dana Whitfield", "DW", "Harbor Coffee"],
   ["Luis Ortega", "LO", "Parkway Auto"],

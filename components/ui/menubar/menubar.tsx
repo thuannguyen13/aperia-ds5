@@ -3,8 +3,13 @@
 import * as React from "react"
 import { Menubar as MenubarPrimitive } from "radix-ui"
 
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
+import { isTextOnly, menuFit, useSubMenuOnScreen } from "@/lib/menu-fit"
 import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
+
+// Aperia: a menu fits its items up to `menuFit`'s maximum, and stays on screen. Each item's text stays on one line and
+// ends in "…" (Screen Sizes 2), through `endWithEllipsis`; an icon, a shortcut or any other element stays whole.
 
 function Menubar({
   className,
@@ -78,7 +83,7 @@ function MenubarContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        className={cn("z-50 min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95", className )}
+        className={cn("z-50 min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95", menuFit, className )}
         {...props}
       />
     </MenubarPortal>
@@ -89,6 +94,7 @@ function MenubarItem({
   className,
   inset,
   variant = "default",
+  children,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Item> & {
   /** Indents the item to line up with items that have an icon or a check. */
@@ -106,7 +112,10 @@ function MenubarItem({
         className
       )}
       {...props}
-    />
+    >
+      {/* An item rendered `asChild` keeps its one child, which Radix's Slot needs. */}
+      {props.asChild ? children : endWithEllipsis(children)}
+    </MenubarPrimitive.Item>
   )
 }
 
@@ -136,7 +145,7 @@ function MenubarCheckboxItem({
           />
         </MenubarPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </MenubarPrimitive.CheckboxItem>
   )
 }
@@ -165,7 +174,7 @@ function MenubarRadioItem({
           />
         </MenubarPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </MenubarPrimitive.RadioItem>
   )
 }
@@ -173,6 +182,7 @@ function MenubarRadioItem({
 function MenubarLabel({
   className,
   inset,
+  children,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Label> & {
   inset?: boolean
@@ -183,10 +193,14 @@ function MenubarLabel({
       data-inset={inset}
       className={cn(
         "px-1.5 py-1 text-sm font-medium data-inset:pl-7",
+        // Aperia: a label that is only text ends in "…", as the items do.
+        isTextOnly(children) && "truncate",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </MenubarPrimitive.Label>
   )
 }
 
@@ -243,7 +257,7 @@ function MenubarSubTrigger({
       )}
       {...props}
     >
-      {children}
+      {endWithEllipsis(children)}
       <ChevronRightIcon className="ml-auto size-4" />
     </MenubarPrimitive.SubTrigger>
   )
@@ -251,13 +265,21 @@ function MenubarSubTrigger({
 
 function MenubarSubContent({
   className,
+  collisionPadding = 8,
+  onFocusOutside,
+  ref,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
+  // Aperia: fits its items as the menu does, and stays on screen with no room beside its item (`menuFit`), 8px from
+  // the edge.
+  const onScreen = useSubMenuOnScreen(ref, onFocusOutside)
   return (
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"
-      className={cn("z-50 min-w-32 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+      collisionPadding={collisionPadding}
+      className={cn("z-50 min-w-32 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", menuFit, className )}
       {...props}
+      {...onScreen}
     />
   )
 }

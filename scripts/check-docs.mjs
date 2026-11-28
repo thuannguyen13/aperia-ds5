@@ -88,18 +88,24 @@ const SHARED = [
   "When not to use?",
   "Principles",
   "The app decides?",
+  "Options?",
   "Choosing a …?",
   "Rules?",
   "Reference?",
   "Composition?",
 ]
-/** A section's place in SHARED: "Choosing a layout" and "Choosing an icon" are the one optional choice section. */
+/**
+ * A section's place in SHARED: "Choosing a layout" and "Choosing an icon" take the choice section's place. Options lists
+ * every variant and size before a choice recommends one. A page with two choices, such as a variant and a size, has one
+ * section for each, side by side.
+ */
 const sharedKey = (title) =>
   /^Choosing an? /.test(title) ? "Choosing a …" : title
 /** Sections of the old form, which a converted page no longer has, with where their content went. */
 const MOVED = {
   Anatomy: "the drawing and its legend live in the .mdx (`after.Anatomy`)",
-  "What is available": 'a choice between real options is "Choosing a …"',
+  "What is available":
+    'every option and its use is "Options", and a choice between them is "Choosing a …"',
   "How it looks and behaves":
     "a look or a behavior the component renders is not written down; a shared one is a principle, and live states are `after.States` in the .mdx",
   "In code": "it is Composition, with component names only",
@@ -717,8 +723,18 @@ function checkPage(file, text, ctx) {
       const dup = h2.filter(
         (h) => (converted ? sharedKey(h.title) : h.title) === name
       )
-      if (dup.length > 1)
-        add(dup[1].n, "error", "structure", `section "${name}" appears twice`)
+      // Each choice has its own section ("Choosing a variant", "Choosing a size"), so only the same title twice is one.
+      const twice =
+        name === "Choosing a …"
+          ? dup.find((h, i) => dup.findIndex((d) => d.title === h.title) < i)
+          : dup[1]
+      if (twice)
+        add(
+          twice.n,
+          "error",
+          "structure",
+          `section "${twice.title}" appears twice`
+        )
     }
   }
 

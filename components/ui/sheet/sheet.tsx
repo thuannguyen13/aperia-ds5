@@ -8,7 +8,10 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 // Aperia: the header and footer stay in view and what sits between them scrolls.
-import { contentParts } from "@/components/ui/dialog/content-parts"
+import {
+  contentParts,
+  focusFirstControl,
+} from "@/components/ui/dialog/content-parts"
 import { OwnBodyContext } from "./own-body"
 
 function Sheet({
@@ -59,31 +62,18 @@ function SheetOverlay({
   )
 }
 
-// Aperia: Radix focuses a sheet's first field with its text selected when it moves focus itself. That happened only for
-// a sheet over another sheet, whose trap takes back the field's own autofocus first, so a name the field started with
-// was replaced by the next key. The first field now takes focus with the caret at its end, as it does over the page.
-const TABBABLE =
-  'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+// Aperia: from `sm` up, a sheet floats with a 16px margin to every edge of the screen it faces, with rounded corners and
+// the edge ring, on any side. A left or right sheet is 576px wide by default, the width Sales Portal and Titan set by
+// hand, and stops at the screen less that margin on both sides, however an app widens it with `sm:max-w-*` (or
+// `data-[side=right]:sm:max-w-*`; a plain `max-w-*` loses to the `sm:` default): the width stretches between the
+// margins, the `max-w-*` caps it, and an auto margin pushes it to its side. A top or bottom sheet keeps its own height up to its cap. Below `sm`, every sheet fills the screen.
+const FLOATING =
+  "inset-0 ring-[0.5px] ring-border sm:rounded-xl sm:max-w-xl data-[side=left]:sm:inset-4 data-[side=left]:sm:mr-auto data-[side=right]:sm:inset-4 data-[side=right]:sm:ml-auto data-[side=top]:sm:inset-x-4 data-[side=top]:sm:top-4 data-[side=top]:sm:bottom-auto data-[side=top]:sm:max-h-[85dvh] data-[side=top]:sm:max-w-none data-[side=bottom]:sm:inset-x-4 data-[side=bottom]:sm:top-auto data-[side=bottom]:sm:bottom-4 data-[side=bottom]:sm:max-h-[85dvh] data-[side=bottom]:sm:max-w-none"
 
-function focusFirstField(event: Event) {
-  const container = event.currentTarget
-  if (!(container instanceof HTMLElement)) return
-  const first = [...container.querySelectorAll<HTMLElement>(TABBABLE)].find(
-    (element) =>
-      element.getClientRects().length > 0 &&
-      element.dataset.slot !== "sheet-body"
-  )
-  if (!first) return
-  event.preventDefault()
-  // Aperia: without scrolling, so a control past the edge of a table wider than the sheet does not scroll the table sideways and hide its first column.
-  first.focus({ preventScroll: true })
-  if (first instanceof HTMLInputElement || first instanceof HTMLTextAreaElement)
-    try {
-      first.setSelectionRange(first.value.length, first.value.length)
-    } catch {
-      // A field with no caret, such as an email or number input.
-    }
-}
+// Aperia: shadcn's sheet, flush against the edge it slides from, for a sheet that keeps its own width there at every
+// size, such as the phone sidebar ("flush" in own-body.ts).
+const FLUSH =
+  "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[85dvh] data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm"
 
 // Aperia: a form that sits under the header and holds the footer lays out its own body, as one did before the sheet
 // added a body, so it is left as it is.
@@ -121,7 +111,13 @@ function SheetContent({
   // Aperia: what sits between the header and the footer goes in a padded body that scrolls, so a long table or form
   // scrolls inside the sheet with the header and footer in view, and no part takes a wrapper from the app. A sheet
   // that lays out its own body, such as a form sheet, is left as it is (own-body.ts).
-  const ownBody = useContext(OwnBodyContext) || formHoldsFooter(children)
+  const own = useContext(OwnBodyContext)
+  const ownBody = Boolean(own) || formHoldsFooter(children)
+  const flush = own === "flush"
+  // Aperia: Radix focuses a sheet's first field with its text selected when it moves focus itself. That happened only
+  // for a sheet over another sheet, whose trap takes back the field's own autofocus first, so a name the field started
+  // with was replaced by the next key. The sheet moves focus itself (focusFirstControl in content-parts.tsx): to the
+  // first control in view, with the caret at a field's end, or to its scrolling middle when that comes first.
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -129,12 +125,19 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col gap-0 bg-background bg-clip-padding text-sm text-foreground shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-4 data-[side=right]:right-4 data-[side=right]:h-auto data-[side=right]:w-3/4 data-[side=right]:rounded-xl data-[side=right]:ring-[0.5px] data-[side=right]:ring-border data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[85dvh] data-[side=top]:border-b max-sm:data-[side=right]:inset-0 max-sm:data-[side=right]:w-full max-sm:data-[side=right]:rounded-none data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
+          "fixed z-50 flex flex-col gap-0 bg-background bg-clip-padding text-sm text-foreground shadow-lg transition duration-200 ease-in-out",
+          flush ? FLUSH : FLOATING,
+          "data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
           className
         )}
         onOpenAutoFocus={(event) => {
           onOpenAutoFocus?.(event)
-          if (!event.defaultPrevented) focusFirstField(event)
+          if (
+            !event.defaultPrevented &&
+            event.currentTarget instanceof HTMLElement &&
+            focusFirstControl(event.currentTarget, "sheet-body")
+          )
+            event.preventDefault()
         }}
         {...props}
       >
@@ -166,11 +169,12 @@ function SheetContent({
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+  // Aperia: a divider under the header, which Sales Portal and Titan set by hand on every sheet.
   return (
     <div
       data-slot="sheet-header"
       className={cn(
-        "flex min-h-14 shrink-0 flex-col gap-0.5 px-4 py-[15.5px]",
+        "flex min-h-14 shrink-0 flex-col gap-0.5 border-b px-4 py-[15.5px]",
         className
       )}
       {...props}

@@ -13,21 +13,31 @@ import {
   TriangleAlertIcon,
   OctagonXIcon,
   Loader2Icon,
+  XIcon,
 } from "lucide-react"
 import { plural } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
 // Three toasts show at once. Past three new notifications, one more toast counts the rest; it is the newest, so it
 // shows in front and the oldest notification waits behind the three until one closes.
 const VISIBLE_TOASTS = 3
 const NOTIFICATIONS_SHOWN = 3
 
+// Aperia: a dismiss sits at the right edge of its item, so the close button is the last thing in the toast's row, after
+// its action buttons, rather than on the top left corner where sonner puts it. sonner's own styles load outside the
+// cascade layers and win over a plain utility, so each property they set is marked `!`, and an app's own
+// `classNames.closeButton` needs `!` too to beat them, such as `size-8!`. Its padding reaches past the row's edge, so the
+// × itself ends near the edge.
+const CLOSE_BUTTON =
+  "static! order-last -me-1 size-6! shrink-0 transform-none! rounded-md! border-0! bg-transparent! text-muted-foreground! hover:bg-(--ghost-hover)! hover:text-foreground! focus-visible:inset-ring-1 focus-visible:inset-ring-ring focus-visible:ring-3! focus-visible:ring-ring/50"
+
 /**
  * The app's one stack of toasts: save confirmations, errors and new notifications alike. Mount it once, at the app's
  * root. It sits at the top right of the window; on a phone (below sonner's own 600px breakpoint) it spans the top of
  * the screen, 16px from each side. It shows three toasts at most, the newest in front. Past three new notifications,
- * one toast counts the rest (`toastNotification`).
+ * one toast counts the rest (`toastNotification`). A toast's close button is last in its row, after its actions.
  */
-const Toaster = ({ ...props }: ToasterProps) => {
+const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
 
   return (
@@ -43,6 +53,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         warning: <TriangleAlertIcon className="size-4" />,
         error: <OctagonXIcon className="size-4" />,
         loading: <Loader2Icon className="size-4 animate-spin" />,
+        close: <XIcon className="size-4" />,
       }}
       style={
         {
@@ -52,9 +63,15 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }
+      // Aperia: an app's own toastOptions add to these, and its classes merge through cn().
       toastOptions={{
+        ...toastOptions,
         classNames: {
-          toast: "cn-toast",
+          ...toastOptions?.classNames,
+          toast: cn("cn-toast", toastOptions?.classNames?.toast),
+          // Aperia: the text takes the free width, so the actions and the close button end on the right edge.
+          content: cn("min-w-0 flex-1", toastOptions?.classNames?.content),
+          closeButton: cn(CLOSE_BUTTON, toastOptions?.classNames?.closeButton),
         },
       }}
       {...props}

@@ -31,14 +31,14 @@ export const filtersAnatomy = (
         What the column is compared to, as a field to type in or a list of
         choices.
       </AnatomyPart>,
-      <AnatomyPart name="Remove">
+      <AnatomyPart name="Remove Filter">
         The × icon button that ends a row. It removes that row.
       </AnatomyPart>,
       <AnatomyPart name="Add Filter">
         A button at the bottom left of the popover that adds an empty row.
       </AnatomyPart>,
-      <AnatomyPart name="Remove All">
-        A button at the bottom right of the popover that removes every filter.
+      <AnatomyPart name="Clear All">
+        A button at the bottom right of the popover that clears every filter.
       </AnatomyPart>,
     ]}
     story="design-language-examples-anatomy-filters--filters"

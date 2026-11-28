@@ -89,10 +89,10 @@ export function FormSheet({
             {...(description === undefined && {
               "aria-describedby": undefined,
             })}
-            className={cn("data-[side=right]:sm:max-w-xl", className)}
+            className={className}
             onCloseAutoFocus={onCloseAutoFocus}
           >
-            <SheetHeader className="border-b">
+            <SheetHeader>
               <SheetTitle>{title}</SheetTitle>
               {description !== undefined && (
                 <SheetDescription>{description}</SheetDescription>
@@ -248,12 +248,9 @@ export function SheetForm({
           </fieldset>
         )}
         <SheetClose asChild>
-          {/* Read-only, focus starts on Close rather than the first button in the footer, a red Delete. */}
-          <Button
-            type="button"
-            variant={readOnly ? "outline" : "ghost"}
-            autoFocus={readOnly}
-          >
+          {/* Read-only, focus starts on Close rather than the first button in the footer, a red Delete. Aperia: Cancel is
+              outline, as it is in every panel. */}
+          <Button type="button" variant="outline" autoFocus={readOnly}>
             {readOnly ? "Close" : "Cancel"}
           </Button>
         </SheetClose>

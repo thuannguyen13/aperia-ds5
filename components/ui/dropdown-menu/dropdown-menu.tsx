@@ -3,8 +3,24 @@
 import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
+import { isTextOnly, menuFit, useSubMenuOnScreen } from "@/lib/menu-fit"
 import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
+
+// Aperia: a menu grows to fit its items, from its trigger's width (8rem at least) up to `menuFit`'s maximum, where
+// shadcn sets it to the trigger's width and a short trigger wraps every label. A menu that opens beside its trigger
+// (`side` left or right) starts at 8rem, as the trigger's width means nothing there; the class is picked from `side`, so
+// an app's own `min-w-*` still wins through `cn()`. Each item's text stays on one line and ends in "…" (Screen Sizes
+// 2), through `endWithEllipsis`; an icon, a shortcut or any other element stays whole.
+const menuWidth = (side?: string) =>
+  cn(
+    "w-max",
+    side === "left" || side === "right"
+      ? "min-w-32"
+      : "min-w-[max(8rem,var(--radix-dropdown-menu-trigger-width))]",
+    menuFit
+  )
 
 function DropdownMenu({
   ...props
@@ -34,6 +50,7 @@ function DropdownMenuTrigger({
 function DropdownMenuContent({
   className,
   align = "start",
+  side,
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
@@ -47,9 +64,10 @@ function DropdownMenuContent({
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
+        side={side}
         sideOffset={sideOffset}
         align={align}
-        className={cn("z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:overflow-hidden data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+        className={cn("z-50 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:overflow-hidden data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", menuWidth(side), className )}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
@@ -68,6 +86,7 @@ function DropdownMenuItem({
   className,
   inset,
   variant = "default",
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
   /** Indents the item to line up with items that have an icon or a check. */
@@ -85,7 +104,10 @@ function DropdownMenuItem({
         className
       )}
       {...props}
-    />
+    >
+      {/* An item rendered `asChild` keeps its one child, which Radix's Slot needs. */}
+      {props.asChild ? children : endWithEllipsis(children)}
+    </DropdownMenuPrimitive.Item>
   )
 }
 
@@ -118,7 +140,7 @@ function DropdownMenuCheckboxItem({
           />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </DropdownMenuPrimitive.CheckboxItem>
   )
 }
@@ -161,7 +183,7 @@ function DropdownMenuRadioItem({
           />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </DropdownMenuPrimitive.RadioItem>
   )
 }
@@ -169,20 +191,27 @@ function DropdownMenuRadioItem({
 function DropdownMenuLabel({
   className,
   inset,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
   inset?: boolean
 }) {
+  // Aperia: a label that is only text stays on one line and ends in "…", as the items do. A label built from elements,
+  // such as the account's name over its detail, keeps its own layout.
+  const textOnly = isTextOnly(children)
   return (
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
         "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        textOnly && "truncate",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </DropdownMenuPrimitive.Label>
   )
 }
 
@@ -239,7 +268,7 @@ function DropdownMenuSubTrigger({
       )}
       {...props}
     >
-      {children}
+      {endWithEllipsis(children)}
       <ChevronRightIcon className="ml-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
@@ -247,13 +276,21 @@ function DropdownMenuSubTrigger({
 
 function DropdownMenuSubContent({
   className,
+  collisionPadding = 8,
+  onFocusOutside,
+  ref,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
+  // Aperia: fits its items as the menu does, and stays on screen with no room beside its item (`menuFit`), 8px from
+  // the edge.
+  const onScreen = useSubMenuOnScreen(ref, onFocusOutside)
   return (
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
-      className={cn("z-50 min-w-[96px] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+      collisionPadding={collisionPadding}
+      className={cn("z-50 min-w-[96px] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", menuFit, className )}
       {...props}
+      {...onScreen}
     />
   )
 }

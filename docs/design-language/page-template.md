@@ -33,7 +33,8 @@ Lead.
 ## When not to use     optional, bullets that each link the component that fits instead
 ## Principles          required, 3 to 6 bullets
 ## The app decides     optional, bullets
-## Choosing a …        optional, one table
+## Options             optional, every variant and size, each shown live with its use
+## Choosing a …        optional, one table per choice
 ## Rules               optional, numbered rules
 ## Reference           optional, lookup tables under ### headings, after Rules
 ## Composition         required on a component file with guidance, optional elsewhere
@@ -42,7 +43,7 @@ Lead.
 A shared page holds nothing else. There is no How it looks and behaves, What is available, or In code. Anatomy
 opens the Overview, right under the lead, and States closes Guidelines, but both live in Storybook only (section 5),
 as do live examples and token values. The order is: lead, Anatomy, When to use, When not to use, Principles, The app
-decides, Choosing a …, Rules, Reference, Composition.
+decides, Options, Choosing a …, Rules, Reference, Composition.
 
 `## Reference` (decided 2026-11-26) holds tables that people look up rather than choose from, such as Copy's element
 wordings and message templates. It sits after Rules, shows on the Guidelines tab, and is as binding as Rules.
@@ -53,7 +54,7 @@ wordings and message templates. It sits after Rules, shows on the Guidelines tab
 - Principles and Rules make an app recognizably Aperia. Every app follows them.
 - When to use and When not to use say where a component fits. A bullet of When not to use sends the reader to the
   component that fits.
-- A row of a "Choosing a …" table is a recommendation.
+- Options says what each option is for. A row of a "Choosing a …" table is a recommendation.
 - The app decides belongs to the app.
 
 No page repeats it. No section says "recommended" or "required" about itself, and no statement uses "should",
@@ -107,10 +108,22 @@ This is what each app chooses for itself: which items, which order among allowed
 what to build from parts. Start each bullet with "Which" or "Whether", or name the thing, such as "The app's own items
 in the account menu". A bullet may be a phrase.
 
+### Options
+
+Add it to a component that comes in variants or sizes. It shows every option before any section recommends one.
+- One table per prop, under a `###` heading named for it, such as `### Variants` and `### Sizes`. Every value the prop
+  takes has a row, from the strongest or the smallest.
+- The first column is the value in backticks, as code writes it. The last column, "For", says in one line what the
+  option is for, with a case: "The one action an area exists for, such as Save".
+- A column between them may say what tells the options apart, such as a variant's emphasis or a size's height in
+  pixels. A height is written here because people match a size to the controls beside it.
+- Options recommends nothing. "Choosing a …" does, with the reason.
+
 ### Choosing a …
 
-One section, named for the choice: "Choosing a layout", "Choosing a variant", "Choosing a size". It is a table with
-the option and when it fits. Add it only when a reader chooses among the subject's own options: its sizes, variants, kinds, layouts, layers,
+One section per choice, named for it: "Choosing a layout", "Choosing a variant", "Choosing a size". Two choices sit
+one after the other, right after Options. Each is a table with the case and the option that fits it, and the reason
+when a reader would ask why. Add it only when a reader chooses among the subject's own options: its sizes, variants, kinds, layouts, layers,
 places or templates. A choice between this subject and a different component or page is When to use and When not to
 use.
 
@@ -270,6 +283,8 @@ today for the same part, which a converted page replaces.
    in the examples file the `.mdx` imports. Key it `Anatomy` in `after`. `SkillDoc` shows it first on Overview, under an
    "Anatomy" heading. Each legend item is "**Name** (optional). What it is.", a short phrase.
 3. **States.** Key the live `StateCards` or `StateTable` as `States`. `SkillDoc` shows them last on Guidelines.
+   **Options.** Key a `LiveOptions` (`blocks.tsx`) to each Options table's `###` heading, with one live element per
+   value. `SkillDoc` draws each in a column at the start of its row, so the table is never copied.
 4. **Rules beside their pairs.** On a converted page, `SkillDoc` lays each rule out as one row: the heading and text on
    the left, and its Do and Don't on the right, stacked, each with its half of the live pair. On a narrow screen, the
    row stacks. A pair keyed with `stack`, which is too wide for half the page, keeps the text above it and runs full
@@ -284,7 +299,7 @@ Tabs for a page with guidance:
 
 | Tab | Holds |
 |---|---|
-| Overview | Anatomy (Storybook), When to use, When not to use, Principles, The app decides, and Choosing a … |
+| Overview | Anatomy (Storybook), When to use, When not to use, Principles, The app decides, Options, and Choosing a … |
 | Guidelines | Rules, each beside its live pair, then States (Storybook) |
 | Code | Composition, then a component's Usage, Examples, and Props |
 

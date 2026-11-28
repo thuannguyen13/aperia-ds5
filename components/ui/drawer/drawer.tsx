@@ -5,9 +5,16 @@ import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
 // Aperia: the header and footer stay in view and what sits between them scrolls.
-import { contentParts } from "@/components/ui/dialog/content-parts"
+import {
+  contentParts,
+  focusFirstControl,
+} from "@/components/ui/dialog/content-parts"
+
+// Aperia: whether the drawer moves focus in as it opens, which DrawerContent reads.
+const AutoFocusContext = React.createContext(true)
 
 function Drawer({
+  autoFocus = true,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root> & {
   // Aperia: the library's own props, written out so the props table can describe them.
@@ -17,15 +24,35 @@ function Drawer({
   onOpenChange?: (open: boolean) => void
   /** The edge the drawer slides in from. */
   direction?: "top" | "right" | "bottom" | "left"
+  /** Whether opening moves focus into the drawer, as a dialog and a sheet do. */
+  autoFocus?: boolean
 }) {
-  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
+  // Aperia: vaul leaves focus on the trigger by default, so Tab and a screen reader stayed on the page behind the
+  // drawer. Opening now moves focus inside, and closing gives it back to the trigger.
+  return (
+    <AutoFocusContext value={autoFocus}>
+      <DrawerPrimitive.Root
+        data-slot="drawer"
+        autoFocus={autoFocus}
+        {...props}
+      />
+    </AutoFocusContext>
+  )
 }
 
 function DrawerNestedRoot({
+  autoFocus = true,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.NestedRoot>) {
+  // Aperia: a drawer opened from a drawer moves focus into itself too.
   return (
-    <DrawerPrimitive.NestedRoot data-slot="drawer-nested-root" {...props} />
+    <AutoFocusContext value={autoFocus}>
+      <DrawerPrimitive.NestedRoot
+        data-slot="drawer-nested-root"
+        autoFocus={autoFocus}
+        {...props}
+      />
+    </AutoFocusContext>
   )
 }
 
@@ -66,13 +93,29 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
+  onOpenAutoFocus,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+  // Aperia: Radix selected the text of the field it focused, and vaul does not drag while text is selected, so a drawer
+  // that opened on a filled field could not be swiped closed. The drawer moves focus itself, as a sheet does
+  // (focusFirstControl in content-parts.tsx): to the first control in view, with the caret at a field's end, or to its
+  // scrolling middle when that comes first.
+  const autoFocus = React.useContext(AutoFocusContext)
   return (
     <DrawerPortal data-slot="drawer-portal">
       <DrawerOverlay />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
+        onOpenAutoFocus={(event) => {
+          onOpenAutoFocus?.(event)
+          if (
+            autoFocus &&
+            !event.defaultPrevented &&
+            event.currentTarget instanceof HTMLElement &&
+            focusFirstControl(event.currentTarget, "drawer-body")
+          )
+            event.preventDefault()
+        }}
         className={cn(
           "group/drawer-content fixed z-50 flex h-auto flex-col bg-background text-sm text-foreground data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=bottom]:rounded-t-xl data-[vaul-drawer-direction=bottom]:border-t data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=left]:rounded-r-xl data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=right]:rounded-l-xl data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=top]:rounded-b-xl data-[vaul-drawer-direction=top]:border-b data-[vaul-drawer-direction=left]:sm:max-w-sm data-[vaul-drawer-direction=right]:sm:max-w-sm",
           className

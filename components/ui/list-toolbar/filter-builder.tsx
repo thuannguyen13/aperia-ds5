@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "../select/select"
 import { cn } from "@/lib/utils"
-import { FILTER_ICONS, FilterValueEditor, withOperator } from "./filter-value"
+import { FilterValueEditor, withOperator } from "./filter-value"
 import {
   OPERATORS,
   describeValues,
@@ -36,7 +36,7 @@ const ROW =
 
 /**
  * The filter builder: one Filter button that counts the filters on, and a popover where each filter is a row of
- * Column, Operator and Value, with Add Filter and Remove All under them. Add Filter adds an empty row at any time, so
+ * Column, Operator and Value, with Add Filter and Clear All under them. Add Filter adds an empty row at any time, so
  * people can lay out several rows and then fill them in. One column can hold several filters, such as MC Score ≥ 700
  * and MC Score ≤ 900, and every filter must pass. A row's column can change in place, which starts that filter over.
  * The toolbar stays one short row however many filters are on, and every change applies at once.
@@ -156,11 +156,11 @@ export function FilterBuilder({
           {/* Pinned to the right: the reason's wrapper would otherwise break the row's spacing. */}
           <div className="ml-auto">
             <ReasonTooltip
-              reason={shown.length === 0 ? "No filters to remove." : undefined}
+              reason={shown.length === 0 ? "No filters to clear." : undefined}
             >
-              {/* Ghost, as Add Filter: removing filters deletes nothing and is undone by setting them again, so it is not
-                  Destructive. Its 10px right padding goes back as a margin, so its text ends on the popover's right content
-                  line, under the rows' ×. */}
+              {/* Aperia: Clear All, the name the phone's sheet uses too. Ghost, as Add Filter: clearing filters changes only
+                  what the list shows, so it is not Destructive. Its 10px right padding goes back as a margin, so its text
+                  ends on the popover's right content line, under the rows' ×. */}
               <Button
                 variant="ghost"
                 size="sm"
@@ -171,8 +171,7 @@ export function FilterBuilder({
                   setDrafts([ruleId()])
                 }}
               >
-                <XIcon data-icon="inline-start" />
-                Remove All
+                Clear All
               </Button>
             </ReasonTooltip>
           </div>
@@ -204,15 +203,12 @@ function ColumnSelect({
         <SelectValue placeholder="Pick a column" />
       </SelectTrigger>
       <SelectContent position="popper">
-        {columns.map((field) => {
-          const Icon = FILTER_ICONS[field.type]
-          return (
-            <SelectItem key={field.id} value={field.id}>
-              <Icon className="text-muted-foreground" />
-              {field.label}
-            </SelectItem>
-          )
-        })}
+        {/* Aperia: the column's name alone. Its type is how the app stores it, not something people pick by. */}
+        {columns.map((field) => (
+          <SelectItem key={field.id} value={field.id}>
+            {field.label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   )

@@ -1,5 +1,8 @@
-import { Meta } from "@storybook/addon-docs/blocks"
+import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/button/button.stories"
+import * as AppShell from "../../../components/ui/app-shell/app-shell.stories"
+import * as Panels from "../examples/dialog.stories"
+import { Example } from "../blocks"
 import { ComponentHome } from "../component-page"
 import { buttonExamples } from "../examples/button"
 
@@ -7,4 +10,33 @@ import { buttonExamples } from "../examples/button"
 
 <Meta of={Stories} />
 
-<ComponentHome guide="components/button.md" after={buttonExamples} />
+export const frame = "block min-h-0 overflow-hidden p-0"
+
+<ComponentHome
+  guide="components/button.md"
+  after={{
+    ...buttonExamples,
+    "Where buttons sit": (
+      <>
+        <Example
+          className={frame}
+          caption="On a page: the record's actions on the title's line, More Actions last."
+        >
+          <Story of={AppShell.Record} inline={false} height="420px" />
+        </Example>
+        <Example
+          className={frame}
+          caption="In a sheet: Delete apart at the start, then Cancel, then Save at the right."
+        >
+          <Story of={Panels.RecordSheet} inline={false} height="520px" />
+        </Example>
+        <Example
+          className={frame}
+          caption="In a dialog: Cancel, then the named action."
+        >
+          <Story of={Panels.Confirmation} inline={false} height="300px" />
+        </Example>
+      </>
+    ),
+  }}
+/>

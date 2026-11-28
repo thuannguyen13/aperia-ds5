@@ -389,6 +389,11 @@ below. No app uses the removed DataTable parts.
   no column order, so a list shows it only when it asks for it. A table that relied on the default passes
   `columnsMenu`.
 
+- **Changed: `SheetForm`'s Cancel is an `outline` button,** like every Cancel, where it was `ghost`.
+- **Changed: `ListToolbar`'s Advanced Filter shows column names without type icons,** in the builder and on the phone.
+  "Remove All" is now "Clear All", a plain ghost button with no icon, as on the phone's sheet. A test that looks for
+  the old name changes. The phone's filter sheet fills the screen, like every sheet.
+
 ### Fixed: components that work out of the box
 
 A stress test (long text, tall content, small screens) found cases where a component needed a class or a wrapper from
@@ -401,6 +406,13 @@ the app. The components now handle them, so plain usage works.
   padded, scrolling `div` now gets double padding, so remove that wrapper.
 - **`ItemDescription` is one line,** not shadcn's two. Pass `line-clamp-3`, or use a Show More recipe, for a message.
 - **A `Card` with a fixed `h-*` and taller content now grows.** Add `min-h-0` to keep the fixed height.
+- **Sheet:** delete `sm:max-w-xl` and `data-[side=right]:sm:max-w-xl` (576px is the default now) and
+  `className="border-b"` on `SheetHeader` (it has the divider). A `sm:max-w-*` you pass now widens the sheet.
+- **Table:** a cell's plain text ends in "…" at 20rem. To show more of a column, put `*:max-w-*` on its cell
+  (`*:max-w-none` shows it whole), or `meta: { cellClassName }` on a `DataTable` column. A `whitespace-*`, `truncate` or
+  `max-w-*` of your own on the cell still takes the text over.
+- **Toast:** to override the look of Sonner's own parts with `toastOptions.classNames`, end each class with `!`, such as
+  `size-8!`.
 
 What changed:
 
@@ -419,6 +431,25 @@ What changed:
   `ItemTitle` keeps its gap. `DialogDescription`, `AlertDialogTitle`, `AlertDialogDescription`, `CardDescription`,
   `SheetDescription`, field labels, descriptions and errors, alerts and empty states wrap in full. A badge is 20px
   tall. A `StatTile` figure too wide for its tile shrinks from 24px to 12px.
+- **A table cell's plain text is one line and ends in "…" at 20rem** (`TableCell`, `lib/end-with-ellipsis.tsx`), so one
+  long name cannot push the other columns out of the table. A `Badge`, button or other element in the cell stays whole,
+  and a `colSpan` cell is left as it is. A `DataTable` column with no `cell` shows its value as plain text, so it is
+  cut too.
+- **Menus fit their items.** `DropdownMenu`, `ContextMenu`, `Menubar` and the `Select` list grow to fit their items,
+  from 8rem (the trigger's width, for a menu under its trigger) up to 20rem or the screen, and an item's or label's
+  text ends in "…" past that. A submenu with no room beside its item opens over its menu, on screen, and a `Select` list
+  never runs past the screen. The shared logic is `lib/menu-fit.tsx`. A `min-w-*` an app passes wins again.
+- **A page's title is one line and ends in "…"** (`PageHeader`), as every other title does.
+- **Sheets float, whichever side they open from.** From `sm` up, a sheet keeps a 16px margin from the screen's edges,
+  with rounded corners, and below `sm` it fills the screen. The phone sidebar stays flush. The default width is 576px.
+- **A sheet's first focus goes to the first control in view,** with the caret at the end of a field, or to its scrolling
+  middle when that comes first. A `Drawer` does the same (`focusFirstControl`, shared in
+  `components/ui/dialog/content-parts.tsx`).
+- **`Drawer` moves focus into itself when it opens,** and gives it back to the trigger when it closes. It is on by
+  default. Pass `autoFocus={false}` to keep focus where it was. The docs send a panel of content to `Sheet`.
+- **Toast:** the × sits last in the row, after the actions, and Tab reaches it first, because Sonner fixes that order. An
+  app's `toastOptions` now merge with the library's, where they replaced them.
+
 - **`DataTable` with no rows at all shows its empty state alone,** in its Card, with no toolbar, headings or footer. The
   title is "No [Items]" from `noun` ("No Rows" without one), and the new `empty` prop (`icon`, `title`, `description`,
   `actions`) sets the rest. A search or filters that match nothing keep the toolbar and show No Results as before. This
@@ -430,6 +461,14 @@ What changed:
 
 The design docs and the agent skill were rebuilt.
 
+- **Button's page is the one page for buttons.** It shows every variant and size with its use (the new Options section
+  of the page template), then Choosing a variant and Choosing a size. The Buttons and Actions page is folded into it, so
+  its rules are now Button's, and a link to the old page opens Button.
+- **Docs corrections:** an empty list's state sits in its Card and hugs its content, `FormSection`'s line matches its
+  fields, a collapsible card's chevron sits at the right edge, and a timeline's icon sits on its title's line. Dialog
+  stays centered at every size, and its Composition puts long content between the header and the footer.
+- **Confirmations 2:** red marks only a loss that cannot be undone right away, so clearing filters or removing a tag is
+  plain. Copy has a matching note.
 - **Show More is a recipe,** not a component (`docs/design-language/recipes/show-more.tsx`, printed in Screen Sizes 2's
   Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
 - **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a

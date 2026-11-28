@@ -192,8 +192,9 @@ function Sidebar({
   if (isMobile) {
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-        {/* Aperia: the sidebar lays out its own full-height column, so the sheet adds no body around it. */}
-        <OwnBodyContext value={true}>
+        {/* Aperia: the sidebar lays out its own full-height column, so the sheet adds no body around it, and it keeps its
+            own width flush against the screen's edge instead of floating or filling a phone. */}
+        <OwnBodyContext value="flush">
           <SheetContent
             dir={dir}
             data-sidebar="sidebar"

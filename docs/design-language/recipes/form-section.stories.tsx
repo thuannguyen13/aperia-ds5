@@ -98,7 +98,7 @@ export const Default: Story = {
   ),
 }
 
-/** The first section has no line; each one after it draws one across the sheet. */
+/** The first section has no line; each one after it draws one as wide as its fields. */
 export const Sections: Story = {
   render: () => (
     <SheetBody>
@@ -149,7 +149,7 @@ export const InSheet: Story = {
       </SheetTrigger>
       <SheetContent>
         <form onSubmit={(event) => event.preventDefault()}>
-          <SheetHeader className="border-b">
+          <SheetHeader>
             <SheetTitle>Edit Prospect</SheetTitle>
           </SheetHeader>
           <FieldGroup>

@@ -189,7 +189,7 @@ export function PageHeader({
   properties,
   className,
 }: {
-  /** The page's name. It is also the pane header's last crumb. */
+  /** The page's name, on one line that ends in "…" when it is too long. It is also the pane header's last crumb. */
   title: string
   /** The crumbs before the title, for a record that sits under another one; see `PageCrumb`. */
   parents?: AppCrumbs
@@ -218,7 +218,9 @@ export function PageHeader({
         {media && <div className="mr-1.5 flex shrink-0">{media}</div>}
         <div className="flex min-w-0 flex-1 basis-0 flex-col">
           {/* A 36px line, the row's own height: the title starts at the same place with a subtitle or without. */}
-          <h1 className="text-2xl leading-9 font-semibold tracking-tight wrap-anywhere">
+          {/* Aperia: one line that ends in "…", like every other title (Screen Sizes 2); a record's details show its
+              whole name. */}
+          <h1 className="truncate text-2xl leading-9 font-semibold tracking-tight">
             {title}
           </h1>
           {subtitle && (

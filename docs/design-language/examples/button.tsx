@@ -1,6 +1,6 @@
-import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
-import { Badge, Button } from "aperia-ds5"
-import { DoDont, Example } from "../blocks"
+import { PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react"
+import { Badge, Button, Input } from "aperia-ds5"
+import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { StateTable, forceState } from "../states"
 import { IconButton } from "./shared"
@@ -29,19 +29,65 @@ const PARTS = [
 ]
 
 export const buttonExamples = {
-  "Choosing a size": (
-    <Example caption="The text sizes, smallest first, then the icon sizes the table names.">
-      <Button size="xs">Extra Small</Button>
-      <Button size="sm">Small</Button>
-      <Button>Default</Button>
-      <Button size="lg">Large</Button>
-      <IconButton label="Add Task" variant="outline" size="icon">
-        <PlusIcon />
-      </IconButton>
-      <IconButton label="Edit Task" size="icon-sm">
-        <PencilIcon />
-      </IconButton>
-    </Example>
+  // Options: each value live in its row. Text sizes and icon sizes are drawn in Outline, so their heights compare.
+  Variants: (
+    <LiveOptions
+      items={{
+        default: <Button>Save</Button>,
+        secondary: (
+          <Button variant="secondary" size="sm">
+            Stage: Won
+            <XIcon data-icon="inline-end" />
+          </Button>
+        ),
+        outline: <Button variant="outline">Cancel</Button>,
+        ghost: <Button variant="ghost">Clear All</Button>,
+        link: <Button variant="link">Show More</Button>,
+        destructive: <Button variant="destructive">Delete Project</Button>,
+      }}
+    />
+  ),
+  Sizes: (
+    <LiveOptions
+      items={{
+        xs: (
+          <Button variant="outline" size="xs">
+            Export
+          </Button>
+        ),
+        sm: (
+          <Button variant="outline" size="sm">
+            Export
+          </Button>
+        ),
+        default: <Button variant="outline">Export</Button>,
+        lg: (
+          <Button variant="outline" size="lg">
+            Export
+          </Button>
+        ),
+        "icon-xs": (
+          <IconButton label="Add Task" variant="outline" size="icon-xs">
+            <PlusIcon />
+          </IconButton>
+        ),
+        "icon-sm": (
+          <IconButton label="Add Task" variant="outline" size="icon-sm">
+            <PlusIcon />
+          </IconButton>
+        ),
+        icon: (
+          <IconButton label="Add Task" variant="outline" size="icon">
+            <PlusIcon />
+          </IconButton>
+        ),
+        "icon-lg": (
+          <IconButton label="Add Task" variant="outline" size="icon-lg">
+            <PlusIcon />
+          </IconButton>
+        ),
+      }}
+    />
   ),
   Anatomy: (
     <Anatomy zoom={2} legend={PARTS}>
@@ -91,7 +137,7 @@ export const buttonExamples = {
       }
     />
   ),
-  "Choose the type by asking the questions in order": (
+  "Choose the variant by its job, not its look": (
     <DoDont
       good={
         <>
@@ -153,6 +199,42 @@ export const buttonExamples = {
         <>
           <Button size="xs">Active</Button>
           <Button size="xs">Overdue</Button>
+        </>
+      }
+    />
+  ),
+  "End a row of buttons with its primary action": (
+    <DoDont
+      good={
+        <>
+          <Button variant="outline">Cancel</Button>
+          <Button>Save Changes</Button>
+        </>
+      }
+      bad={
+        <>
+          <Button>Save Changes</Button>
+          <Button variant="outline">Cancel</Button>
+        </>
+      }
+    />
+  ),
+  "Keep one height in a row": (
+    <DoDont
+      good={
+        <>
+          <Input aria-label="Search" placeholder="Search" className="w-32" />
+          <Button variant="outline">Export</Button>
+          <Button>Add Prospect</Button>
+        </>
+      }
+      bad={
+        <>
+          <Input aria-label="Search" placeholder="Search" className="w-32" />
+          <Button variant="outline" size="sm">
+            Export
+          </Button>
+          <Button>Add Prospect</Button>
         </>
       }
     />

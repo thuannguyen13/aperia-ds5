@@ -158,7 +158,7 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] A Select holds records or more than 10 options ([Combobox](components/combobox.md), Choosing a picker).
 - [ ] An amount is shortened, such as $1.8M, or typed in a plain input
       ([Money and Numbers](foundations/money-and-numbers.md) 1, 2).
-- [ ] An area has two primary buttons ([Buttons and Actions](patterns/buttons-and-actions.md) 1).
+- [ ] An area has two primary buttons ([Button](components/button.md) 3).
 - [ ] An icon-only button has no tooltip, or a state shows as a button ([Button](components/button.md) 1, 2).
 - [ ] A title or a button is not in Title Case, or a sentence is ([Copy](foundations/copy.md) 1).
 - [ ] Text explains the app, has a contraction, or shows a label such as MVP (Copy 5, 9, and its Reference).
@@ -253,7 +253,6 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 
 #### Editing
 
-- [Buttons and Actions](patterns/buttons-and-actions.md). Each action sits in a set place and takes a set button type, so people find the same action in the same place everywhere.
 - [Forms in Sheets](patterns/forms-in-sheets.md). A form in a sheet adds or edits a record without leaving the page.
 - [Confirmations and Delete](patterns/confirmations-and-delete.md). A confirmation asks people to approve a change that cannot be undone, such as deleting a record, before the app makes it.
 - [Files and Images](patterns/files-and-images.md). Files and images let people attach files to a record and set its logo or picture, by dropping or choosing them.

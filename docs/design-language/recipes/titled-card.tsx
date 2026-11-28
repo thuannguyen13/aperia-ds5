@@ -20,8 +20,9 @@ import { cn } from "@/lib/utils"
  * content brings its own padding (`<CardContent className="pb-4">`). So hiding a part, such as a collapsed card's
  * content, takes exactly that part's space with it, and nothing has to add space back.
  *
- * `collapsible` makes the title a disclosure: the title and a chevron after it are one button that shows and hides the
- * content, never "Show" or "Hide" text buttons. The chevron follows the title so the title keeps every card's x. `defaultOpen` (true by default) sets where it starts.
+ * `collapsible` makes the title a disclosure: the title is the button that shows and hides the content, never "Show" or
+ * "Hide" text buttons, and its click area is the whole header row. The chevron sits at the header's right edge, after the
+ * count and any action, so the title keeps every card's x. `defaultOpen` (true by default) sets where it starts.
  */
 export function TitledCard({
   id,
@@ -51,7 +52,13 @@ export function TitledCard({
     <Card id={id} className={cn("gap-0 py-0", className)}>
       {/* A flex row rather than the design system's grid, so the description can take a line of its own. The title takes
           what is left beside the figure and the action and ends in "…" when it does not fit. */}
-      <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+      <CardHeader
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3",
+          // The title button's `after` fills the header, so the whole row opens and closes the card.
+          collapsible && "relative"
+        )}
+      >
         {/* The figure sits beside the title. */}
         <div className="flex min-h-8 min-w-0 flex-1 content-center items-baseline gap-x-3">
           <CardTitle role="heading" aria-level={2}>
@@ -61,16 +68,9 @@ export function TitledCard({
                 aria-expanded={open}
                 aria-controls={contentId}
                 onClick={() => setOpen((was) => !was)}
-                className="flex max-w-full items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex max-w-full cursor-pointer items-center rounded-sm outline-none after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span className="min-w-0 truncate">{title}</span>
-                <ChevronDownIcon
-                  aria-hidden
-                  className={cn(
-                    "size-4 shrink-0 text-muted-foreground transition-transform",
-                    !open && "-rotate-90"
-                  )}
-                />
               </button>
             ) : (
               title
@@ -90,9 +90,25 @@ export function TitledCard({
         {/* Centered on the row: a 32px button fills it, and a shorter legend would otherwise sit above the title's line.
             ml-auto keeps it on the right when it drops under the title. */}
         {action !== undefined && (
-          <CardAction className="ml-auto flex shrink-0 items-center gap-2 self-center">
+          <CardAction
+            className={cn(
+              "ml-auto flex shrink-0 items-center gap-2 self-center",
+              // Above the title button's click area, so the action stays its own button.
+              collapsible && "relative z-10"
+            )}
+          >
             {action}
           </CardAction>
+        )}
+        {/* The last thing on the row, after the count and the action. The title button covers it, so it takes no click. */}
+        {collapsible && (
+          <ChevronDownIcon
+            aria-hidden
+            className={cn(
+              "pointer-events-none size-4 shrink-0 self-center text-muted-foreground transition-transform",
+              !open && "-rotate-90"
+            )}
+          />
         )}
       </CardHeader>
       {collapsible ? (

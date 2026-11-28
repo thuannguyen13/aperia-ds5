@@ -5,7 +5,7 @@ import { TokenPill } from "./token-pill"
 import { cn } from "aperia-ds5/utils"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import { Tabs, TabsList, TabsTrigger, TooltipProvider } from "aperia-ds5"
-import { DoDont } from "./blocks"
+import { DoDont, LiveOptions } from "./blocks"
 import { Anatomy } from "./anatomy"
 import { COMPONENTS, componentTitle, skillTitle, storyId } from "./site"
 import { LiveColor } from "./live-color"
@@ -327,6 +327,9 @@ function tokensIn(cell: ReactNode) {
   return named
 }
 
+/** The live values of the Options table being drawn (`LiveOptions`), by the value its first column writes. */
+const Live = React.createContext<Record<string, ReactNode> | null>(null)
+
 /**
  * A table. One with Tokens, In Light and In Dark columns (Foundations › Color) shows each color live: the In Light
  * cells a swatch and the value the browser reads, the In Dark column the same rendered in Dark. The page's words for
@@ -338,6 +341,52 @@ function Table({ children, ...props }: El<"table">) {
   const headings = headRow
     ? cellsOf(headRow).map((cell) => textOf(cell).trim())
     : []
+  // An Options table (page-template.md, Options): each row's value, drawn live in a column at its start.
+  const live = React.useContext(Live)
+  if (live && headRow)
+    return (
+      <TableFrame {...props}>
+        <thead>
+          <tr>
+            <TH>Example</TH>
+            {cellsOf(headRow).map((cell, c) => (
+              <TH key={c}>{cell.props.children}</TH>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rowsOf(body).map((row, r) => {
+            const cells = cellsOf(row)
+            const value = textOf(cells[0]?.props.children).trim()
+            return (
+              <tr key={r}>
+                <TD className="align-middle whitespace-nowrap">
+                  <Unstyled>
+                    <TooltipProvider>
+                      <span className="flex items-center text-sm text-foreground">
+                        {live[value]}
+                      </span>
+                    </TooltipProvider>
+                  </Unstyled>
+                </TD>
+                {cells.map((cell, c) => (
+                  // The last column, For, keeps a reading width; on a phone the table scrolls sideways instead.
+                  <TD
+                    key={c}
+                    className={cx(
+                      "align-middle",
+                      c === cells.length - 1 && "min-w-56"
+                    )}
+                  >
+                    {cell.props.children}
+                  </TD>
+                ))}
+              </tr>
+            )
+          })}
+        </tbody>
+      </TableFrame>
+    )
   const tokens = headings.indexOf("Tokens")
   const light = headings.indexOf("In Light")
   const dark = headings.indexOf("In Dark")
@@ -673,6 +722,7 @@ const CONVERTED_TAB_OF = (heading: string): Tab =>
   heading === "When not to use" ||
   heading === "Principles" ||
   heading === "The app decides" ||
+  heading === "Options" ||
   /^Choosing an? /.test(heading)
     ? "overview"
     : heading === "Composition"
@@ -768,6 +818,18 @@ function Sections({
     const shown = anatomy?.parts.length
       ? withLegend(example, anatomy.parts)
       : example
+    // An Options table draws its values live in its own rows, so the example is not shown again under it.
+    const options =
+      React.isValidElement<React.ComponentProps<typeof LiveOptions>>(example) &&
+      example.type === LiveOptions
+        ? example.props.items
+        : null
+    if (options)
+      return (
+        <Live.Provider key={i} value={options}>
+          <Markdown options={OPTIONS}>{section}</Markdown>
+        </Live.Provider>
+      )
     const wide =
       paired &&
       React.isValidElement<React.ComponentProps<typeof DoDont>>(example) &&

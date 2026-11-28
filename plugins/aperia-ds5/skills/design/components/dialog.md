@@ -14,12 +14,14 @@ A dialog is a window over the page that asks for a decision or a short input.
 
 ## Principles
 
-- A dialog opens in the middle of the screen over a dimmed page, and the page stays in view behind it.
+- A dialog opens in the center of the screen at every size, a phone's too, over a dimmed page that stays in view behind
+  it.
 - It has a title and a description. It may hold content, and a footer holds its buttons.
 - The footer has Cancel first and the action last, at the right. On a phone, the buttons stack with the action first. See
-  [Buttons and Actions](../patterns/buttons-and-actions.md) for the variants.
+  [Button](button.md) for the variants.
 - A × at the top right closes a plain dialog. An alert dialog has none, and clicking outside it does not close it.
-- A dialog is never taller than the screen. Its title and buttons stay in view, and the content between them scrolls.
+- A dialog is never taller than the screen. It keeps a margin above and below, its title, ×, and buttons stay in view,
+  and only the content between them scrolls.
 - On a phone, a dialog keeps a margin on every side. A search dialog fills the screen.
 
 ## Choosing a dialog
@@ -57,6 +59,8 @@ answering.
 - A search dialog is `CommandDialog` from [`Command`](command.md), which sets its width and fills a phone.
 - Content between `DialogHeader` and `DialogFooter` scrolls by itself, so it needs no scroll area. Both stay in view as
   children of `DialogContent` or of its one `form`, not inside another component.
+- Long content goes between `DialogHeader` and `DialogFooter`, where it scrolls, never in `DialogDescription`. A very
+  long description pushes the buttons off a small phone.
 - For a middle that runs to the dialog's edges, such as a full-bleed table or map, set `className="*:data-[slot=dialog-body]:px-0"` on `DialogContent`.
 - A review dialog is one `DialogContent` for every step, up to `sm:max-w-6xl` wide.
 - A record's form is `FormSheet` with `SheetForm`. See [Forms in Sheets](../patterns/forms-in-sheets.md).

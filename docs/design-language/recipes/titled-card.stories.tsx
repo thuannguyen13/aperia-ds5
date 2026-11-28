@@ -165,11 +165,11 @@ export const WithDescription: Story = {
   ),
 }
 
-/** The title and chevron are one button. Collapsed, the content takes its space with it. */
+/** The title is the button, and the chevron sits at the right edge after the count and the action. Collapsed, the content takes its space with it. */
 export const Collapsible: Story = {
   args: { collapsible: true, figure: "3" },
   render: (args) => (
-    <TitledCard {...args}>
+    <TitledCard {...args} action={addButton}>
       <ProspectTable />
     </TitledCard>
   ),

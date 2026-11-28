@@ -98,29 +98,31 @@ export const Titled: Story = {
   ),
 }
 
-/** The title and a chevron are one button, and the content opens and closes under it. */
+/** The title is the button, its click area is the whole header, and the chevron sits at the right edge after the count and any action. */
 export const Collapsible: Story = {
   render: () => {
     const [open, setOpen] = React.useState(true)
     const contentId = React.useId()
     return (
       <Card className="w-[28rem] max-w-full gap-0 py-0">
-        <CardHeader className="flex items-center py-3">
+        <CardHeader className="relative flex items-center gap-x-3 py-3">
           <CardTitle role="heading" aria-level={2}>
             <button
               type="button"
               aria-expanded={open}
               aria-controls={contentId}
               onClick={() => setOpen(!open)}
-              className="flex min-h-8 items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex min-h-8 cursor-pointer items-center rounded-sm outline-none after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               Notes
-              <ChevronDownIcon
-                aria-hidden
-                className={`size-4 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}
-              />
             </button>
           </CardTitle>
+          <p className="text-sm text-muted-foreground tabular-nums">1</p>
+          {/* Last on the row. The title button covers it, so it takes no click. */}
+          <ChevronDownIcon
+            aria-hidden
+            className={`pointer-events-none ml-auto size-4 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}
+          />
         </CardHeader>
         {/* `contents` only while open, as it would override `hidden`. */}
         <div

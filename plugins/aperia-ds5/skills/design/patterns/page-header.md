@@ -41,6 +41,6 @@ Write it as "Opportunity #659", so people know what they are looking at.
 - [`PageHeader`](../components/app-shell.md) is the page header. A record that sits under another record sets its `parents`, so the breadcrumb shows the parent record's page.
 - A page that names its record in its content renders `PageCrumb` in place of `PageHeader`.
 - `media` takes an [`Avatar`](../components/avatar.md) of size `xl`. See [People and Pictures](people-and-pictures.md) for its shape.
-- `actions` holds buttons in the order of [Buttons and Actions](buttons-and-actions.md).
+- `actions` holds buttons in the order of [Button](../components/button.md) 4.
 - `menu` takes `RecordActions`. An action blocked on this record keeps its place and gives its reason, through `deleteBlocked` or an action's `blocked`. An action that the person's role can never take is left out. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - People go in the subtitle or in a property as the people stack. See [People and Pictures](people-and-pictures.md).

@@ -14,7 +14,8 @@ const meta: Meta<typeof Button> = {
   parameters: {
     docs: {
       description: {
-        component: "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=37-931)",
+        component:
+          "[View in Figma](https://www.figma.com/design/uXivJU4N3R0LWu0mbimHWt/Aperia-Shadcn-Library--Enhanced-?node-id=37-931)",
       },
     },
   },
@@ -23,10 +24,20 @@ const meta: Meta<typeof Button> = {
     // Docgen cannot read the types of the two variant props, so their types and descriptions are written here.
     variant: {
       control: "select",
-      options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
+      options: [
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive",
+        "link",
+      ],
       description: "The type of button. `default` is the Primary button.",
       table: {
-        type: { summary: '"default" | "outline" | "ghost" | "destructive" | "link" | "secondary"' },
+        type: {
+          summary:
+            '"default" | "outline" | "ghost" | "destructive" | "link" | "secondary"',
+        },
         defaultValue: { summary: '"default"' },
       },
     },
@@ -34,13 +45,21 @@ const meta: Meta<typeof Button> = {
       control: "select",
       // The controls offer the text sizes only: an icon size is square, so the label would overflow it. Sizes shows them.
       options: ["xs", "sm", "default", "lg"],
-      description: "A text size, or an icon size for a button with an icon and no label.",
+      description:
+        "A text size, or an icon size for a button with an icon and no label.",
       table: {
-        type: { summary: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"' },
+        type: {
+          summary:
+            '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"',
+        },
         defaultValue: { summary: '"default"' },
       },
     },
-    disabled: { control: "boolean", table: { type: { summary: "boolean" } }, description: "Stops the button from taking input." },
+    disabled: {
+      control: "boolean",
+      table: { type: { summary: "boolean" } },
+      description: "Stops the button from taking input.",
+    },
   },
 }
 
@@ -50,7 +69,7 @@ type Story = StoryObj<typeof Button>
 /** A button with a text label. Use the controls to try the types and sizes. */
 export const Default: Story = {}
 
-/** The six types. Buttons and Actions says which type each action takes. */
+/** The six variants. Choosing a variant, on this page, says which each action takes. */
 export const Variants: Story = {
   render: () => (
     <div className="flex items-center gap-2">
@@ -104,14 +123,25 @@ export const IconButton: Story = {
     <div className="flex items-center gap-2">
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon-sm" type="button" aria-label="Edit Task">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            type="button"
+            aria-label="Edit Task"
+          >
             <Pencil />
           </Button>
         </TooltipTrigger>
         <TooltipContent>Edit Task</TooltipContent>
       </Tooltip>
       <ReasonTooltip reason="This item is in use and cannot be deleted.">
-        <Button variant="ghost" size="icon-sm" type="button" aria-label="Delete Task" disabled>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          type="button"
+          aria-label="Delete Task"
+          disabled
+        >
           <Trash2 />
         </Button>
       </ReasonTooltip>

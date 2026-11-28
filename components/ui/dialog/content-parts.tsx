@@ -148,6 +148,107 @@ export function PanelBody({
   )
 }
 
+/**
+ * Focuses a panel's body without scrolling it. A body that Tab does not reach, because it holds controls, takes focus
+ * this once: it is a region named by the panel's title until focus leaves it, so the arrow keys scroll it and Tab moves
+ * on to its first control.
+ */
+function focusPanelBody(body: HTMLElement) {
+  if (!body.hasAttribute("tabindex")) {
+    const label = body
+      .closest('[role="dialog"], [role="alertdialog"]')
+      ?.getAttribute("aria-labelledby")
+    body.setAttribute("tabindex", "-1")
+    body.setAttribute("role", "region")
+    if (label) body.setAttribute("aria-labelledby", label)
+    body.addEventListener(
+      "blur",
+      () => {
+        // Left alone when the body has since become a Tab stop, whose attributes React keeps (PanelBody).
+        if (body.getAttribute("tabindex") !== "-1") return
+        body.removeAttribute("tabindex")
+        body.removeAttribute("role")
+        body.removeAttribute("aria-labelledby")
+      },
+      { once: true }
+    )
+  }
+  body.focus({ preventScroll: true })
+}
+
+// What first focus may land on. Links are left out, as Radix leaves them out of a dialog's first focus.
+const FIRST_FOCUS =
+  'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+// Whether a control shows inside every part around it that scrolls or clips, up to the panel: its start is in view, and
+// so is its end unless it is bigger than that part.
+function inView(element: HTMLElement, panel: HTMLElement) {
+  const box = element.getBoundingClientRect()
+  for (
+    let part = element.parentElement;
+    part && part !== panel;
+    part = part.parentElement
+  ) {
+    const style = getComputedStyle(part)
+    if (style.overflowX === "visible" && style.overflowY === "visible") continue
+    const edge = part.getBoundingClientRect()
+    const left = edge.left + part.clientLeft
+    const top = edge.top + part.clientTop
+    const right = left + part.clientWidth
+    const bottom = top + part.clientHeight
+    const across =
+      box.left >= left - 1 &&
+      box.left < right &&
+      (box.right <= right + 1 || box.width > part.clientWidth)
+    const down =
+      box.top >= top - 1 &&
+      box.top < bottom &&
+      (box.bottom <= bottom + 1 || box.height > part.clientHeight)
+    if (!across || !down) return false
+  }
+  return true
+}
+
+/**
+ * Moves focus into a panel as it opens, in place of Radix, and returns whether it did. The first control in view takes
+ * focus without scrolling, so a table wider than the panel does not open scrolled sideways, and a field gets the caret
+ * at its end with nothing selected, so the next key does not replace its value. The panel's body takes focus instead
+ * when it comes first: when it scrolls and holds no control, such as a long read-only text (as in a Dialog), or when its
+ * controls are all out of view, such as switches past the edge of a wide table or a field below a long text.
+ */
+export function focusFirstControl(panel: HTMLElement, bodySlot: string) {
+  const body = panel.querySelector<HTMLElement>(`[data-slot="${bodySlot}"]`)
+  const controls = [...panel.querySelectorAll<HTMLElement>(FIRST_FOCUS)].filter(
+    (element) =>
+      element !== body &&
+      element.tabIndex >= 0 &&
+      element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility !== "hidden"
+  )
+  const first = controls.find((element) => inView(element, panel))
+  if (
+    body &&
+    (!first ||
+      (!body.contains(first) &&
+        body.compareDocumentPosition(first) &
+          Node.DOCUMENT_POSITION_FOLLOWING)) &&
+    (body.scrollHeight > body.clientHeight + 1 ||
+      controls.some((element) => body.contains(element)))
+  ) {
+    focusPanelBody(body)
+    return true
+  }
+  if (!first) return false
+  first.focus({ preventScroll: true })
+  if (first instanceof HTMLInputElement || first instanceof HTMLTextAreaElement)
+    try {
+      first.setSelectionRange(first.value.length, first.value.length)
+    } catch {
+      // A field with no caret, such as an email or number input.
+    }
+  return true
+}
+
 function arrange(nodes: React.ReactNode[], parts: PanelParts) {
   const { start, end } = split(nodes, parts)
   return (

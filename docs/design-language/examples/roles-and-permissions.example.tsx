@@ -125,8 +125,8 @@ export function NotificationSettingsExample() {
           setRefusal(null)
         }}
       >
-        <SheetContent className="data-[side=right]:sm:max-w-xl">
-          <SheetHeader className="border-b">
+        <SheetContent>
+          <SheetHeader>
             <SheetTitle>Notification Settings</SheetTitle>
           </SheetHeader>
           {refusal && (

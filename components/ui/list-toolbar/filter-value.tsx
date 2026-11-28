@@ -1,15 +1,6 @@
 "use client"
 
 import {
-  CalendarIcon,
-  CircleDotIcon,
-  DollarSignIcon,
-  HashIcon,
-  ToggleLeftIcon,
-  TypeIcon,
-  type LucideIcon,
-} from "lucide-react"
-import {
   Command,
   CommandEmpty,
   CommandGroup,
@@ -27,16 +18,6 @@ import {
 } from "../input-group/input-group"
 import { cn } from "@/lib/utils"
 import type { FilterField, FilterOperator, FilterRule } from "./filters"
-
-/** Each type's mark, leading its column in Add Filter and its chip, so a user sees what kind of value it takes. */
-export const FILTER_ICONS: Record<FilterField["type"], LucideIcon> = {
-  text: TypeIcon,
-  number: HashIcon,
-  money: DollarSignIcon,
-  enum: CircleDotIcon,
-  day: CalendarIcon,
-  boolean: ToggleLeftIcon,
-}
 
 /** The rule with another operator, its values reshaped when it moves to or from a span of days. */
 export function withOperator(

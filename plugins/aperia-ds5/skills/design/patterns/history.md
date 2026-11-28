@@ -26,13 +26,13 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
 
 ## Composition
 
-- Build the timeline in the app from an `ol` and [`RelativeTime`](../components/relative-time.md). Each item is an icon on a line that joins it to the next item, and the line stops at the last item.
+- Build the timeline in the app from an `ol` and [`RelativeTime`](../components/relative-time.md). Each item is an icon on a line that joins it to the next item, and the line stops at the last item. The icon starts on the card title's line, so the column is 20px wide with `pr-1.5`.
 
 ```tsx
 <ol className="flex flex-col text-xs">
   <li className="flex gap-4">
-    <div className="flex flex-col items-center">
-      <span title="Stage change" className="relative flex size-5 shrink-0 items-center justify-center text-muted-foreground">
+    <div className="flex flex-col items-center pr-1.5">
+      <span title="Stage change" className="relative flex h-5 w-3.5 shrink-0 items-center justify-center text-muted-foreground">
         <ArrowRightIcon className="size-3.5" aria-hidden />
       </span>
       {!last && <span aria-hidden className="mt-1 mb-0.5 w-px flex-1 bg-border" />}
@@ -68,8 +68,8 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
       </Empty> : <ActivityTimeline items={items.slice(0, 10)} />}
   </CardContent>
   <Sheet open={open} onOpenChange={setOpen}>
-    <SheetContent aria-describedby={undefined} side="right" className="data-[side=right]:sm:max-w-xl">
-      <SheetHeader className="border-b"><SheetTitle>Activity</SheetTitle></SheetHeader>
+    <SheetContent aria-describedby={undefined} side="right">
+      <SheetHeader><SheetTitle>Activity</SheetTitle></SheetHeader>
       <Card><CardContent><ActivityTimeline items={items} /></CardContent></Card>
     </SheetContent>
   </Sheet>

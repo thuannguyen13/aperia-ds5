@@ -66,6 +66,9 @@ visible on a touch screen, such as:
 - A list page's table is `DataTable` from `aperia-ds5/data-table`. Build one from its
   parts only for a different layout, actions on selected rows, or server paging. A column of numbers takes
   `meta: { align: "right" }`, so its heading stays over its numbers.
+- A cell's text ends in "…" past a set width, and a badge, an amount, or a button stays whole. A `DataTable` column
+  gets that text when it has no `cell`, and takes a look such as `font-medium` from `meta: { cellClassName }`. A column
+  widens with `*:max-w-*` on its cells, and a cell's own `whitespace-*`, `truncate`, or `max-w-*` class replaces the cap.
 - `DataTable` with no rows at all shows its empty state in place of the toolbar, the headings, and the footer. Its
   title comes from `noun`, and `empty` adds a line and the buttons that add records. Rows that a search or filters leave
   out keep the toolbar. See [Empty States](../foundations/empty-states.md) 4 and 5.

@@ -41,7 +41,7 @@ A touch screen has no hover and a keyboard never points, so anything that respon
 
 ### 6. Let one element lead each area
 
-Mark the element people see first by weight and size, then mute what is secondary, and use color last. Two elements at the same strength leave no lead. See [Buttons and Actions](../patterns/buttons-and-actions.md) 1 for primary buttons.
+Mark the element people see first by weight and size, then mute what is secondary, and use color last. Two elements at the same strength leave no lead. See [Button](../components/button.md) 3 for primary buttons.
 
 - **Do:** Give a dialog one primary button and make the other an outline button.
 - **Don't:** Put two primary buttons side by side.

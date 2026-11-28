@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
 import { cn } from "@/lib/utils"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
@@ -78,16 +79,63 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+// Aperia: a cell's text is a short value (a name, an email, a title), so it stays on one line and ends in "…" at 20rem,
+// and one long name cannot push the other columns out of the table (Screen Sizes 2). The text sits in a span that caps
+// it, and an element in the cell (a Badge, a button, an amount's own component) stays whole, so no focus ring is
+// clipped. A cell's `*:max-w-*` class widens the span (`*:max-w-none` shows it whole). The text is left as it is in a
+// cell that spans columns, which holds a message or a group rather than a column's value, and in a cell whose own
+// unprefixed classes wrap, cut or cap its text (`whitespace-normal`, `whitespace-pre*`, `truncate`, `max-w-*`).
+const cellText = "inline-block max-w-80 overflow-hidden text-ellipsis align-top"
+
+// Whether the cell's own unprefixed classes wrap, cut or cap its text, so the app has taken the text over. A prefixed
+// one (`sm:whitespace-normal`, or `*:` on the children) applies only in its case, so the cap holds outside it.
+const ownsText = (className?: string) =>
+  (className ?? "")
+    .split(/\s+/)
+    .some((token) =>
+      /^!?(whitespace-(normal|pre|pre-line|pre-wrap|break-spaces)!?$|truncate!?$|max-w-)/.test(
+        token
+      )
+    )
+
+// Where a breakpoint's class wraps the cell's text (`sm:whitespace-normal`), the span's cap comes off at that
+// breakpoint, so the text wraps at the cell's width there and keeps the cap below it. Written out whole so Tailwind
+// generates each class.
+const uncapAt: Record<string, string> = {
+  sm: "sm:max-w-none",
+  md: "md:max-w-none",
+  lg: "lg:max-w-none",
+  xl: "xl:max-w-none",
+  "2xl": "2xl:max-w-none",
+}
+const wrapsAt = (className?: string) =>
+  (className ?? "").split(/\s+/).flatMap((token) => {
+    const wrap = token.match(
+      /^(sm|md|lg|xl|2xl):!?whitespace-(normal|pre|pre-line|pre-wrap|break-spaces)!?$/
+    )
+    return wrap ? [uncapAt[wrap[1]]] : []
+  })
+
+function TableCell({
+  className,
+  colSpan,
+  children,
+  ...props
+}: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
+      colSpan={colSpan}
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
-    />
+    >
+      {(colSpan && colSpan > 1) || ownsText(className)
+        ? children
+        : endWithEllipsis(children, cn(cellText, wrapsAt(className)))}
+    </td>
   )
 }
 

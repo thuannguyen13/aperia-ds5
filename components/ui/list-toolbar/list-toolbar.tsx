@@ -51,7 +51,7 @@ import { OwnBodyContext } from "@/components/ui/sheet/own-body"
 import { plural } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { FilterBuilder } from "./filter-builder"
-import { FILTER_ICONS, FilterValueEditor, withOperator } from "./filter-value"
+import { FilterValueEditor, withOperator } from "./filter-value"
 import {
   OPERATORS,
   describeRule,
@@ -298,12 +298,9 @@ export function ListToolbar({
       <Sheet open={open} onOpenChange={setOpen}>
         {/* Aperia: the steps below lay out their own scrolling body, so the sheet adds none. */}
         <OwnBodyContext value={true}>
-          <SheetContent
-            side="bottom"
-            className="max-h-[85dvh] gap-0 rounded-t-2xl"
-          >
+          <SheetContent side="bottom" className="gap-0">
             {/* Every change applies at once, so the header holds all the sheet needs: the count, Clear All, and close. */}
-            <SheetHeader className="flex-row items-start gap-2 border-b pr-12">
+            <SheetHeader className="flex-row items-start gap-2 pr-12">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <SheetTitle>Filters</SheetTitle>
                 {counted && (
@@ -343,22 +340,19 @@ export function ListToolbar({
                   list
                 >
                   <RowList>
-                    {fields.map((field) => {
-                      const Icon = FILTER_ICONS[field.type]
-                      return (
-                        <StepRow
-                          key={field.id}
-                          onClick={() => {
-                            const rule = { ...newRule(field), id: ruleId() }
-                            filters?.onChange([...rows, rule])
-                            setStep(rule.id)
-                          }}
-                        >
-                          <Icon className="size-4 text-muted-foreground" />
-                          <span className="flex-1">{field.label}</span>
-                        </StepRow>
-                      )
-                    })}
+                    {/* Aperia: the column's name alone, as in the desktop builder's Column select. */}
+                    {fields.map((field) => (
+                      <StepRow
+                        key={field.id}
+                        onClick={() => {
+                          const rule = { ...newRule(field), id: ruleId() }
+                          filters?.onChange([...rows, rule])
+                          setStep(rule.id)
+                        }}
+                      >
+                        <span className="flex-1">{field.label}</span>
+                      </StepRow>
+                    ))}
                   </RowList>
                 </FilterStep>
               ) : stepRule && fieldOf(stepRule) ? (

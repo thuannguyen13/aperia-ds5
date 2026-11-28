@@ -73,12 +73,8 @@ export function RecordActivity<T>({
       </CardContent>
       {viewAll && (
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent
-            aria-describedby={undefined}
-            side="right"
-            className="data-[side=right]:sm:max-w-xl"
-          >
-            <SheetHeader className="border-b">
+          <SheetContent aria-describedby={undefined} side="right">
+            <SheetHeader>
               <SheetTitle>{title}</SheetTitle>
             </SheetHeader>
             <Card>

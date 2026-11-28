@@ -5,16 +5,22 @@ A sheet slides in from the side of the screen.
 ## When to use
 
 - Details that people read without leaving the page.
-- On a phone, filters or a form that open from the bottom.
+- A panel on a phone, such as filters that open from the bottom.
 
 ## When not to use
 
 - For adding or editing a record, use a [Sheet Form](sheet-form.md).
-- For a panel that people swipe away, use a [Drawer](drawer.md).
+
+## Principles
+
+- On a tablet or a desktop, a sheet floats with a margin on every side, from any edge and at any width.
+- On a phone, a sheet from any edge has no margin and fills the screen.
 
 ## Composition
 
 - See [Card](card.md) for a list inside a sheet.
+- A sheet brings its width and the divider under its header, so it needs no `sm:max-w-xl` or `border-b` from the app.
+  For another width, set `sm:max-w-*` on `SheetContent`, such as `sm:max-w-2xl`.
 - What sits between the header and the footer scrolls in a padded body the sheet adds, so it needs no wrapper of its own.
 - For a middle with no padding, such as a full-bleed table or map, set `className="*:data-[slot=sheet-body]:p-0"` on `SheetContent`.
 

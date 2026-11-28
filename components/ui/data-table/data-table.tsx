@@ -138,12 +138,19 @@ function filterFn_dataTable<TData extends RowData>(): FilterFn<
   return filter
 }
 
+// Aperia: TanStack's own default cell, as one function `DataTableContent` can recognize. A column with no `cell` of its
+// own shows its value as text in the `TableCell`, which ends a long one in "…" (Screen Sizes 2); TanStack would render
+// it through a component the cell cannot see into.
+const plainCell = ({ renderValue }: { renderValue: () => unknown }) =>
+  (renderValue() as { toString?: () => string } | null)?.toString?.() ?? null
+
 /**
  * The column defaults a data table needs, for a table built on TanStack's `useTable` that filters its own rows:
  * `defaultColumn: dataTableDefaultColumn<Row>()`.
  */
 const dataTableDefaultColumn = <TData extends RowData>() => ({
   filterFn: filterFn_dataTable<TData>(),
+  cell: plainCell,
 })
 
 /**
@@ -475,6 +482,14 @@ const alignsRight = (column: { columnDef: { meta?: unknown } }) =>
   (column.columnDef.meta as { align?: string } | undefined)?.align === "right"
 
 /**
+ * A column's own classes for its cells: `meta: { cellClassName: "*:max-w-120" }` on its definition, such as a wider
+ * cap for its text (`*:max-w-none` shows the whole value).
+ */
+const cellClassOf = (column: { columnDef: { meta?: unknown } }) =>
+  (column.columnDef.meta as { cellClassName?: string } | undefined)
+    ?.cellClassName
+
+/**
  * A column heading that sorts: a ghost button with the heading's text and an arrow. It sets the table's one sort, the
  * same one Sort sets, so the Sort button names the column as soon as the heading is pressed. The first press sorts in
  * the field's own direction (`starts`), and the next press flips it. "Default order" stays in Sort's panel.
@@ -633,9 +648,16 @@ function DataTableContent<TData extends RowData>({
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(alignsRight(cell.column) && "text-right")}
+                    className={cn(
+                      alignsRight(cell.column) && "text-right",
+                      cellClassOf(cell.column)
+                    )}
                   >
-                    <table.FlexRender cell={cell} />
+                    {cell.column.columnDef.cell === plainCell ? (
+                      plainCell(cell.getContext())
+                    ) : (
+                      <table.FlexRender cell={cell} />
+                    )}
                   </TableCell>
                 ))}
               </TableRow>

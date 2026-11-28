@@ -30,7 +30,7 @@ import { FormSheet, SheetForm } from "./sheet-form"
 import { useSheet } from "./use-sheet"
 import { useSheetForm, type FormSchema } from "./use-sheet-form"
 
-/** One titled part of a long form, with a line across the sheet above it. The first part has no line. */
+/** One titled part of a long form, with a line above it, as wide as its fields. The first part has no line. */
 function FormSection({
   title,
   description,
@@ -41,7 +41,7 @@ function FormSection({
   children: React.ReactNode
 }) {
   return (
-    <div className="-mx-4 border-t px-4 pt-5 first:border-t-0 first:pt-0">
+    <div className="border-t pt-5 first:border-t-0 first:pt-0">
       <FieldSet>
         <FieldLegend variant="legend" className="mb-4 font-semibold">
           {title}

@@ -4,7 +4,7 @@ An empty state tells people that a list, a card, or a page has nothing in it, an
 
 ## Principles
 
-- An empty state sits in the place of the content it replaces. A page's own empty state fills the page.
+- An empty state sits in the place of the content it replaces. A list's empty state sits in its card and hugs its content.
 - An empty state has an icon of what is missing and a title that says what is empty. It may have a line of text and a button.
 - The button fills the empty place or gets people out of it, such as Add Task, Clear Filters, or Try Again.
 - In an empty list, the controls that the app puts in the toolbar's slot, such as a Board / Table switch, do not show.
@@ -95,7 +95,7 @@ Show a missing value as a muted em dash with no spaces around it, and an optiona
 
 ## Composition
 
-- Build an empty card, list, or page from the [`Empty`](../components/empty.md) parts. They are `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, and `EmptyContent`. A page's own empty state is `Empty` with `surface flex-1`, and an empty state inside a card needs no class.
+- Build an empty card, list, or page from the [`Empty`](../components/empty.md) parts. They are `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, and `EmptyContent`. An empty list's empty state sits in its own `Card` and hugs its content. A dead end is `Empty` alone on the page. Neither takes a class.
 - An empty list renders the empty state in place of both [`ListToolbar`](../patterns/list-toolbar.md) and the table, with the list's adding buttons in `EmptyContent` with `className="flex-row flex-wrap justify-center"`.
 - [`DataTable`](../components/data-table.md) does this itself. With no rows at all it shows the empty state alone, titled "No [Items]" from its `noun`, and its `empty` prop adds the line and the buttons that add records.
 - A table built from the `DataTable` parts leaves out the toolbar and the footer when `isDataTableEmpty(table)` is true.

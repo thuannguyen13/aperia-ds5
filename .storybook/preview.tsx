@@ -169,12 +169,7 @@ const preview: Preview = {
               "Reordering",
             ],
             "Editing",
-            [
-              "Buttons and Actions",
-              "Forms in Sheets",
-              "Confirmations and Delete",
-              "Files and Images",
-            ],
+            ["Forms in Sheets", "Confirmations and Delete", "Files and Images"],
           ],
           "Examples",
           ["Overview", "Apps", ["Titan and Sales Portal"]],

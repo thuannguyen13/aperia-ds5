@@ -95,7 +95,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "button",
           name: "Button",
-          pattern: "patterns/buttons-and-actions.md",
         },
         {
           dir: "button-group",
@@ -487,7 +486,6 @@ export const PATTERNS: Section<SkillPage> = {
     {
       title: "Editing",
       pages: [
-        { file: "patterns/buttons-and-actions.md" },
         { file: "patterns/forms-in-sheets.md" },
         { file: "patterns/confirmations-and-delete.md" },
         { file: "patterns/files-and-images.md" },

@@ -39,6 +39,5 @@ skills-lock.json
 # sensitive resources
 /resources/
 
-# agent working files, and temporary review stories (zz-*) that are never committed
+# agent working files
 /.team/
-**/zz-*.stories.tsx

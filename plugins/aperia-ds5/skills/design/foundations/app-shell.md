@@ -30,7 +30,7 @@ Each kind of thing on a screen has one place.
 | Notifications | The sidebar or the end of the top bar, as the app decides | [Notifications](../patterns/notifications.md) |
 | The account and the theme | The foot of the sidebar, or the end of the top bar in a shell without a sidebar | [Sidebar](../components/sidebar.md) |
 | The page's title and facts | The page header, the first section of the page column | [Page Header](../patterns/page-header.md) |
-| The page's actions | The end of the page header's title line | [Buttons and Actions](../patterns/buttons-and-actions.md) |
+| The page's actions | The end of the page header's title line | [Button](../components/button.md) |
 | A record's actions | The end of the record's page header | [Page Header](../patterns/page-header.md) |
 | A small record's actions, such as an option's or a note's | Its sheet's footer | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | A list's search, filters, sort, and actions | The list toolbar | [List Toolbar](../patterns/list-toolbar.md) |

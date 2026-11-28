@@ -33,6 +33,7 @@ sections below it come in one order, and a page has a section only when it has s
 |---|---|
 | Principles | What every Aperia app shares, written as what people see on the screen |
 | The app decides | What each app chooses for itself, such as which pages its sidebar lists |
+| Options | Every variant and size of a component, shown live, with what each is for |
 | Choosing a … | Which option fits which case, such as Select or Combobox |
 | Rules | The mistakes to avoid, each with a number, a reason when people would ask why, and often a Do and a Don't |
 | Reference | Tables to look things up in, such as the words of each message |

@@ -3,8 +3,14 @@
 import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
+import { isTextOnly, menuFit, useSubMenuOnScreen } from "@/lib/menu-fit"
 import { cn } from "@/lib/utils"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
+
+// Aperia: a context menu fits its items up to `menuFit`'s maximum, and stays on screen when it opens near an edge. Each
+// item's text stays on one line and ends in "…" (Screen Sizes 2), through `endWithEllipsis`; an icon, a shortcut or any
+// other element stays whole.
 
 function ContextMenu({
   ...props
@@ -68,7 +74,7 @@ function ContextMenuContent({
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
         data-slot="context-menu-content"
-        className={cn("z-50 max-h-(--radix-context-menu-content-available-height) min-w-36 origin-(--radix-context-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+        className={cn("z-50 max-h-(--radix-context-menu-content-available-height) min-w-36 origin-(--radix-context-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", menuFit, className )}
         {...props}
       />
     </ContextMenuPrimitive.Portal>
@@ -79,6 +85,7 @@ function ContextMenuItem({
   className,
   inset,
   variant = "default",
+  children,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & {
   /** Indents the item to line up with items that have an icon or a check. */
@@ -96,7 +103,10 @@ function ContextMenuItem({
         className
       )}
       {...props}
-    />
+    >
+      {/* An item rendered `asChild` keeps its one child, which Radix's Slot needs. */}
+      {props.asChild ? children : endWithEllipsis(children)}
+    </ContextMenuPrimitive.Item>
   )
 }
 
@@ -118,7 +128,7 @@ function ContextMenuSubTrigger({
       )}
       {...props}
     >
-      {children}
+      {endWithEllipsis(children)}
       <ChevronRightIcon className="ml-auto" />
     </ContextMenuPrimitive.SubTrigger>
   )
@@ -126,13 +136,21 @@ function ContextMenuSubTrigger({
 
 function ContextMenuSubContent({
   className,
+  collisionPadding = 8,
+  onFocusOutside,
+  ref,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
+  // Aperia: fits its items as the menu does, and stays on screen with no room beside its item (`menuFit`), 8px from
+  // the edge.
+  const onScreen = useSubMenuOnScreen(ref, onFocusOutside)
   return (
     <ContextMenuPrimitive.SubContent
       data-slot="context-menu-sub-content"
-      className={cn("z-50 min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+      collisionPadding={collisionPadding}
+      className={cn("z-50 min-w-32 origin-(--radix-context-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-[0.5px] ring-border duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", menuFit, className )}
       {...props}
+      {...onScreen}
     />
   )
 }
@@ -163,7 +181,7 @@ function ContextMenuCheckboxItem({
           />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </ContextMenuPrimitive.CheckboxItem>
   )
 }
@@ -192,7 +210,7 @@ function ContextMenuRadioItem({
           />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
-      {children}
+      {endWithEllipsis(children)}
     </ContextMenuPrimitive.RadioItem>
   )
 }
@@ -200,6 +218,7 @@ function ContextMenuRadioItem({
 function ContextMenuLabel({
   className,
   inset,
+  children,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Label> & {
   inset?: boolean
@@ -210,10 +229,14 @@ function ContextMenuLabel({
       data-inset={inset}
       className={cn(
         "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        // Aperia: a label that is only text ends in "…", as the items do.
+        isTextOnly(children) && "truncate",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </ContextMenuPrimitive.Label>
   )
 }
 

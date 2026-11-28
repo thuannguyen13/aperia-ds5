@@ -195,12 +195,8 @@ function StaleSheet() {
         Add Note
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent
-          side="right"
-          aria-describedby={undefined}
-          className="data-[side=right]:sm:max-w-xl"
-        >
-          <SheetHeader className="border-b">
+        <SheetContent side="right" aria-describedby={undefined}>
+          <SheetHeader>
             <SheetTitle>Add Note</SheetTitle>
           </SheetHeader>
           <Field>
@@ -244,7 +240,7 @@ export const savingExamples = {
     <DoDont
       good={
         <>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="outline">Cancel</Button>
           <Button disabled aria-busy>
             <Spinner data-icon="inline-start" />
             Save Changes
@@ -253,7 +249,7 @@ export const savingExamples = {
       }
       bad={
         <>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="outline">Cancel</Button>
           <Button disabled>Saving…</Button>
         </>
       }
@@ -409,7 +405,7 @@ export const roleLimitExamples = {
           </Field>
           <FieldError>You do not have access to edit contacts.</FieldError>
           <div className="flex justify-end gap-2">
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
             <Button>Save Changes</Button>
           </div>
         </div>

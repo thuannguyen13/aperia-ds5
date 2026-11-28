@@ -4,7 +4,7 @@ A confirmation asks people to approve a change that cannot be undone, such as de
 
 ## When to use
 
-- Deleting or removing something, such as Delete Prospect, Remove Member, or Revoke Access, takes a destructive confirmation.
+- Deleting or taking away saved data, such as Delete Prospect, Remove Member, or Revoke Access, takes a destructive confirmation.
 - A step that changes content without deleting a record, such as Apply Template, which replaces lines already there, takes a confirmation with the default action.
 - Dropping what was typed in a form takes "Discard Changes?", which a [`FormSheet`](../components/sheet-form.md) asks itself.
 
@@ -36,12 +36,12 @@ The action repeats the question's words, so people read what will happen before 
 - **Do:** Ask "Delete Project?" and label the action "Delete Project".
 - **Don't:** Write "Are you sure?", "Confirm Delete Project", or a bare "Delete", "OK", or "Yes".
 
-### 2. Use the destructive color for removal
+### 2. Use the destructive color only when something is lost for good
 
-Delete, Remove, and Revoke take the destructive color, and a step that deletes no record, such as Apply Template, takes the default. The destructive color then always means removal.
+An action takes the destructive color when it changes saved data or throws away work, and people cannot undo it right away. Deleting a record or a file, taking away someone's access, and discarding unsaved changes take it. Clearing filters, a selection, or a sort changes only what the screen shows, so it stays plain. So does removing a tag or a filter, which people can add back as it was. An archive with Undo or an easy restore is plain, and one with neither is destructive. Red on every remove teaches people to ignore it.
 
-- **Do:** Show Delete Project in the destructive color.
-- **Don't:** Show Delete in the default color, or Apply Template in the destructive color.
+- **Do:** Show Delete Project, Remove Member, and Discard Changes in the destructive color.
+- **Don't:** Show Delete Project in the default color, or Clear All and Reset Sort in the destructive color.
 
 ### 3. Keep an item's Delete in its fixed place
 
@@ -52,7 +52,7 @@ An item's own view, its page header or its sheet's footer, holds its Delete. A r
 
 ## Composition
 
-- Build the confirmation from an [`AlertDialog`](../components/alert-dialog.md). `AlertDialogTitle` holds the question, `AlertDialogDescription` the consequence, and `AlertDialogCancel` and `AlertDialogAction` the buttons. A removal's action takes `variant="destructive"`.
+- Build the confirmation from an [`AlertDialog`](../components/alert-dialog.md). `AlertDialogTitle` holds the question, `AlertDialogDescription` the consequence, and `AlertDialogCancel` and `AlertDialogAction` the buttons. A destructive action takes `variant="destructive"`.
 - Return the delete's promise from the action's `onClick`, so the dialog shows the spinner and the error.
 - After a delete from a record's page, navigate to the list the record came from, then call `toast("Prospect deleted.")`.
 - A record page's Delete is the last of [`RecordActions`](../components/app-shell.md). `deleteBlocked` blocks it with a reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
