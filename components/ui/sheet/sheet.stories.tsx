@@ -10,6 +10,7 @@ import {
   SheetClose,
 } from "./sheet"
 import { Button } from "../button/button"
+import { Card, CardContent } from "../card/card"
 
 const meta: Meta<typeof Sheet> = {
   title: "Components/Containment/Sheet",
@@ -28,7 +29,7 @@ const meta: Meta<typeof Sheet> = {
 export default meta
 type Story = StoryObj<typeof Sheet>
 
-/** Details beside the page, with a Close button in the footer. */
+/** Details beside the page, in a Card the title names, with a Close button in the footer. */
 export const Default: Story = {
   render: () => (
     <Sheet>
@@ -40,16 +41,26 @@ export const Default: Story = {
           <SheetTitle>Northwind Payments</SheetTitle>
           <SheetDescription>Card issuing and acquiring.</SheetDescription>
         </SheetHeader>
-        <dl className="grid gap-3 px-4 py-2 text-sm">
-          <div>
-            <dt className="text-muted-foreground">Owner</dt>
-            <dd>Dana Whitfield</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">Stage</dt>
-            <dd>Proposal</dd>
-          </div>
-        </dl>
+        <Card>
+          <CardContent>
+            <dl className="text-sm">
+              {[
+                ["Owner", "Dana Whitfield"],
+                ["Stage", "Proposal"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-baseline gap-4 py-1"
+                >
+                  <dt className="wrap-anywhere text-muted-foreground">
+                    {label}
+                  </dt>
+                  <dd className="min-w-0 wrap-anywhere">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
         <SheetFooter>
           <SheetClose asChild>
             <Button variant="outline">Close</Button>
@@ -72,7 +83,7 @@ export const FromLeft: Story = {
           <SheetTitle>Navigation</SheetTitle>
           <SheetDescription>Go to a page.</SheetDescription>
         </SheetHeader>
-        <nav className="px-4 py-2">
+        <nav>
           {["Dashboard", "Prospects", "Pipeline", "Settings"].map((item) => (
             <button
               key={item}
@@ -97,14 +108,18 @@ export const FromBottom: Story = {
       <SheetContent side="bottom">
         <SheetHeader>
           <SheetTitle>Export Data</SheetTitle>
-          <SheetDescription>
-            Choose a format.
-          </SheetDescription>
+          <SheetDescription>Choose a format.</SheetDescription>
         </SheetHeader>
-        <div className="flex gap-2 px-4 py-2">
-          <Button variant="outline" className="flex-1">CSV</Button>
-          <Button variant="outline" className="flex-1">Excel</Button>
-          <Button variant="outline" className="flex-1">JSON</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" className="flex-1">
+            CSV
+          </Button>
+          <Button variant="outline" className="flex-1">
+            Excel
+          </Button>
+          <Button variant="outline" className="flex-1">
+            JSON
+          </Button>
         </div>
         <SheetFooter className="p-4">
           <SheetClose asChild>

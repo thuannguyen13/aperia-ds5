@@ -47,6 +47,7 @@ import {
 import { SortControl } from "../sort-control/sort-control"
 import { Switch } from "../switch/switch"
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
+import { OwnBodyContext } from "@/components/ui/sheet/own-body"
 import { plural } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { FilterBuilder } from "./filter-builder"
@@ -295,161 +296,171 @@ export function ListToolbar({
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent
-          side="bottom"
-          className="max-h-[85dvh] gap-0 rounded-t-2xl"
-        >
-          {/* Every change applies at once, so the header holds all the sheet needs: the count, Clear All, and close. */}
-          <SheetHeader className="flex-row items-start gap-2 border-b pr-12">
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <SheetTitle>Filters</SheetTitle>
-              {counted && (
-                <SheetDescription>
-                  {noun ? plural(shown, ...noun) : shown} of {total}
-                </SheetDescription>
-              )}
-            </div>
-            {/* ReasonTooltip grows to fill a row; this box keeps Clear All at its own width. */}
-            <div className="shrink-0">
-              <ReasonTooltip
-                reason={
-                  shownRules.length === 0 ? "No filters to clear." : undefined
-                }
-              >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  // Centered on the close button beside it.
-                  className="-mt-0.5"
-                  disabled={shownRules.length === 0}
-                  onClick={() => {
-                    clearAll()
-                    setStep(null)
-                  }}
+        {/* Aperia: the steps below lay out their own scrolling body, so the sheet adds none. */}
+        <OwnBodyContext value={true}>
+          <SheetContent
+            side="bottom"
+            className="max-h-[85dvh] gap-0 rounded-t-2xl"
+          >
+            {/* Every change applies at once, so the header holds all the sheet needs: the count, Clear All, and close. */}
+            <SheetHeader className="flex-row items-start gap-2 border-b pr-12">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <SheetTitle>Filters</SheetTitle>
+                {counted && (
+                  <SheetDescription>
+                    {noun ? plural(shown, ...noun) : shown} of {total}
+                  </SheetDescription>
+                )}
+              </div>
+              {/* ReasonTooltip grows to fill a row; this box keeps Clear All at its own width. */}
+              <div className="shrink-0">
+                <ReasonTooltip
+                  reason={
+                    shownRules.length === 0 ? "No filters to clear." : undefined
+                  }
                 >
-                  Clear All
-                </Button>
-              </ReasonTooltip>
-            </div>
-          </SheetHeader>
-          <div className="flex min-h-0 flex-col overflow-y-auto p-4">
-            {step === "add" ? (
-              <FilterStep title="Add Filter" onBack={() => setStep(null)} list>
-                <RowList>
-                  {fields.map((field) => {
-                    const Icon = FILTER_ICONS[field.type]
-                    return (
-                      <StepRow
-                        key={field.id}
-                        onClick={() => {
-                          const rule = { ...newRule(field), id: ruleId() }
-                          filters?.onChange([...rows, rule])
-                          setStep(rule.id)
-                        }}
-                      >
-                        <Icon className="size-4 text-muted-foreground" />
-                        <span className="flex-1">{field.label}</span>
-                      </StepRow>
-                    )
-                  })}
-                </RowList>
-              </FilterStep>
-            ) : stepRule && fieldOf(stepRule) ? (
-              <FilterStep
-                title={fieldOf(stepRule)!.label}
-                onBack={() => setStep(null)}
-              >
-                <RuleEditor
-                  field={fieldOf(stepRule)!}
-                  rule={stepRule}
-                  onChange={(next) => changeRow(stepRule.id, next)}
-                />
-              </FilterStep>
-            ) : stepField ? (
-              <FilterStep title={stepField.label} onBack={() => setStep(null)}>
-                <SheetDropdown
-                  field={stepField}
-                  rule={ruleOn(rules, stepField.id)}
-                  onChange={(rule) => change(stepField.id, rule)}
-                  bare
-                />
-              </FilterStep>
-            ) : form === "simple" ? (
-              <RowList>
-                {fields.map((field) =>
-                  // A yes or no filter is set in place, one tap; the others open their own step.
-                  field.type === "boolean" ? (
-                    <div key={field.id} className="px-3 py-2">
-                      <SheetDropdown
-                        field={field}
-                        rule={ruleOn(rules, field.id)}
-                        onChange={(rule) => change(field.id, rule)}
-                      />
-                    </div>
-                  ) : (
-                    <StepRow key={field.id} onClick={() => setStep(field.id)}>
-                      <Summary
-                        label={field.label}
-                        value={
-                          ruleOn(rules, field.id)
-                            ? describeValues(field, ruleOn(rules, field.id)!)
-                            : (field.all ?? "Any")
-                        }
-                      />
-                      <ChevronRightIcon className="size-4 text-muted-foreground" />
-                    </StepRow>
-                  )
-                )}
-              </RowList>
-            ) : (
-              <>
-                {shownRows.length === 0 && (
-                  <p className="py-3 text-sm text-muted-foreground">
-                    No filters applied.
-                  </p>
-                )}
-                {shownRows.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    // Centered on the close button beside it.
+                    className="-mt-0.5"
+                    disabled={shownRules.length === 0}
+                    onClick={() => {
+                      clearAll()
+                      setStep(null)
+                    }}
+                  >
+                    Clear All
+                  </Button>
+                </ReasonTooltip>
+              </div>
+            </SheetHeader>
+            <div className="flex min-h-0 flex-col overflow-y-auto p-4">
+              {step === "add" ? (
+                <FilterStep
+                  title="Add Filter"
+                  onBack={() => setStep(null)}
+                  list
+                >
                   <RowList>
-                    {shownRows.map((rule) => {
-                      const field = fieldOf(rule)!
-                      const values = describeRule(field, rule)
+                    {fields.map((field) => {
+                      const Icon = FILTER_ICONS[field.type]
                       return (
-                        // The row opens the filter; its own × removes it, as on a desktop filter row.
-                        <div
-                          key={rule.id}
-                          // The row's hover and focus cover its × too, so the line reads as one row.
-                          className="flex items-center pr-2 hover:bg-muted/50 has-[>button:first-child:focus-visible]:bg-muted/50 has-[>button:first-child:focus-visible]:outline-2 has-[>button:first-child:focus-visible]:-outline-offset-2 has-[>button:first-child:focus-visible]:outline-ring"
+                        <StepRow
+                          key={field.id}
+                          onClick={() => {
+                            const rule = { ...newRule(field), id: ruleId() }
+                            filters?.onChange([...rows, rule])
+                            setStep(rule.id)
+                          }}
                         >
-                          <StepRow
-                            className="min-w-0 flex-1 hover:bg-transparent focus-visible:bg-transparent focus-visible:outline-none"
-                            onClick={() => setStep(rule.id!)}
-                          >
-                            <Summary label={field.label} value={values} />
-                          </StepRow>
-                          <IconButton
-                            label="Remove Filter"
-                            aria-label={`Remove ${field.label} filter`}
-                            onClick={() => changeRow(rule.id, null)}
-                          >
-                            <XIcon />
-                          </IconButton>
-                        </div>
+                          <Icon className="size-4 text-muted-foreground" />
+                          <span className="flex-1">{field.label}</span>
+                        </StepRow>
                       )
                     })}
                   </RowList>
-                )}
-                <Button
-                  variant="ghost"
-                  className="mt-2 -ml-2.5 self-start"
-                  onClick={() => setStep("add")}
+                </FilterStep>
+              ) : stepRule && fieldOf(stepRule) ? (
+                <FilterStep
+                  title={fieldOf(stepRule)!.label}
+                  onBack={() => setStep(null)}
                 >
-                  <PlusIcon data-icon="inline-start" />
-                  Add Filter
-                </Button>
-              </>
-            )}
-          </div>
-        </SheetContent>
+                  <RuleEditor
+                    field={fieldOf(stepRule)!}
+                    rule={stepRule}
+                    onChange={(next) => changeRow(stepRule.id, next)}
+                  />
+                </FilterStep>
+              ) : stepField ? (
+                <FilterStep
+                  title={stepField.label}
+                  onBack={() => setStep(null)}
+                >
+                  <SheetDropdown
+                    field={stepField}
+                    rule={ruleOn(rules, stepField.id)}
+                    onChange={(rule) => change(stepField.id, rule)}
+                    bare
+                  />
+                </FilterStep>
+              ) : form === "simple" ? (
+                <RowList>
+                  {fields.map((field) =>
+                    // A yes or no filter is set in place, one tap; the others open their own step.
+                    field.type === "boolean" ? (
+                      <div key={field.id} className="px-3 py-2">
+                        <SheetDropdown
+                          field={field}
+                          rule={ruleOn(rules, field.id)}
+                          onChange={(rule) => change(field.id, rule)}
+                        />
+                      </div>
+                    ) : (
+                      <StepRow key={field.id} onClick={() => setStep(field.id)}>
+                        <Summary
+                          label={field.label}
+                          value={
+                            ruleOn(rules, field.id)
+                              ? describeValues(field, ruleOn(rules, field.id)!)
+                              : (field.all ?? "Any")
+                          }
+                        />
+                        <ChevronRightIcon className="size-4 text-muted-foreground" />
+                      </StepRow>
+                    )
+                  )}
+                </RowList>
+              ) : (
+                <>
+                  {shownRows.length === 0 && (
+                    <p className="py-3 text-sm text-muted-foreground">
+                      No filters applied.
+                    </p>
+                  )}
+                  {shownRows.length > 0 && (
+                    <RowList>
+                      {shownRows.map((rule) => {
+                        const field = fieldOf(rule)!
+                        const values = describeRule(field, rule)
+                        return (
+                          // The row opens the filter; its own × removes it, as on a desktop filter row.
+                          <div
+                            key={rule.id}
+                            // The row's hover and focus cover its × too, so the line reads as one row.
+                            className="flex items-center pr-2 hover:bg-muted/50 has-[>button:first-child:focus-visible]:bg-muted/50 has-[>button:first-child:focus-visible]:outline-2 has-[>button:first-child:focus-visible]:-outline-offset-2 has-[>button:first-child:focus-visible]:outline-ring"
+                          >
+                            <StepRow
+                              className="min-w-0 flex-1 hover:bg-transparent focus-visible:bg-transparent focus-visible:outline-none"
+                              onClick={() => setStep(rule.id!)}
+                            >
+                              <Summary label={field.label} value={values} />
+                            </StepRow>
+                            <IconButton
+                              label="Remove Filter"
+                              aria-label={`Remove ${field.label} filter`}
+                              onClick={() => changeRow(rule.id, null)}
+                            >
+                              <XIcon />
+                            </IconButton>
+                          </div>
+                        )
+                      })}
+                    </RowList>
+                  )}
+                  <Button
+                    variant="ghost"
+                    className="mt-2 -ml-2.5 self-start"
+                    onClick={() => setStep("add")}
+                  >
+                    <PlusIcon data-icon="inline-start" />
+                    Add Filter
+                  </Button>
+                </>
+              )}
+            </div>
+          </SheetContent>
+        </OwnBodyContext>
       </Sheet>
     </>
   )

@@ -91,10 +91,11 @@ function Field({
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
+    // Aperia: min-w-0, so a long value in the content wraps instead of widening the field.
     <div
       data-slot="field-content"
       className={cn(
-        "group/field-content flex flex-1 flex-col gap-0.5 leading-snug",
+        "group/field-content flex min-w-0 flex-1 flex-col gap-0.5 leading-snug",
         className
       )}
       {...props}
@@ -107,10 +108,11 @@ function FieldLabel({
   ...props
 }: React.ComponentProps<typeof Label>) {
   return (
+    // Aperia: wrap-anywhere and max-w-full, so a long label wraps inside the field.
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-control has-[>[data-slot=field]]:shadow-sm has-[>[data-slot=field]]:ring-[0.5px] has-[>[data-slot=field]]:ring-input has-data-checked:bg-[color-mix(in_oklab,var(--primary)_5%,var(--control))] has-data-checked:ring-[color-mix(in_oklab,var(--primary)_30%,var(--input))] *:data-[slot=field]:p-2.5 dark:has-data-checked:bg-[color-mix(in_oklab,var(--primary)_10%,var(--control))] dark:has-data-checked:ring-[color-mix(in_oklab,var(--primary)_20%,var(--input))]",
+        "group/field-label peer/field-label flex w-fit max-w-full gap-2 leading-snug wrap-anywhere group-data-[disabled=true]/field:opacity-50 has-data-checked:bg-[color-mix(in_oklab,var(--primary)_5%,var(--control))] has-data-checked:ring-[color-mix(in_oklab,var(--primary)_30%,var(--input))] has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-control has-[>[data-slot=field]]:shadow-sm has-[>[data-slot=field]]:ring-[0.5px] has-[>[data-slot=field]]:ring-input *:data-[slot=field]:p-2.5 dark:has-data-checked:bg-[color-mix(in_oklab,var(--primary)_10%,var(--control))] dark:has-data-checked:ring-[color-mix(in_oklab,var(--primary)_20%,var(--input))]",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
@@ -121,10 +123,11 @@ function FieldLabel({
 
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
+    // Aperia: wrap-anywhere and max-w-full, so a long title wraps inside the field.
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50",
+        "flex w-fit max-w-full items-center gap-2 text-sm font-medium wrap-anywhere group-data-[disabled=true]/field:opacity-50",
         className
       )}
       {...props}
@@ -134,10 +137,11 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
+    // Aperia: wrap-anywhere, so a long value with no spaces (a URL, an email, an ID) wraps inside its container instead of running past it.
     <p
       data-slot="field-description"
       className={cn(
-        "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
+        "text-left text-sm leading-normal font-normal wrap-anywhere text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-link",
         className
@@ -218,10 +222,14 @@ function FieldError({
   }
 
   return (
+    // Aperia: wrap-anywhere, so a long value in an error wraps inside the field.
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-sm font-normal text-destructive", className)}
+      className={cn(
+        "text-sm font-normal wrap-anywhere text-destructive",
+        className
+      )}
       {...props}
     >
       {content}

@@ -72,15 +72,15 @@ A blank does not look like a picture that failed to load.
       </AvatarGroup>
     </button>
   </HoverCardTrigger>
-  <HoverCardContent align="start" className="w-auto min-w-56 p-1">
+  <HoverCardContent align="start" className="w-auto max-w-[min(22rem,var(--radix-hover-card-content-available-width))] min-w-56 p-1">
     <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">Sales Reps</p>
     <ItemGroup role="list" className="gap-0 has-data-[size=xs]:gap-0">
       {people.map((person) => (
         <Item key={person.id} role="listitem" size="xs" className="gap-2.5 border-0 px-2 py-1.5">
           <ItemMedia><RecordAvatar record={person} size="sm" /></ItemMedia>
           <ItemContent className="min-w-0 gap-0">
-            <ItemTitle className="truncate">{person.name}</ItemTitle>
-            <span className="text-xs text-muted-foreground">{[person.role, person.detail].filter(Boolean).join(" · ")}</span>
+            <ItemTitle>{person.name}</ItemTitle>
+            <span className="block truncate text-xs text-muted-foreground">{[person.role, person.detail].filter(Boolean).join(" · ")}</span>
           </ItemContent>
         </Item>
       ))}

@@ -23,6 +23,7 @@ import {
   SheetTitle,
 } from "../sheet/sheet"
 import { Spinner } from "../spinner/spinner"
+import { OwnBodyContext } from "../sheet/own-body"
 import { useReturnFocus } from "../return-focus/return-focus"
 import type { SheetFormStatus } from "./use-sheet-form"
 import { cn } from "@/lib/utils"
@@ -80,21 +81,26 @@ export function FormSheet({
   return (
     <GuardContext value={guard}>
       <Sheet open={open} onOpenChange={change}>
-        <SheetContent
-          side="right"
-          // Without a description nothing describes it, rather than Radix warning that nothing does.
-          {...(description === undefined && { "aria-describedby": undefined })}
-          className={cn("data-[side=right]:sm:max-w-xl", className)}
-          onCloseAutoFocus={onCloseAutoFocus}
-        >
-          <SheetHeader className="border-b">
-            <SheetTitle>{title}</SheetTitle>
-            {description !== undefined && (
-              <SheetDescription>{description}</SheetDescription>
-            )}
-          </SheetHeader>
-          {children}
-        </SheetContent>
+        {/* Aperia: the `SheetForm` inside lays out its own scrolling body and footer, so the sheet adds none. */}
+        <OwnBodyContext value={true}>
+          <SheetContent
+            side="right"
+            // Without a description nothing describes it, rather than Radix warning that nothing does.
+            {...(description === undefined && {
+              "aria-describedby": undefined,
+            })}
+            className={cn("data-[side=right]:sm:max-w-xl", className)}
+            onCloseAutoFocus={onCloseAutoFocus}
+          >
+            <SheetHeader className="border-b">
+              <SheetTitle>{title}</SheetTitle>
+              {description !== undefined && (
+                <SheetDescription>{description}</SheetDescription>
+              )}
+            </SheetHeader>
+            {children}
+          </SheetContent>
+        </OwnBodyContext>
       </Sheet>
       <AlertDialog open={asking} onOpenChange={setAsking}>
         <AlertDialogContent>

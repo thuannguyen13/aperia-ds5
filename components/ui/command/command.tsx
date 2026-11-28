@@ -52,10 +52,11 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      {/* 576px wide from sm; on a phone it fills the screen and its list takes the height left. */}
+      {/* 576px wide from sm; on a phone it fills the screen and its list takes the height left. The list's own height
+          limit keeps it on the screen, so it drops the dialog's. */}
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0 max-sm:inset-0 max-sm:flex max-sm:h-dvh max-sm:max-w-none max-sm:translate-x-0 max-sm:flex-col max-sm:rounded-none! max-sm:ring-0 max-sm:**:data-[slot=command-list]:max-h-none max-sm:**:data-[slot=command-list]:min-h-0 max-sm:**:data-[slot=command-list]:flex-1 sm:max-w-xl",
+          "top-1/3 max-h-none translate-y-0 overflow-hidden rounded-xl! p-0 max-sm:inset-0 max-sm:flex max-sm:h-dvh max-sm:max-w-none max-sm:translate-x-0 max-sm:flex-col max-sm:rounded-none! max-sm:ring-0 max-sm:**:data-[slot=command-list]:max-h-none max-sm:**:data-[slot=command-list]:min-h-0 max-sm:**:data-[slot=command-list]:flex-1 sm:max-w-xl",
           className
         )}
         showCloseButton={showCloseButton}

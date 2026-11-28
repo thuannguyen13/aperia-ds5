@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
@@ -121,10 +122,11 @@ function ItemMedia({
 
 function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
+    // Aperia: min-w-0, so a long value inside wraps in the item instead of pushing the item's other parts onto a new line.
     <div
       data-slot="item-content"
       className={cn(
-        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
+        "flex min-w-0 flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
         className
       )}
       {...props}
@@ -132,25 +134,33 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
+function ItemTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
+    // Aperia: one line that ends in "…" when it is too long (a name, a title, an ID), as an item is a summary in a list. It stays shadcn's flex so an icon or a Badge inside keeps its gap; `endWithEllipsis` puts the text in a span that shows the "…".
     <div
       data-slot="item-title"
       className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
+        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
         className
       )}
       {...props}
-    />
+    >
+      {endWithEllipsis(children)}
+    </div>
   )
 }
 
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
+    // Aperia: one line that ends in "…" in place of shadcn's two (`line-clamp-2`), which cut an email mid-word. Pass `line-clamp-3` (or the Show More recipe, Screen Sizes 2) for a message.
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-link",
+        "truncate text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-link",
         className
       )}
       {...props}

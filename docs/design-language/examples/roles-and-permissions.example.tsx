@@ -425,29 +425,27 @@ export function NotificationSettingsExample() {
           <SheetHeader className="border-b">
             <SheetTitle>Notification Settings</SheetTitle>
           </SheetHeader>
-          <div className="flex flex-col gap-4 overflow-y-auto p-4">
-            {refusal && (
-              <Alert variant="destructive">
-                <AlertDescription>{refusal}</AlertDescription>
-              </Alert>
-            )}
-            <Card>
-              <NotificationTable
-                value={value}
-                onChange={(key, on, event) => {
-                  setRefusal(null)
-                  // The server refuses this one: the switch stays as it was and the reason shows above the table.
-                  if (event.id === "task-due" && key.endsWith("Email") && on) {
-                    setRefusal(
-                      "Email for Task due today is off for your team. Ask an admin to turn it on."
-                    )
-                    return
-                  }
-                  setValue((was) => ({ ...was, [key]: on }))
-                }}
-              />
-            </Card>
-          </div>
+          {refusal && (
+            <Alert variant="destructive">
+              <AlertDescription>{refusal}</AlertDescription>
+            </Alert>
+          )}
+          <Card>
+            <NotificationTable
+              value={value}
+              onChange={(key, on, event) => {
+                setRefusal(null)
+                // The server refuses this one: the switch stays as it was and the reason shows above the table.
+                if (event.id === "task-due" && key.endsWith("Email") && on) {
+                  setRefusal(
+                    "Email for Task due today is off for your team. Ask an admin to turn it on."
+                  )
+                  return
+                }
+                setValue((was) => ({ ...was, [key]: on }))
+              }}
+            />
+          </Card>
         </SheetContent>
       </Sheet>
     </Screen>

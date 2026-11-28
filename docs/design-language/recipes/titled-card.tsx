@@ -49,11 +49,11 @@ export function TitledCard({
   const contentId = useId()
   return (
     <Card id={id} className={cn("gap-0 py-0", className)}>
-      {/* A wrapping row rather than the design system's grid: where the title and the action do not fit side by side,
-          on a phone, the action drops under the title instead of squeezing it or running past the card's edge. */}
+      {/* A flex row rather than the design system's grid, so the description can take a line of its own. The title takes
+          what is left beside the figure and the action and ends in "…" when it does not fit. */}
       <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
         {/* The figure sits beside the title. */}
-        <div className="flex min-h-8 flex-wrap content-center items-baseline gap-x-3">
+        <div className="flex min-h-8 min-w-0 flex-1 content-center items-baseline gap-x-3">
           <CardTitle role="heading" aria-level={2}>
             {collapsible ? (
               <button
@@ -61,13 +61,13 @@ export function TitledCard({
                 aria-expanded={open}
                 aria-controls={contentId}
                 onClick={() => setOpen((was) => !was)}
-                className="flex items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex max-w-full items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                {title}
+                <span className="min-w-0 truncate">{title}</span>
                 <ChevronDownIcon
                   aria-hidden
                   className={cn(
-                    "size-4 text-muted-foreground transition-transform",
+                    "size-4 shrink-0 text-muted-foreground transition-transform",
                     !open && "-rotate-90"
                   )}
                 />
@@ -77,7 +77,7 @@ export function TitledCard({
             )}
           </CardTitle>
           {figure !== undefined && (
-            <p className="text-sm text-muted-foreground tabular-nums">
+            <p className="shrink-0 text-sm text-muted-foreground tabular-nums">
               {figure}
             </p>
           )}
@@ -90,7 +90,7 @@ export function TitledCard({
         {/* Centered on the row: a 32px button fills it, and a shorter legend would otherwise sit above the title's line.
             ml-auto keeps it on the right when it drops under the title. */}
         {action !== undefined && (
-          <CardAction className="ml-auto flex items-center gap-2 self-center">
+          <CardAction className="ml-auto flex shrink-0 items-center gap-2 self-center">
             {action}
           </CardAction>
         )}

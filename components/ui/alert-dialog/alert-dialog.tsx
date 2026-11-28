@@ -11,6 +11,8 @@ import {
   openedFrom,
   returnFocus,
 } from "@/components/ui/return-focus/return-focus"
+// Aperia: the header and footer stay in view and what sits between them scrolls.
+import { contentParts } from "@/components/ui/dialog/content-parts"
 
 // Aperia: while an action's Promise runs, and the line shown when it rejects, shared by the dialog's parts.
 type Working = {
@@ -155,6 +157,7 @@ function AlertDialogContent({
   size = "default",
   onOpenAutoFocus,
   onCloseAutoFocus,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   /** "sm" for a short question whose two buttons share the width. */
@@ -162,6 +165,8 @@ function AlertDialogContent({
 }) {
   // Aperia: closing gives focus back to what opened it, even a row's icon, a menu item, or a field in a sheet.
   const opener = React.useRef<HTMLElement | null>(null)
+  // Aperia: never taller than the screen, with 24px above and below, and takes no class from the app for it. The header
+  // and footer stay in view, and what sits between them scrolls (content-parts.tsx).
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -169,7 +174,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
           className
         )}
         onOpenAutoFocus={(event) => {
@@ -182,7 +187,13 @@ function AlertDialogContent({
             event.preventDefault()
         }}
         {...props}
-      />
+      >
+        {contentParts(children, {
+          header: [AlertDialogHeader, "alert-dialog-header"],
+          footer: [AlertDialogFooter, "alert-dialog-footer"],
+          body: "alert-dialog-body",
+        })}
+      </AlertDialogPrimitive.Content>
     </AlertDialogPortal>
   )
 }
@@ -244,6 +255,8 @@ function AlertDialogMedia({
   )
 }
 
+// Aperia: a confirmation is never cut. Its title and description wrap a long value with no spaces, such as an email or an
+// ID, inside the dialog.
 function AlertDialogTitle({
   className,
   ...props
@@ -252,7 +265,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "text-base font-medium wrap-anywhere sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -268,7 +281,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-balance wrap-anywhere text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}

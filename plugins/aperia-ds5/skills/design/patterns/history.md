@@ -8,7 +8,7 @@ History shows what happened to a record, such as a stage change, a new note, or 
 - Each item has an icon for its kind, a sentence that says what happened, and under it when and by whom. An item the app made, such as an import, has no person.
 - Under each item, the time shows as a relative time such as "3d ago". See [Copy](../foundations/copy.md) for how times are written.
 - A card with no items keeps its place and holds an empty state, such as "No Activity".
-- View All is an outline button at the end of the card's header. It opens every item in a sheet, and it shows only when the history has more items than the card shows.
+- View All is an outline button at the end of the card's header. It opens every item in a sheet, in the same card the page shows, and it shows only when the history has more items than the card shows.
 - A record's notes use the same card, titled Notes. Each item opens with the note's box, then says when and by whom. See [Cards and Tiles](cards-and-tiles.md) 1 for where Add sits.
 
 ## The app decides
@@ -20,7 +20,7 @@ History shows what happened to a record, such as a stage change, a new note, or 
 
 ### 1. Show the latest items, with View All
 
-Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest first, and draw the sheet's items the same way as the card's.
+Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest first, and draw the sheet's items the same way as the card's. The sheet keeps the card. See [Card](../components/card.md).
 
 - **Don't:** Let a long history scroll inside its card, or run the page on for screens.
 
@@ -39,7 +39,7 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
     </div>
     <div className={cn("flex min-w-0 flex-1 flex-col items-start", !last && "pb-3")}>
       <span className="sr-only">Stage change: </span>
-      <p className="text-sm leading-5 text-muted-foreground">Moved to Proposal</p>
+      <ShowMore className="text-sm leading-5 text-muted-foreground">Moved to Proposal</ShowMore>
       <div className="flex max-w-full min-w-0 items-center gap-1.5 leading-5 text-muted-foreground">
         <span className="shrink-0 first-letter:uppercase"><RelativeTime value={item.at} /></span>
         <span aria-hidden>·</span>
@@ -53,6 +53,7 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
 - The kind of item is the icon's `title` on hover and an `sr-only` text that a screen reader reads first.
 - A badge, such as a check on a finished task, sits over the icon's corner, out of the flow.
 - In an item that opens with a box, as in notes, add `mt-2` to the icon and `-mb-1.5` to the line. The icon then centers on the box's first line.
+- What happened and a note's text are each the `ShowMore` recipe from [Screen Sizes](../foundations/screen-sizes.md), so a long one shows three lines and Show More.
 - Build the history card as the titled card of [`Card`](../components/card.md), with a [`Sheet`](../components/sheet.md) for View All. The card's header is titled Activity, with View All as its action. Any long list's View All sheet is built the same way.
 
 ```tsx
@@ -69,7 +70,7 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
   <Sheet open={open} onOpenChange={setOpen}>
     <SheetContent aria-describedby={undefined} side="right" className="data-[side=right]:sm:max-w-xl">
       <SheetHeader className="border-b"><SheetTitle>Activity</SheetTitle></SheetHeader>
-      <div className="min-h-0 flex-1 overflow-y-auto p-4"><ActivityTimeline items={items} /></div>
+      <Card><CardContent><ActivityTimeline items={items} /></CardContent></Card>
     </SheetContent>
   </Sheet>
 </Card>

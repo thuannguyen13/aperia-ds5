@@ -7,7 +7,7 @@ import tseslint from "typescript-eslint"
 export default defineConfig([
   ...tseslint.configs.recommended,
   {
-    ignores: ["dist/**", "node_modules/**", "storybook-static/**"],
+    ignores: ["dist/**", "node_modules/**", "storybook-static/**", ".team/**"],
   },
   ...storybook.configs["flat/recommended"],
 ])

@@ -151,8 +151,12 @@ export function PeopleStack({
         </button>
       </HoverCardTrigger>
       {/* A menu's rhythm: 4px inside the card and 6px above and below each line, so the title and every row sit evenly
-          apart. The item group's own gap between rows is taken out here. */}
-      <HoverCardContent align="start" className="w-auto min-w-56 p-1">
+          apart. The item group's own gap between rows is taken out here. The card is as wide as its widest line up to 22rem or
+          the room left, and a longer name or role ends in "…". */}
+      <HoverCardContent
+        align="start"
+        className="w-auto max-w-[min(22rem,var(--radix-hover-card-content-available-width))] min-w-56 p-1"
+      >
         <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
           {title}
         </p>
@@ -171,9 +175,9 @@ export function PeopleStack({
                   <StackAvatar person={person} size="sm" />
                 </ItemMedia>
                 <ItemContent className="min-w-0 gap-0">
-                  <ItemTitle className="truncate">{person.name}</ItemTitle>
+                  <ItemTitle>{person.name}</ItemTitle>
                   {(person.role || person.detail) && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="block truncate text-xs text-muted-foreground">
                       {[person.role, person.detail].filter(Boolean).join(" · ")}
                     </span>
                   )}

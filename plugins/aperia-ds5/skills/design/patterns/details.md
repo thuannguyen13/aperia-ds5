@@ -16,7 +16,7 @@ Details show the facts that describe one record, such as its owner, stage, phone
 - A detail row is a label and its value side by side.
 - A fact is a small label over its value. Facts sit in a row in a page header, or in a short row inside a card.
 - A phone number, email, or website in details is a link. It calls, writes, or opens the website in a new tab.
-- On a phone, each label stays beside its value, and a long value wraps in its own column.
+- On a phone, each label stays beside its value, and a long value wraps in its own column. A website, an email, or an ID with no spaces breaks inside the column, so the value shows in full and never runs past the card. A long label ends in "…". See [Screen Sizes](../foundations/screen-sizes.md) 2.
 
 ## The app decides
 
@@ -56,8 +56,8 @@ A table shows the facts of many records, one record to a row. See [Tables](table
   <h3 className="text-sm font-semibold">Details</h3>
   <dl className="text-sm">
     <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-baseline gap-4 py-1">
-      <dt className="text-muted-foreground">Owner</dt>
-      <dd className="min-w-0">Maria Chen</dd>
+      <dt className="truncate text-muted-foreground">Owner</dt>
+      <dd className="min-w-0 wrap-anywhere">Maria Chen</dd>
     </div>
   </dl>
 </section>

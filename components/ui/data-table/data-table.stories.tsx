@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Download, MoreHorizontal, Plus } from "lucide-react"
+import { Download, MoreHorizontal, Plus, Upload } from "lucide-react"
+import { userEvent, within } from "storybook/test"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { Checkbox } from "../checkbox/checkbox"
@@ -16,6 +17,7 @@ import {
   DataTableContent,
   DataTablePagination,
   DataTableToolbar,
+  isDataTableEmpty,
   useDataTable,
   type ColumnDef,
   type DataTableFeatures,
@@ -233,24 +235,28 @@ const NOUN = ["merchant", "merchants"] as const
 function BuildYourOwnExample() {
   const table = useDataTable({ columns, data: merchants })
   const selected = table.getFilteredSelectedRowModel().rows.length
+  // With no rows at all, the empty state stands alone: no toolbar and no footer.
+  const empty = isDataTableEmpty(table)
 
   return (
     <div className="w-full">
-      <DataTableToolbar
-        table={table}
-        search={{ placeholder: "Search merchants" }}
-        filters={{ fields: filterFields }}
-        sort={sortFields}
-        noun={NOUN}
-        actions={
-          <Button variant="outline" disabled={!selected}>
-            <Download data-icon="inline-start" />
-            Export {selected || ""}
-          </Button>
-        }
-      />
-      <DataTableContent table={table} />
-      <DataTablePagination table={table} noun={NOUN} />
+      {!empty && (
+        <DataTableToolbar
+          table={table}
+          search={{ placeholder: "Search merchants" }}
+          filters={{ fields: filterFields }}
+          sort={sortFields}
+          noun={NOUN}
+          actions={
+            <Button variant="outline" disabled={!selected}>
+              <Download data-icon="inline-start" />
+              Export {selected || ""}
+            </Button>
+          }
+        />
+      )}
+      <DataTableContent table={table} noun={NOUN} />
+      {!empty && <DataTablePagination table={table} noun={NOUN} />}
     </div>
   )
 }
@@ -313,6 +319,11 @@ const meta: Meta<typeof DataTable<Merchant>> = {
       table: { type: { summary: "readonly SortOption[]" } },
     },
     actions: { control: false },
+    empty: {
+      control: false,
+      description:
+        'What the list shows with no rows at all: `title`, `description`, `icon` and `actions`, each optional. The title is "No [Items]" from `noun` when left out.',
+    },
     columnsMenu: { control: "boolean" },
     headingSort: { control: "boolean" },
     filterColumn: { table: { disable: true } },
@@ -431,9 +442,45 @@ export const WithColumnsMenu: Story = {
   render: () => <DataTable {...base} columnsMenu />,
 }
 
-/** A list with no rows. */
+/** A list with no rows at all shows its empty state alone, with no toolbar or headings. The title comes from `noun`. */
 export const Empty: Story = {
   render: () => <DataTable {...base} data={[]} />,
+}
+
+/** `empty` sets the title, the line under it, and the buttons that add records, side by side. */
+export const EmptyWithActions: Story = {
+  render: () => (
+    <DataTable
+      {...base}
+      data={[]}
+      empty={{
+        description: "Merchants you add or import show up here.",
+        actions: (
+          <>
+            <Button variant="outline">
+              <Upload data-icon="inline-start" />
+              Import
+            </Button>
+            <Button>
+              <Plus data-icon="inline-start" />
+              Add Merchant
+            </Button>
+          </>
+        ),
+      }}
+    />
+  ),
+}
+
+/** A search or filters that match nothing keep the toolbar, so people can change them, and show No Results with Clear Filters. */
+export const NoResults: Story = {
+  render: () => <DataTable {...base} />,
+  play: async ({ canvasElement }) => {
+    const search = within(canvasElement).getByRole("textbox", {
+      name: "Search merchants",
+    })
+    await userEvent.type(search, "zzzzzz")
+  },
 }
 
 /** Built from the parts with `useDataTable`: a toolbar with an Export button that reads the selection, the table, and the pages. */

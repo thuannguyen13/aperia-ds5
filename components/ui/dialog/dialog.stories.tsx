@@ -43,14 +43,14 @@ const meta: Meta<typeof Dialog> = {
 export default meta
 type Story = StoryObj<typeof Dialog>
 
-/** A review dialog: rows to check before they save, wide on a screen and filling the screen on a phone. */
+/** A review dialog: rows to check before they save, wide on a screen. Many rows scroll between the title and the buttons. */
 export const Default: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline">Review Import</Button>
       </DialogTrigger>
-      <DialogContent className="max-sm:inset-0 max-sm:h-dvh max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:rounded-none max-sm:ring-0 sm:max-w-6xl">
+      <DialogContent className="sm:max-w-6xl">
         <DialogHeader>
           <DialogTitle>Review Import</DialogTitle>
           <DialogDescription>

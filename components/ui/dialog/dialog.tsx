@@ -6,6 +6,8 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
+// Aperia: the header and footer stay in view and what sits between them scrolls.
+import { contentParts } from "@/components/ui/dialog/content-parts"
 
 function Dialog({
   ...props
@@ -64,18 +66,26 @@ function DialogContent({
   /** Whether the × at the top right shows. */
   showCloseButton?: boolean
 }) {
+  // Aperia: a dialog is never taller than the screen, with 24px above and below, and takes no class from the app for
+  // it. The header and footer stay in view, and what sits between them scrolls (content-parts.tsx). Its parts stack
+  // from the top: in a dialog made taller, the space goes below the content and the footer stays at the bottom.
+  // Aperia: with the × showing, a long title ends before it instead of running under it.
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 [&:has(>[data-slot=dialog-close])_[data-slot=dialog-title]]:pr-6",
           className
         )}
         {...props}
       >
-        {children}
+        {contentParts(children, {
+          header: [DialogHeader, "dialog-header"],
+          footer: [DialogFooter, "dialog-footer"],
+          body: "dialog-body",
+        })}
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
@@ -132,6 +142,9 @@ function DialogFooter({
   )
 }
 
+// Aperia: a title stays on one line and ends with "…", with 4px of padding (taken back by its margin) so the clip leaves
+// the tails of g and y whole. A description is never cut: it wraps a long value with no spaces, such as an email or an
+// ID, inside the dialog.
 function DialogTitle({
   className,
   ...props
@@ -140,7 +153,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "text-base leading-none font-medium",
+        "-my-1 truncate py-1 text-base leading-none font-medium",
         className
       )}
       {...props}
@@ -156,7 +169,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm wrap-anywhere text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}

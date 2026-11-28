@@ -5,6 +5,7 @@ Cards group a page's related content under titles, and tiles show the numbers pe
 ## Principles
 
 - A tile shows one number, with a label above it and an optional hint under it. A bar can go under the number to show progress.
+- A figure too wide for its tile, such as $1,234,567,890 in a narrow one, shrinks to fit, down to a floor of `text-xs`. It is never cut and never broken in the middle of a number. A tile's size follows its width, so tiles in one row can show figures of different sizes.
 - Tiles sit in a row under the page header, and the tiles in a row line up.
 - The main column holds the record's own content first, such as what is sold and its details. The work on the record follows, such as Tasks and Notes.
 - The side column holds related records and people, such as Contacts, with the history card last.
@@ -52,13 +53,24 @@ Put a record's tasks, notes, and history in cards on one scrolling page. Content
 - Build the tile in the app from plain elements with the `surface` utility. A bar under the number is a [`Progress`](../components/progress.md).
 
 ```tsx
-<div className="surface flex flex-col gap-0.5 px-4 py-3">
-  <span className="text-xs text-muted-foreground">Overdue Tasks</span>
-  <span className="text-2xl font-semibold tabular-nums">3</span>
+<div className="surface flex min-w-0 flex-col gap-0.5 px-4 py-3">
+  <span className="text-xs wrap-anywhere text-muted-foreground">Overdue Tasks</span>
+  <div className="@container">
+    {/* `text-2xl`, or the most that fits the tile's width, never under `text-xs`. 0.6 is the widest a character runs, in ems,
+        and 14 is the figure's length, "$1,234,567,890". */}
+    <span
+      className="block text-2xl font-semibold tabular-nums wrap-anywhere"
+      style={{ fontSize: "clamp(0.75rem, calc(100cqw / 8.4), 1.5rem)" }}
+    >
+      $1,234,567,890
+    </span>
+  </div>
   {/* An optional bar goes here, under the number. */}
-  <span className="mt-auto text-xs text-muted-foreground">Oldest was due 11/02/2026</span>
+  <span className="mt-auto text-xs wrap-anywhere text-muted-foreground">Oldest was due 11/02/2026</span>
 </div>
 ```
+
+- Work the figure's size out from the string's length times 0.6, as above, so the figure is the right size on the first paint. A short figure such as 3 stays `text-2xl` and needs no style.
 
 - The hint has `mt-auto`, so the hints of a row of tiles stay level whether or not a tile has a bar.
 - A tile inside a card drops `surface px-4 py-3`. See Card's When not to use.

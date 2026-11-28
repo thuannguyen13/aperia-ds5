@@ -1,7 +1,11 @@
 // A record's facts: label and value rows in a detail sheet or card. A fact, the label over its value, is `PageProperty`.
 // Missing values are `EmptyValue`; an empty optional field is `NoneText` ("No priority").
 
-/** One label and value, two columns, values left-aligned on one line so a column of them reads down. */
+/**
+ * One label and value, two columns, values left-aligned so a column of them reads down. The value is the record's own
+ * detail, so it shows in full and wraps inside its column (`wrap-anywhere`), even a website, an email or an ID with no
+ * spaces. The label is one line that ends in "…".
+ */
 export function DetailRow({
   label,
   children,
@@ -11,8 +15,8 @@ export function DetailRow({
 }) {
   return (
     <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-baseline gap-4 py-1">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="min-w-0">{children}</dd>
+      <dt className="truncate text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 wrap-anywhere">{children}</dd>
     </div>
   )
 }

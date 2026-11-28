@@ -10,6 +10,7 @@ import {
   DrawerClose,
 } from "./drawer"
 import { Button } from "../button/button"
+import { Card, CardContent } from "../card/card"
 
 const meta: Meta<typeof Drawer> = {
   title: "Components/Containment/Drawer",
@@ -26,7 +27,7 @@ const meta: Meta<typeof Drawer> = {
 export default meta
 type Story = StoryObj<typeof Drawer>
 
-/** Details from the bottom of the screen, with Close in the footer. */
+/** Details from the bottom of the screen, in a Card the title names, with Close in the footer. */
 export const Default: Story = {
   render: () => (
     <Drawer>
@@ -38,16 +39,26 @@ export const Default: Story = {
           <DrawerTitle>Northwind Payments</DrawerTitle>
           <DrawerDescription>Card issuing and acquiring.</DrawerDescription>
         </DrawerHeader>
-        <dl className="grid gap-3 px-4 pb-2 text-sm">
-          <div>
-            <dt className="text-muted-foreground">Owner</dt>
-            <dd>Dana Whitfield</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">Stage</dt>
-            <dd>Proposal</dd>
-          </div>
-        </dl>
+        <Card>
+          <CardContent>
+            <dl className="text-sm">
+              {[
+                ["Owner", "Dana Whitfield"],
+                ["Stage", "Proposal"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-baseline gap-4 py-1"
+                >
+                  <dt className="wrap-anywhere text-muted-foreground">
+                    {label}
+                  </dt>
+                  <dd className="min-w-0 wrap-anywhere">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
         <DrawerFooter>
           <DrawerClose asChild>
             <Button variant="outline">Close</Button>
@@ -70,7 +81,7 @@ export const FromLeft: Story = {
           <DrawerTitle>Navigation</DrawerTitle>
           <DrawerDescription>Go to a page.</DrawerDescription>
         </DrawerHeader>
-        <div className="flex flex-col gap-1 px-4">
+        <div className="flex flex-col gap-1">
           {["Dashboard", "Prospects", "Pipeline", "Settings"].map((item) => (
             <button
               key={item}

@@ -36,7 +36,8 @@ export const dialogAnatomy = (
     panel
     raised
     width={720}
-    height={330}
+    // The dialog's height and the 24px a dialog keeps above and below it.
+    height={360}
     legend={PARTS}
     targets={{
       1: { selector: PANEL, side: "top" },

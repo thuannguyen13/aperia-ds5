@@ -32,6 +32,7 @@ import {
   ArrowUpDownIcon,
   ArrowUpNarrowWideIcon,
   Columns3Icon,
+  InboxIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -60,6 +61,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Card } from "@/components/ui/card/card"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty/empty"
 import { Input } from "@/components/ui/input"
 import {
   Table,
@@ -137,6 +146,53 @@ function filterFn_dataTable<TData extends RowData>(): FilterFn<
 const dataTableDefaultColumn = <TData extends RowData>() => ({
   filterFn: filterFn_dataTable<TData>(),
 })
+
+/**
+ * What a list shows when it has no rows at all. Every field has a default, so a list with none of them still shows a
+ * sensible empty state.
+ */
+type DataTableEmptyState = {
+  /** The icon of what is missing. An inbox by default. */
+  icon?: React.ReactNode
+  /** The title. "No [Items]" from `noun` by default, such as "No Merchants", and "No Rows" without a `noun`. */
+  title?: React.ReactNode
+  /** A line under the title, only when it says what the title cannot, such as whose records are missing. */
+  description?: React.ReactNode
+  /** The buttons that add records, side by side in the toolbar's order, such as Import and Add Merchant. */
+  actions?: React.ReactNode
+}
+
+// "open orders" -> "Open Orders": the case of an empty state's title.
+const titleCase = (text: string) =>
+  text.replace(
+    /(^|\s)(\S)/g,
+    (_, space: string, letter: string) => space + letter.toUpperCase()
+  )
+
+/** Whether the toolbar's filters (rules) or a search (the global filter, or a plain value on one column) are on. */
+function narrowing<TData extends RowData>(table: DataTableInstance<TData>) {
+  const state = table.store.state
+  return {
+    filtering: state.columnFilters.some(
+      (filter) => isColumnRules(filter.value) && filter.value.rules.length > 0
+    ),
+    searching:
+      Boolean(state.globalFilter) ||
+      state.columnFilters.some((filter) => !isColumnRules(filter.value)),
+  }
+}
+
+/**
+ * Whether the table has no rows at all: none in its data, and no search or filter that could have left them out. Such a
+ * list shows its empty state in place of the toolbar and the footer, which `DataTable` does. A table built from the
+ * parts does the same: `{!isDataTableEmpty(table) && <DataTableToolbar … />}`.
+ */
+function isDataTableEmpty<TData extends RowData>(
+  table: DataTableInstance<TData>
+) {
+  const { filtering, searching } = narrowing(table)
+  return table.getCoreRowModel().rows.length === 0 && !filtering && !searching
+}
 
 /**
  * A data table's state and rows: the search, the filters, the sort, which columns show, which rows are picked, and the
@@ -341,8 +397,9 @@ function DataTableToolbar<TData extends RowData>({
 /**
  * A data table: `DataTableToolbar` (the list's toolbar: search, filters, Sort and the list's actions),
  * the table, and `DataTablePagination` (the count and the pages) under it. The list sorts from Sort. Column headings
- * are plain text unless `headingSort` is set, which lets the headings `sort` names set the same sort. Built only from
- * the parts this module exports, so a table built from them looks the same.
+ * are plain text unless `headingSort` is set, which lets the headings `sort` names set the same sort. A list with no
+ * rows at all shows its empty state alone, with no toolbar, headings or footer. Built only from the parts this module
+ * exports, so a table built from them looks the same.
  */
 function DataTable<TData extends RowData>({
   columns,
@@ -354,6 +411,7 @@ function DataTable<TData extends RowData>({
   actions,
   columnsMenu = false,
   headingSort = false,
+  empty,
   children,
   filterColumn,
   filterPlaceholder,
@@ -374,6 +432,11 @@ function DataTable<TData extends RowData>({
   columnsMenu?: boolean
   /** Lets the column headings that `sort` names sort the table too, as one sort shared with the Sort button. Off by default. */
   headingSort?: boolean
+  /**
+   * What the list shows when it has no rows at all: `title`, `description`, `icon` and `actions`, each optional. The
+   * title comes from `noun` ("No Merchants") when left out.
+   */
+  empty?: DataTableEmptyState
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
   children?: React.ReactNode
   /** @deprecated Use `search={{ placeholder, column }}`. */
@@ -382,30 +445,39 @@ function DataTable<TData extends RowData>({
   filterPlaceholder?: string
 }) {
   const table = useDataTable({ columns, data })
+  // Aperia: a list with no rows has nothing to search, filter or sort, so its empty state stands alone.
+  const isEmpty = isDataTableEmpty(table)
 
   return (
     <div data-slot="data-table" className="w-full">
-      <DataTableToolbar
+      {!isEmpty && (
+        <DataTableToolbar
+          table={table}
+          search={
+            search ??
+            (filterColumn
+              ? {
+                  placeholder: filterPlaceholder ?? "Search",
+                  column: filterColumn,
+                }
+              : undefined)
+          }
+          filters={filters}
+          sort={sort}
+          actions={actions}
+          columnsMenu={columnsMenu}
+          noun={noun}
+        >
+          {children}
+        </DataTableToolbar>
+      )}
+      <DataTableContent
         table={table}
-        search={
-          search ??
-          (filterColumn
-            ? {
-                placeholder: filterPlaceholder ?? "Search",
-                column: filterColumn,
-              }
-            : undefined)
-        }
-        filters={filters}
-        sort={sort}
-        actions={actions}
-        columnsMenu={columnsMenu}
+        sort={headingSort ? sort : undefined}
         noun={noun}
-      >
-        {children}
-      </DataTableToolbar>
-      <DataTableContent table={table} sort={headingSort ? sort : undefined} />
-      <DataTablePagination table={table} noun={noun} />
+        empty={empty}
+      />
+      {!isEmpty && <DataTablePagination table={table} noun={noun} />}
     </div>
   )
 }
@@ -489,34 +561,66 @@ function SortHeading<TData extends RowData>({
 }
 
 /**
+ * The empty state of a list with no rows at all, in the box the table sits in: an icon, the title "No [Items]" from
+ * `noun`, an optional line, and the buttons that add records. `DataTableContent` shows it in place of the table.
+ */
+function DataTableEmptyView({
+  noun = ["row", "rows"],
+  empty,
+}: {
+  noun?: readonly [string, string]
+  empty?: DataTableEmptyState
+}) {
+  return (
+    <Card>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">{empty?.icon ?? <InboxIcon />}</EmptyMedia>
+          <EmptyTitle>{empty?.title ?? `No ${titleCase(noun[1])}`}</EmptyTitle>
+          {empty?.description && (
+            <EmptyDescription>{empty.description}</EmptyDescription>
+          )}
+        </EmptyHeader>
+        {empty?.actions && (
+          <EmptyContent className="flex-row flex-wrap justify-center">
+            {empty.actions}
+          </EmptyContent>
+        )}
+      </Empty>
+    </Card>
+  )
+}
+
+/**
  * The table on a surface: its heading row, its rows, and, when the search and filters leave no rows, `NoResults` with Clear Filters.
  * Headings are plain text. With `sort` (the list's sort fields), each heading whose column a field names sorts the
- * table when pressed, and every other heading stays plain.
+ * table when pressed, and every other heading stays plain. A table with no rows at all (`isDataTableEmpty`) shows its
+ * empty state instead, with no headings: `noun` names its title and `empty` sets the title, line, icon and buttons.
  */
 function DataTableContent<TData extends RowData>({
   table,
   sort,
+  noun,
+  empty,
   className,
 }: {
   table: DataTableInstance<TData>
   /** The sort fields whose headings sort the table. Leave out for plain headings. */
   sort?: readonly SortOption[]
+  /** What a row is, one and many, for the empty state's title: ["merchant", "merchants"]. */
+  noun?: readonly [string, string]
+  /** The empty state of a table with no rows at all, as on `DataTable`. */
+  empty?: DataTableEmptyState
   className?: string
 }) {
+  if (isDataTableEmpty(table))
+    return <DataTableEmptyView noun={noun} empty={empty} />
+
   const rows = table.getRowModel().rows
-  // Rows the search or a filter left out, as opposed to a table with no rows at all.
-  const narrowed = rows.length === 0 && table.getCoreRowModel().rows.length > 0
-  const state = table.store.state
-  // The toolbar's filters hold rules; a search is the global filter or a plain value on one column.
-  const filtering = state.columnFilters.some(
-    (filter) => isColumnRules(filter.value) && filter.value.rules.length > 0
-  )
-  const searching =
-    Boolean(state.globalFilter) ||
-    state.columnFilters.some((filter) => !isColumnRules(filter.value))
+  const { filtering, searching } = narrowing(table)
   const narrowedBy =
     searching && filtering ? "both" : filtering ? "filters" : "search"
-  const sorted = state.sorting[0]
+  const sorted = table.store.state.sorting[0]
   return (
     // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar and pager stay on the page.
     <Card>
@@ -577,21 +681,14 @@ function DataTableContent<TData extends RowData>({
             ))
           ) : (
             <TableRow className="hover:bg-transparent">
-              <TableCell
-                colSpan={table.getVisibleLeafColumns().length}
-                className={cn(!narrowed && "h-24 text-center")}
-              >
-                {narrowed ? (
-                  <NoResults
-                    by={narrowedBy}
-                    onClear={() => {
-                      table.setGlobalFilter("")
-                      table.setColumnFilters([])
-                    }}
-                  />
-                ) : (
-                  "No results."
-                )}
+              <TableCell colSpan={table.getVisibleLeafColumns().length}>
+                <NoResults
+                  by={narrowedBy}
+                  onClear={() => {
+                    table.setGlobalFilter("")
+                    table.setColumnFilters([])
+                  }}
+                />
               </TableCell>
             </TableRow>
           )}
@@ -697,8 +794,10 @@ export {
   DataTableViewOptions,
   dataTableDefaultColumn,
   features as dataTableFeatures,
+  isDataTableEmpty,
   useDataTable,
   type DataTableColumnRules,
+  type DataTableEmptyState,
   type DataTableFeatures,
   type DataTableFilters,
   type DataTableInstance,

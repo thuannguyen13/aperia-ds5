@@ -237,9 +237,7 @@ export const FormInSheet: Story = {
           <SheetHeader>
             <SheetTitle>Add Contact</SheetTitle>
           </SheetHeader>
-          <div className="flex-1 overflow-y-auto px-4">
-            <ContactFields />
-          </div>
+          <ContactFields />
           <SheetFooter className="flex-row justify-end">
             <Button variant="outline">Cancel</Button>
             <Button>Save</Button>
@@ -259,9 +257,7 @@ export const RecordSheet: Story = {
           <SheetHeader>
             <SheetTitle>Edit Contact</SheetTitle>
           </SheetHeader>
-          <div className="flex-1 overflow-y-auto px-4">
-            <ContactFields />
-          </div>
+          <ContactFields />
           <SheetFooter className="flex-row">
             <Button variant="destructive" className="mr-auto">
               Delete

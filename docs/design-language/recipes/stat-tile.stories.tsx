@@ -116,3 +116,26 @@ export const PlainInCard: Story = {
     </TitledCard>
   ),
 }
+
+/** A figure too wide for its tile shrinks to fit, to a floor of 12px: never cut, never broken in the middle of a number. */
+export const LongFigure: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-[24rem] max-w-[calc(100vw-2rem)]">
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <div className="grid grid-cols-2 gap-4">
+      <StatTile label="Total Volume" value={money(1_234_567_890)} />
+      <StatTile label="Open Prospects" value="24" />
+      <StatTile
+        label="Pipeline Value"
+        value={money(98_765_432_109.5)}
+        hint="Across all stages"
+      />
+      <StatTile label="Won This Quarter" value={money(1_840_000)} />
+    </div>
+  ),
+}

@@ -338,9 +338,51 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   no column order, so a list shows it only when it asks for it. A table that relied on the default passes
   `columnsMenu`.
 
+### Fixed: components that work out of the box
+
+A stress test (long text, tall content, small screens) found cases where a component needed a class or a wrapper from
+the app. The components now handle them, so plain usage works.
+
+**Migration for apps on 0.3.x:**
+
+- **Dialog, Alert Dialog, Sheet, Drawer:** remove any `max-h-*` or `overflow-y-auto` wrapper around the content between
+  header and footer, and any full-screen phone classes on a dialog. A sheet or drawer that wraps its middle in its own
+  padded, scrolling `div` now gets double padding, so remove that wrapper.
+- **`ItemDescription` is one line,** not shadcn's two. Pass `line-clamp-3`, or use a Show More recipe, for a message.
+- **A `Card` with a fixed `h-*` and taller content now grows.** Add `min-h-0` to keep the fixed height.
+
+What changed:
+
+- **Dialog and Alert Dialog are never taller than the screen,** with 24px above and below. The title and buttons stay in
+  view, and only the content between `DialogHeader` and `DialogFooter` scrolls, with no class. This also holds when a
+  lone `<form>` wraps header, fields and footer. When that middle scrolls and holds nothing focusable, Tab reaches it
+  as a region named by the title. A plain Dialog opens with focus there; an Alert Dialog still opens on Cancel.
+  `CommandDialog` is unchanged.
+- **The full-screen review dialog on phones is removed.** A phone shows the default dialog, top-aligned.
+- **Sheet and Drawer have a built-in scrolling body** between `SheetHeader` and `SheetFooter` (`DrawerHeader` and
+  `DrawerFooter`), with the padding. `SheetForm` keeps its own body.
+- **A sheet opens without scrolling a wide table sideways,** and a `Card` keeps its full height in a sheet instead of
+  shrinking to it, so the sheet's body scrolls, not the card.
+- **Long text follows one rule** (Screen Sizes 2). `DialogTitle`, `CardTitle` and `SheetTitle` are one line ending in
+  "…". `Badge`, `ItemTitle` and `ItemDescription` stay on one line and end in "…", and a badge or icon beside an
+  `ItemTitle` keeps its gap. `DialogDescription`, `AlertDialogTitle`, `AlertDialogDescription`, `CardDescription`,
+  `SheetDescription`, field labels, descriptions and errors, alerts and empty states wrap in full. A badge is 20px
+  tall. A `StatTile` figure too wide for its tile shrinks from 24px to 12px.
+- **`DataTable` with no rows at all shows its empty state alone,** in its Card, with no toolbar, headings or footer. The
+  title is "No [Items]" from `noun` ("No Rows" without one), and the new `empty` prop (`icon`, `title`, `description`,
+  `actions`) sets the rest. A search or filters that match nothing keep the toolbar and show No Results as before. This
+  replaces the "No results." cell. `aperia-ds5/data-table` exports `isDataTableEmpty(table)` and the type
+  `DataTableEmptyState`, and `DataTableContent` takes `noun` and `empty`. A table built from the parts leaves out the
+  toolbar and footer when `isDataTableEmpty(table)` is true.
+
 ### Docs
 
 The design docs and the agent skill were rebuilt.
+
+- **Show More is a recipe,** not a component (`docs/design-language/recipes/show-more.tsx`, printed in Screen Sizes 2's
+  Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
+- **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a
+  menu or popover holds none. The View All sheet of a record's Activity keeps the card.
 
 - **One file per component.** Each component's file in the skill, `components/<dir>.md`, holds its lead and any
   guidance, then its usage, examples with code, and props, generated from its stories and prop types. Storybook renders

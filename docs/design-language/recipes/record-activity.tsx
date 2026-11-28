@@ -81,9 +81,9 @@ export function RecordActivity<T>({
             <SheetHeader className="border-b">
               <SheetTitle>{title}</SheetTitle>
             </SheetHeader>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              <Card className="px-4">{list(items)}</Card>
-            </div>
+            <Card>
+              <CardContent>{list(items)}</CardContent>
+            </Card>
           </SheetContent>
         </Sheet>
       )}

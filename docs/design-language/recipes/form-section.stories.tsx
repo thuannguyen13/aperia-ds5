@@ -148,32 +148,27 @@ export const InSheet: Story = {
         <Button variant="outline">Edit Prospect</Button>
       </SheetTrigger>
       <SheetContent>
-        <SheetHeader className="border-b">
-          <SheetTitle>Edit Prospect</SheetTitle>
-        </SheetHeader>
-        <form
-          className="flex min-h-0 flex-1 flex-col"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <div className="min-h-0 flex-1 overflow-y-auto p-4">
-            <FieldGroup>
-              <FormSection title="Details">
-                <DetailsFields />
-              </FormSection>
-              <FormSection title="Portfolio">
-                <PortfolioFields />
-                <Field>
-                  <FieldLabel htmlFor="prospect-notes">
-                    Notes (Optional)
-                  </FieldLabel>
-                  <Textarea id="prospect-notes" />
-                  <FieldDescription>
-                    Shown on the prospect's page.
-                  </FieldDescription>
-                </Field>
-              </FormSection>
-            </FieldGroup>
-          </div>
+        <form onSubmit={(event) => event.preventDefault()}>
+          <SheetHeader className="border-b">
+            <SheetTitle>Edit Prospect</SheetTitle>
+          </SheetHeader>
+          <FieldGroup>
+            <FormSection title="Details">
+              <DetailsFields />
+            </FormSection>
+            <FormSection title="Portfolio">
+              <PortfolioFields />
+              <Field>
+                <FieldLabel htmlFor="prospect-notes">
+                  Notes (Optional)
+                </FieldLabel>
+                <Textarea id="prospect-notes" />
+                <FieldDescription>
+                  Shown on the prospect's page.
+                </FieldDescription>
+              </Field>
+            </FormSection>
+          </FieldGroup>
           <SheetFooter className="flex-row justify-end border-t">
             <SheetClose asChild>
               <Button type="button" variant="ghost">

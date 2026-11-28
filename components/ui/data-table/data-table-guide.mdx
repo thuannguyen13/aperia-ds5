@@ -27,6 +27,7 @@ import {
   DataTableContent,
   DataTablePagination,
   DataTableToolbar,
+  isDataTableEmpty,
   useDataTable,
 } from "aperia-ds5/data-table"
 
@@ -35,27 +36,34 @@ const NOUN = ["merchant", "merchants"] as const
 export function MerchantTable() {
   const table = useDataTable({ columns, data: merchants })
   const selected = table.getFilteredSelectedRowModel().rows
+  const empty = isDataTableEmpty(table)
 
   return (
     <div className="w-full">
-      <DataTableToolbar
-        table={table}
-        search={{ placeholder: "Search merchants" }}
-        filters={{ fields: filterFields }}
-        sort={[{ value: "volume", label: "Volume", starts: "desc" }]}
-        noun={NOUN}
-        actions={
-          <Button variant="outline" disabled={!selected.length} onClick={() => exportRows(selected)}>
-            Export {selected.length || ""}
-          </Button>
-        }
-      />
-      <DataTableContent table={table} />
-      <DataTablePagination table={table} noun={NOUN} />
+      {!empty && (
+        <DataTableToolbar
+          table={table}
+          search={{ placeholder: "Search merchants" }}
+          filters={{ fields: filterFields }}
+          sort={[{ value: "volume", label: "Volume", starts: "desc" }]}
+          noun={NOUN}
+          actions={
+            <Button variant="outline" disabled={!selected.length} onClick={() => exportRows(selected)}>
+              Export {selected.length || ""}
+            </Button>
+          }
+        />
+      )}
+      <DataTableContent table={table} noun={NOUN} />
+      {!empty && <DataTablePagination table={table} noun={NOUN} />}
     </div>
   )
 }
 ```
+
+`isDataTableEmpty(table)` is true when the table has no rows at all, with no search or filter on. `DataTableContent` then
+shows the empty state in place of the table, titled from `noun` ("No Merchants"), so leave out the toolbar and the footer
+as above. Pass `empty` to `DataTableContent` for its description and buttons, as on `DataTable`.
 
 `columns` is the same array you would pass to `DataTable`. Each filter field's `id` and each sort option's `value` is a
 column's id. Headings are plain text, such as `header: "Merchant"`: the list sorts from Sort, not from its headings.
@@ -98,7 +106,8 @@ toolbar's filters apply. The [TanStack Table docs](https://tanstack.com/table/la
 | `DataTable` | The ready table: the toolbar, the table, and the count and pages |
 | `useDataTable` | No UI. Returns a table with search, filter, sort, visibility, selection and paging state |
 | `DataTableToolbar` | The list's toolbar (`ListToolbar`): search, filters, Sort, and `actions`, with the Columns menu in its slot when `columnsMenu` is set |
-| `DataTableContent` | The table: the heading row, the rows, and No Results with Clear Filters when nothing matches |
+| `DataTableContent` | The table: the heading row, the rows, and No Results with Clear Filters when nothing matches. With no rows at all, the empty state alone, with no headings |
+| `isDataTableEmpty` | No UI. True when the table has no rows at all, so the toolbar and the footer can stay out |
 | `DataTableViewOptions` | The Columns menu, off by default. It shows and hides columns and nothing more: a saved view or a column order is the app's own to build |
 | `DataTablePagination` | The count and the pages (`ListPager`) |
 | `dataTableFeatures` | The TanStack feature set the parts expect, for `useTable` |

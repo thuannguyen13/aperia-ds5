@@ -97,6 +97,8 @@ Show a missing value as a muted em dash with no spaces around it, and an optiona
 
 - Build an empty card, list, or page from the [`Empty`](../components/empty.md) parts. They are `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, and `EmptyContent`. A page's own empty state is `Empty` with `surface flex-1`, and an empty state inside a card needs no class.
 - An empty list renders the empty state in place of both [`ListToolbar`](../patterns/list-toolbar.md) and the table, with the list's adding buttons in `EmptyContent` with `className="flex-row flex-wrap justify-center"`.
+- [`DataTable`](../components/data-table.md) does this itself. With no rows at all it shows the empty state alone, titled "No [Items]" from its `noun`, and its `empty` prop adds the line and the buttons that add records.
+- A table built from the `DataTable` parts leaves out the toolbar and the footer when `isDataTableEmpty(table)` is true.
 - `NoResults` is the empty state of a list that matches nothing. Its `by` is `"search"`, `"filters"`, or `"both"`, and `onClear` adds Clear Filters.
 - Build the empty value and the "No [field]" text in the app as muted spans.
 

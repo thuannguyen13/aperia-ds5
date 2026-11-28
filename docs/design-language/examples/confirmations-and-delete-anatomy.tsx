@@ -37,7 +37,8 @@ export const confirmationsAndDeleteAnatomy = (
     panel
     raised
     width={640}
-    height={170}
+    // The dialog's height and the 24px a dialog keeps above and below it.
+    height={216}
     targets={{
       1: { selector: DIALOG, side: "left" },
       2: { selector: "[data-slot=alert-dialog-title]", side: "right" },

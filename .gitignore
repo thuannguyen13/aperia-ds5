@@ -29,3 +29,6 @@ skills-lock.json
 # sensitive resources
 /resources/
 
+
+# agent working files
+/.team/

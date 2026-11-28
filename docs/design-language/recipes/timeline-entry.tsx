@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from "react"
 
 import { RelativeTime } from "@/components/ui/relative-time/relative-time"
 import { cn } from "@/lib/utils"
+import { ShowMore } from "./show-more"
 
 /**
  * A record's history as a timeline: each item led by an icon on a line that threads the items together and stops at
@@ -82,9 +83,16 @@ export function TimelineEntry({
   )
 }
 
-/** What happened, as a sentence: 14px on a 20px line, so its first line centers on the node. */
+/**
+ * What happened, as a sentence: 14px on a 20px line, so its first line centers on the node. A long one is cut at three
+ * lines, with Show More.
+ */
 export function TimelineSaid({ children }: { children: ReactNode }) {
-  return <p className="text-sm leading-5 text-muted-foreground">{children}</p>
+  return (
+    <ShowMore className="text-sm leading-5 text-muted-foreground">
+      {children}
+    </ShowMore>
+  )
 }
 
 /** When, then who, then anything else (such as the record it happened on), quietly on a line of its own. */
@@ -107,7 +115,7 @@ export function TimelineWhen({
       {user && (
         <>
           <span aria-hidden>·</span>
-          <span className="shrink-0">{user}</span>
+          <span className="min-w-0 truncate">{user}</span>
         </>
       )}
       {children}

@@ -13,18 +13,19 @@ import {
   TimelineSaid,
   TimelineWhen,
 } from "./timeline-entry"
+import { ShowMore } from "./show-more"
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000)
 const strong = (text: string) => <span className="text-foreground">{text}</span>
 
-/** A note as an app shows one under an item: a muted box, clamped to three lines. */
+/** A note as an app shows one under an item: a muted box, cut at three lines with Show More. */
 function Note({ children }: { children: string }) {
   return (
     <div className="mt-1.5 self-stretch rounded-lg bg-muted/60 px-3 py-2">
-      {/* The clamp is on the text inside the padded box, so the cut lines never show in the padding. */}
-      <p className="line-clamp-3 text-xs leading-5 whitespace-pre-line text-foreground">
+      {/* The cut is on the text inside the padded box, so the cut lines never show in the padding. */}
+      <ShowMore className="text-xs leading-5 text-foreground">
         {children}
-      </p>
+      </ShowMore>
     </div>
   )
 }

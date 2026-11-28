@@ -66,6 +66,9 @@ visible on a touch screen, such as:
 - A list page's table is `DataTable` from `aperia-ds5/data-table`. Build one from its
   parts only for a different layout, actions on selected rows, or server paging. A column of numbers takes
   `meta: { align: "right" }`, so its heading stays over its numbers.
+- `DataTable` with no rows at all shows its empty state in place of the toolbar, the headings, and the footer. Its
+  title comes from `noun`, and `empty` adds a line and the buttons that add records. Rows that a search or filters leave
+  out keep the toolbar. See [Empty States](../foundations/empty-states.md) 4 and 5.
 - Build any other table from [`Table`](../components/table.md). In a card, put it straight inside, as in
   [Card](../components/card.md).
 - See [Money and Numbers](../foundations/money-and-numbers.md) for how numbers line up.

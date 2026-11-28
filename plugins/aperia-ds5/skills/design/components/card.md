@@ -9,12 +9,16 @@ A card is a box that holds a group of items that belong together, with an option
 
 ## When not to use
 
-- For a part set apart inside a card, use a divider, space, or the muted fill, never a second card.
+- For a part set apart inside a card, use a divider, space, or the muted fill, never a second card. A menu or a popover
+  holds no card either.
+- For a form's fields, use no card. How fields are grouped is the app's decision.
 - For one thing in a list, use an [Item](item.md).
 - For one number that people check at a glance, use a tile. See [Cards and Tiles](../patterns/cards-and-tiles.md).
 
 ## Principles
 
+- A group keeps its card wherever it shows. A record's Activity is a card on the page and the same card in its View All
+  sheet, on the sheet's gray background.
 - A card's header, when it has one, holds the title at the top left, and the content sits under it.
 - On a phone, the action drops under the title.
 - A table runs to the edges of the card.

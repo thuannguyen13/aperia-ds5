@@ -4,6 +4,8 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
+// Aperia: the header and footer stay in view and what sits between them scrolls.
+import { contentParts } from "@/components/ui/dialog/content-parts"
 
 function Drawer({
   ...props
@@ -22,7 +24,9 @@ function Drawer({
 function DrawerNestedRoot({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.NestedRoot>) {
-  return <DrawerPrimitive.NestedRoot data-slot="drawer-nested-root" {...props} />
+  return (
+    <DrawerPrimitive.NestedRoot data-slot="drawer-nested-root" {...props} />
+  )
 }
 
 function DrawerTrigger({
@@ -76,7 +80,15 @@ function DrawerContent({
         {...props}
       >
         <div className="mx-auto mt-4 hidden h-1 w-[100px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
-        {children}
+        {/* Aperia: what sits between the header and the footer goes in a body that scrolls, with no wrapper from the app. */}
+        {contentParts(children, {
+          header: [DrawerHeader, "drawer-header"],
+          footer: [DrawerFooter, "drawer-footer"],
+          body: "drawer-body",
+          bodyClassName:
+            "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-2",
+          formClassName: "flex min-h-0 flex-1 flex-col",
+        })}
       </DrawerPrimitive.Content>
     </DrawerPortal>
   )
@@ -112,10 +124,7 @@ function DrawerTitle({
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn(
-        "text-base font-medium text-foreground",
-        className
-      )}
+      className={cn("text-base font-medium text-foreground", className)}
       {...props}
     />
   )

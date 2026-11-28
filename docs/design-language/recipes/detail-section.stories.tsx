@@ -150,3 +150,24 @@ export const Facts: Story = {
     </dl>
   ),
 }
+
+/** A website, an email or an ID with no spaces breaks inside its column, so it never runs past the card. */
+export const LongValues: Story = {
+  render: () => (
+    <TitledCard title="Details">
+      <CardContent className="pb-4">
+        <DetailSection>
+          <DetailRow label="Website">
+            https://www.extraordinarily-long-merchant-business-name.example.com/locations/downtown/checkout
+          </DetailRow>
+          <DetailRow label="Email">
+            alexandria.montgomery-fitzgerald@extraordinarily-long-merchant-name.example.com
+          </DetailRow>
+          <DetailRow label="Merchant ID">
+            MERCH_8f3a9c1e4b7d4a2f9c0e1d2b3a4c5d6e7f8091a2b3c4d5e6f
+          </DetailRow>
+        </DetailSection>
+      </CardContent>
+    </TitledCard>
+  ),
+}

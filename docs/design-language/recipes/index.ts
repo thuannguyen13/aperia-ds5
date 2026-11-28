@@ -21,6 +21,7 @@ export { RecordActivity } from "./record-activity"
 export { ListSkeleton } from "./list-skeleton"
 export { SelectionBar } from "./selection-bar"
 export { StatusDot } from "./status-dot"
+export { ShowMore } from "./show-more"
 export { AppSidebar, type AppPage, type AppPageGroup } from "./app-sidebar"
 // An icon-only button with its tooltip: private to the library (ListToolbar and SortControl use it), a recipe for apps.
 export { IconButton } from "@/components/ui/icon-button/icon-button"

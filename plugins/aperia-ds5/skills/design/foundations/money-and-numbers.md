@@ -7,6 +7,7 @@ Amounts, counts, and percentages are written one way on every screen, so people 
 - A money field shows a $ before the number and commas inside it.
 - A percentage is a whole number followed by %, with no space, such as 42%. With nothing to divide by, it shows a missing value, not 0%.
 - A count is a number and its noun, such as "1 prospect" and "3 prospects".
+- An amount never breaks in the middle. In a table it stays on one line, and in a tile it shrinks to fit. See [Cards and Tiles](../patterns/cards-and-tiles.md).
 - A missing amount is a muted em dash (—), never $0, because 0 is an amount. See [Empty States](empty-states.md) 9 for how every missing value shows.
 
 ## Rules

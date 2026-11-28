@@ -2,6 +2,7 @@ import { ArrowRightIcon, PencilIcon, PlusIcon } from "lucide-react"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import {
   RecordActivity,
+  ShowMore,
   Timeline,
   TimelineEntry,
   TimelineSaid,
@@ -77,9 +78,9 @@ const list = (items: readonly Item[]) => (
         <TimelineWhen date={item.at} user={item.user} />
         {item.note && (
           <div className="mt-1.5 self-stretch rounded-lg bg-muted/60 px-3 py-2">
-            <p className="line-clamp-3 text-xs leading-5 whitespace-pre-line text-foreground">
+            <ShowMore className="text-xs leading-5 text-foreground">
               {item.note}
-            </p>
+            </ShowMore>
           </div>
         )}
       </TimelineEntry>
@@ -144,7 +145,7 @@ export const historyAnatomy = (
       3: { selector: "[data-slot=card-action] button", side: "right" },
       4: { selector: `${CONTENT}:nth-child(3)`, side: "right" },
       5: { selector: `${FIRST} > div:first-child > span[title]`, side: "left" },
-      6: { selector: `${FIRST} > div:last-child > p`, side: "right" },
+      6: { selector: `${FIRST} > div:last-child > div > p`, side: "right" },
       7: {
         selector: `${FIRST} > div:last-child > div > span:first-child`,
         side: "left",

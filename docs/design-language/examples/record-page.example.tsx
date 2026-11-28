@@ -37,6 +37,7 @@ import {
   MoneyValue,
   PeopleStack,
   RecordActivity,
+  ShowMore,
   StatTile,
   Timeline,
   TimelineEntry,
@@ -162,9 +163,11 @@ function NotesCard() {
       list={() => (
         <Timeline>
           <TimelineEntry icon={StickyNoteIcon} title="Note" boxed last>
-            <div className="self-stretch rounded-lg bg-muted/60 px-3 py-2 text-xs leading-5">
-              Wants interchange-plus pricing before their board meets on the
-              14th.
+            <div className="self-stretch rounded-lg bg-muted/60 px-3 py-2">
+              <ShowMore className="text-xs leading-5 text-foreground">
+                Wants interchange-plus pricing before their board meets on the
+                14th.
+              </ShowMore>
             </div>
             <TimelineWhen date={hoursAgo(26)} user="Marcus Lee" />
           </TimelineEntry>

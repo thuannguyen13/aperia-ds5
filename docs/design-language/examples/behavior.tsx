@@ -203,16 +203,14 @@ function StaleSheet() {
           <SheetHeader className="border-b">
             <SheetTitle>Add Note</SheetTitle>
           </SheetHeader>
-          <div className="flex-1 p-4">
-            <Field>
-              <FieldLabel htmlFor="discard-dont-note">Note</FieldLabel>
-              <Input
-                id="discard-dont-note"
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-              />
-            </Field>
-          </div>
+          <Field>
+            <FieldLabel htmlFor="discard-dont-note">Note</FieldLabel>
+            <Input
+              id="discard-dont-note"
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+            />
+          </Field>
           <SheetFooter className="flex-row justify-end border-t">
             <Button variant="ghost" onClick={() => setOpen(false)}>
               Cancel
