@@ -15,7 +15,7 @@ import { THUMBS } from "./component-thumbs"
 // group it sits in, each with the page's name and the first sentence of its lead. The cards come from the site map
 // and the pages' own leads, so the index never holds a copy of their text.
 
-type Card = { title: string; lead: string; id: string; thumb?: ReactNode }
+type Card = { title: string; lead?: string; id: string; thumb?: ReactNode }
 
 /** The first sentence of a lead, so a card reads in one glance. */
 const firstSentence = (text = "") =>

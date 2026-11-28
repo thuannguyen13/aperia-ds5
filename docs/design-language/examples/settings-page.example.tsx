@@ -4,9 +4,6 @@ import { PlusIcon } from "lucide-react"
 import {
   Badge,
   Button,
-  Field,
-  FieldLabel,
-  Input,
   Label,
   PageHeader,
   ReasonTooltip,
@@ -24,16 +21,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  Tabs,
-  TabsList,
-  TabsTrigger,
   Toaster,
   moveItem,
   opensOnClick,
 } from "aperia-ds5"
 import { TableGroupRow, TitledCard } from "../recipes"
 import { cn } from "@/lib/utils"
-import { BeforeAfter, Screen } from "./before-after"
 
 // A settings page as an example: one titled card for each set of options, each change saved where it is made. The
 // cards stand in for an app's own (its stages, its lost reasons, its roles), as on Editable Option List and Roles and
@@ -217,7 +210,7 @@ function RolesCard() {
     })
   }
   const narrowHidden = (role: string) =>
-    role !== picked && "@max-[32rem]/roles:hidden"
+    role !== picked ? "@max-[32rem]/roles:hidden" : undefined
   const areas = [...new Set(PERMISSIONS.map((row) => row.area))]
   return (
     <div className="@container/roles">
@@ -347,55 +340,4 @@ export function SettingsPageContent() {
       <Toaster />
     </>
   )
-}
-
-/** The settings page in the page's frame. */
-export function SettingsPageExample() {
-  return (
-    <Screen caption="Drag a stage's grip: the order saves at once. Change a level or a switch: it saves at once, with Undo. Make the window narrower: Roles shows one role at a time.">
-      <SettingsPageContent />
-    </Screen>
-  )
-}
-
-/** One long form behind tabs and a Save button, against a card for each set that saves as it changes. */
-export function SettingsPageBeforeAfter() {
-  return (
-    <BeforeAfter
-      beforeNote="every setting in one form under page tabs, saved together at the end"
-      afterNote="a card for each set of options; each change saves where it is made"
-      before={
-        <>
-          <PageHeader title="Settings" />
-          <Tabs defaultValue="general">
-            <TabsList variant="line">
-              <TabsTrigger value="general">General</TabsTrigger>
-              <TabsTrigger value="stages">Stages</TabsTrigger>
-              <TabsTrigger value="roles">Roles</TabsTrigger>
-            </TabsList>
-          </Tabs>
-          <Field>
-            <FieldLabel htmlFor="before-stage">Stage 1</FieldLabel>
-            <Input id="before-stage" defaultValue="Discovery" />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="before-reason">Lost Reason 1</FieldLabel>
-            <Input id="before-reason" defaultValue="No budget" />
-          </Field>
-          <Button className="self-end">Save Changes</Button>
-        </>
-      }
-      after={
-        <>
-          <PageHeader title="Settings" />
-          <ReasonsCard />
-        </>
-      }
-    />
-  )
-}
-
-export const settingsPageExamples = {
-  "How it looks and behaves": <SettingsPageExample />,
-  "Before and after": <SettingsPageBeforeAfter />,
 }

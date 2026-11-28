@@ -326,8 +326,6 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     },
     columnsMenu: { control: "boolean" },
     headingSort: { control: "boolean" },
-    filterColumn: { table: { disable: true } },
-    filterPlaceholder: { table: { disable: true } },
   },
 }
 

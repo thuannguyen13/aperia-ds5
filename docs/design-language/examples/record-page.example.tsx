@@ -11,10 +11,7 @@ import {
   AvatarFallback,
   Badge,
   Button,
-  Card,
   CardContent,
-  CardHeader,
-  CardTitle,
   Checkbox,
   Item,
   ItemContent,
@@ -46,7 +43,6 @@ import {
   TitledCard,
 } from "../recipes"
 import { money } from "@/lib/format"
-import { BeforeAfter, Screen } from "./before-after"
 
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000)
 const strong = (text: string) => <span className="text-foreground">{text}</span>
@@ -229,18 +225,6 @@ function ActivityCard() {
   )
 }
 
-/** An opportunity's page: header, tiles, then a main and a side column of cards once the page is wide enough. */
-export function RecordPageExample() {
-  return (
-    <Screen
-      className="sm:p-4"
-      caption="Make the window narrower: under 960px of content the side column drops under the main one, and on a phone every card stacks."
-    >
-      <RecordPageContent />
-    </Screen>
-  )
-}
-
 /** The opportunity's page alone, for a frame that is the whole window (the desktop and phone frames). */
 export function RecordPageContent() {
   return (
@@ -309,82 +293,4 @@ export function RecordPageContent() {
       </div>
     </>
   )
-}
-
-/** Titan’s merchant header and hand-headed card, against PageHeader and a TitledCard. */
-export function RecordPageBeforeAfter() {
-  return (
-    <BeforeAfter
-      beforeNote="facts with colons; a card with its own heading, a link for its action, and links in every row"
-      afterNote="facts as label over value; a titled card whose action is a button; the status a badge"
-      before={
-        <>
-          <div className="flex flex-col gap-2">
-            <h1 className="text-xl font-medium">Harbor Lane Bistro LLC</h1>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-              <dt className="text-muted-foreground">MID:</dt>
-              <dd className="tabular-nums">492001837716</dd>
-              <dt className="text-muted-foreground">MCC:</dt>
-              <dd>5812 Eating Places, Restaurants</dd>
-            </dl>
-          </div>
-          <Card className="gap-3 py-3">
-            <CardHeader className="flex flex-row items-center justify-between px-3">
-              <CardTitle className="text-sm">Alert Status</CardTitle>
-              <a href="#" className="text-sm text-link">
-                View Alert History
-              </a>
-            </CardHeader>
-            <CardContent className="flex flex-wrap items-center gap-3 px-3">
-              <Button size="xs" className="bg-blue-600 text-white">
-                Unworked
-              </Button>
-              <span className="tabular-nums">10/28/2026</span>
-              <a href="#" className="text-link">
-                View Alerted Merchants
-              </a>
-            </CardContent>
-          </Card>
-        </>
-      }
-      after={
-        <>
-          <PageHeader
-            title="Harbor Lane Bistro LLC"
-            subtitle="Merchant #492001837716"
-            properties={[
-              ["MCC", "5812 Eating Places, Restaurants"],
-              ["Processor", "Repay"],
-            ]}
-          />
-          <TitledCard
-            title="Alert Status"
-            action={<Button variant="outline">View Alert History</Button>}
-          >
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Disposition</TableHead>
-                  <TableHead>Report Date</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Badge variant="secondary">Unworked</Badge>
-                  </TableCell>
-                  <TableCell className="tabular-nums">10/28/2026</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TitledCard>
-        </>
-      }
-    />
-  )
-}
-
-export const recordPageExamples = {
-  "How it looks and behaves": <RecordPageExample />,
-  "Before and after": <RecordPageBeforeAfter />,
 }

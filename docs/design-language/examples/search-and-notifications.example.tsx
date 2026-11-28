@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react"
-import { BellIcon, SearchIcon, SettingsIcon } from "lucide-react"
+import { BellIcon, SettingsIcon } from "lucide-react"
 import {
   Avatar,
   AvatarFallback,
@@ -9,9 +9,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   Item,
   ItemContent,
   ItemGroup,
@@ -20,23 +17,16 @@ import {
   KbdGroup,
   NoResults,
   RelativeTime,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   matchRange,
-  Card,
 } from "aperia-ds5"
 import { EmptyMessage, IconButton } from "../recipes"
 import { initials } from "@/lib/format"
 import { cn } from "@/lib/utils"
-import { BeforeAfter, Screen } from "./before-after"
+import { Screen } from "./before-after"
 
 // ── Search ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -417,98 +407,4 @@ export function NotificationsExample() {
       </div>
     </Screen>
   )
-}
-
-// ── Before and after ────────────────────────────────────────────────────────────────────────────────────────────────
-
-export function SearchAndNotificationsBeforeAfter() {
-  return (
-    <BeforeAfter
-      beforeNote="a search page with a table of names; notifications in one weight, “No data” when empty"
-      afterNote="search over the page with pictures and the match in bold; notifications with tabs, pictures and “No Unread Notifications”"
-      before={
-        <>
-          <h3 className="text-lg font-semibold">Search Results</h3>
-          <InputGroup>
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-            <InputGroupInput aria-label="Search" defaultValue="nor" />
-          </InputGroup>
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {[
-                  ["Northwind Payments", "Prospect"],
-                  ["Nora Whitley", "Contact"],
-                  ["Northwind Card Issuing", "Opportunity"],
-                ].map(([name, type]) => (
-                  <TableRow key={name}>
-                    <TableCell>{name}</TableCell>
-                    <TableCell>{type}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-          <div className="rounded-xl bg-popover p-3 ring-[0.5px] ring-border">
-            <p className="mb-2 font-semibold">Notifications</p>
-            <p className="text-muted-foreground">No data</p>
-          </div>
-        </>
-      }
-      after={
-        <>
-          <div className="overflow-hidden rounded-xl bg-popover shadow-md ring-[0.5px] ring-border">
-            <Command shouldFilter={false} label="Search" className="h-auto">
-              <CommandInput
-                aria-label="Search"
-                placeholder="Search prospects, contacts, and opportunities"
-                value="nor"
-                readOnly
-              />
-              <CommandList>
-                {serverSearch("nor").map((kind) => (
-                  <CommandGroup key={kind.key} heading={kind.heading}>
-                    {kind.rows.slice(0, 1).map((row) => (
-                      <CommandItem key={row.id} value={`${kind.key}-${row.id}`}>
-                        <Picture name={row.name} square={kind.square} />
-                        <div className="flex min-w-0 flex-col">
-                          <span className="truncate">
-                            <Marked text={row.name} query="nor" />
-                          </span>
-                          <span className="truncate text-xs text-muted-foreground">
-                            {row.detail}
-                          </span>
-                        </div>
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                ))}
-              </CommandList>
-            </Command>
-          </div>
-          <div className="overflow-hidden rounded-xl bg-popover ring-[0.5px] ring-border">
-            <EmptyMessage
-              icon={BellIcon}
-              title="No Unread Notifications"
-              className="py-6"
-            />
-          </div>
-        </>
-      }
-    />
-  )
-}
-
-export const searchAndNotificationsExamples = {
-  Search: <SearchExample />,
-  Notifications: <NotificationsExample />,
-  "Before and after": <SearchAndNotificationsBeforeAfter />,
 }

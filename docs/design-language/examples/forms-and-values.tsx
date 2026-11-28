@@ -13,7 +13,6 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-  FileDrop,
   Input,
   MoneyInput,
 } from "aperia-ds5"
@@ -39,52 +38,6 @@ function Labeled({
       {children}
     </Field>
   )
-}
-
-export const formsExamples = {
-  "Mark optional fields, not required ones": (
-    <DoDont
-      good={
-        <div className={`${narrow} flex flex-col gap-4`}>
-          <Labeled id="do-name" label="Name">
-            <Input id="do-name" />
-          </Labeled>
-          <Labeled id="do-phone" label="Phone (Optional)">
-            <Input id="do-phone" />
-          </Labeled>
-        </div>
-      }
-      bad={
-        <div className={`${narrow} flex flex-col gap-4`}>
-          <Labeled id="dont-name" label="Name *">
-            <Input id="dont-name" />
-          </Labeled>
-          <Labeled id="dont-phone" label="Phone">
-            <Input id="dont-phone" />
-          </Labeled>
-        </div>
-      }
-      badNote="a marker on the required field, nothing on the optional one"
-    />
-  ),
-  "Give every field a short label": (
-    <DoDont
-      good={
-        <Labeled id="do-email" label="Email">
-          <Input id="do-email" placeholder="name@example.com" />
-        </Labeled>
-      }
-      goodNote="the placeholder is an example"
-      bad={
-        <Input
-          className={narrow}
-          aria-label="Email"
-          placeholder="Please enter your email"
-        />
-      }
-      badNote="no label, an instruction in the placeholder"
-    />
-  ),
 }
 
 export const disabledExamples = {
@@ -160,29 +113,6 @@ export const moneyExamples = {
   ),
 }
 
-export const fileExamples = {
-  "Say what the drop zone accepts": (
-    <DoDont
-      good={
-        <div className={narrow}>
-          <FileDrop
-            id="do-drop"
-            label="Upload files"
-            hint="PDF or XLSX, up to 4 MB each."
-            onFiles={() => {}}
-          />
-        </div>
-      }
-      bad={
-        <div className={narrow}>
-          <FileDrop id="dont-drop" label="Upload files" onFiles={() => {}} />
-        </div>
-      }
-      badNote="no word on what it takes"
-    />
-  ),
-}
-
 const STAGES = ["Discovery", "Demo", "Proposal"]
 
 export const reorderExamples = {
@@ -218,9 +148,6 @@ export const reorderExamples = {
     />
   ),
 }
-
-// Buttons and Actions imports this; its rules have no pair in this file.
-export const actionExamples = {}
 
 export const cardTileExamples = {
   "Label what a tile's number counts": (

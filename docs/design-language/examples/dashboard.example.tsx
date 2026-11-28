@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/chart"
 import { dayRangeLabel, isDay, money, percent } from "@/lib/format"
 import { EmptyMessage, StatTile, TitledCard } from "../recipes"
-import { BeforeAfter, Screen } from "./before-after"
 
 // Sales Portal's dashboard as an example: one date range sets the span, the subtitle states it, and every tile and
 // chart adds up the same months. The app started counting in December 2025; today is 11/23/2026.
@@ -221,69 +220,4 @@ export function DashboardPage() {
       </div>
     </>
   )
-}
-
-/** The dashboard in the page's frame. */
-export function DashboardExample() {
-  return (
-    <Screen caption="Pick another span: the subtitle, every tile, and both charts follow. Make the window narrower: the charts stack, then the tiles go two to a row.">
-      <DashboardPage />
-    </Screen>
-  )
-}
-
-/** A span picker on each card, against one range for the page that the subtitle states. */
-export function DashboardBeforeAfter() {
-  const spans = (initial: Range) => (
-    <Select defaultValue={initial}>
-      <SelectTrigger size="sm" aria-label="Date range" className="w-36">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        {Object.entries(RANGES)
-          .filter(([key]) => key !== "custom")
-          .map(([key, label]) => (
-            <SelectItem key={key} value={key}>
-              {label}
-            </SelectItem>
-          ))}
-      </SelectContent>
-    </Select>
-  )
-  return (
-    <BeforeAfter
-      beforeNote="each card picks its own span, so the two numbers count different months and nothing says which"
-      afterNote="one range under the header sets the span for every figure, and the subtitle states it"
-      before={
-        <>
-          <PageHeader title="Dashboard" />
-          <TitledCard title="New Opportunities" action={spans("quarter")}>
-            <div className="px-4 pb-4">
-              <StatTile plain label="Created" value={38} />
-            </div>
-          </TitledCard>
-          <TitledCard title="Closed Won" action={spans("twelve")}>
-            <div className="px-4 pb-4">
-              <StatTile plain label="Won" value={44} />
-            </div>
-          </TitledCard>
-        </>
-      }
-      after={
-        <>
-          <PageHeader title="Dashboard" subtitle="10/01/2026–12/31/2026" />
-          {spans("quarter")}
-          <div className="grid grid-cols-2 gap-4">
-            <StatTile label="New Opportunities" value={38} />
-            <StatTile label="Closed Won" value={9} />
-          </div>
-        </>
-      }
-    />
-  )
-}
-
-export const dashboardExamples = {
-  "How it looks and behaves": <DashboardExample />,
-  "Before and after": <DashboardBeforeAfter />,
 }

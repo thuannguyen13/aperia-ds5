@@ -36,18 +36,28 @@ npm run dev      # start Storybook at http://localhost:6006
 | `npm run build:storybook` | Build Storybook for static deployment |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
-| `npm run typecheck` | TypeScript check (no emit) |
+| `npm run typecheck` | TypeScript check of the library and the docs (no emit) |
+| `npm run check:docs` | Check the design skill's pages against the page standard and its generated page list |
+| `npm run test:docs` | Test the docs checks |
+| `npm run skill:pages` | Regenerate the page list at the end of `SKILL.md` |
 | `npm run cc:publish` | Publish all Code Connect templates to Figma |
+| `npm run cc:audit` | Print a check of every Code Connect template's Figma property names, to run in the Figma file |
 | `npm run generate:icons` | Regenerate the icon Code Connect templates from Figma (needs `FIGMA_ACCESS_TOKEN` in `.env.local`) |
 | `npm run publish:icons` | Publish the icon Code Connect templates to Figma |
 
 ### Adding a new component
 
 1. Scaffold with the `shadcn` CLI
-2. Move into `components/ui/<name>/<name>.tsx`
+2. Move into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it (`export * from "./<name>"`) so shadcn's
+   `@/components/ui/<name>` imports resolve
 3. Re-export from `components/ui/index.ts`
-4. Run `npm run build:lib`
-5. Optionally add a `<name>.figma.ts` Code Connect template beside it
+4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `docs/design-language/site.ts`; paste the order
+   from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
+5. Run `node scripts/component-docs.mjs`, which writes its skill file,
+   `plugins/aperia-ds5/skills/design/components/<name>.md`; write its lead above the marker line, then run
+   `npm run check:docs`
+6. Run `npm run build:lib`
+7. Optionally add a `<name>.figma.ts` Code Connect template beside it
 
 ### Design tokens
 
@@ -157,6 +167,8 @@ under it. Sort sets the order; `headingSort` lets the column headings set it too
 | `aperia-ds5/chart` | Chart components and all of recharts (needs `recharts` installed) |
 | `aperia-ds5/data-table` | `DataTable` and all of TanStack Table (needs `@tanstack/react-table` installed) |
 | `aperia-ds5/utils` | `cn()` (clsx + tailwind-merge) |
+| `aperia-ds5/format` | How dates, times, money and counts are written (`formatDate`, `money`, `ago`, `plural` and more), pure functions |
+| `aperia-ds5/list` | The list helpers (`filterRows`, `sortRows`, `pageRows` and their types), safe on the server |
 | `aperia-ds5/theme-provider` | `ThemeProvider` |
 | `aperia-ds5/base.css` | Styles, tokens, and Tailwind config |
 
@@ -218,7 +230,7 @@ A board or wide table renders `<FullWidth />` to fill the pane.
 
 Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<RecordActions … />}`, `properties`); its
 title fills the breadcrumb's last crumb. A table row opens its record with `<TableRow {...opensOnClick(label, open)}>`.
-The stories under UI/App Shell show a list page, a record page, Dark and phone width.
+The stories under Components/Navigation/App Shell show a list page, a record page, Dark and phone width.
 
 ## Agent skill
 

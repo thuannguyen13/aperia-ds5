@@ -28,7 +28,7 @@ import {
 } from "aperia-ds5"
 import { type SortField } from "aperia-ds5/list"
 import { TitledCard } from "../recipes"
-import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
+import { AppSidebar, type AppPage, type AppPageGroup } from "../recipes/app-sidebar"
 
 // Compositions that lay out by the window, drawn in their own frame for an Anatomy drawing (anatomy.tsx, `story`), so
 // they show as on a desktop at every width of the docs page. Hidden from the sidebar.
@@ -42,24 +42,21 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const GROUPS: AppPageGroup[] = [
-  {
-    items: [
-      { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
-      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
-      { href: "/prospects", label: "Prospects", icon: Building2Icon },
-      { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
-      { href: "/settings", label: "Settings", icon: SettingsIcon },
-    ],
-  },
+const PAGES: AppPage[] = [
+  { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
+  { href: "/prospects", label: "Prospects", icon: Building2Icon },
+  { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
+  { href: "/settings", label: "Settings", icon: SettingsIcon },
 ]
+const GROUPS: AppPageGroup[] = [{ items: PAGES }]
 
 // The Sidebar page's drawing shows a group with a label, so every part of a sidebar is marked.
 const LABELED_GROUPS: AppPageGroup[] = [
-  { items: GROUPS[0].items.filter((item) => item.href !== "/settings") },
+  { items: PAGES.filter((item) => item.href !== "/settings") },
   {
     label: "Workspace",
-    items: GROUPS[0].items.filter((item) => item.href === "/settings"),
+    items: PAGES.filter((item) => item.href === "/settings"),
   },
 ]
 

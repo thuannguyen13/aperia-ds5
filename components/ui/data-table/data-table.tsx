@@ -69,7 +69,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty/empty"
-import { Input } from "@/components/ui/input"
 import {
   Table,
   TableBody,
@@ -413,8 +412,6 @@ function DataTable<TData extends RowData>({
   headingSort = false,
   empty,
   children,
-  filterColumn,
-  filterPlaceholder,
 }: {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
@@ -439,10 +436,6 @@ function DataTable<TData extends RowData>({
   empty?: DataTableEmptyState
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
   children?: React.ReactNode
-  /** @deprecated Use `search={{ placeholder, column }}`. */
-  filterColumn?: string
-  /** @deprecated Use `search={{ placeholder, column }}`. */
-  filterPlaceholder?: string
 }) {
   const table = useDataTable({ columns, data })
   // Aperia: a list with no rows has nothing to search, filter or sort, so its empty state stands alone.
@@ -453,15 +446,7 @@ function DataTable<TData extends RowData>({
       {!isEmpty && (
         <DataTableToolbar
           table={table}
-          search={
-            search ??
-            (filterColumn
-              ? {
-                  placeholder: filterPlaceholder ?? "Search",
-                  column: filterColumn,
-                }
-              : undefined)
-          }
+          search={search}
           filters={filters}
           sort={sort}
           actions={actions}
@@ -479,30 +464,6 @@ function DataTable<TData extends RowData>({
       />
       {!isEmpty && <DataTablePagination table={table} noun={noun} />}
     </div>
-  )
-}
-
-/** @deprecated Use `DataTableToolbar`'s `search`, which draws the list's search field. */
-function DataTableFilter<TData extends RowData>({
-  table,
-  column,
-  placeholder = "Filter...",
-  className,
-}: {
-  table: DataTableInstance<TData>
-  column: string
-  placeholder?: string
-  className?: string
-}) {
-  return (
-    <Input
-      placeholder={placeholder}
-      value={(table.getColumn(column)?.getFilterValue() as string) ?? ""}
-      onChange={(event) =>
-        table.getColumn(column)?.setFilterValue(event.target.value)
-      }
-      className={cn("max-w-sm", className)}
-    />
   )
 }
 
@@ -698,21 +659,6 @@ function DataTableContent<TData extends RowData>({
   )
 }
 
-/**
- * @deprecated Column headings no longer sort: pass `sort` to `DataTable` or `DataTableToolbar`, and write the heading as
- * a plain `header: "Merchant"`. This renders the title as plain text.
- */
-function DataTableColumnHeader<TData extends RowData, TValue>({
-  title,
-  className,
-}: {
-  column?: Column<DataTableFeatures, TData, TValue>
-  title: string
-  className?: string
-}) {
-  return <div className={className}>{title}</div>
-}
-
 /** The table's footer: its count and pages, drawn by `ListPager` as under every list. */
 function DataTablePagination<TData extends RowData>({
   table,
@@ -786,9 +732,7 @@ function DataTableViewOptions<TData extends RowData>({
 
 export {
   DataTable,
-  DataTableColumnHeader,
   DataTableContent,
-  DataTableFilter,
   DataTablePagination,
   DataTableToolbar,
   DataTableViewOptions,

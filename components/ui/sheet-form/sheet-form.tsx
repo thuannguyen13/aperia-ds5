@@ -145,7 +145,6 @@ export function SheetForm({
   onSubmit,
   pending,
   submit,
-  ready = true,
   readOnly = false,
   start,
   beside,
@@ -159,11 +158,6 @@ export function SheetForm({
   pending: boolean
   /** The save button's label, a verb and its object: "Save Changes", "Add Contact". */
   submit: string
-  /**
-   * @deprecated Leave the save button enabled and check on save, so pressing it shows what is missing (Errors and
-   * Validation). False still disables the button, for apps that set it.
-   */
-  ready?: boolean
   /** Shows the record to someone who may not change it: disabled fields, and Close with `start` in the footer. */
   readOnly?: boolean
   /**
@@ -267,7 +261,7 @@ export function SheetForm({
         {!readOnly && (
           <Button
             type="submit"
-            disabled={pending || !ready}
+            disabled={pending}
             aria-busy={pending || undefined}
           >
             {pending && <Spinner data-icon="inline-start" />}

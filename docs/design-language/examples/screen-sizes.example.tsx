@@ -11,9 +11,9 @@ import { Badge, Button, ToggleGroup, ToggleGroupItem } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Screen } from "./before-after"
 
-// The Scaffold page's diagram: the screen's regions (sidebar, pane header, page column, and sheet), drawn small from the shell's
-// own tokens (the sidebar navy, the page background, the border, the overlay, the panel shadow), on a desktop and on
-// a phone. The frames are inert: a picture of a screen, not one to use.
+// The Screen Sizes page's diagram, in its Principles: the screen's regions (sidebar, pane header, page column, and
+// sheet), drawn small from the shell's own tokens (the sidebar navy, the page background, the border, the overlay, the
+// panel shadow), on a desktop and on a phone. The frames are inert: a picture of a screen, not one to use.
 
 type Layer = "page" | "sheet" | "dialog" | "sidebar"
 
@@ -258,7 +258,7 @@ function Phone({ layer }: { layer: Layer }) {
 }
 
 /** The regions on a desktop and on a phone, with a sheet, a dialog, or the phone's sidebar open on request. */
-export function ScaffoldDiagram() {
+export function ScreenSizesDiagram() {
   const [layer, setLayer] = useState<Layer>("page")
   return (
     <Screen
@@ -303,6 +303,6 @@ export function ScaffoldDiagram() {
   )
 }
 
-export const scaffoldExamples = {
-  "@intro": <ScaffoldDiagram />,
+export const screenSizesExamples = {
+  "@intro": <ScreenSizesDiagram />,
 }

@@ -226,6 +226,57 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   instance. Its `Detail` slot (with `Show Detail`) maps to `detail`, and its Hover, Active and Focused states match
   the code. `Sidebar / Header Button` is 32px and is the Sidebar's `SidebarTrigger`.
 
+### Breaking: deprecated APIs removed
+
+Sales Portal and Titan import the chart parts from the root and pass `SheetForm`'s `ready`, so both change as shown
+below. No app uses the removed DataTable parts.
+
+- **Removed the chart parts from the root barrel.** `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`,
+  `ChartLegend`, `ChartLegendContent`, `ChartStyle` and `ChartConfig` come only from `aperia-ds5/chart`, beside
+  recharts and the house chrome. Move them to that import line.
+
+  ```tsx
+  // before
+  import { CardContent, ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "aperia-ds5"
+  import { Bar, BarChart, XAxis } from "recharts"
+  // after
+  import { CardContent } from "aperia-ds5"
+  import { Bar, BarChart, XAxis, ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "aperia-ds5/chart"
+  ```
+
+- **Removed `DataTableFilter`, `DataTableColumnHeader`, and `DataTable`'s `filterColumn` and `filterPlaceholder`.**
+  A hand-built table puts `DataTableToolbar` where `DataTableFilter` was, with `search`. A heading is plain text, and
+  `headingSort` lets the headings that `sort` names sort the table.
+
+  ```tsx
+  // before
+  <DataTable columns={columns} data={rows} filterColumn="email" filterPlaceholder="Search emails" />
+  { accessorKey: "merchant", header: ({ column }) => <DataTableColumnHeader column={column} title="Merchant" /> }
+  // after
+  <DataTable columns={columns} data={rows} search={{ placeholder: "Search emails", column: "email" }} />
+  { accessorKey: "merchant", header: "Merchant" }
+  ```
+
+- **Removed `SheetForm`'s `ready`.** The save button stays enabled while the save is not running, and pressing it
+  checks the form, so people see what is missing (Errors and Validation). Delete the prop, and check the draft in
+  `onSubmit` with `form.check(schema, draft)`, which returns the parsed values or null with each field's message
+  shown. A save that must wait, such as for an upload (`isUploading(files)`), waits in `onSubmit`.
+
+  ```tsx
+  // before
+  <SheetForm form={form} onSubmit={save} pending={pending} submit="Save Changes" ready={Boolean(draft.name.trim())}>
+  // after
+  <SheetForm
+    form={form}
+    onSubmit={() => {
+      const values = form.check(schema, draft)
+      if (values) save(values)
+    }}
+    pending={pending}
+    submit="Save Changes"
+  >
+  ```
+
 ### Added and changed with the cuts
 
 - **Added `DatePicker`** (and `type DayRange`). It is shadcn's Date Picker composition, an outline button that opens a

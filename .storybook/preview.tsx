@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react"
+import type { Preview } from "@storybook/react-vite"
 import { TooltipProvider } from "../components/ui/tooltip/tooltip"
 import "./preview.css"
 import { docsTheme } from "./theme"

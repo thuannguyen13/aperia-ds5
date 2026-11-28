@@ -146,7 +146,6 @@ A message that no field holds says what happened and how to recover. It adds why
 
 - Check with `form.check(schema, draft)` from `useSheetForm` when the save is pressed. It shows each field's first message, moves focus to the first field in error, and checks those fields again on blur.
 - Pass the server's refusal to `form.refused({ error, field? })`. With `field` it shows under that field, and without it above the buttons.
-- Leave `SheetForm`'s `ready` at its default, so the save button stays enabled.
 - Mark a field in error with `aria-invalid` on its control and a `FieldError` under it, inside its [`Field`](../components/field.md).
 - Trim text values in the schema with zod's `z.string().trim()`, except a password.
 - A confirmation that fails has an `AlertDialogAction` `onClick` that returns a rejecting Promise, and the dialog shows its `error`.

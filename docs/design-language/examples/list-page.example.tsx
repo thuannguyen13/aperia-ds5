@@ -1,21 +1,10 @@
 import { useState } from "react"
-import {
-  ArrowUpDownIcon,
-  Building2Icon,
-  FilterIcon,
-  InfoIcon,
-  PlusIcon,
-  SearchIcon,
-} from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import {
   Badge,
   Button,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   ListPager,
   ListToolbar,
-  NoResults,
   PageHeader,
   Table,
   TableBody,
@@ -23,8 +12,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  ToggleGroup,
-  ToggleGroupItem,
   UNSORTED,
   filterRows,
   opensOnClick,
@@ -34,8 +21,7 @@ import {
   type SortField,
   Card,
 } from "aperia-ds5"
-import { EmptyMessage, ListSkeleton, MoneyValue } from "../recipes"
-import { BeforeAfter, Screen } from "./before-after"
+import { MoneyValue } from "../recipes"
 
 type Prospect = {
   id: number
@@ -126,8 +112,6 @@ const SORTS: SortField<Prospect>[] = [
   },
 ]
 
-type State = "list" | "none" | "empty" | "loading"
-
 function ProspectsTable({ rows }: { rows: Prospect[] }) {
   return (
     <Card>
@@ -159,125 +143,6 @@ function ProspectsTable({ rows }: { rows: Prospect[] }) {
         </TableBody>
       </Table>
     </Card>
-  )
-}
-
-/** The Prospects page: header, toolbar with chips and Sort, the table, and its no-match, empty and loading states. */
-export function ListPageExample() {
-  const [state, setState] = useState<State>("list")
-  const [query, setQuery] = useState("")
-  const [rules, setRules] = useState<FilterRule[]>([
-    { field: "stage", operator: "is", values: ["Demo", "Proposal"] },
-  ])
-  const [sort, setSort] = useState(UNSORTED)
-  const searched = PROSPECTS.filter((row) =>
-    row.name.toLowerCase().includes(query.toLowerCase())
-  )
-  const rows =
-    state === "none"
-      ? []
-      : sortRows(filterRows(searched, FIELDS, rules), SORTS, sort)
-
-  const header = (
-    <PageHeader
-      title="Prospects"
-      subtitle="Companies you are working to sign."
-    />
-  )
-
-  return (
-    <Screen
-      controls={
-        <>
-          <span>Show</span>
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            size="sm"
-            aria-label="State to show"
-            value={state}
-            onValueChange={(next) => next && setState(next as State)}
-          >
-            <ToggleGroupItem value="list">List</ToggleGroupItem>
-            <ToggleGroupItem value="none">No Match</ToggleGroupItem>
-            <ToggleGroupItem value="empty">Empty</ToggleGroupItem>
-            <ToggleGroupItem value="loading">Loading</ToggleGroupItem>
-          </ToggleGroup>
-        </>
-      }
-      caption="Add or change a filter, sort, or search. Click a row: the whole row opens the prospect."
-    >
-      {state === "loading" ? (
-        <ListSkeleton
-          title={120}
-          actions={1}
-          filters={1}
-          sort
-          columns={[2, 1.5, 1, 1]}
-          rows={6}
-          rowHeight={37}
-        />
-      ) : state === "empty" ? (
-        <>
-          {header}
-          <EmptyMessage
-            icon={Building2Icon}
-            title="No Prospects"
-            className="surface"
-            action={<Button>Add Prospect</Button>}
-          />
-        </>
-      ) : (
-        <>
-          {header}
-          <ListToolbar
-            search={{
-              placeholder: "Search prospects",
-              value: query,
-              onChange: setQuery,
-            }}
-            filters={{ fields: FIELDS, value: rules, onChange: setRules }}
-            shown={rows.length}
-            total={PROSPECTS.length}
-            noun={["prospect", "prospects"]}
-            sort={{ fields: SORTS, value: sort, onChange: setSort }}
-            actions={
-              <Button>
-                <PlusIcon data-icon="inline-start" />
-                Add Prospect
-              </Button>
-            }
-          />
-          {rows.length === 0 ? (
-            <NoResults
-              className="surface"
-              by={
-                query && rules.length
-                  ? "both"
-                  : rules.length
-                    ? "filters"
-                    : "search"
-              }
-              onClear={() => {
-                setQuery("")
-                setRules([])
-                setState("list")
-              }}
-            />
-          ) : (
-            <>
-              <ProspectsTable rows={rows} />
-              <ListPager
-                page={1}
-                total={rows.length}
-                noun={["prospect", "prospects"]}
-                onPageChange={() => {}}
-              />
-            </>
-          )}
-        </>
-      )}
-    </Screen>
   )
 }
 
@@ -323,114 +188,4 @@ export function ProspectsPage() {
       />
     </>
   )
-}
-
-const MERCHANTS = [
-  { mid: "492001837716", name: "Harbor Lane Bistro LLC", score: 748 },
-  { mid: "492001902245", name: "Apex Digital Goods Inc", score: 911 },
-]
-
-/** Titan's hand-built toolbar and linked names, against ListToolbar and rows that open. */
-export function ListPageBeforeAfter() {
-  return (
-    <BeforeAfter
-      beforeNote="a toolbar built by hand; blue names, a Details button on each row, headings that sort"
-      afterNote="the library’s toolbar, Sort at its end; plain names, the row opens the merchant, and the count under the list"
-      before={
-        <>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" className="ml-auto">
-              <FilterIcon data-icon="inline-start" />
-              Filter
-            </Button>
-            <InputGroup className="w-44">
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-              <InputGroupInput aria-label="Search" placeholder="Search MID" />
-            </InputGroup>
-          </div>
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>
-                    MID <ArrowUpDownIcon className="inline size-3.5" />
-                  </TableHead>
-                  <TableHead>
-                    Merchant Name{" "}
-                    <ArrowUpDownIcon className="inline size-3.5" />
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {MERCHANTS.map((row) => (
-                  <TableRow key={row.mid}>
-                    <TableCell className="tabular-nums">{row.mid}</TableCell>
-                    <TableCell>
-                      <span className="flex flex-wrap items-center gap-2">
-                        <a href="#" className="text-link">
-                          {row.name}
-                        </a>
-                        <Badge variant="outline">
-                          <InfoIcon />
-                          DQ Details
-                        </Badge>
-                      </span>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-        </>
-      }
-      after={
-        <>
-          <ListToolbar
-            search={{
-              placeholder: "Search MID or merchant name",
-              value: "",
-              onChange: () => {},
-            }}
-            shown={2}
-            total={2}
-            noun={["merchant", "merchants"]}
-          />
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>MID</TableHead>
-                  <TableHead>Merchant Name</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {MERCHANTS.map((row) => (
-                  <TableRow
-                    key={row.mid}
-                    {...opensOnClick(`Open ${row.name}`, () => {})}
-                  >
-                    <TableCell className="tabular-nums">{row.mid}</TableCell>
-                    <TableCell>{row.name}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-          <ListPager
-            page={1}
-            total={2}
-            noun={["merchant", "merchants"]}
-            onPageChange={() => {}}
-          />
-        </>
-      }
-    />
-  )
-}
-
-export const listPageExamples = {
-  "How it looks and behaves": <ListPageExample />,
-  "Before and after": <ListPageBeforeAfter />,
 }

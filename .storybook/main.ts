@@ -31,12 +31,18 @@ const config: StorybookConfig = {
       tailwindcss(),
     ]
     // The skill's compositions (docs/design-language) import "aperia-ds5" as an app would; point it at the source,
-    // not dist/, so they share the stories' React contexts (tooltip, sidebar).
+    // not dist/, so they share the stories' React contexts (tooltip, sidebar). Every subpath has its alias: one left
+    // out resolves through package.json's exports to dist/, which is stale or missing in this repo.
     config.resolve = {
       ...config.resolve,
       alias: [
         { find: /^aperia-ds5$/, replacement: path.resolve(__dirname, "../components/ui/index.ts") },
         { find: /^aperia-ds5\/utils$/, replacement: path.resolve(__dirname, "../lib/utils.ts") },
+        { find: /^aperia-ds5\/format$/, replacement: path.resolve(__dirname, "../lib/format.ts") },
+        { find: /^aperia-ds5\/list$/, replacement: path.resolve(__dirname, "../lib/list.ts") },
+        { find: /^aperia-ds5\/chart$/, replacement: path.resolve(__dirname, "../components/ui/chart/index.ts") },
+        { find: /^aperia-ds5\/data-table$/, replacement: path.resolve(__dirname, "../components/ui/data-table/index.ts") },
+        { find: /^aperia-ds5\/theme-provider$/, replacement: path.resolve(__dirname, "../components/theme-provider.tsx") },
         { find: "@", replacement: path.resolve(__dirname, "..") },
       ],
     }

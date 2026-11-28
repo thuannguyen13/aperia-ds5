@@ -3,7 +3,7 @@ import path from "path"
 
 const shared = {
   format: ["esm"] as const,
-  external: ["react", "react-dom", "next", "next-themes"],
+  external: ["react", "react-dom", "next-themes"],
   esbuildOptions(options: { alias?: Record<string, string> }) {
     options.alias = { "@": path.resolve("./") }
   },

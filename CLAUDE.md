@@ -7,6 +7,8 @@ All shadcn components live under `components/ui/<name>/<name>.tsx` and are re-ex
 
 Code Connect templates (`<kebab-name>.figma.ts` files) live alongside their component in the same subfolder.
 
+A shadcn component's folder keeps its `index.ts` (`export * from "./<name>"`), even when nothing in the repo imports it: shadcn code imports `@/components/ui/<name>` (the `ui` alias in `components.json`), and the folder's `index.ts` is what makes that path resolve, so a refreshed or newly added shadcn component works without rewriting its imports. The root barrel imports each component's file directly.
+
 ### Charts
 
 Charts are imported from the `aperia-ds5/chart` subpath, not the root barrel:
@@ -17,7 +19,7 @@ import { BarChart, Bar, XAxis, ChartContainer, ChartGrid, ChartTip, chartAxisPro
 
 The subpath re-exports all of recharts alongside the DS5 chart components and the house chrome, so a chart needs one import line. The recharts primitives cannot go in the root barrel: recharts exports `Label` and `Tooltip`, which collide with the DS5 components of those names, and a star export loses to an explicit one, so `import { Label } from "aperia-ds5"` would silently resolve to the form label.
 
-The root barrel still exports `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartStyle` and `ChartConfig` so 0.1.6 consumers keep working. Both paths resolve to the same module, so mixing them is safe, but new code uses the subpath.
+The root barrel exports no chart parts (removed in 0.4.0): every chart import, `ChartContainer` and `ChartConfig` included, comes from `aperia-ds5/chart`.
 
 `recharts` is a **peer** dependency. It passes chart state through React context, so the app and DS5 must resolve one copy: two copies break tooltips and axes with no error. Keep it out of `dependencies`.
 
@@ -25,7 +27,7 @@ The chrome (`CHART_AXIS`, `CHART_MARGIN`, `ChartGrid`, `ChartTip`, `chartAxisPro
 
 ### Data table
 
-`DataTable` is imported from the `aperia-ds5/data-table` subpath, which re-exports all of `@tanstack/react-table` beside `DataTable` and the parts it is built from: `useDataTable`, `DataTableToolbar`, `DataTableContent`, `DataTableViewOptions`, `DataTablePagination`, `dataTableFeatures` and `dataTableDefaultColumn` (`DataTableFilter` and `DataTableColumnHeader` remain, deprecated). TanStack exports a `Table` type, so it stays out of the root barrel for the same reason recharts does.
+`DataTable` is imported from the `aperia-ds5/data-table` subpath, which re-exports all of `@tanstack/react-table` beside `DataTable` and the parts it is built from: `useDataTable`, `DataTableToolbar`, `DataTableContent`, `DataTableViewOptions`, `DataTablePagination`, `dataTableFeatures` and `dataTableDefaultColumn`. TanStack exports a `Table` type, so it stays out of the root barrel for the same reason recharts does.
 
 Use `DataTable` by default. Build from the parts only for a different layout, actions on selected rows, or state the app owns (server paging): the "Build your own" docs page beside the DataTable stories shows both. `DataTable` must stay built only from those exported parts, so a hand-built table looks the same. `DataTable` is the list pattern packaged (decided 2026-11-24): `DataTableToolbar` is `ListToolbar` driven by the table's state (search, filters, `SortControl`, actions, and the Columns menu in its slot when `columnsMenu` is set; it is off by default since 2026-11-25, because it only shows and hides columns), headings are plain text unless `headingSort` is set (an option since 2026-11-25, off by default: a heading and Sort set one sort, so each shows the other's change), and the footer is `ListPager`. The layout follows the Figma Data Table node (`18719:212930`): toolbar and footer `py-4` on the page, and the table in a headerless `Card` (decided 2026-11-27: a group of items sits in a Card; Figma's Content slot has the same fill, edge, shadow and corners). A `DataTable` with no rows at all shows only its empty state (no toolbar, headings or footer) in its Card; `empty` sets the title, line, icon and actions, and `isDataTableEmpty` lets hand-built tables do the same (decided 2026-11-28).
 

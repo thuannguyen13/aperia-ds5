@@ -9,10 +9,20 @@
 .DS_Store
 *.pem
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# logs (npm and yarn debug logs, Storybook's debug-storybook.log)
+*.log
+
+# tool caches
+/.fallow/
+.eslintcache
+
+# Playwright, if it is run from the root
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Vercel CLI link
+/.vercel/
 
 # env files
 .env
@@ -29,6 +39,6 @@ skills-lock.json
 # sensitive resources
 /resources/
 
-
-# agent working files
+# agent working files, and temporary review stories (zz-*) that are never committed
 /.team/
+**/zz-*.stories.tsx

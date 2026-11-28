@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "types": ["@figma/code-connect/figma-types", "vite/client"],
+    "paths": {
+      "@/*": ["./*"],
+      "aperia-ds5": ["./components/ui/index.ts"],
+      "aperia-ds5/utils": ["./lib/utils.ts"],
+      "aperia-ds5/format": ["./lib/format.ts"],
+      "aperia-ds5/list": ["./lib/list.ts"],
+      "aperia-ds5/chart": ["./components/ui/chart/index.ts"],
+      "aperia-ds5/data-table": ["./components/ui/data-table/index.ts"],
+      "aperia-ds5/theme-provider": ["./components/theme-provider.tsx"]
+    }
+  },
+  "include": ["docs/**/*.ts", "docs/**/*.tsx"]
+}

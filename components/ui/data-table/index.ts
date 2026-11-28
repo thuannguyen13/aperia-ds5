@@ -7,9 +7,7 @@ export * from "@tanstack/react-table"
 
 export {
   DataTable,
-  DataTableColumnHeader,
   DataTableContent,
-  DataTableFilter,
   DataTablePagination,
   DataTableToolbar,
   DataTableViewOptions,
