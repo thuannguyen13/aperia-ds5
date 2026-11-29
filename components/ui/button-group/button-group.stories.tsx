@@ -6,7 +6,6 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "./button-gro
 const meta: Meta<typeof ButtonGroup> = {
   title: "Components/Actions/Button Group",
   component: ButtonGroup,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

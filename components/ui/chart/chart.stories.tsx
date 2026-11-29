@@ -1,27 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  Cell,
-  ComposedChart,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  RadialBar,
-  RadialBarChart,
-  Scatter,
-  ScatterChart,
-  XAxis,
-  YAxis,
-} from "."
+import { Bar, BarChart, Line, LineChart, XAxis, YAxis } from "."
 import {
   ChartContainer,
   ChartLegend,
@@ -102,34 +80,6 @@ const channelConfig: ChartConfig = {
   portal: { label: "Portal", color: "var(--chart-4)" },
   sms: { label: "SMS", color: "var(--chart-5)" },
   other: { label: "Other", color: "var(--chart-6)" },
-}
-
-const skills = [
-  { skill: "Speed", current: 80, target: 90 },
-  { skill: "Accuracy", current: 92, target: 95 },
-  { skill: "Coverage", current: 65, target: 85 },
-  { skill: "Tone", current: 88, target: 90 },
-  { skill: "Resolution", current: 72, target: 80 },
-]
-
-const skillConfig: ChartConfig = {
-  current: { label: "Current", color: "var(--chart-1)" },
-  target: { label: "Target", color: "var(--chart-2)" },
-}
-
-const accounts = [
-  { balance: 1200, utilization: 22 },
-  { balance: 3400, utilization: 48 },
-  { balance: 800, utilization: 15 },
-  { balance: 5600, utilization: 71 },
-  { balance: 2900, utilization: 39 },
-  { balance: 4100, utilization: 58 },
-  { balance: 6700, utilization: 83 },
-  { balance: 1900, utilization: 30 },
-]
-
-const accountConfig: ChartConfig = {
-  utilization: { label: "Utilization %", color: "var(--chart-1)" },
 }
 
 const axis = chartAxisProps()
@@ -216,149 +166,6 @@ function LineDemo() {
   )
 }
 
-function AreaDemo() {
-  return (
-    <ChartContainer config={monthlyConfig} className="h-64 w-full">
-      <AreaChart data={monthly} margin={CHART_MARGIN}>
-        <ChartGrid />
-        <XAxis dataKey="month" {...axis} />
-        <YAxis {...axis} />
-        <ChartTip indicator="line" />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Area
-          dataKey="expenses"
-          stackId="a"
-          type="natural"
-          fill="var(--color-expenses)"
-          fillOpacity={0.4}
-          stroke="var(--color-expenses)"
-        />
-        <Area
-          dataKey="revenue"
-          stackId="a"
-          type="natural"
-          fill="var(--color-revenue)"
-          fillOpacity={0.4}
-          stroke="var(--color-revenue)"
-        />
-      </AreaChart>
-    </ChartContainer>
-  )
-}
-
-function ComposedDemo() {
-  return (
-    <ChartContainer config={monthlyConfig} className="h-64 w-full">
-      <ComposedChart data={monthly} margin={CHART_MARGIN}>
-        <ChartGrid />
-        <XAxis dataKey="month" {...axis} />
-        <YAxis yAxisId="amount" {...axis} />
-        <YAxis yAxisId="pct" orientation="right" unit="%" {...axis} />
-        <ChartTip />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar
-          yAxisId="amount"
-          dataKey="revenue"
-          fill="var(--color-revenue)"
-          radius={4}
-        />
-        <Line
-          yAxisId="pct"
-          dataKey="margin"
-          stroke="var(--color-margin)"
-          strokeWidth={2}
-          dot={false}
-        />
-      </ComposedChart>
-    </ChartContainer>
-  )
-}
-
-function PieDemo({ donut = false }: { donut?: boolean }) {
-  return (
-    <ChartContainer
-      config={channelConfig}
-      className="mx-auto aspect-square h-64"
-    >
-      <PieChart>
-        <ChartTip hideLabel />
-        <Pie
-          data={channels}
-          dataKey="tickets"
-          nameKey="channel"
-          innerRadius={donut ? 60 : 0}
-          strokeWidth={2}
-        >
-          {channels.map((c) => (
-            <Cell key={c.channel} fill={c.fill} />
-          ))}
-        </Pie>
-        <ChartLegend content={<ChartLegendContent nameKey="channel" />} />
-      </PieChart>
-    </ChartContainer>
-  )
-}
-
-function RadarDemo() {
-  return (
-    <ChartContainer config={skillConfig} className="h-64 w-full">
-      <RadarChart data={skills}>
-        <ChartTip />
-        <PolarGrid />
-        <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11 }} />
-        <PolarRadiusAxis tick={false} axisLine={false} />
-        <Radar
-          dataKey="target"
-          stroke="var(--color-target)"
-          fill="var(--color-target)"
-          fillOpacity={0.2}
-        />
-        <Radar
-          dataKey="current"
-          stroke="var(--color-current)"
-          fill="var(--color-current)"
-          fillOpacity={0.5}
-        />
-        <ChartLegend content={<ChartLegendContent />} />
-      </RadarChart>
-    </ChartContainer>
-  )
-}
-
-function RadialBarDemo() {
-  return (
-    <ChartContainer
-      config={channelConfig}
-      className="mx-auto aspect-square h-64"
-    >
-      <RadialBarChart data={channels} innerRadius={30} outerRadius={110}>
-        <ChartTip hideLabel nameKey="channel" />
-        <RadialBar dataKey="tickets" background cornerRadius={4} />
-      </RadialBarChart>
-    </ChartContainer>
-  )
-}
-
-function ScatterDemo() {
-  return (
-    <ChartContainer config={accountConfig} className="h-64 w-full">
-      <ScatterChart margin={CHART_MARGIN}>
-        <ChartGrid />
-        <XAxis type="number" dataKey="balance" name="Balance" {...axis} />
-        <YAxis
-          type="number"
-          dataKey="utilization"
-          name="Utilization"
-          unit="%"
-          {...axis}
-        />
-        <ChartTip hideLabel />
-        <Scatter data={accounts} fill="var(--color-utilization)" />
-      </ScatterChart>
-    </ChartContainer>
-  )
-}
-
 const CHARTS = [
   { name: "Bar", recharts: "BarChart", Demo: BarDemo },
   { name: "Stacked bar", recharts: "BarChart + stackId", Demo: StackedBarDemo },
@@ -368,17 +175,6 @@ const CHARTS = [
     Demo: HorizontalBarDemo,
   },
   { name: "Line", recharts: "LineChart", Demo: LineDemo },
-  { name: "Stacked area", recharts: "AreaChart + stackId", Demo: AreaDemo },
-  { name: "Bar + line", recharts: "ComposedChart", Demo: ComposedDemo },
-  { name: "Pie", recharts: "PieChart", Demo: () => <PieDemo /> },
-  {
-    name: "Donut",
-    recharts: "PieChart + innerRadius",
-    Demo: () => <PieDemo donut />,
-  },
-  { name: "Radar", recharts: "RadarChart", Demo: RadarDemo },
-  { name: "Radial bar", recharts: "RadialBarChart", Demo: RadialBarDemo },
-  { name: "Scatter", recharts: "ScatterChart", Demo: ScatterDemo },
 ]
 
 /** Every chart type in one grid. */
@@ -421,41 +217,3 @@ export const HorizontalBarChart: Story = {
 
 /** A line for each series over time. */
 export const LineChartExample: Story = { name: "Line", render: LineDemo }
-
-/** Areas stacked on one another. */
-export const StackedAreaChart: Story = {
-  name: "Stacked Area",
-  render: AreaDemo,
-}
-
-/** Bars and a line on two axes. */
-export const ComposedBarLineChart: Story = {
-  name: "Bar and Line",
-  render: ComposedDemo,
-}
-
-/** A pie, and a donut with a hole in the middle. */
-export const PieChartExample: Story = {
-  name: "Pie and Donut",
-  render: () => (
-    <div className="flex flex-wrap justify-center gap-6">
-      <PieDemo />
-      <PieDemo donut />
-    </div>
-  ),
-}
-
-/** Series compared on several measures at once. */
-export const RadarChartExample: Story = { name: "Radar", render: RadarDemo }
-
-/** Rings that show each category against a full circle. */
-export const RadialBarChartExample: Story = {
-  name: "Radial Bar",
-  render: RadialBarDemo,
-}
-
-/** Points placed by two numbers, such as balance and utilization. */
-export const ScatterChartExample: Story = {
-  name: "Scatter",
-  render: ScatterDemo,
-}

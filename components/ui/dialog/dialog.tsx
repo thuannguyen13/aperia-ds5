@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 // Aperia: the header and footer stay in view and what sits between them scrolls.
-import { contentParts } from "@/components/ui/dialog/content-parts"
+import {
+  contentParts,
+  useDescribedBy,
+} from "@/components/ui/dialog/content-parts"
 
 function Dialog({
   ...props
@@ -61,11 +64,19 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  ref,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /** Whether the × at the top right shows. */
   showCloseButton?: boolean
 }) {
+  // Aperia: with no DialogDescription, nothing describes the dialog, and Radix does not warn (content-parts.tsx).
+  const described = useDescribedBy(
+    children,
+    [DialogDescription, "dialog-description"],
+    props,
+    ref
+  )
   // Aperia: a dialog is never taller than the screen, with 24px above and below, and takes no class from the app for
   // it. The header and footer stay in view, and what sits between them scrolls (content-parts.tsx). Its parts stack
   // from the top: in a dialog made taller, the space goes below the content and the footer stays at the bottom.
@@ -80,6 +91,7 @@ function DialogContent({
           className
         )}
         {...props}
+        {...described}
       >
         {contentParts(children, {
           header: [DialogHeader, "dialog-header"],

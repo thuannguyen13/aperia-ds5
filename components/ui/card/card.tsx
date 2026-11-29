@@ -12,12 +12,16 @@ function Card({
 }) {
   return (
     // Aperia: a table straight inside the card runs to its start and end edges, and its first and last cells sit on the card's 16px line.
+    // Aperia: a list of Items (ItemGroup) straight inside the card gets the same: its plain items run edge to edge, square,
+    // with their content on the card's line (12px in a small card; the padding is 1px less for the item's edge), and the
+    // card adds no space above or below it.
     // Aperia: `min-h-fit` keeps the card as tall as its content in a flex column, as `overflow-hidden` would let it shrink to the space left, so a sheet scrolls rather than the card's table. Cards in a row still shrink in width.
     <div
       data-slot="card"
       data-size={size}
       className={cn(
         "group/card flex min-h-fit flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground shadow-sm ring-[0.5px] ring-border has-data-[slot=card-footer]:pb-0 has-[>[data-slot=table-container]:first-child]:pt-0 has-[>[data-slot=table-container]:last-child]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&_[data-slot=table-container]_tr>*:first-child]:pl-4 [&_[data-slot=table-container]_tr>*:last-child]:pr-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "has-[>[data-slot=item-group]:first-child]:pt-0 has-[>[data-slot=item-group]:last-child]:pb-0 [&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:rounded-none [&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:px-[15px] data-[size=sm]:[&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:px-[11px]",
         className
       )}
       {...props}

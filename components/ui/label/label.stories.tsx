@@ -6,7 +6,6 @@ import { Checkbox } from "../checkbox/checkbox"
 const meta: Meta<typeof Label> = {
   title: "Components/Text Inputs/Label",
   component: Label,
-  tags: ["autodocs"],
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
     htmlFor: {

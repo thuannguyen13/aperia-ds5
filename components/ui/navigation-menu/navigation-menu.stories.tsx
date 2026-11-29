@@ -12,7 +12,6 @@ import {
 const meta: Meta<typeof NavigationMenu> = {
   title: "Components/Navigation/Navigation Menu",
   component: NavigationMenu,
-  tags: ["autodocs"],
 }
 
 export default meta

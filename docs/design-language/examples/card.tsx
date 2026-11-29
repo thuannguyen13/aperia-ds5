@@ -3,6 +3,8 @@ import {
   Button,
   Card,
   CardContent,
+  CardHeader,
+  CardTitle,
   PageHeader,
   Table,
   TableBody,
@@ -15,7 +17,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "aperia-ds5"
-import { DoDont } from "../blocks"
+import { DoDont, LiveOptions } from "../blocks"
 import { StateCards, forceState } from "../states"
 import { TaskTable, TitledCard, Wide } from "./shared"
 
@@ -73,7 +75,17 @@ function ProspectsPage({ titled }: { titled: boolean }) {
   )
 }
 
+const sized = (size: "default" | "sm") => (
+  <Card size={size} className="w-56">
+    <CardHeader>
+      <CardTitle>Tasks</CardTitle>
+    </CardHeader>
+    <CardContent className="text-muted-foreground">3 open</CardContent>
+  </Card>
+)
+
 export const cardExamples = {
+  Sizes: <LiveOptions items={{ default: sized("default"), sm: sized("sm") }} />,
   // A collapsible card's states, each the real card: Focus marks the title's button with the focus state's own styles.
   States: (
     <StateCards

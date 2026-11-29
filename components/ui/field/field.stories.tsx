@@ -19,7 +19,6 @@ const meta: Meta<typeof Field> = {
   args: {
     orientation: "vertical",
   },
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { FieldLegend, FieldError } } },
   argTypes: {
     orientation: {

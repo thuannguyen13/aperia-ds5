@@ -6,6 +6,7 @@ import { reorderingAnatomy } from "../examples/reordering-anatomy"
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { Captioned } from "../blocks"
+import { reorderingRuleExamples } from "../examples/list-pages"
 
 <Meta title="Patterns/Lists/Reordering" />
 
@@ -28,6 +29,7 @@ import { Captioned } from "../blocks"
       </>
     ),
     Anatomy: reorderingAnatomy,
+    ...reorderingRuleExamples,
     "Give every row one grip and no other way to move":
       reorderExamples["Give every row one grip and no other way to move"],
   }}

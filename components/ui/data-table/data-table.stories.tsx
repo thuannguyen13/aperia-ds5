@@ -173,15 +173,16 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
   { accessorKey: "email", header: "Email" },
   {
     accessorKey: "volume",
-    header: () => <div className="text-right">Volume</div>,
+    header: "Volume",
+    meta: { align: "right" },
     cell: ({ row }) => (
-      <div className="text-right tabular-nums">
+      <span className="tabular-nums">
         {new Intl.NumberFormat("en-US", {
           style: "currency",
           currency: "USD",
           maximumFractionDigits: 0,
         }).format(row.getValue("volume"))}
-      </div>
+      </span>
     ),
   },
   {
@@ -277,7 +278,6 @@ function DataTableUsage() {
 const meta: Meta<typeof DataTable<Merchant>> = {
   title: "Components/Lists and Tables/Data Table",
   component: DataTable,
-  tags: ["autodocs"],
   parameters: {
     layout: "padded",
     docs: {

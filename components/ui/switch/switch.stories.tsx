@@ -6,7 +6,7 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldTitle,
+  FieldLabel,
 } from "../field/field"
 import {
   Table,
@@ -20,7 +20,6 @@ import {
 const meta: Meta<typeof Switch> = {
   title: "Components/Selection/Switch",
   component: Switch,
-  tags: ["autodocs"],
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
     size: { control: "select", options: ["sm", "default"] },
@@ -54,9 +53,9 @@ type Story = StoryObj<typeof Switch>
 /** A switch with its label, which people can click to toggle it. */
 export const Default: Story = {
   render: (args) => (
-    <Field orientation="horizontal" className="w-fit">
+    <Field orientation="horizontal" className="w-64">
+      <FieldLabel htmlFor="mode">Airplane Mode</FieldLabel>
       <Switch id="mode" {...args} />
-      <Label htmlFor="mode">Airplane Mode</Label>
     </Field>
   ),
 }
@@ -64,25 +63,25 @@ export const Default: Story = {
 /** A switch that starts on. */
 export const Checked: Story = {
   render: () => (
-    <div className="flex items-center gap-2">
+    <Field orientation="horizontal" className="w-64">
+      <FieldLabel htmlFor="sync">Sync automatically</FieldLabel>
       <Switch id="sync" defaultChecked />
-      <Label htmlFor="sync">Sync automatically</Label>
-    </div>
+    </Field>
   ),
 }
 
 /** A disabled switch, off and on. */
 export const Disabled: Story = {
   render: () => (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
+    <div className="flex w-64 flex-col gap-3">
+      <Field orientation="horizontal" data-disabled="true">
+        <FieldLabel htmlFor="off">Off</FieldLabel>
         <Switch id="off" disabled />
-        <Label htmlFor="off">Off</Label>
-      </div>
-      <div className="flex items-center gap-2">
+      </Field>
+      <Field orientation="horizontal" data-disabled="true">
+        <FieldLabel htmlFor="on">On</FieldLabel>
         <Switch id="on" disabled defaultChecked />
-        <Label htmlFor="on">On</Label>
-      </div>
+      </Field>
     </div>
   ),
 }
@@ -90,28 +89,28 @@ export const Disabled: Story = {
 /** The two sizes. */
 export const Sizes: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
-      <div className="flex items-center gap-2">
+    <div className="flex w-64 flex-col gap-3">
+      <Field orientation="horizontal">
+        <FieldLabel htmlFor="small">Small</FieldLabel>
         <Switch id="small" size="sm" defaultChecked />
-        <Label htmlFor="small">Small</Label>
-      </div>
-      <div className="flex items-center gap-2">
+      </Field>
+      <Field orientation="horizontal">
+        <FieldLabel htmlFor="default">Default</FieldLabel>
         <Switch id="default" size="default" defaultChecked />
-        <Label htmlFor="default">Default</Label>
-      </div>
+      </Field>
     </div>
   ),
 }
 
-/** A title with a line of help text beside the switch. */
+/** A title with a line of help text, and the switch at the end. */
 export const WithDescription: Story = {
   render: () => (
-    <Field orientation="horizontal">
-      <Switch id="notifications" />
+    <Field orientation="horizontal" className="w-80">
       <FieldContent>
-        <FieldTitle>Notifications</FieldTitle>
+        <FieldLabel htmlFor="notifications">Notifications</FieldLabel>
         <FieldDescription>Receive updates about your account.</FieldDescription>
       </FieldContent>
+      <Switch id="notifications" />
     </Field>
   ),
 }

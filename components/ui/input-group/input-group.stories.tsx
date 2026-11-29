@@ -12,7 +12,6 @@ import {
 const meta: Meta<typeof InputGroup> = {
   title: "Components/Text Inputs/Input Group",
   component: InputGroup,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { InputGroupAddon } } },
 }
 
@@ -66,7 +65,7 @@ export const WithBothAddons: Story = {
       <InputGroupAddon align="inline-start">
         <InputGroupText>$</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput aria-label="Amount" placeholder="0.00" type="number" />
+      <InputGroupInput aria-label="Amount" placeholder="0.00" inputMode="decimal" />
       <InputGroupAddon align="inline-end">
         <InputGroupText>USD</InputGroupText>
       </InputGroupAddon>

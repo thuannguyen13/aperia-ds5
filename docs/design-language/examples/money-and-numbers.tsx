@@ -1,4 +1,7 @@
+import { useState } from "react"
 import {
+  MoneyField,
+  MoneyInput,
   Table,
   TableBody,
   TableCell,
@@ -7,7 +10,7 @@ import {
   TableRow,
 } from "aperia-ds5"
 import { money } from "aperia-ds5/format"
-import { DoDont } from "../blocks"
+import { DoDont, LiveOptions } from "../blocks"
 import { MoneyValue } from "../recipes"
 
 // Live Do / Don't pairs for the Money and Numbers page, keyed by the rule's heading.
@@ -17,7 +20,31 @@ const ROWS = [
   { name: "First National", value: 1840000 },
 ]
 
+// Each money field holds its own amount, as an app's form state would.
+function Amount({ field }: { field?: boolean }) {
+  const [value, setValue] = useState("48000")
+  return (
+    <div className="w-56">
+      {field ? (
+        <MoneyField
+          id="options-reserve-cap"
+          label="Reserve Cap"
+          value={value}
+          onChange={setValue}
+        />
+      ) : (
+        <MoneyInput aria-label="Rate" value={value} onChange={setValue} />
+      )}
+    </div>
+  )
+}
+
 export const moneyAndNumbersExamples = {
+  "Money fields": (
+    <LiveOptions
+      items={{ MoneyField: <Amount field />, MoneyInput: <Amount /> }}
+    />
+  ),
   "Line numbers up": (
     <DoDont
       stack

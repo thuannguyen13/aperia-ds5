@@ -9,7 +9,8 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
     <nav
       aria-label="breadcrumb"
       data-slot="breadcrumb"
-      className={cn(className)}
+      // Aperia: min-w-0, so in a row such as the pane header the trail can narrow and its crumbs end in "…".
+      className={cn("min-w-0", className)}
       {...props}
     />
   )
@@ -19,8 +20,11 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
       data-slot="breadcrumb-list"
+      // Aperia: one line, never wrapped; a crumb too long for it ends in "…" (Screen Sizes 2). A grid, not a flex row:
+      // its columns grow evenly up to each crumb's width, so short crumbs stay whole and the long ones share what is
+      // left, which leaves the current page the most room without cutting a short crumb away.
       className={cn(
-        "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground",
+        "grid grid-flow-col items-center justify-start gap-1.5 text-sm text-muted-foreground",
         className
       )}
       {...props}
@@ -32,7 +36,11 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1", className)}
+      // Aperia: min-w-0, so a crumb can narrow and end in "…"; an ellipsis crumb keeps its size.
+      className={cn(
+        "inline-flex min-w-0 items-center gap-1 has-data-[slot=breadcrumb-ellipsis]:min-w-auto",
+        className
+      )}
       {...props}
     />
   )
@@ -50,7 +58,11 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn("transition-colors hover:text-foreground", className)}
+      // Aperia: truncate, so a long crumb ends in "…".
+      className={cn(
+        "truncate transition-colors hover:text-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -63,7 +75,8 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-normal text-foreground", className)}
+      // Aperia: truncate, so a long page name ends in "…".
+      className={cn("truncate font-normal text-foreground", className)}
       {...props}
     />
   )

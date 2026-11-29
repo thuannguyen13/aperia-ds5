@@ -4,7 +4,6 @@ import { ScrollArea, ScrollBar } from "./scroll-area"
 const meta: Meta<typeof ScrollArea> = {
   title: "Components/Layout/Scroll Area",
   component: ScrollArea,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { ScrollBar } } },
 }
 

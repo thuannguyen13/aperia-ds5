@@ -457,6 +457,67 @@ What changed:
   `DataTableEmptyState`, and `DataTableContent` takes `noun` and `empty`. A table built from the parts leaves out the
   toolbar and footer when `isDataTableEmpty(table)` is true.
 
+**More fixes from writing every component page.** The page for each component was checked against what the three apps
+set by hand, and the component now does it.
+
+Migration for apps on 0.3.x: delete these, because the component does them.
+
+- `position="popper"` on `SelectContent` (it is the default; pass `position="item-aligned"` for the old look).
+- `collapsible` on an Accordion with `type="single"` (a second press closes the open item; `collapsible={false}` keeps one open).
+- `w-px` on a table column that holds only a checkbox or a button.
+- `aria-describedby={undefined}` on `SheetContent` and `DialogContent` with no description.
+- `align="start"` on `PopoverContent`, and the `align`, `closeDelay` and `w-72` you passed to `HoverCard`.
+- `data-invalid` on a `Field` whose control has `aria-invalid`.
+- `role="listitem"` on an `Item` inside an `ItemGroup`.
+- `pointer-coarse:min-h-11` on an option's row (a checkbox, radio or switch with its label).
+- A `flex` and `gap` class on a `RadioGroup` row: use `orientation="horizontal"`.
+
+What changed:
+
+- **`Item` is `role="listitem"` inside `ItemGroup`.** An `asChild` item keeps its own element's role, and a `role` you
+  pass wins.
+- **`DatePicker` takes `min` and `max`** (YYYY-MM-DD). The calendar disables the days outside them and its month and
+  year lists stop there. `max={today()}` is a day that has passed.
+- **`Field` is invalid when its control has `aria-invalid`,** so `data-invalid` is no longer needed. `data-invalid`
+  still marks it, and `data-invalid={false}` keeps it plain.
+- **Option labels are touch size on a touch screen.** A row with a checkbox, radio or switch is 44px tall and its
+  label fills the row. A choice card is 44px or more. A mouse sees no change.
+- **`DataTable` rows can open a record,** with `onRowOpen` and `rowLabel`, as `Table` rows do with `opensOnClick`: a
+  click, or Enter or Space on a focused row, calls `onRowOpen(row)`. A click on a control in the row stays the
+  control's.
+- **`PopoverContent` defaults to `align="start"`** (it was `center`), is never wider than the screen has room for, and
+  has no padding when it holds a `Command` or an `ItemGroup`. It stays 8px from the screen's edges, which also moves a
+  popover that opens near an edge. A trigger at the right end of a row passes `align="end"`.
+- **`SheetContent` and `DialogContent` pass `aria-describedby={undefined}` themselves** when they have no
+  description, so Radix does not warn.
+- **`HoverCard` defaults to `align="start"`, a 100ms close delay and 288px wide,** capped at the screen.
+- **`Select`'s list opens under its trigger** (`popper`). Pass `position="item-aligned"` for the old look.
+- **`Accordion` with `type="single"` closes the open item on a second press,** and its trigger is 44px tall on a
+  touch screen.
+- **`Checkbox` `indeterminate` shows a dash** in a filled box.
+- **`RadioGroup` takes `orientation="horizontal"`** for a row that wraps on a narrow screen.
+- **`Textarea` stops growing at `max-h-60`.**
+- **A table column that holds only a checkbox or a button hugs it,** with no `w-px`.
+- **`Carousel`'s Previous and Next sit inside its box,** so a `Card` cannot clip them.
+- **`Menubar` uses the ring edge** as the other menus do.
+- **`ScrollArea` shrinks in a flex column.** `Tooltip` needs no provider.
+- **Sidebar `outline` entries are readable in Light.**
+- **`Breadcrumb` stays on one line,** and a long crumb ends in "…".
+- **Clicking an `InputGroup` addon focuses a `textarea` too.**
+- **ListToolbar on a phone:** filters that are on no longer show as chips. The Filter button's count badge shows how
+  many, and its sheet lists and clears them.
+- **`Badge`:** `ghost` and `link` change on hover only as a link does, and a destructive link badge now changes on hover in
+  Dark.
+- **`AlertDescription` follows an Alert an app colors,** so a colored Alert needs no description color.
+- **`EmptyContent`'s actions sit in a centered row that wraps.**
+- **An `ItemGroup` straight inside a `Card` runs edge to edge,** with its text on the card's 16px line. This holds only
+  when it sits right in the `Card`, not inside `CardContent`: move one in `CardContent` up a level and drop its
+  negative margins.
+- **`AppAccount` sizes its avatar with `size`.**
+
+Also delete: hover overrides on badges, the description color on a colored Alert, `flex-row` on `EmptyContent`, the
+negative margins on an `ItemGroup` in a `Card`, and `p-0` on a `Popover` that holds a list.
+
 ### Docs
 
 The design docs and the agent skill were rebuilt.
@@ -469,6 +530,16 @@ The design docs and the agent skill were rebuilt.
   stays centered at every size, and its Composition puts long content between the header and the footer.
 - **Confirmations 2:** red marks only a loss that cannot be undone right away, so clearing filters or removing a tag is
   plain. Copy has a matching note.
+- **Apply Template is destructive unless it offers Undo** (Confirmations and Delete).
+- **Every component page shows its options, Choosing rules and Do and Don't.** The Options section, which Button
+  piloted, is on all 72 pages, each with a live example, and a pattern page was checked against the same bar.
+- **Banner Alerts is folded into Alert,** and a link to the old page opens Alert. Pattern components keep their
+  pattern page.
+- **Cards and Tiles rule 3 is retired:** page tabs on a record page are the app's choice.
+- **A red state uses `<Badge variant="destructive">`** (Status and Badge). Only states that are not red use an app's
+  own status colors.
+- **Cancel is `outline` in every footer,** sheets included.
+- **A finished action uses `toast.success` and a failure `toast.error`** in the docs and examples.
 - **Show More is a recipe,** not a component (`docs/design-language/recipes/show-more.tsx`, printed in Screen Sizes 2's
   Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
 - **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a

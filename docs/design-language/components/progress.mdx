@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/progress/progress.stories"
+import { ComponentHome } from "../component-page"
+import { progressExamples } from "../examples/progress"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/progress.md" after={progressExamples} />

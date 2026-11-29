@@ -2,6 +2,16 @@
 
 A sidebar lets people move between the pages of an app and reach Search, Notifications, and their account.
 
+## When to use
+
+- The navigation of an app whose shell has a sidebar, with its pages, Search, Notifications, and the account.
+
+## When not to use
+
+- For the pages of an app with a top bar alone, use a [Navigation Menu](navigation-menu.md) in the [Top Bar](top-bar.md).
+- For views of one page, use [Tabs](tabs.md).
+- For the trail to the current page, use the pane header's breadcrumb. See [Breadcrumb](breadcrumb.md).
+
 ## Principles
 
 - The sidebar runs down the left edge of every screen, and people can collapse it to a rail of icons.
@@ -21,6 +31,71 @@ A sidebar lets people move between the pages of an app and reach Search, Notific
 - The app's own items in the account menu, such as Notification Settings.
 - Whether an entry opens a submenu of pages.
 
+## Options
+
+### Frames
+
+The `variant` of `Sidebar`.
+
+| Variant | Frame | For |
+|---|---|---|
+| `sidebar` | A panel flush with the screen's edge, with a border | A sidebar of a plain shell with no frame around the pane |
+| `floating` | A rounded panel with a gap around it and a shadow | A sidebar that floats over the page |
+| `inset` | A panel in a frame beside the pane, with the Aperia look | Every Aperia app's sidebar |
+
+### Collapse modes
+
+The `collapsible` of `Sidebar`.
+
+| Collapse | What collapsing does | For |
+|---|---|---|
+| `offcanvas` | The sidebar slides off the screen | A sidebar people open only when they need it |
+| `icon` | The sidebar shrinks to a rail of icons | A sidebar people use all day, so its entries stay one click away |
+| `none` | The sidebar never collapses | A sidebar that stays open at every width |
+
+### Entry variants
+
+The `variant` of `SidebarMenuButton`.
+
+| Variant | Look | For |
+|---|---|---|
+| `default` | Plain, with a fill on hover | Every entry that opens a page, Search, or Notifications |
+| `outline` | A border and the page's fill | An entry that stands apart from the pages, such as a button that starts something |
+
+### Entry sizes
+
+The `size` of `SidebarMenuButton`.
+
+| Size | Height | For |
+|---|---|---|
+| `sm` | 28 | An entry shorter than a page's. No Aperia entry uses it. |
+| `default` | 32 | Every entry of a page, Search, or Notifications |
+| `lg` | 48 | A row of two lines. The account sets it itself. |
+
+## Choosing a frame
+
+| Rule | Why |
+|---|---|
+| Use `inset` for every Aperia sidebar. | Only its parts take the Aperia look, with the bands, the full-width entries, and the two edges. |
+
+## Choosing a collapse mode
+
+| Rule | Why |
+|---|---|
+| Use `icon` for every Aperia sidebar. | The rail keeps each page one click away, and its tooltip names the entry. |
+
+## Choosing an entry variant
+
+| Rule | Why |
+|---|---|
+| Use `default` for every entry. | `outline` fills with the page's color, so its label disappears on the Light sidebar. |
+
+## Choosing an entry size
+
+| Rule | Why |
+|---|---|
+| Use `default` for every entry of a page, Search, and Notifications. | It lines up with the rows of the header and the footer. |
+
 ## Rules
 
 ### 1. Build the sidebar from the library's parts
@@ -31,6 +106,20 @@ See [Color](../foundations/color.md) for the sidebar's color.
 - **Do:** Build a sidebar with submenus from the library's parts too.
 - **Don't:** Build a sidebar from a plain panel and links, or give it a color of its own.
 
+### 2. Give every entry a tooltip with its name
+
+On the rail an entry shows only its icon, so its tooltip is the only name people see.
+
+- **Do:** Give the Prospects entry `tooltip="Prospects"`.
+- **Don't:** Leave an entry with no tooltip.
+
+### 3. Leave the sidebar's parts as they come
+
+A height, padding, or border set on a part moves the logo or the entries off the line they share with the pane header.
+
+- **Do:** Build the header from `SidebarHeader` as it is.
+- **Don't:** Set a taller height or a border on `SidebarHeader`.
+
 ## Composition
 
 - Each app writes its own sidebar in `components/layout/app-sidebar.tsx`. It is a `Sidebar` inside
@@ -38,13 +127,12 @@ See [Color](../foundations/color.md) for the sidebar's color.
   `collapsible="icon"` collapses it to the rail.
 - `SidebarHeader` holds one `SidebarMenuItem` with the logo and the product's name in a `SidebarMenuButton`, then
   `SidebarTrigger`. The parts lay out the row, and on the rail only the trigger shows.
-- `SidebarContent` holds one or more `SidebarGroup`s of `SidebarMenuButton` entries.
+- `SidebarContent` holds one or more `SidebarGroup`s of `SidebarMenuButton` entries. An entry takes `asChild` around the app's router link, and `isActive` when the route equals or sits under its path.
 - `SidebarFooter` holds `AppAccount`, with the user's email or a role [`Badge`](badge.md) as its `detail`.
 - `SidebarSearch` and `SidebarNotifications` are the Search and Notifications entries, each in a `SidebarMenuItem`.
   They open the app's own search dialog and notifications panel. `SidebarNotifications` goes inside the app's
   [`PopoverTrigger`](popover.md). See [Global Search](../patterns/global-search.md) and
   [Notifications](../patterns/notifications.md).
-- [`TooltipProvider`](tooltip.md) wraps the shell once, because the rail's tooltips need it.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:188140972d1b -->
 

@@ -11,8 +11,8 @@ Filters let people narrow a list to the rows that match the values they set on i
 - A row of advanced filters is a column, a way to compare, and a value. The Filter button shows how many filters are
   on.
 - Filters add up. A row must pass every filter that is on, including several filters on one column.
-- On a phone, both forms move behind one Filter button beside the search, and the filters that are on show as chips on
-  one line under it.
+- On a phone, both forms move behind one Filter button beside the search, and its count badge says how many filters are
+  on. Its sheet lists the filters and clears them.
 
 ## The app decides
 

@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/field/field.stories"
+import { ComponentHome } from "../component-page"
+import { fieldExamples } from "../examples/field"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/field.md" after={fieldExamples} />

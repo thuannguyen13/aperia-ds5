@@ -19,7 +19,6 @@ import {
 const meta: Meta<typeof DatePicker> = {
   title: "Components/Selection/Date Picker",
   component: DatePicker,
-  tags: ["autodocs"],
   parameters: {
     layout: "padded",
   },

@@ -20,7 +20,6 @@ const meta: Meta<typeof Avatar> = {
     size: "default",
     shape: "circle",
   },
-  tags: ["autodocs"],
   argTypes: {
     size: {
       control: "select",

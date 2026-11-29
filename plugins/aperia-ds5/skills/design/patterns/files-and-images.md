@@ -17,12 +17,42 @@ Files and images let people attach files to a record and set its logo or picture
 - How many files a form takes.
 - Whether a form is read-only.
 
+## Options
+
+### Drop zone selections
+
+| Prop | What it takes | For |
+|---|---|---|
+| Left off | The first file dropped or chosen | An import of one file, such as a prospect list |
+| `multiple` | Every file dropped or chosen | Several files read together, such as merchant statements |
+
+### Picker layouts
+
+| Prop | What it shows | For |
+|---|---|---|
+| Left off | Each file on its own line, with its size and a trash button | Attachments in a sheet |
+| `inline` | Small chips side by side, wrapping | A place where height is short, such as an email's attachments |
+
 ## Choosing a part
 
-| Part | Fits |
-|---|---|
-| Drop zone | The app reads the file itself, such as an import, "CSV or XLSX, up to 5,000 rows." |
-| Files on a form | Attachments, or an image such as a logo, saved with a record. A logo is a list limited to one file that takes images only. |
+| Rule | Example | Why |
+|---|---|---|
+| Use a drop zone when the app reads the file itself. | An import, "CSV or XLSX, up to 5,000 rows." | Nothing is saved with a record, so no list of files is needed. |
+| Use files on a form for attachments, and for an image saved with a record. | Deliverables, a logo | Each file is listed, downloads, and can be taken off. |
+
+## Choosing a drop zone
+
+| Rule | Example | Why |
+|---|---|---|
+| Use `multiple` when the app reads several files at once. | Merchant statements | People pick once, and every file comes through together. |
+| Leave `multiple` off for every other drop zone. | A prospect import | Its text says "Drop a file here", and only the first file counts. |
+
+## Choosing a picker layout
+
+| Rule | Example | Why |
+|---|---|---|
+| Use `inline` where height is short. | An email's attachments | Chips share a line, so a few files take one row. |
+| Leave `inline` off for every other picker. | Deliverables in a sheet | A line each shows the name, the size, and any refusal in full. |
 
 ## Rules
 

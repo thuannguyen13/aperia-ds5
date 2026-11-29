@@ -4,7 +4,6 @@ import { Badge } from "./badge"
 const meta: Meta<typeof Badge> = {
   title: "Components/Communication/Badge",
   component: Badge,
-  tags: ["autodocs"],
   args: { children: "Badge" },
   argTypes: {
     // Docgen cannot read the type of a variant prop, so it is written here.

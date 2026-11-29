@@ -5,7 +5,6 @@ import { Slider } from "../slider/slider"
 const meta: Meta<typeof DirectionProvider> = {
   title: "Components/Layout/Direction",
   component: DirectionProvider,
-  tags: ["autodocs"],
   args: {
     dir: "ltr",
   },

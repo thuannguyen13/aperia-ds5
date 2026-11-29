@@ -21,8 +21,12 @@ import { AppStatusColors, STATES } from "./app-status"
 type State = keyof typeof STATES
 
 function Status({ state }: { state: State }) {
-  const { label, className } = STATES[state]
-  return <Badge className={className}>{label}</Badge>
+  const { label, variant, className } = STATES[state]
+  return (
+    <Badge variant={variant} className={className}>
+      {label}
+    </Badge>
+  )
 }
 
 const TASKS: { name: string; owner: string; state: State }[] = [

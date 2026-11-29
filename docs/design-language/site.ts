@@ -128,7 +128,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "alert",
           name: "Alert",
-          pattern: "patterns/banner-alerts.md",
         },
         {
           dir: "badge",
@@ -188,7 +187,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "dialog",
           name: "Dialog",
-          pattern: "patterns/forms-in-sheets.md",
         },
         {
           dir: "alert-dialog",
@@ -198,7 +196,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "sheet",
           name: "Sheet",
-          pattern: "patterns/forms-in-sheets.md",
         },
         {
           dir: "drawer",
@@ -462,7 +459,6 @@ export const PATTERNS: Section<SkillPage> = {
       title: "Content",
       pages: [
         { file: "patterns/page-header.md" },
-        { file: "patterns/banner-alerts.md" },
         { file: "patterns/cards-and-tiles.md" },
         { file: "patterns/charts.md" },
         { file: "patterns/details.md" },

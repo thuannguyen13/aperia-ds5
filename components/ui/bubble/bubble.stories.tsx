@@ -1,11 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { BubbleGroup, Bubble, BubbleContent, BubbleReactions } from "./bubble"
 
+function BubbleUsage() {
+  return (
+    <Bubble variant="muted">
+      <BubbleContent>Your card ending in 4821 was charged $42.10.</BubbleContent>
+    </Bubble>
+  )
+}
+
 const meta: Meta<typeof Bubble> = {
   title: "Components/Chat/Bubble",
   component: Bubble,
-  tags: ["autodocs"],
-  parameters: { docs: { subcomponents: { BubbleContent, BubbleReactions } } },
+  parameters: {
+    docs: { subcomponents: { BubbleContent, BubbleReactions }, usage: BubbleUsage },
+  },
   args: {
     variant: "default",
     align: "start",

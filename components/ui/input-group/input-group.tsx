@@ -62,7 +62,13 @@ function InputGroupAddon({
         if ((e.target as HTMLElement).closest("button")) {
           return
         }
-        e.currentTarget.parentElement?.querySelector("input")?.focus()
+        // Aperia: focuses the group's control, a textarea as well as an input.
+        const group = e.currentTarget.parentElement
+        ;(
+          group?.querySelector<HTMLElement>(
+            "[data-slot=input-group-control]"
+          ) ?? group?.querySelector<HTMLElement>("input, textarea")
+        )?.focus()
       }}
       {...props}
     />

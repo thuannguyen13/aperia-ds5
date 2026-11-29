@@ -1,0 +1,42 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/sheet/sheet.stories"
+import * as Overlays from "../examples/overlays.stories"
+import { DoDont } from "../blocks"
+import { ComponentHome } from "../component-page"
+import { sheetExamples } from "../examples/sheet"
+import { sheetAnatomy } from "../examples/sheet-anatomy"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+export const frame = "block min-h-0 overflow-hidden p-0"
+export const Panel = ({ of, height = "520px" }) => (
+  <Story of={of} inline={false} height={height} />
+)
+
+<ComponentHome
+  guide="components/sheet.md"
+  after={{
+    ...sheetExamples,
+    Anatomy: sheetAnatomy,
+    "Keep a sheet's buttons in its footer": (
+      <DoDont
+        className={frame}
+        good={<Panel of={Overlays.SheetFooterButtons} />}
+        goodNote="Close stays in view below the list"
+        bad={<Panel of={Overlays.SheetButtonsInBody} />}
+        badNote="Close sits after the list, out of view until people scroll"
+      />
+    ),
+    "Scroll only the sheet's middle": (
+      <DoDont
+        className={frame}
+        good={<Panel of={Overlays.SheetOneScroll} />}
+        goodNote="One scrollbar, the sheet's"
+        bad={<Panel of={Overlays.SheetNestedScroll} />}
+        badNote="A second scrollbar inside the first"
+      />
+    ),
+  }}
+/>

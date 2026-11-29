@@ -13,7 +13,6 @@ import { ChevronDownIcon } from "lucide-react"
 const meta: Meta<typeof Collapsible> = {
   title: "Components/Containment/Collapsible",
   component: Collapsible,
-  tags: ["autodocs"],
   // No controls: the examples hold their own state.
   argTypes: {
     open: { control: false },

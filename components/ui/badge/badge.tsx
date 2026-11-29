@@ -16,12 +16,15 @@ const badgeVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:
-          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
+          // Aperia: a step darker on hover in Dark too, where shadcn's hover is the resting fill.
+          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20 dark:[a]:hover:bg-destructive/30",
         outline:
           "border-border bg-control text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+        // Aperia: ghost and link hover only as a link (`asChild` around an `<a>`), as every other variant does: a plain
+        // badge opens nothing, so it does not react to the pointer.
         ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-link underline-offset-4 hover:underline",
+          "[a]:hover:bg-muted [a]:hover:text-muted-foreground dark:[a]:hover:bg-muted/50",
+        link: "text-link underline-offset-4 [a]:hover:underline",
       },
     },
     defaultVariants: {

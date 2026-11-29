@@ -22,7 +22,6 @@ import { Spinner } from "../spinner/spinner"
 const meta: Meta<typeof Attachment> = {
   title: "Components/Files and Media/Attachment",
   component: Attachment,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       subcomponents: { AttachmentMedia, AttachmentTrigger },

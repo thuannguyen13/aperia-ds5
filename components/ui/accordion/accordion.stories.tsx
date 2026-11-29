@@ -9,7 +9,6 @@ import {
 const meta: Meta<typeof Accordion> = {
   title: "Components/Containment/Accordion",
   component: Accordion,
-  tags: ["autodocs"],
   // Radix's props, described here because the root's type is a union.
   argTypes: {
     type: {
@@ -21,7 +20,7 @@ const meta: Meta<typeof Accordion> = {
     collapsible: {
       control: false,
       description: 'With `type="single"`, whether the open item can be closed.',
-      table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } },
+      table: { type: { summary: "boolean" }, defaultValue: { summary: "true" } },
     },
     defaultValue: {
       control: false,
@@ -38,7 +37,7 @@ type Story = StoryObj<typeof Accordion>
 /** One item open at a time, and the open one can be closed again. */
 export const Default: Story = {
   render: () => (
-    <Accordion type="single" collapsible className="w-[min(28rem,85vw)]">
+    <Accordion type="single" className="w-[min(28rem,85vw)]">
       <AccordionItem value="statements">
         <AccordionTrigger>Where are my statements?</AccordionTrigger>
         <AccordionContent>
@@ -87,7 +86,6 @@ export const DefaultOpen: Story = {
     <Accordion
       type="single"
       defaultValue="contacts"
-      collapsible
       className="w-[min(28rem,85vw)]"
     >
       <AccordionItem value="contacts">

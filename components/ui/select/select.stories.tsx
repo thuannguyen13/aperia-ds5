@@ -17,7 +17,6 @@ import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 const meta: Meta<typeof Select> = {
   title: "Components/Selection/Select",
   component: Select,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { SelectTrigger, SelectItem } } },
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
@@ -179,7 +178,7 @@ export const InAField: Story = {
             >
               <SelectValue placeholder="Pick a stage" />
             </SelectTrigger>
-            <SelectContent position="popper">
+            <SelectContent>
               {STAGES.map((each) => (
                 <SelectItem
                   key={each.id}

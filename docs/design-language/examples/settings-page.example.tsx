@@ -205,7 +205,7 @@ function RolesCard() {
     const name = ROLES.find((each) => each.id === role)?.name
     const row = PERMISSIONS.find((each) => each.id === permission)
     const said = typeof value === "boolean" ? (value ? "Yes" : "No") : value
-    toast(`${name}: ${row?.area}, ${row?.label} changed to ${said}.`, {
+    toast.success(`${name}: ${row?.area}, ${row?.label} changed to ${said}.`, {
       action: { label: "Undo", onClick: () => setGrid(before) },
     })
   }

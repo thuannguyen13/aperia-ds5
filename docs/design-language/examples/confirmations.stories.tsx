@@ -64,8 +64,8 @@ export const Destructive: Story = {
   ),
 }
 
-/** A step that adds rather than removes. The action is in the primary color. */
-export const NonDestructive: Story = {
+/** A step that replaces lines someone entered. The action is destructive because it offers no Undo. */
+export const ReplacesContent: Story = {
   render: () => (
     <AlertDialog defaultOpen>
       <AlertDialogTrigger asChild>
@@ -75,13 +75,15 @@ export const NonDestructive: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Apply Template?</AlertDialogTitle>
           <AlertDialogDescription>
-            This adds the 6 tasks of Merchant Onboarding to Harbor Freight
-            Payments.
+            This replaces the 6 tasks on Harbor Freight Payments with those of
+            Merchant Onboarding.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Apply Template</AlertDialogAction>
+          <AlertDialogAction variant="destructive">
+            Apply Template
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

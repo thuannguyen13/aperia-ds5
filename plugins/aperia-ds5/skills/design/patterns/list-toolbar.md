@@ -10,6 +10,7 @@ A list toolbar is the one row above a list with its search, filters, Sort, and a
 
 - A search across every kind of record takes [Global Search](global-search.md).
 - A short list inside a card has no toolbar. See [Sort](sort.md) for where its Sort sits.
+- A table that also has pages takes a [Data Table](../components/data-table.md), which has this toolbar built in.
 
 ## Principles
 
@@ -19,15 +20,28 @@ A list toolbar is the one row above a list with its search, filters, Sort, and a
 - The search names what it searches, such as "Search prospects", and finds rows in this list only.
 - While rows are selected, a selection bar takes the place of the list's actions. See
   [Selecting Rows](selecting-rows.md).
-- On a phone, the toolbar is at most three rows. The actions come first, then the search with Filter and Sort as icon
-  buttons, then the filters that are on as chips.
+- On a phone, the toolbar is two rows. The actions come first, then the search with Filter and Sort as icon
+  buttons. Filter's count badge says how many filters are on.
 
 ## The app decides
 
-- Which parts the toolbar has. It has at least one.
 - The list's actions, such as Import and Add Prospect.
 - Whether a control that only this app needs sits before Sort, such as a Board / Table switch.
 - Whether the list is a table or a board, such as opportunities by stage.
+
+## Options
+
+### Parts
+
+Every part is optional, and a toolbar has at least one.
+
+| Part | Shows | For |
+|---|---|---|
+| `search` | A search field that names what it searches | A list whose rows people look up by a name or an ID |
+| `filters` | One Filter button, or fixed controls with `form: "simple"` | A list whose columns people narrow. See [Filters](filters.md) |
+| `sort` | One Sort button | A list whose order people change |
+| `actions` | The list's buttons at the right end, the primary last | Add Prospect, Import, Export |
+| `children` | A slot before Sort | A control only this app needs, such as a Board / Table switch |
 
 ## Rules
 

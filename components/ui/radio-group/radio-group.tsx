@@ -12,7 +12,8 @@ function RadioGroup({
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
-      className={cn("grid w-full gap-2", className)}
+      // Aperia: orientation="horizontal" lays the options in a row that wraps on a narrow screen.
+      className={cn("grid w-full gap-2 data-[orientation=horizontal]:flex data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-4", className)}
       {...props}
     />
   )

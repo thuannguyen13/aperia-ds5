@@ -23,7 +23,6 @@ const logo =
 const meta: Meta<typeof Item> = {
   title: "Components/Containment/Item",
   component: Item,
-  tags: ["autodocs"],
   // Its props get a table each on the component's page.
   parameters: { docs: { subcomponents: { ItemMedia } } },
   args: {

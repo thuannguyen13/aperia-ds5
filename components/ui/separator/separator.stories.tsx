@@ -7,7 +7,6 @@ const meta: Meta<typeof Separator> = {
   args: {
     orientation: "horizontal",
   },
-  tags: ["autodocs"],
   argTypes: {
     orientation: {
       control: "select",

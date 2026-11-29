@@ -14,7 +14,6 @@ import { Input } from "../input/input"
 const meta: Meta<typeof Popover> = {
   title: "Components/Containment/Popover",
   component: Popover,
-  tags: ["autodocs"],
   // Their props get a table each on the component's page.
   parameters: { docs: { subcomponents: { PopoverContent } } },
 }

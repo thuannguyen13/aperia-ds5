@@ -10,6 +10,7 @@ Paging shows how many records a list holds and splits a long list into pages, in
 
 - A timeline, such as a record's history, has no pages. It shows its latest 10, then View All. See [Page Layout](../foundations/page-layout.md) 5.
 - A list that people read as a whole, such as the lines of an order, has no pages. It shows every record.
+- A [Data Table](../components/data-table.md) draws this footer itself.
 
 ## Principles
 

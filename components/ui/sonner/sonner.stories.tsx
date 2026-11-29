@@ -6,7 +6,6 @@ import { Button } from "../button/button"
 const meta: Meta<typeof Toaster> = {
   title: "Components/Communication/Toast",
   component: Toaster,
-  tags: ["autodocs"],
   parameters: { docs: { usage: ToastUsage } },
   // An app mounts the Toaster once, at its root, so the stories mount it here and the examples leave it out.
   decorators: [
@@ -27,7 +26,7 @@ function ToastUsage() {
   return (
     <>
       <Toaster />
-      <Button variant="outline" onClick={() => toast("Note added.")}>
+      <Button variant="outline" onClick={() => toast.success("Note added.")}>
         Show toast
       </Button>
     </>
@@ -37,7 +36,7 @@ function ToastUsage() {
 /** A toast that confirms an action, and closes on its own. */
 export const Default: Story = {
   render: () => (
-    <Button variant="outline" onClick={() => toast("Note added.")}>
+    <Button variant="outline" onClick={() => toast.success("Note added.")}>
       Show toast
     </Button>
   ),
@@ -127,7 +126,10 @@ export const AllVariants: Story = {
   name: "Variants",
   render: () => (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => toast("Note added.")}>
+      <Button
+        variant="outline"
+        onClick={() => toast("Your session ends in 5 minutes.")}
+      >
         Default
       </Button>
       <Button variant="outline" onClick={() => toast.success("Case created.")}>

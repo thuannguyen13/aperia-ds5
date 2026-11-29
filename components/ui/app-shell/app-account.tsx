@@ -71,7 +71,8 @@ export function AppAccount({
 }: AppAccountProps) {
   const inSidebar = useInSidebarFooter()
   const picture = user.avatar ?? (
-    <Avatar className="size-8">
+    // Aperia: the default size, 32px, set by the prop (Avatar rule 2) rather than a class.
+    <Avatar size="default">
       <AvatarFallback>{initials(user.name)}</AvatarFallback>
     </Avatar>
   )

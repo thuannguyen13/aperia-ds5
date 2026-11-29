@@ -430,7 +430,7 @@ export const Paged: Story = {
   },
 }
 
-/** On a phone, Filter and Sort are icon buttons, and the filters that are on show as chips. */
+/** On a phone, Filter and Sort are icon buttons. Filter's count badge says how many filters are on, and its sheet lists and clears them. */
 export const Phone: Story = {
   render: function Render() {
     const [rules, setRules] = useState<FilterRule[]>([

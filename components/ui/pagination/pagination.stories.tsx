@@ -12,7 +12,6 @@ import {
 const meta: Meta<typeof Pagination> = {
   title: "Components/Navigation/Pagination",
   component: Pagination,
-  tags: ["autodocs"],
   // Their props get a table each on the component's page.
   parameters: {
     docs: { subcomponents: { PaginationLink, PaginationPrevious } },

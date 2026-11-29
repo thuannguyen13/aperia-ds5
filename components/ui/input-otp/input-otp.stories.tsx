@@ -10,7 +10,6 @@ import { REGEXP_ONLY_DIGITS } from "input-otp"
 const meta: Meta<typeof InputOTP> = {
   title: "Components/Text Inputs/Input OTP",
   component: InputOTP,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { InputOTPSlot } } },
   // The `input-otp` library's props, which docgen cannot read: the ones apps set.
   argTypes: {

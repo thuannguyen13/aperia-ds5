@@ -17,7 +17,6 @@ import { TrashIcon } from "lucide-react"
 const meta: Meta<typeof AlertDialog> = {
   title: "Components/Containment/Alert Dialog",
   component: AlertDialog,
-  tags: ["autodocs"],
   parameters: {
     // Their props get a table each on the component's page.
     docs: {

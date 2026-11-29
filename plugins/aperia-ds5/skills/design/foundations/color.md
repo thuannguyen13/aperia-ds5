@@ -68,5 +68,5 @@ An app sets only its status and chart colors in CSS. See [Overview](../overview.
 
 - Each role is a CSS variable in `aperia-ds5/base.css`, used as a Tailwind class, such as `bg-card`, `text-muted-foreground`, or `ring-border`.
 - The app's colors live in one file, `brand.css`, imported after `aperia-ds5/base.css`. Copy [brand.example.css](../assets/brand.example.css), change the values, keep the names, and delete any line whose value equals the library's.
-- Status colors reach [`Badge`](../components/badge.md) and [`Alert`](../components/alert.md) through `className`. See [Banner Alerts](../patterns/banner-alerts.md) for a warning `Alert`.
+- Status colors reach [`Badge`](../components/badge.md) and [`Alert`](../components/alert.md) through `className`. See [Alert](../components/alert.md) for a warning `Alert`.
 - Avatar colors are set in the app's picture adapter.

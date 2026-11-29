@@ -5,7 +5,9 @@ import * as RelativeTimeStories from "../../../components/ui/relative-time/relat
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { historyAnatomy } from "../examples/history-anatomy"
-import { Captioned } from "../blocks"
+import { Captioned, LiveOptions } from "../blocks"
+import { RelativeTime } from "aperia-ds5"
+import { addDays, today } from "aperia-ds5/format"
 
 <Meta title="Patterns/Content/History" />
 
@@ -18,6 +20,14 @@ import { Captioned } from "../blocks"
   }
   after={{
     Anatomy: historyAnatomy,
+    Times: (
+      <LiveOptions
+        items={{
+          Day: <RelativeTime value={addDays(today(), -3)} />,
+          Moment: <RelativeTime value={new Date(Date.now() - 5 * 60_000)} />,
+        }}
+      />
+    ),
     Principles: (
       <>
         <Captioned caption="A history of 24 items. The card shows the latest ten, and View All Activity in the header opens every item in a sheet.">

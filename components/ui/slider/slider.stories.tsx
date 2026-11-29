@@ -5,7 +5,6 @@ import { Slider } from "./slider"
 const meta: Meta<typeof Slider> = {
   title: "Components/Selection/Slider",
   component: Slider,
-  tags: ["autodocs"],
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
     value: {

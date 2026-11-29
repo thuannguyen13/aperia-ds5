@@ -6,7 +6,6 @@ import type { DateRange } from "react-day-picker"
 const meta: Meta<typeof Calendar> = {
   title: "Components/Selection/Calendar",
   component: Calendar,
-  tags: ["autodocs"],
   // react-day-picker's props, which docgen cannot read: the ones apps set.
   argTypes: {
     buttonVariant: {

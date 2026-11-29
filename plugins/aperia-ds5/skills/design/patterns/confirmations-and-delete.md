@@ -5,7 +5,7 @@ A confirmation asks people to approve a change that cannot be undone, such as de
 ## When to use
 
 - Deleting or taking away saved data, such as Delete Prospect, Remove Member, or Revoke Access, takes a destructive confirmation.
-- A step that changes content without deleting a record, such as Apply Template, which replaces lines already there, takes a confirmation with the default action.
+- A step that replaces what someone entered without deleting a record, such as Apply Template, which replaces lines already there, takes a confirmation. Its action is destructive unless the step offers Undo.
 - Dropping what was typed in a form takes "Discard Changes?", which a [`FormSheet`](../components/sheet-form.md) asks itself.
 
 ## When not to use
@@ -13,12 +13,12 @@ A confirmation asks people to approve a change that cannot be undone, such as de
 - A form or other content in a window takes a [Dialog](../components/dialog.md).
 - A save needs no confirmation. It goes through or is refused in place.
 - A change people can take back needs no confirmation. It saves at once and offers Undo. See [Saving and Feedback](../foundations/saving-and-feedback.md).
-- A status change that needs a reason takes the reason dialog. See [Dialog](../components/dialog.md).
+- A status change that needs a reason takes the reason dialog. See [Alert Dialog](../components/alert-dialog.md).
 
 ## Principles
 
-- A confirmation opens as a small alert dialog from the button that starts the change, and nothing changes until people press its action. It says the consequence in one line.
-- While the change runs, the action shows a spinner and Cancel is disabled. A failed change shows its error above the buttons, such as "Prospect failed to delete. Try again.", and the confirmation stays open.
+- A confirmation is an [Alert Dialog](../components/alert-dialog.md) that opens from the button that starts the change. Nothing changes until people press its action.
+- A failed delete says "Prospect failed to delete. Try again." above the buttons, as an Alert Dialog shows a failed action.
 - A change that goes through closes the confirmation, and a toast says "Prospect deleted." After a delete from a record's page, people land on its list.
 - A confirmation opened from a small record's sheet sits over the sheet. Once the record is deleted, the sheet closes too.
 
@@ -38,7 +38,7 @@ The action repeats the question's words, so people read what will happen before 
 
 ### 2. Use the destructive color only when something is lost for good
 
-An action takes the destructive color when it changes saved data or throws away work, and people cannot undo it right away. Deleting a record or a file, taking away someone's access, and discarding unsaved changes take it. Clearing filters, a selection, or a sort changes only what the screen shows, so it stays plain. So does removing a tag or a filter, which people can add back as it was. An archive with Undo or an easy restore is plain, and one with neither is destructive. Red on every remove teaches people to ignore it.
+An action takes the destructive color when it changes saved data or throws away work, and people cannot undo it right away. Deleting a record or a file, taking away someone's access, and discarding unsaved changes take it. Clearing filters, a selection, or a sort changes only what the screen shows, so it stays plain. So does removing a tag or a filter, which people can add back as it was. An archive with Undo or an easy restore is plain, and one with neither is destructive. Apply Template, which replaces lines someone entered, is destructive unless it offers Undo. Red on every remove teaches people to ignore it.
 
 - **Do:** Show Delete Project, Remove Member, and Discard Changes in the destructive color.
 - **Don't:** Show Delete Project in the default color, or Clear All and Reset Sort in the destructive color.
@@ -53,7 +53,7 @@ An item's own view, its page header or its sheet's footer, holds its Delete. A r
 ## Composition
 
 - Build the confirmation from an [`AlertDialog`](../components/alert-dialog.md). `AlertDialogTitle` holds the question, `AlertDialogDescription` the consequence, and `AlertDialogCancel` and `AlertDialogAction` the buttons. A destructive action takes `variant="destructive"`.
-- Return the delete's promise from the action's `onClick`, so the dialog shows the spinner and the error.
-- After a delete from a record's page, navigate to the list the record came from, then call `toast("Prospect deleted.")`.
+- Return the delete's promise from the action's `onClick`. See [Alert Dialog](../components/alert-dialog.md) 1.
+- After a delete from a record's page, navigate to the list the record came from, then call `toast.success("Prospect deleted.")`.
 - A record page's Delete is the last of [`RecordActions`](../components/app-shell.md). `deleteBlocked` blocks it with a reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - A small record's Delete is a destructive [`Button`](../components/button.md) in an `AlertDialogTrigger`, placed in [`SheetForm`](../components/sheet-form.md)'s `start`. Close the sheet yourself once the delete went through. When the record cannot be deleted, disable the button inside a `ReasonTooltip` with the reason.

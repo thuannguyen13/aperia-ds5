@@ -4,6 +4,8 @@ import * as ListToolbar from "../../../components/ui/list-toolbar/list-toolbar.s
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { listToolbarAnatomy } from "../examples/pattern-anatomy"
+import { listToolbarParts } from "../examples/list-toolbar"
+import { listToolbarRuleExamples } from "../examples/list-pages"
 import { Captioned } from "../blocks"
 
 <Meta title="Patterns/Lists/List Toolbar" />
@@ -13,6 +15,8 @@ import { Captioned } from "../blocks"
   code={<PatternCode components={[{ name: "ListToolbar", stories: ListToolbar }]} />}
   after={{
     "Anatomy": listToolbarAnatomy,
+    Parts: listToolbarParts,
+    ...listToolbarRuleExamples,
     Principles: (
       <>
         <Captioned caption="Sort and two actions at the right end, with the primary action last.">

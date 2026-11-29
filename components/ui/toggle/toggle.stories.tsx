@@ -5,7 +5,6 @@ import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
 const meta: Meta<typeof Toggle> = {
   title: "Components/Actions/Toggle",
   component: Toggle,
-  tags: ["autodocs"],
   // Docgen cannot read these props' types, which come from Radix and from the variants, so they are written here.
   argTypes: {
     variant: {

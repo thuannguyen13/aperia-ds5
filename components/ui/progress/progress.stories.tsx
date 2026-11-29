@@ -4,7 +4,6 @@ import { Progress } from "./progress"
 const meta: Meta<typeof Progress> = {
   title: "Components/Communication/Progress",
   component: Progress,
-  tags: ["autodocs"],
   // A progress bar fills its container, and the canvas has none: without a width it shows nothing.
   decorators: [
     (Story) => (

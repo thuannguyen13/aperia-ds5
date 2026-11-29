@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/textarea/textarea.stories"
+import { ComponentHome } from "../component-page"
+import { textareaExamples } from "../examples/textarea"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/textarea.md" after={textareaExamples} />

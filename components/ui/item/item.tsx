@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import { endWithEllipsis } from "@/lib/end-with-ellipsis"
@@ -6,18 +8,24 @@ import { Slot } from "radix-ui"
 
 import { Separator } from "@/components/ui/separator"
 
+// Aperia: whether an Item sits right in a group that is a list, so it is one of the list's items. An Item resets it for
+// what it holds, so an Item nested in one (in a menu it opens, say) is not taken for an item of the outer list.
+const ItemGroupContext = React.createContext(false)
+
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn(
-        // Plain items sit flush, their own padding spacing them as a list; boxed items (outline, muted) keep a gap between.
-        "group/item-group flex w-full flex-col has-data-[variant=muted]:gap-2.5 has-data-[variant=outline]:gap-2.5",
-        className
-      )}
-      {...props}
-    />
+    <ItemGroupContext value={(props.role ?? "list") === "list"}>
+      <div
+        role="list"
+        data-slot="item-group"
+        className={cn(
+          // Plain items sit flush, their own padding spacing them as a list; boxed items (outline, muted) keep a gap between.
+          "group/item-group flex w-full flex-col has-data-[variant=muted]:gap-2.5 has-data-[variant=outline]:gap-2.5",
+          className
+        )}
+        {...props}
+      />
+    </ItemGroupContext>
   )
 }
 
@@ -73,14 +81,20 @@ function Item({
   asChild?: boolean
 }) {
   const Comp = asChild ? Slot.Root : "div"
+  // Aperia: in an ItemGroup, which is a list, an item is one of its items, so apps need not set the role by hand. An
+  // item that is its child (`asChild`, such as a link) keeps that element's own role, and an app's `role` wins.
+  const inList = React.useContext(ItemGroupContext)
   return (
-    <Comp
-      data-slot="item"
-      data-variant={variant}
-      data-size={size}
-      className={cn(itemVariants({ variant, size, className }))}
-      {...props}
-    />
+    <ItemGroupContext value={false}>
+      <Comp
+        role={inList && !asChild ? "listitem" : undefined}
+        data-slot="item"
+        data-variant={variant}
+        data-size={size}
+        className={cn(itemVariants({ variant, size, className }))}
+        {...props}
+      />
+    </ItemGroupContext>
   )
 }
 

@@ -8,7 +8,6 @@ import {
 const meta: Meta<typeof ResizablePanelGroup> = {
   title: "Components/Layout/Resizable",
   component: ResizablePanelGroup,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { ResizablePanel, ResizableHandle } } },
   argTypes: {
     orientation: {

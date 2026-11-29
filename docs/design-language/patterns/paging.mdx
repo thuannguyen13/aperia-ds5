@@ -6,6 +6,7 @@ import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { pagingAnatomy } from "../examples/pattern-anatomy"
 import { Captioned } from "../blocks"
+import { pagingRuleExamples } from "../examples/list-pages"
 
 <Meta title="Patterns/Lists/Paging" />
 
@@ -16,6 +17,7 @@ import { Captioned } from "../blocks"
   }
   after={{
     Anatomy: pagingAnatomy,
+    ...pagingRuleExamples,
     Principles: (
       <Captioned caption="A list with its footer. The count is at the left end and the pages are at the right end. A search, a filter, or a sort goes back to page 1.">
         <Canvas of={ListToolbar.Paged} sourceState="none" />

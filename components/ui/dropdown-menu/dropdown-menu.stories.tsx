@@ -21,7 +21,6 @@ import { Button } from "../button/button"
 const meta: Meta<typeof DropdownMenu> = {
   title: "Components/Actions/Dropdown Menu",
   component: DropdownMenu,
-  tags: ["autodocs"],
   // Docgen cannot read the root's props, which come from Radix, so the ones apps set are written here.
   argTypes: {
     open: {

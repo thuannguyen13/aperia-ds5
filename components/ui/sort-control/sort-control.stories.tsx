@@ -128,12 +128,7 @@ export const InACard: Story = {
         <CardHeader className="py-3">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction>
-            <SortControl
-              fields={FIELDS}
-              value={value}
-              onChange={setValue}
-              size="sm"
-            />
+            <SortControl fields={FIELDS} value={value} onChange={setValue} />
           </CardAction>
         </CardHeader>
         <QueueTable rows={sortRows(QUEUES, FIELDS, value)} />
@@ -154,13 +149,8 @@ export const WithAdd: Story = {
         <CardHeader className="py-3">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction className="flex items-center gap-2">
-            <SortControl
-              fields={FIELDS}
-              value={value}
-              onChange={setValue}
-              size="sm"
-            />
-            <Button variant="outline" size="sm">
+            <SortControl fields={FIELDS} value={value} onChange={setValue} />
+            <Button variant="outline">
               <PlusIcon />
               Add Queue
             </Button>

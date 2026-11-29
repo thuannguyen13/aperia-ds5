@@ -15,7 +15,6 @@ import { Card, CardContent } from "../card/card"
 const meta: Meta<typeof Drawer> = {
   title: "Components/Containment/Drawer",
   component: Drawer,
-  tags: ["autodocs"],
   // No controls: an open drawer would cover the page.
   argTypes: {
     open: { control: false },

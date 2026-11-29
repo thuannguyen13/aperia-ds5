@@ -5,7 +5,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tool
 const meta: Meta<typeof TooltipContent> = {
   title: "Components/Communication/Tooltip",
   component: TooltipContent,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { TooltipProvider } } },
   // The canvas has no room around a tooltip, so the stories add some. The examples leave it out.
   decorators: [

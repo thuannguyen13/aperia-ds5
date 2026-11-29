@@ -4,10 +4,18 @@ import { Marker, MarkerIcon, MarkerContent } from "./marker"
 import { Message, MessageContent } from "../message/message"
 import { Bubble, BubbleContent } from "../bubble/bubble"
 
+function MarkerUsage() {
+  return (
+    <Marker variant="separator">
+      <MarkerContent>Today</MarkerContent>
+    </Marker>
+  )
+}
+
 const meta: Meta<typeof Marker> = {
   title: "Components/Chat/Marker",
   component: Marker,
-  tags: ["autodocs"],
+  parameters: { docs: { usage: MarkerUsage } },
   args: {
     variant: "default",
     children: <MarkerContent>Conversation started</MarkerContent>,

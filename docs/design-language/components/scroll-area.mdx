@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/scroll-area/scroll-area.stories"
+import { ComponentHome } from "../component-page"
+import { scrollAreaExamples } from "../examples/scroll-area"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/scroll-area.md" after={scrollAreaExamples} />

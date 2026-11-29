@@ -1,6 +1,6 @@
 # Disabled With a Reason
 
-A disabled control tells people why it cannot be used right now. An action that a role can never take is left out, not disabled.
+A disabled control tells people why it cannot be used right now.
 
 ## Principles
 
@@ -17,18 +17,15 @@ A disabled control tells people why it cannot be used right now. An action that 
 
 ## Choosing a way to block an action
 
-Whether people see an action depends on why they cannot take it. See [Message Templates](copy-templates.md) for the words of a reason.
+Whether people see an action depends on why they cannot take it. See [Message Templates](copy-templates.md) for the words of a reason. Rules 5 and 6 cover a role that can never take an action and a record that is read-only.
 
-| Situation | Choice |
+| Rule | Why |
 |---|---|
-| The person's role can never take the action, such as a role that never deletes prospects | Leave the action out everywhere it would show, such as a header button, a menu item, an Add row in a combobox, or Add in an empty state |
-| The action is blocked on this record or at this moment, such as a record in use, a field that waits on another, or a closed record | Show the control disabled, with its reason |
-| A rule stops this one person, such as an admin taking Roles away from their own role | Show the control disabled, with its reason, such as "You cannot remove your own role's access to Roles." |
-| A form's save, or an import with no row set to import, waits on input | Keep the button enabled, and refuse in place when it is pressed. See [Errors and Validation](errors-and-validation.md). |
-| The person's role may read a record but never change or delete it | Show the record with no Edit, no Delete, and no banner |
-| The person may delete a small record but not change it, such as an option | Open its sheet read-only, with Delete |
-| The person may neither change nor delete an option, and its row shows everything about it | The row does not open |
-| The person reaches an action anyway, such as through a link or after their role changed | Refuse the save in place with "You do not have access to \<action\>." See [Message Templates](copy-templates.md). |
+| Show the control disabled, with its reason, when the action is blocked on this record or now, such as a record in use or a field that waits on another. | The action works elsewhere, so people need to know what to change. |
+| Show the control disabled, with its reason, when a rule stops this one person, such as an admin taking Roles away from their own role. The reason reads "You cannot remove your own role's access to Roles." | A hidden action would look broken for the one person who needs it explained. |
+| Keep a form's save, or an import with no row set to import, enabled, and refuse in place when it is pressed. See [Errors and Validation](errors-and-validation.md). | A disabled save hides what is missing. |
+| Do not open an option's row when the person may neither change nor delete it and the row shows everything about it. | A sheet would show only what the row already shows. |
+| Refuse the save in place with "You do not have access to \<action\>." when the person reaches an action anyway, such as through a link or after their role changed. See [Message Templates](copy-templates.md). | The refusal is the one place the person sees that the action is blocked. |
 
 A value that a person may not see is hidden by its shape, such as $XX,XXX. See [Money and Numbers](money-and-numbers.md) 3. An empty state never hints at permissions. See [Empty States](empty-states.md) 7.
 
@@ -45,7 +42,7 @@ Give every disabled control its reason. A control with no reason to give has no 
 
 A control disabled the plain way takes neither the pointer nor the keyboard focus, so a tooltip placed on it never opens. A control that has a reason takes both, so people on a keyboard or a screen reader hear the reason too.
 
-- **Do:** Wrap the disabled control in `ReasonTooltip`, as the Icon Button example on [`Button`](../components/button.md) does.
+- **Do:** Put a `disabled` [`Button`](../components/button.md) inside a `ReasonTooltip`.
 - **Don't:** Put a plain tooltip on a button that has the `disabled` attribute.
 
 ### 3. Use the fixed phrase as it is
@@ -90,7 +87,7 @@ Open a small record that a person may read but not change in a read-only sheet. 
 ## Composition
 
 - `ReasonTooltip` wraps anything that cannot be picked, removed, or changed, such as a chip, a row of a [`Combobox`](../components/combobox.md), or a `Switch` in a grid. Its `reason` is the tooltip. With no reason it renders its content as it is.
-- A disabled icon button shows its reason as its tooltip. See the Icon Button example on [`Button`](../components/button.md).
+- A disabled icon button is a `disabled` [`Button`](../components/button.md) inside a `ReasonTooltip`.
 - [`RecordActions`](../components/app-shell.md) blocks Delete with `deleteBlocked`, or an action with `blocked`, which is its reason. It leaves out Edit without `onEdit`, Delete without `onDelete`, and any `false` item in `actions`.
 - `BlockedMenuItem` is a blocked item in any `DropdownMenu`. Its `reason` opens beside it, and it refuses its own select.
 - A field's line is a `FieldDescription` under the control, with its `id` in the control's `aria-describedby`. `MoneyField`, `FileDrop`, and `FilePicker` take `reason` themselves.

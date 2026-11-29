@@ -150,7 +150,6 @@ const preview: Preview = {
             "Content",
             [
               "Page Header",
-              "Banner Alerts",
               "Cards and Tiles",
               "Charts",
               "Details",

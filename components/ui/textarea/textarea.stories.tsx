@@ -4,7 +4,6 @@ import { Textarea } from "./textarea"
 const meta: Meta<typeof Textarea> = {
   title: "Components/Text Inputs/Textarea",
   component: Textarea,
-  tags: ["autodocs"],
   args: {
     placeholder: "Type your message here...",
   },

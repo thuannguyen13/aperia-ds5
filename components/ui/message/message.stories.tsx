@@ -21,7 +21,6 @@ import {
 const meta: Meta<typeof Message> = {
   title: "Components/Chat/Message",
   component: Message,
-  tags: ["autodocs"],
   args: {
     align: "start",
   },
@@ -79,7 +78,7 @@ export const WithHeaderAndFooter: Story = {
         <Bubble variant="muted">
           <BubbleContent>I locked your card ending in 4821. You can unlock it at any time.</BubbleContent>
         </Bubble>
-        <MessageFooter>10:42 AM</MessageFooter>
+        <MessageFooter>10:42 AM CST</MessageFooter>
       </MessageContent>
     </Message>
   ),
@@ -156,7 +155,7 @@ export const Conversation: Story = {
           <Bubble>
             <BubbleContent>Thanks, that makes sense.</BubbleContent>
           </Bubble>
-          <MessageFooter>Read 10:44 AM</MessageFooter>
+          <MessageFooter>Read 10:44 AM CST</MessageFooter>
         </MessageContent>
       </Message>
     </MessageGroup>

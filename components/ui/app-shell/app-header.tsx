@@ -78,22 +78,17 @@ export function AppHeader({
           {/* Wider than md the toggle lives in the rail's header. */}
           {sidebar && <SidebarTrigger className="-ml-1.5 md:hidden" />}
           {shown ? (
-            <Breadcrumb className="min-w-0">
-              <BreadcrumbList className="flex-nowrap text-base font-medium tracking-tight">
+            <Breadcrumb>
+              <BreadcrumbList className="text-base font-medium tracking-tight">
                 {shown.map((item, at, all) => (
                   <React.Fragment key={at}>
                     {/* On a phone a long trail would cut every crumb short, so it keeps only the nearest. */}
                     <BreadcrumbItem
-                      className={cn(
-                        "min-w-0",
-                        at < all.length - 1 && "max-sm:hidden"
-                      )}
+                      className={cn(at < all.length - 1 && "max-sm:hidden")}
                     >
                       {item.href ? (
                         <BreadcrumbLink asChild>
-                          <Link href={item.href} className="truncate">
-                            {item.label}
-                          </Link>
+                          <Link href={item.href}>{item.label}</Link>
                         </BreadcrumbLink>
                       ) : (
                         <span className="truncate">{item.label}</span>
@@ -104,7 +99,7 @@ export function AppHeader({
                     />
                   </React.Fragment>
                 ))}
-                <BreadcrumbItem ref={setCrumb} className="min-w-0" />
+                <BreadcrumbItem ref={setCrumb} />
               </BreadcrumbList>
             </Breadcrumb>
           ) : (
@@ -150,7 +145,7 @@ export function PageCrumb({
   return (
     crumb &&
     createPortal(
-      <BreadcrumbPage className="truncate font-medium">{title}</BreadcrumbPage>,
+      <BreadcrumbPage className="font-medium">{title}</BreadcrumbPage>,
       crumb
     )
   )

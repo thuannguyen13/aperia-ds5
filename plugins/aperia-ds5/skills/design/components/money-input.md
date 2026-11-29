@@ -1,6 +1,6 @@
 # Money Input
 
-A money input is a field for a dollar amount that adds the $ and thousands separators as people type.
+A money input is a field for a dollar amount that adds the $ and commas as people type.
 
 ## When to use
 

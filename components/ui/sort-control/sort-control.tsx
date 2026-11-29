@@ -40,7 +40,7 @@ export function SortControl({
   /** The field sorted by, empty for the list's own order, and which way. */
   value: SortState
   onChange: (value: SortState) => void
-  /** `sm` in a card's header, to match the card's small Add button. */
+  /** `sm` where the buttons beside it are `sm`; a card's header takes `default`. */
   size?: "default" | "sm"
   /** An icon button with a dot while sorted, for a phone's toolbar. */
   iconOnly?: boolean

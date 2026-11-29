@@ -16,7 +16,6 @@ Charts show how numbers change over time or compare across groups.
 - A chart sits in a titled card, with the plot under the card's header, filling the card's width.
 - The card's title names what the chart counts and by what, such as "Opportunities by Month".
 - Pointing at a bar or a point opens a tooltip with the period, then each series with its color, name, and value.
-- A bar chart whose groups have long names, such as sales reps, lays its bars across, with the names down the left side.
 - A chart with nothing to count keeps its card and shows an empty state in place of the plot, such as "No Opportunities".
 
 ## The app decides
@@ -24,21 +23,36 @@ Charts show how numbers change over time or compare across groups.
 - The chart colors. See [Color](../foundations/color.md).
 - Which key figure the card's header shows.
 
+## Options
+
+### Forms
+
+| Form | What tells it apart | For |
+|---|---|---|
+| Bar | Bars side by side, one for each series | A count or an amount per period or per group, such as Opportunities by Month |
+| Stacked bar | The series stacked in one bar | The parts of a whole, such as won, lost, and open |
+| Horizontal bar | Bars that run left to right, with the names down the left side | Groups with long names, such as sales reps |
+| Line | One line for each series across ordered points | A rate or a running value over many periods, such as Win Rate by Month |
+| Funnel | Bars that narrow stage by stage | How many records reach each stage of a process, such as Pipeline Funnel |
+
 ## Choosing a form
 
-| Form | Data |
+The rules run in order, and the first one that fits decides.
+
+| Rule, in order | Why |
 |---|---|
-| Bar chart | A count or an amount per period or per group, with up to three series side by side, such as Opportunities by Month, as created and won |
-| Line chart | A rate or a running value over many periods, such as Win Rate by Month |
-| Stacked bar chart | The parts of a whole, per period or per group, such as Opportunities by Month, as won, lost, and open |
-| Funnel chart | How many records reach each stage of a process, such as Pipeline Funnel |
-| Any other form, such as a scatter chart | A case that the four forms cannot show. Raise the case in an issue on aperia-ds5 before an app draws one. |
+| Use a funnel chart for how many records reach each stage of a process. | The narrowing shows where records drop out. |
+| Use a stacked bar chart for the parts of a whole, per period or per group. | People compare the lengths of bars more exactly than the angles of slices. |
+| Use a line chart for a rate or a running value over many periods. | A line joins points that have an order. |
+| Use a horizontal bar chart for groups with long names. | The names read down the left side and never slant. |
+| Use a bar chart for a count or an amount per period or per group, with up to three series side by side. | It is the plain comparison, and every other form answers a narrower question. |
+| For any other form, such as a scatter chart, raise the case in an issue on aperia-ds5 before an app draws one. | The five forms cover what Aperia apps show. |
 
 ## Rules
 
 ### 1. Draw shares and groups as bars
 
-A share of a whole is a stacked bar, because people compare the lengths of bars more exactly than the angles of slices. A line joins points that have an order, so groups with no order use bars.
+Choosing a form gives the reasons. The mistakes are a pie or a donut for a share, and a line across groups with no order.
 
 - **Do:** Show won, lost, and open as one stacked bar for each month.
 - **Don't:** Use a pie or a donut for a share, or a line across groups with no order, such as sales reps.
@@ -73,7 +87,7 @@ A chart's key figure shows as text as well as in the tooltip, so keyboard, scree
 ## Composition
 
 - Import the chart parts and recharts from `aperia-ds5/chart` in one line. Never install a second copy of `recharts`.
-- Put the chart in the titled card of [`Card`](../components/card.md), in `<div className="px-4 pb-4">`. With no data, render an empty state built from [`Empty`](../components/empty.md) there instead.
+- Put the chart in the titled card of [`Card`](../components/card.md), in its `CardContent`. With no data, render an empty state built from [`Empty`](../components/empty.md) there instead.
 - [`ChartContainer`](../components/chart.md) takes a `config` that names each series and gives it a chart color in order. A series then fills with `var(--color-created)`.
 - On every chart, set `margin={CHART_MARGIN}`, add `<ChartGrid />` (`vertical` for bars laid across), spread `{...chartAxisProps(narrow)}` on every axis, and add `<ChartTip />`. Add `<ChartLegend content={<ChartLegendContent />} />` for two series or more.
 - Write labels as [Money and Numbers](../foundations/money-and-numbers.md) says, and format axis amounts with `money` from `aperia-ds5/format` on an axis with `width="auto"`, so a full amount fits.
@@ -86,7 +100,7 @@ const config = {
 }
 
 <AppCard title="Opportunities by Month" figure="142">
-  <div className="px-4 pb-4">
+  <CardContent className="pb-4">
     <ChartContainer config={config} className="h-64 w-full">
       <BarChart data={months} margin={CHART_MARGIN}>
         <ChartGrid />
@@ -98,7 +112,7 @@ const config = {
         <Bar dataKey="won" fill="var(--color-won)" radius={4} />
       </BarChart>
     </ChartContainer>
-  </div>
+  </CardContent>
 </AppCard>
 ```
 

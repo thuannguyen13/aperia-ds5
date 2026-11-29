@@ -11,6 +11,8 @@ import {
   ChartLegend,
   ChartLegendContent,
   ChartTip,
+  Funnel,
+  FunnelChart,
   Line,
   LineChart,
   Pie,
@@ -20,8 +22,8 @@ import {
   chartAxisProps,
   type ChartConfig,
 } from "@/components/ui/chart"
-import { money } from "@/lib/format"
-import { DoDont, Example } from "../blocks"
+import { CardContent } from "aperia-ds5"
+import { DoDont, Example, LiveOptions } from "../blocks"
 import { EmptyMessage, TitledCard } from "../recipes"
 import { chartsAnatomy } from "./charts-anatomy"
 
@@ -79,7 +81,7 @@ function ChartCard({
 }) {
   return (
     <TitledCard title={title} figure={figure}>
-      <div className="px-4 pb-4">{children}</div>
+      <CardContent className="pb-4">{children}</CardContent>
     </TitledCard>
   )
 }
@@ -131,43 +133,69 @@ function Outcomes() {
   )
 }
 
-function WinRate() {
-  return (
-    <ChartContainer config={RATE} className="h-56 w-full">
-      <LineChart data={MONTHS} margin={CHART_MARGIN}>
-        <ChartGrid />
-        <XAxis dataKey="month" {...narrow} />
-        <YAxis
-          {...narrow}
-          domain={[0, 100]}
-          tickFormatter={(value: number) => `${value}%`}
-        />
-        <ChartTip />
-        <Line
-          dataKey="rate"
-          type="monotone"
-          stroke="var(--color-rate)"
-          strokeWidth={2}
-          dot={false}
-        />
-      </LineChart>
-    </ChartContainer>
-  )
-}
+const FUNNEL = [
+  { stage: "Discovery", value: 40, fill: "var(--chart-1)" },
+  { stage: "Proposal", value: 24, fill: "var(--chart-2)" },
+  { stage: "Won", value: 9, fill: "var(--chart-3)" },
+]
 
-function ByRep() {
+/** One form drawn small, with no axes, for the Options table's Example column. */
+function Mini({
+  form,
+}: {
+  form: "bar" | "stacked" | "horizontal" | "line" | "funnel"
+}) {
+  const box = "h-20 w-44"
+  if (form === "line")
+    return (
+      <ChartContainer config={RATE} className={box}>
+        <LineChart data={MONTHS} margin={CHART_MARGIN}>
+          <Line
+            dataKey="rate"
+            type="monotone"
+            stroke="var(--color-rate)"
+            strokeWidth={2}
+            dot={false}
+          />
+        </LineChart>
+      </ChartContainer>
+    )
+  if (form === "horizontal")
+    return (
+      <ChartContainer config={VOLUME} className={box}>
+        <BarChart data={REPS} layout="vertical" margin={CHART_MARGIN}>
+          <XAxis type="number" hide />
+          <YAxis type="category" dataKey="rep" hide />
+          <Bar dataKey="volume" fill="var(--color-volume)" radius={2} />
+        </BarChart>
+      </ChartContainer>
+    )
+  if (form === "funnel")
+    return (
+      <ChartContainer config={{}} className={box}>
+        <FunnelChart margin={CHART_MARGIN}>
+          <Funnel data={FUNNEL} dataKey="value" isAnimationActive={false} />
+        </FunnelChart>
+      </ChartContainer>
+    )
   return (
-    <ChartContainer config={VOLUME} className="h-56 w-full">
-      <BarChart data={REPS} layout="vertical" margin={CHART_MARGIN}>
-        <ChartGrid vertical />
-        <XAxis
-          type="number"
-          {...narrow}
-          tickFormatter={(value: number) => money(value)}
-        />
-        <YAxis type="category" dataKey="rep" width="auto" {...narrow} />
-        <ChartTip />
-        <Bar dataKey="volume" fill="var(--color-volume)" radius={4} />
+    <ChartContainer
+      config={form === "stacked" ? OUTCOMES : CREATED_WON}
+      className={box}
+    >
+      <BarChart data={MONTHS} margin={CHART_MARGIN}>
+        {form === "stacked" ? (
+          <>
+            <Bar dataKey="won" stackId="o" fill="var(--color-won)" />
+            <Bar dataKey="lost" stackId="o" fill="var(--color-lost)" />
+            <Bar dataKey="open" stackId="o" fill="var(--color-open)" />
+          </>
+        ) : (
+          <>
+            <Bar dataKey="created" fill="var(--color-created)" radius={2} />
+            <Bar dataKey="won" fill="var(--color-won)" radius={2} />
+          </>
+        )}
       </BarChart>
     </ChartContainer>
   )
@@ -224,24 +252,16 @@ function Half({ children }: { children: ReactNode }) {
 
 export const chartsExamples = {
   Anatomy: chartsAnatomy,
-  "Choosing a form": (
-    <Example
-      caption="A bar chart, a line chart, a stacked bar chart, and a bar chart laid across for long group names."
-      className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2"
-    >
-      <ChartCard title="Opportunities by Month">
-        <CreatedAndWon />
-      </ChartCard>
-      <ChartCard title="Win Rate by Month">
-        <WinRate />
-      </ChartCard>
-      <ChartCard title="Outcomes by Month">
-        <Outcomes />
-      </ChartCard>
-      <ChartCard title="Won Value by Rep">
-        <ByRep />
-      </ChartCard>
-    </Example>
+  Forms: (
+    <LiveOptions
+      items={{
+        Bar: <Mini form="bar" />,
+        "Stacked bar": <Mini form="stacked" />,
+        "Horizontal bar": <Mini form="horizontal" />,
+        Line: <Mini form="line" />,
+        Funnel: <Mini form="funnel" />,
+      }}
+    />
   ),
   Principles: (
     <Example caption="A chart with nothing to count in its span keeps its card and shows the empty state in place of the plot.">

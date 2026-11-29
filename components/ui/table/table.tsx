@@ -66,12 +66,22 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
+// Aperia: a heading or cell whose only child is a checkbox (row selection), a button or a menu trigger (the More actions
+// menu) shrinks to it (`w-px` on a nowrap cell takes the column's content width), and so does an empty heading (the
+// column's width comes from its cells), so that column needs no width class. An app's own unprefixed `w-*` wins: the
+// hug is left off then, because two width classes on one element do not resolve by order.
+const hugsControl =
+  "empty:w-px has-[>[data-slot=checkbox]:only-child]:w-px has-[>[data-slot=button]:only-child]:w-px has-[>[data-slot=dropdown-menu-trigger]:only-child]:w-px"
+const ownsWidth = (className?: string) =>
+  (className ?? "").split(/\s+/).some((token) => /^!?w-/.test(token))
+
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
       className={cn(
         "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        !ownsWidth(className) && hugsControl,
         className
       )}
       {...props}
@@ -128,6 +138,7 @@ function TableCell({
       colSpan={colSpan}
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        !ownsWidth(className) && hugsControl,
         className
       )}
       {...props}

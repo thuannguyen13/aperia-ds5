@@ -86,7 +86,7 @@ const withClose = (data?: ExternalToast): ExternalToast | undefined =>
   data?.duration === Infinity ? { closeButton: true, ...data } : data
 
 /**
- * sonner's `toast`, for the one `Toaster`: `toast("Note added.")`, `toast("Changed to Demo.", { action })`. A toast
+ * sonner's `toast`, for the one `Toaster`: `toast.success("Note added.")`, `toast.success("Changed to Demo.", { action })`. A toast
  * that stays until it is closed (`duration: Infinity`) gets a close button. `toast.error` stays until it is closed by
  * default, since only a success closes on its own. Import it from `aperia-ds5` rather than `sonner`, so it reaches the
  * library's `Toaster` even when the app resolves its own copy of sonner.

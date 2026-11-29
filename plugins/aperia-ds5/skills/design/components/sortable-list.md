@@ -2,6 +2,10 @@
 
 A sortable list lets people reorder its rows by dragging a grip or from the keyboard.
 
+## When to use
+
+- Setting the order of rows by hand, such as the stages of a pipeline, the items of a template, or the columns of a view.
+
 ## When not to use
 
 - For a list ordered by a column, use a [Sort Control](sort-control.md).

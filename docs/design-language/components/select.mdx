@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/select/select.stories"
+import { ComponentHome } from "../component-page"
+import { selectExamples } from "../examples/select"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/select.md" after={selectExamples} />

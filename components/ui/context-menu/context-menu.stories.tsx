@@ -16,7 +16,6 @@ import {
 const meta: Meta<typeof ContextMenu> = {
   title: "Components/Actions/Context Menu",
   component: ContextMenu,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { ContextMenuItem } } },
 }
 

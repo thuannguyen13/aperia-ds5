@@ -233,7 +233,6 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 #### Content
 
 - [Page Header](patterns/page-header.md). A page header opens every page with its title, its key facts, and its actions.
-- [Banner Alerts](patterns/banner-alerts.md). A banner alert tells people about a state of the whole page, such as a closed record or an outage, until that state ends.
 - [Cards and Tiles](patterns/cards-and-tiles.md). Cards group a page's related content under titles, and tiles show the numbers people check at a glance.
 - [Charts](patterns/charts.md). Charts show how numbers change over time or compare across groups.
 - [Details](patterns/details.md). Details show the facts that describe one record, such as its owner, stage, phone number, and start date, as labels with their values.

@@ -19,7 +19,8 @@ function Menubar({
     <MenubarPrimitive.Root
       data-slot="menubar"
       className={cn(
-        "flex h-8 items-center gap-0.5 rounded-lg border p-[3px]",
+        // Aperia: the edge is a ring, not a border, as on every surface (the ring sits outside, so the size is the same).
+        "flex h-8 items-center gap-0.5 rounded-lg p-[3px] ring-[0.5px] ring-border",
         className
       )}
       {...props}

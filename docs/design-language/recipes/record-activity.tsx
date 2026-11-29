@@ -73,7 +73,7 @@ export function RecordActivity<T>({
       </CardContent>
       {viewAll && (
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent aria-describedby={undefined} side="right">
+          <SheetContent side="right">
             <SheetHeader>
               <SheetTitle>{title}</SheetTitle>
             </SheetHeader>

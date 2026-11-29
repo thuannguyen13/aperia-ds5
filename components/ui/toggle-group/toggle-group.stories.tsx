@@ -5,7 +5,6 @@ import { AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, BoldI
 const meta: Meta<typeof ToggleGroup> = {
   title: "Components/Actions/Toggle Group",
   component: ToggleGroup,
-  tags: ["autodocs"],
   // Docgen cannot read these props' types, which come from Radix and from the toggle's variants, so they are written here.
   argTypes: {
     type: {

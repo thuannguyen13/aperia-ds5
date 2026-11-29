@@ -26,7 +26,7 @@ export const accessibilityExamples = {
       good={
         <>
           <AppStatusColors />
-          <Badge className={STATES.overdue.className}>Overdue</Badge>
+          <Badge variant={STATES.overdue.variant}>Overdue</Badge>
         </>
       }
       bad={

@@ -104,7 +104,7 @@ function TickWithUndo() {
         onCheckedChange={(on) => {
           setDone(on === true)
           if (on === true)
-            toast("Task completed.", {
+            toast.success("Task completed.", {
               action: { label: "Undo", onClick: () => setDone(false) },
             })
         }}
@@ -195,7 +195,7 @@ function StaleSheet() {
         Add Note
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" aria-describedby={undefined}>
+        <SheetContent side="right">
           <SheetHeader>
             <SheetTitle>Add Note</SheetTitle>
           </SheetHeader>
@@ -260,7 +260,7 @@ export const savingExamples = {
     <DoDont
       good={<Channels />}
       goodNote="flip it: the switch shows the change"
-      bad={<Channels onFlip={() => toast("Setting saved.")} />}
+      bad={<Channels onFlip={() => toast.success("Setting saved.")} />}
       badNote="flip it: a toast repeats the switch"
     />
   ),

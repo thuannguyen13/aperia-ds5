@@ -8,7 +8,7 @@ Notifications tell people about changes to their records, in a panel that opens 
 
 ## When not to use
 
-- A message about one page takes a [banner alert](banner-alerts.md).
+- A message about one page takes an [alert](../components/alert.md).
 
 ## Principles
 

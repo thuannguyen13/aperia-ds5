@@ -10,6 +10,22 @@ Amounts, counts, and percentages are written one way on every screen, so people 
 - An amount never breaks in the middle. In a table it stays on one line, and in a tile it shrinks to fit. See [Cards and Tiles](../patterns/cards-and-tiles.md).
 - A missing amount is a muted em dash (—), never $0, because 0 is an amount. See [Empty States](empty-states.md) 9 for how every missing value shows.
 
+## Options
+
+### Money fields
+
+| Part | What it adds | For |
+|---|---|---|
+| `MoneyField` | A label, a description, an error, and the reason an amount is hidden | An amount in a form, such as Reserve Cap |
+| `MoneyInput` | Only the field | An amount in a table cell or a line item's row, such as Rate |
+
+## Choosing a money field
+
+| Rule | Example | Why |
+|---|---|---|
+| Use `MoneyField` for an amount in a form. | Reserve Cap, Setup Fee | The label, the error, and the hidden reason are wired once. |
+| Use `MoneyInput` where a column heading or a row names the amount. | A line item's Rate | A cell has no room for a label above it. |
+
 ## Rules
 
 ### 1. Write amounts in full
@@ -49,7 +65,7 @@ Write a negative amount in parentheses and in the destructive color. The parenth
 
 ## Composition
 
-- Use [`MoneyInput`](../components/money-input.md) for an amount without a label and `MoneyField` for an amount with one. `value` and `onChange` take plain digits. A hidden amount is `MoneyField` with `reason`, which disables the field, shows XX,XXX after the $, and puts the reason under it.
+- The money fields are [`MoneyInput` and `MoneyField`](../components/money-input.md). A hidden amount is `MoneyField` with `reason`.
 - Format with `aperia-ds5/format`.
 - `money(value)` shows cents only when the amount has them. Pass `{ cents: true }` or `{ cents: false }` to force one form.
 - `percent(part, whole)` is null when there is nothing to divide by, and `plural(count, one, many)` writes a count's noun.

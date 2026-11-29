@@ -515,7 +515,7 @@ export const InASheet: Story = {
       <SheetTrigger asChild>
         <Button variant="outline">Edit Address</Button>
       </SheetTrigger>
-      <SheetContent aria-describedby={undefined}>
+      <SheetContent>
         <SheetHeader>
           <SheetTitle>Edit Address</SheetTitle>
         </SheetHeader>
@@ -536,7 +536,7 @@ export const InADialog: Story = {
       <DialogTrigger asChild>
         <Button variant="outline">Edit Address</Button>
       </DialogTrigger>
-      <DialogContent aria-describedby={undefined}>
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit Address</DialogTitle>
         </DialogHeader>

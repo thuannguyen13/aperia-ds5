@@ -5,7 +5,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 const meta: Meta<typeof Tabs> = {
   title: "Components/Containment/Tabs",
   component: Tabs,
-  tags: ["autodocs"],
   // Their props get a table each on the component's page.
   parameters: { docs: { subcomponents: { TabsList, TabsTrigger } } },
   // No controls: each example sets its own tabs.

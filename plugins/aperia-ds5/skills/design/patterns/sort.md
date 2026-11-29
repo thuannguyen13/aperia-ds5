@@ -24,6 +24,21 @@ Sort lets people put a list in the order they need, by choosing a column and a d
 - Which columns the list sorts by.
 - Whether a table also sorts from its column headings.
 
+## Options
+
+### Sizes
+
+| Size | Height | For |
+|---|---|---|
+| `default` | 32 | A list toolbar on a page |
+| `sm` | 28 | A place where the buttons beside it are `sm` |
+
+## Choosing a size
+
+| Rule | Example | Why |
+|---|---|---|
+| Use `default` in a list toolbar and in a card's header, as [Button](../components/button.md)'s Choosing a size says. | A prospect list's toolbar, Detection Queues | It is as tall as the search and the `default` Add beside it. |
+
 ## Rules
 
 ### 1. Use one Sort per list
@@ -51,7 +66,7 @@ People rarely flip the direction when each column starts the way they most often
 ## Composition
 
 - `SortControl` goes in `ListToolbar`'s `sort` on a list page. In a [titled card](../components/card.md), put it in
-  `CardAction` with `size="sm"`, before the Add button.
+  `CardAction`, before the Add button.
 - Set `starts` to `"desc"` on a column that starts highest first.
 - Sort rows with `sortRows` from `aperia-ds5/list`, with the same fields on the server.
 - Pass `headingSort` to `DataTable` to let headings sort too, or `sort` to `DataTableContent` in a table built from the

@@ -25,7 +25,7 @@ An error shows where the action happened. See [Message Templates](copy-templates
 | A confirmed action fails, such as a delete | A message inside the confirmation, which stays open. See [Confirmations and Delete](../patterns/confirmations-and-delete.md). |
 | A file is refused in a drop zone | A message under the drop zone, beside the refused file |
 | A card or a list cannot load its content | The empty state "Failed to Load" in its place, with Try Again. See [Empty States](empty-states.md). |
-| Something holds for the whole page, such as an outage | A banner alert under the page header. See [Banner Alerts](../patterns/banner-alerts.md). |
+| Something holds for the whole page, such as an outage | An alert under the page header. See [Alert](../components/alert.md). |
 | An action fails and nothing on screen holds it, such as a background job or a page the person has left | A toast that stays until it is closed, names what failed, and offers the fix, such as "Report export failed. Try again." See [Saving and Feedback](saving-and-feedback.md). |
 
 ## Rules
@@ -149,4 +149,4 @@ A message that no field holds says what happened and how to recover. It adds why
 - Mark a field in error with `aria-invalid` on its control and a `FieldError` under it, inside its [`Field`](../components/field.md).
 - Trim text values in the schema with zod's `z.string().trim()`, except a password.
 - A confirmation that fails has an `AlertDialogAction` `onClick` that returns a rejecting Promise, and the dialog shows its `error`.
-- An error that nothing on screen holds is `toast.error(message)`. A problem for the whole page is an `Alert` with `variant="destructive"`, as on [Banner Alerts](../patterns/banner-alerts.md).
+- An error that nothing on screen holds is `toast.error(message)`. A problem for the whole page is an `Alert` with `variant="destructive"`, as on [Alert](../components/alert.md).

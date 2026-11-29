@@ -2,6 +2,7 @@
   "patterns/global-search.md": [],
   "patterns/notifications.md": [],
   "patterns/buttons-and-actions.md": [1, 2, 3, 4, 5],
+  "patterns/banner-alerts.md": [1, 2, 3],
   "patterns/forms-in-sheets.md": [2],
   "patterns/confirmations-and-delete.md": [4],
   "patterns/files-and-images.md": [2, 3],
@@ -35,5 +36,8 @@
   "patterns/tables.md": [2, 4],
   "patterns/selecting-rows.md": [],
   "patterns/reordering.md": [],
-  "patterns/status.md": [2]
+  "patterns/status.md": [2],
+  "patterns/cards-and-tiles.md": [3],
+  "components/app-shell.md": [1],
+  "components/accordion.md": [1]
 }

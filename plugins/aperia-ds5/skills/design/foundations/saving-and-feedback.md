@@ -79,8 +79,8 @@ Send save confirmations, errors, and new notifications through the same stack, s
 ## Composition
 
 - Build a form from `FormSheet` around `SheetForm`. Its `pending` disables every field. It also shows a `Spinner` beside the save button's label. `useSheetForm`'s `dirty` makes the sheet ask Discard Changes?, and `useSheet` keys each opening, so a closed form starts fresh.
-- After the save, call `onOpenChange(false)`, then `toast("Note added.")`. For a refusal, call `form.refused({ error, field? })`. It shows under the field, or above the buttons, and the sheet stays open.
-- Mount one [`Toaster`](../components/sonner.md) at the app's root. A change that saves at once calls `toast("Changed to Demo.", { action: { label: "Undo", onClick } })`. `toast.error` stays until it is closed.
+- After the save, call `onOpenChange(false)`, then `toast.success("Note added.")`. For a refusal, call `form.refused({ error, field? })`. It shows under the field, or above the buttons, and the sheet stays open.
+- Mount one [`Toaster`](../components/sonner.md) at the app's root. A change that saves at once calls `toast.success("Changed to Demo.", { action: { label: "Undo", onClick } })`. `toast.error` stays until it is closed.
 - A confirmation that saves is an [`AlertDialog`](../components/alert-dialog.md). Its `AlertDialogAction` `onClick` may return a Promise. While it runs, the action shows a spinner and Cancel is disabled. When it fails, the dialog stays open with the error above its buttons.
 - A status change with a reason is an `AlertDialog` built in the app, as the reason dialog on [`Dialog`](../components/dialog.md) is built. Put a `Spinner` with `data-icon="inline-start"` in the action, disable Cancel, and ignore the close while the save is pending.
 - A switch in a grid is a `Switch` in a [`Table`](../components/table.md) cell, disabled while it saves. A refusal sets it back and shows an `Alert` with `variant="destructive"` above the table.

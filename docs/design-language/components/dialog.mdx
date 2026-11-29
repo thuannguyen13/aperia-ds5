@@ -2,8 +2,8 @@ import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/dialog/dialog.stories"
 import { ComponentHome } from "../component-page"
 import { DoDont, Example } from "../blocks"
-import { StateCards } from "../states"
 import * as Panels from "../examples/dialog.stories"
+import * as Overlays from "../examples/overlays.stories"
 import { dialogAnatomy } from "../examples/dialog-anatomy"
 
 {/* The component's home: replaces its generated docs page (see component-page.tsx). */}
@@ -18,27 +18,21 @@ export const Panel = ({ of, height = "300px" }) => (
 <ComponentHome
   guide="components/dialog.md"
   after={{
-    "Choosing a dialog": (
-      <Example className={frame} caption="A reason dialog. It shows the change as two badges, a field for the reason, and Cancel and the action.">
-        <Panel of={Panels.ReasonDialog} height="360px" />
-      </Example>
-    ),
     Anatomy: dialogAnatomy,
-    "States": (
-      <StateCards
-        flush
-        items={[
-          { label: "Open", node: <Panel of={Panels.Confirmation} height="300px" /> },
-          { label: "Working", node: <Panel of={Panels.ConfirmationWorking} height="300px" /> },
-          { label: "Error", node: <Panel of={Panels.ConfirmationError} height="300px" /> },
-        ]}
-      />
-    ),
     "Open forms in a sheet": (
       <DoDont
         className={frame}
         good={<Panel of={Panels.FormInSheet} height="520px" />}
         bad={<Panel of={Panels.FormInDialog} height="520px" />}
+      />
+    ),
+    "Open one dialog at a time": (
+      <DoDont
+        className={frame}
+        good={<Panel of={Panels.Confirmation} height="300px" />}
+        goodNote="one dialog, answered, then the next"
+        bad={<Panel of={Overlays.DialogOverDialog} height="420px" />}
+        badNote="a confirmation over a review: two dimmed layers"
       />
     ),
   }}

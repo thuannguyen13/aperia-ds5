@@ -5,7 +5,7 @@
 import figma from "figma"
 
 // Represents a single toast notification. Place <Toaster /> at the app root,
-// then trigger toasts anywhere with: toast("Title", { description: "..." })
+// then trigger toasts anywhere with: toast.success("Title", { description: "..." })
 export default {
   id: "Toaster",
   imports: ['import { Toaster, toast } from "aperia-ds5"'],

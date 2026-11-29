@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Checkbox } from "./checkbox"
-import { Label } from "../label/label"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+} from "../field/field"
 
 const meta: Meta<typeof Checkbox> = {
   title: "Components/Selection/Checkbox",
   component: Checkbox,
-  tags: ["autodocs"],
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
     checked: {
@@ -38,20 +44,20 @@ type Story = StoryObj<typeof Checkbox>
 /** A checkbox with its label, which people can click to toggle it. */
 export const Default: Story = {
   render: (args) => (
-    <div className="flex items-center gap-2">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="terms" {...args} />
-      <Label htmlFor="terms">Accept terms and conditions</Label>
-    </div>
+      <FieldLabel htmlFor="terms">Accept terms and conditions</FieldLabel>
+    </Field>
   ),
 }
 
 /** A box that starts checked. */
 export const Checked: Story = {
   render: () => (
-    <div className="flex items-center gap-2">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="updates" defaultChecked />
-      <Label htmlFor="updates">Product updates</Label>
-    </div>
+      <FieldLabel htmlFor="updates">Product updates</FieldLabel>
+    </Field>
   ),
 }
 
@@ -59,14 +65,14 @@ export const Checked: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
+      <Field orientation="horizontal" className="w-fit" data-disabled="true">
         <Checkbox id="off" disabled />
-        <Label htmlFor="off">Unchecked</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="off">Unchecked</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit" data-disabled="true">
         <Checkbox id="on" disabled defaultChecked />
-        <Label htmlFor="on">Checked</Label>
-      </div>
+        <FieldLabel htmlFor="on">Checked</FieldLabel>
+      </Field>
     </div>
   ),
 }
@@ -74,14 +80,36 @@ export const Disabled: Story = {
 /** A line of help text under the label. */
 export const WithDescription: Story = {
   render: () => (
-    <div className="flex items-start gap-2">
-      <Checkbox id="notify" className="mt-0.5" />
-      <div className="flex flex-col gap-0.5">
-        <Label htmlFor="notify">Email notifications</Label>
-        <p className="text-sm text-muted-foreground">
+    <Field orientation="horizontal" className="w-80">
+      <Checkbox id="notify" />
+      <FieldContent>
+        <FieldLabel htmlFor="notify">Email notifications</FieldLabel>
+        <FieldDescription>
           Receive updates about your account activity.
-        </p>
-      </div>
-    </div>
+        </FieldDescription>
+      </FieldContent>
+    </Field>
+  ),
+}
+
+/** A choice card for each option that needs a title and a line of explanation. The whole card is the target. */
+export const AsChoiceCards: Story = {
+  render: () => (
+    <FieldGroup className="w-96 gap-3">
+      {[
+        ["in-app", "In-app alerts", "Shown in the notification panel."],
+        ["email", "Email alerts", "Sent to the address on your account."],
+      ].map(([id, title, text], index) => (
+        <FieldLabel key={id} htmlFor={id}>
+          <Field orientation="horizontal">
+            <Checkbox id={id} defaultChecked={index === 0} />
+            <FieldContent>
+              <FieldTitle>{title}</FieldTitle>
+              <FieldDescription>{text}</FieldDescription>
+            </FieldContent>
+          </Field>
+        </FieldLabel>
+      ))}
+    </FieldGroup>
   ),
 }

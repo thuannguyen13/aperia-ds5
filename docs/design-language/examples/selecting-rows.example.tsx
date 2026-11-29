@@ -348,7 +348,7 @@ function MerchantList() {
                 )
               )
               setEditing(false)
-              toast(`${plural(count, ...NOUN)} updated.`)
+              toast.success(`${plural(count, ...NOUN)} updated.`)
             }}
           />
         )}
@@ -370,7 +370,7 @@ function MerchantList() {
                 const gone = new Set(selected.map((row) => row.original.id))
                 table.resetRowSelection()
                 setData((rows) => rows.filter((row) => !gone.has(row.id)))
-                toast(`${plural(gone.size, ...NOUN)} deleted.`)
+                toast.success(`${plural(gone.size, ...NOUN)} deleted.`)
               }}
             >
               {`Delete ${titled(count)}`}

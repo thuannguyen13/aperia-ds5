@@ -16,6 +16,17 @@ History shows what happened to a record, such as a stage change, a new note, or 
 - Which kinds of items a record's history holds, and an icon for each kind.
 - Whether a record has a Notes card beside its history card.
 
+## Options
+
+### Times
+
+`RelativeTime` takes a day or a moment as its `value`, and a `label` that leads the time, such as "Created 4mo ago".
+
+| Value | Reads | For |
+|---|---|---|
+| Day | Today, then 3d ago, 2w ago, 4mo ago, and 1y ago. The hover shows the date. | Something with no time of day, such as a created day |
+| Moment | Just now, then 5m ago and 3h ago, and as a day after that. The hover shows the date, the time, and the zone. | Something that happened at a time, such as an activity or a note |
+
 ## Rules
 
 ### 1. Show the latest items, with View All
@@ -68,7 +79,7 @@ Show the items that [Page Layout](../foundations/page-layout.md) 5 sets, newest 
       </Empty> : <ActivityTimeline items={items.slice(0, 10)} />}
   </CardContent>
   <Sheet open={open} onOpenChange={setOpen}>
-    <SheetContent aria-describedby={undefined} side="right">
+    <SheetContent side="right">
       <SheetHeader><SheetTitle>Activity</SheetTitle></SheetHeader>
       <Card><CardContent><ActivityTimeline items={items} /></CardContent></Card>
     </SheetContent>

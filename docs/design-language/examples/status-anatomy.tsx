@@ -59,7 +59,10 @@ function StatusDrawing() {
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell>
-                <Badge className={STATES[row.state].className}>
+                <Badge
+                  variant={STATES[row.state].variant}
+                  className={STATES[row.state].className}
+                >
                   {STATES[row.state].label}
                 </Badge>
               </TableCell>

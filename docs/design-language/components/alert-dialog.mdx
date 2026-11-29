@@ -1,0 +1,52 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/alert-dialog/alert-dialog.stories"
+import * as Panels from "../examples/dialog.stories"
+import { DoDont, Example } from "../blocks"
+import { StateCards } from "../states"
+import { ComponentHome } from "../component-page"
+import { alertDialogExamples } from "../examples/alert-dialog"
+import { confirmationsAndDeleteAnatomy } from "../examples/confirmations-and-delete-anatomy"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+export const frame = "block min-h-0 overflow-hidden p-0"
+export const Panel = ({ of, height = "300px" }) => (
+  <Story of={of} inline={false} height={height} />
+)
+
+<ComponentHome
+  guide="components/alert-dialog.md"
+  after={{
+    ...alertDialogExamples,
+    Anatomy: confirmationsAndDeleteAnatomy,
+    States: (
+      <StateCards
+        flush
+        items={[
+          { label: "Open", node: <Panel of={Panels.Confirmation} /> },
+          { label: "Working", node: <Panel of={Panels.ConfirmationWorking} /> },
+          { label: "Error", node: <Panel of={Panels.ConfirmationError} /> },
+        ]}
+      />
+    ),
+    "Return the action's Promise": (
+      <DoDont
+        className={frame}
+        good={<Panel of={Panels.ConfirmationWorking} />}
+        goodNote="a spinner on the action, and Cancel waits"
+        bad={<Panel of={Panels.Confirmation} />}
+        badNote="no spinner while the delete runs, so Cancel and the action stay live"
+      />
+    ),
+    Composition: (
+      <Example
+        className={frame}
+        caption="A reason dialog. It shows the change as two badges, a field for the reason, and Cancel and the action."
+      >
+        <Panel of={Panels.ReasonDialog} height="360px" />
+      </Example>
+    ),
+  }}
+/>

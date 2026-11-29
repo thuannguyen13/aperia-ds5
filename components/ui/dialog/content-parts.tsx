@@ -33,6 +33,45 @@ const isPart = (node: React.ReactNode, [type, slot]: Part) =>
   React.isValidElement<Props>(node) &&
   (node.type === type || node.props["data-slot"] === slot)
 
+/** Whether the children hold the part at any depth they are written out (not inside a component's own render). */
+function holds(node: React.ReactNode, part: Part): boolean {
+  if (Array.isArray(node)) return node.some((child) => holds(child, part))
+  if (!React.isValidElement<Props>(node)) return false
+  return isPart(node, part) || holds(node.props.children, part)
+}
+
+/**
+ * Aperia: what describes a panel (Dialog, Sheet). Radix points a panel at its description, and warns in the console
+ * when it has none, so apps passed `aria-describedby={undefined}` by hand. A panel whose children hold no description
+ * part is described by nothing instead. A description inside a component of the app's own, which the children do not
+ * show, is found as the panel mounts and describes it before focus moves in. An app's own `aria-describedby` wins.
+ * Returns the props for Radix's Content, with the content's ref.
+ */
+export function useDescribedBy<T extends HTMLElement>(
+  children: React.ReactNode,
+  description: Part,
+  props: { "aria-describedby"?: string },
+  ref: React.Ref<T> | undefined
+) {
+  const written = "aria-describedby" in props || holds(children, description)
+  const [found, setFound] = React.useState<string>()
+  const [, slot] = description
+  const setRef = React.useCallback(
+    (node: T | null) => {
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+      if (!node || written) return
+      const id = node.querySelector(`[data-slot="${slot}"]`)?.id
+      if (!id) return
+      // Set at once, before Radix checks for a description and moves focus in; the state keeps React's prop the same.
+      node.setAttribute("aria-describedby", id)
+      setFound(id)
+    },
+    [ref, written, slot]
+  )
+  return written ? { ref: setRef } : { ref: setRef, "aria-describedby": found }
+}
+
 /** The children as one flat list: fragments opened, empty children (null, false) dropped, and every key unique. */
 function flatten(children: React.ReactNode, prefix = ""): React.ReactNode[] {
   return React.Children.toArray(children).flatMap((child) => {

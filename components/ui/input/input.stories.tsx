@@ -4,7 +4,6 @@ import { Input } from "./input"
 const meta: Meta<typeof Input> = {
   title: "Components/Text Inputs/Input",
   component: Input,
-  tags: ["autodocs"],
   args: {
     type: "text",
     placeholder: "Type something...",

@@ -8,7 +8,6 @@ import {
 const meta: Meta<typeof NativeSelect> = {
   title: "Components/Selection/Native Select",
   component: NativeSelect,
-  tags: ["autodocs"],
   // The browser's `select` props, which docgen cannot read: the ones apps set.
   argTypes: {
     size: { control: "select", options: ["sm", "default"] },

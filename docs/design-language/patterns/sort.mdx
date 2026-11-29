@@ -5,6 +5,7 @@ import * as DataTable from "../../../components/ui/data-table/data-table.stories
 import { SkillDoc } from "../skill-doc"
 import { PatternCode } from "../component-page"
 import { sortAnatomy } from "../examples/pattern-anatomy"
+import { sortExamples } from "../examples/sort"
 import { Captioned } from "../blocks"
 
 <Meta title="Patterns/Lists/Sort" />
@@ -14,6 +15,7 @@ import { Captioned } from "../blocks"
   code={<PatternCode components={[{ name: "SortControl", stories: SortControl }]} />}
   after={{
     "Anatomy": sortAnatomy,
+    ...sortExamples,
     Principles: (
       <Captioned caption="A table that also sorts from its headings. Press Volume, and the Sort button names it. Email has no arrow, so it does not sort.">
         <Canvas of={DataTable.HeadingSort} sourceState="none" />

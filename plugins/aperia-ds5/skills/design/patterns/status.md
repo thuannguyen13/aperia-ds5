@@ -13,7 +13,7 @@ Status shows which state a record is in, such as Draft, Active, or Overdue.
 ## The app decides
 
 - Which states get a color, and which show as plain badges.
-- Which pair each colored state takes, such as gray for Draft, blue for In Progress, green for Active, amber for Needs Review, and red for Overdue.
+- Which pair each non-red colored state takes, such as gray for Draft, blue for In Progress, green for Active, and amber for Needs Review. A red state, such as Overdue, is the `destructive` badge, so the app has no red pair for badges.
 - Whether admins pick a color for each option of an option list, from the app's pairs.
 
 ## Choosing a form
@@ -53,17 +53,17 @@ A card, a row, a tile's number, and a switch never take a status color, because 
 - Map each state to its word and its classes in one place in the app, and render [`Badge`](../components/badge.md) from that map on every screen. Never wrap `Badge` in a component of the app's own.
 
 ```tsx
-const STAGE: Record<Stage, { label: string; className?: string }> = {
-  active: { label: "Active", className: "bg-status-green text-status-green-foreground" },
-  overdue: { label: "Overdue", className: "bg-status-red text-status-red-foreground" },
-  proposal: { label: "Proposal" },
+const STAGE: Record<Stage, { label: string; variant: "default" | "destructive" | "outline"; className?: string }> = {
+  active: { label: "Active", variant: "default", className: "bg-status-green text-status-green-foreground" },
+  overdue: { label: "Overdue", variant: "destructive" },
+  proposal: { label: "Proposal", variant: "outline" },
 }
 
-const { label, className } = STAGE[record.stage]
-<Badge variant={className ? "default" : "outline"} className={className}>{label}</Badge>
+const { label, variant, className } = STAGE[record.stage]
+<Badge variant={variant} className={className}>{label}</Badge>
 ```
 
-- A plain badge is `Badge` with `variant="outline"`. A colored badge sets its fill and text through `className`, which wins over the variant's colors.
+- A plain badge is `Badge` with `variant="outline"`. A red state is `variant="destructive"`. Any other colored badge is `default` with its fill and text through `className`, which wins over the variant's colors.
 - A page header takes the badge as a `properties` value, such as `["Stage", <Badge …>]`.
 - Build the dot and word in the app from a `span`. The dot takes the pair's deep color, the word stays in the body color, and the dot is hidden from screen readers because the word says the state.
 

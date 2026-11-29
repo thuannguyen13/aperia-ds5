@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as Stories from "../../../components/ui/tabs/tabs.stories"
+import { ComponentHome } from "../component-page"
+import { tabsExamples } from "../examples/tabs"
+
+{/* The component's home: replaces its generated docs page (see component-page.tsx). */}
+
+<Meta of={Stories} />
+
+<ComponentHome guide="components/tabs.md" after={tabsExamples} />

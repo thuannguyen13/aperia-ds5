@@ -14,6 +14,7 @@ Cards group a page's related content under titles, and tiles show the numbers pe
 
 - Which numbers get a tile, and whether a tile has a hint or a bar.
 - Whether a page has a side column, and which cards sit in each column.
+- Whether a record page shows its groups as cards on one page or splits them into tabs.
 
 ## Choosing a box
 
@@ -39,13 +40,6 @@ Say what the number counts in its label, and keep the number in the body color. 
 
 - **Do:** Put "Overdue Tasks" above a 3 in the body color.
 - **Don't:** Show a bare number, or color the number red.
-
-### 3. Use one page of cards, not page tabs
-
-Put a record's tasks, notes, and history in cards on one scrolling page. Content behind a tab is content people never see.
-
-- **Do:** Put a record's tasks, notes, and history in separate cards on one page.
-- **Don't:** Split the record into Tasks, Notes, and History views with tabs across the top of the page.
 
 ## Composition
 

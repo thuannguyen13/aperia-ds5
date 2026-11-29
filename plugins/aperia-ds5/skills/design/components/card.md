@@ -4,8 +4,7 @@ A card is a box that holds a group of items that belong together, with an option
 
 ## When to use
 
-- A group of items people scan or act on, such as a list, a table, or a group of values, on a page or in a sheet or a
-  dialog.
+- A group of items people scan or act on, such as a list or a table, on a page, in a sheet, or in a dialog.
 
 ## When not to use
 
@@ -20,7 +19,6 @@ A card is a box that holds a group of items that belong together, with an option
 - A group keeps its card wherever it shows. A record's Activity is a card on the page and the same card in its View All
   sheet, on the sheet's gray background.
 - A card's header, when it has one, holds the title at the top left, and the content sits under it.
-- On a phone, the action drops under the title.
 - A table runs to the edges of the card.
 - A footer holds a line about the whole card, such as when it was last updated.
 
@@ -29,6 +27,22 @@ A card is a box that holds a group of items that belong together, with an option
 - Which cards a page, a sheet, or a dialog has, and what each holds.
 - Whether a card has a count, an action, a footer, or a chevron that collapses it.
 - How fields and text are grouped, such as under headings or in sections.
+
+## Options
+
+### Sizes
+
+| Size | Padding | For |
+|---|---|---|
+| `default` | 16, with a 16 title | A card on a page, in a sheet, or in a dialog |
+| `sm` | 12, with a 14 title | A card in a narrow space, such as a board column or a side column |
+
+## Choosing a size
+
+| Rule | Why |
+|---|---|
+| Use `default` for every card of a page, a sheet, or a dialog. | Cards side by side keep their first lines level. |
+| Use `sm` for a card in a narrow space, such as a board column or a side column. | Less padding leaves the content its width. |
 
 ## Rules
 
@@ -65,7 +79,7 @@ the group, so the name shows once.
 
 ## Composition
 
-- Build every card's header as the Titled example does, and a collapsible card's as the Collapsible example does.
+- Build every header the same way, as the titled card recipe does. `CardHeader` holds the title, its count, and `CardAction`. A title too long for its line ends in "…".
 - In a collapsible header, the title button's `after:absolute after:inset-0` covers the header. The chevron is the header's last item, and an action sits above the button with `relative z-10`.
 - `CardHeader` holds the title, the count, and `CardAction`. Give the card no gap or vertical padding of its own, so
   hiding a part takes that part's space with it.
@@ -73,6 +87,7 @@ the group, so the name shows once.
 - A [`Table`](table.md) goes straight inside the card, with no `CardContent`. Other content goes in `CardContent`.
 - [`DataTable`](data-table.md) draws the box around its table itself, so a list page's table takes no `Card` around it.
 - [`Tabs`](tabs.md) go in `CardContent`.
+- An [`ItemGroup`](item.md) goes straight in the card, with no negative margins.
 - Set a part apart inside a card with `bg-muted/50`. The fill runs from edge to edge, and the part's text keeps the title's line with `px-4`.
 - An empty card holds an empty state. See [Empty States](../foundations/empty-states.md), and Cards and Tiles 1 for
   where Add goes.

@@ -5,6 +5,9 @@ import { Tooltip as TooltipPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// Aperia: whether a TooltipProvider is above, so a Tooltip without one brings its own.
+const InTooltipProvider = React.createContext(false)
+
 function TooltipProvider({
   delayDuration = 0,
   ...props
@@ -14,18 +17,27 @@ function TooltipProvider({
   delayDuration?: number
 }) {
   return (
-    <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
-      delayDuration={delayDuration}
-      {...props}
-    />
+    <InTooltipProvider value={true}>
+      <TooltipPrimitive.Provider
+        data-slot="tooltip-provider"
+        delayDuration={delayDuration}
+        {...props}
+      />
+    </InTooltipProvider>
   )
 }
 
 function Tooltip({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+  const root = <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+  // Aperia: works with no provider above it, which Radix would throw on. Under an app's own provider it uses that one,
+  // so a shared delay still applies.
+  return React.use(InTooltipProvider) ? (
+    root
+  ) : (
+    <TooltipProvider>{root}</TooltipProvider>
+  )
 }
 
 function TooltipTrigger({

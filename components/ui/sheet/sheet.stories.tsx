@@ -15,7 +15,6 @@ import { Card, CardContent } from "../card/card"
 const meta: Meta<typeof Sheet> = {
   title: "Components/Containment/Sheet",
   component: Sheet,
-  tags: ["autodocs"],
   // Their props get a table each on the component's page.
   parameters: { docs: { subcomponents: { SheetContent } } },
   // No controls: an open sheet would cover the page.

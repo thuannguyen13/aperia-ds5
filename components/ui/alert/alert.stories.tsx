@@ -6,7 +6,6 @@ import { Button } from "../button/button"
 const meta: Meta<typeof Alert> = {
   title: "Components/Communication/Alert",
   component: Alert,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

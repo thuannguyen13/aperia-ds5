@@ -166,7 +166,6 @@ export function ListToolbar({
         : rows.filter((each) => each.id !== id)
     )
   const shownRows = rows.filter((rule) => fieldOf(rule))
-  const onRows = shownRows.filter(isComplete)
   const clearAll = () => filters?.onChange([])
   const stepRule =
     form === "advanced" ? shownRows.find((rule) => rule.id === step) : undefined
@@ -188,16 +187,6 @@ export function ListToolbar({
     </InputGroup>
   )
   const sorting = sort && <SortControl {...sort} />
-
-  // What a filter that is on says on a phone's chip: the value alone for a dropdown, as its control shows it, and the
-  // whole sentence for a chip, which names its own column.
-  const chipText = (field: FilterField, rule: FilterRule) => {
-    if (form === "simple")
-      return field.type === "boolean"
-        ? field.label
-        : describeValues(field, rule)
-    return `${field.label} ${describeRule(field, rule)}`
-  }
 
   return (
     <>
@@ -231,7 +220,8 @@ export function ListToolbar({
       </div>
 
       {/* A phone: the slot's controls and the actions, when the list has any; then the search with Filter and Sort as icon
-          buttons; then the filters that are on as chips that scroll sideways. The sheet sets the filters. */}
+          buttons. Aperia: no chips for the filters that are on; Filter's count badge says how many, and the sheet lists and
+          clears them. */}
       <div className="flex shrink-0 flex-col gap-2 sm:hidden">
         {(children || actions) && (
           <div className="flex flex-wrap items-center gap-2">
@@ -264,35 +254,6 @@ export function ListToolbar({
           )}
           {sort && <SortControl {...sort} iconOnly />}
         </div>
-        {on.length > 0 && (
-          <div className="flex min-w-0 items-center gap-2">
-            {on.length > 0 && (
-              // One line that scrolls sideways, however many are on, so the list never moves down.
-              <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto [scrollbar-width:none]">
-                {(form === "simple" ? on : onRows).map((rule) => {
-                  const field = fieldOf(rule)!
-                  return (
-                    <Button
-                      key={rule.id ?? rule.field}
-                      variant="secondary"
-                      size="sm"
-                      className="shrink-0 rounded-full"
-                      aria-label={`Clear ${field.label}: ${describeValues(field, rule)}`}
-                      onClick={() =>
-                        form === "simple"
-                          ? change(rule.field, null)
-                          : changeRow(rule.id, null)
-                      }
-                    >
-                      {chipText(field, rule)}
-                      <XIcon data-icon="inline-end" />
-                    </Button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>

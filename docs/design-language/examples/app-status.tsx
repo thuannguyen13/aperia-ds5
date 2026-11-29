@@ -19,8 +19,6 @@ const CSS = [
     `.bg-${name} { background-color: var(--color-${name}); }`,
     `.text-${name} { color: var(--color-${name}); }`,
   ]),
-  // The warning alert's description, which `*:data-[slot=alert-description]:text-status-amber-foreground` sets in an app.
-  `[data-slot="alert"].bg-status-amber > [data-slot="alert-description"] { color: var(--color-status-amber-foreground); }`,
 ].join("\n")
 
 /** The app's status classes, for an example that shows them. Render it once inside the example. */
@@ -32,22 +30,28 @@ export function AppStatusColors() {
 export const STATES = {
   draft: {
     label: "Draft",
+    variant: "default",
     className: "bg-status-gray text-status-gray-foreground",
   },
   inProgress: {
     label: "In Progress",
+    variant: "default",
     className: "bg-status-blue text-status-blue-foreground",
   },
   active: {
     label: "Active",
+    variant: "default",
     className: "bg-status-green text-status-green-foreground",
   },
   review: {
     label: "Needs Review",
+    variant: "default",
     className: "bg-status-amber text-status-amber-foreground",
   },
+  // A red state is the destructive variant, so the app has no red pair for badges.
   overdue: {
     label: "Overdue",
-    className: "bg-status-red text-status-red-foreground",
+    variant: "destructive",
+    className: undefined,
   },
 } as const

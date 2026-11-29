@@ -4,7 +4,6 @@ import { Skeleton } from "./skeleton"
 const meta: Meta<typeof Skeleton> = {
   title: "Components/Communication/Skeleton",
   component: Skeleton,
-  tags: ["autodocs"],
   argTypes: {
     className: { control: "text", table: { type: { summary: "string" } }, description: "Sets the shape and size, such as `h-4 w-48`." },
   },

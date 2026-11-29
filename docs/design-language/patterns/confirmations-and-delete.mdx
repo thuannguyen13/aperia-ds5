@@ -21,8 +21,8 @@ export const frame = "block min-h-0 overflow-hidden p-0"
         <Captioned caption="A delete that failed. The error sits above the buttons, and the confirmation stays open.">
           <Story of={Panels.ConfirmationError} inline={false} height="300px" />
         </Captioned>
-        <Captioned caption="A non-destructive confirmation. Apply Template adds tasks, so its action is primary.">
-          <Canvas of={ConfirmStories.NonDestructive} sourceState="none" />
+        <Captioned caption="A step that replaces what someone entered. Apply Template has no Undo, so its action is destructive.">
+          <Canvas of={ConfirmStories.ReplacesContent} sourceState="none" />
         </Captioned>
       </>
     ),

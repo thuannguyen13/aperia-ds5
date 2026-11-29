@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { RadioGroup, RadioGroupItem } from "./radio-group"
-import { Label } from "../label/label"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+} from "../field/field"
 
 const meta: Meta<typeof RadioGroup> = {
   title: "Components/Selection/Radio Group",
   component: RadioGroup,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { RadioGroupItem } } },
   // Radix's props, which docgen cannot read: the ones apps set.
   argTypes: {
@@ -41,18 +46,18 @@ type Story = StoryObj<typeof RadioGroup>
 export const Default: Story = {
   render: () => (
     <RadioGroup defaultValue="option-1">
-      <div className="flex items-center gap-2">
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="option-1" id="opt-1" />
-        <Label htmlFor="opt-1">Option 1</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="opt-1">Option 1</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="option-2" id="opt-2" />
-        <Label htmlFor="opt-2">Option 2</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="opt-2">Option 2</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="option-3" id="opt-3" />
-        <Label htmlFor="opt-3">Option 3</Label>
-      </div>
+        <FieldLabel htmlFor="opt-3">Option 3</FieldLabel>
+      </Field>
     </RadioGroup>
   ),
 }
@@ -60,19 +65,19 @@ export const Default: Story = {
 /** Options in a row. */
 export const Horizontal: Story = {
   render: () => (
-    <RadioGroup defaultValue="month" className="flex w-auto flex-row gap-4">
-      <div className="flex items-center gap-2">
+    <RadioGroup defaultValue="month" orientation="horizontal">
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="day" id="day" />
-        <Label htmlFor="day">Day</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="day">Day</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="week" id="week" />
-        <Label htmlFor="week">Week</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="week">Week</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="month" id="month" />
-        <Label htmlFor="month">Month</Label>
-      </div>
+        <FieldLabel htmlFor="month">Month</FieldLabel>
+      </Field>
     </RadioGroup>
   ),
 }
@@ -81,20 +86,42 @@ export const Horizontal: Story = {
 export const Disabled: Story = {
   render: () => (
     <RadioGroup defaultValue="standard">
-      <div className="flex items-center gap-2">
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="standard" id="plan-standard" />
-        <Label htmlFor="plan-standard">Standard</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="plan-standard">Standard</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit">
         <RadioGroupItem value="pro" id="plan-pro" />
-        <Label htmlFor="plan-pro">Pro</Label>
-      </div>
-      <div className="flex items-center gap-2">
+        <FieldLabel htmlFor="plan-pro">Pro</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" className="w-fit" data-disabled="true">
         <RadioGroupItem value="enterprise" id="plan-enterprise" disabled />
-        <Label htmlFor="plan-enterprise" className="opacity-50">
+        <FieldLabel htmlFor="plan-enterprise">
           Enterprise (contact sales)
-        </Label>
-      </div>
+        </FieldLabel>
+      </Field>
+    </RadioGroup>
+  ),
+}
+
+/** A choice card for each option that needs a title and a line of explanation. The whole card is the target. */
+export const AsChoiceCards: Story = {
+  render: () => (
+    <RadioGroup defaultValue="standard" className="w-96 gap-3">
+      {[
+        ["standard", "Standard", "Reviewed within two business days."],
+        ["priority", "Priority", "Reviewed the same day."],
+      ].map(([value, title, text]) => (
+        <FieldLabel key={value} htmlFor={`card-${value}`}>
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldTitle>{title}</FieldTitle>
+              <FieldDescription>{text}</FieldDescription>
+            </FieldContent>
+            <RadioGroupItem value={value} id={`card-${value}`} />
+          </Field>
+        </FieldLabel>
+      ))}
     </RadioGroup>
   ),
 }

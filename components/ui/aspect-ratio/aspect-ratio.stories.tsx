@@ -4,7 +4,6 @@ import { AspectRatio } from "./aspect-ratio"
 const meta: Meta<typeof AspectRatio> = {
   title: "Components/Files and Media/Aspect Ratio",
   component: AspectRatio,
-  tags: ["autodocs"],
   argTypes: {
     ratio: {
       control: "number",

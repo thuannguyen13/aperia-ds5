@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback } from "../avatar/avatar"
 const meta: Meta<typeof HoverCard> = {
   title: "Components/Communication/Hover Card",
   component: HoverCard,
-  tags: ["autodocs"],
   // Docgen cannot read the root's props, which come from Radix, so the ones apps set are written here.
   argTypes: {
     openDelay: {
@@ -18,7 +17,7 @@ const meta: Meta<typeof HoverCard> = {
     },
     closeDelay: {
       description: "How long after people move away before the card closes, in milliseconds.",
-      table: { type: { summary: "number" }, defaultValue: { summary: "300" } },
+      table: { type: { summary: "number" }, defaultValue: { summary: "100" } },
     },
   },
 }

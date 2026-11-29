@@ -121,9 +121,7 @@ export const colorExamples = {
       good={
         <>
           <AppStatusColors />
-          <Badge className={STATES.overdue.className}>
-            {STATES.overdue.label}
-          </Badge>
+          <Badge variant={STATES.overdue.variant}>{STATES.overdue.label}</Badge>
         </>
       }
       bad={<span className="font-medium text-destructive tabular-nums">3</span>}

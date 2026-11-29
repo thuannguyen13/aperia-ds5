@@ -5,7 +5,6 @@ import { Button } from "../button/button"
 const meta: Meta<typeof Spinner> = {
   title: "Components/Communication/Spinner",
   component: Spinner,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

@@ -6,6 +6,7 @@ import {
   SidebarProvider,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
+import { LiveOptions } from "../blocks"
 import { StateCards, forceState } from "../states"
 
 // The Sidebar page's live examples. The page is in the shared-rules form (converted-pages.json), so its Markdown has no
@@ -82,7 +83,48 @@ function Entry({
   )
 }
 
+/** One entry of a given variant and size, on the sidebar's color. */
+function Option({
+  variant,
+  size,
+  label = "Prospects",
+}: {
+  variant?: "default" | "outline"
+  size?: "default" | "sm" | "lg"
+  label?: string
+}) {
+  return (
+    <SidebarProvider className="min-h-0 w-48 rounded-lg bg-sidebar p-2 text-sidebar-foreground">
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton variant={variant} size={size}>
+            <Building2Icon />
+            <span>{label}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarProvider>
+  )
+}
+
 export const sidebarExamples = {
+  "Entry variants": (
+    <LiveOptions
+      items={{
+        default: <Option />,
+        outline: <Option variant="outline" label="Prospects" />,
+      }}
+    />
+  ),
+  "Entry sizes": (
+    <LiveOptions
+      items={{
+        sm: <Option size="sm" />,
+        default: <Option />,
+        lg: <Option size="lg" label="Dana Whitfield" />,
+      }}
+    />
+  ),
   Anatomy: sidebarAnatomy,
   States: (
     <StateCards

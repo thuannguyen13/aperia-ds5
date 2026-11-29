@@ -85,10 +85,12 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
+    // Aperia: its buttons sit side by side, centered, as an empty state's actions do, and wrap onto a new line when the
+    // screen is narrow; shadcn stacks them. A full-width part, such as a search field, still takes its own line.
     <div
       data-slot="empty-content"
       className={cn(
-        "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance",
+        "flex w-full max-w-sm min-w-0 flex-row flex-wrap items-center justify-center gap-2.5 text-sm text-balance",
         className
       )}
       {...props}

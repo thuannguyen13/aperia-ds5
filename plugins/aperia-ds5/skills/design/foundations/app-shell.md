@@ -6,8 +6,7 @@ An app shell frames every screen after sign-in with a sidebar, a top bar, or bot
 
 - Every screen after sign-in has the same zones in the same places. The sidebar and the top bar stay in place, and each pane scrolls by itself. See [Screen Sizes](screen-sizes.md) for the zones at each width.
 - Main content holds one pane, or several side by side for a split view. The shell's zones stop at the pane, and what sits inside depends on the view it holds, such as a page or a chat. See [Page Layout](page-layout.md) for the inside of a pane that holds a page.
-- A top bar alone holds the app's navigation. Beside a sidebar, it holds controls that apply to every page, such as Search.
-- The top bar has three parts, left to right, with the jobs of the sidebar's header, content, and footer, top to bottom. They hold the logo, the app's pages or Search, and Notifications and the account. The account sits in the last part of whichever bar holds the navigation.
+- A top bar alone holds the app's navigation. Beside a sidebar, it holds controls that apply to every page, such as Search. See [Top Bar](../components/top-bar.md) for its parts.
 - The logo, the top bar's controls, and the pane header's breadcrumb line up across the zones in every setup.
 - A sheet slides in from the right over a dimmed page. A dialog, a menu, a popover, and a toast float above the shell, and none of them is a zone.
 
@@ -72,12 +71,18 @@ Offer an action in one of the page header, the list toolbar, or a sheet's footer
 - **Do:** Put Add Prospect at the right end of the list toolbar.
 - **Don't:** Offer Add in the page header and again in the list toolbar. A confirmation that repeats its action, such as Delete, is the same action, not a second place.
 
+### 7. Tell the pane header when the shell has no sidebar
+
+A pane header in a shell without a sidebar still shows the button that opens one on a phone, and the button opens nothing.
+
+- **Do:** Set `sidebar={false}` on `AppHeader` in a shell with a top bar alone.
+- **Don't:** Leave the default, which shows a button for a sidebar that is not there.
+
 ## Composition
 
 - The app wires its layout once. [`SidebarProvider`](../components/sidebar.md) holds the app's own sidebar, built from the sidebar's parts, then [`AppMain`](../components/app-shell.md).
-- `AppMain`'s `topBar` takes a [`TopBar`](../components/top-bar.md) built from `TopBarStart`, `TopBarContent`, and `TopBarEnd`. Leave out the sidebar for a shell with a top bar alone, and leave out `topBar` for a shell with a sidebar alone.
-- The library has no ready-made top navigation. An app with a top bar alone builds its logo in `TopBarStart` and its pages in `TopBarContent` from the library's components.
+- `AppMain`'s `topBar` takes a [`TopBar`](../components/top-bar.md). Leave out the sidebar for a shell with a top bar alone, and leave out `topBar` for a shell with a sidebar alone.
 - `AppMain` holds one `AppPane`, or several for a split view. A page puts `AppHeader` around `AppContent` inside the pane. Another kind of view, such as a chat, renders its own content in the pane.
+- `AppHeader` takes `crumbs` from the route, and `link`, which is the app's router link. A page's own actions go in `PageHeader`, never in the pane header's `end`.
 - Text and icons placed straight on the top bar take `text-sidebar-foreground`.
-- `TopBarSearch` is Search in the top bar, in place of `SidebarSearch`. Use one, never both.
 - A form in a sheet is `FormSheet` with `SheetForm`, never a raw `Sheet`. See [Forms in Sheets](../patterns/forms-in-sheets.md). Above the shell sit [`AlertDialog`](../components/alert-dialog.md), the app's search [`CommandDialog`](../components/command.md), the notifications [`Popover`](../components/popover.md), and the one [`Toaster`](../components/sonner.md).

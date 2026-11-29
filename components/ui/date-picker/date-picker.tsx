@@ -26,6 +26,10 @@ type DatePickerProps = Omit<
   placeholder?: string
   /** Stops the field from opening. */
   disabled?: boolean
+  /** The first day that can be picked, as YYYY-MM-DD. The calendar disables the days before it. */
+  min?: string
+  /** The last day that can be picked, as YYYY-MM-DD, such as `today()` for a day that has passed. The calendar disables the days after it. */
+  max?: string
 }
 
 type DatePickerSingleProps = Omit<
@@ -72,6 +76,8 @@ function DatePicker({
   value,
   onChange,
   placeholder,
+  min,
+  max,
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
@@ -111,12 +117,19 @@ function DatePicker({
     (onChange as (next: string | DayRange) => void)(next)
   // The month and year lists reach 100 years back and 10 ahead: birth dates, and plans and renewals years out.
   const year = new Date().getFullYear()
+  // Aperia: `min` and `max` disable the days outside them, and the month and year lists stop at their months. A value
+  // outside them, from the app's own state, still shows, for the app's own check to report.
+  const limits = [
+    ...(min ? [{ before: toDate(min) as Date }] : []),
+    ...(max ? [{ after: toDate(max) as Date }] : []),
+  ]
   const caption = {
     // Aperia: today is the library's day (in Chicago, as `today()` in aperia-ds5/format), not the browser's.
     today: toDate(today()),
     captionLayout: "dropdown",
-    startMonth: new Date(year - 100, 0),
-    endMonth: new Date(year + 10, 11),
+    startMonth: min ? toDate(min) : new Date(year - 100, 0),
+    endMonth: max ? toDate(max) : new Date(year + 10, 11),
+    disabled: limits.length ? limits : undefined,
   } as const
 
   return (

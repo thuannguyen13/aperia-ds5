@@ -11,6 +11,7 @@ import { XIcon } from "lucide-react"
 import {
   contentParts,
   focusFirstControl,
+  useDescribedBy,
 } from "@/components/ui/dialog/content-parts"
 import { OwnBodyContext } from "./own-body"
 
@@ -101,12 +102,15 @@ function SheetContent({
   side = "right",
   showCloseButton = true,
   onOpenAutoFocus,
+  ref,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   /** The edge the sheet slides in from. */
   side?: "top" | "right" | "bottom" | "left"
   /** Whether the × at the top right shows. */
   showCloseButton?: boolean
+  /** To widen a left or right sheet, set `sm:max-w-*` here, such as `sm:max-w-2xl`. A plain `max-w-*` loses to the default. */
+  className?: string
 }) {
   // Aperia: what sits between the header and the footer goes in a padded body that scrolls, so a long table or form
   // scrolls inside the sheet with the header and footer in view, and no part takes a wrapper from the app. A sheet
@@ -114,6 +118,13 @@ function SheetContent({
   const own = useContext(OwnBodyContext)
   const ownBody = Boolean(own) || formHoldsFooter(children)
   const flush = own === "flush"
+  // Aperia: with no SheetDescription, nothing describes the sheet, and Radix does not warn (content-parts.tsx).
+  const described = useDescribedBy(
+    children,
+    [SheetDescription, "sheet-description"],
+    props,
+    ref
+  )
   // Aperia: Radix focuses a sheet's first field with its text selected when it moves focus itself. That happened only
   // for a sheet over another sheet, whose trap takes back the field's own autofocus first, so a name the field started
   // with was replaced by the next key. The sheet moves focus itself (focusFirstControl in content-parts.tsx): to the
@@ -140,6 +151,7 @@ function SheetContent({
             event.preventDefault()
         }}
         {...props}
+        {...described}
       >
         {ownBody
           ? children

@@ -17,7 +17,6 @@ import {
 const meta: Meta<typeof Menubar> = {
   title: "Components/Actions/Menubar",
   component: Menubar,
-  tags: ["autodocs"],
   parameters: { docs: { subcomponents: { MenubarItem } } },
 }
 
