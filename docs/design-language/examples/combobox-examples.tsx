@@ -1,6 +1,8 @@
 import type { ComponentProps } from "react"
 import { Source } from "@storybook/addon-docs/blocks"
 import {
+  Avatar,
+  AvatarFallback,
   Button,
   Combobox,
   ComboboxChip,
@@ -15,36 +17,62 @@ import {
   ComboboxValue,
   Field,
   FieldDescription,
+  FieldError,
+  InputGroupAddon,
   matches,
   useComboboxAnchor,
 } from "aperia-ds5"
-import { DoDont, Example, LiveOptions } from "../blocks"
+import { Anatomy, AnatomyPart } from "../anatomy"
+import { Captioned, DoDont, Example, LiveOptions } from "../blocks"
+import { StateTable } from "../states"
+import { OpenFrame } from "./combobox-open"
 import { AddFromThePicker, AddInASheet } from "./combobox"
 import code from "./combobox.tsx?raw"
 
 const STATES = ["Arizona", "California", "Colorado", "Florida", "Texas"]
 const OWNERS = ["All owners", "Dana Whitfield", "Marcus Lee", "Priya Raman"]
+const PEOPLE = OWNERS.slice(1)
 
-// One list of strings, as the pages' pickers need it. `filter` defaults to the library's `matches`.
+const PARTS = [
+  <AnatomyPart name="Field">
+    The box people type in. It shows the picked record's name, or the prompt
+    while nothing is picked.
+  </AnatomyPart>,
+  <AnatomyPart name="Picture" optional>
+    The picked record's picture, at the start of the field.
+  </AnatomyPart>,
+  <AnatomyPart name="Clear button" optional>
+    The button that empties the pick. It takes the chevron's place while
+    something is picked.
+  </AnatomyPart>,
+  <AnatomyPart name="List">
+    The panel under the field that narrows as people type.
+  </AnatomyPart>,
+  <AnatomyPart name="Option">
+    One choice: the record's picture, its name, a line of detail, and a badge
+    when it has a status.
+  </AnatomyPart>,
+  <AnatomyPart name="Check">The mark on the picked option.</AnatomyPart>,
+  <AnatomyPart name="Add row" optional>
+    The last row, after a divider, that opens the record's own form.
+  </AnatomyPart>,
+]
+
+// One list of strings, as a field needs it. `filter` is the library's `matches`.
 function Picker({
   items,
-  filter = (item: string, query: string) => matches(item, query),
   empty = "Nothing matches.",
   className = "w-52",
-  defaultInputValue,
   ...props
 }: {
   items: string[]
-  filter?: (item: string, query: string) => boolean
   empty?: string
   className?: string
-  defaultInputValue?: string
 } & Omit<ComponentProps<typeof ComboboxInput>, "className">) {
   return (
     <Combobox
       items={items}
-      filter={filter}
-      defaultInputValue={defaultInputValue}
+      filter={(item: string, query: string) => matches(item, query)}
       autoHighlight
     >
       <ComboboxInput className={className} {...props} />
@@ -73,7 +101,7 @@ function ChipsPicker() {
               {values.map((value) => (
                 <ComboboxChip key={value}>{value}</ComboboxChip>
               ))}
-              <ComboboxChipsInput placeholder="Add state" />
+              <ComboboxChipsInput placeholder="Pick states" />
             </>
           )}
         </ComboboxValue>
@@ -93,7 +121,7 @@ function ChipsPicker() {
 
 function TriggerPicker() {
   return (
-    <Combobox items={OWNERS.slice(1)} defaultValue="Dana Whitfield">
+    <Combobox items={PEOPLE} defaultValue="Dana Whitfield">
       <ComboboxTrigger
         render={
           <Button
@@ -119,26 +147,61 @@ function TriggerPicker() {
   )
 }
 
-// A picker that waits on another pick: with its reason under it, and without.
-function WaitingPicker({ reason }: { reason?: string }) {
+const Dana = () => (
+  <Avatar size="xs">
+    <AvatarFallback>DW</AvatarFallback>
+  </Avatar>
+)
+
+// A field for the States and feedback row: the real component in each state.
+function StateField({
+  state,
+}: {
+  state: "Empty" | "Picked" | "Invalid" | "Disabled"
+}) {
   return (
-    <Field className="w-52">
-      <Combobox items={[]} disabled>
+    <Field className="w-44 text-left" data-invalid={state === "Invalid"}>
+      <Combobox
+        items={PEOPLE}
+        defaultValue={state === "Picked" ? "Dana Whitfield" : null}
+        disabled={state === "Disabled"}
+      >
         <ComboboxInput
-          placeholder="Pick a prospect"
-          aria-label="Opportunity"
-          aria-describedby={reason ? "waiting-reason" : undefined}
-          disabled
-        />
+          aria-label="Owner"
+          className="w-full"
+          placeholder="Pick an owner"
+          aria-invalid={state === "Invalid"}
+          aria-describedby={state === "Disabled" ? "state-reason" : undefined}
+          disabled={state === "Disabled"}
+        >
+          {state === "Picked" && (
+            <InputGroupAddon align="inline-start">
+              <Dana />
+            </InputGroupAddon>
+          )}
+        </ComboboxInput>
+        <ComboboxContent>
+          <ComboboxList>
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
       </Combobox>
-      {reason && (
-        <FieldDescription id="waiting-reason">{reason}</FieldDescription>
+      {state === "Invalid" && <FieldError>Pick an owner.</FieldError>}
+      {state === "Disabled" && (
+        <FieldDescription id="state-reason">
+          Pick a team first.
+        </FieldDescription>
       )}
     </Field>
   )
 }
 
-// The Combobox page's live examples. The Add rule shows the whole flow: a prospect picker whose Add row opens the
+const ID = "design-language-examples-anatomy-combobox--"
+// The Combobox page's live examples. The Add flow shows under Composition: a prospect field whose Add row opens the
 // prospect form in a sheet, then the same field in a sheet of its own. Their code is `combobox.tsx`, written as an app
 // writes it, and the page prints it under the examples.
 
@@ -158,49 +221,77 @@ export const comboboxExamples = {
       }}
     />
   ),
-  "Search without case, accents, or punctuation": (
-    <DoDont
-      good={
-        <Picker
-          items={["O'Neil Foods", "Harbor Freight", "Summit Merchants"]}
-          placeholder="Pick a prospect"
-          aria-label="Prospect"
-          defaultInputValue="oneil"
-        />
-      }
-      goodNote="type oneil: it finds O'Neil Foods"
-      bad={
-        <Picker
-          items={["O'Neil Foods", "Harbor Freight", "Summit Merchants"]}
-          filter={(item, query) => item.includes(query)}
-          placeholder="Pick a prospect"
-          aria-label="Prospect"
-          defaultInputValue="oneil"
-        />
-      }
-      badNote="type oneil: nothing matches"
+  Anatomy: (
+    <Anatomy
+      story="design-language-examples-anatomy-combobox--open"
+      title="A prospect field, open"
+      width={480}
+      height={240}
+      legend={PARTS}
+      targets={{
+        1: {
+          selector: "[data-slot=input-group]",
+          side: "top",
+          align: "center",
+        },
+        2: {
+          selector: "[data-slot=input-group-addon][data-align=inline-start]",
+          side: "top",
+          align: "start",
+        },
+        3: { selector: "[data-slot=combobox-clear]", side: "right" },
+        4: {
+          selector: "[data-slot=combobox-content]",
+          side: "bottom",
+          align: "center",
+        },
+        5: {
+          selector: "[data-slot=combobox-item]:nth-child(1)",
+          side: "left",
+        },
+        6: {
+          selector:
+            "[data-slot=combobox-item][data-selected] > span:last-child",
+          side: "right",
+        },
+        7: { selector: "[data-slot=combobox-item]:last-of-type", side: "left" },
+      }}
+    />
+  ),
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
+    <StateTable
+      states={["Empty", "Picked", "Invalid", "Disabled"]}
+      rows={[
+        {
+          cells: [
+            <StateField state="Empty" />,
+            <StateField state="Picked" />,
+            <StateField state="Invalid" />,
+            <StateField state="Disabled" />,
+          ],
+        },
+      ]}
     />
   ),
   "Word the empty list": (
     <DoDont
       good={
-        <Picker
-          items={[]}
-          empty="None yet."
-          placeholder="Pick a reason"
-          aria-label="Lost reason"
+        <OpenFrame
+          id={`${ID}none-yet`}
+          title="A prospect field with no prospects, its list saying none yet"
+          height={120}
         />
       }
-      goodNote="open it: the list says what to do"
+      goodNote="the open list says there is nothing to pick yet"
       bad={
-        <Picker
-          items={[]}
-          empty=""
-          placeholder="Pick a reason"
-          aria-label="Lost reason"
+        <OpenFrame
+          id={`${ID}empty-box`}
+          title="A prospect field with no prospects, its list an empty box"
+          height={120}
         />
       }
-      badNote="open it: an empty box"
+      badNote="the open list is an empty box"
     />
   ),
   'Offer "All …" as its own choice': (
@@ -220,38 +311,42 @@ export const comboboxExamples = {
         </Combobox>
       }
       goodNote="all owners is a choice people see"
-      bad={
-        <Picker
-          items={OWNERS.slice(1)}
-          placeholder="Owner"
-          aria-label="Owner"
+      bad={<Picker items={PEOPLE} placeholder="Owner" aria-label="Owner" />}
+      badNote="an empty field means every owner"
+    />
+  ),
+  "Leave the Add row out of a form that an Add row opened": (
+    <DoDont
+      good={
+        <OpenFrame
+          id={`${ID}no-add-row`}
+          title="A field in the Add Prospect form, listing only its options"
+          height={260}
         />
       }
-      badNote="empty means every owner"
+      goodNote="a field in the Add Prospect form lists only its options"
+      bad={
+        <OpenFrame
+          id={`${ID}with-add-row`}
+          title="A field in the Add Prospect form, with an Add row"
+          height={260}
+        />
+      }
+      badNote="a field in the Add Prospect form offers a third form"
     />
   ),
-  "Say why something cannot be used": (
-    <DoDont
-      good={<WaitingPicker reason="Pick a prospect first." />}
-      goodNote="the line under it says why"
-      bad={<WaitingPicker />}
-      badNote="disabled with no reason"
-    />
-  ),
-  "End the list with an Add row when people may add a record": (
+  Composition: (
     <>
-      <Example
-        className="min-h-48"
-        caption="Type a name that is not listed, then pick its Add row. A save closes the sheet and picks the new prospect."
-      >
-        <AddFromThePicker />
-      </Example>
-      <Example
-        className="min-h-32"
-        caption="The same field in an Add Opportunity sheet, where Add Prospect opens a second sheet over the first."
-      >
-        <AddInASheet />
-      </Example>
+      <Captioned caption="Type a name that is not listed, then pick its Add row. A save closes the sheet and picks the new prospect.">
+        <Example className="min-h-48">
+          <AddFromThePicker />
+        </Example>
+      </Captioned>
+      <Captioned caption="The same field in an Add Opportunity sheet, where Add Prospect opens a second sheet over the first.">
+        <Example className="min-h-32">
+          <AddInASheet />
+        </Example>
+      </Captioned>
       <details className="my-4">
         <summary className="cursor-pointer text-sm font-medium">
           Show the code of both examples

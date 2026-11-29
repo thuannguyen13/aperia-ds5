@@ -1,11 +1,13 @@
 import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/alert-dialog/alert-dialog.stories"
-import * as Panels from "../examples/dialog.stories"
-import { DoDont, Example } from "../blocks"
+import * as Panels from "../examples/alert-dialog-panels.stories"
+import { Example } from "../blocks"
 import { StateCards } from "../states"
 import { ComponentHome } from "../component-page"
-import { alertDialogExamples } from "../examples/alert-dialog"
-import { confirmationsAndDeleteAnatomy } from "../examples/confirmations-and-delete-anatomy"
+import {
+  alertDialogAnatomy,
+  alertDialogExamples,
+} from "../examples/alert-dialog"
 
 {/* The component's home: replaces its generated docs page (see component-page.tsx). */}
 
@@ -20,24 +22,20 @@ export const Panel = ({ of, height = "300px" }) => (
   guide="components/alert-dialog.md"
   after={{
     ...alertDialogExamples,
-    Anatomy: confirmationsAndDeleteAnatomy,
-    States: (
+    Anatomy: alertDialogAnatomy,
+    // The live states sit under Behavior's states table, one per row, so each dialog shows at its desktop width.
+    "States and feedback": (
       <StateCards
         flush
+        className="md:grid-cols-1"
         items={[
-          { label: "Open", node: <Panel of={Panels.Confirmation} /> },
-          { label: "Working", node: <Panel of={Panels.ConfirmationWorking} /> },
-          { label: "Error", node: <Panel of={Panels.ConfirmationError} /> },
+          { label: "Open", node: <Panel of={Panels.Open} /> },
+          { label: "Working", node: <Panel of={Panels.Working} /> },
+          {
+            label: "Refused",
+            node: <Panel of={Panels.Refused} height="320px" />,
+          },
         ]}
-      />
-    ),
-    "Return the action's Promise": (
-      <DoDont
-        className={frame}
-        good={<Panel of={Panels.ConfirmationWorking} />}
-        goodNote="a spinner on the action, and Cancel waits"
-        bad={<Panel of={Panels.Confirmation} />}
-        badNote="no spinner while the delete runs, so Cancel and the action stay live"
       />
     ),
     Composition: (
@@ -45,7 +43,7 @@ export const Panel = ({ of, height = "300px" }) => (
         className={frame}
         caption="A reason dialog. It shows the change as two badges, a field for the reason, and Cancel and the action."
       >
-        <Panel of={Panels.ReasonDialog} height="360px" />
+        <Panel of={Panels.Reason} height="360px" />
       </Example>
     ),
   }}

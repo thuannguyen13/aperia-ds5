@@ -1,8 +1,8 @@
 import type { ComponentType, ReactNode } from "react"
 
-import { RelativeTime } from "@/components/ui/relative-time/relative-time"
 import { cn } from "@/lib/utils"
 import { ShowMore } from "./show-more"
+import { TimeAgo } from "./time-ago"
 
 /**
  * A record's history as a timeline: each item led by an icon on a line that threads the items together and stops at
@@ -110,9 +110,8 @@ export function TimelineWhen({
 }) {
   return (
     <div className="flex max-w-full min-w-0 items-center gap-1.5 leading-5 text-muted-foreground">
-      {/* Capitalized where it starts the line: "Today", not the mid-sentence "today" RelativeTime says after a label. */}
-      <span className="shrink-0 first-letter:uppercase">
-        <RelativeTime value={date} />
+      <span className="shrink-0">
+        <TimeAgo value={date} />
       </span>
       {user && (
         <>

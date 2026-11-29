@@ -97,13 +97,13 @@ export function dayRangeLabel(from: string | null, to: string | null) {
 
 /**
  * How long ago, as "3d ago". A moment under a day old reads "Just now", "5m ago" or "3h ago"; from a day on, and for a
- * YYYY-MM-DD day, it counts days in `zone`, today reading "Today". Show it with the full date on hover (`RelativeTime`).
+ * YYYY-MM-DD day, it counts days in `zone`, today reading "Today".
  */
 export function ago(
   value: string | Date,
   zone = ZONE,
   /** The time to count from; now by default. A component passes the time it read, so it never reads the clock while
-   * it renders (see RelativeTime). */
+   * it renders. */
   now: number = Date.now()
 ) {
   const moment =

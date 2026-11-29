@@ -4,10 +4,11 @@ import * as React from "react"
 import { CalendarIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { dayRangeLabel, formatDate, today } from "@/lib/format"
+import { dayRangeLabel, formatDate } from "@/lib/format"
 import { Button } from "../button/button"
 import { Calendar } from "../calendar/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
+import { OutsideField, useFieldControl } from "../field/field-control"
 
 /** A span of days, each YYYY-MM-DD or "" to leave that end open. */
 export type DayRange = { from: string; to: string }
@@ -85,6 +86,8 @@ function DatePicker({
   ...props
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
+  // Aperia: in a Field, its help text and error describe the field's button, and a disabled one dims the field's label.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   // Aperia: a label (an `aria-label`, `aria-labelledby`, or a <label> for its `id`) would replace the date as the
   // button's name, so a screen reader would hear "Due Date, button" and never the day. The name is the label, then the
   // shown date, or "No date" while there is none.
@@ -115,20 +118,18 @@ function DatePicker({
     : day && formatDate(day)
   const set = (next: string | DayRange) =>
     (onChange as (next: string | DayRange) => void)(next)
-  // The month and year lists reach 100 years back and 10 ahead: birth dates, and plans and renewals years out.
-  const year = new Date().getFullYear()
   // Aperia: `min` and `max` disable the days outside them, and the month and year lists stop at their months. A value
-  // outside them, from the app's own state, still shows, for the app's own check to report.
+  // outside them, from the app's own state, still shows, for the app's own check to report. Without them the lists
+  // reach the Calendar's default, 100 years back and 10 ahead, and today is the library's day (in Chicago), both from
+  // the Calendar.
   const limits = [
     ...(min ? [{ before: toDate(min) as Date }] : []),
     ...(max ? [{ after: toDate(max) as Date }] : []),
   ]
   const caption = {
-    // Aperia: today is the library's day (in Chicago, as `today()` in aperia-ds5/format), not the browser's.
-    today: toDate(today()),
     captionLayout: "dropdown",
-    startMonth: min ? toDate(min) : new Date(year - 100, 0),
-    endMonth: max ? toDate(max) : new Date(year + 10, 11),
+    ...(min && { startMonth: toDate(min) }),
+    ...(max && { endMonth: toDate(max) }),
     disabled: limits.length ? limits : undefined,
   } as const
 
@@ -146,6 +147,7 @@ function DatePicker({
           {...props}
           ref={setTrigger}
           aria-labelledby={labelledBy ? `${labelledBy} ${valueId}` : undefined}
+          aria-describedby={describedBy}
         >
           {shown ? (
             <span id={valueId}>{shown}</span>
@@ -172,72 +174,80 @@ function DatePicker({
           />
         </Button>
       </PopoverTrigger>
-      <PopoverContent
-        className="w-auto gap-0 p-0"
-        align="start"
-        // Aperia: focus lands on the picked day, or today, not on the previous month button. The calendar keeps that
-        // day in the tab order (tabindex 0). Focused here, not by the calendar's `autoFocus`, which fires before the
-        // popover takes focus over a sheet or dialog, whose focus trap then takes it back.
-        onOpenAutoFocus={(event) => {
-          event.preventDefault()
-          ;(event.currentTarget as HTMLElement)
-            .querySelector<HTMLElement>("td[data-day] button[tabindex='0']")
-            ?.focus()
-        }}
-      >
-        {range ? (
-          <Calendar
-            mode="range"
-            defaultMonth={toDate(range.from || range.to)}
-            // A range with no start, from an app's own state, shows only on the trigger: the calendar starts a new one.
-            selected={
-              range.from
-                ? { from: toDate(range.from), to: toDate(range.to) }
-                : undefined
-            }
-            onSelect={(next) => {
-              const from = toDay(next?.from)
-              // The calendar makes a first pick a one-day span; here it is the start, with the end left open, or the
-              // saved end kept when the start is on or before it.
-              const to = range.from
-                ? toDay(next?.to)
-                : range.to && from && from <= range.to
-                  ? range.to
-                  : ""
-              set({ from, to })
-            }}
-            numberOfMonths={2}
-            {...caption}
-            // Aperia: one month on a phone, where two stack taller than the screen.
-            className="max-md:[&_.rdp-month+.rdp-month]:hidden"
-          />
-        ) : (
-          <Calendar
-            mode="single"
-            defaultMonth={toDate(day)}
-            selected={toDate(day)}
-            onSelect={(next) => {
-              set(toDay(next))
-              setOpen(false)
-            }}
-            {...caption}
-          />
-        )}
-        {shown && (
-          <div className="flex justify-end p-2 pt-0">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                set(range ? { from: "", to: "" } : "")
+      <OutsideField>
+        <PopoverContent
+          className="w-auto gap-0 p-0"
+          align="start"
+          // Aperia: focus lands on the picked day, or today, not on the previous month button. The calendar keeps that
+          // day in the tab order (tabindex 0). Focused here, not by the calendar's `autoFocus`, which fires before the
+          // popover takes focus over a sheet or dialog, whose focus trap then takes it back.
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            ;(event.currentTarget as HTMLElement)
+              .querySelector<HTMLElement>("td[data-day] button[tabindex='0']")
+              ?.focus()
+          }}
+        >
+          {range ? (
+            <Calendar
+              mode="range"
+              // Aperia: picking the day of a one-day span keeps the span, where the calendar alone would unpick it and
+              // empty both ends. A pick never empties a span; Clear is the one way to.
+              required
+              defaultMonth={toDate(range.from || range.to)}
+              // A range with no start, from an app's own state, shows only on the trigger: the calendar starts a new one.
+              selected={
+                range.from
+                  ? { from: toDate(range.from), to: toDate(range.to) }
+                  : undefined
+              }
+              onSelect={(next) => {
+                const from = toDay(next?.from)
+                // The calendar makes a first pick a one-day span; here it is the start, with the end left open, or the
+                // saved end kept when the start is on or before it.
+                const to = range.from
+                  ? toDay(next?.to)
+                  : range.to && from && from <= range.to
+                    ? range.to
+                    : ""
+                set({ from, to })
+              }}
+              numberOfMonths={2}
+              {...caption}
+              // Aperia: one month on a phone, where two stack taller than the screen.
+              className="max-md:[&_.rdp-month+.rdp-month]:hidden"
+            />
+          ) : (
+            <Calendar
+              mode="single"
+              // Aperia: picking the picked day keeps it, where the calendar alone would unpick it and empty the field.
+              // Clear is the one way to empty it.
+              required
+              defaultMonth={toDate(day)}
+              selected={toDate(day)}
+              onSelect={(next) => {
+                set(toDay(next))
                 setOpen(false)
               }}
-            >
-              Clear
-            </Button>
-          </div>
-        )}
-      </PopoverContent>
+              {...caption}
+            />
+          )}
+          {shown && (
+            <div className="flex justify-end p-2 pt-0">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  set(range ? { from: "", to: "" } : "")
+                  setOpen(false)
+                }}
+              >
+                Clear
+              </Button>
+            </div>
+          )}
+        </PopoverContent>
+      </OutsideField>
     </Popover>
   )
 }

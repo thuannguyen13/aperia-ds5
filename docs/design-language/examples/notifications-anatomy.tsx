@@ -15,8 +15,8 @@ const THIRD = `${PANEL} [data-slot=tabs-content] [data-slot=item]:nth-child(3)`
 /** The page's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Notifications entry">
-    A button in the sidebar that opens the panel, with the unread count in a red
-    badge.
+    A button in the sidebar that opens the panel, with the unread count at its
+    end.
   </AnatomyPart>,
   <AnatomyPart name="Panel">
     A popover beside the sidebar that holds the header row and the list of
@@ -44,7 +44,7 @@ const PARTS = [
     as "3d ago".
   </AnatomyPart>,
   <AnatomyPart name="Unread dot" optional>
-    A small red dot at the end of a notification that is unread.
+    A small dot at the end of a notification that is unread.
   </AnatomyPart>,
 ]
 

@@ -1,8 +1,16 @@
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
-import storybook from "eslint-plugin-storybook";
+import storybook from "eslint-plugin-storybook"
+import betterTailwind from "eslint-plugin-better-tailwindcss"
+import jsxA11y from "eslint-plugin-jsx-a11y"
+import reactHooks from "eslint-plugin-react-hooks"
 
 import { defineConfig } from "eslint/config"
 import tseslint from "typescript-eslint"
+
+import aperia from "./eslint-rules/index.mjs"
+
+// The test-only stories (tests/behavior/stories) are stories like any other, so they get the same rules.
+const UI = ["components/**/*.{ts,tsx}", "docs/**/*.{ts,tsx}", "tests/**/*.stories.tsx"]
 
 export default defineConfig([
   ...tseslint.configs.recommended,
@@ -10,4 +18,89 @@ export default defineConfig([
     ignores: ["dist/**", "node_modules/**", "storybook-static/**", ".team/**"],
   },
   ...storybook.configs["flat/recommended"],
+
+  // React hooks: the two classic rules only. v7's "recommended" adds React Compiler checks (immutability, refs,
+  // set-state-in-effect, purity...); this library does not use the Compiler, and what they flag on today's code are
+  // deliberate patterns (callback refs that write `ref.current`, a `mounted` flag set in a layout effect).
+  {
+    files: UI,
+    plugins: { "react-hooks": reactHooks },
+    rules: {
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+    },
+  },
+  // A story's `render: () => { useState() }` is a component under another name, so the rule cannot tell it is one.
+  {
+    files: ["**/*.stories.tsx"],
+    rules: { "react-hooks/rules-of-hooks": "off", "react-hooks/exhaustive-deps": "off" },
+  },
+
+  // Accessibility, tuned for Radix and shadcn shapes.
+  { files: UI, ...jsxA11y.flatConfigs.recommended },
+  {
+    files: UI,
+    rules: {
+      // Parts spread their content in (`<a {...props} />`, `<h1 {...props} />`), which the rule cannot see.
+      "jsx-a11y/anchor-has-content": "off",
+      "jsx-a11y/heading-has-content": "off",
+      // Our own parts (`<Input autoFocus />`, `<Foo role="..." />`) are checked where they render a DOM element.
+      "jsx-a11y/no-autofocus": ["error", { ignoreNonDOM: true }],
+      "jsx-a11y/aria-role": ["error", { ignoreNonDOM: true }],
+      // A scrollable region takes focus so a keyboard can scroll it.
+      "jsx-a11y/no-noninteractive-tabindex": ["error", { roles: ["tabpanel", "region"], tags: [] }],
+      // `list-style: none` drops the list role in Safari, so `<ol role="list">` is deliberate.
+      "jsx-a11y/no-redundant-roles": ["error", { ul: ["list"], ol: ["list"] }],
+    },
+  },
+  // Demo code (stories and the docs' examples): `href="#"` stands in for an app's link, and its findings are listed
+  // for the fix pass, not blocking.
+  {
+    files: ["**/*.stories.tsx", "docs/**/*.{ts,tsx}"],
+    rules: {
+      "jsx-a11y/anchor-is-valid": "off",
+      "jsx-a11y/img-redundant-alt": "warn",
+      "jsx-a11y/label-has-associated-control": "warn",
+    },
+  },
+
+  // Tailwind classes that nothing defines (the `shimmer` bug). The entry point is the one Storybook builds with:
+  // Tailwind, tw-animate-css and styles/base.css, so `surface`, `control` and the custom variants are known.
+  {
+    files: UI,
+    ignores: ["**/*.figma.ts"],
+    plugins: { "better-tailwindcss": betterTailwind },
+    settings: { "better-tailwindcss": { entryPoint: ".storybook/preview.css" } },
+    rules: {
+      "better-tailwindcss/no-unknown-classes": [
+        "warn",
+        {
+          ignore: [
+            // Marker classes: they style nothing, so no utility exists for them.
+            "^dark$", // the `.dark` theme class, named in docs examples that force a theme
+            "^toaster$", // sonner's own marker on its root
+            "^cn-input-otp$", // shadcn style-layer markers, kept so a refresh from shadcn diffs cleanly
+            "^cn-toast$",
+            "^skip-toc$", // docs: left out of the page's table of contents (.storybook/preview.css)
+            "^dl-page$", // docs: the design-language page wrapper (.storybook/preview.css)
+            "^sb-unstyled$", // Storybook's opt-out from its own docs styling
+            // An app's status color, written out in the docs' examples as the app's own class.
+            "^bg-status-(red|amber|green|blue|gray)(-foreground)?$",
+          ],
+        },
+      ],
+    },
+  },
+
+  // Local rules, library code only.
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    ignores: ["**/*.stories.tsx", "**/*.figma.ts"],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
+    plugins: { aperia },
+    rules: {
+      "aperia/prop-not-forwarded": "warn",
+      "aperia/motion-reduce": "warn",
+    },
+  },
 ])

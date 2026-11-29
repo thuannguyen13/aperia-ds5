@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useEffect } from "react"
+import { createContext, useContext, useEffect, useRef } from "react"
 
 // What a sheet or confirm dialog gives focus back to when it closes. They open from buttons outside any Radix trigger
 // (a row's icon, a menu item), so Radix had nothing to return to and focus fell to the start of the page: a keyboard
@@ -84,6 +84,28 @@ export function returnFocus(element: HTMLElement | null) {
   if (!element?.isConnected) return false
   element.focus({ preventScroll: true })
   return true
+}
+
+/**
+ * For a panel's content (Dialog, Sheet): reads what opened it as it opens, and gives focus back to that as it closes.
+ * Radix gives focus back only to a trigger, so a panel the app opened from its own state, such as from a button's
+ * click, a menu item or a shortcut, dropped focus to the start of the page. Call `opened` in `onOpenAutoFocus` and
+ * `closed` in `onCloseAutoFocus`, after the app's own handler. Focus the app has already moved somewhere as the panel
+ * closed stays there, and a panel with nothing to return to leaves it to Radix (its trigger, if it has one).
+ */
+export function useOpenerFocus() {
+  const opener = useRef<HTMLElement | null>(null)
+  return {
+    opened: () => {
+      opener.current = openedFrom()
+    },
+    closed: (event: Event) => {
+      if (event.defaultPrevented) return
+      const active = document.activeElement
+      if (active && active !== document.body) return
+      if (returnFocus(opener.current)) event.preventDefault()
+    },
+  }
 }
 
 /**

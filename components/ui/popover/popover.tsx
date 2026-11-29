@@ -25,17 +25,44 @@ function PopoverTrigger({
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
+// Aperia: the ids of the popover's title and description while they show, so the panel is named and described by them,
+// as a dialog is.
+type Labels = {
+  setTitle: (id: string | null) => void
+  setDescription: (id: string | null) => void
+}
+const LabelsContext = React.createContext<Labels | null>(null)
+
+/** For PopoverTitle and PopoverDescription: their id, the app's own or one of theirs, told to the panel while shown. */
+function useLabel(kind: "title" | "description", own?: string) {
+  const fallback = React.useId()
+  const id = own ?? fallback
+  const labels = React.useContext(LabelsContext)
+  const set = kind === "title" ? labels?.setTitle : labels?.setDescription
+  // Before the panel moves focus in (a passive effect), so a screen reader hears the name as focus arrives.
+  React.useLayoutEffect(() => {
+    set?.(id)
+    return () => set?.(null)
+  }, [set, id])
+  return id
+}
+
 // Aperia: lined up with the trigger's start by default, not shadcn's center: every app popover sets `align`, most of them
 // `start` (a field's picker, a list of choices, a small form under its button), and none `center`. A trigger at the
 // right end of a row sets `align="end"`.
 // Aperia: never wider than the screen has room for, 8px from its edges as a menu is, so a wide popover fits a phone; an
 // app's `max-w-*` replaces the cap. A Command or a list of Items (ItemGroup) right inside reaches the popover's edges,
 // as it brings its own padding.
+// Aperia: never taller than the room on the screen either, 8px from its edge, and what does not fit scrolls inside it,
+// as a menu does. Before, tall content ran past the screen's edge, out of reach.
+// Aperia: a popover with a `PopoverTitle` is named by it, and described by its `PopoverDescription`, as a dialog is.
+// Radix names the panel by nothing. An app's own `aria-label` or `aria-labelledby` wins.
 function PopoverContent({
   className,
   align = "start",
   sideOffset = 4,
   collisionPadding = 8,
+  children,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
@@ -46,6 +73,10 @@ function PopoverContent({
   /** The space between the trigger and the popover, in pixels. */
   sideOffset?: number
 }) {
+  const [title, setTitle] = React.useState<string | null>(null)
+  const [description, setDescription] = React.useState<string | null>(null)
+  const labels = React.useMemo(() => ({ setTitle, setDescription }), [])
+  const named = "aria-label" in props || "aria-labelledby" in props
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -53,12 +84,16 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
+        aria-labelledby={(!named && title) || undefined}
+        aria-describedby={description ?? undefined}
         className={cn(
-          "z-50 flex w-72 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) flex-col gap-3 rounded-lg bg-popover p-3 text-sm text-popover-foreground shadow-md ring-[0.5px] ring-border outline-hidden duration-100 has-[>[data-slot=command]]:p-0 has-[>[data-slot=item-group]]:p-0 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "z-50 flex max-h-(--radix-popover-content-available-height) w-72 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) flex-col gap-3 overflow-y-auto rounded-lg bg-popover p-3 text-sm text-popover-foreground shadow-md ring-[0.5px] ring-border outline-hidden duration-100 has-[>[data-slot=command]]:p-0 has-[>[data-slot=item-group]]:p-0 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
-      />
+      >
+        <LabelsContext value={labels}>{children}</LabelsContext>
+      </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )
 }
@@ -79,23 +114,28 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
+// Aperia: a title stays on one line and ends in "…", as a dialog's, a sheet's and a card's do. It names the popover.
+function PopoverTitle({ className, id, ...props }: React.ComponentProps<"h2">) {
   return (
     <div
       data-slot="popover-title"
-      className={cn("font-medium", className)}
+      id={useLabel("title", id)}
+      className={cn("truncate font-medium", className)}
       {...props}
     />
   )
 }
 
+// Aperia: it describes the popover.
 function PopoverDescription({
   className,
+  id,
   ...props
 }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="popover-description"
+      id={useLabel("description", id)}
       className={cn("text-muted-foreground", className)}
       {...props}
     />

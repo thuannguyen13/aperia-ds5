@@ -1,9 +1,9 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/patterns/tables.md?raw"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../pages/patterns/tables.md?raw"
 import * as TableGroupRow from "../recipes/table-group-row.stories"
-import * as ScrollTable from "../recipes/scroll-table.stories"
 import { SkillDoc } from "../skill-doc"
-import { tableExamples } from "../examples/table"
+import { tablesExamples } from "../examples/tables"
 import { tablesAnatomy } from "../examples/tables-anatomy"
 import { Captioned } from "../blocks"
 
@@ -12,7 +12,7 @@ import { Captioned } from "../blocks"
 <SkillDoc
   source={source}
   after={{
-    "Anatomy": tablesAnatomy,
+    Anatomy: tablesAnatomy,
     Principles: (
       <>
         <Captioned caption="Grouped rows. Each band names its group, with a picture before the name and a total at its end.">
@@ -21,14 +21,8 @@ import { Captioned } from "../blocks"
             sourceState="none"
           />
         </Captioned>
-        <Captioned caption="A wide table. It scrolls sideways inside its card, and the card stays its width.">
-          <Canvas of={ScrollTable.InTitledCard} sourceState="none" />
-        </Captioned>
       </>
     ),
-    "Put the column headings right under the card header":
-      tableExamples["Put the column headings right under the card header"],
-    "Put a row's actions in its More actions menu":
-      tableExamples["Put a row's actions in its More actions menu"],
+    ...tablesExamples,
   }}
 />

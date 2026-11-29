@@ -25,6 +25,7 @@ function ToggleGroup({
   size,
   spacing = 2,
   orientation = "horizontal",
+  required = false,
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
@@ -33,7 +34,30 @@ function ToggleGroup({
     spacing?: number
     /** The direction the toggles run in. */
     orientation?: "horizontal" | "vertical"
+    /**
+     * Keeps one option on in a group of one choice (`type="single"`), so pressing the option that is on leaves it
+     * on. Off by default, so that press turns it off and leaves none on.
+     */
+    required?: boolean
   }) {
+  // Aperia: `required` keeps one option on. Radix lets the option that is on be pressed off and has no way to stop it,
+  // so the group holds the value itself (when the app does not) and drops the empty value that press sends.
+  const [held, setHeld] = React.useState(
+    props.type === "single" ? (props.defaultValue ?? "") : ""
+  )
+  const root =
+    required && props.type === "single"
+      ? {
+          ...props,
+          value: props.value ?? held,
+          defaultValue: undefined,
+          onValueChange: (next: string) => {
+            if (!next) return
+            setHeld(next)
+            props.onValueChange?.(next)
+          },
+        }
+      : props
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
@@ -46,7 +70,7 @@ function ToggleGroup({
         "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch",
         className
       )}
-      {...props}
+      {...root}
     >
       <ToggleGroupContext.Provider
         value={{ variant, size, spacing, orientation }}

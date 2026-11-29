@@ -109,25 +109,31 @@ export const fieldExamples = {
       </Field>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "With help text", "In error"]}
+      states={["Default", "With help text", "Invalid", "Disabled"]}
       rows={[
         {
           cells: [
-            <Field className="w-44">
+            <Field className="w-40">
               <FieldLabel htmlFor="s-1">Name</FieldLabel>
               <Input id="s-1" defaultValue="Jane Doe" />
             </Field>,
-            <Field className="w-44">
+            <Field className="w-40">
               <FieldLabel htmlFor="s-2">Name</FieldLabel>
               <Input id="s-2" defaultValue="Jane Doe" />
               <FieldDescription>As on the contract.</FieldDescription>
             </Field>,
-            <Field className="w-44" data-invalid>
+            <Field className="w-40" data-invalid>
               <FieldLabel htmlFor="s-3">Name</FieldLabel>
               <Input id="s-3" aria-invalid />
               <FieldError>Enter a name.</FieldError>
+            </Field>,
+            <Field className="w-40" data-disabled="true">
+              <FieldLabel htmlFor="s-4">Name</FieldLabel>
+              <Input id="s-4" defaultValue="Jane Doe" disabled />
+              <FieldDescription>Set by the contract.</FieldDescription>
             </Field>,
           ],
         },

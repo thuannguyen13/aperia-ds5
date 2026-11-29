@@ -1,9 +1,11 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/foundations/app-shell.md?raw"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../pages/foundations/app-shell.md?raw"
 import * as AppShell from "../../../components/ui/app-shell/app-shell.stories"
 import { SkillDoc } from "../skill-doc"
 import { appShellAnatomy } from "../examples/app-shell-anatomy"
 import { Captioned } from "../blocks"
+import { appShellSplitExamples } from "../examples/app-shell-split"
 
 <Meta title="Foundations/Layout/App Shell" />
 
@@ -11,6 +13,7 @@ import { Captioned } from "../blocks"
   source={source}
   after={{
     Anatomy: appShellAnatomy,
+    ...appShellSplitExamples,
     Principles: (
       <>
         <Captioned caption="A shell with a sidebar. Search is the first entry of the sidebar, and the pane starts at the top of the shell.">

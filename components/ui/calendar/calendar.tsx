@@ -9,8 +9,16 @@ import {
 } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
+import { today as todayInChicago } from "@/lib/format"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
+
+// Aperia: the library's today (the day in Chicago, as `today()` in aperia-ds5/format) as the calendar's local midnight.
+// Not through `dayOf`, which reads the day in Chicago: the calendar's midnight is the browser's.
+function libraryToday() {
+  const [y, m, d] = todayInChicago().split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
 
 function Calendar({
   className,
@@ -27,9 +35,21 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
+  // Aperia: today is the library's day, as on a Date Picker, not the browser's. A calendar given its own `timeZone`
+  // keeps react-day-picker's today in that zone.
+  const today = props.today ?? (props.timeZone ? undefined : libraryToday())
+  // Aperia: a header with a year list reaches 100 years back and 10 ahead (react-day-picker stops at the current year),
+  // for birth dates as well as plans and renewals years out. `startMonth` and `endMonth` still set the range. A header
+  // of arrows has no default range, as before.
+  const yearList =
+    captionLayout === "dropdown" || captionLayout === "dropdown-years"
+  const year = (today ?? new Date()).getFullYear()
 
   return (
     <DayPicker
+      today={today}
+      startMonth={yearList ? new Date(year - 100, 0) : undefined}
+      endMonth={yearList ? new Date(year + 10, 11) : undefined}
       showOutsideDays={showOutsideDays}
       className={cn(
         // Aperia: no fill of its own (shadcn: bg-background, transparent in a card or popover). `--background` is the

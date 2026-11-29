@@ -1,0 +1,66 @@
+# Page Header
+
+A page header tells people which page they are on and puts the page's key facts and actions within reach.
+
+## Principles
+
+- A page header holds the page's title, with a picture before it and a subtitle under it on a record's page. A row of properties, each a small label over its value, sits under the title.
+- Actions sit at the end of the title's line, with the page's primary action last.
+- A record's actions follow the page's actions at the end of the title's line.
+
+## Behavior
+
+### Layout and sizing
+
+- The title stays on one line and ends in "…" when it is too long. It takes the width the picture and the buttons leave. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
+- On a phone, the page's actions leave the title's line and share the width of a row under it, with the primary action first. The record's More actions button stays on the title's line, and the properties sit in two columns.
+- From 1024 wide, a record shows up to three actions as buttons. With four or more, the first two stay buttons and the other actions go into More actions.
+- Below 1024 wide, which includes a tablet and a phone, every record action goes into More actions.
+
+### Interaction
+
+- The More actions menu lists Edit first, then the record's other actions. A divider sets apart the actions that end the record's work, then Delete last.
+- Escape closes the menu and puts focus back on More actions.
+- A blocked action keeps its place, as a button or in the menu, and gives its reason. Choosing a blocked item does nothing, and the menu stays open. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- A screen reader hears the title as the page's heading.
+
+## The app decides
+
+- Which parts a page's header has.
+- Which actions a page has, and which one is primary.
+- Which properties a record shows, and in which order.
+- Which facts the subtitle holds after the record's kind and number.
+- Which actions a record has besides Edit and Delete.
+
+## Rules
+
+### Name the page once
+
+Write the page's name only in its page header's title, which also fills the last crumb of the breadcrumb. See [Page Layout](../foundations/page-layout.md) for the breadcrumb. A page may skip the page header when its content already shows the record's name as a heading, and its breadcrumb still ends with that name.
+
+- **Do:** Put the page's name in the title, such as "Prospects" on the list.
+- **Don't:** Repeat the name as a heading in the pane header, at the top of the first card, or beside the title.
+
+### Keep the header to the page's name, actions, and facts
+
+Put tiles, toolbars, tabs, and cards after the page header. A list's filters go in its [list toolbar](list-toolbar.md), and a control that changes what the page shows sits on a row of its own under the header. See the rule on giving each action one place on [App Shell](../foundations/app-shell.md).
+
+- **Do:** Put a control that filters the whole page on its own row under the header, such as a date range.
+- **Don't:** Put a filter in the header's actions, such as a field with a label over it.
+
+### Start a record's subtitle with its kind and number
+
+Write the record's kind and its number first, then the record it belongs to. People then know what they are looking at and where it sits.
+
+- **Do:** Write the kind with the number, such as "Opportunity #659".
+- **Don't:** Show the number alone, such as "#659".
+
+## Composition
+
+- [`PageHeader`](../components/app-shell.md) is the page header. A record that sits under another record sets its `parents`, so the breadcrumb shows the parent record's page.
+- A page that names its record in its content renders `PageCrumb` in place of `PageHeader`.
+- `media` takes an [`Avatar`](../components/avatar.md) of size `xl`, in the shape that Avatar's rule on circles and squares gives.
+- `actions` holds buttons in the order that [Button](../components/button.md) sets for a row of buttons.
+- `menu` takes `RecordActions`, which sets Edit with `onEdit`, the record's other actions with `actions`, and Delete with `onDelete`. A false item in `actions` is left out. An action blocked on this record keeps its place and gives its reason, through `deleteBlocked` or an action's `blocked`. An action that the person's role can never take is left out. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- Delete asks for a confirmation before it removes the record. See [Confirmations and Delete](confirmations-and-delete.md).
+- People go in the subtitle or in a property as a group of avatars. See [Avatar](../components/avatar.md).

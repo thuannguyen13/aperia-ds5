@@ -1,7 +1,7 @@
 import { Checkbox, Input, Label } from "aperia-ds5"
 import { DoDont } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { StateTable } from "../states"
+import { StateTable, forceState, useForcedStates } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Text">
@@ -9,9 +9,23 @@ const PARTS = [
   </AnatomyPart>,
 ]
 
+function Routing({ linked }: { linked: boolean }) {
+  useForcedStates()
+  return (
+    <div className="flex w-52 flex-col gap-2">
+      <Label htmlFor={linked ? "l-link-do" : undefined}>Routing Number</Label>
+      <Input
+        id={linked ? "l-link-do" : "l-link-dont"}
+        placeholder="9 digits"
+        {...(linked ? forceState("focus") : {})}
+      />
+    </div>
+  )
+}
+
 export const labelExamples = {
   Anatomy: (
-    <Anatomy zoom={2} legend={PARTS}>
+    <Anatomy zoom={1.4} legend={PARTS}>
       <div className="flex w-52 flex-col gap-2">
         <Label data-anatomy="1" data-anatomy-side="left" htmlFor="l-a">
           Full Name
@@ -38,6 +52,14 @@ export const labelExamples = {
         },
       ]}
       caption="A disabled control dims its label."
+    />
+  ),
+  "Link every label to its control": (
+    <DoDont
+      good={<Routing linked />}
+      goodNote="pressing the label put focus in the input"
+      bad={<Routing linked={false} />}
+      badNote="pressing the label does nothing"
     />
   ),
   "Wrap a choice and its text in one label": (

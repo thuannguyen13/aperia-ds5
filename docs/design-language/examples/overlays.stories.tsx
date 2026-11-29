@@ -87,33 +87,32 @@ export const DialogOverDialog: Story = {
     <>
       <Page />
       <Dialog open>
-        <DialogContent onOpenAutoFocus={keepFocus}>
+        <DialogContent size="lg" onOpenAutoFocus={keepFocus}>
           <DialogHeader>
-            <DialogTitle>Review Import</DialogTitle>
+            <DialogTitle>Review Documents</DialogTitle>
             <DialogDescription>
-              2 of 3 rows are ready to save.
+              13 documents are ready to save.
             </DialogDescription>
           </DialogHeader>
+          <Documents />
           <DialogFooter>
             <Button variant="outline">Cancel</Button>
-            <Button>Save 2 Rows</Button>
+            <Button>Save 13 Documents</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {/* The second dialog brings its own dim, over the first dialog, and sits in the middle of the screen. */}
       <AlertDialog open>
-        <AlertDialogContent
-          onOpenAutoFocus={keepFocus}
-          className="translate-y-1/2"
-        >
+        <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Skip Row?</AlertDialogTitle>
+            <AlertDialogTitle>Skip Document?</AlertDialogTitle>
             <AlertDialogDescription>
-              Apex Digital Goods is not saved.
+              Merchant agreement is not saved.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Skip Row</AlertDialogAction>
+            <AlertDialogAction>Skip Document</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -170,7 +170,7 @@ function ItemTitle({
 
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    // Aperia: one line that ends in "…" in place of shadcn's two (`line-clamp-2`), which cut an email mid-word. Pass `line-clamp-3` (or the Show More recipe, Screen Sizes 2) for a message.
+    // Aperia: one line that ends in "…" in place of shadcn's two (`line-clamp-2`), which cut an email mid-word. Pass `line-clamp-3` (or the Show More recipe, the long-text rule on Screen Sizes) for a message.
     <p
       data-slot="item-description"
       className={cn(

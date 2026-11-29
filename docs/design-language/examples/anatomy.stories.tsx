@@ -16,19 +16,20 @@ import {
   AppPane,
   SidebarNotifications,
   SidebarSearch,
-  TopBarSearch,
   Badge,
   CardContent,
   ListToolbar,
   PageHeader,
   SidebarProvider,
-  TopBar,
-  TopBarContent,
   type SortState,
 } from "aperia-ds5"
 import { type SortField } from "aperia-ds5/list"
 import { TitledCard } from "../recipes"
-import { AppSidebar, type AppPage, type AppPageGroup } from "../recipes/app-sidebar"
+import {
+  AppSidebar,
+  type AppPage,
+  type AppPageGroup,
+} from "../recipes/app-sidebar"
 
 // Compositions that lay out by the window, drawn in their own frame for an Anatomy drawing (anatomy.tsx, `story`), so
 // they show as on a desktop at every width of the docs page. Hidden from the sidebar.
@@ -49,7 +50,6 @@ const PAGES: AppPage[] = [
   { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
   { href: "/settings", label: "Settings", icon: SettingsIcon },
 ]
-const GROUPS: AppPageGroup[] = [{ items: PAGES }]
 
 // The Sidebar page's drawing shows a group with a label, so every part of a sidebar is marked.
 const LABELED_GROUPS: AppPageGroup[] = [
@@ -64,65 +64,6 @@ const LABELED_GROUPS: AppPageGroup[] = [
 const Link = ({ href, ...props }: ComponentProps<"a">) => (
   <a href={href} onClick={(event) => event.preventDefault()} {...props} />
 )
-
-/** The app shell on a record's page: the sidebar, a top bar with Search, and one pane with a two-crumb trail. */
-export const AppShell: Story = {
-  render: () => (
-    <SidebarProvider className="h-svh min-h-0">
-      <AppSidebar
-        name="Aperia Sales Portal"
-        groups={[
-          {
-            items: [
-              <SidebarNotifications icon={BellIcon} unread={3} />,
-              ...GROUPS[0].items,
-            ],
-          },
-        ]}
-        currentPath="/prospects/101"
-        link={Link}
-        account={
-          <AppAccount
-            user={{ name: "Dana Whitfield" }}
-            detail={<Badge variant="secondary">Sales Manager</Badge>}
-          />
-        }
-      />
-      <AppMain
-        topBar={
-          <TopBar>
-            <TopBarContent>
-              <TopBarSearch onOpen={() => {}} />
-            </TopBarContent>
-          </TopBar>
-        }
-      >
-        <AppPane>
-          <AppHeader
-            crumbs={[{ label: "Prospects", href: "/prospects" }]}
-            link={Link}
-          >
-            <AppContent>
-              <PageHeader
-                title="Northwind Payments"
-                subtitle="Card issuing and acquiring, Midwest region"
-                properties={[
-                  ["Owner", "Dana Whitfield"],
-                  ["Stage", <Badge variant="outline">Proposal</Badge>],
-                ]}
-              />
-              <TitledCard title="Details">
-                <CardContent className="pb-4 text-sm text-muted-foreground">
-                  Monthly volume of $4,200,000 across three card programs.
-                </CardContent>
-              </TitledCard>
-            </AppContent>
-          </AppHeader>
-        </AppPane>
-      </AppMain>
-    </SidebarProvider>
-  ),
-}
 
 /** The sidebar with every part, in a shell with no top bar, so Search is the sidebar's first entry. */
 export const AppSidebarParts: Story = {

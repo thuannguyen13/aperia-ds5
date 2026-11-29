@@ -1,7 +1,7 @@
 import { Checkbox, Label } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { StateTable, forceState } from "../states"
+import { StateTable } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Box">The square that people check.</AnatomyPart>,
@@ -39,40 +39,45 @@ export const checkboxExamples = {
       </div>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "Focus", "Disabled"]}
+      states={["Default", "Invalid", "Disabled"]}
       rows={[
         {
-          label: "Off",
+          label: "Unchecked",
           cells: [
-            <Checkbox aria-label="Off" />,
-            <Checkbox aria-label="Off" {...forceState("focus")} />,
-            <Checkbox aria-label="Off" disabled />,
+            <Checkbox aria-label="Unchecked" />,
+            <Checkbox aria-label="Unchecked, invalid" aria-invalid />,
+            <Checkbox aria-label="Unchecked, disabled" disabled />,
           ],
         },
         {
-          label: "On",
+          label: "Checked",
           cells: [
-            <Checkbox aria-label="On" defaultChecked />,
+            <Checkbox aria-label="Checked" defaultChecked />,
             <Checkbox
-              aria-label="On"
+              aria-label="Checked, invalid"
               defaultChecked
-              {...forceState("focus")}
+              aria-invalid
             />,
-            <Checkbox aria-label="On" defaultChecked disabled />,
+            <Checkbox aria-label="Checked, disabled" defaultChecked disabled />,
           ],
         },
         {
-          label: "Invalid",
+          label: "Mixed",
           cells: [
-            <Checkbox aria-label="Invalid" aria-invalid />,
+            <Checkbox aria-label="Mixed" checked="indeterminate" />,
             <Checkbox
-              aria-label="Invalid"
+              aria-label="Mixed, invalid"
+              checked="indeterminate"
               aria-invalid
-              {...forceState("focus")}
             />,
-            <Checkbox aria-label="Invalid" aria-invalid disabled />,
+            <Checkbox
+              aria-label="Mixed, disabled"
+              checked="indeterminate"
+              disabled
+            />,
           ],
         },
       ]}

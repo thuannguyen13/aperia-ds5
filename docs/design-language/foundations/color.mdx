@@ -1,6 +1,6 @@
 import { Meta, Source } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/foundations/color.md?raw"
-import brandCss from "../../../plugins/aperia-ds5/skills/design/assets/brand.example.css?raw"
+import source from "../pages/foundations/color.md?raw"
+import brandCss from "../pages/assets/brand.example.css?raw"
 import { SkillDoc } from "../skill-doc"
 import { colorExamples } from "../examples/foundations"
 
@@ -13,6 +13,8 @@ import { colorExamples } from "../examples/foundations"
       colorExamples["Use the primary color only for what it marks"],
     "Pick the role, not a fixed value":
       colorExamples["Pick the role, not a fixed value"],
+    "Leave every shared color to the library":
+      colorExamples["Leave every shared color to the library"],
     Composition: <Source code={brandCss} language="css" dark />,
   }}
 />

@@ -236,7 +236,7 @@ export const savingExamples = {
       badNote="a question before a change that can be taken back"
     />
   ),
-  "Keep the label and the sheet while it saves": (
+  "Keep the label and the sheet or dialog while it saves": (
     <DoDont
       good={
         <>

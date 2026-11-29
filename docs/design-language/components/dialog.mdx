@@ -1,7 +1,8 @@
 import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/dialog/dialog.stories"
 import { ComponentHome } from "../component-page"
-import { DoDont, Example } from "../blocks"
+import { Canvas, Captioned, DoDont } from "../blocks"
+import { StateCards } from "../states"
 import * as Panels from "../examples/dialog.stories"
 import * as Overlays from "../examples/overlays.stories"
 import { dialogAnatomy } from "../examples/dialog-anatomy"
@@ -19,20 +20,58 @@ export const Panel = ({ of, height = "300px" }) => (
   guide="components/dialog.md"
   after={{
     Anatomy: dialogAnatomy,
-    "Open forms in a sheet": (
-      <DoDont
-        className={frame}
-        good={<Panel of={Panels.FormInSheet} height="520px" />}
-        bad={<Panel of={Panels.FormInDialog} height="520px" />}
+    Sizes: (
+      <Captioned caption="Each button opens a dialog at one size: Default for one field, Large for fields side by side, and Extra Large for a table.">
+        <Canvas of={Stories.Sizes} />
+      </Captioned>
+    ),
+    // The live states sit under Behavior's states table, one per row, so each dialog shows at its desktop width.
+    "States and feedback": (
+      <StateCards
+        flush
+        className="md:grid-cols-1"
+        items={[
+          {
+            label: "Open",
+            node: <Panel of={Stories.UnsavedInput} height="420px" />,
+          },
+          {
+            label: "Asking",
+            node: <Panel of={Panels.SendBackAsking} height="420px" />,
+          },
+          {
+            label: "Working",
+            node: <Panel of={Stories.Working} height="420px" />,
+          },
+          {
+            label: "Refused",
+            node: <Panel of={Panels.SendBackRefused} height="440px" />,
+          },
+        ]}
       />
     ),
     "Open one dialog at a time": (
       <DoDont
+        stack
         className={frame}
-        good={<Panel of={Panels.Confirmation} height="300px" />}
-        goodNote="one dialog, answered, then the next"
-        bad={<Panel of={Overlays.DialogOverDialog} height="420px" />}
-        badNote="a confirmation over a review: two dimmed layers"
+        good={<Panel of={Panels.ScrollByDialog} height="480px" />}
+        bad={<Panel of={Overlays.DialogOverDialog} height="480px" />}
+      />
+    ),
+    "Let the dialog scroll its own content": (
+      <DoDont
+        stack
+        className={frame}
+        good={<Panel of={Panels.ScrollByDialog} height="420px" />}
+        bad={<Panel of={Panels.ScrollInBox} height="420px" />}
+      />
+    ),
+    "Change only a dialog's size": (
+      <DoDont
+        stack
+        className={frame}
+        good={<Panel of={Panels.PartsAsTheyCome} height="300px" />}
+        bad={<Panel of={Panels.PartsDrawnByApp} height="300px" />}
       />
     ),
   }}

@@ -1,11 +1,33 @@
-import type { ReactNode } from "react"
-import { Unstyled } from "@storybook/addon-docs/blocks"
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Anchor,
+  Canvas as StoryCanvas,
+  Unstyled,
+  useOf,
+} from "@storybook/addon-docs/blocks"
 import { TooltipProvider } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 
 // Live examples on the Design Language pages, framed like the DS4 documentation: a light frame around the real
 // components, and Do / Don't pairs side by side. Unstyled keeps the docs page's own typography off the components.
 // Inline examples skip the story decorators, so each frame mounts the TooltipProvider an app mounts at its root.
+
+/**
+ * A story's frame on a docs page: Storybook's `Canvas` with the anchor its toolbar needs. The Preview background
+ * reaches a story on a docs page only through the `#anchor--<story id>` element that `Primary` and `Stories` add; a
+ * bare `Canvas` has none, so its frame ignored the background while a sibling drawn by `Primary` or `Stories` took it.
+ * Every page imports `Canvas` from here, never from `@storybook/addon-docs/blocks`.
+ */
+export function Canvas(props: ComponentProps<typeof StoryCanvas>) {
+  const resolved = useOf(props.of as never, ["story"]) as {
+    story: { id: string }
+  }
+  return (
+    <Anchor storyId={resolved.story.id}>
+      <StoryCanvas {...props} />
+    </Anchor>
+  )
+}
 
 export function Example({
   children,

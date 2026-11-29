@@ -6,8 +6,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 
 const site = readFileSync("docs/design-language/site.ts", "utf8")
-const skill = "plugins/aperia-ds5/skills/design/"
-const titleOf = (file) => readFileSync(skill + file, "utf8").match(/^# (.+)$/m)?.[1]?.trim()
+const pages = "docs/design-language/pages/"
+const titleOf = (file) => readFileSync(pages + file, "utf8").match(/^# (.+)$/m)?.[1]?.trim()
 
 // Walk the site map's literal: section title, group title, pages.
 const sections = []

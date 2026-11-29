@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import { ChevronRightIcon } from "lucide-react"
 import {
@@ -22,7 +22,7 @@ import {
   openable,
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
-import { Captioned, DoDont } from "../blocks"
+import { Captioned, DoDont, LiveOptions } from "../blocks"
 import { StateCards, forceState } from "../states"
 import { TitledCard } from "./shared"
 
@@ -331,7 +331,134 @@ function OpeningRows({ marked }: { marked: boolean }) {
   )
 }
 
+// ─── Options ───────────────────────────────────────────────────────────────
+
+/** A part drawn with its layer's classes, on the page in Light and in Dark. `dim` lays the overlay under it. */
+function OnPage({
+  className,
+  dim = false,
+}: {
+  className?: string
+  dim?: boolean
+}) {
+  return (
+    <span className="flex gap-2">
+      {["", "dark"].map((mode) => (
+        <span
+          key={mode}
+          className={cn(
+            mode,
+            "relative flex overflow-hidden rounded-lg bg-background p-3 ring-[0.5px] ring-border"
+          )}
+        >
+          {dim && <span className="absolute inset-0 bg-overlay" />}
+          <span className={cn("relative block h-8 w-14", className)} />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+const EDGE = "ring-[0.5px] ring-border"
+
+const layers = (
+  <LiveOptions
+    items={{
+      Page: <OnPage />,
+      Card: <OnPage className="surface" />,
+      Control: <OnPage className="rounded-lg control" />,
+      Menu: <OnPage className={cn("rounded-lg bg-popover shadow-md", EDGE)} />,
+      "Dialog or sheet": (
+        <OnPage
+          dim
+          className={cn("rounded-xl bg-background shadow-lg", EDGE)}
+        />
+      ),
+      Dragged: <OnPage className={cn("rounded-xl bg-card shadow-xl", EDGE)} />,
+    }}
+  />
+)
+
+const shadows = (
+  <LiveOptions
+    items={Object.fromEntries(
+      [
+        ["shadow-sm", "shadow-sm"],
+        ["shadow-md", "shadow-md"],
+        ["shadow-lg", "shadow-lg"],
+        ["shadow-xl", "shadow-xl"],
+        ["shadow-2xs, shadow-xs, shadow-2xl", "shadow-2xl"],
+      ].map(([key, shadow]) => [
+        key,
+        <OnPage className={cn("rounded-lg bg-card", EDGE, shadow)} />,
+      ])
+    )}
+  />
+)
+
+/** A box with one corner, and the radius the browser reads from it. */
+function Corner({ className }: { className: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [value, setValue] = useState("")
+  useLayoutEffect(() => {
+    if (!ref.current) return
+    const r = parseFloat(getComputedStyle(ref.current).borderTopLeftRadius)
+    setValue(r > 999 ? "full" : `${Math.round(r * 100) / 100}px`)
+  }, [])
+  return (
+    <span className="flex items-center gap-3">
+      <span ref={ref} className={cn("block size-9 surface", className)} />
+      <code className="font-mono text-xs text-muted-foreground tabular-nums">
+        {value}
+      </code>
+    </span>
+  )
+}
+
+const corners = (
+  <LiveOptions
+    items={{
+      "rounded-sm": <Corner className="rounded-sm" />,
+      "rounded-md": <Corner className="rounded-md" />,
+      "rounded-lg": <Corner className="rounded-lg" />,
+      "rounded-xl": <Corner className="rounded-xl" />,
+      "rounded-4xl": <Corner className="rounded-4xl" />,
+      "rounded-full": <Corner className="rounded-full" />,
+      "rounded-2xl, rounded-3xl": <Corner className="rounded-2xl" />,
+    }}
+  />
+)
+
+/** An import's result counts: tiles drawn with the surface utility (good), or boxes drawn with a border (bad). */
+function ImportCounts({ good }: { good: boolean }) {
+  return (
+    <div className="grid w-full max-w-72 grid-cols-2 gap-3">
+      {[
+        ["Added", "128"],
+        ["Skipped", "4"],
+      ].map(([label, value]) => (
+        <div
+          key={label}
+          className={cn(
+            "flex flex-col gap-0.5",
+            good ? "surface px-4 py-3" : "rounded-md border p-3"
+          )}
+        >
+          <span className="text-xs text-muted-foreground">{label}</span>
+          <span className="text-2xl font-semibold tabular-nums">{value}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export const surfacesExamples = {
+  Layers: layers,
+  Shadows: shadows,
+  Corners: corners,
+  "Draw a box with its layer's utility, never a border": (
+    <DoDont good={<ImportCounts good />} bad={<ImportCounts good={false} />} />
+  ),
   Principles: (
     <Captioned caption="A Details card with its Edit menu open, and a filter sheet over a dimmed page, in Light and in Dark. Each layer's name sits under it with the class that draws it.">
       <LightDark>

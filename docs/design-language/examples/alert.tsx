@@ -253,26 +253,4 @@ export const alertExamples = {
       badNote="two alerts, stacked above the page header"
     />
   ),
-  "Match the type to how much it stops": (
-    <DoDont
-      good={<Closed />}
-      bad={
-        <Alert variant="destructive">
-          <CircleAlertIcon />
-          <AlertTitle>Closed Opportunity</AlertTitle>
-          <AlertDescription>
-            Closed opportunities cannot be changed.
-          </AlertDescription>
-        </Alert>
-      }
-      badNote="a closed-record notice in the error type"
-    />
-  ),
-  "Keep a lasting state's alert open": (
-    <DoDont
-      good={<Closed />}
-      bad={<Closed closable />}
-      badNote="a close button on a record that stays closed"
-    />
-  ),
 }

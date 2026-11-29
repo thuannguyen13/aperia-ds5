@@ -1,17 +1,8 @@
 "use client"
 
-import { createContext, useContext, useEffect, useRef, useState } from "react"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "../alert-dialog/alert-dialog"
+import { createContext, useContext, useEffect, useRef } from "react"
 import { Button } from "../button/button"
+import { useCloseGuard, type CloseGuard } from "../dialog/close-guard"
 import { FieldError } from "../field/field"
 import {
   Sheet,
@@ -32,8 +23,7 @@ const FOCUSABLE =
   'input, textarea, select, button, [tabindex]:not([tabindex="-1"])'
 
 /** What the form in a `FormSheet` reports, so a close the user asks for can wait for the save or ask first. */
-type Guard = { dirty: boolean; pending: boolean }
-const GuardContext = createContext<{ current: Guard } | null>(null)
+const GuardContext = createContext<{ current: CloseGuard } | null>(null)
 
 /**
  * The sheet a record is added or edited in: from the right, a 56px header with its title over a line, and the form
@@ -70,13 +60,15 @@ export function FormSheet({
   onCloseAutoFocus?: (event: Event) => void
   children: React.ReactNode
 }) {
-  const guard = useRef<Guard>({ dirty: false, pending: false })
-  const [asking, setAsking] = useState(false)
+  const guard = useRef<CloseGuard>({ dirty: false, pending: false })
+  // The same check before closing as a Dialog with `dirty` and `pending` (close-guard.tsx).
+  const { request, confirm } = useCloseGuard(
+    () => guard.current,
+    () => onOpenChange(false)
+  )
   function change(next: boolean) {
     if (next) onOpenChange(true)
-    else if (guard.current.pending) return
-    else if (guard.current.dirty) setAsking(true)
-    else onOpenChange(false)
+    else request()
   }
   return (
     <GuardContext value={guard}>
@@ -102,25 +94,7 @@ export function FormSheet({
           </SheetContent>
         </OwnBodyContext>
       </Sheet>
-      <AlertDialog open={asking} onOpenChange={setAsking}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Discard Changes?</AlertDialogTitle>
-            <AlertDialogDescription>
-              What you entered in this form is lost.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Continue Editing</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={() => onOpenChange(false)}
-            >
-              Discard Changes
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {confirm}
     </GuardContext>
   )
 }
@@ -231,11 +205,12 @@ export function SheetForm({
       {form.refusal && (
         <FieldError className="border-t px-4 pt-3">{form.refusal}</FieldError>
       )}
-      {/* On a phone the footer wraps, the start, a Delete with its reason, on a line above the buttons. */}
+      {/* On a phone the footer wraps, the start, a Delete with its reason, on a line above the buttons. Its divider is
+          the sheet footer's own, which the message above takes while it shows. */}
       <SheetFooter
         className={cn(
           "flex-row flex-wrap justify-end sm:flex-nowrap",
-          !form.refusal && "border-t"
+          form.refusal && "border-t-0"
         )}
       >
         {/* Disabled while the save runs, so a Delete there cannot start under it. */}

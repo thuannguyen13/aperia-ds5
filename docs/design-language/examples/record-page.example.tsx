@@ -277,8 +277,8 @@ export function RecordPageContent() {
         <StatTile label="Days in Stage" value="12" />
         <StatTile label="Tasks Done" value="1 of 2" />
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @min-page-lg:grid-cols-4">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 @min-page-lg:col-span-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @min-page-lg:grid-cols-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 @min-page-lg:col-span-9">
           <LinesCard />
           <DetailsCard />
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @min-page-lg:grid-cols-2">
@@ -286,7 +286,7 @@ export function RecordPageContent() {
             <NotesCard />
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 @min-page-lg:col-span-3">
           <ContactsCard />
           <ActivityCard />
         </div>

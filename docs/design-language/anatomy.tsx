@@ -22,12 +22,22 @@ export type AnatomyTarget =
     }
 
 type Box = { left: number; top: number; right: number; bottom: number }
-type Mark = { n: number; x: number; y: number; ax: number; ay: number }
+type Mark = {
+  n: number
+  x: number
+  y: number
+  ax: number
+  ay: number
+  /** The marker's width: its diameter, or a pill's width when it carries the part's name. */
+  w: number
+}
 
 /** The marker's diameter (size-5) and the space between the part's outer edge and the marker. */
 const SIZE = 20
 const GAP = 12
 const SIDES: AnatomySide[] = ["top", "bottom", "left", "right"]
+/** The frame width from which a marker carries its part's name: narrower, the legend under the drawing names the parts. */
+const NAMED_FROM = 560
 
 const overlaps = (a: Box, b: Box, room = 0) =>
   a.left < b.right + room &&
@@ -53,26 +63,34 @@ function shows(el: Element) {
   )
 }
 
-/** One numbered circle: a marker on the drawing, and the number in the list. */
+/** The width of a marker that carries the part's name: "3. Main content" at 11px semibold, with 8px at each side. */
+const pillWidth = (n: number, name: string) =>
+  Math.round(`${n}. ${name}`.length * 6.3 + 16)
+
+/** One numbered circle: a marker on the drawing, and the number in the list. With a `name`, a pill: "3. Pane". */
 function Marker({
   n,
+  name,
+  width,
   className,
   style,
 }: {
   n: number
+  name?: string
+  width?: number
   className?: string
   style?: React.CSSProperties
 }) {
   return (
     <span
       aria-hidden
-      style={style}
+      style={name ? { ...style, width } : style}
       className={cn(
-        "flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] leading-none font-semibold text-background tabular-nums ring-2 ring-background",
+        "flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] leading-none font-semibold whitespace-nowrap text-background tabular-nums ring-2 ring-background",
         className
       )}
     >
-      {n}
+      {name ? `${n}. ${name}` : n}
     </span>
   )
 }
@@ -85,6 +103,7 @@ function place(
     box: Box
     sides: AnatomySide[]
     align: AnatomyAlign
+    w: number
   }[],
   frame: Box
 ): Mark[] {
@@ -109,12 +128,21 @@ function place(
       .filter((other) => !part.el.contains(other.el))
       .map((other) => other.box)
     const r = SIZE / 2
+    // A marker carrying a name is wider than it is tall: its center sits half that width, not a radius, off the part.
+    const hw = part.w / 2
     const at = (side: AnatomySide): Mark => {
       const { box } = part
       switch (side) {
         case "top": {
           const ax = along(box.left, box.right, part.align)
-          return { n: part.n, ax, ay: box.top, x: ax, y: bound.top - GAP - r }
+          return {
+            n: part.n,
+            ax,
+            ay: box.top,
+            x: ax,
+            y: bound.top - GAP - r,
+            w: part.w,
+          }
         }
         case "bottom": {
           const ax = along(box.left, box.right, part.align)
@@ -124,11 +152,19 @@ function place(
             ay: box.bottom,
             x: ax,
             y: bound.bottom + GAP + r,
+            w: part.w,
           }
         }
         case "left": {
           const ay = along(box.top, box.bottom, part.align)
-          return { n: part.n, ax: box.left, ay, x: bound.left - GAP - r, y: ay }
+          return {
+            n: part.n,
+            ax: box.left,
+            ay,
+            x: bound.left - GAP - hw,
+            y: ay,
+            w: part.w,
+          }
         }
         case "right": {
           const ay = along(box.top, box.bottom, part.align)
@@ -136,16 +172,17 @@ function place(
             n: part.n,
             ax: box.right,
             ay,
-            x: bound.right + GAP + r,
+            x: bound.right + GAP + hw,
             y: ay,
+            w: part.w,
           }
         }
       }
     }
     const circle = (mark: Mark): Box => ({
-      left: mark.x - r,
+      left: mark.x - mark.w / 2,
       top: mark.y - r,
-      right: mark.x + r,
+      right: mark.x + mark.w / 2,
       bottom: mark.y + r,
     })
     const fits = (mark: Mark) => {
@@ -170,7 +207,10 @@ function place(
       const vertical = order[0] === "left" || order[0] === "right"
       mark = first
       for (let step = 1; step < 12; step++) {
-        const shift = Math.ceil(step / 2) * (SIZE + 4) * (step % 2 ? 1 : -1)
+        const shift =
+          Math.ceil(step / 2) *
+          ((vertical ? SIZE : part.w) + 4) *
+          (step % 2 ? 1 : -1)
         const moved = vertical
           ? { ...first, y: first.y + shift }
           : { ...first, x: first.x + shift }
@@ -236,6 +276,8 @@ export function Anatomy({
   title,
   panel = false,
   raised = false,
+  every = false,
+  names,
   className,
 }: {
   children?: ReactNode
@@ -252,6 +294,16 @@ export function Anatomy({
   panel?: boolean
   /** The panel floats over the page (a dialog, a sheet, a popup): the frame is white, so the panel's edge and shadow read. */
   raised?: boolean
+  /**
+   * A part found by its selector is marked in every element that matches, not only the first that shows: one drawing of
+   * a part in two frames (a phone and a desktop) carries the same number in both.
+   */
+  every?: boolean
+  /**
+   * The parts' names, in the legend's order. A marker then carries its part's name beside the number ("3. Pane") on a
+   * frame wide enough to hold them, and is the number alone on a narrow one.
+   */
+  names?: string[]
   className?: string
 }) {
   const frame = React.useRef<HTMLDivElement>(null)
@@ -263,6 +315,8 @@ export function Anatomy({
   // Read on every measure, so the observers need not restart when a prop object is new.
   const targetsRef = React.useRef(targets)
   targetsRef.current = targets
+  const namesRef = React.useRef(names)
+  namesRef.current = names
   const count = legend?.length ?? 0
 
   const measure = React.useCallback(() => {
@@ -302,23 +356,27 @@ export function Anatomy({
         typeof target === "string"
           ? target
           : (target?.selector ?? `[data-anatomy="${n}"]`)
-      const el = [...root.querySelectorAll(selector)].find(shows)
-      if (!el) continue
-      const side =
-        (typeof target === "object" && target.side) ||
-        el.getAttribute("data-anatomy-side")?.split(/\s+/) ||
-        []
-      const align =
-        (typeof target === "object" && target.align) ||
-        (el.getAttribute("data-anatomy-align") as AnatomyAlign | null) ||
-        "center"
-      parts.push({
-        n,
-        el,
-        box: toLocal(el.getBoundingClientRect()),
-        sides: (Array.isArray(side) ? side : [side]) as AnatomySide[],
-        align,
-      })
+      const found = [...root.querySelectorAll(selector)].filter(shows)
+      const name =
+        origin.width >= NAMED_FROM ? namesRef.current?.[n - 1] : undefined
+      for (const el of every ? found : found.slice(0, 1)) {
+        const side =
+          (typeof target === "object" && target.side) ||
+          el.getAttribute("data-anatomy-side")?.split(/\s+/) ||
+          []
+        const align =
+          (typeof target === "object" && target.align) ||
+          (el.getAttribute("data-anatomy-align") as AnatomyAlign | null) ||
+          "center"
+        parts.push({
+          n,
+          el,
+          box: toLocal(el.getBoundingClientRect()),
+          sides: (Array.isArray(side) ? side : [side]) as AnatomySide[],
+          align,
+          w: name ? pillWidth(n, name) : SIZE,
+        })
+      }
     }
     const next = place(parts, {
       left: 0,
@@ -327,6 +385,7 @@ export function Anatomy({
       bottom: origin.height,
     }).map((m) => ({
       n: m.n,
+      w: m.w,
       x: Math.round(m.x),
       y: Math.round(m.y),
       ax: Math.round(m.ax),
@@ -335,7 +394,7 @@ export function Anatomy({
     setMarks((was) =>
       JSON.stringify(was) === JSON.stringify(next) ? was : next
     )
-  }, [story, width, count])
+  }, [story, width, count, every])
 
   // Measure after layout, and again whenever anything could move a part: a resize, a change inside the example, a
   // transition ending, the fonts arriving, or the theme changing.
@@ -461,17 +520,22 @@ export function Anatomy({
             )}
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <svg className="absolute inset-0 size-full overflow-visible">
-                {marks.map((m) => {
+                {marks.map((m, i) => {
                   const dx = m.x - m.ax
                   const dy = m.y - m.ay
                   const length = Math.hypot(dx, dy) || 1
+                  // The leader ends on the marker's edge: its radius, or half a pill's width along a horizontal run.
+                  const reach = Math.abs(dx) > Math.abs(dy) ? m.w / 2 : r
                   return (
-                    <g key={m.n} className="fill-foreground stroke-foreground">
+                    <g
+                      key={`${m.n}-${i}`}
+                      className="fill-foreground stroke-foreground"
+                    >
                       <line
                         x1={m.ax}
                         y1={m.ay}
-                        x2={m.x - (dx / length) * r}
-                        y2={m.y - (dy / length) * r}
+                        x2={m.x - (dx / length) * reach}
+                        y2={m.y - (dy / length) * reach}
                         strokeWidth={1}
                       />
                       <circle cx={m.ax} cy={m.ay} r={2.5} strokeWidth={0} />
@@ -479,12 +543,14 @@ export function Anatomy({
                   )
                 })}
               </svg>
-              {marks.map((m) => (
+              {marks.map((m, i) => (
                 <Marker
-                  key={m.n}
+                  key={`${m.n}-${i}`}
                   n={m.n}
+                  name={m.w > SIZE ? names?.[m.n - 1] : undefined}
+                  width={m.w}
                   className="absolute"
-                  style={{ left: m.x - r, top: m.y - r }}
+                  style={{ left: m.x - m.w / 2, top: m.y - r }}
                 />
               ))}
             </div>

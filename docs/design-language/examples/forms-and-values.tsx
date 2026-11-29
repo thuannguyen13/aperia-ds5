@@ -5,8 +5,6 @@ import {
   PlusIcon,
 } from "lucide-react"
 import {
-  Avatar,
-  AvatarFallback,
   Button,
   Combobox,
   ComboboxInput,
@@ -194,61 +192,6 @@ export const cardTileExamples = {
         </div>
       }
       badNote="Add under the list, in blue"
-    />
-  ),
-}
-
-export const peopleExamples = {
-  "Show people as circles and companies, products, and teams as squares": (
-    <DoDont
-      good={
-        <>
-          <span className="flex items-center gap-2">
-            <Avatar>
-              <AvatarFallback>DW</AvatarFallback>
-            </Avatar>
-            Dana Whitfield
-          </span>
-          <span className="flex items-center gap-2">
-            <Avatar shape="square">
-              <AvatarFallback>AF</AvatarFallback>
-            </Avatar>
-            Acme Foods
-          </span>
-        </>
-      }
-      bad={
-        <>
-          <span className="flex items-center gap-2">
-            <Avatar>
-              <AvatarFallback>DW</AvatarFallback>
-            </Avatar>
-            Dana Whitfield
-          </span>
-          <span className="flex items-center gap-2">
-            <Avatar>
-              <AvatarFallback>AF</AvatarFallback>
-            </Avatar>
-            Acme Foods
-          </span>
-        </>
-      }
-      badNote="a company in a circle"
-    />
-  ),
-  "Show a picture without a frame": (
-    <DoDont
-      good={
-        <Avatar>
-          <AvatarFallback>DW</AvatarFallback>
-        </Avatar>
-      }
-      bad={
-        <Avatar className="shadow-md ring-2 ring-primary">
-          <AvatarFallback>DW</AvatarFallback>
-        </Avatar>
-      }
-      badNote="a ring and a shadow"
     />
   ),
 }

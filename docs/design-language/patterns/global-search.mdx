@@ -1,8 +1,9 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/patterns/global-search.md?raw"
+import source from "../pages/patterns/global-search.md?raw"
 import { SkillDoc } from "../skill-doc"
 import { SearchExample } from "../examples/search-and-notifications.example"
 import { globalSearchAnatomy } from "../examples/global-search-anatomy"
+import { globalSearchRules } from "../examples/global-search-rules"
 
 <Meta title="Patterns/Navigation/Global Search" />
 
@@ -11,5 +12,6 @@ import { globalSearchAnatomy } from "../examples/global-search-anatomy"
   after={{
     Anatomy: globalSearchAnatomy,
     Principles: <SearchExample />,
+    ...globalSearchRules,
   }}
 />

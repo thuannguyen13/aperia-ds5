@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import { plural } from "@/lib/format"
 import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button/button"
 
 // Three toasts show at once. Past three new notifications, one more toast counts the rest; it is the newest, so it
 // shows in front and the oldest notification waits behind the three until one closes.
@@ -30,6 +31,14 @@ const NOTIFICATIONS_SHOWN = 3
 // × itself ends near the edge.
 const CLOSE_BUTTON =
   "static! order-last -me-1 size-6! shrink-0 transform-none! rounded-md! border-0! bg-transparent! text-muted-foreground! hover:bg-(--ghost-hover)! hover:text-foreground! focus-visible:inset-ring-1 focus-visible:inset-ring-ring focus-visible:ring-3! focus-visible:ring-ring/50"
+
+// Aperia: a toast's action, such as Undo or Try Again, is the library's small Outline button, as an Alert's action is,
+// where sonner draws a solid black one that Sales Portal restyled by hand. It takes the toast's text color. Each property
+// sonner's own styles set is marked `!`, as the close button's are, and its focus ring too, which sonner replaces.
+const ACTION_BUTTON = cn(
+  buttonVariants({ variant: "outline", size: "sm" }),
+  "h-7! rounded-[min(var(--radius-md),12px)]! border-0! bg-control! px-2.5! text-xs! font-medium! text-inherit! hover:bg-muted! focus-visible:ring-3!"
+)
 
 /**
  * The app's one stack of toasts: save confirmations, errors and new notifications alike. Mount it once, at the app's
@@ -72,6 +81,10 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
           // Aperia: the text takes the free width, so the actions and the close button end on the right edge.
           content: cn("min-w-0 flex-1", toastOptions?.classNames?.content),
           closeButton: cn(CLOSE_BUTTON, toastOptions?.classNames?.closeButton),
+          actionButton: cn(
+            ACTION_BUTTON,
+            toastOptions?.classNames?.actionButton
+          ),
         },
       }}
       {...props}

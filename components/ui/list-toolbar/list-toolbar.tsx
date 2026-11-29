@@ -179,6 +179,7 @@ export function ListToolbar({
         <SearchIcon />
       </InputGroupAddon>
       <InputGroupInput
+        data-list-search=""
         placeholder={search.placeholder}
         aria-label={search.placeholder}
         value={search.value}
@@ -190,7 +191,10 @@ export function ListToolbar({
 
   return (
     <>
-      <div className="flex shrink-0 flex-wrap items-center gap-3 max-sm:hidden">
+      <div
+        data-slot="list-toolbar"
+        className="flex shrink-0 flex-wrap items-center gap-3 max-sm:hidden"
+      >
         {searchField}
         {form === "simple"
           ? fields.map((field) => (
@@ -222,7 +226,10 @@ export function ListToolbar({
       {/* A phone: the slot's controls and the actions, when the list has any; then the search with Filter and Sort as icon
           buttons. Aperia: no chips for the filters that are on; Filter's count badge says how many, and the sheet lists and
           clears them. */}
-      <div className="flex shrink-0 flex-col gap-2 sm:hidden">
+      <div
+        data-slot="list-toolbar"
+        className="flex shrink-0 flex-col gap-2 sm:hidden"
+      >
         {(children || actions) && (
           <div className="flex flex-wrap items-center gap-2">
             {children}
@@ -677,10 +684,11 @@ function RuleEditor({
           spacing={1}
           className="flex-wrap"
           aria-label={`${field.label} operator`}
+          // A filter always compares one way, so the operator that is on stays on when pressed.
+          required
           value={rule.operator}
-          // A toggle group lets its last toggle go; a filter always compares one way, so that tap is ignored.
           onValueChange={(value) =>
-            value && onChange(withOperator(rule, value as FilterOperator))
+            onChange(withOperator(rule, value as FilterOperator))
           }
         >
           {operators.map((each) => (
@@ -693,6 +701,35 @@ function RuleEditor({
       <FilterValueEditor field={field} rule={rule} onChange={onChange} sheet />
     </>
   )
+}
+
+const shows = (element: Element) => element.getClientRects().length > 0
+
+/**
+ * Where a list starts for the keyboard: the search of the nearest list toolbar before `element`, or that toolbar's first
+ * control when it has no search. A page with several lists takes the toolbar closest before the empty state.
+ */
+function toolbarStart(element: HTMLElement) {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const before = [
+      ...node.querySelectorAll<HTMLElement>('[data-slot="list-toolbar"]'),
+    ].filter(
+      (toolbar) =>
+        shows(toolbar) &&
+        toolbar.compareDocumentPosition(element) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+    )
+    const toolbar = before.at(-1)
+    if (!toolbar) continue
+    const search = toolbar.querySelector<HTMLElement>("[data-list-search]")
+    if (search && shows(search)) return search
+    return [
+      ...toolbar.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ),
+    ].find(shows)
+  }
+  return undefined
 }
 
 const NO_RESULTS_LINE = {
@@ -727,7 +764,16 @@ export function NoResults({
       </EmptyHeader>
       {onClear && narrowedBy !== "search" && (
         <EmptyContent>
-          <Button variant="outline" onClick={onClear}>
+          <Button
+            variant="outline"
+            onClick={(event) => {
+              // Aperia: Clear Filters goes with the empty state it sits in, which took focus to the page. Focus moves
+              // to the list's search, or its toolbar's first control, before the rows come back.
+              const from = event.currentTarget
+              onClear()
+              toolbarStart(from)?.focus()
+            }}
+          >
             Clear Filters
           </Button>
         </EmptyContent>

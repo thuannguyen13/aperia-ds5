@@ -6,7 +6,6 @@ import { Kbd, KbdGroup } from "./kbd"
 const meta: Meta<typeof Kbd> = {
   title: "Components/Communication/Kbd",
   component: Kbd,
-  tags: ["autodocs"],
   args: {
     children: "Ctrl",
   },

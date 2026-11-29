@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-// Aperia: how a panel (Dialog, Alert Dialog, Sheet, Drawer) lays out its content's children. The header and what comes
+// Aperia: how a panel (Dialog, Alert Dialog, Sheet) lays out its content's children. The header and what comes
 // before it stay at the top, the footer and what comes after it stay at the bottom, and everything between them goes in
 // a body that scrolls when the panel reaches its height limit. Not exported from the package.
 
@@ -175,6 +175,7 @@ export function PanelBody({
   return (
     <div
       ref={ref}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- tabIndex and role="region" are set together, only when `reach` is true; the rule cannot read the conditional role.
       tabIndex={reach ? 0 : undefined}
       role={reach ? "region" : undefined}
       aria-labelledby={label || undefined}

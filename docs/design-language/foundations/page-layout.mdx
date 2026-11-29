@@ -1,10 +1,11 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
 import * as AppShell from "../../../components/ui/app-shell/app-shell.stories"
 import { Captioned } from "../blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/foundations/page-layout.md?raw"
+import source from "../pages/foundations/page-layout.md?raw"
 import { SkillDoc } from "../skill-doc"
-import { pageLayoutExamples } from "../examples/page-patterns"
 import { pageLayoutAnatomy } from "../examples/page-layout-anatomy"
+import { pageLayoutLive } from "../examples/page-layout"
 
 <Meta title="Foundations/Layout/Page Layout" />
 
@@ -39,7 +40,6 @@ import { pageLayoutAnatomy } from "../examples/page-layout-anatomy"
         </div>
       </>
     ),
-    "Put content on its title's line":
-      pageLayoutExamples["Put content on its title's line"],
+    ...pageLayoutLive,
   }}
 />

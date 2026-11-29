@@ -12,8 +12,7 @@ export const filtersAnatomy = (
   <Anatomy
     legend={[
       <AnatomyPart name="Filter button">
-        An outline button in the toolbar, with a filter icon. It opens the
-        popover.
+        The button in the toolbar that opens the popover.
       </AnatomyPart>,
       <AnatomyPart name="Count" optional>
         A badge on the Filter button with the number of filters that are on.

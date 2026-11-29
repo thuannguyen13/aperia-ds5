@@ -6,9 +6,9 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "aperia-ds5"
-import { DoDont } from "../blocks"
+import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { StateTable, forceState } from "../states"
+import { StateTable } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Legend">
@@ -32,12 +32,48 @@ function Option({
   return (
     <Field orientation="horizontal">
       <RadioGroupItem value={value} id={id} />
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} className="flex-none!">
+        {label}
+      </FieldLabel>
     </Field>
   )
 }
 
+function Priority({
+  id,
+  orientation,
+}: {
+  id: string
+  orientation?: "horizontal"
+}) {
+  return (
+    <RadioGroup
+      aria-label="Priority"
+      defaultValue="medium"
+      orientation={orientation}
+      className="w-auto"
+    >
+      {["Low", "Medium", "High"].map((level) => (
+        <Option
+          key={level}
+          id={`${id}-${level}`}
+          value={level.toLowerCase()}
+          label={level}
+        />
+      ))}
+    </RadioGroup>
+  )
+}
+
 export const radioGroupExamples = {
+  Orientations: (
+    <LiveOptions
+      items={{
+        vertical: <Priority id="v" />,
+        horizontal: <Priority id="h" orientation="horizontal" />,
+      }}
+    />
+  ),
   Anatomy: (
     <Anatomy
       zoom={1.8}
@@ -57,25 +93,30 @@ export const radioGroupExamples = {
       </FieldSet>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "Focus", "Disabled"]}
+      states={["Default", "Invalid", "Disabled"]}
       rows={[
         {
-          label: "Off",
+          label: "Unpicked",
           cells: [
-            <RadioGroup aria-label="Off" className="w-auto">
-              <RadioGroupItem value="a" aria-label="Off" />
+            <RadioGroup aria-label="Unpicked" className="w-auto">
+              <RadioGroupItem value="a" aria-label="Unpicked" />
             </RadioGroup>,
-            <RadioGroup aria-label="Off" className="w-auto">
+            <RadioGroup aria-label="Unpicked, invalid" className="w-auto">
               <RadioGroupItem
                 value="a"
-                aria-label="Off"
-                {...forceState("focus")}
+                aria-label="Unpicked, invalid"
+                aria-invalid
               />
             </RadioGroup>,
-            <RadioGroup aria-label="Off" className="w-auto">
-              <RadioGroupItem value="a" aria-label="Off" disabled />
+            <RadioGroup aria-label="Unpicked, disabled" className="w-auto">
+              <RadioGroupItem
+                value="a"
+                aria-label="Unpicked, disabled"
+                disabled
+              />
             </RadioGroup>,
           ],
         },
@@ -85,15 +126,27 @@ export const radioGroupExamples = {
             <RadioGroup aria-label="Picked" defaultValue="a" className="w-auto">
               <RadioGroupItem value="a" aria-label="Picked" />
             </RadioGroup>,
-            <RadioGroup aria-label="Picked" defaultValue="a" className="w-auto">
+            <RadioGroup
+              aria-label="Picked, invalid"
+              defaultValue="a"
+              className="w-auto"
+            >
               <RadioGroupItem
                 value="a"
-                aria-label="Picked"
-                {...forceState("focus")}
+                aria-label="Picked, invalid"
+                aria-invalid
               />
             </RadioGroup>,
-            <RadioGroup aria-label="Picked" defaultValue="a" className="w-auto">
-              <RadioGroupItem value="a" aria-label="Picked" disabled />
+            <RadioGroup
+              aria-label="Picked, disabled"
+              defaultValue="a"
+              className="w-auto"
+            >
+              <RadioGroupItem
+                value="a"
+                aria-label="Picked, disabled"
+                disabled
+              />
             </RadioGroup>,
           ],
         },

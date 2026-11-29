@@ -50,8 +50,6 @@ function DocumentsSheet() {
   return (
     <div>
       <WithoutDim />
-      {/* The frame is wide enough for the sheet's own layout (sm and up); the sheet sits in its middle. */}
-      <style>{`[data-slot="sheet-content"] { right: auto !important; left: calc(50% - 12rem) !important; }`}</style>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent>
           <SheetHeader>

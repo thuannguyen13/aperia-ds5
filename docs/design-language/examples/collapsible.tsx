@@ -5,6 +5,10 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  Field,
+  FieldError,
+  FieldLabel,
+  Input,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -36,7 +40,7 @@ function Playbook() {
         <Tooltip>
           <TooltipTrigger asChild>
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label={label}>
+              <Button variant="ghost" size="icon" aria-label={label}>
                 {open ? <ChevronUpIcon /> : <ChevronDownIcon />}
               </Button>
             </CollapsibleTrigger>
@@ -51,6 +55,44 @@ function Playbook() {
   )
 }
 
+/** A form section of rarely used settings that failed its check, shown open or hidden. */
+function AdvancedOptions({ open }: { open: boolean }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <Collapsible defaultOpen={open} className={BOX}>
+        <div className="flex items-center justify-between">
+          <span className="font-medium">Advanced Options</span>
+          <CollapsibleTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={
+                open ? "Hide Advanced Options" : "Show Advanced Options"
+              }
+            >
+              {open ? <ChevronUpIcon /> : <ChevronDownIcon />}
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent className="pt-2">
+          <Field data-invalid>
+            <FieldLabel htmlFor={open ? "retry-open" : "retry-hidden"}>
+              Retry Limit
+            </FieldLabel>
+            <Input
+              id={open ? "retry-open" : "retry-hidden"}
+              defaultValue="40"
+              aria-invalid
+            />
+            <FieldError>Enter a number from 1 to 30.</FieldError>
+          </Field>
+        </CollapsibleContent>
+      </Collapsible>
+      <Button className="self-start">Save</Button>
+    </div>
+  )
+}
+
 export const collapsibleExamples = {
   Anatomy: (
     <Anatomy zoom={1.25} legend={PARTS}>
@@ -60,7 +102,7 @@ export const collapsibleExamples = {
           <CollapsibleTrigger asChild>
             <Button
               variant="ghost"
-              size="icon-sm"
+              size="icon"
               aria-label="Hide Playbook"
               data-anatomy="1"
               data-anatomy-side="right"
@@ -72,7 +114,7 @@ export const collapsibleExamples = {
         <CollapsibleContent
           className="pt-2 text-muted-foreground"
           data-anatomy="2"
-          data-anatomy-side="left"
+          data-anatomy-side="bottom"
         >
           Ask about volume before price.
         </CollapsibleContent>
@@ -108,11 +150,7 @@ export const collapsibleExamples = {
           <div className="flex items-center justify-between">
             <span className="font-medium">Playbook</span>
             <CollapsibleTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Toggle Playbook"
-              >
+              <Button variant="ghost" size="icon" aria-label="Toggle Playbook">
                 <ChevronDownIcon />
               </Button>
             </CollapsibleTrigger>
@@ -123,6 +161,14 @@ export const collapsibleExamples = {
         </Collapsible>
       }
       badNote="one icon and one name for both states"
+    />
+  ),
+  "Open the section that holds an error": (
+    <DoDont
+      good={<AdvancedOptions open />}
+      goodNote="Save was refused, and the section that holds the error is open"
+      bad={<AdvancedOptions open={false} />}
+      badNote="Save was refused, and the error is in a section that stays hidden"
     />
   ),
 }

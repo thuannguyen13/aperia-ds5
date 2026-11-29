@@ -1,19 +1,21 @@
 # Docs page template
 
-This is the format for every shared page and every component file in the design skill
-(`plugins/aperia-ds5/skills/design/`). `docs/design-language/CLAUDE.md` says where each page lives and how Storybook
+This is the format for every shared page and every component file of the design language
+(`docs/design-language/pages/`). `docs/design-language/CLAUDE.md` says where each page lives and how Storybook
 renders it.
 
 Two pages show the format at its best. Read both before writing a page:
-- `plugins/aperia-ds5/skills/design/components/sidebar.md`, a component file with guidance.
-- `plugins/aperia-ds5/skills/design/foundations/page-layout.md`, a Foundations page.
+- `docs/design-language/pages/components/sidebar.md`, a component file with guidance.
+- `docs/design-language/pages/foundations/page-layout.md`, a Foundations page.
 
 ## The test for every sentence
 
 Keep a sentence only if all three hold:
 - A designer, a developer, and an agent each need it to make an Aperia app recognizable or to avoid a real mistake.
-- The component does not already do it. A height, padding, radius, color, hover, or focus look that a component
-  renders is not written down. An agent using `SidebarHeader` gets the band without knowing its height.
+- It is not a look the component renders. A height, padding, radius, color, hover, or focus look is not written
+  down: an agent using `SidebarHeader` gets the band without knowing its height. Behavior is different. What a person
+  can observe the component do, and needs to know to design with it, such as how it opens and closes, what scrolls,
+  where focus goes, and what each state shows, is written in plain words under Behavior (section 1).
 - It is not stated on another page. Link to the owner page in the sentence that needs it.
 
 A choice between tokens for something the library has no component for stays, such as which shadow a menu takes. The
@@ -31,27 +33,29 @@ Lead.
 
 ## When to use         optional, bullets, on a component that has similar ones
 ## When not to use     optional, bullets that each link the component that fits instead
-## Principles          required, 3 to 6 bullets
+## Principles          required, 3 to 6 bullets; on a component file optional, at most 6
+## Behavior            optional, what the component itself does, under up to three ### headings
 ## The app decides     optional, bullets
 ## Options             optional, every variant and size, each shown live with its use
 ## Choosing a …        optional, one table per choice
-## Rules               optional, numbered rules
+## Rules               optional, one ### heading per rule
 ## Reference           optional, lookup tables under ### headings, after Rules
 ## Composition         required on a component file with guidance, optional elsewhere
 ```
 
 A shared page holds nothing else. There is no How it looks and behaves, What is available, or In code. Anatomy
-opens the Overview, right under the lead, and States closes Guidelines, but both live in Storybook only (section 5),
-as do live examples and token values. The order is: lead, Anatomy, When to use, When not to use, Principles, The app
-decides, Options, Choosing a …, Rules, Reference, Composition.
+opens the Overview, right under the lead, and the live States sit under Behavior's "States and feedback", or close
+Guidelines on a page with no Behavior. Both live in Storybook only (section 5), as do live examples and token values. The order is: lead, Anatomy, When to use, When not to use, Principles, Behavior, The
+app decides, Options, Choosing a …, Rules, Reference, Composition.
 
 `## Reference` (decided 2026-11-26) holds tables that people look up rather than choose from, such as Copy's element
 wordings and message templates. It sits after Rules, shows on the Guidelines tab, and is as binding as Rules.
 
 ### How binding each section is
 
-`overview.md` says it once, for every reader, under "How a page is laid out":
+`SKILL.md` says it once, for agents, under "How binding each section is". Overview does not carry it:
 - Principles and Rules make an app recognizably Aperia. Every app follows them.
+- Behavior says what the library does, the same in every app.
 - When to use and When not to use say where a component fits. A bullet of When not to use sends the reader to the
   component that fits.
 - Options says what each option is for. A row of a "Choosing a …" table is a recommendation.
@@ -63,8 +67,15 @@ No page repeats it. No section says "recommended" or "required" about itself, an
 ### Lead
 
 The lead is the text between the title and the first section.
-- It says concisely what the subject is: "An app shell frames every page with a sidebar, a top bar, or both, and a main
-  content area."
+- It says, in concise plain words, the subject's primary purpose and its value to people: what it helps them
+  accomplish, before how it looks or how it is built, such as "A dialog brings a focused task into view without taking
+  people away from the current page."
+- It rules out no valid use. A definition that narrows the subject, such as "one short task", is left out, so no case
+  further down the page contradicts it.
+- It uses everyday words, never an abstract or technical term, such as "a modal interaction".
+- Where the subject sits and what it looks like belong to Anatomy and Behavior, not to the lead.
+- It is the one sentence on a page that states purpose. Every other sentence starts with the part of the interface
+  (section 3, rule 19).
 - It only describes its subject (decided 2026-11-26). It has no link, no "instead", no "use a …", no sentence that
   starts with "See" or "For …, use". Where another component fits goes in "When not to use".
 - It is never a dump of props, values, ARIA, or behavior. `check-docs` warns past three sentences.
@@ -76,24 +87,32 @@ component's file, and `site.ts` reads it from there.
 ### When to use and When not to use
 
 Add both to a component that has similar ones, on the Overview tab after Anatomy.
-- **When to use** lists the cases the component is for, one bullet each.
-- **When not to use** lists the cases where another component fits, one bullet each. Each bullet names the case and
-  links the component that fits, the first time that component appears on the page.
+- **When to use** opens with the criteria: the conditions under which this component is the right choice, in two to
+  four bullets or a short paragraph. Real cases follow as examples, after "such as". A case that fits the criteria
+  only sometimes says when it does.
+- **When not to use** gives one bullet per alternative. Each bullet states the difference that separates the
+  alternative from this component, then links the component that fits, the first time it appears on the page, such as
+  "For a consequence people must confirm before it happens, rather than a task they work through, use an Alert
+  Dialog."
+- A bullet that rests on an Aperia convention, not on what the components can do, says it is Aperia's convention and
+  gives its reason.
 - A bullet is a plain sentence or a short phrase. It states no count unless the owner set one (see the counts below).
 
 ```
 ## When to use
-- People pick one value from a short list.
-- The list is fixed, so people do not search it.
+- People pick one value from a fixed list that they do not search, such as a stage or a reason.
 
 ## When not to use
-- More than 10 options: use a [Combobox](combobox.md).
-- A yes or no: use a [Checkbox](checkbox.md) or a [Switch](switch.md).
+- For more than 10 options, which people search rather than scan, use a [Combobox](combobox.md).
+- For a yes or no, which is one state rather than a pick among options, use a [Checkbox](checkbox.md) or a
+  [Switch](switch.md).
 ```
 
 ### Principles
 
-Principles are what every Aperia app shares, so people recognize it.
+Principles are what every Aperia app shares, so people recognize it. On a component file they are optional, and they
+hold only what people see that the component does not render by itself; a component file with nothing of that kind has
+none, and a page never pads them to reach three.
 - Each bullet is something a person can see on the screen: where a thing sits, what it holds, what happens when it is
   selected, or what happens on a phone.
 - A principle can name structure the component renders, such as "collapses to a rail of icons". It never names a
@@ -101,12 +120,32 @@ Principles are what every Aperia app shares, so people recognize it.
 - Bullets, not numbers. Nobody cites a principle.
 - When the same fact could be a principle and a rule, it is a rule if breaking it is a real mistake, and it is stated
   once.
+- Principles hold what every Aperia app does with the component to be recognizable: placement, order, and wording
+  conventions. What the component does by itself is Behavior. No sentence fits both.
+
+### Behavior
+
+Behavior says what the component itself does, in plain words, so people can design with it. It is the same in every
+app, because the library does it. It holds behavior a person can observe, never a look.
+- Up to three `###` headings, in this order, each only when the component has something there:
+  - **Layout and sizing**: where it sits, its widths and its maximum height, what scrolls, what changes on a phone, and
+    how wide content behaves.
+  - **Interaction**: how it opens and closes in each state, the keyboard, where focus goes as it opens and as it
+    closes, and what a screen reader is told.
+  - **States and feedback**: a table with the columns State, What people see, and What people can do, such as working,
+    refused, and done.
+- A simple component has a few lines of Behavior with no `###` headings, or no Behavior at all.
+- Each statement is checked against the component before it is written, such as with a short browser probe.
+- A named size or variant goes in Options, with its "Choosing a …". Behavior says what a size does, never which one to
+  pick.
 
 ### The app decides
 
 This is what each app chooses for itself: which items, which order among allowed orders, which optional parts, and
 what to build from parts. Start each bullet with "Which" or "Whether", or name the thing, such as "The app's own items
-in the account menu". A bullet may be a phrase.
+in the account menu". A bullet may be a phrase. A bullet names a choice a reader could think the library makes. It never
+says what the component holds or which items it lists. The section lists every real choice the app has, such as which
+size fits its content, whether a description is needed, its labels, and its own validation.
 
 ### Options
 
@@ -136,7 +175,7 @@ Counts the owner has set (2026-11-26):
 | Count | Its page |
 |---|---|
 | More than 10 options: `Combobox` instead of `Select` | The Select file's "When not to use" |
-| A list on a page shows its latest 10 items, then View All | Page Layout 5 |
+| A list on a page shows its latest 10 items, then View All | Page Layout, Keep one scroll |
 
 A count that is not a choice between options, such as how many items a list shows, goes in the text of the rule it
 belongs to.
@@ -144,7 +183,7 @@ belongs to.
 ### Rules
 
 ```
-### N. The rule, as an instruction
+### The rule, as an instruction
 
 The text under the heading adds what the heading lacks: its scope, one case, and the consequence when a reader would
 ask why.
@@ -162,9 +201,9 @@ ask why.
 - Do and Don't are optional, always in text, and each adds a case. With a live pair in Storybook, they caption its two
   pictures.
 - Keep only rules whose breaking is a real mistake. A page with no real rule has no Rules section.
-- A rule is cited by page and number ("Page Layout 5"). Keep each surviving rule's number, even when its heading is
-  reworded. A removed rule's number stays retired, so gaps are expected ("1, 4, 5, 6, 8"). A new rule takes the next
-  number after the page's highest, retired ones included.
+- A rule has no number (decided 2026-11-28). Another page that needs it links the owner page and names the rule in
+  words, such as "the long-text rule on [Screen Sizes](…)". `check-docs` errors on a numbered rule and on a citation by
+  page and number.
 
 ### Composition
 
@@ -181,7 +220,7 @@ build from parts when no packaged component covers the need.
 
 ## 2. The component file
 
-Each component has one file, `plugins/aperia-ds5/skills/design/components/<dir>.md`.
+Each component has one file, `docs/design-language/pages/components/<dir>.md`.
 
 ```
 # Title
@@ -227,7 +266,8 @@ see.
    show its latest 10."
 6. Give a reason only when a reader would ask why. Write it as what goes wrong, in its own sentence, such as "A part
    that scrolls on its own catches the mouse wheel."
-7. Give one concrete case for each rule. A Do or a Don't adds a case that the rule's text does not have.
+7. A Do and a Don't state the rule in general words that hold in any app, never one named screen. A short example
+   comes last, after "such as". The live picture may show a concrete screen.
 8. Write a number instead of a size word when the number decides what to build. Only the owner sets such a number.
 9. Write one rule per sentence, in under 30 words.
 10. Leave out "should", "might", "try to", "consider", "recommended", and "required". The section a statement sits in
@@ -244,7 +284,17 @@ see.
     Prospects".
 16. Use no contractions, US spelling, and the serial comma.
 17. Credit no other design system anywhere in repo text.
-18. Never reuse or renumber a rule's number. A removed rule's number stays retired.
+18. Give a rule no number. Cite it by linking its page and naming the rule in words.
+19. Start with the actual part of the interface, not an abstract concept. Say what the part does or where it sits,
+    then its relationship to its container, layer, group, or state. The lead is the one exception: it states the
+    subject's purpose and its value to people (section 1, Lead).
+20. Describe the interface in physical terms when they explain it accurately, such as "sits over", "lines up with",
+    and "moves with".
+21. Use an example to demonstrate the rule it sits under, never to introduce another principle.
+22. Keep absolute words, such as "always", "never", and "every", for rules that truly have no exception. A rule with
+    an exception names the exception and its condition in the same place.
+23. Add no term when an ordinary word is already precise.
+24. Do not simplify a sentence when that removes a technical distinction a reader needs.
 
 ## 4. Shared part names
 
@@ -283,8 +333,12 @@ today for the same part, which a converted page replaces.
    `check-docs` read it.
 2. **Anatomy.** Give the drawing its own `legend`, written with `AnatomyPart` from `docs/design-language/anatomy.tsx`,
    in the examples file the `.mdx` imports. Key it `Anatomy` in `after`. `SkillDoc` shows it first on Overview, under an
-   "Anatomy" heading. Each legend item is "**Name** (optional). What it is.", a short phrase.
-3. **States.** Key the live `StateCards` or `StateTable` as `States`. `SkillDoc` shows them last on Guidelines.
+   "Anatomy" heading. Each legend item is "**Name** (optional). What it is.", a short phrase. On a page with a component,
+   the drawing and the examples show the real component. A wireframe is only for a page with no component, such as
+   Page Layout, App Shell, and Screen Sizes (decided 2026-11-29).
+3. **States.** On a page with a Behavior heading "States and feedback", key the live `StateCards` or `StateTable` to
+   that heading, so it shows under the table it pictures. On any other page, key it as `States`, and `SkillDoc` shows it
+   last on Guidelines.
    **Options.** Key a `LiveOptions` (`blocks.tsx`) to each Options table's `###` heading, with one live element per
    value. `SkillDoc` draws each in the last column of its row, so the table is never copied. An example, a preview, or
    a thumbnail is never the first column of any table: people read the value and what it is for first.
@@ -292,26 +346,27 @@ today for the same part, which a converted page replaces.
    the left, and its Do and Don't on the right, stacked, each with its half of the live pair. On a narrow screen, the
    row stacks. A pair keyed with `stack`, which is too wide for half the page, keeps the text above it and runs full
    width. Nothing in the `.md` changes for this.
-5. **Live pairs follow the heading.** A pair is keyed by the rule's heading without its number. When a heading is
+5. **Live pairs follow the heading.** A pair is keyed by the rule's heading. When a heading is
    reworded, rekey its pair in the `.mdx` or the examples file. `check-docs` errors on a key the page has no heading
    for.
 6. A live example keyed to a heading that is gone: rekey it to a surviving heading whose text it shows, or delete it
-   and the code only it used. A pair on a retired rule is deleted with its code.
+   and the code only it used. A pair on a removed rule is deleted with its code.
 
 Tabs for a page with guidance:
 
 | Tab | Holds |
 |---|---|
 | Overview | Anatomy (Storybook), When to use, When not to use, Principles, The app decides, Options, and Choosing a … |
-| Guidelines | Rules, each beside its live pair, then States (Storybook) |
+| Guidelines | Behavior, with the live states under "States and feedback", then Rules, each beside its live pair, then Reference, then States (Storybook) on a page with no Behavior |
 | Code | Composition, then a component's Usage, Examples, and Props |
 
 ## 6. How to write or change a page
 
 1. Read the page's `.md`, its `.mdx`, and its examples file. Read the component's source and JSDoc, so you know what the
-   component already does.
+   component already does. Check each behavior you will describe in a browser before you write it.
 2. For a rewrite, list every sentence of the old page. For each one, decide whether it is kept (where), moved to Storybook (where), or
-   removed, with the reason: moved to another page (name it), already done by the component (name it), or filler.
+   removed, with the reason: moved to another page (name it), a look the component renders (name it), or filler. Behavior
+   the component does is moved to Behavior, not removed.
 3. Write the `.md`, then the Storybook side. A new page adds its path to `converted-pages.json`.
 4. Run `node scripts/check-docs.mjs <page>` until it reports 0 errors. Then run `npm run check:docs`,
    `npm run typecheck`, `npm run lint`, `node scripts/sidebar-order.mjs --check`, and, for a component,
@@ -328,10 +383,10 @@ Never cut a real rule to meet one.
 
 | Situation | Answer |
 |---|---|
-| A principle names something the component renders, such as "collapses to a rail". | Keep it when a person recognizes the app by it. The test that the component does not already do it removes looks and values, not structure. |
+| A principle names something the component renders, such as "collapses to a rail". | Keep it when a person recognizes the app by it. The test on looks removes looks and values, not structure. Behavior the component does by itself goes in Behavior. |
 | The same fact would be both a principle and a rule. | State it once, as a rule when breaking it is a real mistake. |
 | An old rule's text restates its heading. | Cut the restatement. Keep the scope, the case, and the consequence. |
-| An old rule states a value the component applies, such as `gap-5`. | Retire the rule. If the real mistake is "adding a margin", link the page that already says so. |
+| An old rule states a value the component applies, such as `gap-5`. | Remove the rule. If the real mistake is "adding a margin", link the page that already says so. |
 | An old Do or Don't repeats the rule's text. | Cut it, or replace it with a case the text does not have. |
 | A rule's text says "see X for the exception". | Keep only the link: "See [Page Header](…) 1 for the one case where a page may skip it." |
 | A size word where the owner has set a count. | Write the count as a number ("10"). Where no count is set, keep the size word and ask. |
@@ -339,9 +394,11 @@ Never cut a real rule to meet one.
 | A class recipe with no component behind it, such as `-mx-3` on `Item` in a card. | It is not a token choice, so it is not on the shared page. List it for the page that builds the recipe. |
 | A token choice for something the library has no component for. | Keep it in Composition, with the token's name and without its value. |
 | Another page repeats your page's fact. | Keep the fact on the owner page. Do not edit the other page. List the repeat in the report. |
-| Phone behavior. | What a person sees is a principle ("On a phone, …"). Widths belong to Screen Sizes. What the component handles is deleted. |
+| Phone behavior. | What the component does on a phone is Behavior, under Layout and sizing. Where every app places it on a phone is a principle. Breakpoint widths belong to Screen Sizes. |
 | The page has no real rule. | Leave out Rules. |
 | A Foundations page of token values, such as Color or Elevation. | Principles say which role each token plays. Ask the lead before converting a page whose tables drive live swatches, because `SkillDoc` reads the "Tokens", "In Light", and "In Dark" columns. |
 | An old Anatomy list was the only place that said what a part holds. | Put the part in the Storybook legend. If an agent needs it to build, say it in Principles or Composition too. |
 | A component the page names has no file yet. | Link it anyway, to `components/<dir>.md`. `check-docs` warns until `node scripts/component-docs.mjs <dir>` writes the file, and Storybook already opens the component's home. |
-| Word target exceeded. | First cut repeats and looks. Keep every real rule. Report the count. |
+| Word target exceeded. | First cut repeats and looks. Keep every real rule and every behavior a person needs. Report the count. |
+| A sentence could be a principle or behavior. | Behavior when the component does it the same way in every app; a principle when it is a convention every Aperia app follows. |
+| An Aperia convention, such as a record's form opening in a sheet. | Say it is Aperia's convention and give its reason, so it does not read as a law of the components. |

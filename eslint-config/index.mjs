@@ -1,0 +1,80 @@
+// Lint rules for an app that uses aperia-ds5, as an ESLint flat config.
+//
+//   // eslint.config.mjs
+//   import aperia from "aperia-ds5/eslint"
+//   export default [...yourConfigs, ...aperia]
+//
+// Every rule is core ESLint, so the app installs nothing more. Each one catches an import or a form that bypasses what
+// aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use in an app are here.
+
+const USE = (name, instead) => ({ name, message: instead })
+
+const restrictedImports = [
+  USE("sonner", 'Import `toast` and `Toaster` from "aperia-ds5". The library styles and stacks them (`toastNotification` for a titled toast).'),
+  USE("recharts", 'Import charts from "aperia-ds5/chart". It re-exports all of recharts beside the DS5 chart parts, and one copy of recharts must be shared.'),
+  USE("@tanstack/react-table", 'Import from "aperia-ds5/data-table". It re-exports all of TanStack Table beside `DataTable`, and one copy must be shared.'),
+  USE("radix-ui", 'Use the aperia-ds5 component (`Dialog`, `Popover`, `Tabs`...). A direct Radix part has none of the library\'s look or fixes.'),
+]
+
+// Exports that aperia-ds5 removed, each with what replaces it (CHANGELOG, 0.4.0), so an app that still imports one is
+// told the replacement rather than only that the import is missing.
+const REMOVED = [
+  [["RelativeTime"], 'Use `ago()` from "aperia-ds5/format" in the app\'s own markup.'],
+  [["AspectRatio"], "Use Tailwind's `aspect-*` class on the picture or its box, such as `aspect-video`."],
+  [
+    ["Carousel", "CarouselContent", "CarouselItem", "CarouselPrevious", "CarouselNext", "useCarousel", "CarouselApi"],
+    'Use a row in a `ScrollArea` that scrolls sideways (`<ScrollBar orientation="horizontal" />`).',
+  ],
+  [
+    ["ContextMenu", "ContextMenuTrigger", "ContextMenuContent", "ContextMenuItem", "ContextMenuCheckboxItem", "ContextMenuRadioItem", "ContextMenuLabel", "ContextMenuSeparator", "ContextMenuShortcut", "ContextMenuGroup", "ContextMenuPortal", "ContextMenuSub", "ContextMenuSubContent", "ContextMenuSubTrigger", "ContextMenuRadioGroup"],
+    "Use a `DropdownMenu` on the row's or the record's More Actions button.",
+  ],
+  [["DirectionProvider", "useDirection"], "Leave it out: every Aperia app runs left to right."],
+  [
+    ["Drawer", "DrawerNestedRoot", "DrawerPortal", "DrawerOverlay", "DrawerTrigger", "DrawerClose", "DrawerContent", "DrawerHeader", "DrawerFooter", "DrawerTitle", "DrawerDescription"],
+    'Use a `Sheet` (`side="bottom"` for a panel from the bottom edge).',
+  ],
+  [
+    ["Menubar", "MenubarPortal", "MenubarMenu", "MenubarTrigger", "MenubarContent", "MenubarGroup", "MenubarSeparator", "MenubarLabel", "MenubarItem", "MenubarShortcut", "MenubarCheckboxItem", "MenubarRadioGroup", "MenubarRadioItem", "MenubarSub", "MenubarSubTrigger", "MenubarSubContent"],
+    "Use a `DropdownMenu` for each menu, on a `Button`.",
+  ],
+  [
+    ["NavigationMenu", "NavigationMenuList", "NavigationMenuItem", "NavigationMenuContent", "NavigationMenuTrigger", "NavigationMenuLink", "NavigationMenuIndicator", "NavigationMenuViewport", "navigationMenuTriggerStyle"],
+    "Use the app's `Sidebar`, or its own links in `TopBarContent` for a top bar alone.",
+  ],
+  [["NativeSelect", "NativeSelectOption", "NativeSelectOptGroup"], "Use a `Select` in a `Field`."],
+  [
+    ["ResizablePanelGroup", "ResizablePanel", "ResizableHandle"],
+    "Use several `AppPane`s side by side in `AppMain` (a split view).",
+  ],
+].map(([importNames, instead]) => ({ name: "aperia-ds5", importNames, message: `It was removed from aperia-ds5. ${instead}` }))
+
+export default [
+  {
+    name: "aperia-ds5/imports-and-forms",
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [...restrictedImports, ...REMOVED],
+          patterns: [
+            {
+              group: ["@radix-ui/*"],
+              message: "Use the aperia-ds5 component (`Dialog`, `Popover`, `Tabs`...). A direct Radix part has none of the library's look or fixes.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^(input|Input)$/] > JSXAttribute[name.name='type'][value.value='date']",
+          message:
+            'Use `DatePicker` from "aperia-ds5" (single day or range, YYYY-MM-DD values). A native date input looks different in every browser.',
+        },
+      ],
+    },
+  },
+]

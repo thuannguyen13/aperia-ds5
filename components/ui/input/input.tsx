@@ -1,8 +1,16 @@
+"use client"
+
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "../field/field-control"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  // Aperia: in a Field, its help text and error describe the input, and a disabled input dims the field's label.
+  const describedBy = useFieldControl(
+    props["aria-describedby"],
+    props.disabled || props["aria-disabled"] === true || props["aria-disabled"] === "true"
+  )
   return (
     <input
       type={type}
@@ -12,6 +20,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className
       )}
       {...props}
+      aria-describedby={describedBy}
     />
   )
 }

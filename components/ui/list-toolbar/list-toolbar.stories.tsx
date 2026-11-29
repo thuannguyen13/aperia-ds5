@@ -388,8 +388,9 @@ export const WithSlot: Story = {
           type="single"
           variant="outline"
           aria-label="Layout"
+          required
           value={layout}
-          onValueChange={(next) => next && setLayout(next)}
+          onValueChange={setLayout}
         >
           <ToggleGroupItem value="board">Board</ToggleGroupItem>
           <ToggleGroupItem value="table">Table</ToggleGroupItem>

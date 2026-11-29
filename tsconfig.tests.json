@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "types": ["node"]
+  },
+  "include": ["tests/**/*.ts", "tests/**/*.tsx", "playwright.config.ts"]
+}

@@ -1,13 +1,19 @@
-import { Button, Card, CardContent } from "aperia-ds5"
+import * as React from "react"
+import { Badge, Button, Card, CardContent, Checkbox } from "aperia-ds5"
 import {
   DataTable,
   DataTableContent,
+  DataTablePagination,
   DataTableToolbar,
+  isDataTableEmpty,
   useDataTable,
   type ColumnDef,
   type DataTableFeatures,
 } from "aperia-ds5/data-table"
-import { DoDont, LiveOptions } from "../blocks"
+import { PlusIcon } from "lucide-react"
+import { DoDont, Example, LiveOptions } from "../blocks"
+import { StateCards } from "../states"
+import { dataTableAnatomy } from "./data-table-anatomy"
 import { Wide } from "./shared"
 
 type Merchant = { merchant: string; volume: number }
@@ -36,20 +42,6 @@ const aligned: ColumnDef<DataTableFeatures, Merchant>[] = [
     meta: { align: "right" },
     cell: ({ row }) => (
       <span className="tabular-nums">{money(row.original.volume)}</span>
-    ),
-  },
-]
-
-/** The same column with its content right-aligned alone: the heading stays at the left. */
-const cellOnly: ColumnDef<DataTableFeatures, Merchant>[] = [
-  { accessorKey: "merchant", header: "Merchant" },
-  {
-    accessorKey: "volume",
-    header: "Volume",
-    cell: ({ row }) => (
-      <div className="text-right tabular-nums">
-        {money(row.original.volume)}
-      </div>
     ),
   },
 ]
@@ -92,25 +84,179 @@ function Heading({ sorts }: { sorts: boolean }) {
   )
 }
 
-function Table3({
-  noun,
-  columns,
-}: {
-  noun?: boolean
-  columns?: typeof aligned
-}) {
+function Table3() {
   return (
     <div className="w-full max-w-xl">
-      <DataTable
-        columns={columns ?? aligned}
-        data={MERCHANTS}
-        noun={noun ? NOUN : undefined}
+      <DataTable columns={aligned} data={MERCHANTS} noun={NOUN} />
+    </div>
+  )
+}
+
+type Row = { merchant: string; stage: string; volume: number; notes: string }
+
+const ROWS: Row[] = [
+  {
+    merchant: "Harbor Coffee",
+    stage: "Active",
+    volume: 482150,
+    notes: "Asked for a revised pricing proposal after the compliance review.",
+  },
+  {
+    merchant: "Lumen Pharmacy International Holdings and Subsidiary Services",
+    stage: "Review",
+    volume: 903220,
+    notes: "Waiting on the signed agreement.",
+  },
+  {
+    merchant: "Orbit Electronics",
+    stage: "Active",
+    volume: 1208400,
+    notes: "Renewal due next quarter.",
+  },
+]
+
+const wide: ColumnDef<DataTableFeatures, Row>[] = [
+  { accessorKey: "merchant", header: "Merchant" },
+  {
+    accessorKey: "stage",
+    header: "Stage",
+    cell: ({ row }) => <Badge variant="outline">{row.original.stage}</Badge>,
+  },
+  {
+    accessorKey: "volume",
+    header: "Volume",
+    meta: { align: "right" },
+    cell: ({ row }) => (
+      <span className="tabular-nums">{money(row.original.volume)}</span>
+    ),
+  },
+  {
+    accessorKey: "notes",
+    header: "Notes",
+    meta: { cellClassName: "*:max-w-none" },
+  },
+]
+
+const selectable: ColumnDef<DataTableFeatures, Row>[] = [
+  {
+    id: "select",
+    header: () => <Checkbox aria-label="Select all" />,
+    cell: ({ row }) => (
+      <Checkbox
+        aria-label={`Select ${row.original.merchant}`}
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
       />
+    ),
+  },
+  ...wide.slice(0, 3),
+]
+
+/**
+ * A data table put in one state, built from its parts, as an app does: a search or a filter that is already on, a row
+ * already selected, or no rows at all.
+ */
+function InState({
+  query,
+  filtered,
+  selected,
+  none,
+}: {
+  query?: string
+  filtered?: boolean
+  selected?: boolean
+  none?: boolean
+}) {
+  const table = useDataTable({
+    columns: selected ? selectable : wide.slice(0, 3),
+    data: none ? [] : ROWS,
+  })
+  React.useEffect(() => {
+    if (query) table.setGlobalFilter(query)
+    if (filtered)
+      table.setColumnFilters([
+        {
+          id: "volume",
+          value: {
+            type: "money",
+            rules: [
+              { field: "volume", operator: "gt", values: ["9000000"], id: "1" },
+            ],
+          },
+        },
+      ])
+    if (selected) table.setRowSelection({ "0": true })
+    // Set once, when the picture first draws.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const empty = isDataTableEmpty(table)
+  return (
+    <div className="w-full">
+      {!empty && (
+        <DataTableToolbar
+          table={table}
+          noun={NOUN}
+          search={{ placeholder: "Search merchants" }}
+          filters={{
+            fields: [{ id: "volume", label: "Volume", type: "money" }],
+          }}
+          sort={SORT}
+        />
+      )}
+      <DataTableContent
+        table={table}
+        noun={NOUN}
+        empty={{
+          description: "Merchants you add or import show up here.",
+          actions: (
+            <Button>
+              <PlusIcon data-icon="inline-start" />
+              Add Merchant
+            </Button>
+          ),
+        }}
+      />
+      {!empty && <DataTablePagination table={table} noun={NOUN} />}
     </div>
   )
 }
 
 export const dataTableExamples = {
+  Anatomy: dataTableAnatomy,
+  "Layout and sizing": (
+    <Example caption="A long name ends in an ellipsis, the badge stays whole, and a table wider than its box scrolls sideways inside it.">
+      <div className="w-full max-w-md">
+        <DataTable columns={wide} data={ROWS} noun={NOUN} />
+      </div>
+    </Example>
+  ),
+  "States and feedback": (
+    <StateCards
+      className="md:grid-cols-1"
+      items={[
+        {
+          label: "Rows, with the count under them",
+          node: <InState />,
+        },
+        {
+          label: "Narrowed by a search, with the count of what is left",
+          node: <InState query="harbor" />,
+        },
+        {
+          label: "No results, with filters on",
+          node: <InState filtered />,
+        },
+        {
+          label: "A row selected by the app's checkbox column",
+          node: <InState selected />,
+        },
+        {
+          label: "No rows at all",
+          node: <InState none />,
+        },
+      ]}
+    />
+  ),
   "Toolbar parts": (
     <LiveOptions
       items={{
@@ -130,27 +276,11 @@ export const dataTableExamples = {
       }}
     />
   ),
-  "Pass `noun` so the list names its records": (
-    <DoDont
-      stack
-      good={<Table3 noun />}
-      goodNote="the footer reads “3 merchants”"
-      bad={<Table3 />}
-      badNote="the footer reads “3 rows”"
-    />
-  ),
-  "Right-align a column of numbers with `meta.align`": (
-    <DoDont
-      stack
-      good={<Table3 columns={aligned} noun />}
-      bad={<Table3 columns={cellOnly} noun />}
-      badNote="the heading stays at the left of its numbers"
-    />
-  ),
   "Put the data table straight on the page": (
     <DoDont
       stack
-      good={<Table3 noun />}
+      good={<Table3 />}
+      goodNote="the table is its own white box"
       bad={
         <Wide>
           <Card className="w-full max-w-xl">

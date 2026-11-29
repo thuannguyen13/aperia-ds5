@@ -5,11 +5,14 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { CheckIcon, MinusIcon } from "lucide-react"
+import { useFieldControl } from "../field/field-control"
 
 function Checkbox({
   className,
   ...props
 }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+  // Aperia: in a Field, its help text and error describe the checkbox, and a disabled one dims the field's label.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -19,6 +22,7 @@ function Checkbox({
         className
       )}
       {...props}
+      aria-describedby={describedBy}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"

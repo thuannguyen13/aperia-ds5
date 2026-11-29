@@ -10,20 +10,19 @@ const DIALOG = "[data-slot=dialog-content]"
 const PARTS = [
   <AnatomyPart name="Search field">
     A text field at the top of the dialog, with a search icon at its start and a
-    placeholder that names what it searches, such as "Search prospects,
-    contacts, and opportunities".
+    placeholder that names what it searches.
   </AnatomyPart>,
   <AnatomyPart name="Kind heading">
-    A small muted title above each group of results, such as "Prospects", that
-    names the kind of record the group holds.
+    A small muted title above each group of results that names the kind of
+    record the group holds.
   </AnatomyPart>,
   <AnatomyPart name="Result">
     One row for one record, with the record's picture, its name with the
     matching part in bold, and a line of detail in muted text.
   </AnatomyPart>,
   <AnatomyPart name="Key hint" optional>
-    A line at the foot of the dialog that reads ↑ ↓ Move, ↵ Open, ⌘↵ Open in New
-    Tab, and Esc Close. It is hidden on a phone.
+    A line at the foot of the dialog that lists the keys, such as the arrows to
+    move and Esc to close. It is hidden on a phone.
   </AnatomyPart>,
 ]
 

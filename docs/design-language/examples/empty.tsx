@@ -56,7 +56,7 @@ export const emptyExamples = {
         2: { selector: "[data-slot=empty-icon]", side: "left" },
         3: { selector: "[data-slot=empty-title]", side: "left" },
         4: { selector: "[data-slot=empty-description]", side: "right" },
-        5: { selector: "[data-slot=empty-content]", side: "left" },
+        5: { selector: "[data-slot=empty-content] > button", side: "left" },
       }}
     >
       <Card className="w-[28rem] max-w-full">

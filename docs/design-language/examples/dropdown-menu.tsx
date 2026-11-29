@@ -21,6 +21,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "aperia-ds5"
+import { cn } from "aperia-ds5/utils"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont, LiveOptions } from "../blocks"
 import { IconButton } from "./shared"
@@ -52,9 +53,16 @@ function Menu({
 
 /**
  * A More Actions icon button with its menu held open, so a Do and a Don't show the items without a click. The menu
- * stays where the button is, in its frame.
+ * always opens below the button (it never flips above it), so with a frame tall enough it stays inside the frame at
+ * any scroll position or window height.
  */
-function OpenActions({ children }: { children: ReactNode }) {
+function OpenActions({
+  className,
+  children,
+}: {
+  className?: string
+  children: ReactNode
+}) {
   return (
     <DropdownMenu open modal={false}>
       <DropdownMenuTrigger asChild>
@@ -62,13 +70,23 @@ function OpenActions({ children }: { children: ReactNode }) {
           <MoreHorizontalIcon />
         </IconButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">{children}</DropdownMenuContent>
+      <DropdownMenuContent
+        align="start"
+        side="bottom"
+        avoidCollisions={false}
+        className={cn("max-h-none", className)}
+      >
+        {children}
+      </DropdownMenuContent>
     </DropdownMenu>
   )
 }
 
 // Frames tall enough for an open menu under its button.
 const OPEN = "min-h-44 items-start justify-start"
+// Frames for a menu with its submenus held open, which run to the right of the button. The side padding is small so
+// three layers fit a phone's width.
+const OPEN_LEVELS = "min-h-60 items-start justify-start px-3"
 
 const PARTS = [
   <AnatomyPart name="Trigger">
@@ -218,7 +236,7 @@ export const dropdownMenuExamples = {
           </DropdownMenuItem>
         </OpenActions>
       }
-      goodNote="Delete is last, after a divider"
+      goodNote="the destructive item is last, after a divider"
       bad={
         <OpenActions>
           <DropdownMenuItem>
@@ -235,59 +253,71 @@ export const dropdownMenuExamples = {
           </DropdownMenuItem>
         </OpenActions>
       }
-      badNote="Delete sits between two actions"
+      badNote="the destructive item sits between two actions"
     />
   ),
-  "Show one action as a button, not as a menu of one item": (
+  "Leave a menu's width to its items": (
     <DoDont
       className={OPEN}
       good={
-        <Button variant="outline">
-          <DownloadIcon data-icon="inline-start" />
-          Export
-        </Button>
-      }
-      goodNote="one action, one button"
-      bad={
         <OpenActions>
           <DropdownMenuItem>
-            <DownloadIcon />
-            Export
+            <PencilIcon />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <UsersIcon />
+            Reassign to Another Owner
           </DropdownMenuItem>
         </OpenActions>
       }
-      badNote="a menu around one item"
+      goodNote="the menu is as wide as its longest label"
+      bad={
+        <OpenActions className="w-32">
+          <DropdownMenuItem>
+            <PencilIcon />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <UsersIcon />
+            Reassign to Another Owner
+          </DropdownMenuItem>
+        </OpenActions>
+      }
+      badNote="a set width cuts a label that fits"
     />
   ),
   "Keep submenus to one level": (
     <DoDont
+      className={OPEN_LEVELS}
       good={
-        <Menu label="More Actions">
+        <OpenActions>
           <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuSub>
+          <DropdownMenuSub open>
             <DropdownMenuSubTrigger>Export As</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
+            <DropdownMenuSubContent avoidCollisions={false}>
               <DropdownMenuItem>CSV</DropdownMenuItem>
               <DropdownMenuItem>Excel</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
-        </Menu>
+        </OpenActions>
       }
       goodNote="one submenu"
       bad={
-        <Menu label="More Actions">
-          <DropdownMenuSub>
+        <OpenActions>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+          <DropdownMenuSub open>
             <DropdownMenuSubTrigger>Export As</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>Spreadsheet</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
+            <DropdownMenuSubContent avoidCollisions={false}>
+              <DropdownMenuSub open>
+                <DropdownMenuSubTrigger>Sheet</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent avoidCollisions={false}>
                   <DropdownMenuItem>Excel</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
-        </Menu>
+        </OpenActions>
       }
       badNote="a submenu inside a submenu"
     />

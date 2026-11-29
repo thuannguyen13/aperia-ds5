@@ -144,9 +144,9 @@ function inCard(table: React.ReactNode) {
 function RowStates() {
   useForcedStates()
   const rows = [
-    { state: "Default", props: {} },
-    { state: "Hover", props: forceState("hover") },
-    { state: "Focus", props: forceState("focus") },
+    { state: "Resting", props: {} },
+    { state: "Under the pointer", props: forceState("hover") },
+    { state: "Focused", props: forceState("focus") },
     { state: "Selected", props: { "data-state": "selected" } },
   ]
   return (
@@ -175,6 +175,33 @@ function RowStates() {
   )
 }
 
+function LongCells() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Prospect</TableHead>
+          <TableHead>Stage</TableHead>
+          <TableHead>Notes</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>
+            Northwind Payments International Holdings and Subsidiary Services
+          </TableCell>
+          <TableCell>
+            <Badge variant="outline">Negotiation</Badge>
+          </TableCell>
+          <TableCell className="whitespace-normal">
+            Asked for a revised pricing proposal after the compliance review.
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}
+
 function NamedSwitch({ name }: { name?: string }) {
   return (
     <Table className="w-72">
@@ -196,15 +223,25 @@ function NamedSwitch({ name }: { name?: string }) {
   )
 }
 
+// The Tables page imports "Put the column headings right under the card header" and "Put a row's actions in its More
+// actions menu" from here, so they stay although this page's rules no longer include them.
 export const tableExamples = {
   Anatomy: tableAnatomy,
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <Example caption="Each row shows the state named in its first cell.">
       {inCard(<RowStates />)}
     </Example>
   ),
+  "Layout and sizing": (
+    <Example caption="A long name ends in an ellipsis, the badge stays whole, and a cell set to wrap shows its text in full. A frame narrower than the table, as on a phone, scrolls sideways.">
+      <div className="w-full max-w-2xl">
+        <LongCells />
+      </div>
+    </Example>
+  ),
   Principles: (
-    <Example caption="A Prospects table in a card.">
+    <Example caption="Prospects in a card, with the volume column lined up on its right edge.">
       <div className="w-full max-w-xl">
         <TitledCard title="Prospects" figure={count}>
           <Deals />

@@ -124,9 +124,10 @@ export function SortControl({
               variant="outline"
               spacing={0}
               aria-label="Direction"
+              // A sort always runs one way, so the direction that is on stays on when pressed.
+              required
               value={value.direction}
               onValueChange={(direction) =>
-                direction &&
                 onChange({ ...value, direction: direction as SortDirection })
               }
               className="w-full"

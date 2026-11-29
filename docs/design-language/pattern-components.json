@@ -6,7 +6,6 @@
   "file-drop": { "name": "File Drop", "pattern": "patterns/files-and-images.md" },
   "file-picker": { "name": "File Picker", "pattern": "patterns/files-and-images.md" },
   "reason-tooltip": { "name": "Reason Tooltip", "pattern": "foundations/disabled-with-a-reason.md" },
-  "relative-time": { "name": "Relative Time", "pattern": "patterns/history.md" },
   "sheet-form": { "name": "Sheet Form", "pattern": "patterns/forms-in-sheets.md" },
   "money-input": { "name": "Money Input", "pattern": "foundations/money-and-numbers.md" }
 }

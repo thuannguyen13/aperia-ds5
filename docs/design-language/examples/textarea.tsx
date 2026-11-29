@@ -31,9 +31,10 @@ export const textareaExamples = {
       </div>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "Focus", "Filled", "Invalid", "Disabled"]}
+      states={["Empty", "Focused", "Filled", "Invalid", "Disabled"]}
       rows={[
         {
           cells: [

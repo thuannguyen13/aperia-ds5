@@ -37,6 +37,8 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { formatDate, isDay, money } from "@/lib/format"
+import { matches as searchMatches } from "@/lib/search"
 import { opensOnClick } from "@/components/ui/app-shell/open-record"
 import { ListPager } from "@/components/ui/list-pager/list-pager"
 import { PAGE_SIZE } from "@/components/ui/list-pager/paging"
@@ -117,13 +119,59 @@ const isColumnRules = (value: unknown): value is DataTableColumnRules =>
   Array.isArray((value as DataTableColumnRules).rules)
 
 /**
+ * The texts a search finds a cell by: its value as stored, that value as the library writes it (a number as `money`
+ * writes an amount, a YYYY-MM-DD day or a Date as `formatDate` writes it), and the column's own
+ * `meta: { searchText: (record) => text }`, for a cell that shows text the table cannot work out from its value, such
+ * as a label for a stored code.
+ */
+function searchTextsOf<TData extends RowData>(
+  row: Row<DataTableFeatures, TData>,
+  columnId: string
+) {
+  const value = row.getValue(columnId)
+  const texts = value == null ? [] : [String(value)]
+  if (typeof value === "number" && Number.isFinite(value))
+    texts.push(money(value))
+  if (isDay(value) || (value instanceof Date && !Number.isNaN(value.getTime())))
+    texts.push(formatDate(value))
+  const searchText = (
+    row.table.getColumn(columnId)?.columnDef.meta as
+      | { searchText?: (record: TData) => unknown }
+      | undefined
+  )?.searchText
+  const own = searchText?.(row.original)
+  if (own != null && own !== "") texts.push(String(own))
+  return texts
+}
+
+/**
+ * The search of a data table, for TanStack's `globalFilterFn`: a row matches when one of its cells holds what was
+ * typed, by the value it stores or the text it shows (`searchTextsOf`), read as every list search reads it (case,
+ * accents and punctuation aside), with the spaces around what was typed dropped. `useDataTable` sets it, and the one
+ * column `search.column` names searches the same way.
+ */
+function dataTableSearch<TData extends RowData>(): FilterFn<
+  DataTableFeatures,
+  TData
+> {
+  const filter: FilterFn<DataTableFeatures, TData> = (row, columnId, value) => {
+    const query = String(value ?? "").trim()
+    if (!query) return true
+    return searchTextsOf(row, columnId).some((text) => searchMatches(text, query))
+  }
+  filter.autoRemove = (value) => value === undefined || value === ""
+  return filter
+}
+
+/**
  * The filter every column of a data table uses: the toolbar's rules (`DataTableColumnRules`), every complete one on the
- * column passing, or a text that the column's value includes. `useDataTable` sets it on every column.
+ * column passing, or a search on that one column, as `dataTableSearch` searches. `useDataTable` sets it on every column.
  */
 function filterFn_dataTable<TData extends RowData>(): FilterFn<
   DataTableFeatures,
   TData
 > {
+  const search = dataTableSearch<TData>()
   const filter: FilterFn<DataTableFeatures, TData> = (row, columnId, value) => {
     if (isColumnRules(value)) {
       const raw = row.getValue(columnId) as FilterValue
@@ -131,7 +179,7 @@ function filterFn_dataTable<TData extends RowData>(): FilterFn<
         .filter(isComplete)
         .every((rule) => matches(value.type, rule, raw))
     }
-    return filterFn_includesString(row, columnId, value)
+    return search(row, columnId, value)
   }
   filter.autoRemove = (value) =>
     isColumnRules(value)
@@ -141,14 +189,14 @@ function filterFn_dataTable<TData extends RowData>(): FilterFn<
 }
 
 // Aperia: TanStack's own default cell, as one function `DataTableContent` can recognize. A column with no `cell` of its
-// own shows its value as text in the `TableCell`, which ends a long one in "…" (Screen Sizes 2); TanStack would render
+// own shows its value as text in the `TableCell`, which ends a long one in "…" (the long-text rule on Screen Sizes); TanStack would render
 // it through a component the cell cannot see into.
 const plainCell = ({ renderValue }: { renderValue: () => unknown }) =>
   (renderValue() as { toString?: () => string } | null)?.toString?.() ?? null
 
 /**
  * The column defaults a data table needs, for a table built on TanStack's `useTable` that filters its own rows:
- * `defaultColumn: dataTableDefaultColumn<Row>()`.
+ * `defaultColumn: dataTableDefaultColumn<Row>()`, beside `globalFilterFn: dataTableSearch<Row>()` for its search.
  */
 const dataTableDefaultColumn = <TData extends RowData>() => ({
   filterFn: filterFn_dataTable<TData>(),
@@ -227,12 +275,16 @@ function useDataTable<TData extends RowData>({
   })
 
   const [defaultColumn] = React.useState(() => dataTableDefaultColumn<TData>())
+  // Aperia: search finds a row by the text its cells show as well as the values they store, and drops the spaces
+  // around what was typed. TanStack's own search compares the stored value only, with the spaces.
+  const [globalFilterFn] = React.useState(() => dataTableSearch<TData>())
 
   return useTable({
     features,
     data,
     columns,
     defaultColumn,
+    globalFilterFn,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
@@ -781,6 +833,7 @@ export {
   DataTableToolbar,
   DataTableViewOptions,
   dataTableDefaultColumn,
+  dataTableSearch,
   features as dataTableFeatures,
   isDataTableEmpty,
   useDataTable,

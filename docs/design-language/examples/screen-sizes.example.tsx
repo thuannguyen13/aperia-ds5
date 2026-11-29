@@ -1,19 +1,13 @@
 import { useState, type ReactNode } from "react"
-import {
-  BellIcon,
-  Building2Icon,
-  LayoutDashboardIcon,
-  PanelLeftIcon,
-  SearchIcon,
-  SettingsIcon,
-} from "lucide-react"
-import { Badge, Button, ToggleGroup, ToggleGroupItem } from "aperia-ds5"
+import { Badge, ToggleGroup, ToggleGroupItem } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Screen } from "./before-after"
 
-// The Screen Sizes page's diagram, in its Principles: the screen's regions (sidebar, pane header, page column, and
-// sheet), drawn small from the shell's own tokens (the sidebar navy, the page background, the border, the overlay, the
-// panel shadow), on a desktop and on a phone. The frames are inert: a picture of a screen, not one to use.
+// The Screen Sizes page's diagram, in its Principles: a wireframe of the screen's regions (sidebar, pane header, page
+// column, sheet and dialog), on a desktop and on a phone. It is drawn from tokens with dummy content: outlined boxes
+// stand where content goes, and a small outlined icon with "Label" stands where an entry or a button goes, so it shows
+// what stays, moves or changes at each width and says nothing about what an app puts in the regions. The frames are
+// inert: a picture of a screen, not one to use.
 
 type Layer = "page" | "sheet" | "dialog" | "sidebar"
 
@@ -28,54 +22,72 @@ function Tag({
   return <Badge className={cn("absolute z-10", className)}>{children}</Badge>
 }
 
-/** A line of placeholder text. */
-function Line({ className }: { className?: string }) {
-  return <span className={cn("block h-1.5 rounded-full bg-muted", className)} />
+/** An outline: where content goes. */
+const outline = "ring-[1.5px] ring-foreground/25"
+
+/** An empty outlined box, where content goes. */
+function Box({ className }: { className?: string }) {
+  return (
+    <span className={cn("block shrink-0 rounded-md", outline, className)} />
+  )
 }
 
-const PAGES = [
-  { label: "Dashboard", icon: LayoutDashboardIcon },
-  { label: "Prospects", icon: Building2Icon, current: true },
-  { label: "Settings", icon: SettingsIcon },
-]
+/** A small generic icon. */
+function Icon({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "size-3 shrink-0 rounded-sm ring-[1.5px] ring-foreground/40",
+        className
+      )}
+    />
+  )
+}
 
-/** The sidebar: logo and name, Search, Notifications, the pages, and the account at its foot. */
+/** A button: a small outlined box with an icon and "Label". */
+function ButtonBox({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "flex h-6 items-center justify-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground",
+        outline,
+        className
+      )}
+    >
+      <Icon />
+      Label
+    </span>
+  )
+}
+
+/** The sidebar: a logo, entries, and the account at its foot. */
 function Rail({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex flex-col gap-1 bg-sidebar p-2 text-xs text-sidebar-foreground",
+        "relative flex flex-col gap-1 bg-muted p-2 text-xs text-muted-foreground",
         className
       )}
     >
-      <div className="flex h-7 items-center gap-1.5 px-1 font-semibold">
-        <span className="size-4 rounded-sm bg-sidebar-primary" />
-        Product
+      <div className="flex h-7 items-center gap-1.5 px-1">
+        <Box className="size-4" />
+        Label
       </div>
-      <div className="flex h-6 items-center gap-1.5 rounded-md px-1">
-        <SearchIcon className="size-3" />
-        Search
-        <span className="ml-auto opacity-70">⌘K</span>
-      </div>
-      <div className="flex h-6 items-center gap-1.5 rounded-md px-1">
-        <BellIcon className="size-3" />
-        Notifications
-      </div>
-      {PAGES.map((page) => (
+      {[true, false, false, false].map((active, index) => (
         <div
-          key={page.label}
+          key={index}
           className={cn(
             "flex h-6 items-center gap-1.5 rounded-md px-1",
-            page.current && "bg-sidebar-primary text-sidebar-primary-foreground"
+            active && cn("bg-card", outline)
           )}
         >
-          <page.icon className="size-3" />
-          {page.label}
+          <Icon />
+          Label
         </div>
       ))}
       <div className="mt-auto flex h-7 items-center gap-1.5 px-1">
-        <span className="size-4 rounded-full bg-sidebar-accent" />
-        Account
+        <span className={cn("size-4 rounded-full", outline)} />
+        Label
       </div>
     </div>
   )
@@ -85,82 +97,72 @@ function Rail({ className }: { className?: string }) {
 function PaneHeader({ phone = false }: { phone?: boolean }) {
   return (
     // pr-16 keeps the crumbs clear of the region's label at the bar's end.
-    <div className="relative flex h-9 shrink-0 items-center gap-1.5 border-b pr-16 pl-3 text-xs font-medium">
-      {phone && <PanelLeftIcon className="size-3.5 shrink-0" />}
-      <span className="shrink-0 text-muted-foreground">Prospects</span>
-      <span className="text-muted-foreground">/</span>
-      <span className="truncate">Northwind Payments</span>
+    <div
+      className={cn(
+        "relative flex h-9 shrink-0 items-center gap-1.5 border-b pr-16",
+        phone ? "pl-2" : "pl-3"
+      )}
+    >
+      {phone && <Box className="size-5" />}
+      <Box className={cn("h-3", phone ? "w-6" : "w-10")} />
+      <span className="text-xs text-muted-foreground">/</span>
+      <Box className={cn("h-3", phone ? "w-6" : "w-14")} />
     </div>
   )
 }
 
-/** The page column: a page header, then a card, 20px apart at full size. */
+/** The page column: a page header with its buttons, then sections. */
 function PageColumn({ phone = false }: { phone?: boolean }) {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col gap-3 p-3">
       <div className={cn("flex gap-2", phone ? "flex-col" : "items-center")}>
-        <div className="flex flex-1 flex-col gap-1">
-          <span className="text-sm font-semibold">Northwind Payments</span>
-          <Line className="w-24" />
+        <div className="flex flex-1 flex-col gap-1.5">
+          <Box className="h-4 w-24" />
+          <Box className="h-2 w-16" />
         </div>
         <div className="flex gap-1.5">
-          <Button size="xs" variant="outline" className={cn(phone && "flex-1")}>
-            Edit
-          </Button>
-          <Button size="xs" variant="outline" className={cn(phone && "flex-1")}>
-            Delete
-          </Button>
+          <ButtonBox className={cn(phone && "flex-1")} />
+          <ButtonBox className={cn(phone && "flex-1")} />
         </div>
       </div>
-      <div className="flex flex-col gap-2 surface p-3">
-        <span className="text-xs font-semibold">Details</span>
-        <Line className="w-3/4" />
-        <Line className="w-1/2" />
-        <Line className="w-2/3" />
-      </div>
+      <Box className="h-16 w-auto rounded-xl" />
       {!phone && (
         <div className="grid grid-cols-2 gap-3">
-          <div className="flex h-12 flex-col gap-2 surface p-3">
-            <Line className="w-1/2" />
-          </div>
-          <div className="flex h-12 flex-col gap-2 surface p-3">
-            <Line className="w-1/3" />
-          </div>
+          <Box className="h-12 w-auto rounded-xl" />
+          <Box className="h-12 w-auto rounded-xl" />
         </div>
       )}
     </div>
   )
 }
 
-/** A form in a sheet: its header, two fields, and the footer with Cancel and Save. */
+/** A form in a sheet: its header, two fields, and the footer with two buttons. */
 function SheetPane({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "absolute z-10 flex flex-col bg-background text-xs shadow-lg",
+        "absolute z-10 flex flex-col bg-background text-xs text-muted-foreground shadow-lg",
         className
       )}
     >
-      <div className="flex h-9 shrink-0 items-center px-3 font-medium">
-        Edit Prospect
+      <div className="flex h-9 shrink-0 items-center px-3">
+        <Box className="h-3 w-20" />
       </div>
       <div className="flex flex-1 flex-col gap-2 px-3">
-        <span>Name</span>
-        <span className="block h-6 rounded-md control" />
-        <span>Owner</span>
-        <span className="block h-6 rounded-md control" />
+        <span>Label</span>
+        <Box className="h-6 w-auto" />
+        <span>Label</span>
+        <Box className="h-6 w-auto" />
       </div>
       <div className="flex justify-end gap-1.5 p-3">
-        <Button size="xs" variant="outline">
-          Cancel
-        </Button>
-        <Button size="xs">Save</Button>
+        <ButtonBox />
+        <ButtonBox />
       </div>
     </div>
   )
 }
 
-/** A confirmation: the question, its one line, and Cancel then the named action (stacked on a phone). */
+/** A confirmation: a title, its text, and two buttons (stacked on a phone). */
 function DialogBox({
   phone = false,
   className,
@@ -171,26 +173,20 @@ function DialogBox({
   return (
     <div
       className={cn(
-        "absolute top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1 rounded-xl bg-background p-3 text-xs shadow-lg ring-[0.5px] ring-border",
+        "absolute top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5 rounded-xl bg-background p-3 shadow-lg ring-[0.5px] ring-border",
         className
       )}
     >
-      <span className="font-medium">Delete Prospect?</span>
-      <span className="text-muted-foreground">
-        This permanently deletes the prospect.
-      </span>
+      <Box className="h-3 w-24" />
+      <Box className="h-2 w-auto" />
       <div
         className={cn(
           "mt-2 flex gap-1.5",
           phone ? "flex-col-reverse" : "justify-end"
         )}
       >
-        <Button size="xs" variant="outline">
-          Cancel
-        </Button>
-        <Button size="xs" variant="destructive">
-          Delete Prospect
-        </Button>
+        <ButtonBox />
+        <ButtonBox />
       </div>
     </div>
   )
@@ -270,8 +266,9 @@ export function ScreenSizesDiagram() {
             variant="outline"
             size="sm"
             aria-label="What is open"
+            required
             value={layer}
-            onValueChange={(next) => next && setLayer(next as Layer)}
+            onValueChange={(next) => setLayer(next as Layer)}
           >
             <ToggleGroupItem value="page">Page</ToggleGroupItem>
             <ToggleGroupItem value="sheet">Sheet</ToggleGroupItem>

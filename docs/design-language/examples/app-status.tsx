@@ -1,4 +1,4 @@
-import brandCss from "../../../plugins/aperia-ds5/skills/design/assets/brand.example.css?raw"
+import brandCss from "../pages/assets/brand.example.css?raw"
 
 // Status colors are the app's own: the library ships none, so Storybook has no `bg-status-*` classes. These examples
 // stand in for an app's brand file by reading the model file (assets/brand.example.css) and writing the classes an

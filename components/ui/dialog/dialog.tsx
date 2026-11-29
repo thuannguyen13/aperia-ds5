@@ -11,8 +11,20 @@ import {
   contentParts,
   useDescribedBy,
 } from "@/components/ui/dialog/content-parts"
+// Aperia: closing a dialog with fields waits for its action and asks before it drops what was typed.
+import { useCloseGuard } from "@/components/ui/dialog/close-guard"
+// Aperia: closing gives focus back to what opened the dialog, with or without a trigger.
+import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
+
+// Aperia: the dialog's `pending`, for its × and footer: undefined for a dialog that does not set it.
+const PendingContext = React.createContext<boolean | undefined>(undefined)
 
 function Dialog({
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  dirty,
+  pending,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
@@ -20,10 +32,44 @@ function Dialog({
   open?: boolean
   /** Whether the dialog starts open, for a dialog that keeps its own state. */
   defaultOpen?: boolean
-  /** Called when the dialog opens or closes. */
+  /**
+   * Called when the dialog opens or closes. Not called for a close that `dirty` asks about first, until people
+   * discard, nor for one while `pending`.
+   */
   onOpenChange?: (open: boolean) => void
+  /**
+   * Whether something was typed. Escape, a click outside, the × and Cancel (`DialogClose`) then ask Discard Changes?
+   * before the dialog closes. An action that went through closes it by setting `open` to false, which asks nothing.
+   */
+  dirty?: boolean
+  /** Whether the dialog's action runs. The dialog ignores every close, hides its ×, and disables its footer's buttons. */
+  pending?: boolean
 }) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  // Aperia: the dialog keeps its own open state too, so a close it asks about first can still close an uncontrolled
+  // dialog. Radix's own state did the same; a dialog without `dirty` or `pending` behaves as it did.
+  const [openState, setOpenState] = React.useState(defaultOpen)
+  const open = openProp ?? openState
+  const setOpen = (next: boolean) => {
+    setOpenState(next)
+    onOpenChange?.(next)
+  }
+  // Aperia: a close people ask for waits while `pending` and asks first while `dirty` (close-guard.tsx), as a
+  // FormSheet does.
+  const { request, confirm } = useCloseGuard(
+    () => ({ dirty: Boolean(dirty), pending: Boolean(pending) }),
+    () => setOpen(false)
+  )
+  return (
+    <PendingContext value={pending}>
+      <DialogPrimitive.Root
+        data-slot="dialog"
+        open={open}
+        onOpenChange={(next) => (next ? setOpen(true) : request())}
+        {...props}
+      />
+      {dirty !== undefined && confirm}
+    </PendingContext>
+  )
 }
 
 function DialogTrigger({
@@ -60,16 +106,38 @@ function DialogOverlay({
   )
 }
 
+// Aperia: a few widths, each for one kind of content, from `sm` up. Below `sm` every size keeps its 16px margin on
+// each side, and a wider size keeps the same margin on a screen narrower than it. An app's own `sm:max-w-*` replaces
+// the size's width (cn), for a dialog that is a real exception.
+const SIZES = {
+  // 384px (container sm): a short step with a few fields, or a short message or summary.
+  default: "sm:max-w-sm",
+  // 672px (container 2xl): a longer read or a two-column layout, such as rows of several fields or cards side by side.
+  lg: "sm:max-w-[min(var(--container-2xl),calc(100%-2rem))]",
+  // 1152px (container 6xl): a table to review, such as an import's rows.
+  xl: "sm:max-w-[min(var(--container-6xl),calc(100%-2rem))]",
+}
+
 function DialogContent({
   className,
   children,
+  size = "default",
   showCloseButton = true,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ref,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /**
+   * The dialog's width from `sm` up, by what it holds. "default" (384px) for a short step with a few fields, "lg"
+   * (672px) for a longer read or a two-column layout, "xl" (1152px) for a table to review.
+   */
+  size?: "default" | "lg" | "xl"
   /** Whether the × at the top right shows. */
   showCloseButton?: boolean
 }) {
+  // Aperia: while the dialog's action runs, its × hides at once and keeps its place, so the title does not move.
+  const pending = React.useContext(PendingContext)
   // Aperia: with no DialogDescription, nothing describes the dialog, and Radix does not warn (content-parts.tsx).
   const described = useDescribedBy(
     children,
@@ -81,15 +149,28 @@ function DialogContent({
   // it. The header and footer stay in view, and what sits between them scrolls (content-parts.tsx). Its parts stack
   // from the top: in a dialog made taller, the space goes below the content and the footer stays at the bottom.
   // Aperia: with the × showing, a long title ends before it instead of running under it.
+  // Aperia: closing gives focus back to the element that had focus when the dialog opened, such as the button or the
+  // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
+  const opener = useOpenerFocus()
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-size={size}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 [&:has(>[data-slot=dialog-close])_[data-slot=dialog-title]]:pr-6",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 [&:has(>[data-slot=dialog-close])_[data-slot=dialog-title]]:pr-6",
+          SIZES[size],
           className
         )}
+        onOpenAutoFocus={(event) => {
+          opener.opened()
+          onOpenAutoFocus?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          opener.closed(event)
+        }}
         {...props}
         {...described}
       >
@@ -102,11 +183,13 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-2 right-2"
+              className={cn(
+                "absolute top-2 right-2",
+                pending && "invisible transition-none"
+              )}
               size="icon-sm"
             >
-              <XIcon
-              />
+              <XIcon />
               <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>
@@ -135,22 +218,39 @@ function DialogFooter({
   /** Adds a Close button after the footer's own buttons. */
   showCloseButton?: boolean
 }) {
-  return (
-    <div
-      data-slot="dialog-footer"
-      className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
-        className
-      )}
-      {...props}
-    >
+  const footer = cn(
+    "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+    className
+  )
+  const buttons = (
+    <>
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
           <Button variant="outline">Close</Button>
         </DialogPrimitive.Close>
       )}
-    </div>
+    </>
+  )
+  // Aperia: in a dialog that sets `pending`, the footer is a fieldset, so its buttons are disabled while the action runs.
+  // It stays one through every state, so its buttons are not mounted again. Other dialogs keep their div.
+  const pending = React.useContext(PendingContext)
+  if (pending === undefined)
+    return (
+      <div data-slot="dialog-footer" className={footer} {...props}>
+        {buttons}
+      </div>
+    )
+  return (
+    <fieldset
+      data-slot="dialog-footer"
+      disabled={pending}
+      // A fieldset is as wide as its content at least; the footer is as wide as the dialog, as the div is.
+      className={cn("min-w-0", footer)}
+      {...(props as React.ComponentProps<"fieldset">)}
+    >
+      {buttons}
+    </fieldset>
   )
 }
 

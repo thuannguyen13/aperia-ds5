@@ -20,7 +20,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
       data-slot="breadcrumb-list"
-      // Aperia: one line, never wrapped; a crumb too long for it ends in "…" (Screen Sizes 2). A grid, not a flex row:
+      // Aperia: one line, never wrapped; a crumb too long for it ends in "…" (the long-text rule on Screen Sizes). A grid, not a flex row:
       // its columns grow evenly up to each crumb's width, so short crumbs stay whole and the long ones share what is
       // left, which leaves the current page the most room without cutting a short crumb away.
       className={cn(

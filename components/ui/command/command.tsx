@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
 import { cn } from "@/lib/utils"
 import {
   Dialog,
@@ -14,10 +15,19 @@ import {
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
+// Aperia: the no-match line's text while it shows, which `CommandEmpty` hands to the menu's status line.
+const NoMatchContext = React.createContext<((text: string) => void) | null>(
+  null
+)
+
 function Command({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
+  // Aperia: cmdk's no-match line sits in the list as a presentation, so a screen reader never read it. A status line
+  // in the menu, outside the list, says it as it appears. It is there from the start, so the change is announced.
+  const [noMatch, setNoMatch] = React.useState("")
   return (
     <CommandPrimitive
       data-slot="command"
@@ -26,7 +36,12 @@ function Command({
         className
       )}
       {...props}
-    />
+    >
+      <NoMatchContext value={setNoMatch}>{children}</NoMatchContext>
+      <div data-slot="command-status" role="status" className="sr-only">
+        {noMatch}
+      </div>
+    </CommandPrimitive>
   )
 }
 
@@ -121,10 +136,22 @@ function CommandList({
 
 function CommandEmpty({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+  // Aperia: while the line shows, its text is the menu's status (Command), so a screen reader hears it.
+  const announce = React.useContext(NoMatchContext)
+  const shown = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+      announce?.(node?.textContent?.trim() ?? "")
+    },
+    [ref, announce]
+  )
   return (
     <CommandPrimitive.Empty
+      ref={shown}
       data-slot="command-empty"
       className={cn("py-6 text-center text-sm", className)}
       {...props}
@@ -161,6 +188,18 @@ function CommandSeparator({
   )
 }
 
+// Aperia: a `span` with nothing but text and no props of its own, such as `<span>Calendar</span>`, is that text.
+function bareText(child: React.ReactNode) {
+  if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return child
+  if (child.type !== "span") return child
+  const { children, ...rest } = child.props
+  const text = React.Children.toArray(children)
+  return Object.keys(rest).length === 0 &&
+    text.every((each) => typeof each === "string" || typeof each === "number")
+    ? text.join("")
+    : child
+}
+
 function CommandItem({
   className,
   children,
@@ -183,7 +222,9 @@ function CommandItem({
       )}
       {...props}
     >
-      {children}
+      {/* Aperia: the item's text stays on one line and ends in "…", as a menu's items do (endWithEllipsis); an icon, a
+          shortcut or any other element stays whole. Text in a bare span, as shadcn writes it, counts as text. */}
+      {endWithEllipsis(React.Children.map(children, bareText))}
       <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )

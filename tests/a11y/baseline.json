@@ -1,0 +1,254 @@
+{
+  "components-communication-progress--default": [
+    "aria-progressbar-name"
+  ],
+  "components-communication-progress--stages": [
+    "aria-progressbar-name"
+  ],
+  "components-files-and-media-attachment--group": [
+    "scrollable-region-focusable"
+  ],
+  "components-files-and-media-avatar--shapes-and-states": [
+    "empty-table-header"
+  ],
+  "components-layout-scroll-area--default": [
+    "scrollable-region-focusable"
+  ],
+  "components-layout-scroll-area--horizontal": [
+    "scrollable-region-focusable"
+  ],
+  "components-layout-scroll-area--tall-content": [
+    "scrollable-region-focusable"
+  ],
+  "components-lists-and-tables-data-table--default": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--hand-built": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--many-rows": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--no-results": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--search-one-column": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--simple-filters": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--with-actions": [
+    "empty-table-header"
+  ],
+  "components-lists-and-tables-data-table--with-columns-menu": [
+    "empty-table-header"
+  ],
+  "components-navigation-app-shell--account": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--list": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--phone": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--record": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--record-dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--top-bar-alone": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-app-shell--top-bar-only": [
+    "label-content-name-mismatch"
+  ],
+  "components-navigation-command--default": [
+    "aria-required-children"
+  ],
+  "components-navigation-top-bar--default": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-calendar--default": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-calendar--no-outside-days": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-calendar--range-selection": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-calendar--with-dropdown-caption": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-checkbox--as-choice-cards": [
+    "button-name"
+  ],
+  "components-selection-combobox--default": [
+    "button-name"
+  ],
+  "components-selection-combobox--disabled": [
+    "button-name"
+  ],
+  "components-selection-combobox--multiple": [
+    "button-name"
+  ],
+  "components-selection-combobox--several-records": [
+    "button-name"
+  ],
+  "components-selection-combobox--with-clear": [
+    "button-name"
+  ],
+  "components-selection-combobox--with-groups": [
+    "button-name"
+  ],
+  "components-selection-combobox--with-media": [
+    "button-name"
+  ],
+  "components-selection-combobox--with-trigger": [
+    "button-name"
+  ],
+  "components-selection-date-picker--empty": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-date-picker--in-a-form": [
+    "label-content-name-mismatch"
+  ],
+  "components-selection-date-picker--open": [
+    "aria-dialog-name",
+    "label-content-name-mismatch"
+  ],
+  "components-selection-radio-group--as-choice-cards": [
+    "button-name"
+  ],
+  "components-selection-select--default": [
+    "button-name"
+  ],
+  "components-selection-select--small-trigger": [
+    "button-name"
+  ],
+  "components-selection-select--with-default-value": [
+    "button-name"
+  ],
+  "components-selection-select--with-groups": [
+    "button-name"
+  ],
+  "components-selection-slider--controlled": [
+    "aria-input-field-name"
+  ],
+  "components-selection-slider--default": [
+    "aria-input-field-name"
+  ],
+  "components-selection-slider--disabled": [
+    "aria-input-field-name"
+  ],
+  "components-selection-slider--with-steps": [
+    "aria-input-field-name"
+  ],
+  "components-text-inputs-input-otp--default": [
+    "label"
+  ],
+  "components-text-inputs-input-otp--disabled": [
+    "label"
+  ],
+  "components-text-inputs-input-otp--four-digit": [
+    "label"
+  ],
+  "components-text-inputs-input-otp--with-separator": [
+    "label"
+  ],
+  "design-language-examples-anatomy--app-sidebar-parts": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-anatomy--sort": [
+    "aria-dialog-name",
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-anatomy-calendar--month": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-anatomy-date-picker--open": [
+    "aria-dialog-name",
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-anatomy-filters--filters": [
+    "aria-dialog-name",
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-anatomy-notifications--notifications": [
+    "aria-dialog-name",
+    "aria-required-children"
+  ],
+  "design-language-examples-overlays--sheet-nested-scroll": [
+    "scrollable-region-focusable"
+  ],
+  "design-language-examples-panels--parts-drawn-by-app": [
+    "button-name"
+  ],
+  "design-language-examples-panels--scroll-in-box": [
+    "scrollable-region-focusable"
+  ],
+  "design-language-examples-screens--dashboard": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-screens--list-page": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-screens--record-page": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-screens--settings": [
+    "empty-table-header",
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-titan-screens--merchant-record": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-titan-screens--merchants": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-examples-titan-screens--queues": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-appsidebar--default": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-peoplestack--default": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-peoplestack--few": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-peoplestack--in-header": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-peoplestack--one": [
+    "label-content-name-mismatch"
+  ],
+  "design-language-recipes-peoplestack--products": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-listtoolbar--default": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-listtoolbar--phone": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-listtoolbar--same-column-twice": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-sortablelist--in-a-table": [
+    "empty-table-header"
+  ],
+  "pattern-components-sortcontrol--in-a-card": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-sortcontrol--sorted": [
+    "label-content-name-mismatch"
+  ],
+  "pattern-components-sortcontrol--with-add": [
+    "label-content-name-mismatch"
+  ]
+}

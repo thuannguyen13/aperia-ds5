@@ -22,7 +22,6 @@ import {
 const meta: Meta<typeof Command> = {
   title: "Components/Navigation/Command",
   component: Command,
-  tags: ["autodocs"],
   // Their props get a table each on the component's page.
   parameters: {
     docs: { subcomponents: { CommandDialog, CommandInput, CommandItem } },

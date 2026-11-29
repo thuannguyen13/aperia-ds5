@@ -14,20 +14,20 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 // the page's Markdown; each part is marked in the order of that list.
 
 const ITEMS = [
-  { item: "Payment gateway", quantity: "12", amount: "$24,000" },
-  { item: "Chargeback alerts", quantity: "12", amount: "$3,600" },
-  { item: "Onboarding", quantity: null, amount: "$1,500" },
+  { item: "Gateway fees", quantity: "12", amount: "$24,000" },
+  { item: "Alerts", quantity: "12", amount: "$3,600" },
+  { item: "Setup", quantity: null, amount: "$1,500" },
 ]
 
 function TableDrawing() {
   return (
     <div className="w-[34rem] max-w-full">
       <Table>
-        <TableCaption>Line items on opportunity #659</TableCaption>
+        <TableCaption>Line items, opportunity #659</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead>Item</TableHead>
-            <TableHead className="text-right">Quantity</TableHead>
+            <TableHead className="text-right">Qty</TableHead>
             <TableHead className="text-right">Amount</TableHead>
           </TableRow>
         </TableHeader>

@@ -1,4 +1,5 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../../../docs/design-language/blocks"
 import * as DataTableStories from "./data-table.stories"
 
 <Meta of={DataTableStories} name="Build your own" />
@@ -95,8 +96,9 @@ const table = useTable({
 <DataTablePagination table={table} noun={NOUN} />
 ```
 
-A table on `useTable` that filters its own rows passes `defaultColumn: dataTableDefaultColumn<Merchant>()`, so the
-toolbar's filters apply. The [TanStack Table docs](https://tanstack.com/table/latest) cover the other options:
+A table on `useTable` that filters its own rows passes `defaultColumn: dataTableDefaultColumn<Merchant>()` and
+`globalFilterFn: dataTableSearch<Merchant>()`, so the toolbar's filters apply and its search finds rows as on
+`DataTable`. A search the server runs gets the text as typed, in `globalFilter`. The [TanStack Table docs](https://tanstack.com/table/latest) cover the other options:
 `manualSorting`, `manualFiltering`, controlled `rowSelection`.
 
 ## Parts
@@ -112,6 +114,7 @@ toolbar's filters apply. The [TanStack Table docs](https://tanstack.com/table/la
 | `DataTablePagination` | The count and the pages (`ListPager`) |
 | `dataTableFeatures` | The TanStack feature set the parts expect, for `useTable` |
 | `dataTableDefaultColumn` | The column filter the toolbar's filters need, for `useTable` |
+| `dataTableSearch` | The search `DataTable` runs, by the text cells show and the values they store, for `useTable`'s `globalFilterFn` |
 
 Everything else from `@tanstack/react-table` is re-exported from `aperia-ds5/data-table`, so one import line covers a
 table.

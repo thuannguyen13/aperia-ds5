@@ -13,6 +13,7 @@ export {
   DataTableViewOptions,
   dataTableDefaultColumn,
   dataTableFeatures,
+  dataTableSearch,
   isDataTableEmpty,
   useDataTable,
   type DataTableColumnRules,

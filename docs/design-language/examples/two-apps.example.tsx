@@ -119,8 +119,9 @@ function Compare({
             size="sm"
             spacing={0}
             aria-label="App"
+            required
             value={app}
-            onValueChange={(next) => next && setApp(next as typeof app)}
+            onValueChange={(next) => setApp(next as typeof app)}
           >
             <ToggleGroupItem value="Titan">Titan</ToggleGroupItem>
             <ToggleGroupItem value="Sales Portal">Sales Portal</ToggleGroupItem>
@@ -132,8 +133,9 @@ function Compare({
             size="sm"
             spacing={0}
             aria-label="Screen width"
+            required
             value={device}
-            onValueChange={(next) => next && setDevice(next as Device)}
+            onValueChange={(next) => setDevice(next as Device)}
           >
             <ToggleGroupItem value="desktop">Desktop</ToggleGroupItem>
             <ToggleGroupItem value="phone">Phone</ToggleGroupItem>

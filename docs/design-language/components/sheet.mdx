@@ -1,7 +1,9 @@
 import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/sheet/sheet.stories"
 import * as Overlays from "../examples/overlays.stories"
+import * as Panels from "../examples/sheet-panels.stories"
 import { DoDont } from "../blocks"
+import { StateCards } from "../states"
 import { ComponentHome } from "../component-page"
 import { sheetExamples } from "../examples/sheet"
 import { sheetAnatomy } from "../examples/sheet-anatomy"
@@ -20,8 +22,26 @@ export const Panel = ({ of, height = "520px" }) => (
   after={{
     ...sheetExamples,
     Anatomy: sheetAnatomy,
+    "States and feedback": (
+      <StateCards
+        flush
+        className="md:grid-cols-1"
+        items={[
+          { label: "Open", node: <Panel of={Panels.Open} height="480px" /> },
+          {
+            label: "Taller than the screen, scrolled",
+            node: <Panel of={Panels.Taller} height="480px" />,
+          },
+          {
+            label: "Over another sheet",
+            node: <Panel of={Panels.OverSheet} height="480px" />,
+          },
+        ]}
+      />
+    ),
     "Keep a sheet's buttons in its footer": (
       <DoDont
+        stack
         className={frame}
         good={<Panel of={Overlays.SheetFooterButtons} />}
         goodNote="Close stays in view below the list"
@@ -31,6 +51,7 @@ export const Panel = ({ of, height = "520px" }) => (
     ),
     "Scroll only the sheet's middle": (
       <DoDont
+        stack
         className={frame}
         good={<Panel of={Overlays.SheetOneScroll} />}
         goodNote="One scrollbar, the sheet's"

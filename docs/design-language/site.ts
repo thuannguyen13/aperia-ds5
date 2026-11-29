@@ -3,10 +3,10 @@
 // pages and each component's home read this list, so a page moves by changing it here, its .mdx Meta title, and the
 // sidebar order in .storybook/preview.tsx (`node scripts/sidebar-order.mjs --check` checks that the three agree).
 
-/** A page that renders a skill file, named by its path from the skill's root. */
+/** A page that renders a skill file, named by its path from the pages' folder (docs/design-language/pages). */
 export type SkillPage = { file: string }
 /**
- * A library component's home, named by its folder under components/ui. Its file in the skill,
+ * A library component's home, named by its folder under components/ui. Its page file,
  * `components/<dir>.md`, holds its title, its lead, its guidance when it has any, and its generated usage, examples and
  * props.
  */
@@ -20,6 +20,11 @@ export type ComponentPage = {
   lead?: string
   /** The page that holds the component's guidance when its own file does not, such as a pattern page. */
   pattern?: string
+  /**
+   * The component has no hand-written guidance yet (0.4.0): its page shows its stories (usage, examples, props) and a
+   * "Docs coming soon" notice. Its file holds only the title, the lead and the coming-soon line above the generated part.
+   */
+  soon?: true
 }
 export type Group<P> = { title: string; pages: P[] }
 export type Section<P> = {
@@ -112,14 +117,6 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "dropdown-menu",
           name: "Dropdown Menu",
         },
-        {
-          dir: "context-menu",
-          name: "Context Menu",
-        },
-        {
-          dir: "menubar",
-          name: "Menubar",
-        },
       ],
     },
     {
@@ -178,7 +175,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "card",
           name: "Card",
-          pattern: "patterns/cards-and-tiles.md",
         },
         {
           dir: "item",
@@ -196,10 +192,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "sheet",
           name: "Sheet",
-        },
-        {
-          dir: "drawer",
-          name: "Drawer",
         },
         {
           dir: "popover",
@@ -242,10 +234,6 @@ export const COMPONENTS: Section<ComponentPage> = {
           name: "Breadcrumb",
         },
         {
-          dir: "navigation-menu",
-          name: "Navigation Menu",
-        },
-        {
           dir: "pagination",
           name: "Pagination",
         },
@@ -275,16 +263,13 @@ export const COMPONENTS: Section<ComponentPage> = {
           name: "Select",
         },
         {
-          dir: "native-select",
-          name: "Native Select",
-        },
-        {
           dir: "combobox",
           name: "Combobox",
         },
         {
           dir: "slider",
           name: "Slider",
+          soon: true,
         },
         {
           dir: "calendar",
@@ -310,6 +295,7 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "input-otp",
           name: "Input OTP",
+          soon: true,
         },
         {
           dir: "textarea",
@@ -331,20 +317,11 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "avatar",
           name: "Avatar",
-          pattern: "patterns/people-and-pictures.md",
         },
         {
           dir: "attachment",
           name: "Attachment",
           pattern: "patterns/files-and-images.md",
-        },
-        {
-          dir: "carousel",
-          name: "Carousel",
-        },
-        {
-          dir: "aspect-ratio",
-          name: "Aspect Ratio",
         },
       ],
     },
@@ -383,10 +360,12 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "bubble",
           name: "Bubble",
+          soon: true,
         },
         {
           dir: "marker",
           name: "Marker",
+          soon: true,
         },
       ],
     },
@@ -401,14 +380,6 @@ export const COMPONENTS: Section<ComponentPage> = {
           dir: "scroll-area",
           name: "Scroll Area",
         },
-        {
-          dir: "resizable",
-          name: "Resizable",
-        },
-        {
-          dir: "direction",
-          name: "Direction",
-        },
       ],
     },
   ],
@@ -416,13 +387,13 @@ export const COMPONENTS: Section<ComponentPage> = {
 
 // Each component's file, so its lead is written once, in the file.
 const COMPONENT_FILES = import.meta.glob<string>(
-  "../../plugins/aperia-ds5/skills/design/components/*.md",
+  "./pages/components/*.md",
   { query: "?raw", import: "default", eager: true }
 )
 
-/** A component's file in the skill (`components/<dir>.md`), or undefined when it has none. */
+/** A component's page file (`components/<dir>.md`), or undefined when it has none. */
 export const componentFileText = (dir: string) =>
-  COMPONENT_FILES[`../../plugins/aperia-ds5/skills/design/components/${dir}.md`]
+  COMPONENT_FILES[`./pages/components/${dir}.md`]
 
 /** A file's lead as plain text: its first paragraph, without link targets or a closing "See …" sentence. */
 function plainLead(text: string) {
@@ -446,7 +417,7 @@ for (const group of COMPONENTS.groups ?? [])
 
 export const PATTERNS: Section<SkillPage> = {
   title: "Patterns",
-  lead: "Patterns show how components combine into the parts of a screen that every Aperia app shares, such as a list's toolbar or a record's history.",
+  lead: "Patterns show how components combine into the parts of a screen that every Aperia app shares, such as a list's toolbar or a page header.",
   groups: [
     {
       title: "Navigation",
@@ -459,12 +430,8 @@ export const PATTERNS: Section<SkillPage> = {
       title: "Content",
       pages: [
         { file: "patterns/page-header.md" },
-        { file: "patterns/cards-and-tiles.md" },
         { file: "patterns/charts.md" },
-        { file: "patterns/details.md" },
         { file: "patterns/status.md" },
-        { file: "patterns/history.md" },
-        { file: "patterns/people-and-pictures.md" },
       ],
     },
     {
@@ -475,7 +442,6 @@ export const PATTERNS: Section<SkillPage> = {
         { file: "patterns/sort.md" },
         { file: "patterns/paging.md" },
         { file: "patterns/tables.md" },
-        { file: "patterns/selecting-rows.md" },
         { file: "patterns/reordering.md" },
       ],
     },

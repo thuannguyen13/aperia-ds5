@@ -1,6 +1,6 @@
 // A component's developer docs, read from its stories file and its prop types: a short usage with its import, every
-// example's code with its caption, and the props. Each component has one file in the design skill,
-// `plugins/aperia-ds5/skills/design/components/<dir>.md`: its title, its lead and any hand-written guidance sit above a
+// example's code with its caption, and the props. Each component has one design page,
+// `docs/design-language/pages/components/<dir>.md`: its title, its lead and any hand-written guidance sit above a
 // marker line, and this script writes everything below the marker. Storybook renders the page from the same file and
 // draws the Code tab from the same docs object through the Vite plugin below, so people and agents read the same
 // content and nothing is written twice.
@@ -37,10 +37,10 @@ const ts = require("typescript")
 const docgen = require("react-docgen")
 const prettier = require("prettier")
 
-/** The component files: inside the design skill, which ships in the npm package through `plugins`. */
+/** The component files, among the design pages that the docs site serves (scripts/llms-txt.mjs). */
 export const COMPONENTS_DIR = path.join(
   ROOT,
-  "plugins/aperia-ds5/skills/design/components"
+  "docs/design-language/pages/components"
 )
 // The marker line between a file's hand-written part and its generated part. Its hash is of the generated part, so a
 // hand edit below the marker shows.
@@ -788,7 +788,7 @@ export async function componentDoc(storiesFile) {
   const patternText =
     patternFile &&
     fs.readFileSync(
-      path.join(ROOT, "plugins/aperia-ds5/skills/design", patternFile),
+      path.join(ROOT, "docs/design-language/pages", patternFile),
       "utf8"
     )
   const pattern = patternFile && {

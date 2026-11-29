@@ -14,6 +14,8 @@ import {
   useDescribedBy,
 } from "@/components/ui/dialog/content-parts"
 import { OwnBodyContext } from "./own-body"
+// Aperia: closing gives focus back to what opened the sheet, with or without a trigger.
+import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
 
 function Sheet({
   ...props
@@ -102,6 +104,7 @@ function SheetContent({
   side = "right",
   showCloseButton = true,
   onOpenAutoFocus,
+  onCloseAutoFocus,
   ref,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
@@ -129,6 +132,9 @@ function SheetContent({
   // for a sheet over another sheet, whose trap takes back the field's own autofocus first, so a name the field started
   // with was replaced by the next key. The sheet moves focus itself (focusFirstControl in content-parts.tsx): to the
   // first control in view, with the caret at a field's end, or to its scrolling middle when that comes first.
+  // Aperia: closing gives focus back to the element that had focus when the sheet opened, such as the button or the
+  // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
+  const opener = useOpenerFocus()
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -142,6 +148,7 @@ function SheetContent({
           className
         )}
         onOpenAutoFocus={(event) => {
+          opener.opened()
           onOpenAutoFocus?.(event)
           if (
             !event.defaultPrevented &&
@@ -149,6 +156,10 @@ function SheetContent({
             focusFirstControl(event.currentTarget, "sheet-body")
           )
             event.preventDefault()
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          opener.closed(event)
         }}
         {...props}
         {...described}
@@ -195,10 +206,15 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+  // Aperia: the buttons sit in a row at the footer's end, under a divider like the header's, which Sales Portal and
+  // Titan set by hand on every sheet. On a phone they stack, with the action on top, as a Dialog's footer does.
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex shrink-0 flex-col gap-2 p-4", className)}
+      className={cn(
+        "mt-auto flex shrink-0 flex-col-reverse gap-2 border-t p-4 sm:flex-row sm:justify-end",
+        className
+      )}
       {...props}
     />
   )

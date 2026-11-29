@@ -109,8 +109,8 @@
    Values follow Sales Portal, the source of the 0.3.0 audit, and match the
    Figma library "Aperia Shadcn Library (Enhanced)". Every token is shadcn's,
    with Aperia's value; an app sets only its chart palette and status colors
-   (plugins/aperia-ds5/skills/design/styles/color.md, What an app can
-   change).
+   (https://aperia-ds5.vercel.app/llms/foundations/color.md, The app
+   decides).
    Tokens derived with var() are declared again under .dark, so a .dark
    subtree inside a light page resolves them too. */
 :root {
@@ -333,8 +333,7 @@
   [data-slot="sheet-content"],
   [data-slot="dialog-overlay"],
   [data-slot="alert-dialog-overlay"],
-  [data-slot="sheet-overlay"],
-  [data-slot="drawer-overlay"]
+  [data-slot="sheet-overlay"]
 ) {
   &:is([data-state="open"], [data-open]:not([data-open="false"])) {
     --tw-animation-duration: var(--panel-in);

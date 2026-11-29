@@ -26,7 +26,11 @@ export const badgeExamples = {
         secondary: <Badge variant="secondary">Sales Rep</Badge>,
         destructive: <Badge variant="destructive">Failed</Badge>,
         outline: <Badge variant="outline">Inactive</Badge>,
-        ghost: <Badge variant="ghost">Preferred</Badge>,
+        ghost: (
+          <Badge variant="ghost" asChild>
+            <a href="#person">Dana Whitfield</a>
+          </Badge>
+        ),
         link: (
           <Badge variant="link" asChild>
             <a href="#ticket">TKT-2041</a>

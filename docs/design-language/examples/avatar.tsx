@@ -1,12 +1,32 @@
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-} from "aperia-ds5"
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
+import { StateTable } from "../states"
+
+// A portrait that needs no network, so the picture state draws offline.
+const PORTRAIT =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#bfdbfe"/><circle cx="32" cy="25" r="11" fill="#92400e"/><path d="M10 64c2-16 12-22 22-22s20 6 22 22z" fill="#1e3a8a"/></svg>'
+  )
+
+// An app's own colors, picked by the record's id; plain values here.
+const TEAL = { fill: "oklch(0.93 0.05 190)", text: "oklch(0.42 0.08 190)" }
+const ROSE = { fill: "oklch(0.93 0.05 15)", text: "oklch(0.48 0.14 20)" }
+
+/** A person beside their name, in their own colors or, for a Don't, in someone else's. */
+const Dana = ({
+  colors = TEAL,
+}: {
+  colors?: { fill: string; text: string }
+}) => (
+  <span className="flex items-center gap-2">
+    <Avatar size="sm" colors={colors}>
+      <AvatarFallback className="font-semibold">DW</AvatarFallback>
+    </Avatar>
+    Dana Whitfield
+  </span>
+)
 
 const PARTS = [
   <AnatomyPart name="Container">
@@ -70,41 +90,154 @@ export const avatarExamples = {
       </Avatar>
     </Anatomy>
   ),
-  "Give an avatar with no name beside it a label": (
+  // The live states sit last on Guidelines, as this page has no States and feedback heading.
+  States: (
+    <StateTable
+      states={["Picture", "Initials", "Colored", "No one", "With badge"]}
+      rows={[
+        {
+          cells: [
+            <Avatar size="lg">
+              <AvatarImage src={PORTRAIT} />
+              <AvatarFallback>DW</AvatarFallback>
+            </Avatar>,
+            <Avatar size="lg">
+              <AvatarFallback>DW</AvatarFallback>
+            </Avatar>,
+            <Avatar size="lg" colors={TEAL}>
+              <AvatarFallback>DW</AvatarFallback>
+            </Avatar>,
+            <Avatar size="lg" empty>
+              <AvatarFallback />
+            </Avatar>,
+            <Avatar size="lg">
+              <AvatarFallback>DW</AvatarFallback>
+              <AvatarBadge />
+            </Avatar>,
+          ],
+        },
+      ]}
+    />
+  ),
+  "Label an avatar that has no name beside it": (
     <DoDont
       good={
-        <div className="flex items-center gap-2">
-          <Avatar size="sm" label="Dana Whitfield">
-            <AvatarFallback>DW</AvatarFallback>
-          </Avatar>
-          <span className="text-muted-foreground">hover for the name</span>
-        </div>
+        <Avatar label="Dana Whitfield">
+          <AvatarFallback>DW</AvatarFallback>
+        </Avatar>
       }
-      goodNote="The label names the avatar for a screen reader and on hover."
+      goodNote="a label: the name shows on hover, and a screen reader reads it"
       bad={
-        <AvatarGroup>
-          <Avatar size="sm">
-            <AvatarFallback>DW</AvatarFallback>
-          </Avatar>
-          <Avatar size="sm">
-            <AvatarFallback>MC</AvatarFallback>
-          </Avatar>
-          <AvatarGroupCount className="text-xs">+2</AvatarGroupCount>
-        </AvatarGroup>
+        <Avatar>
+          <AvatarFallback>DW</AvatarFallback>
+        </Avatar>
       }
-      badNote="Initials alone, with no name beside them or label on them."
+      badNote="no label: initials alone, with no name on hover and nothing for a screen reader"
     />
   ),
   "Take a size from the scale": (
     <DoDont
       good={person("sm")}
-      goodNote="size=“sm”"
+      goodNote="the 24 size from the scale"
       bad={
         <Avatar className="size-7">
           <AvatarFallback className="text-[10px]">DW</AvatarFallback>
         </Avatar>
       }
-      badNote="A hand-set 28 wide, with its initials shrunk by hand."
+      badNote="a hand-set 28 wide, with its initials shrunk by hand"
+    />
+  ),
+  "Say what a badge means in words": (
+    <DoDont
+      good={
+        <div className="flex items-center gap-2">
+          <Avatar size="sm">
+            <AvatarFallback>DW</AvatarFallback>
+            <AvatarBadge />
+          </Avatar>
+          <span>Dana Whitfield</span>
+          <span className="text-muted-foreground">Online</span>
+        </div>
+      }
+      goodNote="the state in words, beside the dot"
+      bad={
+        <div className="flex items-center gap-2">
+          <Avatar size="sm">
+            <AvatarFallback>DW</AvatarFallback>
+            <AvatarBadge />
+          </Avatar>
+          <span>Dana Whitfield</span>
+        </div>
+      }
+      badNote="a dot that only its color explains"
+    />
+  ),
+  "Show people as circles and companies, products, and teams as squares": (
+    <DoDont
+      good={
+        <>
+          <span className="flex items-center gap-2">
+            <Avatar>
+              <AvatarFallback>DW</AvatarFallback>
+            </Avatar>
+            Dana Whitfield
+          </span>
+          <span className="flex items-center gap-2">
+            <Avatar shape="square">
+              <AvatarFallback>AF</AvatarFallback>
+            </Avatar>
+            Acme Foods
+          </span>
+        </>
+      }
+      bad={
+        <>
+          <span className="flex items-center gap-2">
+            <Avatar>
+              <AvatarFallback>DW</AvatarFallback>
+            </Avatar>
+            Dana Whitfield
+          </span>
+          <span className="flex items-center gap-2">
+            <Avatar>
+              <AvatarFallback>AF</AvatarFallback>
+            </Avatar>
+            Acme Foods
+          </span>
+        </>
+      }
+      badNote="a company in a circle"
+    />
+  ),
+  "Show a picture without a frame": (
+    <DoDont
+      good={
+        <Avatar>
+          <AvatarFallback>DW</AvatarFallback>
+        </Avatar>
+      }
+      bad={
+        <Avatar className="shadow-md ring-2 ring-primary">
+          <AvatarFallback>DW</AvatarFallback>
+        </Avatar>
+      }
+      badNote="a ring and a shadow"
+    />
+  ),
+  "Use one picture for a record everywhere": (
+    <DoDont
+      good={
+        <div className="flex flex-col gap-3">
+          <Dana />
+          <Dana />
+        </div>
+      }
+      bad={
+        <div className="flex flex-col gap-3">
+          <Dana />
+          <Dana colors={ROSE} />
+        </div>
+      }
     />
   ),
 }

@@ -1,0 +1,39 @@
+#!/bin/sh
+# aperia-ds5 pre-push hook: the checks a push must pass, in order, stopping at the first that fails.
+# `npm run hooks` points this checkout's git at .githooks (git config core.hooksPath .githooks).
+#   SKIP_BEHAVIOR=1 git push    skips the behavior tests (the slowest step), and says so
+#   git push --no-verify        skips the whole hook
+# The accessibility scan (npm run test:a11y) is not part of it: it takes about a minute and a half on its own.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+started=$(date +%s)
+
+step() {
+  name=$1
+  shift
+  echo ""
+  echo "pre-push: $name ($*)"
+  at=$(date +%s)
+  if ! "$@"; then
+    echo "" >&2
+    echo "pre-push: FAILED at \"$name\". Nothing was pushed. Fix it and push again." >&2
+    exit 1
+  fi
+  echo "pre-push: $name passed in $(($(date +%s) - at))s"
+}
+
+step "lint" npm run --silent lint
+step "typecheck" npm run --silent typecheck
+step "docs check" npm run --silent check:docs
+step "docs check's own tests" npm run --silent test:docs
+step "lint rules' tests" npm run --silent test:lint
+if [ "${SKIP_BEHAVIOR:-}" = "1" ]; then
+  echo ""
+  echo "pre-push: SKIPPED the behavior tests, because SKIP_BEHAVIOR=1"
+else
+  step "behavior tests" npm run --silent test:behavior
+fi
+
+echo ""
+echo "pre-push: every check passed in $(($(date +%s) - started))s"

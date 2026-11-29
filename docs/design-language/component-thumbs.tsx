@@ -8,7 +8,6 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   FileTextIcon,
-  ImageIcon,
   InboxIcon,
   ItalicIcon,
   PencilIcon,
@@ -172,34 +171,6 @@ export const THUMBS: Record<string, ReactNode> = {
       </Panel>
     </div>
   ),
-  "context-menu": (
-    <div className="relative">
-      <div className="h-20 w-40 rounded-lg border border-dashed border-foreground/20" />
-      <Panel className="absolute top-6 left-16 w-28 gap-0 p-1">
-        <MenuRows />
-      </Panel>
-    </div>
-  ),
-  menubar: (
-    <div className="flex flex-col items-center gap-1.5">
-      <div className="flex gap-1 rounded-lg bg-background p-1 shadow-sm ring-[0.5px] ring-border">
-        {["File", "Edit", "View"].map((each, i) => (
-          <div
-            key={each}
-            className={cn(
-              "rounded-md px-2 py-0.5 text-sm",
-              i === 0 && "bg-accent"
-            )}
-          >
-            {each}
-          </div>
-        ))}
-      </div>
-      <Panel className="w-28 gap-0 p-1">
-        <MenuRows />
-      </Panel>
-    </div>
-  ),
 
   // Communication
   alert: (
@@ -333,15 +304,6 @@ export const THUMBS: Record<string, ReactNode> = {
       </Panel>
     </Page>
   ),
-  drawer: (
-    <Page>
-      <Dim />
-      <Panel className="absolute inset-x-1.5 bottom-0 h-12 items-center rounded-b-none shadow-lg">
-        <div className="h-1 w-8 rounded-full bg-foreground/20" />
-        <Line className="w-24" />
-      </Panel>
-    </Page>
-  ),
   popover: (
     <div className="flex flex-col items-center gap-1.5">
       <Button variant="outline" size="sm">
@@ -430,21 +392,6 @@ export const THUMBS: Record<string, ReactNode> = {
       <span className="text-foreground">Acme Payments</span>
     </div>
   ),
-  "navigation-menu": (
-    <div className="flex flex-col items-center gap-1.5">
-      <div className="flex gap-3 text-sm">
-        <span className="font-medium">Products</span>
-        <span className="text-muted-foreground">Docs</span>
-        <span className="text-muted-foreground">Pricing</span>
-      </div>
-      <Panel className="grid w-44 grid-cols-2 gap-2">
-        <Line className="w-14" />
-        <Line className="w-12" />
-        <Line className="w-10" />
-        <Line className="w-14" />
-      </Panel>
-    </div>
-  ),
   pagination: (
     <div className="flex items-center gap-1 text-sm">
       {["‹", "1", "2", "3", "›"].map((each, i) => (
@@ -505,11 +452,6 @@ export const THUMBS: Record<string, ReactNode> = {
         <MenuRows rows={2} />
       </Panel>
     </div>
-  ),
-  "native-select": (
-    <Control className="w-40 justify-between text-foreground">
-      All products <ChevronDownIcon className="size-4 text-muted-foreground" />
-    </Control>
   ),
   combobox: (
     <div className="flex flex-col items-center gap-1.5">
@@ -601,18 +543,6 @@ export const THUMBS: Record<string, ReactNode> = {
         <span className="text-xs font-medium">contract.pdf</span>
         <span className="text-xs text-muted-foreground">PDF</span>
       </div>
-    </div>
-  ),
-  carousel: (
-    <div className="flex items-center gap-2">
-      <div className="h-14 w-6 rounded-md bg-muted/60" />
-      <div className="h-16 w-24 rounded-md bg-muted" />
-      <div className="h-14 w-6 rounded-md bg-muted/60" />
-    </div>
-  ),
-  "aspect-ratio": (
-    <div className="flex aspect-video w-36 items-center justify-center rounded-lg bg-muted">
-      <ImageIcon className="size-5 text-muted-foreground" />
     </div>
   ),
 
@@ -708,21 +638,6 @@ export const THUMBS: Record<string, ReactNode> = {
         <Line className="w-16" />
       </div>
       <div className="absolute top-2 right-1 h-8 w-1 rounded-full bg-foreground/20" />
-    </div>
-  ),
-  resizable: (
-    <div className="flex h-20 w-44 overflow-hidden rounded-lg ring-[0.5px] ring-border">
-      <div className="flex-1 bg-muted/40" />
-      <div className="relative w-px bg-border">
-        <div className="absolute top-1/2 left-1/2 h-4 w-2 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-background ring-[0.5px] ring-border" />
-      </div>
-      <div className="flex-[2] bg-background" />
-    </div>
-  ),
-  direction: (
-    <div className="flex flex-col gap-2 text-sm">
-      <span>Left to right →</span>
-      <span dir="rtl">← من اليمين</span>
     </div>
   ),
 }

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { cn } from "aperia-ds5/utils"
 
-// Small drawings for the Options tables of the panels (Sheet, Drawer, Popover): a panel cannot render inside a table
-// cell, so each value shows where its panel opens. They are diagrams of the page's words, not components.
+// Small drawings for the Options tables of the panels (Sheet, Popover): a panel cannot render inside a table cell, so
+// each value shows where its panel opens. They are diagrams of the page's words, not components.
 
 type Side = "top" | "right" | "bottom" | "left"
 type Align = "start" | "center" | "end"
@@ -31,13 +31,6 @@ const PANEL = "rounded-sm bg-background shadow-sm ring-[0.5px] ring-border"
 // A tooltip is a dark box.
 const TIP = "rounded-sm bg-foreground"
 
-const FLUSH: Record<Side, string> = {
-  right: "inset-y-0 right-0 w-8 rounded-l-md rounded-r-none",
-  left: "inset-y-0 left-0 w-8 rounded-r-md rounded-l-none",
-  bottom: "inset-x-0 bottom-0 h-6 rounded-t-md rounded-b-none",
-  top: "inset-x-0 top-0 h-6 rounded-b-md rounded-t-none",
-}
-
 const EDGE: Record<Side, string> = {
   right: "inset-y-1 right-1 w-7",
   left: "inset-y-1 left-1 w-7",
@@ -45,24 +38,11 @@ const EDGE: Record<Side, string> = {
   top: "inset-x-1 top-1 h-5",
 }
 
-/** A screen with its panel against one edge, as a sheet or a drawer opens. A drawer's bottom edge has its handle. */
-export function EdgeThumb({
-  side,
-  handle = false,
-  flush = false,
-}: {
-  side: Side
-  handle?: boolean
-  /** The panel sits against its edge with no margin, as a drawer does. */
-  flush?: boolean
-}) {
+/** A screen with its panel against one edge, as a sheet opens. */
+export function EdgeThumb({ side }: { side: Side }) {
   return (
     <Screen className="h-14 w-24">
-      <span className={cn("absolute", PANEL, flush ? FLUSH[side] : EDGE[side])}>
-        {handle && side === "bottom" && (
-          <span className="absolute top-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-muted-foreground/40" />
-        )}
-      </span>
+      <span className={cn("absolute", PANEL, EDGE[side])} />
     </Screen>
   )
 }

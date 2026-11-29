@@ -5,7 +5,8 @@ import {
   AccordionTrigger,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { DoDont, LiveOptions } from "../blocks"
+import { LiveOptions } from "../blocks"
+import { StateCards } from "../states"
 
 // The Accordion page's live examples.
 
@@ -91,32 +92,43 @@ export const accordionExamples = {
       </Accordion>
     </Anatomy>
   ),
-  "Name each heading for what it holds": (
-    <DoDont
-      good={
-        <Accordion type="single" className={SMALL}>
-          <AccordionItem value="a">
-            <AccordionTrigger>Refund Policy</AccordionTrigger>
-            <AccordionContent>Five business days.</AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="b">
-            <AccordionTrigger>Chargeback Window</AccordionTrigger>
-            <AccordionContent>120 days.</AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      }
-      bad={
-        <Accordion type="single" className={SMALL}>
-          <AccordionItem value="a">
-            <AccordionTrigger>More Information</AccordionTrigger>
-            <AccordionContent>Five business days.</AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="b">
-            <AccordionTrigger>Details</AccordionTrigger>
-            <AccordionContent>120 days.</AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      }
+  "States and feedback": (
+    <StateCards
+      items={[
+        {
+          label: "Closed",
+          node: (
+            <Accordion type="single" className={SMALL}>
+              <AccordionItem value="a">
+                <AccordionTrigger>Refund Policy</AccordionTrigger>
+                <AccordionContent>Five business days.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ),
+        },
+        {
+          label: "Open",
+          node: (
+            <Accordion type="single" defaultValue="a" className={SMALL}>
+              <AccordionItem value="a">
+                <AccordionTrigger>Refund Policy</AccordionTrigger>
+                <AccordionContent>Five business days.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ),
+        },
+        {
+          label: "Disabled",
+          node: (
+            <Accordion type="single" className={SMALL}>
+              <AccordionItem value="a" disabled>
+                <AccordionTrigger>Refund Policy</AccordionTrigger>
+                <AccordionContent>Five business days.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ),
+        },
+      ]}
     />
   ),
 }

@@ -1,11 +1,11 @@
 import * as React from "react"
 
-// Aperia: how a menu fits its items, shared by DropdownMenu, ContextMenu and Menubar, so every menu does it the same
-// way (Screen Sizes 2). Internal: not exported from the barrel.
+// Aperia: how a menu fits its items, shared by DropdownMenu and Select, so every menu does it the same way (Screen
+// Sizes 2). Internal: not exported from the barrel.
 
 /**
  * A menu grows to fit its items, up to 20rem or the screen's width less 1rem, and its items end in "…" past it. Radix
- * moves a menu that opens beside something (a submenu, a context menu, a menu given a `side`) up and down but never
+ * moves a menu that opens beside something (a submenu, a menu given a `side`) up and down but never
  * sideways, so with no room on either side (a phone) it would open past the screen's edge. It moves back by what it
  * overflows: its width (the 100% of Radix's wrapper, which hugs it) less the room Radix measures on its side. The move
  * is `relative` and `left`, not a transform, which would hold a submenu inside the menu's clipped box.

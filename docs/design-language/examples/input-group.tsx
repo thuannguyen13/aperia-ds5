@@ -138,9 +138,10 @@ export const inputGroupExamples = {
       </InputGroup>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "Focus", "Filled", "Invalid", "Disabled"]}
+      states={["Empty", "Focused", "Invalid", "Disabled"]}
       rows={[
         {
           cells: [
@@ -159,12 +160,6 @@ export const inputGroupExamples = {
                 placeholder="Search"
                 {...forceState("focus")}
               />
-            </InputGroup>,
-            <InputGroup className="w-32">
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-              <InputGroupInput aria-label="Search" defaultValue="Acme" />
             </InputGroup>,
             <InputGroup className="w-32">
               <InputGroupAddon>
@@ -189,7 +184,7 @@ export const inputGroupExamples = {
           ],
         },
       ]}
-      caption="Focus and error draw around the whole group."
+      caption="Focus and an error draw around the whole group, not the control alone."
     />
   ),
 }

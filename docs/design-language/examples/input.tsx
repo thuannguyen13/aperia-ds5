@@ -89,9 +89,10 @@ export const inputExamples = {
       </div>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
-      states={["Default", "Focus", "Filled", "Invalid", "Disabled"]}
+      states={["Empty", "Focused", "Filled", "Invalid", "Disabled"]}
       rows={[
         {
           cells: [
@@ -144,7 +145,7 @@ export const inputExamples = {
           className="w-40"
         />
       }
-      badNote="number: the leading zero is gone, and arrows appear"
+      badNote="number: arrows appear, and the value reads as the number 2134"
     />
   ),
 }

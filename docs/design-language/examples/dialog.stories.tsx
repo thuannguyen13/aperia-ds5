@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, XIcon } from "lucide-react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,8 +11,10 @@ import {
   AlertDialogTitle,
   Badge,
   Button,
+  Card,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -21,12 +23,23 @@ import {
   FieldGroup,
   FieldLabel,
   Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Sheet,
   SheetContent,
   SheetFooter,
   SheetHeader,
   SheetTitle,
   Spinner,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Textarea,
 } from "aperia-ds5"
 
@@ -228,26 +241,6 @@ function ContactFields() {
   )
 }
 
-export const FormInSheet: Story = {
-  render: () => (
-    <>
-      <Page />
-      <Sheet open>
-        <SheetContent onOpenAutoFocus={keepFocus}>
-          <SheetHeader>
-            <SheetTitle>Add Contact</SheetTitle>
-          </SheetHeader>
-          <ContactFields />
-          <SheetFooter className="flex-row justify-end">
-            <Button variant="outline">Cancel</Button>
-            <Button>Save</Button>
-          </SheetFooter>
-        </SheetContent>
-      </Sheet>
-    </>
-  ),
-}
-
 export const RecordSheet: Story = {
   render: () => (
     <>
@@ -271,20 +264,234 @@ export const RecordSheet: Story = {
   ),
 }
 
-export const FormInDialog: Story = {
+// The component's Send Back dialog (dialog.stories.tsx, Unsaved Input and Working) in the two states its stories do not
+// hold still: asking Discard Changes? after a close with something typed, and refused after its action.
+const STAGES = ["Application", "Underwriting", "Risk Review"]
+
+function SendBack({ refused = false }: { refused?: boolean }) {
+  return (
+    <Dialog open>
+      <DialogContent onOpenAutoFocus={keepFocus}>
+        <DialogHeader>
+          <DialogTitle>Send Back</DialogTitle>
+          <DialogDescription>
+            Send Harbor Lane Bistro back to an earlier stage to fix something
+            there.
+          </DialogDescription>
+        </DialogHeader>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor={`stage-${refused}`}>Send Back to</FieldLabel>
+            <Select defaultValue="Underwriting">
+              <SelectTrigger id={`stage-${refused}`} className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {STAGES.map((stage) => (
+                  <SelectItem key={stage} value={stage}>
+                    {stage}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`reason-${refused}`}>Reason</FieldLabel>
+            <Textarea
+              id={`reason-${refused}`}
+              rows={3}
+              defaultValue="The bank letter is missing its signature."
+            />
+          </Field>
+        </FieldGroup>
+        {refused && (
+          <FieldError>
+            Harbor Lane Bistro could not be sent back. Try again.
+          </FieldError>
+        )}
+        <DialogFooter>
+          <Button variant="outline">Cancel</Button>
+          <Button>Send Back</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** A close with something typed: Discard Changes? over the dialog, as the dialog's `dirty` opens it. */
+export const SendBackAsking: Story = {
+  render: () => (
+    <>
+      <Page />
+      <SendBack />
+      <AlertDialog open>
+        <AlertDialogContent onOpenAutoFocus={keepFocus}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Discard Changes?</AlertDialogTitle>
+            <AlertDialogDescription>
+              What you entered in this form is lost.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Continue Editing</AlertDialogCancel>
+            <AlertDialogAction variant="destructive">
+              Discard Changes
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  ),
+}
+
+/** After a refused action: the error above the footer, and everything typed kept. */
+export const SendBackRefused: Story = {
+  render: () => (
+    <>
+      <Page />
+      <SendBack refused />
+    </>
+  ),
+}
+
+const IMPORT_ROWS = [
+  "Northwind Payments",
+  "Harbor Lane Bistro",
+  "Apex Digital Goods",
+  "Cedar Ridge Dental",
+  "Bluewater Outfitters",
+  "Summit Freight",
+  "Maple Street Bakery",
+  "Ironwood Fitness",
+  "Lakeside Pharmacy",
+  "Copperline Auto",
+  "Pinecrest Veterinary",
+  "Redwood Hardware",
+  "Silver Oak Realty",
+  "Granite Peak Coffee",
+]
+
+function ImportRows() {
+  return (
+    <Card>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Row</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {IMPORT_ROWS.map((name) => (
+            <TableRow key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell>
+                <Badge variant="outline">Ready</Badge>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  )
+}
+
+function ReviewImport({ box = false }: { box?: boolean }) {
+  return (
+    <>
+      <Page />
+      <Dialog open>
+        <DialogContent size="lg" onOpenAutoFocus={keepFocus}>
+          <DialogHeader>
+            <DialogTitle>Review Import</DialogTitle>
+            <DialogDescription>14 rows are ready to save.</DialogDescription>
+          </DialogHeader>
+          {box ? (
+            <div className="max-h-28 overflow-y-auto">
+              <ImportRows />
+            </div>
+          ) : (
+            <ImportRows />
+          )}
+          <DialogFooter>
+            <Button variant="outline">Cancel</Button>
+            <Button>Save 14 Rows</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}
+
+/** A long table straight under the header: the dialog scrolls it, and the title and buttons stay in view. */
+export const ScrollByDialog: Story = { render: () => <ReviewImport /> }
+
+/** The same table in a box of its own with a fixed height: a second scrollbar inside the dialog. */
+export const ScrollInBox: Story = { render: () => <ReviewImport box /> }
+
+const USAGE = [
+  ["Tokens Used", "42%"],
+  ["Chats Created", "18 of 50"],
+  ["Files Uploaded", "6 of 20"],
+]
+
+function UsageRows() {
+  return (
+    <Card>
+      <Table>
+        <TableBody>
+          {USAGE.map(([name, used]) => (
+            <TableRow key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell className="text-right tabular-nums">{used}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  )
+}
+
+/** A dialog with its own title and ×, and only a wider width set. */
+export const PartsAsTheyCome: Story = {
   render: () => (
     <>
       <Page />
       <Dialog open>
-        <DialogContent onOpenAutoFocus={keepFocus}>
+        <DialogContent size="lg" onOpenAutoFocus={keepFocus}>
           <DialogHeader>
-            <DialogTitle>Add Contact</DialogTitle>
+            <DialogTitle>Usage</DialogTitle>
           </DialogHeader>
-          <ContactFields />
-          <DialogFooter>
-            <Button variant="outline">Cancel</Button>
-            <Button>Save</Button>
-          </DialogFooter>
+          <UsageRows />
+        </DialogContent>
+      </Dialog>
+    </>
+  ),
+}
+
+/** A dialog with its padding taken off, a title drawn as plain text, and a × with no name. */
+export const PartsDrawnByApp: Story = {
+  render: () => (
+    <>
+      <Page />
+      <Dialog open>
+        <DialogContent
+          showCloseButton={false}
+          // The overrides an app wrote to draw its own header.
+          className="gap-0 p-0"
+          size="lg"
+          onOpenAutoFocus={keepFocus}
+        >
+          <DialogTitle className="sr-only">Usage</DialogTitle>
+          <div className="flex h-14 items-center justify-between border-b px-4">
+            <span className="text-sm font-medium">Usage</span>
+            <button className="flex size-7 items-center justify-center rounded-md text-muted-foreground">
+              <XIcon className="size-4" />
+            </button>
+          </div>
+          <div className="p-4">
+            <UsageRows />
+          </div>
         </DialogContent>
       </Dialog>
     </>

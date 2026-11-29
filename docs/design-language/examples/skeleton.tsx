@@ -1,4 +1,4 @@
-import { Skeleton } from "aperia-ds5"
+import { Card, Skeleton } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 
 const PARTS = [
@@ -10,13 +10,13 @@ const PARTS = [
 export const skeletonExamples = {
   Anatomy: (
     <Anatomy zoom={1} legend={PARTS}>
-      <div className="flex w-72 items-center gap-3">
+      <Card className="w-80 max-w-full flex-row items-center gap-3 p-4">
         <Skeleton data-anatomy="1" className="size-10 rounded-full" />
         <div className="flex flex-1 flex-col gap-2">
           <Skeleton className="h-4 w-4/5" />
           <Skeleton className="h-4 w-3/5" />
         </div>
-      </div>
+      </Card>
     </Anatomy>
   ),
 }

@@ -11,7 +11,7 @@ import {
   SelectSeparator,
 } from "./select"
 import { Button } from "../button/button"
-import { Field, FieldError, FieldLabel } from "../field/field"
+import { Field, FieldDescription, FieldError, FieldLabel } from "../field/field"
 import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 
 const meta: Meta<typeof Select> = {
@@ -40,7 +40,8 @@ const meta: Meta<typeof Select> = {
     disabled: {
       control: false,
       table: { type: { summary: "boolean" } },
-      description: "Stops people from opening the list.",
+      description:
+        "Stops people from opening or changing the select. It still takes the keyboard focus, so give its reason in a `FieldDescription` under it.",
     },
   },
 }
@@ -122,17 +123,28 @@ export const SmallTrigger: Story = {
   ),
 }
 
-/** A select that people cannot open. */
+/** A select people cannot change, with why in the line under it. The keyboard still reaches it, and a screen reader reads the line with it. */
 export const Disabled: Story = {
   render: () => (
-    <Select disabled>
-      <SelectTrigger className="w-48">
-        <SelectValue placeholder="Disabled" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a">Option A</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field data-disabled className="w-72">
+      <FieldLabel htmlFor="contact">Contact</FieldLabel>
+      <Select disabled>
+        <SelectTrigger
+          id="contact"
+          className="w-full"
+          aria-describedby="contact-reason"
+        >
+          <SelectValue placeholder="Pick a contact" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="dana">Dana Reyes</SelectItem>
+          <SelectItem value="omar">Omar Haddad</SelectItem>
+        </SelectContent>
+      </Select>
+      <FieldDescription id="contact-reason">
+        Pick a prospect first.
+      </FieldDescription>
+    </Field>
   ),
 }
 

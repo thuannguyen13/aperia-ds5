@@ -4,6 +4,7 @@ Aperia design system — UI component library built on React 19, Tailwind CSS v4
 
 > **Coding agents:** in an app that uses aperia-ds5, run `npx aperia-ds5 init` once in its root, then read
 > `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/SKILL.md` before building, changing or reviewing any UI.
+> It has you read the design pages live from <https://aperia-ds5.vercel.app/llms.txt>.
 
 ## Tech Stack
 
@@ -23,8 +24,9 @@ Aperia design system — UI component library built on React 19, Tailwind CSS v4
 **Requirements:** Node.js 20+, npm 10+
 
 ```bash
-npm install      # installs deps and builds dist/ via prepare
-npm run dev      # start Storybook at http://localhost:6006
+npm install                      # installs deps, builds dist/ and turns on the pre-push hook, via prepare
+npx playwright install chromium  # once, for the behavior tests and the accessibility scan
+npm run dev                      # start Storybook at http://localhost:6006
 ```
 
 ### Scripts
@@ -34,16 +36,47 @@ npm run dev      # start Storybook at http://localhost:6006
 | `npm run dev` | Storybook dev server |
 | `npm run build:lib` | Compile library → `dist/` (ESM + types) |
 | `npm run build:storybook` | Build Storybook for static deployment |
-| `npm run lint` | ESLint |
+| `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the local rules in `eslint-rules/`) |
+| `npm run test:lint` | Test the local ESLint rules and the shareable app config |
 | `npm run format` | Prettier |
-| `npm run typecheck` | TypeScript check of the library and the docs (no emit) |
-| `npm run check:docs` | Check the design skill's pages against the page standard and its generated page list |
+| `npm run typecheck` | TypeScript check of the library, the docs and the tests (no emit) |
+| `npm run check:docs` | Check the design pages against the page standard, the hosted files `llms.txt` lists, and `SKILL.md`'s links |
 | `npm run test:docs` | Test the docs checks |
-| `npm run skill:pages` | Regenerate the page list at the end of `SKILL.md` |
+| `npm run test:behavior` | Behavior tests of the components, in Chromium against Storybook (`-- <file>` runs one file) |
+| `npm run test:known-bugs` | List the behavior tests of known bugs, which fail until the bug is fixed |
+| `npm run test:a11y` | Accessibility scan: axe on every story, against `tests/a11y/baseline.json` |
+| `npm run hooks` | Turn on the pre-push hook for this checkout (`npm install` does it too) |
 | `npm run cc:publish` | Publish all Code Connect templates to Figma |
 | `npm run cc:audit` | Print a check of every Code Connect template's Figma property names, to run in the Figma file |
 | `npm run generate:icons` | Regenerate the icon Code Connect templates from Figma (needs `FIGMA_ACCESS_TOKEN` in `.env.local`) |
 | `npm run publish:icons` | Publish the icon Code Connect templates to Figma |
+
+### Tests
+
+The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page
+says it does in its `## Behavior` section (`docs/design-language/pages/components/<component>.md`). Each test's
+title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real
+stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the
+sidebar, the docs pages and the generated docs. A known bug that is not fixed yet has a test of the correct behavior
+marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes
+red when the bug is fixed and the marker stays. `npm run test:known-bugs` lists them.
+
+Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers
+there, which it uses as it is (a dev server on 6008 works, but its hot reload can fail a test that is running);
+`STORYBOOK_PORT=<port>` picks another port. The whole behavior suite takes about 40 seconds.
+
+The accessibility scan (`npm run test:a11y`, about 80 seconds) runs axe on every story. `tests/a11y/baseline.json`
+lists, per story, the rules it breaks today, so the scan fails only on a new violation. After a fix,
+`UPDATE_A11Y_BASELINE=1 npm run test:a11y` rewrites the baseline.
+
+### Pre-push hook
+
+Before each push, `.githooks/pre-push` runs `lint`, `typecheck`, `check:docs`, `test:docs`, `test:lint` and
+`test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install`
+turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this
+checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set
+`core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so;
+`git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
 
 ### Adding a new component
 
@@ -54,7 +87,7 @@ npm run dev      # start Storybook at http://localhost:6006
 4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `docs/design-language/site.ts`; paste the order
    from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
 5. Run `node scripts/component-docs.mjs`, which writes its skill file,
-   `plugins/aperia-ds5/skills/design/components/<name>.md`; write its lead above the marker line, then run
+   `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run
    `npm run check:docs`
 6. Run `npm run build:lib`
 7. Optionally add a `<name>.figma.ts` Code Connect template beside it
@@ -170,7 +203,29 @@ under it. Sort sets the order; `headingSort` lets the column headings set it too
 | `aperia-ds5/format` | How dates, times, money and counts are written (`formatDate`, `money`, `ago`, `plural` and more), pure functions |
 | `aperia-ds5/list` | The list helpers (`filterRows`, `sortRows`, `pageRows` and their types), safe on the server |
 | `aperia-ds5/theme-provider` | `ThemeProvider` |
+| `aperia-ds5/eslint` | ESLint flat config for apps (see Lint rules for apps) |
 | `aperia-ds5/base.css` | Styles, tokens, and Tailwind config |
+
+### Lint rules for apps
+
+`aperia-ds5/eslint` is an ESLint flat config (ESLint 9 or later) that catches the drift from the library: importing
+`sonner`, `recharts`, `@tanstack/react-table` or `radix-ui` (and `@radix-ui/*`) directly instead of from `aperia-ds5`, and
+a native `<input type="date">` where `DatePicker` exists. Each message names the import to use. It uses only core
+ESLint rules, so nothing else needs installing.
+
+```js
+// eslint.config.mjs
+import aperia from "aperia-ds5/eslint"
+
+export default [
+  // ...the app's own configs
+  ...aperia,
+]
+```
+
+Put it after the app's configs. If the app sets its own `no-restricted-imports` or `no-restricted-syntax`, repeat the
+app's entries in a later block, because a flat config replaces a rule's options rather than merging them. A type-only
+import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
 
 ---
 
@@ -190,8 +245,8 @@ An app sets only its own **status and chart colors**, in one file imported after
 ```
 
 What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the
-design skill's [Color](plugins/aperia-ds5/skills/design/foundations/color.md) page, "The app decides". The
-model file is [brand.example.css](plugins/aperia-ds5/skills/design/assets/brand.example.css). Don't override shared
+design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". The
+model file is [brand.example.css](docs/design-language/pages/assets/brand.example.css). Don't override shared
 tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
 
 For your own markup, `surface` (card fill, edge, shadow, `rounded-xl`) and `control` (control fill, edge, shadow) give
@@ -234,10 +289,17 @@ The stories under Components/Navigation/App Shell show a list page, a record pag
 
 ## Agent skill
 
-`aperia-ds5:design` is the design language for coding agents: what's shared, what an app owns, the app shell,
-patterns, copy and the screenshot review before a UI change is done. It's the `design` skill of the `aperia-ds5` Claude
-Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`), so it
-updates without a library release.
+`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`,
+holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and
+the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the
+Storybook build also writes
+[`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe),
+`llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version
+with the app's installed aperia-ds5 and says when the app is behind.
+
+The skill is the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace
+(`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). The npm package ships `SKILL.md` and the plugin
+manifest, and no page, for Codex, Cursor and other agents.
 
 **In an app**, run this once in its root and commit what it writes:
 
@@ -245,11 +307,13 @@ updates without a library release.
 npx aperia-ds5 init          # --dry-run to see the changes first
 ```
 
-It only adds what is missing, so running it again changes nothing:
+It adds what is missing and replaces a block it wrote before when the block has changed (the 0.3.0 block too), so
+running it again changes nothing:
 
 - `.claude/settings.json`: the `aperia` marketplace (this repo's `main`, auto-updated) and `aperia-ds5@aperia` enabled.
-- `CLAUDE.md`: use the `aperia-ds5:design` skill on every UI change, or read the npm copy if the plugin isn't loaded.
-- `AGENTS.md`: the same for Codex, Cursor and other agents, pointing at the npm copy.
+- `CLAUDE.md`: a block between `<!-- aperia-ds5:start … -->` and `<!-- aperia-ds5:end -->`: use the
+  `aperia-ds5:design` skill on every UI change, or read the npm copy of `SKILL.md` if the plugin isn't loaded.
+- `AGENTS.md`: the same block for Codex, Cursor and other agents, pointing at the npm copy of `SKILL.md`.
 - It removes the rc.1 link `.claude/skills/aperia-app-design`, which would load the skill twice, and says if no
   stylesheet imports `aperia-ds5/base.css` yet.
 
@@ -263,10 +327,11 @@ claude plugin install aperia-ds5@aperia --scope project
 Agents also find the setup on their own: the package description, the top of this README and the top of the type
 definitions tell them to run `init` and read the skill.
 
-**Updating the skill:** edit `plugins/aperia-ds5/skills/design/` and merge to `main`. The plugin has no
-`version`, so each commit is a new version. Apps with `autoUpdate` pick it up within a session and load it at the next
-launch (or `/reload-plugins`). No npm release is needed. The skill checks the app's installed aperia-ds5 version and
-says so when the app is behind.
+**Updating:** merge to `main`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy. The
+plugin has no `version`, so each commit is a new `SKILL.md`; apps with `autoUpdate` pick it up within a session and
+load it at the next launch (or `/reload-plugins`). No npm release is needed for either. The npm copy of `SKILL.md`
+updates with the app's aperia-ds5, but it only says how to read the live pages. Keep `package.json`'s `version` on
+`main` at the release the pages describe, since `llms.txt` states it.
 
-**Other agents** (Codex, Cursor) read the copy in the npm package through the `AGENTS.md` line `init` writes. It
-updates with the app's aperia-ds5, not with `main`.
+**No web access:** agents need to reach `aperia-ds5.vercel.app`. An agent that cannot says so instead of guessing the
+rules, and still has the installed types.

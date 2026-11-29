@@ -1,5 +1,6 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/foundations/loading.md?raw"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../pages/foundations/loading.md?raw"
 import * as ListSkeleton from "../recipes/list-skeleton.stories"
 import { SkillDoc } from "../skill-doc"
 import { loadingExamples } from "../examples/page-patterns"
@@ -16,7 +17,7 @@ import { Captioned } from "../blocks"
         <Captioned caption="A table page loading: the title, a toolbar with search, two filters, Sort, and one action, then the table's headings and rows at their real heights.">
           <Canvas of={ListSkeleton.Table} sourceState="none" />
         </Captioned>
-        <Captioned caption="A board page loading: the title, six tiles, a toolbar with the Board / Table switch, then one column of card blocks for each stage.">
+        <Captioned caption="A board page loading: the title, six tiles, a toolbar with the Board / Table switch, then a column of card blocks for each of the board's columns.">
           <Canvas of={ListSkeleton.Board} sourceState="none" />
         </Captioned>
       </>

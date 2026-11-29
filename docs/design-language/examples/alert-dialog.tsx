@@ -1,4 +1,5 @@
 import { Button } from "aperia-ds5"
+import { Anatomy, AnatomyPart } from "../anatomy"
 import { LiveOptions } from "../blocks"
 
 // The Alert Dialog page's live parts: each size drawn as the dialog lays it out.
@@ -49,3 +50,47 @@ export const alertDialogExamples = {
     />
   ),
 }
+
+// The Anatomy drawing: a delete confirmation open and alone, in its own framed story (confirmations-and-delete-anatomy
+// .stories.tsx) because the dialog renders outside an inline drawing. The drawing shows the panel alone, so the dim is
+// not a part of it.
+const PARTS = [
+  <AnatomyPart name="Panel">
+    The box in the middle of the screen that holds the other parts.
+  </AnatomyPart>,
+  <AnatomyPart name="Title">
+    The question that names the change, such as Delete Prospect?
+  </AnatomyPart>,
+  <AnatomyPart name="Consequence">
+    One line under the title that says what the change will do.
+  </AnatomyPart>,
+  <AnatomyPart name="Cancel">
+    The button that closes the dialog and changes nothing.
+  </AnatomyPart>,
+  <AnatomyPart name="Action">
+    The button that makes the change. Its label names the change, such as Delete
+    Prospect.
+  </AnatomyPart>,
+]
+
+const DIALOG = "[data-slot=alert-dialog-content]"
+
+export const alertDialogAnatomy = (
+  <Anatomy
+    legend={PARTS}
+    story="design-language-examples-anatomy-confirmations-and-delete--confirmation"
+    title="A delete confirmation, open"
+    panel
+    raised
+    width={640}
+    // The dialog's height and the 24px a dialog keeps above and below it.
+    height={216}
+    targets={{
+      1: { selector: DIALOG, side: "left" },
+      2: { selector: "[data-slot=alert-dialog-title]", side: "right" },
+      3: { selector: "[data-slot=alert-dialog-description]", side: "right" },
+      4: { selector: "[data-slot=alert-dialog-cancel]", side: "bottom" },
+      5: { selector: "[data-slot=alert-dialog-action]", side: "bottom" },
+    }}
+  />
+)

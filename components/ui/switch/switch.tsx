@@ -4,6 +4,7 @@ import * as React from "react"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { useFieldControl } from "../field/field-control"
 
 function Switch({
   className,
@@ -14,6 +15,8 @@ function Switch({
   /** The switch's size. */
   size?: "sm" | "default"
 }) {
+  // Aperia: in a Field, its help text and error describe the switch, and a disabled one dims the field's label.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
@@ -23,6 +26,7 @@ function Switch({
         className
       )}
       {...props}
+      aria-describedby={describedBy}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { cn } from "aperia-ds5/utils"
+import { Badge } from "aperia-ds5"
 import {
   COMPONENTS,
   skillTitle,
@@ -15,7 +16,14 @@ import { THUMBS } from "./component-thumbs"
 // group it sits in, each with the page's name and the first sentence of its lead. The cards come from the site map
 // and the pages' own leads, so the index never holds a copy of their text.
 
-type Card = { title: string; lead?: string; id: string; thumb?: ReactNode }
+type Card = {
+  title: string
+  lead?: string
+  id: string
+  thumb?: ReactNode
+  /** A component with no guidance yet (`soon` in site.ts): its card carries a "Docs coming soon" tag. */
+  soon?: boolean
+}
 
 /** The first sentence of a lead, so a card reads in one glance. */
 const firstSentence = (text = "") =>
@@ -50,8 +58,9 @@ function CardGrid({ cards }: { cards: Card[] }) {
             </span>
           )}
           <span className="flex flex-col gap-1.5 p-4">
-            <span className="text-base font-semibold tracking-[-0.011em] text-foreground">
+            <span className="flex items-center gap-2 text-base font-semibold tracking-[-0.011em] text-foreground">
               {card.title}
+              {card.soon && <Badge variant="outline">Docs coming soon</Badge>}
             </span>
             <span className="text-sm leading-6 tracking-[-0.006em] text-muted-foreground">
               {card.lead}
@@ -131,6 +140,7 @@ export function ComponentIndex() {
             lead: page.lead,
             id: storyId(componentTitle(group.title, page.name)),
             thumb: THUMBS[page.dir],
+            soon: page.soon,
           }))}
         />
       ))}

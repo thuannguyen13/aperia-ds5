@@ -102,7 +102,8 @@ export const tabsExamples = {
       </Tabs>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
       states={["Default", "Hover", "Focus", "Selected", "Disabled"]}
       rows={(["default", "line"] as const).map((variant) => ({
@@ -134,7 +135,7 @@ export const tabsExamples = {
           </Tabs>
         </div>
       }
-      goodNote="the status is always in view"
+      goodNote="the status is in view on every tab"
       bad={
         <div className="flex w-64 flex-col gap-3">
           <span className="font-medium">Northwind Payments</span>
@@ -168,6 +169,33 @@ export const tabsExamples = {
           </TabsList>
         </Tabs>
       }
+    />
+  ),
+  "Keep the set of tabs within one row": (
+    <DoDont
+      good={
+        <Tabs defaultValue="notes">
+          <TabsList>
+            <TabsTrigger value="notes">Notes</TabsTrigger>
+            <TabsTrigger value="calls">Calls</TabsTrigger>
+            <TabsTrigger value="emails">Emails</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      }
+      goodNote="three short tabs fit the row"
+      bad={
+        <div className="w-60 overflow-hidden">
+          <Tabs defaultValue="touchpoints">
+            <TabsList>
+              <TabsTrigger value="touchpoints">Touchpoints</TabsTrigger>
+              <TabsTrigger value="lines">Line Items</TabsTrigger>
+              <TabsTrigger value="assets">Asset Requests</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      }
+      badNote="the row runs past its container"
     />
   ),
 }

@@ -10,11 +10,11 @@ import {
   ItemTitle,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { DoDont, LiveOptions } from "../blocks"
+import { LiveOptions } from "../blocks"
 import { IconButton } from "./shared"
 
 const PARTS = [
-  <AnatomyPart name="Container">The row that holds one thing.</AnatomyPart>,
+  <AnatomyPart name="Item">The row that holds one thing.</AnatomyPart>,
   <AnatomyPart name="Media" optional>
     An icon, a picture, or an avatar at the start.
   </AnatomyPart>,
@@ -47,11 +47,6 @@ const statement = svg(
   `<rect width="64" height="64" fill="#e8eef8"/><rect x="14" y="8" width="36" height="48" rx="3" fill="#fff"/><rect x="19" y="15" width="18" height="4" rx="2" fill="#0058cc"/><rect x="19" y="25" width="26" height="3" rx="1.5" fill="#c9d3e3"/><rect x="19" y="32" width="26" height="3" rx="1.5" fill="#c9d3e3"/><rect x="19" y="39" width="20" height="3" rx="1.5" fill="#c9d3e3"/>`
 )
 
-// A person's photo: a head and shoulders on a plain ground.
-const portrait = svg(
-  `<rect width="64" height="64" fill="#cfd8e6"/><circle cx="32" cy="26" r="11" fill="#8a6a55"/><path d="M10 64c2-16 12-22 22-22s20 6 22 22z" fill="#2f4a7a"/>`
-)
-
 const sized = (size: "default" | "sm" | "xs") => (
   <Item variant="outline" size={size} className="w-64">
     <ItemMedia variant="image">
@@ -60,20 +55,6 @@ const sized = (size: "default" | "sm" | "xs") => (
     <ItemContent>
       <ItemTitle>Statement Ready</ItemTitle>
       <ItemDescription>Account 4021</ItemDescription>
-    </ItemContent>
-  </Item>
-)
-
-const person = (
-  <Item variant="outline" className="w-72">
-    <ItemMedia>
-      <Avatar label="Dana Whitfield">
-        <AvatarFallback>DW</AvatarFallback>
-      </Avatar>
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Dana Whitfield</ItemTitle>
-      <ItemDescription>Sales Rep</ItemDescription>
     </ItemContent>
   </Item>
 )
@@ -141,49 +122,5 @@ export const itemExamples = {
         </ItemActions>
       </Item>
     </Anatomy>
-  ),
-  "Show a person as an avatar, not an image": (
-    <DoDont
-      good={person}
-      goodNote="An avatar in the media keeps the person’s circle and initials."
-      bad={
-        <Item variant="outline" className="w-72">
-          <ItemMedia variant="image">
-            <img src={portrait} alt="" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Dana Whitfield</ItemTitle>
-            <ItemDescription>Sales Rep</ItemDescription>
-          </ItemContent>
-        </Item>
-      }
-      badNote="A person’s photo cut to a square thumbnail."
-    />
-  ),
-  "Keep a title and a description to one line": (
-    <DoDont
-      good={
-        <Item variant="outline" className="w-72">
-          <ItemContent>
-            <ItemTitle>Statement Ready</ItemTitle>
-            <ItemDescription>
-              The May statement for account 4021 is available to review.
-            </ItemDescription>
-          </ItemContent>
-        </Item>
-      }
-      goodNote="The description ends in “…”."
-      bad={
-        <Item variant="outline" className="w-72">
-          <ItemContent>
-            <ItemTitle>Statement Ready</ItemTitle>
-            <ItemDescription className="line-clamp-none whitespace-normal">
-              The May statement for account 4021 is available to review.
-            </ItemDescription>
-          </ItemContent>
-        </Item>
-      }
-      badNote="The description grows, so rows differ in height."
-    />
   ),
 }

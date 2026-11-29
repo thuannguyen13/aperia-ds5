@@ -14,6 +14,9 @@ const config: StorybookConfig = {
     "../docs/**/*.stories.@(ts|tsx)",
     "../components/**/*.mdx",
     "../components/**/*.stories.@(ts|tsx)",
+    // Test-only stories (tests/behavior/stories): states no component story shows, for the behavior tests. Their
+    // `!dev` and `!autodocs` tags keep them out of the sidebar and the docs.
+    "../tests/**/*.stories.@(ts|tsx)",
   ],
   addons: ["@storybook/addon-docs"],
   framework: {

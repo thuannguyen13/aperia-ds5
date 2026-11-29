@@ -53,7 +53,7 @@ function ListPage() {
     <div>
       <WithoutDim />
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Review Import</DialogTitle>
             <DialogDescription>

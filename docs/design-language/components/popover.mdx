@@ -1,5 +1,7 @@
-import { Meta } from "@storybook/addon-docs/blocks"
+import { Meta, Story } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/popover/popover.stories"
+import * as Panels from "../examples/popover-panels.stories"
+import { StateCards } from "../states"
 import { ComponentHome } from "../component-page"
 import { popoverExamples } from "../examples/popover"
 
@@ -7,4 +9,26 @@ import { popoverExamples } from "../examples/popover"
 
 <Meta of={Stories} />
 
-<ComponentHome guide="components/popover.md" after={popoverExamples} />
+export const Panel = ({ of, height = "280px" }) => (
+  <Story of={of} inline={false} height={height} />
+)
+
+<ComponentHome
+  guide="components/popover.md"
+  after={{
+    ...popoverExamples,
+    "States and feedback": (
+      <StateCards
+        flush
+        className="md:grid-cols-1"
+        items={[
+          { label: "Open", node: <Panel of={Panels.Open} /> },
+          {
+            label: "No room below the button, so the popover opens above it",
+            node: <Panel of={Panels.NoRoomBelow} />,
+          },
+        ]}
+      />
+    ),
+  }}
+/>

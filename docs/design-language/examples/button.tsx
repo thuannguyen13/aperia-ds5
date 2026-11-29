@@ -1,5 +1,5 @@
-import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
-import { Badge, Button, Input } from "aperia-ds5"
+import { PencilIcon, PlusIcon } from "lucide-react"
+import { Button, Input } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { StateTable, forceState } from "../states"
@@ -92,7 +92,8 @@ export const buttonExamples = {
       </Button>
     </Anatomy>
   ),
-  States: (
+  // The live states sit under Behavior's states table.
+  "States and feedback": (
     <StateTable
       states={["Default", "Hover", "Focus", "Pressed", "Disabled"]}
       rows={TYPES.map(([variant, label, text]) => ({
@@ -124,12 +125,14 @@ export const buttonExamples = {
           <Button>Save</Button>
         </>
       }
+      goodNote="Save is the Primary, Cancel is Outline"
       bad={
         <>
           <Button>Save and Add Another</Button>
           <Button>Save</Button>
         </>
       }
+      badNote="two Primary buttons side by side"
     />
   ),
   "Choose the variant by its job, not its look": (
@@ -150,22 +153,6 @@ export const buttonExamples = {
       badNote="Ghost for Cancel beside the main action"
     />
   ),
-  "Say why a button is disabled": (
-    <DoDont
-      good={
-        <IconButton
-          label="Delete Task"
-          disabled
-          reason="This item is in use and cannot be deleted."
-        >
-          <Trash2Icon />
-        </IconButton>
-      }
-      goodNote="hover it: the tooltip says why"
-      bad={<Button disabled>Save</Button>}
-      badNote="no reason given"
-    />
-  ),
   "Give every icon button a tooltip": (
     <DoDont
       good={
@@ -182,22 +169,6 @@ export const buttonExamples = {
       badNote="no tooltip"
     />
   ),
-  "Show a state as a badge, not a button": (
-    <DoDont
-      good={
-        <>
-          <Badge variant="secondary">Active</Badge>
-          <Badge variant="destructive">Overdue</Badge>
-        </>
-      }
-      bad={
-        <>
-          <Button size="xs">Active</Button>
-          <Button size="xs">Overdue</Button>
-        </>
-      }
-    />
-  ),
   "End a row of buttons with its primary action": (
     <DoDont
       good={
@@ -212,6 +183,18 @@ export const buttonExamples = {
           <Button variant="outline">Cancel</Button>
         </>
       }
+    />
+  ),
+  "Take a button's look from its variant and size": (
+    <DoDont
+      good={<Button variant="destructive">Delete Stage</Button>}
+      goodNote="the destructive variant"
+      bad={
+        <Button variant="ghost" className="text-destructive">
+          Delete Stage
+        </Button>
+      }
+      badNote="another variant colored red with a class"
     />
   ),
   "Keep one height in a row": (

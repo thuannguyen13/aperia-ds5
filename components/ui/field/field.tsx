@@ -1,13 +1,28 @@
 "use client"
 
-import { useMemo } from "react"
+import { useId, useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 import { Label } from "../label/label"
 import { Separator } from "../separator/separator"
+import {
+  FieldProvider,
+  FieldSetProvider,
+  joinIds,
+  useFieldLine,
+  useFieldState,
+} from "./field-control"
 
-function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
+function FieldSet({
+  className,
+  "aria-describedby": describedBy,
+  children,
+  ...props
+}: React.ComponentProps<"fieldset">) {
+  // Aperia: the field set's own FieldDescription and FieldError describe the group, so a screen reader reads them with
+  // its legend, as a Field's are read with its control.
+  const state = useFieldState()
   return (
     <fieldset
       data-slot="field-set"
@@ -15,8 +30,11 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
         "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
         className
       )}
+      aria-describedby={joinIds(describedBy, state.describedBy)}
       {...props}
-    />
+    >
+      <FieldSetProvider state={state}>{children}</FieldSetProvider>
+    </fieldset>
   )
 }
 
@@ -60,16 +78,26 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 // Aperia: on a touch screen, a row with a checkbox, radio or switch is 44px tall and its label fills the row's height,
 // so the whole row is a target the size of a finger. A choice card (a FieldLabel around the field) is the target itself
 // and takes its height in FieldLabel. The mouse keeps the row as it is.
+// Aperia: a checkbox, radio or switch lines up with the first line of its label, so beside a label that wraps it stays
+// by the label's start, not halfway down it. With the mouse the row starts at the top (a checkbox or radio 1px down, to
+// sit on the line's middle). On a touch screen a label beside the choice starts half the row's spare height down
+// (`1lh` is its line), and the choice the same, so a one-line row stays centered in its 44px.
 const fieldVariants = cva(
   "group/field flex w-full gap-2 has-aria-invalid:not-data-[invalid=false]:text-destructive data-[invalid=true]:text-destructive",
   {
     variants: {
       orientation: {
         vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
-        horizontal:
+        horizontal: [
           "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)]:min-h-11 pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch])>:is([data-slot=field-label],[data-slot=label])]:self-stretch has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
-        responsive:
+          "has-[>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]]:items-start *:data-[slot=checkbox]:mt-px *:data-[slot=radio-group-item]:mt-px",
+          "pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:items-start pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:pt-[calc((--spacing(11)-1lh)/2)]",
+          "pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>:is([data-slot=checkbox],[data-slot=radio-group-item])]:mt-3.5 pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=default]]:mt-[calc((--spacing(11)-18.4px)/2)] pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=sm]]:mt-[calc((--spacing(11)-14px)/2)]",
+        ].join(" "),
+        responsive: [
           "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "@md/field-group:has-[>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]]:items-start @md/field-group:*:data-[slot=checkbox]:mt-px @md/field-group:*:data-[slot=radio-group-item]:mt-px",
+        ].join(" "),
       },
     },
     defaultVariants: {
@@ -81,16 +109,23 @@ const fieldVariants = cva(
 function Field({
   className,
   orientation = "vertical",
+  children,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+  // Aperia: the field's FieldDescription and FieldError describe its control (its `aria-describedby`), and the field
+  // is marked disabled, which dims its label, while its control is. An app's own `data-disabled` still decides.
+  const state = useFieldState()
   return (
     <div
       role="group"
       data-slot="field"
       data-orientation={orientation}
+      data-disabled={state.disabled || undefined}
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
-    />
+    >
+      <FieldProvider state={state}>{children}</FieldProvider>
+    </div>
   )
 }
 
@@ -142,10 +177,19 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+function FieldDescription({
+  className,
+  id,
+  ...props
+}: React.ComponentProps<"p">) {
+  // Aperia: the line describes its field's control (or its field set), by its own `id` or one of the library's.
+  const ownId = useId()
+  const lineId = id ?? ownId
+  useFieldLine(lineId, "description")
   return (
     // Aperia: wrap-anywhere, so a long value with no spaces (a URL, an email, an ID) wraps inside its container instead of running past it.
     <p
+      id={lineId}
       data-slot="field-description"
       className={cn(
         "text-left text-sm leading-normal font-normal wrap-anywhere text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
@@ -192,11 +236,14 @@ function FieldError({
   className,
   children,
   errors,
+  id,
   ...props
 }: React.ComponentProps<"div"> & {
   /** Error objects from a form library. The field shows each distinct message. Children replace them. */
   errors?: Array<{ message?: string } | undefined>
 }) {
+  const ownId = useId()
+  const lineId = id ?? ownId
   const content = useMemo(() => {
     if (children) {
       return children
@@ -223,6 +270,8 @@ function FieldError({
       </ul>
     )
   }, [children, errors])
+  // Aperia: while it shows, the error describes its field's control (or its field set), after the help text.
+  useFieldLine(lineId, "error", Boolean(content))
 
   if (!content) {
     return null
@@ -231,6 +280,7 @@ function FieldError({
   return (
     // Aperia: wrap-anywhere, so a long value in an error wraps inside the field.
     <div
+      id={lineId}
       role="alert"
       data-slot="field-error"
       className={cn(

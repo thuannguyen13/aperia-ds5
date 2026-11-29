@@ -23,6 +23,16 @@ instead of one of ours.
 | `SidebarToggle` | shadcn's `SidebarTrigger`, which now carries its label |
 | `AppSidebarSearch`, `AppSidebarNotifications`, `AppTopBarSearch` | Renamed `SidebarSearch`, `SidebarNotifications`, `TopBarSearch` |
 | `AppUser.role` | `AppAccount`'s `detail` |
+| `RelativeTime` | `ago()` from `aperia-ds5/format`, in the app's own markup |
+| `AspectRatio` | Tailwind's `aspect-*` class on the picture or its box, such as `aspect-video` |
+| `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `useCarousel`, `CarouselApi` | A row in a `ScrollArea` that scrolls sideways (`ScrollBar orientation="horizontal"`) |
+| `ContextMenu` and its parts | A `DropdownMenu` on the row's or the record's More Actions button |
+| `DirectionProvider`, `useDirection` | Nothing: every Aperia app runs left to right |
+| `Drawer` and its parts | `Sheet` (`side="bottom"` for a panel from the bottom edge) |
+| `Menubar` and its parts | A `DropdownMenu` for each menu, on a `Button` |
+| `NavigationMenu`, its parts, `navigationMenuTriggerStyle` | The app's `Sidebar`, or its own links in `TopBarContent` for a top bar alone |
+| `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup` | `Select` in a `Field` |
+| `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | Several `AppPane`s side by side in `AppMain` (a split view) |
 
 None of these were imported from `aperia-ds5` by Sales Portal or Titan, which each use their own local copies, so
 neither app breaks today. An app on `aperia-ds5` that used one changes as shown below.
@@ -225,6 +235,14 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   In Figma, `Sidebar / AppSidebar` is named `Sidebar` again (its published name), and the footer is an `Account`
   instance. Its `Detail` slot (with `Show Detail`) maps to `detail`, and its Hover, Active and Focused states match
   the code. `Sidebar / Header Button` is 32px and is the Sidebar's `SidebarTrigger`.
+- **Removed `RelativeTime`.** Show how long ago with `ago()` from `aperia-ds5/format`, which `RelativeTime` used, in the
+  app's own markup.
+- **Removed nine components no Aperia app uses:** `AspectRatio`, `Carousel`, `ContextMenu`, `DirectionProvider`,
+  `Drawer`, `Menubar`, `NavigationMenu`, `NativeSelect` and the `Resizable` panels, each with its parts and hooks. The
+  table above names what replaces each. Sales Portal, Titan and Ask Nanci render none of them, from `aperia-ds5` or
+  from a local copy. Their pages and stories are gone, and the packages only they used are no longer dependencies:
+  `vaul`, `embla-carousel-react` and `react-resizable-panels`. An app that still imports one, or `RelativeTime`, gets
+  a lint error from `aperia-ds5/eslint` that names what to use instead.
 
 ### Breaking: deprecated APIs removed
 
@@ -308,7 +326,8 @@ below. No app uses the removed DataTable parts.
   shows and still matches.
 - **Changed: `Combobox` works inside a Sheet and a Dialog.** Its list takes clicks and wheel scroll there, and Escape
   closes the list before the sheet or dialog. Escape on a closed list inside a sheet or dialog no longer clears the
-  picked value, so Continue Editing returns to a form that still has its pick. On a page, Escape still clears it.
+  picked value, so Continue Editing returns to a form that still has its pick. On a page it no longer clears it either
+  (Fixed, below).
 - **Changed: a single-pick `Combobox` selects its text when it takes focus**, so typing replaces the pick.
 - **Changed: `Combobox` rows are as tall as `Select`'s rows** (4px taller than before), and the list shows about 12 rows
   before it scrolls, where it showed about 8. The chip input's placeholder is muted, and after a chip the input takes
@@ -389,6 +408,20 @@ below. No app uses the removed DataTable parts.
   no column order, so a list shows it only when it asks for it. A table that relied on the default passes
   `columnsMenu`.
 
+- **Dialog** `size` on `DialogContent`, three widths from `sm` up, each for one kind of content: `"default"` (384px, as
+  before) for a short step with a few fields, `"lg"` (672px) for a longer read or a two-column layout, and `"xl"`
+  (1152px) for a table to review. On a phone every size keeps its margin on every side, and on a screen narrower than
+  `lg` or `xl` the dialog stops 16px from each edge. An app's own `sm:max-w-*` on `DialogContent` still wins. No
+  existing dialog changes. The Sizes story shows each one.
+
+- **Dialog** `dirty` and `pending` on `Dialog`, the check before closing that `FormSheet` has. With `dirty`, Escape, a
+  click outside, the × and a `DialogClose` such as Cancel ask Discard Changes? first, and Continue Editing returns focus
+  to where it was. With `pending`, the dialog ignores every close, hides its ×, and disables its footer's buttons, so an
+  app no longer passes `showCloseButton={false}` or wraps `onOpenChange` while its action runs. The action's spinner
+  stays the app's. A dialog that sets neither behaves as before; in one that sets `pending`, `DialogFooter` is a
+  `fieldset`. New stories: Unsaved Input and Working. Without Close Button now shows a prompt closed by Not Now, and
+  says that Escape and a click outside still close it.
+
 - **Changed: `SheetForm`'s Cancel is an `outline` button,** like every Cancel, where it was `ghost`.
 - **Changed: `ListToolbar`'s Advanced Filter shows column names without type icons,** in the builder and on the phone.
   "Remove All" is now "Clear All", a plain ghost button with no icon, as on the phone's sheet. A test that looks for
@@ -401,9 +434,9 @@ the app. The components now handle them, so plain usage works.
 
 **Migration for apps on 0.3.x:**
 
-- **Dialog, Alert Dialog, Sheet, Drawer:** remove any `max-h-*` or `overflow-y-auto` wrapper around the content between
-  header and footer, and any full-screen phone classes on a dialog. A sheet or drawer that wraps its middle in its own
-  padded, scrolling `div` now gets double padding, so remove that wrapper.
+- **Dialog, Alert Dialog, Sheet:** remove any `max-h-*` or `overflow-y-auto` wrapper around the content between
+  header and footer, and any full-screen phone classes on a dialog. A sheet that wraps its middle in its own padded,
+  scrolling `div` now gets double padding, so remove that wrapper.
 - **`ItemDescription` is one line,** not shadcn's two. Pass `line-clamp-3`, or use a Show More recipe, for a message.
 - **A `Card` with a fixed `h-*` and taller content now grows.** Add `min-h-0` to keep the fixed height.
 - **Sheet:** delete `sm:max-w-xl` and `data-[side=right]:sm:max-w-xl` (576px is the default now) and
@@ -422,8 +455,8 @@ What changed:
   as a region named by the title. A plain Dialog opens with focus there; an Alert Dialog still opens on Cancel.
   `CommandDialog` is unchanged.
 - **The full-screen review dialog on phones is removed.** A phone shows the default dialog, top-aligned.
-- **Sheet and Drawer have a built-in scrolling body** between `SheetHeader` and `SheetFooter` (`DrawerHeader` and
-  `DrawerFooter`), with the padding. `SheetForm` keeps its own body.
+- **Sheet has a built-in scrolling body** between `SheetHeader` and `SheetFooter`, with the padding. `SheetForm` keeps
+  its own body.
 - **A sheet opens without scrolling a wide table sideways,** and a `Card` keeps its full height in a sheet instead of
   shrinking to it, so the sheet's body scrolls, not the card.
 - **Long text follows one rule** (Screen Sizes 2). `DialogTitle`, `CardTitle` and `SheetTitle` are one line ending in
@@ -435,18 +468,15 @@ What changed:
   long name cannot push the other columns out of the table. A `Badge`, button or other element in the cell stays whole,
   and a `colSpan` cell is left as it is. A `DataTable` column with no `cell` shows its value as plain text, so it is
   cut too.
-- **Menus fit their items.** `DropdownMenu`, `ContextMenu`, `Menubar` and the `Select` list grow to fit their items,
-  from 8rem (the trigger's width, for a menu under its trigger) up to 20rem or the screen, and an item's or label's
-  text ends in "…" past that. A submenu with no room beside its item opens over its menu, on screen, and a `Select` list
-  never runs past the screen. The shared logic is `lib/menu-fit.tsx`. A `min-w-*` an app passes wins again.
+- **Menus fit their items.** `DropdownMenu` and the `Select` list grow to fit their items, from 8rem (the trigger's
+  width, for a menu under its trigger) up to 20rem or the screen, and an item's or label's text ends in "…" past that.
+  A submenu with no room beside its item opens over its menu, on screen, and a `Select` list never runs past the
+  screen. The shared logic is `lib/menu-fit.tsx`. A `min-w-*` an app passes wins again.
 - **A page's title is one line and ends in "…"** (`PageHeader`), as every other title does.
 - **Sheets float, whichever side they open from.** From `sm` up, a sheet keeps a 16px margin from the screen's edges,
   with rounded corners, and below `sm` it fills the screen. The phone sidebar stays flush. The default width is 576px.
 - **A sheet's first focus goes to the first control in view,** with the caret at the end of a field, or to its scrolling
-  middle when that comes first. A `Drawer` does the same (`focusFirstControl`, shared in
-  `components/ui/dialog/content-parts.tsx`).
-- **`Drawer` moves focus into itself when it opens,** and gives it back to the trigger when it closes. It is on by
-  default. Pass `autoFocus={false}` to keep focus where it was. The docs send a panel of content to `Sheet`.
+  middle when that comes first.
 - **Toast:** the × sits last in the row, after the actions, and Tab reaches it first, because Sonner fixes that order. An
   app's `toastOptions` now merge with the library's, where they replaced them.
 
@@ -492,14 +522,23 @@ What changed:
   description, so Radix does not warn.
 - **`HoverCard` defaults to `align="start"`, a 100ms close delay and 288px wide,** capped at the screen.
 - **`Select`'s list opens under its trigger** (`popper`). Pass `position="item-aligned"` for the old look.
+- **A disabled `Select`, and an option that cannot be picked, stay in reach of the keyboard,** with no prop to add. A
+  disabled select stays in the Tab order, marked `aria-disabled`, so a screen reader reads it with the reason its
+  `aria-describedby` points at. It still does not open or change, and its value stays out of the form. In the open
+  list, the arrow keys and typing reach a disabled `SelectItem`, marked `aria-disabled`. Enter, Space or a click on it
+  picks nothing and the list stays open. A `ReasonTooltip` in it opens while the keyboard is on it, and a screen reader
+  reads the reason as the option's description. Escape closes the reason first, then the list, as in a
+  `BlockedMenuItem`. Typing on a closed select still skips the option. The trigger's disabled look now keys on
+  `data-disabled`, so a `disabled:` class an app put on `SelectTrigger` becomes `data-disabled:`.
 - **`Accordion` with `type="single"` closes the open item on a second press,** and its trigger is 44px tall on a
   touch screen.
 - **`Checkbox` `indeterminate` shows a dash** in a filled box.
 - **`RadioGroup` takes `orientation="horizontal"`** for a row that wraps on a narrow screen.
 - **`Textarea` stops growing at `max-h-60`.**
 - **A table column that holds only a checkbox or a button hugs it,** with no `w-px`.
-- **`Carousel`'s Previous and Next sit inside its box,** so a `Card` cannot clip them.
-- **`Menubar` uses the ring edge** as the other menus do.
+- **`Progress` passes `value` and `max` to its root,** so a screen reader hears the amount (`aria-valuenow`), and a value
+  outside 0 to `max` is drawn as 0 or full instead of sliding the bar out of place. A count past its limit needs no
+  clamping in the app.
 - **`ScrollArea` shrinks in a flex column.** `Tooltip` needs no provider.
 - **Sidebar `outline` entries are readable in Light.**
 - **`Breadcrumb` stays on one line,** and a long crumb ends in "…".
@@ -514,6 +553,23 @@ What changed:
   when it sits right in the `Card`, not inside `CardContent`: move one in `CardContent` up a level and drop its
   negative margins.
 - **`AppAccount` sizes its avatar with `size`.**
+- **`Combobox` keeps its pick when Escape is pressed with the list closed,** on a page too, where Base UI emptied the
+  field or removed every chip. In a sheet or dialog that Escape still closes the panel. Only the clear button, and
+  Backspace on chips, remove a pick.
+- **`DatePicker` keeps the picked day when it is picked again,** and closes the calendar as any pick does, where it
+  emptied the field. Clear is the one way to empty a field of one day. A span, and a `Calendar` alone, are unchanged.
+- **`DataTable`'s search finds a row by the text its cells show** as well as the values they store, and ignores the
+  spaces around what was typed, so "$482" and "482,150" find a Volume shown as "$482,150". It reads text as every list
+  search does (`matches`: capitals, accents and punctuation aside), on one column (`search.column`) too, which was
+  thrown by capitals. A number is also found as `money` writes it, and a YYYY-MM-DD day or a `Date` as `formatDate`
+  writes it. A column whose cell shows other text, such as a label for a stored code, takes
+  `meta: { searchText: (record) => text }`. A table on `useTable` that filters its own rows passes
+  `globalFilterFn: dataTableSearch<Row>()`, new in `aperia-ds5/data-table`. A search the app owns gets the text as
+  typed, as before.
+- **`ToggleGroup` takes `required`,** which keeps one option on in a group of one choice: pressing the option that is on
+  changes nothing and sends no change. Before, nothing could keep it on, and a group on `defaultValue` could not be
+  guarded at all. `ListToolbar`'s operators and `SortControl`'s direction use it in place of their own guards, with no
+  change in behavior. An app's `next && setValue(next)` guard can go.
 
 Also delete: hover overrides on badges, the description color on a colored Alert, `flex-row` on `EmptyContent`, the
 negative margins on an `ItemGroup` in a `Card`, and `p-0` on a `Popover` that holds a list.
@@ -526,16 +582,16 @@ The design docs and the agent skill were rebuilt.
   of the page template), then Choosing a variant and Choosing a size. The Buttons and Actions page is folded into it, so
   its rules are now Button's, and a link to the old page opens Button.
 - **Docs corrections:** an empty list's state sits in its Card and hugs its content, `FormSection`'s line matches its
-  fields, a collapsible card's chevron sits at the right edge, and a timeline's icon sits on its title's line. Dialog
+  fields, and a collapsible card's chevron sits at the right edge. Dialog
   stays centered at every size, and its Composition puts long content between the header and the footer.
 - **Confirmations 2:** red marks only a loss that cannot be undone right away, so clearing filters or removing a tag is
   plain. Copy has a matching note.
 - **Apply Template is destructive unless it offers Undo** (Confirmations and Delete).
 - **Every component page shows its options, Choosing rules and Do and Don't.** The Options section, which Button
-  piloted, is on all 72 pages, each with a live example, and a pattern page was checked against the same bar.
+  piloted, is on all 63 pages, each with a live example, and a pattern page was checked against the same bar.
 - **Banner Alerts is folded into Alert,** and a link to the old page opens Alert. Pattern components keep their
   pattern page.
-- **Cards and Tiles rule 3 is retired:** page tabs on a record page are the app's choice.
+- **Page tabs on a record page are the app's choice.**
 - **A red state uses `<Badge variant="destructive">`** (Status and Badge). Only states that are not red use an app's
   own status colors.
 - **Cancel is `outline` in every footer,** sheets included.
@@ -544,6 +600,13 @@ The design docs and the agent skill were rebuilt.
   Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
 - **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a
   menu or popover holds none. The View All sheet of a record's Activity keeps the card.
+- **Five pattern pages removed as too feature-specific:** Details, History, People and Pictures, Cards and Tiles, and
+  Selecting Rows. Their general rules are now on Card (lined-up values, Add in the header, and the tile rules), Item (a
+  list of things that happened), Avatar (shapes, no frame, one picture everywhere, and a group of avatars), Table (the
+  checkbox column), and Data Table (the count, the actions, and clearing a selection). `RelativeTime` has no page or
+  guidance.
+- **Anatomy shows the real component.** A page with a component draws the component itself in its Anatomy and
+  examples. A wireframe is only for a page with no component: Page Layout, App Shell, and Screen Sizes.
 
 - **One file per component.** Each component's file in the skill, `components/<dir>.md`, holds its lead and any
   guidance, then its usage, examples with code, and props, generated from its stories and prop types. Storybook renders

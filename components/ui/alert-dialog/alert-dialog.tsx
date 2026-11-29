@@ -12,7 +12,7 @@ import {
   returnFocus,
 } from "@/components/ui/return-focus/return-focus"
 // Aperia: the header and footer stay in view and what sits between them scrolls.
-import { contentParts } from "@/components/ui/dialog/content-parts"
+import { contentParts, PanelBody } from "@/components/ui/dialog/content-parts"
 
 // Aperia: while an action's Promise runs, and the line shown when it rejects, shared by the dialog's parts.
 type Working = {
@@ -152,6 +152,12 @@ function AlertDialogOverlay({
   )
 }
 
+// Aperia: each size's width, 320px on a phone, and from `sm` up 384px (default) or 320px (sm).
+const SIZES = {
+  default: "max-w-xs sm:max-w-sm",
+  sm: "max-w-xs",
+}
+
 function AlertDialogContent({
   className,
   size = "default",
@@ -167,6 +173,8 @@ function AlertDialogContent({
   const opener = React.useRef<HTMLElement | null>(null)
   // Aperia: never taller than the screen, with 24px above and below, and takes no class from the app for it. The header
   // and footer stay in view, and what sits between them scrolls (content-parts.tsx).
+  // Aperia: the size's width comes before the app's className, without the `data-size` selector, so an app's own
+  // `sm:max-w-*` replaces it through cn(), as a Dialog's does. The selector outranked any class the app passed.
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -174,7 +182,8 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          SIZES[size],
           className
         )}
         onOpenAutoFocus={(event) => {
@@ -198,15 +207,18 @@ function AlertDialogContent({
   )
 }
 
+// Aperia: a header taller than the room the footer leaves, such as a long consequence on a short screen, scrolls between
+// the dialog's top and its footer, which stays in view. While it scrolls, Tab reaches it, so the arrow keys scroll it
+// (PanelBody in content-parts.tsx). Before, it pushed the footer off the screen.
 function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   return (
-    <div
+    <PanelBody
       data-slot="alert-dialog-header"
       className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        "grid min-h-0 grid-rows-[auto_1fr] overflow-y-auto place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
         className
       )}
       {...props}

@@ -16,13 +16,13 @@ import PATTERN_COMPONENTS from "./pattern-components.json"
 // Its links point at sibling files; here they open the matching page, or the file on GitHub.
 
 const REPO =
-  "https://github.com/thuannguyen13/aperia-ds5/blob/main/plugins/aperia-ds5/skills/design/"
+  "https://github.com/thuannguyen13/aperia-ds5/blob/main/docs/design-language/pages/"
 
 // Every skill page, so a link can open its Storybook page without a hand-kept list. A page's Storybook title comes from
 // the site map (site.ts) and its "# Title".
-const ROOT = "../../plugins/aperia-ds5/skills/design/"
+const ROOT = "./pages/"
 export const FILES = import.meta.glob(
-  "../../plugins/aperia-ds5/skills/design/**/*.md",
+  "./pages/**/*.md",
   {
     query: "?raw",
     import: "default",
@@ -40,7 +40,7 @@ export const GENERATED =
 export const hasGenerated = (text?: string) =>
   Boolean(text && GENERATED.test(text))
 
-/** A skill file's text, by its path from the skill's root. */
+/** A skill file's text, by its path from the pages' folder (docs/design-language/pages). */
 export const fileText = (path: string) => FILES[ROOT + path]
 /** A skill file's "# Title". */
 export const titleOf = (path: string) =>
@@ -56,7 +56,7 @@ export const leadOf = (path: string) =>
     ?.replace(/\s*\n\s*/g, " ")
     .trim()
 
-/** The Storybook docs id of a skill file (a path from the skill's root), or undefined when it has no page. */
+/** The Storybook docs id of a skill file (a path from the pages' folder), or undefined when it has no page. */
 export function pageOf(path: string) {
   if (path === "SKILL.md") path = "overview.md"
   // A component's file opens its home in Components.
@@ -75,7 +75,7 @@ export function pageOf(path: string) {
   return full ? storyId(full) : undefined
 }
 
-/** The skill path a link points at, resolved from the page it sits on (`from`, a path from the skill's root). */
+/** The skill path a link points at, resolved from the page it sits on (`from`, a path from the pages' folder). */
 function resolve(href: string, from: string) {
   const parts = from.split("/").slice(0, -1)
   for (const part of href.split("#")[0].split("/")) {
@@ -392,14 +392,15 @@ function Table({ children, ...props }: El<"table">) {
   const light = headings.indexOf("In Light")
   const dark = headings.indexOf("In Dark")
   const darkCell = "dark bg-background text-muted-foreground"
-  // A table with Token and Fits columns (Foundations › Color) gets the live In Light and In Dark columns beside them.
+  // A table with a Token column and a For (or Fits) column, such as an Options table on Foundations › Color, gets the
+  // live In Light and In Dark columns beside them.
   const token = headings.indexOf("Token")
   if (
     tokens < 0 &&
     light < 0 &&
     dark < 0 &&
     token >= 0 &&
-    headings.includes("Fits")
+    (headings.includes("For") || headings.includes("Fits"))
   )
     return (
       <TableFrame {...props}>
@@ -713,11 +714,13 @@ const TAB_OF: Record<string, Tab> = {
   "In code": "code",
 }
 
-// Pages in the shared-rules form (When to use, When not to use, Principles, The app decides, Choosing a …, Rules,
-// Composition) are listed in converted-pages.json, which check-docs reads too. Their Overview holds when the component
-// is for and when another one fits, what every app shares and what each app decides, Guidelines holds the rules, and Code holds Composition. The `.md` has no Anatomy or States: the `.mdx`
+// Pages in the shared-rules form (When to use, When not to use, Principles, Behavior, The app decides, Choosing a …,
+// Rules, Composition) are listed in converted-pages.json, which check-docs reads too. Their Overview holds when the
+// component is for and when another one fits, what every app shares and what each app decides, Guidelines holds what
+// the component does (Behavior) and the rules, and Code holds Composition. The `.md` has no Anatomy or States: the `.mdx`
 // supplies them under these keys of `after` (the Anatomy drawing with its own `legend`), and they show under a heading
-// of their own, Anatomy first on the Overview and States last on Guidelines.
+// of their own, Anatomy first on the Overview and States last on Guidelines. A page with Behavior keys its live states
+// to the "States and feedback" heading instead, so they show under the table they picture.
 const CONVERTED_TAB_OF = (heading: string): Tab =>
   heading === "When to use" ||
   heading === "When not to use" ||
@@ -958,7 +961,7 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
 /**
  * Renders a skill file as a page: its title and lead, then its sections in three tabs. Overview holds When to use, What
  * is available and Anatomy (a live drawing whose legend is the section's numbered list), Guidelines holds how it looks
- * and behaves and its rules (each a numbered statement, with its Do and Don't as cards), and Code holds In code plus `code` (a component's live stories and props). A page without the standard
+ * and behaves and its rules (each with its Do and Don't as cards), and Code holds In code plus `code` (a component's live stories and props). A page without the standard
  * sections (the Overview, a getting-started page) shows as one page. A live example follows any `##` or `###` section
  * named in `after`, by its heading text, or "@intro" for the text under the title.
  */
@@ -968,14 +971,17 @@ export function SkillDoc({
   after = {},
   code,
   guidance,
+  notice,
 }: {
   source: string
-  /** The file's path from the skill's root, when `source` is not a file's exact text. */
+  /** The file's path from the pages' folder, when `source` is not a file's exact text. */
   path?: string
   after?: Record<string, ReactNode>
   code?: ReactNode
   /** The page that holds this file's guidance, shown as a labeled link beside the lead, not as part of it. */
   guidance?: { title: string; href: string }
+  /** A notice under the lead, such as "Docs coming soon" on a component with no guidance yet. */
+  notice?: ReactNode
 }) {
   const here =
     path ??
@@ -1042,6 +1048,7 @@ export function SkillDoc({
               </SkillLink>
             </p>
           )}
+          {notice && <div className="skip-toc mt-6">{notice}</div>}
           {tabbed && tabs.length > 1 && (
             <Tabs
               value={tab}

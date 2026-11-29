@@ -4,18 +4,26 @@ import * as React from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { OutsideField, useFieldControl } from "../field/field-control"
 
 function RadioGroup({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+  // Aperia: in a Field, its help text and error describe the group, and a disabled group dims the field's label. Its
+  // options are not described by them again; an option in a Field of its own has its own help text.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
       // Aperia: orientation="horizontal" lays the options in a row that wraps on a narrow screen.
       className={cn("grid w-full gap-2 data-[orientation=horizontal]:flex data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-4", className)}
       {...props}
-    />
+      aria-describedby={describedBy}
+    >
+      <OutsideField>{children}</OutsideField>
+    </RadioGroupPrimitive.Root>
   )
 }
 
@@ -29,6 +37,8 @@ function RadioGroupItem({
   /** Stops people from picking this option. */
   disabled?: boolean
 }) {
+  // Aperia: in a Field of its own, its help text describes the option, and a disabled option dims its label.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
@@ -37,6 +47,7 @@ function RadioGroupItem({
         className
       )}
       {...props}
+      aria-describedby={describedBy}
     >
       <RadioGroupPrimitive.Indicator
         data-slot="radio-group-indicator"

@@ -13,14 +13,14 @@ const PARTS = [
     A short heading that names the change or the task, such as Review Import.
   </AnatomyPart>,
   <AnatomyPart name="Close button" optional>
-    A × at the top right. An alert dialog has none.
+    A × at the top right. It hides while the dialog's action runs.
   </AnatomyPart>,
-  <AnatomyPart name="Description">
-    A line under the title that says what will happen, such as 2 of 3 rows are
-    ready to save.
+  <AnatomyPart name="Description" optional>
+    One or two lines under the title, such as 2 of 3 rows are ready to save.
   </AnatomyPart>,
   <AnatomyPart name="Content" optional>
-    What the task needs, such as a table of rows to review or a field.
+    What the task needs, such as a table of rows or a few fields. It scrolls
+    when it is long.
   </AnatomyPart>,
   <AnatomyPart name="Footer">
     The band at the bottom with the buttons, Cancel first and the action last.

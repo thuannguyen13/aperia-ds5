@@ -1,8 +1,11 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
-import source from "../../../plugins/aperia-ds5/skills/design/patterns/filters.md?raw"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../pages/patterns/filters.md?raw"
 import * as ListToolbar from "../../../components/ui/list-toolbar/list-toolbar.stories"
+import * as FiltersSheet from "../examples/filters-sheet.stories"
 import { SkillDoc } from "../skill-doc"
 import { filtersAnatomy } from "../examples/filters-anatomy"
+import { filtersExamples } from "../examples/filters"
 import { Captioned } from "../blocks"
 
 <Meta title="Patterns/Lists/Filters" />
@@ -11,22 +14,30 @@ import { Captioned } from "../blocks"
   source={source}
   after={{
     Anatomy: filtersAnatomy,
-    Principles: (
+    ...filtersExamples,
+    "Layout and sizing": (
       <>
-        <Captioned caption="Advanced filters with filters on. The Filter button shows the count, and its popover holds the rows.">
+        <Captioned caption="Advanced filters with two filters on. The Filter button shows the count, and its popover holds the rows.">
           <Canvas of={ListToolbar.Default} sourceState="none" />
         </Captioned>
         <Captioned caption="Simple filters as selects on the toolbar, with one of them set.">
           <Canvas of={ListToolbar.SimpleFilters} sourceState="none" />
         </Captioned>
-        <Captioned caption="Simple filters as a switch and a date picker for a span of dates.">
+        <Captioned caption="Simple filters as a switch and a date range picker.">
           <Canvas of={ListToolbar.SwitchAndDates} sourceState="none" />
         </Captioned>
         <div style={{ maxWidth: 400 }}>
-          <Captioned caption="The toolbar on a phone. Filter and Sort are icon buttons, and the filters that are on show as chips.">
+          <Captioned caption="The toolbar on a phone, with two filters on. The filters that are on do not show as chips, and the count on Filter says how many.">
             <Canvas
               of={ListToolbar.Phone}
               story={{ inline: false, height: "116px" }}
+              sourceState="none"
+            />
+          </Captioned>
+          <Captioned caption="The phone's filter sheet, which lists the filters that are on.">
+            <Canvas
+              of={FiltersSheet.Open}
+              story={{ inline: false, height: "420px" }}
               sourceState="none"
             />
           </Captioned>

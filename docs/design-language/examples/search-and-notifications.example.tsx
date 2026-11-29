@@ -16,7 +16,6 @@ import {
   Kbd,
   KbdGroup,
   NoResults,
-  RelativeTime,
   Tabs,
   TabsContent,
   TabsList,
@@ -24,6 +23,7 @@ import {
   matchRange,
 } from "aperia-ds5"
 import { EmptyMessage, IconButton } from "../recipes"
+import { TimeAgo } from "../recipes/time-ago"
 import { initials } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { Screen } from "./before-after"
@@ -304,7 +304,7 @@ function NotificationList({
             <ItemContent className="gap-0.5">
               <Sentence note={note} />
               <span className="text-xs text-muted-foreground">
-                <RelativeTime value={new Date(note.at)} />
+                <TimeAgo value={new Date(note.at)} />
               </span>
             </ItemContent>
             {!note.read && (

@@ -1,13 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import {
-  InboxIcon,
-  PencilIcon,
-  PlusIcon,
-  SearchIcon,
-  TrashIcon,
-  XIcon,
-} from "lucide-react"
+import { InboxIcon, PlusIcon, SearchIcon, TrashIcon, XIcon } from "lucide-react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -83,6 +76,26 @@ function HoverRows({ highlight }: { highlight: string }) {
   )
 }
 
+/** An app's brand.css: only its own colors (good), or a shared color set in the app (bad). Values are left out. */
+function BrandCss({ good }: { good: boolean }) {
+  const lines = good
+    ? [
+        "@theme {",
+        "  --color-status-green: …;",
+        "}",
+        ":root {",
+        "  --chart-1: …;",
+        "}",
+      ]
+    : [":root {", "  --primary: …;", "  --sidebar: …;", "}"]
+  return (
+    <pre className="w-56 rounded-lg bg-card p-3 font-mono text-xs leading-5 text-foreground ring-[0.5px] ring-border">
+      <span className="text-muted-foreground">/* brand.css */</span>
+      {"\n" + lines.join("\n")}
+    </pre>
+  )
+}
+
 export const colorExamples = {
   "Use the primary color only for what it marks": (
     <DoDont
@@ -129,33 +142,12 @@ export const colorExamples = {
       badNote="A red number alone."
     />
   ),
+  "Leave every shared color to the library": (
+    <DoDont good={<BrandCss good />} bad={<BrandCss good={false} />} />
+  ),
 }
 
-// ─── Typography ────────────────────────────────────────────────────────────
-
-/** Every step of the type scale, and whether an Aperia app uses it. Size and line height are read live. */
-const SCALE: { step: string; className: string; used: boolean }[] = [
-  { step: "XS", className: "text-xs", used: true },
-  { step: "SM", className: "text-sm", used: true },
-  { step: "Base", className: "text-base", used: true },
-  { step: "LG", className: "text-lg", used: false },
-  { step: "XL", className: "text-xl", used: false },
-  { step: "2XL", className: "text-2xl", used: true },
-  { step: "3XL", className: "text-3xl", used: false },
-  { step: "4XL", className: "text-4xl", used: false },
-  { step: "5XL", className: "text-5xl", used: false },
-  { step: "6XL", className: "text-6xl", used: false },
-  { step: "7XL", className: "text-7xl", used: false },
-  { step: "8XL", className: "text-8xl", used: false },
-  { step: "9XL", className: "text-9xl", used: false },
-]
-
-const WEIGHTS = [
-  { weight: "Regular", className: "font-normal" },
-  { weight: "Medium", className: "font-medium" },
-  { weight: "Semibold", className: "font-semibold" },
-  { weight: "Bold", className: "font-bold" },
-]
+// ─── Spec tables ──────────────────────────────────────────────────────────
 
 /**
  * One row of a spec table: the value's name and class, what the browser reads from its sample (`read`, given the
@@ -256,90 +248,7 @@ function SpecTable({
   )
 }
 
-const sizeAndLine = (s: CSSStyleDeclaration) =>
-  `${px(s.fontSize)} / ${px(s.lineHeight)}`
-const weightValue = (s: CSSStyleDeclaration) => s.fontWeight
-
-export const typographyExamples = {
-  "Type scale": (
-    <SpecTable head={["Step", "Size / line height", "In an Aperia app"]}>
-      {SCALE.map((step) => (
-        <SpecRow
-          key={step.step}
-          name={step.step}
-          code={step.className}
-          sample={
-            <span className={cn(step.className, "whitespace-nowrap")}>Aa</span>
-          }
-          read={sizeAndLine}
-          note={step.used ? "Used" : "Not used"}
-        />
-      ))}
-    </SpecTable>
-  ),
-  Weights: (
-    <SpecTable head={["Weight", "Value", "In an Aperia app"]}>
-      {WEIGHTS.map((weight) => (
-        <SpecRow
-          key={weight.weight}
-          name={weight.weight}
-          code={weight.className}
-          sample={
-            <span
-              className={cn("text-base whitespace-nowrap", weight.className)}
-            >
-              Recent Activity
-            </span>
-          }
-          read={weightValue}
-          note={weight.weight === "Bold" ? "Sidebar logo only" : "Used"}
-        />
-      ))}
-    </SpecTable>
-  ),
-}
-
 // ─── Spacing ────────────────────────────────────────────────────────────────
-
-// The steps as Tailwind writes them, so each bar is exactly a step wide.
-const SPACE_STEPS = [
-  {
-    name: "Step 1",
-    className: "w-1",
-    code: "gap-1",
-    use: "Between an icon and its label, or between chips",
-  },
-  {
-    name: "Step 1.5",
-    className: "w-1.5",
-    code: "gap-1.5",
-    use: "The half step, for a compact row: a button's icon and text, a menu item's parts, a dot and its word",
-  },
-  {
-    name: "Step 2",
-    className: "w-2",
-    code: "gap-2",
-    use: "Between buttons or controls in a row",
-  },
-  {
-    name: "Step 3",
-    className: "w-3",
-    code: "gap-3 · p-3",
-    use: "Inside a component; a small card's and a popover's inset",
-  },
-  {
-    name: "Step 4",
-    className: "w-4",
-    code: "gap-4 · p-4",
-    use: "A card's, a sheet's, and a dialog's inset; between cards",
-  },
-  {
-    name: "Step 5",
-    className: "w-5",
-    code: "gap-5 · p-5",
-    use: "Between page sections; the page column's inset",
-  },
-]
 
 /** A filter row: two fields and the × after them, spaced box to box (good) or with the × pulled in to its icon (bad). */
 function SpacedRow({ good }: { good: boolean }) {
@@ -368,77 +277,7 @@ export const spacingExamples = {
   ),
 }
 
-/** The spacing steps, with each step's size read live. */
-export const spacingSteps = (
-  <SpecTable head={["Step", "Size", "Used for"]}>
-    <SpecRow
-      name="Unit"
-      code="--spacing"
-      read={cssVar("--spacing")}
-      note="Every step is a multiple of it"
-      sample={<span className="text-muted-foreground">—</span>}
-    />
-    {SPACE_STEPS.map((step) => (
-      <SpecRow
-        key={step.className}
-        name={step.name}
-        code={step.code}
-        read={(style) => px(style.width)}
-        note={step.use}
-        sample={<div className={`h-4 ${step.className} bg-primary/40`} />}
-      />
-    ))}
-  </SpecTable>
-)
-
-// ─── Border and Radius ─────────────────────────────────────────────────────
-
-const CORNERS = [
-  {
-    name: "Small",
-    className: "rounded-sm",
-    use: "The smallest square picture",
-  },
-  {
-    name: "Medium",
-    className: "rounded-md",
-    use: "Menu items, tooltips, small buttons, and loading blocks",
-  },
-  {
-    name: "Large",
-    className: "rounded-lg",
-    use: "Buttons, fields, dropdowns, menus, and popovers",
-  },
-  {
-    name: "Extra large",
-    className: "rounded-xl",
-    use: "Cards, dialogs, sheets, and empty states",
-  },
-  {
-    name: "Round",
-    className: "rounded-full",
-    use: "People's pictures, switches, and badges",
-  },
-]
-
-const radius: Read = (s) =>
-  parseFloat(s.borderTopLeftRadius) > 999 ? "full" : px(s.borderTopLeftRadius)
-
-/** The corner radii, each read live. */
-export const radiusTable = (
-  <SpecTable head={["Radius", "Value", "Used for"]}>
-    {CORNERS.map((corner) => (
-      <SpecRow
-        key={corner.name}
-        name={corner.name}
-        code={corner.className}
-        read={radius}
-        note={corner.use}
-        sample={<div className={`size-10 surface ${corner.className}`} />}
-      />
-    ))}
-  </SpecTable>
-)
+// ─── Borders ─────────────────────────────────────────────────────
 
 /** The border width and the four kinds of border, each read live. */
 export const bordersTable = (
@@ -591,87 +430,6 @@ export const motionExamples = {
 }
 
 // ─── Sizes ─────────────────────────────────────────────────────────────────
-
-const height: Read = (s) => px(s.height)
-
-const CONTROL_SIZES = [
-  {
-    name: "Extra small",
-    code: 'size="xs"',
-    use: "Inside a compact component, when it sets it",
-    sample: (
-      <Button size="xs" variant="outline">
-        <PlusIcon />
-        Add
-      </Button>
-    ),
-  },
-  {
-    name: "Small",
-    code: 'size="sm"',
-    use: "Inside a compact component, such as a card's header",
-    sample: (
-      <Button size="sm" variant="outline">
-        <PlusIcon />
-        Add
-      </Button>
-    ),
-  },
-  {
-    name: "Default",
-    code: "the default",
-    use: "Every field, select, and button on a page, sheet, or dialog",
-    sample: (
-      <Button variant="outline">
-        <PlusIcon />
-        Add
-      </Button>
-    ),
-  },
-  {
-    name: "Large",
-    code: 'size="lg"',
-    use: "No Aperia use yet",
-    sample: (
-      <Button size="lg" variant="outline">
-        <PlusIcon />
-        Add
-      </Button>
-    ),
-  },
-  {
-    name: "Field",
-    code: "Input",
-    use: "The same height as a default button",
-    sample: <Input placeholder="Search" className="w-32" />,
-  },
-  {
-    name: "Icon button",
-    code: "IconButton",
-    use: "An icon with no text, such as Edit on a row",
-    sample: (
-      <IconButton label="Edit Task" variant="outline">
-        <PencilIcon />
-      </IconButton>
-    ),
-  },
-]
-
-/** The control heights, each read live. */
-export const controlHeights = (
-  <SpecTable head={["Size", "Height", "Used for"]}>
-    {CONTROL_SIZES.map((size) => (
-      <SpecRow
-        key={size.name}
-        name={size.name}
-        code={size.code}
-        read={height}
-        note={size.use}
-        sample={size.sample}
-      />
-    ))}
-  </SpecTable>
-)
 
 export const sizesExamples = {
   "Give controls side by side one height": (

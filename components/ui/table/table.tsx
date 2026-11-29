@@ -90,7 +90,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 }
 
 // Aperia: a cell's text is a short value (a name, an email, a title), so it stays on one line and ends in "…" at 20rem,
-// and one long name cannot push the other columns out of the table (Screen Sizes 2). The text sits in a span that caps
+// and one long name cannot push the other columns out of the table (the long-text rule on Screen Sizes). The text sits in a span that caps
 // it, and an element in the cell (a Badge, a button, an amount's own component) stays whole, so no focus ring is
 // clipped. A cell's `*:max-w-*` class widens the span (`*:max-w-none` shows it whole). The text is left as it is in a
 // cell that spans columns, which holds a message or a group rather than a column's value, and in a cell whose own

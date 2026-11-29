@@ -2,7 +2,6 @@ import * as React from "react"
 import type { ReactNode } from "react"
 import {
   ArgTypes,
-  Canvas,
   Controls,
   Description,
   Primary,
@@ -11,6 +10,7 @@ import {
   useOf,
 } from "@storybook/addon-docs/blocks"
 import { COMPONENTS, componentTitle } from "./site"
+import { Canvas } from "./blocks"
 import {
   Code,
   DocTable,
@@ -23,8 +23,10 @@ import {
   titleOf,
 } from "./skill-doc"
 import { cn as cx } from "aperia-ds5/utils"
+import { Alert, AlertDescription, AlertTitle } from "aperia-ds5"
+import { InfoIcon } from "lucide-react"
 
-// A component's one home, one page per component, rendered from its file in the skill (`components/<dir>.md`): the
+// A component's one home, one page per component, rendered from its page file (`pages/components/<dir>.md`): the
 // title and lead, its guidance in the Overview and Guidelines tabs, and its Code tab. The Code tab is the developer page
 // when the file has a generated part, and Storybook's stories and props otherwise. `ComponentPage` is the docs page set
 // in .storybook/preview.tsx; a component whose page adds live examples to its guidance attaches an .mdx to its stories
@@ -301,16 +303,24 @@ function pageSource(dir: string, name: string) {
   const entry = ENTRIES.find((page) => page.dir === dir)
   const path = `components/${dir}.md`
   const file = fileText(path)
-  const source = file
+  let source = file
     ? file.replace(GENERATED, "\n")
     : `# ${entry?.name ?? name}\n\n${entry?.lead ?? ""}\n`
+  // A `soon` component's file holds its title, its lead and one coming-soon line (check-docs holds it to that). The
+  // line moves into the notice, so the page does not say it twice.
+  let notice: string | undefined
+  if (entry?.soon && file) {
+    const blocks = source.trim().split(/\n\s*\n/)
+    notice = blocks.length > 2 ? blocks.pop() : undefined
+    source = `${blocks.join("\n\n")}\n`
+  }
   const guidance = entry?.pattern
     ? {
         title: titleOf(entry.pattern) ?? entry.pattern,
         href: file ? `../${entry.pattern}` : entry.pattern,
       }
     : undefined
-  return { source, path: file ? path : undefined, guidance }
+  return { source, path: file ? path : undefined, guidance, notice }
 }
 
 /** A component's home: its file in tabs, with the Code tab last. An .mdx passes its live examples in `after`. */
@@ -320,19 +330,28 @@ export function ComponentHome({
   name = "",
   after,
 }: {
-  /** The component's file from the skill's root (`components/sidebar.md`), as an .mdx names it. */
+  /** The component's file from the pages' folder (docs/design-language/pages) (`components/sidebar.md`), as an .mdx names it. */
   guide?: string
   dir?: string
   name?: string
   after?: Record<string, ReactNode>
 }) {
   const folder = dir ?? guide?.match(/^components\/(.+)\.md$/)?.[1] ?? ""
-  const { source, path, guidance } = pageSource(folder, name)
+  const { source, path, guidance, notice } = pageSource(folder, name)
   return (
     <SkillDoc
       source={source}
       path={path}
       guidance={guidance}
+      notice={
+        notice && (
+          <Alert>
+            <InfoIcon />
+            <AlertTitle>Docs coming soon</AlertTitle>
+            <AlertDescription>{notice}</AlertDescription>
+          </Alert>
+        )
+      }
       after={after}
       code={<ComponentCode />}
     />

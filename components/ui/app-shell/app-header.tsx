@@ -213,7 +213,7 @@ export function PageHeader({
         {media && <div className="mr-1.5 flex shrink-0">{media}</div>}
         <div className="flex min-w-0 flex-1 basis-0 flex-col">
           {/* A 36px line, the row's own height: the title starts at the same place with a subtitle or without. */}
-          {/* Aperia: one line that ends in "…", like every other title (Screen Sizes 2); a record's details show its
+          {/* Aperia: one line that ends in "…", like every other title (the long-text rule on Screen Sizes); a record's details show its
               whole name. */}
           <h1 className="truncate text-2xl leading-9 font-semibold tracking-tight">
             {title}

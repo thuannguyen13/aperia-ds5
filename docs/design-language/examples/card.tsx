@@ -20,6 +20,7 @@ import {
 import { DoDont, LiveOptions } from "../blocks"
 import { StateCards, forceState } from "../states"
 import { TaskTable, TitledCard, Wide } from "./shared"
+import { DetailRow, DetailSection, StatTile } from "../recipes"
 
 const add = (
   <Button variant="outline">
@@ -84,6 +85,27 @@ const sized = (size: "default" | "sm") => (
   </Card>
 )
 
+/** A tile with no label, the way a bare number would stand. */
+function BareTile() {
+  return (
+    <div className="flex w-48 flex-col surface px-4 py-3">
+      <span className="text-2xl font-semibold tabular-nums">3</span>
+    </div>
+  )
+}
+
+/** A tile whose figure is cut with "…" instead of shrinking. */
+function CutTile() {
+  return (
+    <div className="flex w-40 min-w-0 flex-col gap-0.5 surface px-4 py-3">
+      <span className="text-xs text-muted-foreground">Total Volume</span>
+      <span className="block truncate text-2xl font-semibold tabular-nums">
+        $1,234,567,890
+      </span>
+    </div>
+  )
+}
+
 export const cardExamples = {
   Sizes: <LiveOptions items={{ default: sized("default"), sm: sized("sm") }} />,
   // A collapsible card's states, each the real card: Focus marks the title's button with the focus state's own styles.
@@ -91,7 +113,7 @@ export const cardExamples = {
     <StateCards
       items={[
         {
-          label: "Open",
+          label: "A collapsible card, open",
           node: (
             <TitledCard
               title="Tasks"
@@ -104,7 +126,7 @@ export const cardExamples = {
           ),
         },
         {
-          label: "Closed",
+          label: "A collapsible card, closed",
           node: (
             <TitledCard
               title="Tasks"
@@ -118,7 +140,7 @@ export const cardExamples = {
           ),
         },
         {
-          label: "Focus",
+          label: "A collapsible card, with keyboard focus on its title",
           node: (
             <div {...forceState("focus")} className="w-full">
               <TitledCard title="Tasks" figure={count} collapsible>
@@ -239,6 +261,60 @@ export const cardExamples = {
       bad={<ProspectsPage titled />}
       goodNote="The page header names the list, and its card has no header."
       badNote="Prospects twice, on the page and on its card."
+    />
+  ),
+  "Line labeled values up in one column": (
+    <DoDont
+      good={
+        <div className="w-full max-w-sm text-sm">
+          <TitledCard title="Details">
+            <CardContent className="pb-4">
+              <DetailSection>
+                <DetailRow label="Stage">Proposal</DetailRow>
+                <DetailRow label="Last Contacted">11/18/2026</DetailRow>
+                <DetailRow label="Owner">Dana Whitfield</DetailRow>
+              </DetailSection>
+            </CardContent>
+          </TitledCard>
+        </div>
+      }
+      bad={
+        <div className="w-full max-w-sm text-sm">
+          <TitledCard title="Details">
+            <CardContent className="flex flex-col gap-1 pb-4">
+              <span>Stage: Proposal</span>
+              <span>Last Contacted: 11/18/2026</span>
+              <span>Owner: Dana Whitfield</span>
+            </CardContent>
+          </TitledCard>
+        </div>
+      }
+      goodNote="every value starts at one edge"
+      badNote="each value starts where its label ends"
+    />
+  ),
+  "Label what a tile's number counts": (
+    <DoDont
+      good={
+        <div className="w-48">
+          <StatTile label="Overdue Tasks" value="3" />
+        </div>
+      }
+      bad={<BareTile />}
+      goodNote="the label says what the number counts"
+      badNote="a number with no label"
+    />
+  ),
+  "Shrink a figure to fit its tile": (
+    <DoDont
+      good={
+        <div className="w-40">
+          <StatTile label="Total Volume" value="$1,234,567,890" />
+        </div>
+      }
+      bad={<CutTile />}
+      goodNote="the figure shrinks until the whole amount shows"
+      badNote="the figure is cut with “…”"
     />
   ),
 }

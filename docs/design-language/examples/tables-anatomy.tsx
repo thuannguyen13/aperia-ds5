@@ -1,4 +1,4 @@
-import { ChevronDownIcon, MoreHorizontalIcon } from "lucide-react"
+import { MoreHorizontalIcon } from "lucide-react"
 import {
   Badge,
   Card,
@@ -14,8 +14,9 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 import { IconButton, TableGroupRow } from "../recipes"
 import { forceState, useForcedStates } from "../states"
 
-// The Anatomy drawing of the Tables pattern page: a table of records as it sits on a list page.
-// The part list lives in the page's Markdown; each part is marked in the order of that list.
+// The Anatomy drawing of the Tables pattern page: a table of records as it sits on a list page. It shows only what the
+// pattern defines: the column headings, a group row, a row that opens its record, and the row's actions. The part list
+// is below; each part is marked in its order.
 
 const ROWS = [
   { name: "Northwind Payments", stage: "Proposal", volume: "$4,200,000" },
@@ -27,7 +28,7 @@ const ROWS = [
 function TableDrawing() {
   useForcedStates()
   return (
-    // On a phone the drawing drops Monthly Volume and the stage button and shrinks, so the marker of Row actions has room.
+    // On a phone the drawing drops Monthly Volume and shrinks, so the marker of Row actions has room.
     <Card className="w-[40rem] max-w-full max-sm:[zoom:0.8]">
       <Table>
         <TableHeader>
@@ -52,18 +53,7 @@ function TableDrawing() {
             >
               <TableCell>{row.name}</TableCell>
               <TableCell>
-                <span className="inline-flex items-center gap-1">
-                  <Badge variant="outline">{row.stage}</Badge>
-                  {index === 0 && (
-                    <IconButton
-                      label={`Change stage of ${row.name}`}
-                      size="icon-xs"
-                      className="max-sm:hidden"
-                    >
-                      <ChevronDownIcon />
-                    </IconButton>
-                  )}
-                </span>
+                <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell className="text-right tabular-nums max-sm:hidden">
                 {row.volume}
@@ -96,7 +86,7 @@ export const tablesAnatomy = (
         record.
       </AnatomyPart>,
       <AnatomyPart name="Row actions" optional>
-        The actions on one record, at the end of its row. A More actions button
+        The actions on one record, at the end of its row. A More Actions button
         opens them as a menu.
       </AnatomyPart>,
     ]}

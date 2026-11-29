@@ -12,6 +12,14 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
+import {
+  joinIds,
+  OutsideField,
+  useFieldControl,
+} from "@/components/ui/field/field-control"
+import { ReasonHost } from "@/components/ui/reason-tooltip/reason-host"
+import { endWithEllipsis } from "@/lib/end-with-ellipsis"
+import { mergeProps } from "@base-ui/react/merge-props"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -24,11 +32,15 @@ function ComboboxTrigger({
   children,
   ...props
 }: ComboboxPrimitive.Trigger.Props) {
+  // Aperia: a combobox shown as a button is the Field's control: its help text and error describe it. The chevron at
+  // the end of a ComboboxInput is outside the Field's reach.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
       {...props}
+      aria-describedby={describedBy}
     >
       {children}
       <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
@@ -49,19 +61,20 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
-// Aperia: in a sheet or dialog, Escape with the list closed closes the sheet (or asks first), so the field keeps its
-// pick rather than Base UI clearing it, and Continue Editing finds the form as it was.
+// Aperia: Escape with the list closed never changes the pick, where Base UI would empty the field or remove every chip.
+// Clearing is the clear button's job (and Backspace's on chips). The key still reaches what is around the field, so in
+// a sheet or dialog it closes the panel (or asks first), and Continue Editing finds the form as it was.
 function keepPickOnEscape(
   event: Parameters<NonNullable<ComboboxPrimitive.Input.Props["onKeyDown"]>>[0]
 ) {
   const input = event.currentTarget as HTMLElement
-  if (
-    event.key === "Escape" &&
-    input.getAttribute("aria-expanded") !== "true" &&
-    input.closest('[role="dialog"], [role="alertdialog"]')
-  )
+  if (event.key === "Escape" && input.getAttribute("aria-expanded") !== "true")
     event.preventBaseUIHandler()
 }
+
+// Aperia: the keys that open the list or change the pick, which a disabled field ignores. Tab and Shift+Tab move on as
+// usual, and Escape still reaches a sheet or dialog around the field.
+const isStillKey = (key: string) => key === "Tab" || key === "Escape"
 
 function ComboboxInput({
   className,
@@ -73,10 +86,13 @@ function ComboboxInput({
   onFocus,
   onMouseUp,
   onBlur,
+  onMouseDown,
+  onPointerDown,
+  onClick,
   ...props
 }: ComboboxPrimitive.Input.Props & {
   // Aperia: written out so the props table can describe them.
-  /** Stops people from using the field. */
+  /** Stops people from opening the list or changing the pick. The field still takes the keyboard focus, so give its reason in a `FieldDescription` under it. */
   disabled?: boolean
   /** Shows the chevron button that opens the list. */
   showTrigger?: boolean
@@ -86,18 +102,49 @@ function ComboboxInput({
   // Aperia: the picked name is selected as the field takes focus, so typing replaces it rather than adding to it. Set
   // from focus to the click's mouseup, which would otherwise drop that selection for a caret.
   const selecting = React.useRef(false)
+  // Aperia: a disabled combobox (`disabled` here or on `Combobox`) stays in the Tab order, marked aria-disabled and
+  // read-only, so a keyboard and a screen reader reach it and hear the reason its Field's FieldDescription gives
+  // (accessibility: a control that cannot be used stays focusable). Base UI still knows it is disabled; only the
+  // native `disabled`, which takes it out of the Tab order, is left off the input. A click and the keys that open the
+  // list do nothing.
+  const off = (event: React.SyntheticEvent<HTMLElement>) =>
+    event.currentTarget.getAttribute("aria-disabled") === "true"
   return (
     <InputGroup className={cn("w-auto", className)}>
       <ComboboxPrimitive.Input
-        render={<InputGroupInput disabled={disabled} />}
+        disabled={disabled}
+        render={(inputProps, state) => (
+          <InputGroupInput
+            {...inputProps}
+            disabled={false}
+            readOnly={state.readOnly || state.disabled}
+            aria-disabled={state.disabled || undefined}
+          />
+        )}
         onKeyDown={(event) => {
           onKeyDown?.(event)
+          if (off(event)) {
+            if (!isStillKey(event.key)) event.preventBaseUIHandler()
+            return
+          }
           keepPickOnEscape(event)
           selecting.current = false
         }}
+        onMouseDown={(event) => {
+          onMouseDown?.(event)
+          if (off(event)) event.preventBaseUIHandler()
+        }}
+        onPointerDown={(event) => {
+          onPointerDown?.(event)
+          if (off(event)) event.preventBaseUIHandler()
+        }}
+        onClick={(event) => {
+          onClick?.(event)
+          if (off(event)) event.preventBaseUIHandler()
+        }}
         onFocus={(event) => {
           onFocus?.(event)
-          if (!event.currentTarget.value) return
+          if (!event.currentTarget.value || off(event)) return
           event.currentTarget.select()
           selecting.current = true
         }}
@@ -112,21 +159,23 @@ function ComboboxInput({
         }}
         {...props}
       />
-      <InputGroupAddon align="inline-end">
-        {showTrigger && (
-          <InputGroupButton
-            size="icon-xs"
-            variant="ghost"
-            asChild
-            data-slot="input-group-button"
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
-            disabled={disabled}
-          >
-            <ComboboxTrigger />
-          </InputGroupButton>
-        )}
-        {showClear && <ComboboxClear disabled={disabled} />}
-      </InputGroupAddon>
+      <OutsideField>
+        <InputGroupAddon align="inline-end">
+          {showTrigger && (
+            <InputGroupButton
+              size="icon-xs"
+              variant="ghost"
+              asChild
+              data-slot="input-group-button"
+              className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+              disabled={disabled}
+            >
+              <ComboboxTrigger />
+            </InputGroupButton>
+          )}
+          {showClear && <ComboboxClear disabled={disabled} />}
+        </InputGroupAddon>
+      </OutsideField>
       {children}
     </InputGroup>
   )
@@ -171,25 +220,31 @@ function ComboboxContent({
   >) {
   const inModal = useInModal()
   return (
-    <ComboboxPrimitive.Portal>
-      <ComboboxPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className="isolate z-50"
-        ref={inModal}
-      >
-        <ComboboxPrimitive.Popup
-          data-slot="combobox-content"
-          data-chips={!!anchor}
-          // Aperia: pointer-events-auto, as a modal sheet turns pointer events off outside itself.
-          className={cn("group/combobox-content pointer-events-auto relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:bg-control *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
-          {...props}
-        />
-      </ComboboxPrimitive.Positioner>
-    </ComboboxPrimitive.Portal>
+    // Aperia: a search in the list is not the Field's control, so the field's help text does not describe it.
+    <OutsideField>
+      <ComboboxPrimitive.Portal>
+        <ComboboxPrimitive.Positioner
+          side={side}
+          sideOffset={sideOffset}
+          align={align}
+          alignOffset={alignOffset}
+          anchor={anchor}
+          className="isolate z-50"
+          ref={inModal}
+        >
+          <ComboboxPrimitive.Popup
+            data-slot="combobox-content"
+            data-chips={!!anchor}
+            // Aperia: pointer-events-auto, as a modal sheet turns pointer events off outside itself.
+            className={cn(
+              "group/combobox-content pointer-events-auto relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:bg-control *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+              className
+            )}
+            {...props}
+          />
+        </ComboboxPrimitive.Positioner>
+      </ComboboxPrimitive.Portal>
+    </OutsideField>
   )
 }
 
@@ -207,9 +262,96 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
+// Aperia: whether people last pressed a key or used the pointer, so an option's reason opens when the keyboard lands
+// on it and not when the pointer passes over its row (the tooltip opens on hover over its text by itself).
+let lastInput: "keyboard" | "pointer" = "pointer"
+let tracking = false
+function trackInput() {
+  if (tracking || typeof document === "undefined") return
+  tracking = true
+  const pointer = () => (lastInput = "pointer")
+  document.addEventListener("keydown", () => (lastInput = "keyboard"), true)
+  document.addEventListener("pointermove", pointer, true)
+  document.addEventListener("pointerdown", pointer, true)
+}
+
+type ItemRender = ComboboxPrimitive.Item.Props["render"]
+type ItemState = Parameters<
+  Extract<NonNullable<ItemRender>, (...args: never[]) => unknown>
+>[1]
+
+// Aperia: the option's row. A ReasonTooltip in it opens while the keyboard is on the option (the field keeps the
+// focus, and the option is its active option), and is the option's description, as on a Select option.
+function ComboboxItemRow({
+  itemProps,
+  state,
+  render,
+}: {
+  itemProps: React.HTMLAttributes<HTMLDivElement> & {
+    ref?: React.Ref<HTMLDivElement>
+  }
+  state: ItemState
+  render: ItemRender
+}) {
+  React.useEffect(trackInput, [])
+  const highlighted = Boolean(state.highlighted)
+  const [was, setWas] = React.useState(highlighted)
+  const [byKeyboard, setByKeyboard] = React.useState(
+    () => highlighted && lastInput === "keyboard"
+  )
+  if (was !== highlighted) {
+    setWas(highlighted)
+    setByKeyboard(highlighted && lastInput === "keyboard")
+  }
+  const [reason, setReason] = React.useState<string | null>(null)
+  const reasonId = React.useId()
+  const host = React.useMemo(
+    () => ({
+      focused: byKeyboard,
+      contains: (node: Node) =>
+        node.parentElement?.closest("[data-slot=combobox-item]") != null,
+      describe: setReason,
+    }),
+    [byKeyboard]
+  )
+  const props = {
+    ...itemProps,
+    "aria-describedby": joinIds(
+      itemProps["aria-describedby"],
+      reason ? reasonId : undefined
+    ),
+    children: (
+      <>
+        {itemProps.children}
+        {/* The reason a screen reader reads after the option's name and state. */}
+        {reason && (
+          <span id={reasonId} hidden>
+            {reason}
+          </span>
+        )}
+      </>
+    ),
+  }
+  return (
+    <ReasonHost value={host}>
+      {typeof render === "function" ? (
+        render(props, state)
+      ) : render ? (
+        React.cloneElement(
+          render,
+          mergeProps(render.props as Record<string, unknown>, props)
+        )
+      ) : (
+        <div {...props} />
+      )}
+    </ReasonHost>
+  )
+}
+
 function ComboboxItem({
   className,
   children,
+  render,
   ...props
 }: ComboboxPrimitive.Item.Props) {
   return (
@@ -221,8 +363,12 @@ function ComboboxItem({
         className
       )}
       {...props}
+      render={(itemProps, state) => (
+        <ComboboxItemRow itemProps={itemProps} state={state} render={render} />
+      )}
     >
-      {children}
+      {/* Aperia: the text ends in "…" on one line past the list's width (the long-text rule on Screen Sizes). */}
+      {endWithEllipsis(children)}
       <ComboboxPrimitive.ItemIndicator
         render={
           <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
@@ -298,7 +444,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "group/combobox-chips flex min-h-8 flex-wrap items-center gap-1 rounded-lg bg-control shadow-sm ring-[0.5px] ring-input px-2.5 py-1 text-sm transition-[color,background-color,box-shadow] focus-within:inset-ring-1 focus-within:inset-ring-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:inset-ring-1 has-aria-invalid:inset-ring-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
+        "group/combobox-chips flex min-h-8 flex-wrap items-center gap-1 rounded-lg bg-control px-2.5 py-1 text-sm shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] focus-within:ring-3 focus-within:inset-ring-1 focus-within:ring-ring/50 focus-within:inset-ring-ring has-aria-invalid:ring-3 has-aria-invalid:inset-ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:inset-ring-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -344,6 +490,8 @@ function ComboboxChipsInput({
   onKeyDown,
   ...props
 }: ComboboxPrimitive.Input.Props) {
+  // Aperia: in a Field, its help text and error describe the chips' input, and a disabled one dims the field's label.
+  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     // Aperia: the placeholder is muted, as in every field; after a chip the input takes no width until focused, so it
     // does not wrap to a line of its own at the end of a full row.
@@ -354,10 +502,11 @@ function ComboboxChipsInput({
         keepPickOnEscape(event)
       }}
       className={cn(
-        "min-w-16 flex-1 outline-none placeholder:text-muted-foreground group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
+        "min-w-16 flex-1 outline-none group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 placeholder:text-muted-foreground group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
         className
       )}
       {...props}
+      aria-describedby={describedBy}
     />
   )
 }

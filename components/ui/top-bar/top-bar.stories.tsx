@@ -14,7 +14,6 @@ import {
 const meta: Meta<typeof TopBar> = {
   title: "Components/Navigation/Top Bar",
   component: TopBar,
-  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     // Its props get a table each on the component's page.

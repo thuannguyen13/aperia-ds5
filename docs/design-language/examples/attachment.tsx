@@ -10,6 +10,22 @@ import {
   Spinner,
 } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
+import { Anatomy, AnatomyPart } from "../anatomy"
+
+const PARTS = [
+  <AnatomyPart name="Attachment">The box that holds one file.</AnatomyPart>,
+  <AnatomyPart name="Picture">
+    The file's icon or its own picture, or a spinner while it is on its way.
+  </AnatomyPart>,
+  <AnatomyPart name="Name">The file's name.</AnatomyPart>,
+  <AnatomyPart name="Line">
+    The line under the name, such as the file's size or the reason it was
+    refused.
+  </AnatomyPart>,
+  <AnatomyPart name="Actions" optional>
+    Buttons at the end, such as Remove.
+  </AnatomyPart>,
+]
 
 // A landscape, so the thumbnail reads as a picture and not as an icon.
 const PHOTO =
@@ -69,6 +85,38 @@ function File({
 }
 
 export const attachmentExamples = {
+  Anatomy: (
+    <Anatomy
+      zoom={1.6}
+      legend={PARTS}
+      targets={{
+        2: {
+          selector: "[data-slot=attachment-media]",
+          side: "top",
+          align: "start",
+        },
+        3: {
+          selector: "[data-slot=attachment-title]",
+          side: "top",
+          align: "center",
+        },
+        4: {
+          selector: "[data-slot=attachment-description]",
+          side: "bottom",
+          align: "start",
+        },
+        5: {
+          selector: "[data-slot=attachment-actions]",
+          side: "top",
+          align: "end",
+        },
+      }}
+    >
+      <div data-anatomy="1" data-anatomy-side="left" className="w-fit">
+        <File />
+      </div>
+    </Anatomy>
+  ),
   "Upload states": (
     <LiveOptions
       items={{
