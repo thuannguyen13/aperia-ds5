@@ -1,6 +1,6 @@
 # Sheet Form
 
-A form sheet is a sheet with a form in its body, and Cancel and the save button in its footer.
+A form sheet lets people add or edit a record and save it without leaving the screen they are on.
 
 ## When to use
 

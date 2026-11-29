@@ -460,7 +460,7 @@ export const surfacesExamples = {
     <DoDont good={<ImportCounts good />} bad={<ImportCounts good={false} />} />
   ),
   Principles: (
-    <Captioned caption="A Details card with its Edit menu open, and a filter sheet over a dimmed page, in Light and in Dark. Each layer's name sits under it with the class that draws it.">
+    <Captioned caption="A Details card with its Edit menu open, and a filter sheet over a dimmed window, in Light and in Dark. Each layer's name sits under it with the class that draws it.">
       <LightDark>
         <Layers />
       </LightDark>

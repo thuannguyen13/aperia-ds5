@@ -19,6 +19,7 @@ import {
   SITE_URL,
   SKILL_MD,
   SOON_LINE,
+  patternComponentPages,
   sections,
 } from "./lib/site-map.mjs"
 
@@ -641,6 +642,416 @@ function checkCitations(file, blocks, ctx, add) {
   }
 }
 
+// ── The owner's corrections (2026-11-29) ─────────────────────────────────────────────────────────────────────────────
+// Each correction the owner gave on more than one page, as a check. A check with findings on today's pages is a
+// warning until those pages are corrected; then its level here turns to "error". The level of each, in one place:
+const CORRECTION_LEVEL = {
+  purpose: "error",
+  audience: "error",
+  condition: "error",
+  "named-screen": "error",
+  "behavior-code": "error",
+  "rule-heading-code": "error",
+  "rule-code": "error",
+  window: "error",
+  decides: "error",
+  removed: "error",
+  choosing: "error",
+  alternative: "error",
+  // Six findings left on 2026-11-29, each a size that holds at every width and wants "at every width".
+  "size-screen": "warning",
+}
+
+/** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
+const IS_A = /^(?:(?:An?|The)\s+)?(?:[\w'’-]+\s+){0,4}?(?:is|are)\s+(?:a|an|the|one)\b/
+
+/** Words that name the people reading a page or the apps' market (Overview and Get Started name the two guides). */
+const AUDIENCE = [
+  [
+    /\b(?:product owners?|product managers?|project managers?|business analysts?|engineers?|stakeholders?|testers?|quality assurance)\b|\bQA\b/gi,
+    "a reader role",
+    "a page is for anyone who works on an app, so it names no role. Say \"people\" for the app's users, and link For Designers or For Developers for a role's own steps",
+  ],
+  [
+    /\b(?:finance|fintech|financial (?:services|apps?|products?|tools?)|banking apps?|enterprise|consumer(?:-facing)? (?:apps?|products?|software|tools?)|B2B|B2C)\b/gi,
+    "an app domain",
+    "a page names no domain or market. State the rule so it holds in any Aperia app",
+  ],
+  [
+    /\bAI(?:-powered|-driven|\s+(?:apps?|tools?|products?|platforms?|features?))\b|\b(?:finance|financial) and AI\b|\bAI and (?:finance|financial)\b/g,
+    "an app domain",
+    "a page names no domain or market. State the rule so it holds in any Aperia app",
+  ],
+  [
+    /\b(?:S?VP|EVP|CEO|CTO|CFO|COO|CIO|CPO)\b|\bVice President\b|\bHead of [A-Z]|\bDirector of\b|\bChief \w+ Officer\b/g,
+    "a person's title",
+    "a page names no person or title. State the decision itself",
+  ],
+]
+const ROLES_DESIGN = /\b(?:designers?|developers?)\b/gi
+const AGENTS = /\b(?:coding |AI )?agents?\b/gi
+/** A condition every screen already meets, which the owner cut from App Shell ("every screen after sign-in"). */
+const NO_REASON =
+  /\bafter (?:people |they |a user |users )?(?:sign(?:s|ing)?[- ]?in|log(?:s|ging)?[- ]?in)\b|\bonce (?:people are |they are |a user is )?(?:signed|logged)[- ]in\b/gi
+/** "The page" where the whole window is meant: a sheet and a dialog open over every pane, and the window dims. */
+const DIMMED_PAGE =
+  /\bdim(?:s|med|ming)?\s+(?:the\s+)?page\b(?!\s+column)|\bdimmed\s+pages?\b(?!\s+column)|\bpage\s+(?:dims|is dimmed|darkens|goes dim)\b/gi
+/** A screen noun after a name: "the Add Prospect form", "Add Contact's fields". */
+const NAMED_SCREEN =
+  /\b([A-Z][a-z][\w-]*(?:\s+[A-Z][a-z][\w-]*)+)(?:['’]s\b|\s+(?:forms?|sheets?|dialogs?|pages?|screens?|tabs?|windows?|panels?|views?|wizards?|flows?|steps?)\b)/g
+const OPENS_SCREEN = /(?:^|[.!?]\s+)(Open\s+(?:the\s+)?[A-Z][a-z][\w-]*(?:\s+[A-Z][a-z][\w-]*)+)/g
+/** A bullet under The app decides that is filler: what the component holds or lists, which no app has to choose. */
+const FILLER =
+  /^(?:Which items?\b|What (?:it|its [\w'’ -]+?|the [\w'’ -]+?|an? [\w'’ -]+?) (?:holds|lists|contains)\b|What they (?:hold|list|contain)\b|What goes (?:in|inside|into)\b)/
+/** A code span that is code, not a name: a prop set to a value, a tag, a call, or an import. A path or a query is a value. */
+const CODE_NOT_NAME = (span) => /[={}<>()]|^import\s/.test(span) && !/^[?/#]|:\/\//.test(span)
+const CODE_WORDS = /\b(?:imports?|props?|className|attributes?|CSS|aria-[\w-]+)\b/i
+/**
+ * The components and pattern pages removed on 2026-11-29, with what replaces each. eslint-config/index.mjs errors on
+ * an app's import of the same components.
+ */
+const REMOVED = [
+  [/\bRelative Time\b/g, /^RelativeTime$/, "Relative Time", 'write the time with `ago()` from "aperia-ds5/format"'],
+  [/\bAspect Ratio\b/g, /^AspectRatio$/, "Aspect Ratio", "use Tailwind's `aspect-*` class on the picture or its box"],
+  [/\bCarousels?\b/g, /^(?:Carousel\w*|useCarousel)$/, "Carousel", "use a row in a Scroll Area that scrolls sideways"],
+  [/\bContext Menus?\b/g, /^ContextMenu\w*$/, "Context Menu", "use a Dropdown Menu on the More Actions button"],
+  [/\bDirection Provider\b/g, /^(?:DirectionProvider|useDirection)$/, "Direction", "leave it out, because every Aperia app runs left to right"],
+  [/\bDrawers?\b/g, /^Drawer\w*$/, "Drawer", "use a Sheet"],
+  [/\bMenubars?\b/g, /^Menubar\w*$/, "Menubar", "use a Dropdown Menu for each menu"],
+  [/\bNavigation Menus?\b/g, /^(?:NavigationMenu\w*|navigationMenuTriggerStyle)$/, "Navigation Menu", "use the Sidebar, or links in the Top Bar"],
+  [/\bNative Selects?\b/g, /^NativeSelect\w*$/, "Native Select", "use a Select in a Field"],
+  [/\bResizable\b/g, /^Resizable\w*$/, "Resizable", "use several panes side by side in a split view (App Shell)"],
+  [
+    /\bPeople and Pictures\b|\bCards and Tiles\b|\bSelecting Rows\b|\b(?:Details|History) (?:pattern|page)\b|\b[Ss]ee (?:the )?(?:Details|History)\b/g,
+    undefined,
+    "a pattern page",
+    "link the page that holds its general guidance now: Card, Item, Avatar, Hover Card, Table, or Data Table",
+  ],
+]
+/** A link whose text is a removed pattern page's one-word name, which the words above cannot tell from the plain word. */
+const REMOVED_LINK_TEXT = /\[(Details|History)\]\(/g
+
+/** Prose blocks and table cells, each with its raw and masked text, its section, and the line of an offset. */
+function unitsOf(lines, blocks) {
+  return [
+    ...blocks.map((b) => ({
+      raw: joined(b),
+      section: b.lines[0].section,
+      heading: b.heading,
+      at: (o) => lineAt(b, o),
+      first: b.lines[0].n,
+      last: b.lines.at(-1).n,
+    })),
+    ...lines
+      .filter((l) => l.kind === "table")
+      .flatMap((l) =>
+        cellsOf(l).map((c) => ({ raw: c.raw, section: l.section, cell: true, at: () => l.n, first: l.n, last: l.n }))
+      ),
+  ].map((u) => ({ ...u, masked: maskOf(u.raw) }))
+}
+
+/** A page's link target as a page path, such as "components/combobox.md", or undefined for any other link. */
+function pageOf(file, href) {
+  const [path] = href.split("#")
+  if (/^[a-z]+:/i.test(href) || !path.endsWith(".md")) return undefined
+  return relative(PAGES, join(dirname(join(PAGES, file)), path))
+}
+
+function checkCorrections(file, lines, blocks, ctx, add) {
+  const level = (check) => CORRECTION_LEVEL[check]
+  const units = unitsOf(lines, blocks)
+  const people = file !== "SKILL.md"
+  const guides = file === "overview.md" || file.startsWith("get-started/")
+
+  for (const u of units) {
+    const text = u.masked.replace(/\bFor (?:Designers|Developers)\b/g, (m) => " ".repeat(m.length))
+
+    // Reader roles, domains, titles, and coding agents, on a page people read.
+    if (people) {
+      for (const [pattern, what, say] of AUDIENCE)
+        for (const m of text.matchAll(pattern))
+          add(u.at(m.index), level("audience"), "audience", `"${m[0]}" is ${what}: ${say}`)
+      if (!guides)
+        for (const m of text.matchAll(ROLES_DESIGN))
+          add(
+            u.at(m.index),
+            level("audience"),
+            "audience",
+            `"${m[0]}" is a reader role: a page is for anyone who works on an app. Link For Designers or For Developers for a role's own steps`
+          )
+      if (file !== "get-started/for-developers.md")
+        for (const m of text.matchAll(AGENTS))
+          add(
+            u.at(m.index),
+            level("audience"),
+            "audience",
+            `"${m[0]}": coding agents are the subject of For Developers and SKILL.md only. A page states the rule, which agents read too`
+          )
+    }
+
+    for (const m of u.masked.matchAll(NO_REASON))
+      add(
+        u.at(m.index),
+        level("condition"),
+        "condition",
+        `"${m[0]}" is a condition every screen meets, so it adds nothing people can act on: leave it out and keep the statement true without it`
+      )
+    for (const m of u.masked.matchAll(DIMMED_PAGE))
+      add(
+        u.at(m.index),
+        level("window"),
+        "window",
+        `"${m[0]}": a sheet and a dialog open over every pane, and the window dims behind them, so say "the window" (App Shell)`
+      )
+
+    // A component or pattern page removed from the library, named as a page or a component.
+    for (const [words, code, name, instead] of REMOVED) {
+      const gone = (n, said) =>
+        add(n, level("removed"), "removed", `${said} names ${name}, which was removed from the library: ${instead}`)
+      for (const m of u.masked.matchAll(words)) gone(u.at(m.index), `"${m[0]}"`)
+      if (code)
+        for (const m of u.raw.matchAll(/`([^`]+)`/g)) if (code.test(m[1])) gone(u.at(m.index), `\`${m[1]}\``)
+    }
+    for (const m of u.raw.matchAll(REMOVED_LINK_TEXT))
+      add(
+        u.at(m.index),
+        level("removed"),
+        "removed",
+        `"[${m[1]}]" names a pattern page, which was removed from the library: ${REMOVED.at(-1)[3]}`
+      )
+
+    // Code in Behavior, which says what the component does in plain words.
+    if (u.section === "Behavior")
+      for (const m of u.raw.matchAll(/`([^`]+)`/g))
+        add(
+          u.at(m.index),
+          level("behavior-code"),
+          "code-place",
+          `\`${m[1]}\` in Behavior: say what the component does in plain words. A prop or a class goes in Composition, and a variant's name in Options`
+        )
+
+    if (u.section === "Rules" && !u.cell) {
+      if (u.heading && u.raw.startsWith("### ")) {
+        const m = u.raw.match(/`[^`]*`/) ?? u.raw.slice(4).match(CODE_WORDS)
+        if (m)
+          add(
+            u.first,
+            level("rule-heading-code"),
+            "code-place",
+            `rule "${u.raw.slice(4).trim()}" is a code instruction ("${m[0]}"): a rule states a design mistake in words, and what to import or which prop to set is a Composition line`
+          )
+      } else if (!u.heading)
+        for (const m of u.raw.matchAll(/`([^`]+)`/g))
+          if (CODE_NOT_NAME(m[1]))
+            add(
+              u.at(m.index),
+              level("rule-code"),
+              "code-place",
+              `\`${m[1]}\` under Rules is code: state the rule in words a designer reads, and put the code in Composition`
+            )
+    }
+
+    // A Do or a Don't for one named screen, outside the example that comes last after "such as".
+    const verdict = u.raw.match(/^\s*- \*\*(?:Do|Don['’]t):\*\*\s*/)
+    if (verdict && !u.cell) {
+      const body = u.masked.slice(verdict[0].length)
+      const head = body.split(/,?\s+such as\s/)[0]
+      // The first word of each sentence is the instruction's verb, never part of a name.
+      const named = head.replace(/(^|[.!?]\s+)(\S+)/g, (m, start, word) => start + " ".repeat(word.length))
+      const found = [
+        ...[...named.matchAll(NAMED_SCREEN)].map((m) => m[1]),
+        ...[...head.matchAll(OPENS_SCREEN)].map((m) => m[1]),
+      ].filter((name) => !ctx.titles?.has(name.replace(/^Open\s+(?:the\s+)?/, "")))
+      for (const name of new Set(found.map((n) => n.replace(/^Open\s+(?:the\s+)?/, "").trim())))
+        add(
+          u.first,
+          level("named-screen"),
+          "named-screen",
+          `"${name}" names one screen: write the ${/Don/.test(verdict[0]) ? "Don't" : "Do"} in general words that hold in any app, with a short example last, after "such as"`
+        )
+    }
+
+    // Filler under The app decides.
+    if (u.section === "The app decides" && !u.cell) {
+      const m = u.raw.replace(/^\s*[-*+]\s+/, "").match(FILLER)
+      if (m)
+        add(
+          u.first,
+          level("decides"),
+          "decides",
+          `"${m[0]}…" names what the component holds or lists, which no app chooses: name a choice a reader could think the library makes, such as which size fits its content`
+        )
+    }
+
+    // A row of a "Choosing a …" table that is a question.
+    if (u.cell && /^Choosing an? /.test(u.section) && u.masked.includes("?"))
+      add(
+        u.first,
+        level("choosing"),
+        "choosing",
+        `a row of "${u.section}" is a question: state the rule as an instruction, such as "Use \`ghost\` for an action on every row"`
+      )
+  }
+
+  // When not to use: each bullet links the component that fits, the first time the page names it.
+  if (!ctx.titles) return
+  const links = lines
+    .filter((l) => l.kind !== "code" && l.kind !== "front")
+    .flatMap((l) =>
+      [...l.text.replace(/`[^`]*`/g, "").matchAll(/\]\(([^)\s]+)\)/g)].map((m) => ({ n: l.n, page: pageOf(file, m[1]) }))
+    )
+    .filter((l) => l.page)
+  const titles = [...ctx.titles]
+    .filter(([title, files]) => files.some((f) => f.startsWith("components/")) || /\s/.test(title))
+    .sort((a, b) => b[0].length - a[0].length)
+  for (const u of units) {
+    if (u.section !== "When not to use" || u.heading || u.cell || !/^\s*[-*+]\s/.test(u.raw)) continue
+    const linked = new Set(links.filter((l) => l.n <= u.last).map((l) => l.page))
+    // The alternative is the name after "use a", "use an", or "use the"; a name in an example, such as a view called
+    // Table, is a word on the screen. Link text is the linked mention itself, so only words outside a link are read.
+    let text = u.masked.replace(/\[[^\]]*\]\([^)]*\)/g, (m) => " ".repeat(m.length))
+    for (const [title, files] of titles) {
+      const words = title.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      const re = new RegExp(String.raw`\b[Uu]se\s+(?:an?\s+|the\s+)?${words.join(String.raw`\s+`)}(?![\w-])`, "g")
+      for (const m of text.matchAll(re)) {
+        text = text.slice(0, m.index) + " ".repeat(m[0].length) + text.slice(m.index + m[0].length)
+        if (!files.some((f) => linked.has(f)))
+          add(
+            u.at(m.index),
+            level("alternative"),
+            "alternative",
+            `"${title}" is named but not linked: link the component that fits, the first time the page names it, such as "use a [${title}](${files[0].split("/").pop()})"`
+          )
+      }
+    }
+  }
+}
+
+// ── Options tables (2026-11-29) ──────────────────────────────────────────────────────────────────────────────────────
+// An Options table covers one option (the owner, on Sheet: "Size and orientation should not be mixed"). The option a
+// `###` table under Options is about is named by its heading ("### Sides") and its first column, which holds the
+// option's values ("Side"; "### Media" holds the `variant` of a media part, so its first column is "Variant"). A later
+// column that names another option, such as a Size column in a Sides table or a Side column in a Sizes table, mixes
+// two options.
+/** The options a heading or a column can name, each with the words that name it. */
+const OPTION_WORDS = [
+  ["size", /\b(?:sizes?|widths?|heights?|dimensions?)\b/i],
+  ["side", /\bsides?\b/i],
+  ["orientation", /\borientations?\b/i],
+  ["alignment", /\b(?:alignments?|align)\b/i],
+  ["variant", /\bvariants?\b/i],
+  ["position", /\b(?:positions?|placements?)\b/i],
+  ["type", /\btypes?\b/i],
+  ["kind", /\bkinds?\b/i],
+  ["mode", /\bmodes?\b/i],
+  ["shape", /\bshapes?\b/i],
+  ["spacing", /\bspacing\b/i],
+]
+const optionsNamed = (text) => OPTION_WORDS.filter(([, words]) => words.test(text)).map(([option]) => option)
+const OPTIONS_TABLE_LEVEL = "error"
+const OPTIONS_TABLE_SAY =
+  "An Options table covers one option. Put sizes in their own Sizes table, or state them under Behavior, Layout and sizing."
+const OPTIONS_TABLE_OTHER = "An Options table covers one option. Give that option its own table under Options."
+
+function checkOptionsTables(lines, add) {
+  let heading = null
+  let header = false
+  for (const line of lines) {
+    if (line.kind === "heading") {
+      heading = line.text.startsWith("### ") ? line.text.slice(4).trim() : null
+      header = false
+      continue
+    }
+    if (line.section !== "Options" || !heading || line.kind !== "table") {
+      if (line.kind !== "table") header = false
+      continue
+    }
+    // Only a table's first row names its columns.
+    if (header) continue
+    header = true
+    const [first = "", ...rest] = cellsOf(line).map((c) => c.raw.replace(/[`*_]/g, "").trim())
+    const own = new Set([...optionsNamed(heading), ...optionsNamed(first)])
+    for (const column of rest) {
+      const other = optionsNamed(column).find((option) => !own.has(option))
+      if (!other) continue
+      const about = own.has("size") ? "is about sizes but has" : "has"
+      add(
+        line.n,
+        OPTIONS_TABLE_LEVEL,
+        "options-table",
+        `"${heading}" ${about} a "${column}" column. ${other === "size" ? OPTIONS_TABLE_SAY : OPTIONS_TABLE_OTHER}`
+      )
+    }
+  }
+}
+
+// ── Sizes and the screen they hold on (2026-11-29) ───────────────────────────────────────────────────────────────────
+// A size stated without the screen it holds on (the owner, on Sheet: "if panels take the whole screen [on a phone], why
+// do Sheet bottom and top only take 85%?"). On a page whose Behavior says the component changes with the screen, each
+// bullet or paragraph of Layout and sizing (or of a Behavior with no ### headings) that gives a size names the screen
+// it holds on. A size that holds at every width says "at every width".
+/** Behavior names a screen it changes on. A phrase that says it does not change, such as "on a phone too", does not count. */
+const SCREEN_CHANGE = /\b(?:phones?|tablets?|desktops?)\b|\b(?:below|from|under)\s+\d{3,4}\s+wide\b/i
+const SCREEN_SAME =
+  /\b(?:on a phone,? too|also on a phone|keeps? (?:its|their) size on a phone|the same on a phone|as it does on a (?:wide|wider|large|larger) screen)\b/gi
+const SCREEN_TOKEN = /--breakpoint-|@min-page-/
+/** A size: a number of pixels wide or tall, a percentage, a margin, or a size the screen sets. Counts are not sizes. */
+const SIZE_SAID = [
+  /\b\d+(?:,\d{3})*(?:\.\d+)?\s*(?:px\s+)?(?:wide|tall|high)\b/g,
+  /\b\d+(?:\.\d+)?\s*px\b/g,
+  /\b\d+(?:\.\d+)?\s?%/g,
+  /\b\d+\s+(?:from|short of)(?=\s+(?:each|its|the)\b)/g,
+  /\bless\s+\d+\b/g,
+  /\b(?:up to|at most|at least|no less than|no more than)\s+\d+(?:,\d{3})*\b(?!\s*(?:%|\+|years?|options?|lines?|items?|toasts?|rows?|columns?|actions?|seconds?|milliseconds?|ms|days?|months?|characters?|times|ahead|back)\b)/g,
+  /\b(?:screen|window)['’]s\s+(?:full\s+)?(?:width|height)\b/gi,
+  /\b(?:fills?|filling|covers?|spans?)\s+(?:the\s+)?(?:whole\s+|full\s+|entire\s+)?(?:screen|window)\b/gi,
+  /\bas\s+(?:wide|tall)\s+as\s+the\s+(?:screen|window)\b/gi,
+  /\bfull[- ](?:height|screen)\b/gi,
+  /\bthe\s+(?:full\s+)?(?:width|height)\s+of\s+the\s+(?:screen|window)\b/gi,
+  /\b(?:screen|window)\s+less\b/gi,
+]
+/** The screen a statement names: a phone, a tablet, a desktop, a width, a touch screen, or every width. */
+const SCREEN_NAMED = [
+  /\b(?:phones?|tablets?|desktops?|touch screens?)\b/i,
+  /\b(?:at|on|across|for)\s+(?:every|any|all)\s+(?:widths?|screens?|screen sizes?|window sizes?)\b/i,
+  /\b(?:wide|narrow|wider|narrower|small|smaller|large|larger)\s+(?:screens?|windows?)\b/i,
+  /\b(?:screens?|windows?)\s+(?:narrower|wider)\s+than\b/i,
+  /\b(?:below|from|under|above)\s+\d{3,4}\s+wide\b/i,
+  /\b\d{3,4}\s+wide\s+and\s+(?:up|wider|over)\b/i,
+]
+const SIZE_SCREEN_SAY =
+  "Say which screen this size holds on, such as \"On a phone\" or \"From the tablet width up\", or \"at every width\" when it does not change."
+
+function checkSizeScreens(lines, blocks, add) {
+  const behavior = lines.filter((l) => l.section === "Behavior" && l.kind !== "code")
+  const said = maskOf(behavior.map((l) => l.text).join("\n")).replace(SCREEN_SAME, " ")
+  if (!SCREEN_CHANGE.test(said) && !behavior.some((l) => SCREEN_TOKEN.test(l.text))) return
+  // Each line's ### heading, so a statement is read only where sizes are stated.
+  const under = new Map()
+  let h3 = null
+  for (const l of lines) {
+    if (l.kind === "heading") h3 = l.text.startsWith("### ") ? l.text.slice(4).trim() : null
+    under.set(l.n, h3)
+  }
+  const headed = behavior.some((l) => l.kind === "heading" && l.text.startsWith("### "))
+  for (const b of blocks) {
+    const first = b.lines[0]
+    if (b.heading || first.section !== "Behavior") continue
+    if (headed && under.get(first.n) !== "Layout and sizing") continue
+    const raw = joined(b)
+    const text = maskOf(raw)
+    const sizes = SIZE_SAID.flatMap((size) => [...text.matchAll(size)])
+    if (!sizes.length || SCREEN_NAMED.some((screen) => screen.test(text)) || SCREEN_TOKEN.test(raw)) continue
+    sizes.sort((a, b) => a.index - b.index)
+    add(
+      lineAt(b, sizes[0].index),
+      CORRECTION_LEVEL["size-screen"],
+      "size-screen",
+      `${sizes.map((m) => `"${m[0].replace(/\s+/g, " ").trim()}"`).join(", ")}: Behavior says this component changes with the screen. ${SIZE_SCREEN_SAY}`
+    )
+  }
+}
+
 function checkPage(file, text, ctx) {
   const findings = []
   const add = (n, level, check, message) =>
@@ -652,20 +1063,23 @@ function checkPage(file, text, ctx) {
     .filter((l) => l.text.startsWith("## "))
     .map((l) => ({ n: l.n, title: l.text.slice(3).trim() }))
 
-  // A component flagged `soon: true` in site.ts (docs/design-language/site.ts) has no guidance: its file holds its title,
-  // its lead and the one coming-soon line, and a file with that line is flagged. Both are errors, so the flag and the
-  // file cannot drift apart.
+  // A component whose state is no-guidance in the review list (docs/design-language/review.json) has no guidance: its
+  // file holds its title, its lead and the one coming-soon line, and a file with that line has that state. Both are
+  // errors, so the list and the file cannot drift apart.
   const soon = ctx.soon?.has(file) ?? false
   const hasSoonLine = lines.some((l) => l.text === SOON_LINE)
   if (soon) {
     if (!hasSoonLine)
-      add(1, "error", "soon", `a \`soon\` component's file holds the line "${SOON_LINE}"`)
+      add(1, "error", "soon", `a no-guidance component's file holds the line "${SOON_LINE}"`)
     for (const h of lines.filter((l) => /^#{2,} /.test(l.text)))
-      add(h.n, "error", "soon", `a \`soon\` component's file has no guidance section: remove "${h.text}"`)
+      add(h.n, "error", "soon", `a no-guidance component's file has no guidance section: remove "${h.text}", or give the page a state other than no-guidance in review.json`)
     if (CONVERTED.has(file))
-      add(1, "error", "soon", "a `soon` component is not in converted-pages.json")
+      add(1, "error", "soon", "a no-guidance component is not in converted-pages.json")
   } else if (hasSoonLine)
-    add(1, "error", "soon", "the file holds the coming-soon line, so its entry in site.ts needs `soon: true`")
+    add(1, "error", "soon", 'the file holds the coming-soon line, so its entry in review.json needs the state "no-guidance"')
+
+  checkOptionsTables(lines, add)
+  checkSizeScreens(lines, blocks, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
   // has only its title and lead above the marker.
@@ -791,6 +1205,15 @@ function checkPage(file, text, ctx) {
           `lead is ${sentences.length} sentences; say what the subject is, and nothing more`
         )
       if (CONVERTED.has(file)) checkLead(lead, add)
+      // A lead states what the subject does for people, not what it is (the owner's correction, 2026-11-29).
+      const isA = /^(foundations|components|patterns)\//.test(file) && sentences[0]?.match(IS_A)
+      if (isA)
+        add(
+          at,
+          CORRECTION_LEVEL.purpose,
+          "purpose",
+          `the lead says what the subject is ("${isA[0]} …"): say what it does for people and what it helps them do, such as "A dialog brings a focused task into view without taking people away from the current page."`
+        )
       if (sentences[0] && /^The\b/.test(sentences[0]))
         add(
           at,
@@ -969,7 +1392,7 @@ function checkPage(file, text, ctx) {
       previous = sentence
       const key = normalized(original)
       // A sentence that introduces a list ("Read the pages in this order:") or points at a page is meant to repeat, as
-      // the coming-soon line of every `soon` component's file does.
+      // the coming-soon line of every no-guidance component's file does.
       if (
         key.split(" ").length >= 6 &&
         !SOON_LINE.includes(original.trim()) &&
@@ -1009,6 +1432,7 @@ function checkPage(file, text, ctx) {
     .filter((l) => l.kind === "table")
     .map((l) => ({ lines: [l] }))
   checkCitations(file, [...blocks, ...rows], ctx, add)
+  checkCorrections(file, lines, blocks, ctx, add)
   if (CONVERTED.has(file)) {
     checkWriting(lines, blocks, add)
     const principles = h2.find((h) => h.title === "Principles")
@@ -1225,6 +1649,21 @@ const WRITING_CHECKS = [
   ["lead", "the lead"],
   ["part", "part names"],
 ]
+/** The checks of the owner's corrections, which run on every page (CORRECTION_LEVEL sets each one's level). */
+const CORRECTION_CHECKS = [
+  ["purpose", "leads that say what it is"],
+  ["audience", "roles, domains, agents"],
+  ["condition", "conditions with no reason"],
+  ["named-screen", "a Do or Don't for one screen"],
+  ["code-place", "code in Behavior or Rules"],
+  ["window", '"the page" for the window'],
+  ["decides", "filler in The app decides"],
+  ["removed", "removed pages, components"],
+  ["choosing", "Choosing rows as questions"],
+  ["alternative", "alternatives not linked"],
+  ["options-table", "Options tables of two options"],
+  ["size-screen", "sizes with no screen"],
+]
 
 function main() {
   const args = process.argv.slice(2)
@@ -1274,12 +1713,17 @@ function main() {
     examples: examplesByPage(),
     picked: pickedKeys(),
     inSite,
+    // The component files with no guidance yet: the no-guidance state in the review list (review.json).
     soon: new Set(
-      sections.flatMap((section) =>
-        [...section.pages, ...section.groups.flatMap((g) => g.pages)]
-          .filter((page) => page.soon)
-          .map((page) => page.file)
-      )
+      [
+        ...sections.flatMap((section) => [
+          ...section.pages,
+          ...section.groups.flatMap((g) => g.pages),
+        ]),
+        ...patternComponentPages,
+      ]
+        .filter((page) => page.soon)
+        .map((page) => page.file)
     ),
     titles,
     sentences: [],
@@ -1352,8 +1796,16 @@ function main() {
       `  ${what.padEnd(26)} ${e} error(s), ${own.length - e} warning(s)`
     )
   }
+  console.log(`\nThe owner's corrections, every page:`)
+  for (const [check, what] of CORRECTION_CHECKS) {
+    const own = findings.filter((f) => f.check === check)
+    const e = own.filter((f) => f.level === "error").length
+    console.log(
+      `  ${what.padEnd(26)} ${e} error(s), ${own.length - e} warning(s)`
+    )
+  }
   console.log(
-    `\n${ctx.soon.size} coming-soon component page(s) checked against site.ts`
+    `\n${ctx.soon.size} no-guidance component page(s) checked against review.json`
   )
   console.log(
     `\n${pages.length} page(s): ${errors} error(s), ${warnings} warning(s)${errorsOnly && warnings ? " (warnings hidden)" : ""}`

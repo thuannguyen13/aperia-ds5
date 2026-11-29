@@ -1,6 +1,6 @@
 # File Picker
 
-A file picker is a form field that lists a record's attached files and uploads more as people pick them.
+A file picker shows people the files attached to a record and lets them attach more from a form.
 
 ## When not to use
 

@@ -37,8 +37,7 @@ table picks one row of that table, such as the Primary contact.
 
 - A group is as wide as its container, with its options in one column. A group laid out as a row wraps to the next
   line when it runs out of width, and each option stays whole.
-- When a label wraps to several lines, the radio button stays level with the first line only if the label sits in the
-  field's content part. Otherwise it sits level with the middle of the lines.
+- When a label wraps to several lines, the radio button stays level with the first line.
 - A click or a tap lands on a radio button from a little past its edge, on every side.
 
 ### Interaction
@@ -106,8 +105,8 @@ nothing picked leaves people stuck with a choice they did not mean to make.
 
 - A group is `RadioGroup` holding a [`Field`](field.md) with `orientation="horizontal"` for each option, which holds a
   `RadioGroupItem` and a `FieldLabel` whose `htmlFor` is the item's `id`.
-- Put each label and its help text in a `FieldContent`, so the radio button stays level with the label's first line
-  however long the label is. Add no margin to it.
+- Put each label and its help text in a `FieldContent`, so the help text sits under the label. Add no margin to the
+  radio button.
 - Put the group in a `FieldSet` with a `FieldLegend`, which names the group for a screen reader. See the legend rule on
   Field. A group with no legend takes an `aria-label` on `RadioGroup`.
 - Give each `RadioGroupItem` a `value` that is a string, such as an id.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (not released yet)
+## 0.4.0
 
 ### Breaking: components removed
 
@@ -570,6 +570,41 @@ What changed:
   changes nothing and sends no change. Before, nothing could keep it on, and a group on `defaultValue` could not be
   guarded at all. `ListToolbar`'s operators and `SortControl`'s direction use it in place of their own guards, with no
   change in behavior. An app's `next && setValue(next)` guard can go.
+- **`DatePicker` keeps a one-day span when its day is picked again,** where the calendar emptied both ends. A pick
+  never empties a span; Clear does.
+- **`Calendar`'s year list reaches 10 years ahead,** as a `DatePicker`'s does, where it stopped at the current year, and
+  its today is the library's day in Chicago, not the browser's. `startMonth`, `endMonth`, `today` and `timeZone` still
+  set them.
+- **`Textarea` starts as many lines tall as its `rows`,** up to 240, where `rows` did nothing. A `min-h-*` class still
+  takes over.
+- **`Field` ties its help text and error to its control and dims its label while the control is disabled,** with no
+  `aria-describedby` or `data-disabled` from the app, for `Input`, `Textarea`, `Select`, `Combobox`, `DatePicker`,
+  `Checkbox`, `Switch` and `RadioGroup`. A `FieldSet`'s own help text describes the group, and an `aria-describedby` the
+  app sets comes first. A checkbox, radio or switch beside a label that wraps lines up with its first line, with or
+  without `FieldContent`.
+- **`InputGroup` looks disabled only when its control is,** not when a button in it is, and its addons dim with the
+  control.
+- **`Combobox`:** a long option ends in "…" on one line. A disabled option's `ReasonTooltip` opens while the keyboard is
+  on the option, and a screen reader reads it as the option's description. A disabled `ComboboxInput` stays in the Tab
+  order, marked `aria-disabled`, so its reason is in reach; it still opens nothing and keeps its pick.
+- **`SheetFooter` puts its buttons in a row at its end, under a divider,** and stacks them on a phone with the action on
+  top, as `DialogFooter` does. An app's `flex-row justify-end border-t` on it can go; a footer that stays a column takes
+  `flex-col`.
+- **Focus goes back to what opened a `Sheet`, `Dialog` or `CommandDialog` the app opened from its own state,** such as a
+  button, a menu item or ⌘K, where it fell to the start of the page. The phone sidebar gets it back too. After Clear
+  Filters in `NoResults`, focus moves to the list's search.
+- **`PopoverContent` is never taller than the room on the screen,** and scrolls inside past it. A `PopoverTitle` names
+  it for a screen reader and ends a long title in "…", and a `PopoverDescription` describes it. An `aria-label` the app
+  passes still names it.
+- **`HoverCardContent` is never taller than the room on the screen,** and its summary scrolls inside it. It and
+  `DropdownMenuContent` stay 8px from the screen's edges (`collisionPadding`), where they sat flush on a phone.
+- **`Command`:** an item's text ends in "…" on one line, so a truncating `span` around it can go, and a screen reader
+  reads `CommandEmpty`'s line as it appears.
+- **`AlertDialog`:** a consequence too long for the screen scrolls in the header, with the footer in view, and an app's
+  `sm:max-w-*` replaces the size's width.
+- **`Alert`:** one line of text beside the icon is no longer 2px too tall, so `gap-y-0` can go, and the action takes a
+  column of its own, so a long title wraps before a wide action.
+- **`Toaster`'s action button is the small Outline button** in the toast's text color, where Sonner drew it solid black.
 
 Also delete: hover overrides on badges, the description color on a colored Alert, `flex-row` on `EmptyContent`, the
 negative margins on an `ItemGroup` in a `Card`, and `p-0` on a `Popover` that holds a list.

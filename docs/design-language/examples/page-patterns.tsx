@@ -1,16 +1,5 @@
 import type { ReactNode } from "react"
-import {
-  Avatar,
-  AvatarFallback,
-  CardContent,
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  Spinner,
-} from "aperia-ds5"
+import { CardContent, Spinner } from "aperia-ds5"
 import {
   DetailRow,
   DetailSection,
@@ -22,47 +11,6 @@ import { DoDont } from "../blocks"
 import { TitledCard, Wide } from "./shared"
 
 // Live Do / Don't pairs for the Patterns pages on the app's frame, pages and lists, keyed by each page's rule heading.
-
-const PEOPLE = [
-  { name: "Dana Whitfield", role: "Sales Manager" },
-  { name: "Marcus Lee", role: "Account Executive" },
-]
-
-/** Contacts in a card: rows pulled back onto the title's line (`-mx-3`), or left indented by `Item`'s own padding. */
-function Contacts({ aligned }: { aligned: boolean }) {
-  return (
-    <Wide>
-      <TitledCard title="Contacts">
-        <CardContent className="pb-4">
-          <ItemGroup>
-            {PEOPLE.map((person) => (
-              <Item
-                key={person.name}
-                size="sm"
-                className={aligned ? "-mx-3" : undefined}
-              >
-                <ItemMedia>
-                  <Avatar size="sm">
-                    <AvatarFallback>
-                      {person.name
-                        .split(" ")
-                        .map((part) => part[0])
-                        .join("")}
-                    </AvatarFallback>
-                  </Avatar>
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle>{person.name}</ItemTitle>
-                  <ItemDescription>{person.role}</ItemDescription>
-                </ItemContent>
-              </Item>
-            ))}
-          </ItemGroup>
-        </CardContent>
-      </TitledCard>
-    </Wide>
-  )
-}
 
 /** A frame the size of a small list page. */
 function PageFrame({ children }: { children: ReactNode }) {
@@ -93,17 +41,6 @@ function Details({ right }: { right: boolean }) {
       </TitledCard>
     </Wide>
   )
-}
-
-export const pageLayoutExamples = {
-  "Put content on its title's line": (
-    <DoDont
-      good={<Contacts aligned />}
-      bad={<Contacts aligned={false} />}
-      goodNote="pictures on the title's line"
-      badNote="pictures indented by the rows' own padding"
-    />
-  ),
 }
 
 export const loadingExamples = {

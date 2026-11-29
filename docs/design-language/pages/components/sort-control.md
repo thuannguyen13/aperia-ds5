@@ -1,6 +1,6 @@
 # Sort Control
 
-A sort control is the one button that opens a panel to sort a list by a column and a direction.
+A sort control lets people put a list in the order they need, by one of its columns and a direction.
 
 ## When to use
 

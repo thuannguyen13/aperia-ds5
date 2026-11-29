@@ -34,8 +34,8 @@ reference that opens when pressed, such as a ticket number, as a link badge.
   narrower than its label, the label ends in "…", and nothing else shows the full text.
 - A screen reader reads a badge as plain text, so its word carries the state. A plain badge cannot be focused and does
   nothing when pressed or hovered.
-- A badge that is a link takes Tab like any link and opens on Enter. A `link` badge underlines on hover, and a `ghost`
-  badge takes a fill.
+- A badge that is a link takes Tab like any link and opens on Enter. A badge in the link color underlines on hover,
+  and a badge with no fill or edge takes a fill.
 
 ## The app decides
 

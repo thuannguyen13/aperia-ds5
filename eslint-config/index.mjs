@@ -4,8 +4,18 @@
 //   import aperia from "aperia-ds5/eslint"
 //   export default [...yourConfigs, ...aperia]
 //
-// Every rule is core ESLint, so the app installs nothing more. Each one catches an import or a form that bypasses what
-// aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use in an app are here.
+// The app installs nothing more: the rules are core ESLint, and two of aperia-ds5's own (a split at the page column's
+// step, and `required` on a Toggle Group), which ship with the package from eslint-rules/. Each one catches an import or
+// a form that bypasses what aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use in an
+// app are here.
+
+import splitContainerStep from "../eslint-rules/split-container-step.mjs"
+import toggleGroupRequired from "../eslint-rules/toggle-group-required.mjs"
+
+const aperia = {
+  meta: { name: "aperia-ds5" },
+  rules: { "split-container-step": splitContainerStep, "toggle-group-required": toggleGroupRequired },
+}
 
 const USE = (name, instead) => ({ name, message: instead })
 
@@ -53,7 +63,10 @@ export default [
   {
     name: "aperia-ds5/imports-and-forms",
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+    plugins: { "aperia-ds5": aperia },
     rules: {
+      "aperia-ds5/split-container-step": "error",
+      "aperia-ds5/toggle-group-required": "error",
       "no-restricted-imports": [
         "error",
         {

@@ -4,13 +4,25 @@ import { Markdown } from "@storybook/addon-docs/blocks"
 import { TokenPill } from "./token-pill"
 import { cn } from "aperia-ds5/utils"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import { Tabs, TabsList, TabsTrigger, TooltipProvider } from "aperia-ds5"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Badge,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TooltipProvider,
+} from "aperia-ds5"
+import { formatDate } from "aperia-ds5/format"
+import { EyeOffIcon, InfoIcon, PencilIcon } from "lucide-react"
 import { DoDont, LiveOptions } from "./blocks"
 import { Anatomy } from "./anatomy"
 import { COMPONENTS, componentTitle, skillTitle, storyId } from "./site"
 import { LiveColor } from "./live-color"
 import CONVERTED from "./converted-pages.json"
 import PATTERN_COMPONENTS from "./pattern-components.json"
+import { STATES, isPublished, reviewOf } from "./review"
 
 // The skill's markdown is the source: these pages render it as it is and never copy its text.
 // Its links point at sibling files; here they open the matching page, or the file on GitHub.
@@ -267,15 +279,31 @@ export const Code = (props: El<"code">) => {
   if (props.className || typeof props.children !== "string") return plain
   return <TokenPill name={props.children} fallback={plain} />
 }
-const Pre = ({ className, ...props }: El<"pre">) => (
-  <pre
-    className={cx(
-      "my-4 overflow-x-auto rounded-xl bg-muted/50 p-4 text-sm leading-6 ring-[0.5px] ring-border",
-      className
-    )}
-    {...props}
-  />
-)
+/** A code block. One wider than the page scrolls sideways, so it takes the keyboard's focus to be scrolled by keys. */
+function Pre({ className, ...props }: El<"pre">) {
+  const ref = React.useRef<HTMLPreElement>(null)
+  const [scrolls, setScrolls] = React.useState(false)
+  React.useEffect(() => {
+    const pre = ref.current
+    if (!pre) return
+    const measure = () => setScrolls(pre.scrollWidth > pre.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(pre)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <pre
+      ref={ref}
+      {...(scrolls && { role: "region", "aria-label": "Code", tabIndex: 0 })}
+      className={cx(
+        "my-4 overflow-x-auto rounded-xl bg-muted/50 p-4 text-sm leading-6 ring-[0.5px] ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+      {...props}
+    />
+  )
+}
 function TableFrame({ className, ...props }: El<"table">) {
   return (
     <div className="my-5 overflow-x-auto rounded-xl ring-[0.5px] ring-border">
@@ -959,6 +987,72 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
 }
 
 /**
+ * On the dev server only: a banner at the top of a page the deployed site does not show in full, with its state and its
+ * note from the review list (review.json), and on a page that changed since its review. A production build shows the
+ * page's "Docs coming soon" notice instead, and no banner.
+ */
+export function ReviewBanner({ page }: { page: string }) {
+  if (!import.meta.env.DEV) return null
+  const review = reviewOf(page)
+  const state = STATES[review.state]
+  if (!state || review.state === "no-guidance") return null
+  if (state.published && review.state !== "changed") return null
+  return (
+    <Alert className="skip-toc mb-8">
+      {state.published ? <PencilIcon /> : <EyeOffIcon />}
+      <AlertTitle className="flex flex-wrap items-center gap-2">
+        {state.published ? "Changed since review" : "Not published yet"}
+        <Badge variant="outline">{state.label}</Badge>
+        {review.date && (
+          <span className="text-sm font-normal text-muted-foreground">
+            {formatDate(review.date)}
+          </span>
+        )}
+      </AlertTitle>
+      <AlertDescription>
+        <p>
+          {state.means}
+          {review.note && ` ${review.note}`}
+        </p>
+        <p>
+          Only the local Storybook shows this banner and the full text. The
+          state is set in docs/design-language/review.json.
+        </p>
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+/** The "Docs coming soon" notice of a page the deployed site does not show in full, with the page's own line. */
+function ComingSoonNotice({ line }: { line?: string }) {
+  return (
+    <Alert>
+      <InfoIcon />
+      <AlertTitle>Docs coming soon</AlertTitle>
+      {line && <AlertDescription>{line}</AlertDescription>}
+    </Alert>
+  )
+}
+
+/**
+ * A Storybook page with no page file (such as a guide written in its .mdx) as a production build serves it while the
+ * review list does not publish it: its title and the coming-soon line (scripts/lib/docs-gate.mjs).
+ */
+export function ComingSoonPage({
+  page,
+  title,
+  line,
+}: {
+  page: string
+  title: string
+  line?: string
+}) {
+  return (
+    <SkillDoc source={`# ${title}\n\n${line ?? ""}\n`} page={page} />
+  )
+}
+
+/**
  * Renders a skill file as a page: its title and lead, then its sections in three tabs. Overview holds When to use, What
  * is available and Anatomy (a live drawing whose legend is the section's numbered list), Guidelines holds how it looks
  * and behaves and its rules (each with its Do and Don't as cards), and Code holds In code plus `code` (a component's live stories and props). A page without the standard
@@ -968,14 +1062,20 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
 export function SkillDoc({
   source,
   path,
-  after = {},
+  after: given = {},
   code,
   guidance,
-  notice,
+  notice: givenNotice,
+  page,
 }: {
   source: string
   /** The file's path from the pages' folder, when `source` is not a file's exact text. */
   path?: string
+  /**
+   * The page's key in the review list (review.json), for a page with no file of its own, such as What's New. A page
+   * file is its own key.
+   */
+  page?: string
   after?: Record<string, ReactNode>
   code?: ReactNode
   /** The page that holds this file's guidance, shown as a labeled link beside the lead, not as part of it. */
@@ -990,9 +1090,24 @@ export function SkillDoc({
       ?.slice(ROOT.length) ??
     "SKILL.md"
   // A component file's generated part is not printed: the Code tab draws it live.
-  const body = source
+  let body = source
     .replace(/^---\n[\s\S]*?\n---\n/, "")
     .replace(GENERATED, "\n")
+  // The review list's gate (review.json). A page the deployed site does not show in full reaches a production build
+  // trimmed (scripts/lib/docs-gate.mjs): its title, its lead and its coming-soon line, with no section. It shows them,
+  // the "Docs coming soon" notice and a component's code, and none of the page's live examples. The dev server gets the
+  // full text, so the page shows in full under a banner (ReviewBanner).
+  const key = page ?? (fileText(here) !== undefined ? here : undefined)
+  const gated = key !== undefined && !isPublished(key) && !/^## /m.test(body)
+  let after = given
+  let notice = givenNotice
+  if (gated) {
+    const blocks = body.trim().split(/\n\s*\n/)
+    const line = blocks.length > 1 ? blocks.pop() : undefined
+    body = `${blocks.join("\n\n")}\n`
+    notice = <ComingSoonNotice line={line} />
+    after = {}
+  }
   const [intro, ...parts] = body.split(/\n(?=## )/)
   // A page of Foundations, Components, Patterns or Examples shows in tabs. Each section is optional, so the
   // page's folder decides, not a heading: a page with no Overview section (rules only) still gets Guidelines and Code.
@@ -1035,6 +1150,7 @@ export function SkillDoc({
     <Here.Provider value={here}>
       <div className="dl-page sb-unstyled mx-auto grid max-w-[66rem] gap-12 pb-24 font-sans text-foreground antialiased lg:grid-cols-[minmax(0,1fr)_12rem]">
         <article className="min-w-0">
+          {key !== undefined && <ReviewBanner page={key} />}
           {/* The page's example opens its Overview tab, not the space above the tabs, so the lead and tabs sit together. */}
           <Sections text={intro} after={withoutIntro} intro />
           {guidance && (
@@ -1095,3 +1211,5 @@ export function SkillDoc({
 
 /** The docs' one table style, so a live spec table in an example draws exactly as a Markdown table does. */
 export { TableFrame as DocTable, TH as DocTH, TD as DocTD }
+/** How the docs draw Markdown (links that open their page, code that shows a token), for text read at run time. */
+export { OPTIONS as MARKDOWN_OPTIONS, SkillLink }

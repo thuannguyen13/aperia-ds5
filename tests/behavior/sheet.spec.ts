@@ -1,14 +1,16 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, settle, PHONE } from "../support"
+import { test, expect, openStory, boxOf, settle, PHONE, windowOf } from "../support"
 
 // Sheet: docs/design-language/pages/components/sheet.md, Behavior. Each title is the page's sentence.
-// Stories: Tests/Sheet (tests/behavior/stories/sheet.stories.tsx) has Footer With Action (open on load, Cancel and
-// Reassign in a plain `SheetFooter`) and Opened From App State (a View All button and a More Actions menu item open
-// the sheet with no trigger). Pattern Components/SheetForm's Add Contact and Refused Above Buttons check the form
-// sheet, which lays out its own footer.
+// Stories: Components/Containment/Sheet's Default (right), From Left and From Bottom, each opened by its button.
+// Tests/Sheet (tests/behavior/stories/sheet.stories.tsx) has Footer With Action (open on load, Cancel and Reassign in a
+// plain `SheetFooter`), Opened From App State (a View All button and a More Actions menu item open the sheet with no
+// trigger), From Top (no component story opens a sheet from the top) and Tall From Top and Tall From Bottom (content
+// taller than the 85% cap). Pattern Components/SheetForm's Add Contact and Refused Above Buttons check the form sheet,
+// which lays out its own footer.
 //
-// Not tested yet (open for porting): the floating margin and the sides' sizes; the scrolling body; the long title and
-// description; first focus; Tab order; the screen reader's name; a sheet over a sheet.
+// Not tested yet (open for porting): the scrolling body; the long title and description; a widened sheet; first focus;
+// Tab order; the screen reader's name; a sheet over a sheet.
 
 const FOOTER = "tests-sheet--footer-with-action"
 const FROM_STATE = "tests-sheet--opened-from-app-state"
@@ -18,6 +20,45 @@ const DEFAULT = "components-containment-sheet--default"
 
 const sheet = (page: Page) => page.locator("[data-slot=sheet-content]")
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true })
+
+type Side = "right" | "left" | "bottom" | "top"
+/** A short sheet from each edge, and how to open it: the component's stories, and a test-only one for the top. */
+const SHORT: Record<Side, { id: string; open?: string }> = {
+  right: { id: DEFAULT, open: "View Details" },
+  left: { id: "components-containment-sheet--from-left", open: "Open Left Sheet" },
+  bottom: { id: "components-containment-sheet--from-bottom", open: "Open Bottom Sheet" },
+  top: { id: "tests-sheet--from-top" },
+}
+/** A sheet from the top or the bottom whose content is taller than its cap. */
+const TALL = { top: "tests-sheet--tall-from-top", bottom: "tests-sheet--tall-from-bottom" }
+
+/** Opens the story's sheet and returns its box once it has stopped moving. */
+async function openSheet(page: Page, id: string, open?: string) {
+  await openStory(page, id)
+  if (open) await button(page, open).click()
+  await expect(sheet(page)).toBeVisible()
+  return boxOf(page, "[data-slot=sheet-content]")
+}
+
+/**
+ * What the sheet holds against its height: the empty room left in its body under the last thing it holds (0 when the
+ * sheet is as tall as its content), and whether the body scrolls.
+ */
+const content = (page: Page) =>
+  sheet(page).evaluate((element) => {
+    const body = element.querySelector<HTMLElement>("[data-slot=sheet-body]")!
+    const last = body.lastElementChild!.getBoundingClientRect().bottom
+    const end = body.getBoundingClientRect().bottom - parseFloat(getComputedStyle(body).paddingBottom)
+    return { room: Math.round(end - last), scrolls: body.scrollHeight > body.clientHeight }
+  })
+
+/** A tablet and a desktop window: the tablet width is the sheet's `sm`, 640. */
+const WIDE = [
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+]
+/** The margin a floating sheet keeps to every edge of the screen it faces. */
+const MARGIN = 16
 
 /** The footer's top edge and the header's bottom edge: width and color. */
 const dividers = (page: Page) =>
@@ -31,6 +72,57 @@ const dividers = (page: Page) =>
   })
 
 test.describe("Layout and sizing", () => {
+  test.describe("on a phone, from every edge", () => {
+    test.use(PHONE)
+
+    for (const side of Object.keys(SHORT) as Side[]) {
+      test(`On a phone, a sheet from any edge fills the screen (${side})`, async ({ page }) => {
+        const { width, height } = page.viewportSize()!
+        const box = await openSheet(page, SHORT[side].id, SHORT[side].open)
+        expect(box).toMatchObject({ x: 0, y: 0, width, height })
+      })
+    }
+  })
+
+  for (const window of WIDE) {
+    test.describe(`from the tablet width up, at ${window.width} wide`, () => {
+      test.use(windowOf(window.width, window.height))
+      const { width: W, height: H } = window
+
+      for (const side of ["left", "right"] as const) {
+        test(`From the tablet width up, a sheet from the left or right is 576 wide and as tall as the screen less its margin, however little it holds (${side}, ${W} wide)`, async ({ page }) => {
+          const box = await openSheet(page, SHORT[side].id, SHORT[side].open)
+          expect(box.width, "576 wide").toBe(576)
+          expect({ top: box.y, bottom: H - box.bottom }, "as tall as the screen less its margin").toEqual({ top: MARGIN, bottom: MARGIN })
+          expect(side === "left" ? box.x : W - box.right, `a margin to the ${side} edge`).toBe(MARGIN)
+          const held = await content(page)
+          expect(held.scrolls, "it holds little").toBe(false)
+          expect(held.room, "however little it holds, it keeps its height").toBeGreaterThan(H / 2)
+        })
+      }
+
+      for (const side of ["top", "bottom"] as const) {
+        test(`From the tablet width up, a sheet from the top or bottom spans the screen's width less its margin and is as tall as its content (${side}, ${W} wide)`, async ({ page }) => {
+          const box = await openSheet(page, SHORT[side].id, SHORT[side].open)
+          expect({ left: box.x, right: W - box.right }, "the screen's width less its margin").toEqual({ left: MARGIN, right: MARGIN })
+          expect(side === "top" ? box.y : H - box.bottom, `a margin to the ${side} edge`).toBe(MARGIN)
+          const held = await content(page)
+          expect(held.scrolls, "the content fits").toBe(false)
+          expect(held.room, "as tall as its content, with no empty room under it").toBe(0)
+          expect(box.height, "under the cap").toBeLessThan(H * 0.85)
+        })
+
+        test(`From the tablet width up, a sheet from the top or bottom is no taller than 85% of the screen's height, with content taller than that (${side}, ${W} wide)`, async ({ page }) => {
+          const box = await openSheet(page, TALL[side])
+          expect(Math.abs(box.height - H * 0.85), `85% of ${H} is ${H * 0.85}`).toBeLessThanOrEqual(1)
+          expect({ left: box.x, right: W - box.right }, "the screen's width less its margin").toEqual({ left: MARGIN, right: MARGIN })
+          expect(side === "top" ? box.y : H - box.bottom, `a margin to the ${side} edge`).toBe(MARGIN)
+          expect((await content(page)).scrolls, "the content past the cap scrolls in the body").toBe(true)
+        })
+      }
+    })
+  }
+
   test("The footer's buttons sit in a row at its end, under a divider like the header's", async ({ page }) => {
     await openStory(page, FOOTER)
     await expect(sheet(page)).toBeVisible()

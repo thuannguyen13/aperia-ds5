@@ -37,8 +37,7 @@ also fits a source that people turn on or off in a panel, and a chart's Show Gri
 ### Layout and sizing
 
 - A switch is a fixed size. It does not stretch with its row, and its label and help text take the row's width.
-- When a label wraps to several lines, the switch stays level with the first line only if the label sits in the field's
-  content part with its help text. Otherwise it sits level with the middle of the lines.
+- When a label wraps to several lines, the switch stays level with the first line.
 - A click or a tap lands on a switch from a little past its edge, on every side.
 
 ### Interaction

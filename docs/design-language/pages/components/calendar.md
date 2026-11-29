@@ -27,7 +27,7 @@ It fits picking separate days from one month, such as the days a schedule skips,
 - A calendar shows one month, as wide as its seven columns of days. It does not stretch to fill the card around it.
 - A span can show two months side by side. On a phone they stack, one above the other, so the calendar grows taller instead of wider.
 - The header shows the month and year with an arrow to each side, or the month and year as lists that jump to another one.
-- The year list runs from 100 years back to the current year, unless the app sets the first and last month.
+- The year list runs from 100 years back to 10 ahead, unless the app sets the first and last month.
 
 ### Interaction
 

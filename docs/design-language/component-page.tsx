@@ -23,8 +23,6 @@ import {
   titleOf,
 } from "./skill-doc"
 import { cn as cx } from "aperia-ds5/utils"
-import { Alert, AlertDescription, AlertTitle } from "aperia-ds5"
-import { InfoIcon } from "lucide-react"
 
 // A component's one home, one page per component, rendered from its page file (`pages/components/<dir>.md`): the
 // title and lead, its guidance in the Overview and Guidelines tabs, and its Code tab. The Code tab is the developer page
@@ -297,30 +295,23 @@ const ENTRIES =
 
 /**
  * A component's page source: its file, or its name and lead while it has none, and the link to the page that holds its
- * guidance (`pattern` in site.ts), which `SkillDoc` shows as a labeled link apart from the lead.
+ * guidance (`pattern` in site.ts), which `SkillDoc` shows as a labeled link apart from the lead. A component the review
+ * list does not publish reaches a production build trimmed, and `SkillDoc` shows its "Docs coming soon" notice.
  */
 function pageSource(dir: string, name: string) {
   const entry = ENTRIES.find((page) => page.dir === dir)
   const path = `components/${dir}.md`
   const file = fileText(path)
-  let source = file
+  const source = file
     ? file.replace(GENERATED, "\n")
     : `# ${entry?.name ?? name}\n\n${entry?.lead ?? ""}\n`
-  // A `soon` component's file holds its title, its lead and one coming-soon line (check-docs holds it to that). The
-  // line moves into the notice, so the page does not say it twice.
-  let notice: string | undefined
-  if (entry?.soon && file) {
-    const blocks = source.trim().split(/\n\s*\n/)
-    notice = blocks.length > 2 ? blocks.pop() : undefined
-    source = `${blocks.join("\n\n")}\n`
-  }
   const guidance = entry?.pattern
     ? {
         title: titleOf(entry.pattern) ?? entry.pattern,
         href: file ? `../${entry.pattern}` : entry.pattern,
       }
     : undefined
-  return { source, path: file ? path : undefined, guidance, notice }
+  return { source, path: file ? path : undefined, guidance }
 }
 
 /** A component's home: its file in tabs, with the Code tab last. An .mdx passes its live examples in `after`. */
@@ -337,21 +328,13 @@ export function ComponentHome({
   after?: Record<string, ReactNode>
 }) {
   const folder = dir ?? guide?.match(/^components\/(.+)\.md$/)?.[1] ?? ""
-  const { source, path, guidance, notice } = pageSource(folder, name)
+  const { source, path, guidance } = pageSource(folder, name)
   return (
     <SkillDoc
       source={source}
       path={path}
+      page={`components/${folder}.md`}
       guidance={guidance}
-      notice={
-        notice && (
-          <Alert>
-            <InfoIcon />
-            <AlertTitle>Docs coming soon</AlertTitle>
-            <AlertDescription>{notice}</AlertDescription>
-          </Alert>
-        )
-      }
       after={after}
       code={<ComponentCode />}
     />

@@ -1,6 +1,6 @@
 # Money Input
 
-A money input is a field for a dollar amount that adds the $ and commas as people type.
+A money input lets people type a dollar amount and see it written as money while they type.
 
 ## When to use
 

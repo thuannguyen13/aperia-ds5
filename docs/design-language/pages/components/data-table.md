@@ -42,7 +42,7 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 - Columns, when the list has it, opens a list of checkboxes with a column in each. The list stays open while people tick several, and Escape closes it and returns focus to Columns. A column the app locks is not listed.
 - A row that opens its record takes a click anywhere on it, or Enter or Space while it has focus. A click on a control in the row, such as its checkbox or its More actions menu, belongs to that control.
 - A row that opens is one Tab stop, and the controls inside it are Tab stops of their own after it. A screen reader reads it by the label the app gives it, or by its cells when the app gives none.
-- Clear Filters empties the search and every filter at once, and the message goes with them. Focus is then on no control, so it returns to the start of the page.
+- Clear Filters empties the search and every filter at once, and the message goes with them. Focus then moves to the search.
 
 ### States and feedback
 

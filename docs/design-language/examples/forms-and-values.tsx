@@ -1,9 +1,4 @@
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  GripVerticalIcon,
-  PlusIcon,
-} from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, GripVerticalIcon } from "lucide-react"
 import {
   Button,
   Combobox,
@@ -14,7 +9,7 @@ import {
   Input,
   MoneyInput,
 } from "aperia-ds5"
-import { HiddenValue, StatTile, TitledCard } from "../recipes"
+import { HiddenValue, StatTile } from "../recipes"
 import { DoDont } from "../blocks"
 
 // Live Do / Don't pairs for the Patterns pages on forms, actions and values, keyed by the rule's heading.
@@ -143,55 +138,6 @@ export const reorderExamples = {
         </ul>
       }
       badNote="Move Up / Move Down buttons"
-    />
-  ),
-}
-
-export const cardTileExamples = {
-  "Label what a tile's number counts": (
-    <DoDont
-      good={
-        <div className="w-48">
-          <StatTile label="Overdue Tasks" value="3" />
-        </div>
-      }
-      bad={
-        <div className="flex w-48 flex-col gap-0.5 surface px-4 py-3">
-          <span className="text-2xl font-semibold text-destructive tabular-nums">
-            3
-          </span>
-        </div>
-      }
-      goodNote="the label says what it counts, in the body color"
-      badNote="a red number that says nothing"
-    />
-  ),
-  "Put Add in the header, beside the records": (
-    <DoDont
-      good={
-        <div className="w-full max-w-sm">
-          <TitledCard
-            title="Tasks"
-            figure="3"
-            action={
-              <Button variant="outline">
-                <PlusIcon />
-                Add
-              </Button>
-            }
-          >
-            <div className="px-4 pb-4 text-sm">Send the pricing proposal</div>
-          </TitledCard>
-        </div>
-      }
-      bad={
-        <div className="flex w-full max-w-sm flex-col items-start gap-3">
-          <span className="font-semibold">Tasks</span>
-          <span className="text-muted-foreground">3 tasks</span>
-          <Button>Add New Task</Button>
-        </div>
-      }
-      badNote="Add under the list, in blue"
     />
   ),
 }

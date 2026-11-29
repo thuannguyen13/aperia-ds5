@@ -20,12 +20,9 @@ export type ComponentPage = {
   lead?: string
   /** The page that holds the component's guidance when its own file does not, such as a pattern page. */
   pattern?: string
-  /**
-   * The component has no hand-written guidance yet (0.4.0): its page shows its stories (usage, examples, props) and a
-   * "Docs coming soon" notice. Its file holds only the title, the lead and the coming-soon line above the generated part.
-   */
-  soon?: true
 }
+// Whether a page is published, or has no guidance yet, is its entry in the review list (review.json, read through
+// review.ts), never a field here, so the two cannot disagree.
 export type Group<P> = { title: string; pages: P[] }
 export type Section<P> = {
   title: string
@@ -42,6 +39,7 @@ export const GET_STARTED: Section<SkillPage> = {
     { file: "overview.md" },
     { file: "get-started/for-designers.md" },
     { file: "get-started/for-developers.md" },
+    { file: "get-started/status.md" },
   ],
 }
 
@@ -269,7 +267,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "slider",
           name: "Slider",
-          soon: true,
         },
         {
           dir: "calendar",
@@ -295,7 +292,6 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "input-otp",
           name: "Input OTP",
-          soon: true,
         },
         {
           dir: "textarea",
@@ -360,12 +356,10 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "bubble",
           name: "Bubble",
-          soon: true,
         },
         {
           dir: "marker",
           name: "Marker",
-          soon: true,
         },
       ],
     },

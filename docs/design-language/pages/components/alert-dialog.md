@@ -39,8 +39,9 @@ people from going on until they close it, such as a usage limit reached, when Cl
 
 - An alert dialog opens in the middle of the window, over every pane. The window dims behind it, and the page does not scroll.
 - On a tablet or a desktop, the default size is 384 wide and the small size is 320. On a phone, both are 320.
-- Its height fits its content, and stops 24 short of the screen's top and bottom. Content between the header and the
-  footer scrolls, such as a reason field, and the header and footer stay in view.
+- Its height fits its content, and stops 24 short of the screen's top and bottom, with the footer in view, however long
+  the consequence. Content between the header and the footer scrolls, such as a reason field, and the header stays in
+  view too.
 - A long title or consequence wraps in full and is never cut. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - In the default size, the title and the consequence line up at the left, and the footer's buttons sit at the right.

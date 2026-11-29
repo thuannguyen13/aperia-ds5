@@ -1,6 +1,6 @@
 # File Drop
 
-A file drop is a zone where people drop files or click to choose them.
+A file drop lets people add files by dropping them in place or choosing them from their device.
 
 ## When to use
 

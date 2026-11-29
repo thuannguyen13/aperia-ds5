@@ -46,6 +46,8 @@ test.describe("Layout and sizing, long options", () => {
     await openStory(page, "tests-combobox--long-options")
     await field(page).click()
     await expect(list(page)).toBeVisible()
+    // The list zooms in as it opens, so a row measured before it settles is a fraction of its height.
+    await settle(page)
     const short = page.getByRole("option", { name: /Alaska/ })
     const oneRow = (await short.boundingBox())!.height
     for (const name of ["Commonwealth", "Northern Mariana"]) {

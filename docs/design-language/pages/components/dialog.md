@@ -54,7 +54,8 @@ record of a change just applied, and a setup flow the first time people open the
   the content, so the arrow keys scroll it.
 - Tab and Shift+Tab move between the dialog's controls and never leave the dialog while it is open.
 - A screen reader hears the dialog's title as its name, and its description when it has one.
-- Closing gives focus back to the button that opened the dialog through its trigger.
+- Closing gives focus back to the button that opened the dialog, through its trigger or from the app's own state. A
+  dialog opened from a menu item gives it back to the menu's button.
 
 Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its state.
 

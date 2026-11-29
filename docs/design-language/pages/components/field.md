@@ -32,17 +32,18 @@ the radio buttons for a contact method, under one legend that names the group.
 
 - A field is as wide as its container, and its control, help text, and error each take that width.
 - A long label, help text, or error wraps inside the field, including a value with no spaces such as a URL.
-- A `responsive` field puts its label beside its control once its field group is 448 wide, and above it below that. A
-  `responsive` field outside a field group keeps its label above.
+- A field whose label moves with the room puts its label beside its control once its field group is 448 wide, and
+  above it below that. Outside a field group, it keeps its label above.
 - On a touch screen, a row with a switch, a checkbox, or a radio button is at least 44 tall. Its label fills the
   row, so the whole row is one tap target.
 
 ### Interaction
 
 - Selecting a field's label focuses its control, or toggles a checkbox or a switch.
-- Tab moves from control to control. A label, help text, and error take no focus, and Tab skips a disabled control.
+- Tab moves from control to control. A label, help text, and error take no focus. Tab skips a disabled control, except
+  a disabled select or combobox, which Tab still reaches.
 - A screen reader reads the label as the control's name and says "invalid" for a control with an error. It reads the
-  error as soon as it appears, but reads help text only for a control that points to it.
+  help text and the error with the control, help text first, and reads the error as soon as it appears.
 - A screen reader hears a field as a group. A group of choices in a field set takes the legend as the group's name,
   such as "Contact Method".
 
@@ -53,7 +54,7 @@ the radio buttons for a contact method, under one legend that names the group.
 | Default | The label over the control | Fill in the control |
 | With help text | A muted line under the control | Read it while they fill in the control |
 | Invalid | The label and the control's edge in red, with the error under the control | Fix the value |
-| Disabled | The control dimmed, with the label dimmed too once the field is marked disabled | Read the value. Tab skips the control. |
+| Disabled | The control dimmed, with the label dimmed too | Read the value. |
 
 The field shows an error only while it has a message. An empty message leaves no line, and several different messages
 show as a list, with a repeated message shown once.
@@ -125,10 +126,10 @@ legend before each choice.
   needed only for a field whose control cannot take `aria-invalid`. Put the `FieldError` under the control, with the
   message as its children, or with a form library's errors as `errors`. See
   [Errors and Validation](../foundations/errors-and-validation.md).
-- Give the control an `aria-describedby` with the `id` of its `FieldDescription` and its `FieldError`, so a screen
-  reader reads them with the control.
-- A disabled field takes `disabled` on the control, and `data-disabled="true"` on the `Field` to dim its label. Its
-  reason is the `FieldDescription`. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- A control in a `Field`, such as an `Input` or a `Select`, is described by the field's `FieldDescription` and
+  `FieldError`, help text first, with no `aria-describedby` from the app. One the control sets itself comes first.
+- A disabled field takes `disabled` on the control, which dims the field's label too. Its reason is the
+  `FieldDescription`. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - A label that only a screen reader reads takes `sr-only`.
 - Write the label, the optional mark, and the help text as [Copy](../foundations/copy.md) says.
 - A choice card is a `FieldLabel` that wraps a `Field` holding a radio button, a checkbox, or a switch with its text.

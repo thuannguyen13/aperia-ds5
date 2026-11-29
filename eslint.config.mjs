@@ -92,6 +92,42 @@ export default defineConfig([
     },
   },
 
+  // Local rules that need no type information, on every UI file: a split at the page column's step, and `required`
+  // rather than a guard on a Toggle Group. Apps get the same two through eslint-config/.
+  {
+    files: UI,
+    plugins: { aperia },
+    rules: {
+      "aperia/split-container-step": "error",
+      "aperia/toggle-group-required": "error",
+    },
+  },
+
+  // The docs' pictures draw the real component, except on a page with no component at all, which draws a wireframe.
+  // The wireframes are listed here, once, each with its reason.
+  {
+    files: ["docs/design-language/examples/**/*.tsx"],
+    plugins: { aperia },
+    rules: {
+      "aperia/anatomy-real": [
+        "error",
+        {
+          wireframes: {
+            "app-shell-anatomy.tsx": { reason: "App Shell's zones are a layout, not a component" },
+            "app-shell-split.tsx": { reason: "App Shell's split view is a layout of panes, not a component" },
+            "page-layout-anatomy.tsx": { reason: "Page Layout's regions and grid are a layout, not a component" },
+            "screen-sizes.example.tsx": {
+              reason: "Screen Sizes shows where the regions go at each width, not a component",
+              // `ToggleGroup` is the docs' switch above the frame, not part of the picture; `Badge` is the tag that
+              // names each region, an annotation like the anatomy's markers.
+              allow: ["ToggleGroup", "ToggleGroupItem", "Badge"],
+            },
+          },
+        },
+      ],
+    },
+  },
+
   // Local rules, library code only.
   {
     files: ["components/**/*.{ts,tsx}"],

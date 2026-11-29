@@ -1,0 +1,567 @@
+{
+  "about": [
+    "The review state of every docs page. docs/design-language/CLAUDE.md (The review list) says how to change an entry.",
+    "A page is published in full only when its state is reviewed or changed. Every other state shows its title, its lead, and Docs coming soon, with a component's usage, examples, and props.",
+    "A key is a page's file under docs/design-language/pages, or a Storybook page with no file, by its sidebar path.",
+    "Each entry has its state, the day the entry last changed, and a short note."
+  ],
+  "states": {
+    "reviewed": {
+      "label": "Reviewed",
+      "published": true,
+      "means": "The owner approved the page. The deployed site shows it in full."
+    },
+    "changed": {
+      "label": "Changed since review",
+      "published": true,
+      "means": "The owner approved the page, and it changed afterwards. The deployed site shows it in full, and it waits for another look."
+    },
+    "look-again": {
+      "label": "Look again",
+      "published": false,
+      "means": "The owner's feedback is applied, and the page waits for approval. The deployed site shows Docs coming soon."
+    },
+    "unreviewed": {
+      "label": "Not reviewed",
+      "published": false,
+      "means": "The owner has not reviewed the page yet. The deployed site shows Docs coming soon."
+    },
+    "no-guidance": {
+      "label": "No guidance yet",
+      "published": false,
+      "means": "The page has no written guidance yet, only what comes from the code. The deployed site shows Docs coming soon."
+    }
+  },
+  "pages": {
+    "overview.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "get-started/for-designers.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "get-started/for-developers.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Install and Where to Read rewritten for the live docs."
+    },
+    "get-started/status.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Was Code Connect Status. Now also shows the review state of every page."
+    },
+    "Get Started/What's New": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "Foundations/Overview": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Card index."
+    },
+    "foundations/accessibility.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Open: a hover card on a tap disagrees with a browser test, and needs a check on a real phone."
+    },
+    "foundations/app-shell.md": {
+      "state": "look-again",
+      "date": "2026-11-29",
+      "note": "Wireframe anatomy, three principles, no condition about signing in, and a new split-view rule."
+    },
+    "foundations/page-layout.md": {
+      "state": "look-again",
+      "date": "2026-11-29",
+      "note": "Wireframe anatomy, layout only, and splits at the 60rem step."
+    },
+    "foundations/screen-sizes.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/color.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/typography.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/spacing-and-sizes.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/surfaces-and-elevation.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/motion.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/icons.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/copy.md": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/copy-templates.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/money-and-numbers.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/loading.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/saving-and-feedback.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/errors-and-validation.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/empty-states.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "foundations/disabled-with-a-reason.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "Components/Overview": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Card index."
+    },
+    "components/button.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/button-group.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/toggle.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/toggle-group.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/dropdown-menu.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/alert.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/badge.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sonner.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/tooltip.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/hover-card.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/progress.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/spinner.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/skeleton.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/empty.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/kbd.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/card.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/item.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/dialog.md": {
+      "state": "look-again",
+      "date": "2026-11-29",
+      "note": "Rewritten after review, with its sizes and the guard against losing changes."
+    },
+    "components/alert-dialog.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sheet.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/popover.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/accordion.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/collapsible.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/tabs.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/app-shell.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sidebar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/top-bar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/breadcrumb.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/pagination.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/command.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/checkbox.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/radio-group.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/switch.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/select.md": {
+      "state": "changed",
+      "date": "2026-11-29",
+      "note": "Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards."
+    },
+    "components/combobox.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/slider.md": {
+      "state": "no-guidance",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/calendar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/date-picker.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/input.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/input-group.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/input-otp.md": {
+      "state": "no-guidance",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/textarea.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/field.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/label.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/avatar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/attachment.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/table.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/data-table.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "Components/Lists and Tables/Data Table/Build your own": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/chart.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/message.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/bubble.md": {
+      "state": "no-guidance",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/marker.md": {
+      "state": "no-guidance",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/separator.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/scroll-area.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/list-toolbar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sort-control.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/list-pager.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sortable-list.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/file-drop.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/file-picker.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/reason-tooltip.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/sheet-form.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "components/money-input.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "Patterns/Overview": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Card index."
+    },
+    "patterns/global-search.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/notifications.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/page-header.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/charts.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/status.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/list-toolbar.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/filters.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/sort.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/paging.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/tables.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/reordering.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/forms-in-sheets.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/confirmations-and-delete.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "patterns/files-and-images.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    },
+    "Examples/Overview": {
+      "state": "reviewed",
+      "date": "2026-11-29",
+      "note": "Card index."
+    },
+    "examples/titan-and-sales-portal.md": {
+      "state": "unreviewed",
+      "date": "2026-11-29",
+      "note": ""
+    }
+  }
+}

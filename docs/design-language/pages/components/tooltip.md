@@ -80,7 +80,7 @@ When rules overlap, the first one that fits decides.
 ### Put a tooltip on something people can focus
 
 A tooltip opens from the pointer and from keyboard focus. A button, a link, and a field take focus already. A value
-that is plain text, such as a badge, takes `tabIndex={0}`, or the keyboard never opens its tooltip.
+that is plain text, such as a badge, takes keyboard focus of its own, or the keyboard never opens its tooltip.
 
 - **Do:** Put a tooltip on a button, or on a value that takes focus, such as an icon button that names its action.
 - **Don't:** Put a tooltip on a plain value that Tab skips, such as a badge that spells out its stage.

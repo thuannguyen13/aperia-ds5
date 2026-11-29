@@ -82,3 +82,32 @@ describe("aperia-ds5/eslint, removed components", () => {
     it(`allows ${name}`, async () => assert.deepEqual(await full(code), []))
   }
 })
+
+describe("aperia-ds5/eslint, layout and toggle group", () => {
+  const ids = async (code) =>
+    (await eslint.lintText(code, { filePath: "app.tsx" }))[0].messages.map((m) => m.ruleId)
+
+  it("flags a 9/3 split at the window's lg:", async () =>
+    assert.deepEqual(
+      await ids(`const a = <div className="grid grid-cols-12 gap-4"><div className="lg:col-span-9" /><div className="lg:col-span-3" /></div>`),
+      ["aperia-ds5/split-container-step", "aperia-ds5/split-container-step"]
+    ))
+  it("flags a section straight in AppContent laid out at md:", async () =>
+    assert.deepEqual(await ids(`const a = <AppContent><div className="grid md:grid-cols-4" /></AppContent>`), [
+      "aperia-ds5/split-container-step",
+    ]))
+  it("allows a split at the page column's step and a form's grid in a sheet", async () =>
+    assert.deepEqual(
+      await ids(`const a = <><AppContent><div className="grid @min-page-lg:grid-cols-12"><div className="@min-page-lg:col-span-9" /></div></AppContent><SheetContent><div className="grid sm:grid-cols-2" /></SheetContent></>`),
+      []
+    ))
+  it("flags a guard against a Toggle Group's empty value", async () =>
+    assert.deepEqual(await ids(`const a = <ToggleGroup type="single" onValueChange={(v) => v && setMode(v)} />`), [
+      "aperia-ds5/toggle-group-required",
+    ]))
+  it("allows required with the value passed on, and the same guard on a Select", async () =>
+    assert.deepEqual(
+      await ids(`const a = <><ToggleGroup type="single" required onValueChange={(v) => setMode(v)} /><Select onValueChange={(v) => v && set(v)} /></>`),
+      []
+    ))
+})

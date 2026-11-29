@@ -23,11 +23,16 @@ const config: StorybookConfig = {
     name: "@storybook/react-vite",
     options: {},
   },
-  async viteFinal(config) {
+  async viteFinal(config, { configType }) {
     // A component home's usage, examples' code and props, read from its stories file by the script that also writes
     // the Markdown for agents (`?component-docs`, loaded by docs/design-language/component-page.tsx).
     const { componentDocsPlugin } = await import("../scripts/component-docs.mjs")
+    // The review gate (docs/design-language/review.json): a production build holds only the title, the lead and the
+    // tested code of a page that is not published; the dev server keeps every page whole for the owner's review. It
+    // also serves the Status page's data and, on the dev server only, the owner's notes.
+    const { docsGatePlugin } = await import("../scripts/lib/docs-gate.mjs")
     config.plugins = [
+      docsGatePlugin({ gate: configType === "PRODUCTION" }),
       componentDocsPlugin(),
       ...(config.plugins ?? []),
       react({ exclude: /\.mdx?$/ }),

@@ -254,6 +254,21 @@ Guidance: [Tables](../patterns/tables.md)     only when site.ts names a `pattern
 These rules hold for every shared page and every component file. `scripts/check-docs.mjs` checks the ones a script can
 see.
 
+`check-docs` also holds the owner's corrections on every page, each as an error:
+- A lead that says what its subject is, such as "A file drop is a zone", rather than what it does for people.
+- A reader role, an app domain, a person's title, or coding agents on a page people read. Overview and Get Started name
+  their two guides, and For Developers names agents.
+- A condition every screen meets, such as "after sign-in".
+- "The page" where the window is meant, such as "a dimmed page".
+- A Do or a Don't for one named screen, such as "the Add Prospect form".
+- Code in Behavior, a rule heading that is code, and code such as a prop set to a value under Rules.
+- A bullet under The app decides that names what the component holds or lists, such as "Which items".
+- A removed component or pattern page, named as a page or in code.
+- A row of a "Choosing a …" table that is a question.
+- A When not to use bullet that sends people to a component after "use a" without linking it.
+- An Options table that mixes two options, such as a Sides table with a Size column, or a Sizes table with a Side
+  column. An Options table covers one option: sizes go in their own Sizes table, or under Behavior, Layout and sizing.
+
 1. Write plain full sentences. An anatomy part, a table cell, and a bullet under The app decides may be a short phrase
    that starts with the noun or with "Which" or "Whether".
 2. Write a principle as a fact people can see on the screen, such as "The sidebar runs down the left edge of every
@@ -335,7 +350,8 @@ today for the same part, which a converted page replaces.
    in the examples file the `.mdx` imports. Key it `Anatomy` in `after`. `SkillDoc` shows it first on Overview, under an
    "Anatomy" heading. Each legend item is "**Name** (optional). What it is.", a short phrase. On a page with a component,
    the drawing and the examples show the real component. A wireframe is only for a page with no component, such as
-   Page Layout, App Shell, and Screen Sizes (decided 2026-11-29).
+   Page Layout, App Shell, and Screen Sizes (decided 2026-11-29). ESLint's `aperia/anatomy-real` holds both, and lists
+   the wireframe files in `eslint.config.mjs`.
 3. **States.** On a page with a Behavior heading "States and feedback", key the live `StateCards` or `StateTable` to
    that heading, so it shows under the table it pictures. On any other page, key it as `States`, and `SkillDoc` shows it
    last on Guidelines.
@@ -396,6 +412,7 @@ Never cut a real rule to meet one.
 | Another page repeats your page's fact. | Keep the fact on the owner page. Do not edit the other page. List the repeat in the report. |
 | Phone behavior. | What the component does on a phone is Behavior, under Layout and sizing. Where every app places it on a phone is a principle. Breakpoint widths belong to Screen Sizes. |
 | The page has no real rule. | Leave out Rules. |
+| Guidance tied to one feature, such as a record's history or its people. | No pattern page: a pattern page exists only for something every app has. Write the guidance as a general guideline on the page of the component it concerns, such as Item or Avatar. |
 | A Foundations page of token values, such as Color or Elevation. | Principles say which role each token plays. Ask the lead before converting a page whose tables drive live swatches, because `SkillDoc` reads the "Tokens", "In Light", and "In Dark" columns. |
 | An old Anatomy list was the only place that said what a part holds. | Put the part in the Storybook legend. If an agent needs it to build, say it in Principles or Composition too. |
 | A component the page names has no file yet. | Link it anyway, to `components/<dir>.md`. `check-docs` warns until `node scripts/component-docs.mjs <dir>` writes the file, and Storybook already opens the component's home. |

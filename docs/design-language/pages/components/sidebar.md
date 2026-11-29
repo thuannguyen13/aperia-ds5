@@ -30,7 +30,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 ### Layout and sizing
 
 - The sidebar runs down the left edge of the screen, beside the pane. Its header stays at the top and its footer at the foot, and only the entries between them scroll.
-- The sidebar is 256 wide. Collapsed to the rail it is 64 wide. Each entry shows its icon alone, with its name in a tooltip, and the logo's name, the group labels, and an entry's count give way.
+- From 768 wide, the sidebar is 256 wide. Collapsed to the rail it is 64 wide. Each entry shows its icon alone, with its name in a tooltip, and the logo's name, the group labels, and an entry's count give way.
 - Below 768 wide, the sidebar leaves the screen, and the button in the pane header opens it as a panel over the page.
 - Entries in a group sit under its label. A sidebar with one group has no label.
 
@@ -43,7 +43,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - An entry that opens a list of pages opens and closes on a click or Enter, and a screen reader hears whether it is open. Tab then moves into the list. A rail hides the list.
 - Search opens the app's search on a click and on Ctrl K or ⌘K from anywhere, a field included. Notifications shows its unread count, up to "99+", and on the rail the same count moves to the icon's corner.
 - On a phone, the panel opens from the left edge with focus on its "Close sidebar" button. A click outside it, or that button, closes it. Choosing an entry leaves it open.
-- On a phone, the first Escape with focus on an entry closes that entry's tooltip, and the second closes the panel. Focus then lands at the start of the page, not on the button that opened it.
+- On a phone, the first Escape with focus on an entry closes that entry's tooltip, and the second closes the panel. Focus then returns to the button that opened it.
 - A screen reader hears the panel as a dialog named "Sidebar". It gets no mark on the entry of the current page.
 
 ### States and feedback

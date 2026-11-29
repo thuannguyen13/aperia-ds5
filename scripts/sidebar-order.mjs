@@ -22,11 +22,12 @@ for (const line of site.split("\n")) {
   // A component's name, whether Prettier keeps its entry on one line or splits it.
   for (const c of line.matchAll(/\bname: "([^"]+)"/g)) (group ?? section).pages.push(c[1])
 }
-const extra = { "Get Started": ["What's New", "Code Connect Status"] }
+// Storybook pages with no page file, by the page they follow: What's New (CHANGELOG.md) after For Developers.
+const extra = { "Get Started": { "For Developers": ["What's New"] } }
 const order = []
 for (const s of sections) {
   const inner = s.title === "Get Started" ? [] : ["Overview"]
-  inner.push(...s.pages, ...(extra[s.title] ?? []))
+  for (const p of s.pages) inner.push(p, ...(extra[s.title]?.[p] ?? []))
   for (const g of s.groups) inner.push(g.title, g.pages)
   order.push(s.title, inner)
 }

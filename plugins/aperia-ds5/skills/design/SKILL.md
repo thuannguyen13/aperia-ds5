@@ -30,6 +30,10 @@ the app's version is older, a page may name a component or a prop the app does n
 installed types, `node_modules/aperia-ds5/dist/*.d.ts`. Tell the user to upgrade aperia-ds5 before you follow guidance
 that depends on something missing.
 
+**Guidance coming soon.** A page whose entry ends with "Guidance coming soon." is not reviewed yet: it holds only its
+title, its lead and, for a component, its usage, examples, and props. Use that component as its usage and props show,
+follow the reviewed pages, and do not guess its rules.
+
 **When the site cannot be reached**, tell the user that the design pages could not be read, and do not guess their
 rules. The installed types and components still show how to use each component.
 

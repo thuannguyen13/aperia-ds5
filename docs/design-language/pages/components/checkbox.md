@@ -35,8 +35,7 @@ See [Saving and Feedback](../foundations/saving-and-feedback.md).
 ### Layout and sizing
 
 - A box sits at the start of its label, and the label's words wrap beside it. Help text sits under the label's words.
-- A label that wraps to several lines holds the box level with its first line only when the label sits in the field's
-  content part with its help text. Without that part, the box sits level with the middle of the lines.
+- A label that wraps to several lines holds the box level with its first line.
 - The area that takes a click or a tap reaches past the box on every side.
 
 ### Interaction
@@ -46,7 +45,7 @@ See [Saving and Feedback](../foundations/saving-and-feedback.md).
 - Tab moves to each box in turn and skips a disabled one.
 - A box in the mixed state turns checked on a click. The app then sets the options that the box stands for.
 - A screen reader hears a checkbox with its label and whether it is checked, unchecked, or mixed. A screen reader reads
-  help text only for a box that points to it.
+  the box's help text and error with it.
 
 ### States and feedback
 
@@ -56,7 +55,7 @@ See [Saving and Feedback](../foundations/saving-and-feedback.md).
 | Checked | A filled box with a check | Uncheck it |
 | Mixed | A filled box with a dash | Check it, which checks every option it stands for |
 | Invalid | A red box and label, with the error under the field | Check it, or fix what the error names |
-| Disabled | The box dimmed, and its label dimmed once the field is marked disabled | Read it. Tab skips it. |
+| Disabled | The box dimmed, and its label dimmed with it | Read it. Tab skips it. |
 
 ## The app decides
 
@@ -101,9 +100,9 @@ something off.
 
 - A box in a form is `Checkbox` in a [`Field`](field.md) with `orientation="horizontal"`, beside a `FieldLabel` whose
   `htmlFor` is the box's `id`.
-- Put the label and any help text in a `FieldContent`, so the box stays level with the label's first line however long
-  the label is. Add no margin to the box.
-- Point the box at its help text and its error with `aria-describedby`, so a screen reader reads them. See
+- Put the label and any help text in a `FieldContent`, so the help text sits under the label. Add no margin to the
+  box.
+- A box in a `Field` is described by the field's help text and error, with no `aria-describedby` from the app. See
   [Errors and Validation](../foundations/errors-and-validation.md) for a group that needs at least one box checked.
 - Name several related boxes with a `FieldSet` and a `FieldLegend`. See the legend rule on [Field](field.md).
 - A box that stands for a group takes `checked="indeterminate"` while only some of its options are on.

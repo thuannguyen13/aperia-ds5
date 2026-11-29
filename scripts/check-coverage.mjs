@@ -10,6 +10,8 @@
  *
  * Pipe into a file to capture the output:
  *   node scripts/check-coverage.mjs > /tmp/coverage.md
+ *
+ * The Status page (Get Started/Status) shows the same rows live, through coverage().
  */
 
 import { readdirSync } from "fs"
@@ -41,30 +43,37 @@ const PAGES = {
   toggle: "132:1671", "toggle-group": "123:75", tooltip: "122:10",
 }
 
-const entries = readdirSync(UI_DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
-  .map((d) => d.name)
-  .sort()
+/** One row per folder of components/ui: its stories, its Code Connect templates and its Figma page. */
+export function coverage() {
+  return readdirSync(UI_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort()
+    .map((name) => {
+      const files = readdirSync(join(UI_DIR, name), { recursive: true })
+      const page = PAGES[name]
+      return {
+        dir: name,
+        label: name
+          .split("-")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(""),
+        stories: files.some((f) => f.endsWith(".stories.tsx")),
+        figma: files.some((f) => f.endsWith(".figma.ts") || f.endsWith(".figma.batch.json")),
+        templates: files.filter((f) => f.endsWith(".figma.ts")).length,
+        link: page ? `${FILE_URL}${page.replace(":", "-")}` : undefined,
+      }
+    })
+}
 
-const rows = entries.map((name) => {
-  const dir = join(UI_DIR, name)
-  const files = readdirSync(dir, { recursive: true })
-
-  const hasStories = files.some((f) => f.endsWith(".stories.tsx"))
-  const hasFigma = files.some((f) => f.endsWith(".figma.ts") || f.endsWith(".figma.batch.json"))
-
-  const label = name
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join("")
-
-  const storiesCell = hasStories ? "✅" : "❌"
-  const figmaCell = hasFigma ? "✅" : "❌"
-  const page = PAGES[name]
-  const linkCell = page ? `[View Figma](${FILE_URL}${page.replace(":", "-")})` : "—"
-
-  return { label, storiesCell, figmaCell, linkCell }
-})
+// Run only as a script: the Status page (scripts/lib/status-data.mjs) imports coverage().
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+const rows = coverage().map((row) => ({
+  label: row.label,
+  storiesCell: row.stories ? "✅" : "❌",
+  figmaCell: row.figma ? "✅" : "❌",
+  linkCell: row.link ? `[View Figma](${row.link})` : "—",
+}))
 
 // Print Markdown table
 const header = `| Component | Stories | Code Connect | View Figma |`
@@ -86,3 +95,4 @@ const total = rows.length
 console.log(`\n**Summary:** ${total} components total`)
 console.log(`- Storybook: ${withStories}/${total} covered`)
 console.log(`- Code Connect: ${withFigma}/${total} covered`)
+}

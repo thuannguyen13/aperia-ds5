@@ -32,7 +32,7 @@ const meta: Meta<typeof Textarea> = {
     rows: {
       control: false,
       table: { type: { summary: "number" } },
-      description: "Has no effect, because the field is as tall as its text. For a taller field, set a minimum height with `className`, such as `min-h-32`.",
+      description: "How many lines tall the field starts, up to 240. It still grows with its text. A minimum height in `className`, such as `min-h-32`, takes over.",
     },
     disabled: {
       control: "boolean",

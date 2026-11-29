@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { NO_GUIDANCE, SOON_LINE, SOON_NOTE, isPublished, reviewOf } from "./review.mjs"
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 /** The design pages: every page of the site map, at the same path as on the docs site under /llms/. */
@@ -81,17 +82,21 @@ for (const line of site.split("\n")) {
     const pages = (group ?? section).pages
     pages[pages.length - 1].name = n[1]
   }
-  // A component with no hand-written guidance yet (`soon: true` in site.ts).
-  if (/\bsoon: true\b/.test(line)) (group ?? section).pages.at(-1).soon = true
 }
-
-/** What an entry for a component with no guidance yet ends with, in llms.txt. */
-export const SOON_NOTE = "Guidance coming soon."
-/** The one line a `soon` component's file holds where its guidance would be (check-docs checks both ways). */
-export const SOON_LINE =
-  "Guidance for this component is coming soon. Use it as the Usage, Examples, and Props below show."
 
 /** The pattern components (the ones whose home is a pattern page), as pages like the site map's. */
 export const patternComponentPages = Object.entries(patternComponents).map(
   ([dir, { name }]) => ({ file: `components/${dir}.md`, name })
 )
+
+// Each page's review state, from the review list (docs/design-language/review.json): `published` when the deployed
+// site shows it in full, `soon` when it is a component file with no guidance yet.
+for (const page of [
+  ...sections.flatMap((s) => [...s.pages, ...s.groups.flatMap((g) => g.pages)]),
+  ...patternComponentPages,
+]) {
+  page.published = isPublished(page.file)
+  page.soon = reviewOf(page.file).state === NO_GUIDANCE
+}
+
+export { SOON_LINE, SOON_NOTE }

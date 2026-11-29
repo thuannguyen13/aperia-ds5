@@ -1,6 +1,6 @@
 # List Pager
 
-A list pager is the footer under a list, with the count of its records and links to its pages.
+A list pager tells people how many records a list holds and lets them move between its pages.
 
 ## When to use
 

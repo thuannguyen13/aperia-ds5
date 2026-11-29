@@ -9,8 +9,9 @@ import {
   type Section,
   type SkillPage,
 } from "./site"
-import { leadOf, titleOf } from "./skill-doc"
+import { ReviewBanner, leadOf, titleOf } from "./skill-doc"
 import { THUMBS } from "./component-thumbs"
+import { isPublished } from "./review"
 
 // A section's index: its one-sentence lead, then a card for every page under the
 // group it sits in, each with the page's name and the first sentence of its lead. The cards come from the site map
@@ -21,7 +22,7 @@ type Card = {
   lead?: string
   id: string
   thumb?: ReactNode
-  /** A component with no guidance yet (`soon` in site.ts): its card carries a "Docs coming soon" tag. */
+  /** A page the review list (review.json) does not publish: its card carries a "Docs coming soon" tag. */
   soon?: boolean
 }
 
@@ -33,7 +34,12 @@ function skillCard(file: string): Card | undefined {
   const title = titleOf(file)
   const full = title && skillTitle(file, title)
   if (!title || !full) return undefined
-  return { title, lead: firstSentence(leadOf(file)), id: storyId(full) }
+  return {
+    title,
+    lead: firstSentence(leadOf(file)),
+    id: storyId(full),
+    soon: !isPublished(file),
+  }
 }
 
 function CardGrid({ cards }: { cards: Card[] }) {
@@ -83,6 +89,7 @@ function IndexPage({
 }) {
   return (
     <div className="dl-page sb-unstyled mx-auto max-w-[66rem] pb-24 font-sans text-foreground antialiased">
+      <ReviewBanner page={`${title}/Overview`} />
       <h1 className="mt-2 mb-3 text-4xl leading-[1.15] font-semibold tracking-tight">
         {title}
       </h1>
@@ -140,7 +147,7 @@ export function ComponentIndex() {
             lead: page.lead,
             id: storyId(componentTitle(group.title, page.name)),
             thumb: THUMBS[page.dir],
-            soon: page.soon,
+            soon: !isPublished(`components/${page.dir}.md`),
           }))}
         />
       ))}

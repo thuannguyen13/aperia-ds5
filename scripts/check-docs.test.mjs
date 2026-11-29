@@ -347,7 +347,7 @@ test("Options comes before Choosing a …, and each choice has one section of it
   )
 })
 
-test("a `soon` component's file holds the coming-soon line and no guidance, and only that file does", () => {
+test("a no-guidance component's file holds the coming-soon line and no guidance, and only that file does", () => {
   const SOON = "components/soon-fixture.md"
   const soonCtx = () => ({ ...ctx(), soon: new Set([SOON]) })
   const soonFound = (text, file = SOON) =>
@@ -430,6 +430,190 @@ test("SKILL.md links each page by its URL on the docs site, and that URL must re
   )
   assert.equal(
     links(skill("- Fetch `https://old-docs.example.com/llms.txt` first."), "patterns/fixture.md").length,
+    0
+  )
+})
+
+// ── The owner's corrections (2026-11-29). Each fail case is the owner's own example; each pass case is from a page the
+// owner reviewed (Overview, Get Started, Accessibility, Copy, App Shell, Page Layout, Select, Dialog).
+
+test("a lead that says what its subject is is an error, a lead that says what it does for people passes", () => {
+  const purpose = (lead, file) => found("purpose", page("", lead), file)
+  assert.equal(purpose("A dialog is a window over the page for a focused task.", "components/dialog.md").length, 1)
+  assert.equal(purpose("A form sheet is a sheet with a form in its body.").length, 1)
+  assert.ok(purpose("A sort control is the one button that opens a panel.")[0].startsWith("error:"))
+  for (const lead of [
+    "A dialog brings a focused task into view without taking people away from the current page.",
+    "A select lets people pick one value from a list of options that stays out of the way until they need it.",
+    "Color shows people what is content, what is an action, and what only frames them, in Light and in Dark.",
+    "Page layout places a page's sections in the page column, the area under the pane header that scrolls.",
+    "An empty state tells people that a place has nothing in it and what they can do about it.",
+  ])
+    assert.equal(purpose(lead).length, 0, lead)
+  // Overview and Get Started have their own form.
+  assert.equal(purpose("Aperia's design language is the shared set of foundations.", "overview.md").length, 0)
+})
+
+test("reader roles, app domains, titles, and coding agents are errors on a people page", () => {
+  const audience = (body, file) => errors("audience", page(body), file)
+  for (const body of [
+    "These pages are for designers, product owners, and developers.",
+    "A product manager reads it.",
+    "QA checks each state.",
+    "The apps are enterprise finance and AI tools.",
+    "It is not for consumer apps.",
+    "The VP of Design approved it.",
+    "Coding agents read this page first.",
+  ])
+    assert.ok(audience(body).length >= 1, body)
+  // The guides name their readers, For Developers talks about agents, and a link names a guide by its title.
+  assert.equal(audience("Designers and developers start here.", "overview.md").length, 0)
+  assert.equal(audience("Coding agents read these pages.", "get-started/for-developers.md").length, 0)
+  assert.equal(
+    audience("Load Inter in the app. See [For Developers](../get-started/for-developers.md). Aperia's UI Style Guide V4.3 sets the words.").length,
+    0
+  )
+  assert.equal(audience('People see a "Enterprise" plan and `agent` in code.').length, 0)
+  // SKILL.md is for agents.
+  assert.equal(audience("Coding agents read the pages.", "SKILL.md").length, 0)
+})
+
+test("a condition every screen meets is an error", () => {
+  assert.equal(errors("condition", page("The sidebar sits on every screen after sign-in.\n")).length, 1)
+  assert.equal(errors("condition", page("Once people are logged in, the shell shows.\n")).length, 1)
+  assert.equal(errors("condition", page("The sidebar sits on every screen.\n")).length, 0)
+})
+
+test("\"the page\" where the window is meant is an error", () => {
+  for (const body of [
+    "A dialog opens over a dimmed page.",
+    "A sheet dims the page behind it.",
+    "The page dims while the sheet is open.",
+  ])
+    assert.equal(errors("window", page(body)).length, 1, body)
+  assert.equal(
+    errors("window", page("A sheet opens over every pane, and the window dims behind it. It does not dim the page column's tiles.")).length,
+    0
+  )
+})
+
+test("a Do or a Don't for one named screen is an error, general words with an example after such as pass", () => {
+  const named = (verdict) => found("named-screen", page(`## Rules\n\n### Open forms in a sheet\n\nText.\n\n- ${verdict}\n`))
+  assert.equal(named("**Do:** Open Add Contact and Edit Contact in the same sheet.").length, 1)
+  assert.equal(named("**Don't:** Put Add Contact's four fields in a dialog.").length, 1)
+  assert.equal(named("**Do:** Show the Add Prospect form's own fields with no Add row.").length, 1)
+  for (const verdict of [
+    "**Do:** Open a record's form in a sheet, such as Add Contact.",
+    "**Do:** Put Add Prospect at the right end of the list toolbar.",
+    '**Do:** Write "Add Contact" on a new list when the app\'s other lists say "Add".',
+    "**Do:** Reopen a closed form empty after Discard Changes, such as an Add Note sheet.",
+    "**Don't:** Open the Other Page dialog from a menu.",
+  ])
+    assert.equal(named(verdict).length, 0, verdict)
+})
+
+test("code in Behavior, and a rule that is a code instruction, are flagged; a token pill and a named prop are not", () => {
+  const code = (body) => found("code-place", page(body))
+  assert.ok(code("## Behavior\n\nA `link` badge underlines.\n")[0].startsWith("error:"))
+  assert.equal(code("## Behavior\n\n| State | What people see |\n|---|---|\n| Open | `rows` grow |\n").length, 1)
+  // A heading that is code is an error.
+  assert.equal(errors("code-place", page("## Rules\n\n### Set `required` on the group\n\nText.\n")).length, 1)
+  assert.equal(errors("code-place", page("## Rules\n\n### Import charts from the chart subpath\n\nText.\n")).length, 1)
+  // A prop set to a value under Rules is code.
+  assert.equal(code("## Rules\n\n### Take a ZIP code as text\n\nUse `inputMode=\"numeric\"` for a code.\n").length, 1)
+  // Accessibility's rules name a prop, a class, or a component, and Page Layout's principles a container step.
+  const ok = page(
+    "## Rules\n\n### Keep the focus line\n\nBuild a row as an `opensOnClick` row. A control takes a `focus-visible` ring.\n\n- **Don't:** Remove the outline with `outline-none`.\n- **Do:** Open page 4 from a link that carries it, such as `?page=4`.\n\n## Composition\n\n- Use `inputMode=\"numeric\"`.\n"
+  ).replace("## Principles\n\n- One.", "## Principles\n\n- A split stacks under `@min-page-lg`.")
+  assert.deepEqual(code(ok), [])
+})
+
+test("filler under The app decides is an error; a choice the app makes passes", () => {
+  const decides = (bullet) => errors("decides", page(`## The app decides\n\n- ${bullet}\n`))
+  for (const bullet of ["Which items the menu lists.", "What the dialog holds between its header and its footer.", "What it holds."])
+    assert.equal(decides(bullet).length, 1, bullet)
+  for (const bullet of [
+    "Which sections a page has after its page header, such as a row of tiles.",
+    "Which pages the top bar lists, in a shell without a sidebar.",
+    "What an empty list shows.",
+    "Whether the dialog has a description under its title.",
+  ])
+    assert.equal(decides(bullet).length, 0, bullet)
+})
+
+test("a removed component or pattern page, named as a page or in code, is an error; the plain words pass", () => {
+  for (const body of [
+    "Use a Drawer on a phone.",
+    "Show the time with `RelativeTime`.",
+    "See People and Pictures for avatars.",
+    "See [History](history.md) for the feed.",
+    "Put the record's facts on the Details page.",
+    "A Carousel shows the products.",
+  ])
+    assert.ok(errors("removed", page(body)).length >= 1, body)
+  assert.equal(
+    errors("removed", page("Sort by a column and a direction. Show a record's details and its history. Hide those facts in a tab named Details.")).length,
+    0
+  )
+})
+
+test("a row of a Choosing table that is a question is an error", () => {
+  const choosing = (row) => errors("choosing", page(`## Choosing a size\n\n| Rule | Why |\n|---|---|\n${row}\n`))
+  assert.equal(choosing("| Is it on a table row? | Short rows fit more. |").length, 1)
+  assert.equal(choosing("| Use `sm` on a table row. | Short rows fit more. |").length, 0)
+  assert.equal(choosing('| Use `default` for "Delete Project?". | It is a confirmation. |').length, 0)
+})
+
+test("a When not to use bullet that sends people to a component it never links is an error", () => {
+  const alt = (body) => {
+    const c = ctx()
+    c.titles.set("Combobox", ["components/combobox.md"])
+    c.titles.set("Toggle Group", ["components/toggle-group.md"])
+    return checkPage("components/fixture.md", `# Fixture\n\nA fixture lets people test.\n\n## When not to use\n\n${body}\n`, c)
+      .filter((f) => f.check === "alternative")
+      .map((f) => f.level)
+  }
+  assert.deepEqual(alt("- For more than 10 options, use a Combobox."), ["error"])
+  // Select: the second bullet names the Combobox the first one linked.
+  assert.deepEqual(
+    alt("- For more than 10 options, use a [Combobox](combobox.md).\n- For a list people add to, use a Combobox with an Add row."),
+    []
+  )
+  // A view named in an example is a word on the screen, not the alternative.
+  assert.deepEqual(alt("- For a pick between views, such as Board and Table, use a [Toggle Group](toggle-group.md)."), [])
+})
+
+test("an Options table covers one option: no size column beside another option, no other option in a size table", () => {
+  const options = (heading, columns) =>
+    page(
+      `## Options\n\n### ${heading}\n\n| ${columns.join(" | ")} |\n|${columns.map(() => "---").join("|")}|\n| ${columns.map(() => "x").join(" | ")} |\n`
+    )
+  // The owner's correction on Sheet: sides and sizes in one table.
+  const mixed = errors("options-table", options("Sides", ["Side", "Size", "For"]))
+  assert.equal(mixed.length, 1)
+  assert.match(mixed[0], /An Options table covers one option\. Put sizes in their own Sizes table/)
+  assert.equal(errors("options-table", options("Variants", ["Variant", "Width", "For"])).length, 1)
+  assert.equal(errors("options-table", options("Kinds", ["Kind", "Dimensions", "For"])).length, 1)
+  // The reverse: a table about sizes that names another option.
+  assert.equal(errors("options-table", options("Sizes", ["Size", "Side", "For"])).length, 1)
+  assert.equal(errors("options-table", options("Trigger sizes", ["Size", "Orientation", "For"])).length, 1)
+  // Tables about size pass, whatever their size column is called.
+  for (const [heading, columns] of [
+    ["Sizes", ["Size", "Height", "For"]],
+    ["Entry sizes", ["Size", "Height", "For"]],
+    ["Control heights", ["Height", "Controls", "For"]],
+    ["Popover widths", ["Width", "For"]],
+    ["Widths", ["Width", "Fills", "For"]],
+    ["Sizes", ["Size", "Step", "For"]],
+    ["Sides", ["Side", "Opens from", "For"]],
+  ])
+    assert.equal(errors("options-table", options(heading, columns)).length, 0, heading)
+  // Only Options tables: a lookup table elsewhere may hold sizes beside anything.
+  assert.equal(
+    errors(
+      "options-table",
+      page("## Reference\n\n### Sides\n\n| Side | Size | For |\n|---|---|---|\n| x | x | x |\n")
+    ).length,
     0
   )
 })

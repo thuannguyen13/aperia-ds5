@@ -29,10 +29,10 @@ It fits the full list behind a card's View All, the full text of a note or an em
 ### Layout and sizing
 
 - From the tablet width up, a sheet floats with a margin to every edge of the screen it faces, over a dimmed window. On a phone, a sheet from any edge fills the screen. See [Screen Sizes](../foundations/screen-sizes.md) for the widths.
-- Each side's size is in Options. A sheet from the left or right is as tall as the screen less its margin, however little it holds.
+- From the tablet width up, a sheet from the left or right is 576 wide and as tall as the screen less its margin, however little it holds. A sheet from the top or bottom spans the screen's width less its margin and is as tall as its content, up to 85% of the screen's height.
 - A header with the title stays at the top and a footer with the buttons stays at the bottom. What sits between them scrolls, in a body the sheet adds, so the sheet has one scrollbar however long the content is.
 - A title longer than its line ends in "…". The description wraps in full, even a word with no spaces. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
-- A sheet the app widens grows up to the screen less its margins, and no further.
+- From the tablet width up, a sheet the app widens grows up to the screen less its margins, and no further.
 
 ### Interaction
 
@@ -40,7 +40,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 - The × at the top right of the header, Escape, and a click on the dimmed window each close the sheet. A sheet with no × still closes on Escape and on a click outside it. Close in the footer closes it too.
 - Focus moves into the sheet as it opens. It goes to the first control in view, with the caret at the end of a field and its text not selected. When the body scrolls and holds no control, such as a long read-only list, focus goes to the body, so the arrow keys scroll it.
 - Tab moves through the sheet's controls in order, the body's first, then the footer's buttons, then the ×, and wraps back to the start. It never reaches the page behind.
-- When a sheet that was opened from its trigger button closes, focus returns to that button. A sheet that the app opens from its own state, such as a View All link, has no trigger, so focus falls to the start of the page.
+- When a sheet that was opened from its trigger button closes, focus returns to that button. A sheet that the app opens from its own state, such as from a View All link, gives focus back to the button that opened it. From a menu item, focus goes back to the menu's button.
 - A screen reader hears a dialog named by the sheet's title, and described by its description when it has one.
 - A sheet opened from inside a sheet slides in over it, with its own dimmed layer, in the same place. Escape and the × close only the top one, and focus returns to the control that opened it.
 
@@ -66,12 +66,12 @@ A sheet has no working or refused state of its own. A form in a sheet has them, 
 
 ### Sides
 
-| Side | Size | For |
+| Side | Opens from | For |
 |---|---|---|
-| `right` | 576 wide, full height | A record's details or a preview, such as a note's full text |
-| `left` | 576 wide, full height | A panel that opens from a button at the start of the screen |
-| `bottom` | The screen's width, up to 85% of its height | A panel that opens from a bar at the bottom of the screen |
-| `top` | The screen's width, up to 85% of its height | A panel that opens from a bar at the top of the screen |
+| `right` | The right edge | A record's details or a preview, such as a note's full text |
+| `left` | The left edge | A panel that opens from a button at the start of the screen |
+| `bottom` | The bottom edge | A panel that opens from a bar at the bottom of the screen |
+| `top` | The top edge | A panel that opens from a bar at the top of the screen |
 
 ## Choosing a side
 
@@ -102,7 +102,7 @@ Put a long list or text straight between the header and the footer. A wrapper th
 
 - `Sheet` holds `SheetTrigger` and `SheetContent`. `SheetContent` holds `SheetHeader` with `SheetTitle` and an optional `SheetDescription`, then the content, then an optional `SheetFooter`.
 - `SheetTrigger` takes `asChild` around the button that opens the sheet, so focus returns to it. See [Accessibility](../foundations/accessibility.md).
-- `SheetFooter` stacks its buttons by default. A footer with its buttons in a row at the end takes `flex-row justify-end`, and a top divider takes `border-t`, as `SheetForm`'s does. Close is a [`Button`](button.md) with the Outline variant inside `SheetClose`.
+- `SheetFooter` puts its buttons in a row at its end, under a divider like the header's, and on a phone stacks them with the action on top. Close is a [`Button`](button.md) with the Outline variant inside `SheetClose`.
 - A sheet needs no wrapper around its content, and no divider under its header. Both come with it.
 - A wider sheet takes `sm:max-w-*` on `SheetContent`, such as `sm:max-w-2xl`. A plain `max-w-*` loses to the default.
 - A list of items in a sheet sits in a [`Card`](card.md), as Card's file sets out.

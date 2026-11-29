@@ -181,6 +181,10 @@
     "aria-dialog-name",
     "aria-required-children"
   ],
+  "design-language-examples-filters-sheet--open": [
+    "aria-dialog-name",
+    "label-content-name-mismatch"
+  ],
   "design-language-examples-overlays--sheet-nested-scroll": [
     "scrollable-region-focusable"
   ],

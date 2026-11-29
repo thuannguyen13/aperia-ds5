@@ -26,7 +26,7 @@ It fits a field and its action, such as a link to add, and a list people pick fr
 
 - A popover opens beside its trigger, on the side and alignment in Options. The popover is 288 wide by default, and never wider than the room on the screen.
 - When there is no room on its side, the popover opens on the opposite side of the trigger.
-- A popover is as tall as its content and does not scroll. Content taller than the room runs past the edge of the screen, out of reach.
+- A popover is as tall as its content up to the room on the screen, 8 short of its edge, and scrolls inside past it.
 - A list of items, or a command list, placed straight in the popover runs to its edges.
 
 ### Interaction
@@ -35,7 +35,7 @@ It fits a field and its action, such as a link to add, and a list people pick fr
 - Focus moves to the first control inside as the popover opens, or to the panel itself when it holds no control. Tab and Shift+Tab move through the controls inside and wrap, so they never reach the page behind.
 - Escape closes the popover, and focus returns to its trigger. A click outside closes it, and focus stays where people clicked.
 - Nothing dims, and the page behind stays unlocked, so people can scroll it and press its controls.
-- A screen reader hears the trigger as opening a dialog, expanded or collapsed. It hears the panel as a dialog with no name of its own.
+- A screen reader hears the trigger as opening a dialog, expanded or collapsed. It hears the panel as a dialog named by its title, and described by its description.
 
 ### States and feedback
 
@@ -92,7 +92,7 @@ The rules run in order, and the first one that fits decides.
 
 - `Popover` holds `PopoverTrigger` and `PopoverContent`. `PopoverContent` holds an optional `PopoverHeader` with `PopoverTitle` and `PopoverDescription`, then the content.
 - `PopoverTrigger` takes `asChild` around a [`Button`](button.md), so the trigger is the button itself. A trigger that also shows a tooltip nests `PopoverTrigger` inside `TooltipTrigger`, both with `asChild`.
-- `PopoverContent` takes an `aria-label` that names it, such as "Done day". `PopoverTitle` does not name the panel for a screen reader.
+- A `PopoverTitle` names the panel for a screen reader, and a `PopoverDescription` describes it. `PopoverContent` with no title takes an `aria-label` that names it, such as "Done day".
 - A popover that holds a form with a row of buttons ends with Cancel in the Outline variant, then the action.
 - A list of items, or a [`Command`](command.md), goes straight in `PopoverContent`, with no padding classes of its own.
 - A popover that stays open until its task completes takes the app's own `open` state, and the app closes it once the task is done.

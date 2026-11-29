@@ -40,7 +40,7 @@ const preview: Preview = {
             "For Designers",
             "For Developers",
             "What's New",
-            "Code Connect Status",
+            "Status",
           ],
           "Foundations",
           [

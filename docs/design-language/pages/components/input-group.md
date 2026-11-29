@@ -60,7 +60,7 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 | Invalid | A red edge around the whole group, with the error under it in its field | Fix the value |
 | Disabled | The group gray, with its text dimmed | Read it. The control takes no focus. |
 
-A button that is disabled while the control is not also turns the whole group gray, though people can still type.
+A button that is disabled while the control is not leaves the group as it is, and people can still type.
 
 ## The app decides
 
