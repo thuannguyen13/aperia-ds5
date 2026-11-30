@@ -14,6 +14,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { checkAllMdx } from "./lib/example-keys.mjs"
 import {
   PAGES,
   SITE_URL,
@@ -679,6 +680,9 @@ const CORRECTION_LEVEL = {
   "mdx-table": "error",
   // Swept on 2026-11-30 ("edge" for a border), so a new one is an error.
   "edge-border": "error",
+  // Every example was matched to its heading on 2026-11-30, so a stray key or pair is an error.
+  "example-key": "error",
+  "dodont-rule": "error",
 }
 
 /** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
@@ -1882,6 +1886,8 @@ const CORRECTION_CHECKS = [
   ["typography-color", "color on Typography"],
   ["people-user", '"people" for users'],
   ["edge-border", '"edge" for a border'],
+  ["example-key", "an example under no heading"],
+  ["dodont-rule", "a Do and Don't outside a rule"],
   ["label-token", "a name beside a token"],
 ]
 
@@ -1965,6 +1971,18 @@ function main() {
   if (!only.length)
     for (const p of walk(join(ROOT, "components")).filter((f) => f.endsWith(".mdx")))
       findings.push(...checkPagerFences(relative(ROOT, p), read(p)), ...checkMdxTables(relative(ROOT, p), read(p)))
+  // Where each page's live examples sit: a key with no heading, and a Do and Don't under a heading that is no rule.
+  if (!only.length) {
+    const mdx = [...walk(DOCS), ...walk(join(ROOT, "components"))].filter((p) => p.endsWith(".mdx"))
+    const placed = checkAllMdx(ROOT, mdx)
+    for (const f of placed.findings)
+      findings.push({ file: relative(ROOT, f.file), n: f.n, level: CORRECTION_LEVEL[f.check], check: f.check, message: f.message })
+    // What static reading could not follow is named, not guessed at.
+    for (const u of placed.unchecked) {
+      const [file, n, ...rest] = u.split(":")
+      findings.push({ file: relative(ROOT, file), n: Number(n) || 1, level: "warning", check: "example-key", message: `not checked (${rest.join(":").trim() || n}): read it by hand` })
+    }
+  }
 
   // A rule stated on more than one page: the same rule heading, or sentences that share most of their words (a rule
   // copied and lightly reworded, such as "Each part of a card owns its space" and "Each part of a card brings its own

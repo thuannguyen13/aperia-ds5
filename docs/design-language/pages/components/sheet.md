@@ -33,6 +33,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 - A header with the title stays at the top and a footer with the buttons stays at the bottom. What sits between them scrolls, in a body the sheet adds, so the sheet has one scrollbar however long the content is.
 - A title longer than its line ends in "…". The description wraps in full, even a word with no spaces. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - From the tablet width up, a sheet the app widens grows up to the screen less its margins, and no further.
+- From the tablet width up, a sheet from the left or right that has another sheet open over it moves 16 away from its edge and shrinks a little. It returns when that sheet closes. Each sheet under the top one is pushed back once, by the same amount. A sheet from the top or bottom stays in place, and on a phone the sheet underneath stays in place, covered by the one on top. With reduced motion, the sheet underneath stays in place.
 
 ### Interaction
 
@@ -42,7 +43,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 - Tab moves through the sheet's controls in order, the body's first, then the footer's buttons, then the ×, and wraps back to the start. It never reaches the page behind.
 - When a sheet that was opened from its trigger button closes, focus returns to that button. A sheet that the app opens from its own state, such as from a View All link, gives focus back to the button that opened it. From a menu item, focus goes back to the menu's button.
 - A screen reader hears a dialog named by the sheet's title, and described by its description when it has one.
-- A sheet opened from inside a sheet slides in over it, with its own dimmed layer, in the same place. Escape and the × close only the top one, and focus returns to the control that opened it.
+- A sheet opened from inside a sheet slides in over it, with its own dimmed layer, and pushes the sheet underneath back. Escape and the × close only the top one, and focus returns to the control that opened it.
 
 ### States and feedback
 
@@ -50,7 +51,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 |---|---|---|
 | Open | The sheet over the dimmed window, with its header, body, and footer | Read, and close the sheet |
 | Taller than the screen | The header and footer in place, and the body scrolled, with one scrollbar | Scroll the body with the wheel or the keys. Tab reaches the body when it holds no control. |
-| Over another sheet | The second sheet over the first, under a second dimmed layer | Work in the top sheet. Closing it shows the first again. |
+| Over another sheet | The second sheet over the first, under a second dimmed layer. From the tablet width up, the first sheet is pushed back, a little toward the middle and a little smaller | Work in the top sheet. Closing it brings the first back to its place. |
 
 A sheet has no working or refused state of its own. A form in a sheet has them, and [Sheet Form](sheet-form.md) shows them.
 

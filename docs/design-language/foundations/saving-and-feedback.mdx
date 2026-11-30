@@ -4,7 +4,6 @@ import { Toaster } from "aperia-ds5"
 import source from "../pages/foundations/saving-and-feedback.md?raw"
 import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.stories"
 import { savingExamples } from "../examples/behavior"
-import { NotificationSettingsExample } from "../examples/roles-and-permissions.example"
 import { SkillDoc } from "../skill-doc"
 import { Captioned } from "../blocks"
 
@@ -23,12 +22,6 @@ import { Captioned } from "../blocks"
       </Captioned>
     ),
     ...savingExamples,
-    Principles: (
-      <>
-        <NotificationSettingsExample />
-        {savingExamples["Save a choice where it is made"]}
-      </>
-    ),
     Interaction: (
       <Captioned caption="An Add Contact sheet. Type a name and press Escape, and the sheet shows Unsaved Changes before it closes.">
         <Canvas of={SheetFormStories.AddContact} sourceState="none" />

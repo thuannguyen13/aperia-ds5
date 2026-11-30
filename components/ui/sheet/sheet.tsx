@@ -1,7 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { useContext } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useSyncExternalStore,
+} from "react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
@@ -17,7 +23,48 @@ import { OwnBodyContext } from "./own-body"
 // Aperia: closing gives focus back to what opened the sheet, with or without a trigger.
 import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
 
+// Aperia: stacked sheets. The open sheets, in the order they opened, wherever each one's portal renders: a sheet with
+// another sheet open over it is pushed back (`data-stacked`), as Sales Portal did in its globals.css with a sibling
+// selector that cannot reach across portals. Each sheet below the top one is pushed once; the offsets do not add up.
+let openSheets: string[] = []
+const stackListeners = new Set<() => void>()
+const stackStore = {
+  subscribe(listener: () => void) {
+    stackListeners.add(listener)
+    return () => stackListeners.delete(listener)
+  },
+  get: () => openSheets,
+  set(next: string[]) {
+    openSheets = next
+    stackListeners.forEach((listener) => listener())
+  },
+}
+const NO_SHEETS: string[] = []
+
+/** Whether a sheet is open, from its `Sheet`, for its content to join the stack of open sheets. */
+const SheetOpenContext = createContext(false)
+
+/** Whether another sheet is open over this one. While `open`, the sheet joins the stack; closing leaves it at once. */
+function useStacked(open: boolean) {
+  const id = useId()
+  const sheets = useSyncExternalStore(
+    stackStore.subscribe,
+    stackStore.get,
+    () => NO_SHEETS
+  )
+  useEffect(() => {
+    if (!open) return
+    stackStore.set([...stackStore.get().filter((each) => each !== id), id])
+    return () => stackStore.set(stackStore.get().filter((each) => each !== id))
+  }, [open, id])
+  const at = sheets.indexOf(id)
+  return at >= 0 && at < sheets.length - 1
+}
+
 function Sheet({
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Root> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
@@ -28,7 +75,22 @@ function Sheet({
   /** Called when it opens or closes. */
   onOpenChange?: (open: boolean) => void
 }) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+  // Aperia: the sheet knows whether it is open, controlled or not, so its content can join the stack of open sheets.
+  const [ownOpen, setOwnOpen] = React.useState(defaultOpen ?? false)
+  const open = openProp ?? ownOpen
+  return (
+    <SheetOpenContext.Provider value={open}>
+      <SheetPrimitive.Root
+        data-slot="sheet"
+        open={open}
+        onOpenChange={(next) => {
+          setOwnOpen(next)
+          onOpenChange?.(next)
+        }}
+        {...props}
+      />
+    </SheetOpenContext.Provider>
+  )
 }
 
 function SheetTrigger({
@@ -121,6 +183,9 @@ function SheetContent({
   const own = useContext(OwnBodyContext)
   const ownBody = Boolean(own) || formHoldsFooter(children)
   const flush = own === "flush"
+  // Aperia: a sheet with another open over it is pushed back. The phone sidebar (flush) is navigation, open only on a
+  // phone where no sheet is pushed, so it neither joins the stack nor moves.
+  const stacked = useStacked(useContext(SheetOpenContext) && !flush)
   // Aperia: with no SheetDescription, nothing describes the sheet, and Radix does not warn (content-parts.tsx).
   const described = useDescribedBy(
     children,
@@ -141,9 +206,13 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
+        data-stacked={stacked ? "" : undefined}
         className={cn(
           "fixed z-50 flex flex-col gap-0 bg-background bg-clip-padding text-sm text-foreground shadow-lg transition duration-200 ease-in-out",
           flush ? FLUSH : FLOATING,
+          // Aperia: pushed back from the tablet width up, 16px away from its side and to 98%, on the panel's own
+          // transition; a phone's sheet is covered whole, a top or bottom one stays, and reduced motion keeps it still.
+          "motion-safe:sm:data-stacked:data-[side=left]:translate-x-4 motion-safe:sm:data-stacked:data-[side=left]:scale-98 motion-safe:sm:data-stacked:data-[side=right]:-translate-x-4 motion-safe:sm:data-stacked:data-[side=right]:scale-98",
           "data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
           className
         )}

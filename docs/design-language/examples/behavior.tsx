@@ -54,14 +54,8 @@ import { DoDont, Example } from "../blocks"
 
 const noop = () => {}
 
-/** Two channels of one notification, each a switch, with an optional Save button under them for a Don't. */
-function Channels({
-  withSave = false,
-  onFlip,
-}: {
-  withSave?: boolean
-  onFlip?: (on: boolean) => void
-}) {
+/** Two channels of one notification, each a switch that saves as it is flipped. */
+function Channels({ onFlip }: { onFlip?: (on: boolean) => void }) {
   const [value, setValue] = useState({ app: true, email: false })
   return (
     <div className="flex flex-col items-start gap-1">
@@ -87,7 +81,6 @@ function Channels({
           </Label>
         </div>
       ))}
-      {withSave && <Button className="mt-3">Save Changes</Button>}
     </div>
   )
 }
@@ -220,14 +213,6 @@ function StaleSheet() {
 }
 
 export const savingExamples = {
-  "Save a choice where it is made": (
-    <DoDont
-      good={<Channels />}
-      goodNote="each switch saves as it is flipped"
-      bad={<Channels withSave />}
-      badNote="nothing saves until Save Changes"
-    />
-  ),
   "Offer Undo instead of asking first": (
     <DoDont
       good={<TickWithUndo />}

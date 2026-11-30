@@ -16,6 +16,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
+  SheetTrigger,
 } from "@/components/ui/sheet/sheet"
 
 // Test-only stories for tests/behavior/sheet.spec.ts: states no story in components/ui/sheet shows.
@@ -121,3 +122,58 @@ export const OpenedFromAppState: Story = {
     )
   },
 }
+
+/**
+ * A sheet open on load from `side` (right by default), whose Open Second Sheet button opens a right sheet over it,
+ * and that one's Open Third Sheet a third: stacked sheets.
+ */
+function StackedSheets({ side }: { side: "right" | "left" | "top" | "bottom" }) {
+  return (
+    <Sheet defaultOpen>
+      <SheetContent side={side} data-testid="first">
+        <SheetHeader>
+          <SheetTitle>First Sheet</SheetTitle>
+        </SheetHeader>
+        <p className="text-sm">The sheet underneath.</p>
+        <SheetFooter>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button>Open Second Sheet</Button>
+            </SheetTrigger>
+            <SheetContent data-testid="second">
+              <SheetHeader>
+                <SheetTitle>Second Sheet</SheetTitle>
+              </SheetHeader>
+              <p className="text-sm">The sheet on top.</p>
+              <SheetFooter>
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button>Open Third Sheet</Button>
+                  </SheetTrigger>
+                  <SheetContent data-testid="third">
+                    <SheetHeader>
+                      <SheetTitle>Third Sheet</SheetTitle>
+                    </SheetHeader>
+                    <p className="text-sm">The third sheet.</p>
+                  </SheetContent>
+                </Sheet>
+                <SheetClose asChild>
+                  <Button variant="outline">Close Second Sheet</Button>
+                </SheetClose>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+/** Stacked sheets: a right sheet with another right sheet opened over it. */
+export const Stacked: Story = { render: () => <StackedSheets side="right" /> }
+
+/** Stacked sheets over a sheet from the left. */
+export const StackedFromLeft: Story = { render: () => <StackedSheets side="left" /> }
+
+/** Stacked sheets over a sheet from the bottom, which stays in place. */
+export const StackedFromBottom: Story = { render: () => <StackedSheets side="bottom" /> }

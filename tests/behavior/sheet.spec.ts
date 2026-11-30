@@ -234,3 +234,84 @@ test.describe("Interaction", () => {
     await expect(button(page, "View All")).toBeFocused()
   })
 })
+
+test.describe("Stacked sheets", () => {
+  test.use(windowOf(1280, 800))
+  const STACKED = "tests-sheet--stacked"
+  const byId = (page: Page, id: string) => page.getByTestId(id)
+  /** The sheet's push: its `translate` and `scale` once the transition has ended. */
+  async function pushOf(page: Page, id: string) {
+    await settle(page)
+    return byId(page, id).evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { translate: style.translate, scale: style.scale, stacked: element.hasAttribute("data-stacked") }
+    })
+  }
+  const STILL = { translate: "none", scale: "none", stacked: false }
+
+  test("From the tablet width up, a sheet from the left or right that has another sheet open over it moves 16 away from its edge and shrinks a little", async ({
+    page,
+  }) => {
+    await openStory(page, STACKED)
+    expect(await pushOf(page, "first")).toEqual(STILL)
+    await button(page, "Open Second Sheet").click()
+    await expect(byId(page, "second")).toBeVisible()
+    expect(await pushOf(page, "first")).toEqual({ translate: "-16px", scale: "0.98", stacked: true })
+    expect((await pushOf(page, "second")).stacked).toBe(false)
+
+    await openStory(page, "tests-sheet--stacked-from-left")
+    await button(page, "Open Second Sheet").click()
+    await expect(byId(page, "second")).toBeVisible()
+    expect(await pushOf(page, "first")).toEqual({ translate: "16px", scale: "0.98", stacked: true })
+  })
+
+  test("It returns when that sheet closes", async ({ page }) => {
+    await openStory(page, STACKED)
+    await button(page, "Open Second Sheet").click()
+    await expect(byId(page, "second")).toBeVisible()
+    await button(page, "Close Second Sheet").click()
+    await expect(byId(page, "second")).toHaveCount(0)
+    expect(await pushOf(page, "first")).toEqual(STILL)
+  })
+
+  test("Each sheet under the top one is pushed back once, by the same amount", async ({ page }) => {
+    await openStory(page, STACKED)
+    await button(page, "Open Second Sheet").click()
+    await button(page, "Open Third Sheet").click()
+    await expect(byId(page, "third")).toBeVisible()
+    const pushed = { translate: "-16px", scale: "0.98", stacked: true }
+    expect(await pushOf(page, "first")).toEqual(pushed)
+    expect(await pushOf(page, "second")).toEqual(pushed)
+    expect((await pushOf(page, "third")).stacked).toBe(false)
+  })
+
+  test("A sheet from the top or bottom stays in place", async ({ page }) => {
+    await openStory(page, "tests-sheet--stacked-from-bottom")
+    await button(page, "Open Second Sheet").click()
+    await expect(byId(page, "second")).toBeVisible()
+    const first = await pushOf(page, "first")
+    expect(first.stacked).toBe(true)
+    expect({ translate: first.translate, scale: first.scale }).toEqual({ translate: "none", scale: "none" })
+  })
+
+  test("With reduced motion, the sheet underneath stays in place", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await openStory(page, STACKED)
+    await button(page, "Open Second Sheet").click()
+    await expect(byId(page, "second")).toBeVisible()
+    const first = await pushOf(page, "first")
+    expect(first.stacked).toBe(true)
+    expect({ translate: first.translate, scale: first.scale }).toEqual({ translate: "none", scale: "none" })
+  })
+
+  test.describe("a phone", () => {
+    test.use(PHONE)
+    test("On a phone, the sheet underneath stays in place, covered by the one on top", async ({ page }) => {
+      await openStory(page, STACKED)
+      await button(page, "Open Second Sheet").click()
+      await expect(byId(page, "second")).toBeVisible()
+      const first = await pushOf(page, "first")
+      expect({ translate: first.translate, scale: first.scale }).toEqual({ translate: "none", scale: "none" })
+    })
+  })
+})

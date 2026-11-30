@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added: stacked sheets
+
+- **A sheet opened over another pushes the one underneath back.** From the tablet width up, a left or right sheet with
+  another sheet open over it moves 16px away from its edge and scales to 98%, on the panel's own transition, and
+  returns when the top sheet closes. Each sheet under the top one is pushed once; the offsets do not add up. A top or
+  bottom sheet stays in place, a phone's full-screen sheet is not pushed, and reduced motion keeps it still. Every
+  `Sheet`, `SheetForm` and the list toolbar's filter sheet does it with no CSS of the app's; the phone sidebar does
+  not take part. An app that pushed sheets back in its own CSS (Sales Portal's `globals.css`) can drop that rule. The
+  pushed sheet carries `data-stacked`.
+
 ## 0.4.0
 
 ### Breaking: components removed

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Button, Field, FieldError, FieldLabel, Input } from "aperia-ds5"
-import { DoDont } from "../blocks"
+import { DoDont, Example } from "../blocks"
 
 // Live examples for Errors and Validation, keyed by the page's headings.
 
@@ -14,23 +14,21 @@ const check = (next: string) =>
       : "Enter a valid email address."
 
 /**
- * One email field that checks on Save, or on every keystroke for the Don't. `initial` is what is typed when the page
- * opens, and `saved` opens it as if Save had just been pressed, so each preview shows its state before anyone types.
+ * One email field that checks on Save. `initial` is what is typed when the page opens, and `saved` opens it as if Save
+ * had just been pressed, so each preview shows its state before anyone types.
  */
 function EmailForm({
   id,
-  eager = false,
   initial = "",
   saved = false,
 }: {
   id: string
-  eager?: boolean
   initial?: string
   saved?: boolean
 }) {
   const [value, setValue] = useState(initial)
   const [error, setError] = useState<string | null>(
-    eager || saved ? check(initial) : null
+    saved ? check(initial) : null
   )
   const [shown, setShown] = useState(saved)
   return (
@@ -52,7 +50,7 @@ function EmailForm({
           onChange={(event) => {
             const next = event.target.value
             setValue(next)
-            setError(eager ? check(next) : null)
+            setError(null)
           }}
           onBlur={() => shown && setError(check(value))}
         />
@@ -103,12 +101,9 @@ function Refused({ blameFields = false }: { blameFields?: boolean }) {
 
 export const errorsExamples = {
   Interaction: (
-    <DoDont
-      good={<EmailForm id="errors-do-email" initial="dana@north" />}
-      goodNote="still typing, so nothing is red yet"
-      bad={<EmailForm id="errors-dont-email" initial="d" eager />}
-      badNote="one letter typed, and it is already wrong"
-    />
+    <Example caption="Still typing, so nothing is red yet. Press Save Changes, and the field says what is missing.">
+      <EmailForm id="errors-typing-email" initial="dana@north" />
+    </Example>
   ),
   "Keep the save button enabled": (
     <DoDont

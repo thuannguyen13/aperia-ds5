@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. "
     },
     "components/popover.md": {
       "state": "look-again",
