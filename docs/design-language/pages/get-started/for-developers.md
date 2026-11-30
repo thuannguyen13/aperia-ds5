@@ -32,7 +32,7 @@ classes. The `@source` path is relative to the stylesheet. The app's own CSS com
 @import "./app.css";
 ```
 
-That CSS holds only the app's status and chart colors. See [Color](../foundations/color.md) for what an app sets.
+That CSS holds the app's own colors, such as its status and chart colors, and any value it overrides from the template on [Color](../foundations/color.md).
 
 The app wraps its root in `ThemeProvider`, which switches Light and Dark mode:
 
@@ -44,7 +44,7 @@ import { ThemeProvider } from "aperia-ds5/theme-provider"
 
 ## Load the font
 
-The library sets Inter as the font, with the device's own font as the fallback, but it does not download Inter. The app
+The library sets Inter as the font, with the device's own font as the fallback, but it does not download Inter. Inter is shared by every Aperia app; change it only with the design system team. The app
 loads Inter once, at its root, with the font loader it already uses. A Next.js app can use `next/font`, and any app can
 add a Google Fonts link to the page's head.
 
@@ -99,5 +99,5 @@ in its own copy or restyles it in the app's CSS, so every app gets the library's
 ## Where to read
 
 Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page
-has guidance. Coding agents read these same pages from the docs site as they work. An update to a page then reaches
+has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches
 every app at once, with no new version of aperia-ds5.

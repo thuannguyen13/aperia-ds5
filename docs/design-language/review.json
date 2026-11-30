@@ -44,9 +44,9 @@
       "note": ""
     },
     "get-started/for-developers.md": {
-      "state": "look-again",
-      "date": "2026-11-29",
-      "note": "The app's status and chart colors go in the app's own CSS after base.css; the brand file is gone."
+      "state": "reviewed",
+      "date": "2026-11-30",
+      "note": ""
     },
     "get-started/status.md": {
       "state": "changed",
@@ -84,9 +84,9 @@
       "note": ""
     },
     "foundations/color.md": {
-      "state": "changed",
-      "date": "2026-11-29",
-      "note": "New rule, Keep each color for what it marks, replaces the primary-only rule; the Choosing a role rows and the destructive row follow it."
+      "state": "reviewed",
+      "date": "2026-11-30",
+      "note": ""
     },
     "foundations/typography.md": {
       "state": "reviewed",
@@ -109,9 +109,9 @@
       "note": ""
     },
     "foundations/icons.md": {
-      "state": "changed",
-      "date": "2026-11-29",
-      "note": "An icon follows its text, unless the icon itself marks a state or a kind."
+      "state": "reviewed",
+      "date": "2026-11-30",
+      "note": ""
     },
     "foundations/copy.md": {
       "state": "reviewed",
