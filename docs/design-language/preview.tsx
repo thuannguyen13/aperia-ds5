@@ -1,4 +1,5 @@
 import { Badge } from "aperia-ds5"
+import { cn } from "@/lib/utils"
 import PREVIEW from "virtual:docs-preview"
 
 // The Preview label (decided 2026-11-30): a page the review list (review.json) does not publish is shown in full, with a
@@ -19,7 +20,12 @@ export const NO_GUIDANCE_LINE = PREVIEW.noGuidanceLine
 /** The badge beside a Preview page's title, and on its card in an index. */
 export function PreviewBadge({ className }: { className?: string }) {
   return (
-    <Badge variant="secondary" className={className}>
+    // Reset what a title passes down (its tight letter spacing, and its line height through --tw-leading), so the
+    // badge keeps the Badge's own text style, the Small label on Typography (text-xs, 16px line).
+    <Badge
+      variant="secondary"
+      className={cn("leading-4 tracking-normal", className)}
+    >
       Preview
     </Badge>
   )
