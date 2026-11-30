@@ -97,5 +97,5 @@ export const AppOwnsTheSearch: Story = {
 export const NoNoun: Story = {
   args: { empty: false },
   argTypes: { empty: { control: "boolean" } },
-  render: (args) => <DataTable columns={columns} data={args.empty ? [] : INVOICES} />,
+  render: (args) => <DataTable columns={columns} data={(args as { empty?: boolean }).empty ? [] : INVOICES} />,
 }

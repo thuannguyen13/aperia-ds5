@@ -53,7 +53,7 @@ export const FitsOnePage: Story = {
   args: { pageSize: 25 },
   argTypes: { pageSize: { control: "number" } },
   render: function Render(args) {
-    const [pageSize, setPageSize] = useState(Number(args.pageSize))
+    const [pageSize, setPageSize] = useState(Number((args as { pageSize?: number }).pageSize))
     return (
       <ListPager
         page={1}
@@ -71,5 +71,5 @@ export const FitsOnePage: Story = {
 export const NoNoun: Story = {
   args: { total: 312 },
   argTypes: { total: { control: "number" } },
-  render: (args) => <ListPager page={1} total={Number(args.total)} onPageChange={() => {}} />,
+  render: (args) => <ListPager page={1} total={Number((args as { total?: number }).total)} onPageChange={() => {}} />,
 }
