@@ -2,7 +2,7 @@
 
 This file loads when Claude works in `docs/design-language/`. The pages live here, in `pages/`; the design skill's one file, `plugins/aperia-ds5/skills/design/SKILL.md`, links them on the docs site. The root `CLAUDE.md` sends here before any change to a page or to `SKILL.md`.
 
-`page-template.md` in this folder is the standard for every page: the test for every sentence, the sections and how binding each is, the component file, the Writing rules, the shared part names, the Storybook side, and the judgment calls. Read it before writing or changing a page. Since 2026-11-26 it is the only standard: every guidance page follows it.
+`page-template.md` in this folder is the standard for every page: the documentation philosophy and quality test, the sections and what each must and must not hold, the component file, the writing standards and house style, the shared part names, the Storybook side, how to write a page, and the judgment calls. Read it before writing or changing a page. Since 2026-11-26 it is the only standard: every guidance page follows it.
 
 The goal of the docs (stated 2026-11-24): one source of truth that helps people design and code an Aperia app that keeps the same spirit, principles, and consistency in experience and look. Quality and fast lookup come before quantity. The pages are written for non-technical readers (designers, POs, PMs) first and agents second.
 

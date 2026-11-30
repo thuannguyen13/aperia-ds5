@@ -1,14 +1,7 @@
 import type { ReactNode } from "react"
-import { CardContent, Spinner } from "aperia-ds5"
-import {
-  DetailRow,
-  DetailSection,
-  EmptyValue,
-  ListSkeleton,
-  NoneText,
-} from "../recipes"
+import { Spinner } from "aperia-ds5"
+import { ListSkeleton } from "../recipes"
 import { DoDont } from "../blocks"
-import { TitledCard, Wide } from "./shared"
 
 // Live Do / Don't pairs for the Patterns pages on the app's frame, pages and lists, keyed by each page's rule heading.
 
@@ -18,28 +11,6 @@ function PageFrame({ children }: { children: ReactNode }) {
     <div className="flex h-72 w-full max-w-2xl flex-col gap-5 overflow-hidden">
       {children}
     </div>
-  )
-}
-
-/** A record's details with a missing website and phone and an empty priority, shown right or as an app drifts. */
-function Details({ right }: { right: boolean }) {
-  return (
-    <Wide>
-      <TitledCard title="Details">
-        <CardContent className="pb-4">
-          <DetailSection>
-            <DetailRow label="Owner">Dana Whitfield</DetailRow>
-            <DetailRow label="Website">
-              {right ? <EmptyValue /> : "N/A"}
-            </DetailRow>
-            <DetailRow label="Phone">{right ? <EmptyValue /> : "-"}</DetailRow>
-            <DetailRow label="Priority">
-              {right ? <NoneText>No priority</NoneText> : null}
-            </DetailRow>
-          </DetailSection>
-        </CardContent>
-      </TitledCard>
-    </Wide>
   )
 }
 
@@ -69,17 +40,6 @@ export const loadingExamples = {
       }
       goodNote="the page's shape, so nothing moves when it lands"
       badNote="a spinner on an empty page"
-    />
-  ),
-}
-
-export const missingValueExamples = {
-  "Show a missing value as a dash": (
-    <DoDont
-      good={<Details right />}
-      bad={<Details right={false} />}
-      goodNote="a gray dash, and “No priority” for an empty optional field"
-      badNote="N/A, a hyphen and a blank"
     />
   ),
 }

@@ -4,11 +4,8 @@ Status shows which state a record is in, such as Draft, Active, or Overdue.
 
 ## Principles
 
-- A status always names its state in a word, and its color only helps people find the state at a glance.
-- A table shows a status in its own column, named after the field, such as Stage or Status, with a badge in each cell.
-- A page header shows a status as a property, with its label over the badge.
-- A card shows a status as a badge after the item's name, and a board shows it as a badge in each column's header.
-- A status that people can change sits beside a small button that opens the change. The badge itself never acts as a button.
+- **A status is a word first.** It always names its state, and its color only helps users find it at a glance.
+- **A status shows a state; it never acts.** A status users can change sits beside a small button that opens the change, so the badge is never mistaken for a button.
 
 ## The app decides
 
@@ -21,14 +18,14 @@ Status shows which state a record is in, such as Draft, Active, or Overdue.
 | Form | Use when |
 |---|---|
 | Plain badge | A state with no color of its own, such as one stage among many |
-| Colored badge | A state people must notice, such as Overdue, Active, or Closed |
+| Colored badge | A state users must notice, such as Overdue, Active, or Closed |
 | Dot and word | A condition inside a line of text or a dense cell, such as "2 failed" in an import's summary |
 
 ## Rules
 
 ### Use one word and one color for each state
 
-A table, the record's page header, a card, and a board column show the same badge for the same state, so people learn each state once.
+A table, the record's page header, a card, and a board column show the same badge for the same state, so users learn each state once.
 
 - **Do:** Show Overdue as the same red badge in a table and in a page header.
 - **Don't:** Write "Overdue" in one place and "Late" in another, or show Active green in the table and blue on the board.
@@ -49,7 +46,20 @@ A card, a row, a tile's number, and a switch never take a status color, because 
 
 ## Composition
 
-- The library ships no status colors. The app defines its status pairs once in its brand file, from [assets/brand.example.css](../assets/brand.example.css). Each pair is a fill and its text, such as `--color-status-green` and `--color-status-green-foreground`, with Dark values under `.dark`.
+- The library ships no status colors. The app defines its status pairs once, in its own CSS imported after `aperia-ds5/base.css`. Each pair is a fill and its text, such as `--color-status-green` and `--color-status-green-foreground`, with Dark values under `.dark`, and Tailwind turns each into classes such as `bg-status-green`. Use a pale fill with deep text, and give the same name to the same state in every pair.
+
+```css
+@theme {
+  --color-status-green: #dcf3e4;
+  --color-status-green-foreground: #14663a;
+}
+
+.dark {
+  --color-status-green: #12331f;
+  --color-status-green-foreground: #86dca8;
+}
+```
+
 - Map each state to its word and its classes in one place in the app, and render [`Badge`](../components/badge.md) from that map on every screen. Never wrap `Badge` in a component of the app's own.
 
 ```tsx
@@ -73,4 +83,4 @@ const { label, variant, className } = STAGE[record.stage]
   2 failed
 </span>
 ```
-
+- A card shows a status as a badge after the item's name, and a board shows it as a badge in each column's header.

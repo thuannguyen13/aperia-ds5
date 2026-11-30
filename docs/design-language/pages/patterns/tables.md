@@ -1,25 +1,25 @@
 # Tables
 
-Tables help people compare records by scanning down their columns, and open the one they need.
+Tables help users compare records by scanning down their columns, and open the one they need.
 
 ## When to use
 
 Use a table when both of these hold:
 
 - Every record has the same kinds of values, so each column holds one kind.
-- People compare records by scanning down a column.
+- Users compare records by scanning down a column.
 
 It fits the records that are a page's subject, such as prospects, and the records that belong to a page's record, such as an opportunity's line items.
 
 ## When not to use
 
 - For one record's own values, which have no columns to compare, use a [Card](../components/card.md) with its values lined up in one column.
-- For tasks or notes that share no columns, which people read one after another, use an [Item](../components/item.md) list in a card.
+- For tasks or notes that share no columns, which users read one after another, use an [Item](../components/item.md) list in a card.
 
 ## Principles
 
-- A row opens its record, on its own page or in a sheet. See [Forms in Sheets](forms-in-sheets.md) for which. In a view with several panes, a row opens its record in the pane beside the table, as the rule to show details in a pane on [App Shell](../foundations/app-shell.md) says.
-- A band heads each group of rows, with the group's name and, at its end, a total or buttons.
+- **A row is the way into its record.** A click anywhere on a row opens the record, so users never hunt for a link.
+- **Groups read as one block.** A heading band names each group and carries its total, so users see each group's size before reading its rows.
 
 ## The app decides
 
@@ -32,7 +32,7 @@ It fits the records that are a page's subject, such as prospects, and the record
 | Content                                                                                                          | View                                                                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Records that are the page's subject, such as prospects                                                           | A table in a white box, under the list toolbar, which [`DataTable`](../components/data-table.md) draws. See [Card](../components/card.md) and [List Toolbar](list-toolbar.md). |
-| Records that belong to the page's record and that people compare by columns, such as an opportunity's line items | A table in a card, with no toolbar. See [Sort](sort.md) for the card's header.                                                                                                 |
+| Records that belong to the page's record and that users compare by columns, such as an opportunity's line items | A table in a card, with no toolbar. See [Sort](sort.md) for the card's header.                                                                                                 |
 
 ## Rules
 
@@ -45,11 +45,11 @@ In a card, the first divider is the one under the headings, so the table belongs
 
 ### Put a row's actions in its More Actions menu
 
-Put a row's actions in a More Actions (⋯) menu at the row's end, so no one deletes data by accident. Bring out up to 2 actions that people use often, as icon buttons beside the More Actions button. Put a destructive action last in the menu, after a divider. It is still confirmed. See [Confirmations and Delete](confirmations-and-delete.md).
+Put a row's actions in a More Actions (⋯) menu at the row's end, so no one deletes data by accident. Bring out up to 2 actions that users use often, as icon buttons beside the More Actions button. Put a destructive action last in the menu, after a divider. It is still confirmed. See [Confirmations and Delete](confirmations-and-delete.md).
 
 When a row has 2 actions or fewer, show them as buttons, with no menu. A button that shows only on hover also shows on keyboard focus, and stays visible on a touch screen.
 
-- **Do:** Put a row's less frequent actions in the menu, and bring out the one people use most, such as Mark Complete.
+- **Do:** Put a row's less frequent actions in the menu, and bring out the one users use most, such as Mark Complete.
 - **Don't:** Line up an icon button for every action on each row, such as Edit, Reassign, and Delete.
 
 ## Composition
@@ -94,3 +94,5 @@ can be reordered.
 ```
 
 - The band keeps the `muted` fill under the pointer, so it never reads as a hovered row.
+- A row opens its record on its own page or in a sheet; see [Forms in Sheets](forms-in-sheets.md) for which. In a view with several panes, it opens in the pane beside the table, as the rule to show details in a pane on [App Shell](../foundations/app-shell.md) says.
+- A group's heading band holds the group's name and, at its end, a total or buttons.

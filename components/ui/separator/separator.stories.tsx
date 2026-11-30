@@ -12,12 +12,19 @@ const meta: Meta<typeof Separator> = {
       control: "select",
       options: ["horizontal", "vertical"],
       description: "Whether the line runs across or down.",
-      table: { type: { summary: '"horizontal" | "vertical"' }, defaultValue: { summary: '"horizontal"' } },
+      table: {
+        type: { summary: '"horizontal" | "vertical"' },
+        defaultValue: { summary: '"horizontal"' },
+      },
     },
     decorative: {
       control: "boolean",
-      description: "Whether screen readers skip the line. Set `false` when it divides content that people read as separate.",
-      table: { type: { summary: "boolean" }, defaultValue: { summary: "true" } },
+      description:
+        "Whether screen readers skip the line. Set `false` when it divides content that users read as separate.",
+      table: {
+        type: { summary: "boolean" },
+        defaultValue: { summary: "true" },
+      },
     },
   },
 }
@@ -52,13 +59,13 @@ export const Vertical: Story = {
 /** A line between two groups of a list. */
 export const InNav: Story = {
   render: () => (
-    <div className="w-64 flex flex-col gap-1">
-      <p className="font-medium text-sm px-2">Section A</p>
-      <p className="text-sm text-muted-foreground px-2">Item 1</p>
-      <p className="text-sm text-muted-foreground px-2">Item 2</p>
+    <div className="flex w-64 flex-col gap-1">
+      <p className="px-2 text-sm font-medium">Section A</p>
+      <p className="px-2 text-sm text-muted-foreground">Item 1</p>
+      <p className="px-2 text-sm text-muted-foreground">Item 2</p>
       <Separator className="my-1" />
-      <p className="font-medium text-sm px-2">Section B</p>
-      <p className="text-sm text-muted-foreground px-2">Item 3</p>
+      <p className="px-2 text-sm font-medium">Section B</p>
+      <p className="px-2 text-sm text-muted-foreground">Item 3</p>
     </div>
   ),
 }

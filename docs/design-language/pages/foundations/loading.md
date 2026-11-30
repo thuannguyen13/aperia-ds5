@@ -1,38 +1,43 @@
 # Loading
 
-A loading state shows where content will appear while its data arrives, so people can wait without the screen shifting when it lands.
+Loading follows one pattern across the interface, so users see where content will appear and nothing shifts when it arrives.
 
 ## Principles
 
-- The blocks sit where the real parts will be, in the page's order, with the same space between sections as the page.
-- A page that fills the full width loads at the full width too, so the column does not widen when the page lands.
-- Tiles load in the same grid as the real tiles, and a list on a phone loads with its filters and Sort as two icon buttons.
-
-## Choosing a layout
-
-See [Saving and Feedback](saving-and-feedback.md) for a button or a file at work.
-
-| Layout | Blocks |
-|---|---|
-| Table page | Title and its buttons, any tiles, the list toolbar's search, filters, and Sort, the table's headings and rows, then the count in the footer |
-| Board page | The same header and toolbar, with the Board / Table switch first, then a column of card blocks for each of the board's columns in place of the table |
-| Record page | The page header's title and actions, then each section in its own place, such as a row of tiles or a card with a block for each row or field |
-| Card | The card's title, then a block for each row or field it will show |
+- **A wait never looks like an empty screen.** Every wait shows the shape of what is coming, so users know the app is still at work.
+- **Users keep what they already see.** While new results load, the last ones stay on screen, dimmed, so the list holds still and users keep their place.
 
 ## Rules
 
 ### Load in the page's own shape
 
-Give each block the size of the real part it stands in for, so nothing moves when the data lands. Size the title to the page's name, give the toolbar one block per filter, and give each column its real width. A row has its real height, which is taller for a row with a second line.
+Draw each loading block at the size of the part it stands in for, in the page's order and with the page's space between sections, so nothing moves when the data arrives. See [Page Layout](page-layout.md) for that space. Size the title's block to the page's name, give the list toolbar one block per filter, and give each column its real width and each row its real height, which is taller for a row with a second line.
 
-- **Do:** Show the page's title, filters, and rows as muted blocks at their real widths and heights.
+- **Do:** Show a record page's tiles and cards as blocks in their own places.
 - **Don't:** Put a spinner in the middle of an empty page.
+
+## Reference
+
+### Layouts
+
+Each kind of page or card that waits for data has one loading layout. See [Saving and Feedback](saving-and-feedback.md) for a button or a file at work.
+
+| Layout | Blocks |
+|---|---|
+| Table page | The title, any tiles in the real tiles' grid, the list toolbar's search, filters, Sort, and the list's actions, the table's headings and rows, then the count in the footer |
+| Board page | The same title and toolbar, with the Board / Table switch before Sort, then a column of card blocks for each of the board's columns in place of the table |
+| Record page | The page header's title and actions, then each section in its own place, such as a row of tiles or a card with a block for each row or field |
+| Card | The card's title, then a block for each row or field it will show |
+
+On a phone, the list toolbar loads with Filter and Sort as two icon buttons at the end of the search.
 
 ## Composition
 
 - Build every loading state from [`Skeleton`](../components/skeleton.md) inside [`AppContent`](../components/app-shell.md), where the page will be, so the blocks get the same space between sections as the page.
 - Take the sizes from the page. They are the title's width, the number of filters and toolbar buttons, each column's share of the width, the row count, and the row height.
 - A page that renders `FullWidth` renders it in its skeleton too.
+- A list that changes while users type, such as search results, keeps its last results dimmed. See [Global Search](../patterns/global-search.md) for its results and [Motion](motion.md) for when the list shrinks.
+- Give a skeleton a visually hidden status line that reads "Loading", so a screen reader announces it.
 - A record page or a card is composed from `Skeleton` blocks in the same way, in the page's own layout.
 - The list skeleton, for a table page and a board page, is a recipe the app builds:
 

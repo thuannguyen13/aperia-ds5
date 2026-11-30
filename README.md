@@ -235,18 +235,17 @@ import from one of these packages can be allowed with `// eslint-disable-next-li
 overlay and motion, and the blue primary `#0058cc` in both modes. The components already use it, so an app adds nothing
 for the shared look.
 
-An app sets only its own **status and chart colors**, in one file imported after the library:
+An app sets only its own **status and chart colors**, in its own CSS imported after the library:
 
 ```css
 @import "tailwindcss";
 @import "aperia-ds5/base.css";
 @source "../node_modules/aperia-ds5/dist";
-@import "./brand.css";
+@import "./app.css";
 ```
 
 What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the
-design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". The
-model file is [brand.example.css](docs/design-language/pages/assets/brand.example.css). Don't override shared
+design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". Don't override shared
 tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
 
 For your own markup, `surface` (card fill, edge, shadow, `rounded-xl`) and `control` (control fill, edge, shadow) give

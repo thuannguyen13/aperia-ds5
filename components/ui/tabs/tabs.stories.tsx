@@ -87,7 +87,7 @@ export const WithIcons: Story = {
   ),
 }
 
-/** A tab people cannot select. */
+/** A tab users cannot select. */
 export const Disabled: Story = {
   render: () => (
     <Tabs defaultValue="account">

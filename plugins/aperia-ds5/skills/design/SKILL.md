@@ -39,7 +39,7 @@ rules. The installed types and components still show how to use each component.
 
 ## Purpose
 
-The design language serves Aperia's enterprise apps in finance and AI, where people work in dense, information-heavy
+The design language serves Aperia's enterprise apps in finance and AI, where users work in dense, information-heavy
 screens. It makes complex information easier to digest without taking away any of its value or making the work slower
 or harder. Every Aperia app shares the same interaction patterns, element placement, and expectations: a person who
 knows one app finds the search, the filters, and a record's actions in the same places in the next one. The pages are
@@ -56,7 +56,7 @@ under The app decides.
   ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 - **Nothing moves unexpectedly** ([Loading](https://aperia-ds5.vercel.app/llms/foundations/loading.md),
   [Empty States](https://aperia-ds5.vercel.app/llms/foundations/empty-states.md)).
-- **Say only what people need to act** ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
+- **Say only what users need to act** ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
 - **Alignment is the taste** ([Spacing and Sizes](https://aperia-ds5.vercel.app/llms/foundations/spacing-and-sizes.md)).
 
 The pages hold principles, not strict laws, and [How binding each section is](#how-binding-each-section-is) says which
@@ -65,8 +65,7 @@ sections an app must follow. When no page covers a case, choose what keeps the s
 ## What the app owns
 
 - Its logo and product name.
-- Its status and chart colors, in a brand file modeled on
-  [brand.example.css](https://aperia-ds5.vercel.app/llms/assets/brand.example.css), and its avatar colors
+- Its status and chart colors, in the app's own CSS imported after `aperia-ds5/base.css`, and its avatar colors
   ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md), The app decides).
 - Loading the Inter font ([For Developers](https://aperia-ds5.vercel.app/llms/get-started/for-developers.md)).
 - Its sidebar, `components/layout/app-sidebar.tsx`, built from the Sidebar parts
@@ -92,12 +91,12 @@ A page opens with its title and a lead, then has only the sections it has someth
 |---|---|
 | When to use | When a component is the right choice, then real cases of it |
 | When not to use | What separates each close alternative from the component, with a link to it |
-| Principles | What every Aperia app shares, written as what people see on the screen |
-| Behavior | What the component does by itself, in its layout and sizing, in how people work it, and in each state |
+| Principles | What every Aperia app shares: a decision in bold, then what it protects for users |
+| Behavior | What the component does by itself, in its layout and sizing, in how users work it, and in each state |
 | The app decides | What each app chooses for itself, such as which pages its sidebar lists |
 | Options | Every variant and size of a component, with what each is for |
 | Choosing a … | Which option fits which case, with the reason |
-| Rules | The mistakes to avoid, each with a reason when people would ask why, and a Do and a Don't |
+| Rules | The mistakes to avoid, each with a reason when readers would ask why, and a Do and a Don't |
 | Reference | Tables to look things up in, such as the words of each message |
 | Composition | Which components and recipes to use and how they combine |
 
@@ -114,7 +113,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 ## Order of work
 
 1. **Fetch the index** and compare its version with the app's, as [Read the pages live](#read-the-pages-live) says.
-2. **Check the app's CSS and font.** `aperia-ds5/base.css` comes after Tailwind, then the brand file, and nothing else
+2. **Check the app's CSS and font.** `aperia-ds5/base.css` comes after Tailwind, then the app's own CSS, and nothing else
    restyles a token or a `data-slot`. The app loads Inter.
 3. **Check the shell.** The app wires one shell in its layout
    ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
@@ -125,7 +124,11 @@ A page opens with its title and a lead, then has only the sections it has someth
 6. **Fetch the component's page and its guidance page**, then place it where
    [App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md), Choosing a place, says.
 7. **Write the copy** by [Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md) and
-   [Message Templates](https://aperia-ds5.vercel.app/llms/foundations/copy-templates.md).
+   [Message Templates](https://aperia-ds5.vercel.app/llms/foundations/copy-templates.md). Read the screen first: learn
+   what the element does, who sees it, and what happens after, such as what a button saves ("Save Changes" for an
+   edit, "Add Contact" for a new record), never naming it from another form's text alone. Then take the words from the
+   message's template or the element's row under By element, then apply the mechanics: punctuation, abbreviations,
+   dates, money, phone numbers, and plurals.
 8. **Measure alignment** in the browser with `getBoundingClientRect`.
 9. **Run the screenshot review and the review checklist.**
 
@@ -146,7 +149,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | A list's count and pages | [`ListPager`](https://aperia-ds5.vercel.app/llms/components/list-pager.md) |
 | Any other table | [`Table`](https://aperia-ds5.vercel.app/llms/components/table.md), with `opensOnClick` on each row that opens its record |
 | A row's actions | A More actions [`DropdownMenu`](https://aperia-ds5.vercel.app/llms/components/dropdown-menu.md) ([Tables](https://aperia-ds5.vercel.app/llms/patterns/tables.md)) |
-| Rows people order by hand | [`SortableList`](https://aperia-ds5.vercel.app/llms/components/sortable-list.md) |
+| Rows users order by hand | [`SortableList`](https://aperia-ds5.vercel.app/llms/components/sortable-list.md) |
 | Adding or editing a record | [`FormSheet`](https://aperia-ds5.vercel.app/llms/components/sheet-form.md) around `SheetForm` |
 | A label with its control and messages | [`Field`](https://aperia-ds5.vercel.app/llms/components/field.md) with `FieldLabel` ([Forms in Sheets](https://aperia-ds5.vercel.app/llms/patterns/forms-in-sheets.md)) |
 | Up to 10 options that are not records | [`Select`](https://aperia-ds5.vercel.app/llms/components/select.md) |
@@ -156,11 +159,11 @@ A page opens with its title and a lead, then has only the sections it has someth
 | An amount of money | [`MoneyInput`](https://aperia-ds5.vercel.app/llms/components/money-input.md) |
 | Files on a form, or a file the app reads itself | [`FilePicker`](https://aperia-ds5.vercel.app/llms/components/file-picker.md), or [`FileDrop`](https://aperia-ds5.vercel.app/llms/components/file-drop.md) |
 | Confirming a delete | [`AlertDialog`](https://aperia-ds5.vercel.app/llms/components/alert-dialog.md) ([Confirmations and Delete](https://aperia-ds5.vercel.app/llms/patterns/confirmations-and-delete.md)) |
-| A task people work through over the page, such as a review of many rows or a step with a few fields | [`Dialog`](https://aperia-ds5.vercel.app/llms/components/dialog.md) |
+| A task users work through over the page, such as a review of many rows or a step with a few fields | [`Dialog`](https://aperia-ds5.vercel.app/llms/components/dialog.md) |
 | Something that cannot be used now | The control, disabled, inside [`ReasonTooltip`](https://aperia-ds5.vercel.app/llms/components/reason-tooltip.md) |
-| A group of items people scan or act on | [`Card`](https://aperia-ds5.vercel.app/llms/components/card.md), with a header only when nothing else names the group |
+| A group of items users scan or act on | [`Card`](https://aperia-ds5.vercel.app/llms/components/card.md), with a header only when nothing else names the group |
 | Nothing to show | The [`Empty`](https://aperia-ds5.vercel.app/llms/components/empty.md) parts, or `NoResults` when a search or filters match nothing |
-| A message about the page or form people work in | [`Alert`](https://aperia-ds5.vercel.app/llms/components/alert.md) |
+| A message about the page or form users work in | [`Alert`](https://aperia-ds5.vercel.app/llms/components/alert.md) |
 | A record's state | [`Badge`](https://aperia-ds5.vercel.app/llms/components/badge.md) |
 | A finished action | `toast`, through one [`Toaster`](https://aperia-ds5.vercel.app/llms/components/sonner.md) |
 | A picture of a person or a record | [`Avatar`](https://aperia-ds5.vercel.app/llms/components/avatar.md) |
@@ -221,7 +224,7 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
       ([Avatar](https://aperia-ds5.vercel.app/llms/components/avatar.md)).
 - [ ] A record's form opens in a dialog instead of a sheet
       ([Forms in Sheets](https://aperia-ds5.vercel.app/llms/patterns/forms-in-sheets.md)).
-- [ ] A field turns red while people type, the save button waits for a valid form, or a refused form closes
+- [ ] A field turns red while users type, the save button waits for a valid form, or a refused form closes
       ([Errors and Validation](https://aperia-ds5.vercel.app/llms/foundations/errors-and-validation.md)).
 - [ ] A switch or a pick has a Save button
       ([Saving and Feedback](https://aperia-ds5.vercel.app/llms/foundations/saving-and-feedback.md)).

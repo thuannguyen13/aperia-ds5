@@ -89,12 +89,12 @@ const meta: Meta<typeof Combobox> = {
       control: false,
       table: { type: { summary: "boolean" } },
       description:
-        "Highlights the first match as people type, so Enter picks it.",
+        "Highlights the first match as users type, so Enter picks it.",
     },
     disabled: {
       control: false,
       table: { type: { summary: "boolean" } },
-      description: "Stops people from using the field.",
+      description: "Stops users from using the field.",
     },
   },
 }
@@ -121,7 +121,7 @@ const timezones = [
   { value: "Europe", items: ["London (GMT)", "Berlin (CET)"] },
 ]
 
-/** One option from a list, narrowed as people type. */
+/** One option from a list, narrowed as users type. */
 export const Default: Story = {
   render: () => (
     <Field className="w-64">

@@ -1,12 +1,12 @@
 # Field
 
-A field gives a control its name, its help text, and its error, so people know what to enter and what to fix.
+A field gives a control its name, its help text, and its error, so users know what to enter and what to fix.
 
 ## When to use
 
 Use a field when both of these hold:
-- A control takes a value or a choice that people set, in a form, a sheet, or a dialog.
-- People need its name from the screen, with a place under it for a line of help or an error.
+- A control takes a value or a choice that users set, in a form, a sheet, or a dialog.
+- Users need its name from the screen, with a place under it for a line of help or an error.
 
 It fits each input, select, textarea, switch, and checkbox of a form. It also fits a group of related choices, such as
 the radio buttons for a contact method, under one legend that names the group.
@@ -21,10 +21,9 @@ the radio buttons for a contact method, under one legend that names the group.
 
 ## Principles
 
-- A text control's label sits above it. A switch's, a checkbox's, or a radio button's label sits beside it.
-- Help text and an error sit under the control, and the help text comes first when a field has both.
-- The fields of one form run in one column and are spaced alike. See
-  [Spacing and Sizes](../foundations/spacing-and-sizes.md).
+- **Labels sit where users look first.** A text control's label sits above it, and a checkbox's, radio button's, or switch's label sits beside it, so each label reads with its control.
+- **Help comes before errors.** Help text and an error sit under the control, help first, so users read the guidance and then the problem.
+- **A form reads as one column.** Its fields run in one column, spaced alike, so users move down the form without searching.
 
 ## Behavior
 
@@ -49,7 +48,7 @@ the radio buttons for a contact method, under one legend that names the group.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Default | The label over the control | Fill in the control |
 | With help text | A muted line under the control | Read it while they fill in the control |
@@ -99,7 +98,7 @@ The rules run in order.
 
 | Rule | Why |
 |---|---|
-| Use `legend` for the title of a section that holds several fields. | It reads as a heading, so people scan the form by its sections. |
+| Use `legend` for the title of a section that holds several fields. | It reads as a heading, so users scan the form by its sections. |
 | Use `label` for a question over radio buttons or checkboxes. | It is the size of any field's label, so the choices read as one field and not as a section. |
 
 ## Rules
@@ -114,6 +113,7 @@ legend before each choice.
 
 ## Composition
 
+- Space a form's fields as [Spacing and Sizes](../foundations/spacing-and-sizes.md) sets.
 - A field is `Field` around `FieldLabel`, the control, `FieldDescription`, and `FieldError`. Set the label's `htmlFor`
   to the control's `id`, or selecting the label does nothing.
 - A switch, a checkbox, or a radio button with help text takes a `FieldContent` that holds the `FieldLabel` and the

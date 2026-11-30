@@ -1,12 +1,12 @@
 # Radio Group
 
-A radio group lets people choose one option from a set while they see every option.
+A radio group lets users choose one option from a set while they see every option.
 
 ## When to use
 
 Use a radio group when all of these hold:
-- People pick exactly one option, and picking another replaces it.
-- The options are short labels, or labels with a line of explanation, that people compare while they choose.
+- Users pick exactly one option, and picking another replaces it.
+- The options are short labels, or labels with a line of explanation, that users compare while they choose.
 - The screen has room to show every option at once.
 
 It fits a reason chosen from a handful, such as why a deal was lost, and the scope of a rule, such as every product or
@@ -15,21 +15,16 @@ table picks one row of that table, such as the Primary contact.
 
 ## When not to use
 
-- For a list that stays closed until people open it, which saves room, use a [Select](select.md). A radio group shows
-  every option, so people compare them without opening anything.
-- For a list too long to show, or for records people find by typing, use a [Combobox](combobox.md).
-- For options that people mark in any number, use a [Checkbox](checkbox.md). Picking a radio button clears the
+- For a list that stays closed until users open it, which saves room, use a [Select](select.md). A radio group shows
+  every option, so users compare them without opening anything.
+- For a list too long to show, or for records users find by typing, use a [Combobox](combobox.md).
+- For options that users mark in any number, use a [Checkbox](checkbox.md). Picking a radio button clears the
   others, and marking a checkbox clears nothing.
 - For one yes or no, use a Checkbox when the answer is saved with a form, or a [Switch](switch.md) when it takes effect
   as it flips. A yes or no is one state and not a choice among options.
 - For a choice that changes how the page shows its content as soon as it is made, such as Board or Table, use a
   [Toggle Group](toggle-group.md). A toggle group sits in a toolbar and applies at once, and a radio group waits for
   the form's Save.
-
-## Principles
-
-- A column of radio buttons in a table has a heading that names the pick, such as Primary, and the cell of each row
-  holds one radio button.
 
 ## Behavior
 
@@ -42,7 +37,7 @@ table picks one row of that table, such as the Primary contact.
 
 ### Interaction
 
-- A click on a radio button or on its label picks it. A click on the picked option leaves it picked, so people cannot
+- A click on a radio button or on its label picks it. A click on the picked option leaves it picked, so users cannot
   clear a pick.
 - Tab moves into the group once. Focus lands on the picked option, or on the first option when none is picked, and
   the next Tab leaves the group.
@@ -55,7 +50,7 @@ table picks one row of that table, such as the Primary contact.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Unpicked | An empty circle on each option, when no option starts picked | Pick one option |
 | Picked | A filled circle on one option | Pick another option. Nothing clears the pick. |
@@ -87,7 +82,7 @@ The rules run in order.
 | Rule | Why |
 |---|---|
 | Use the radio button alone for a pick on a table row. | The row names it, as in "Primary: Dana Lee", and the cell stays as narrow as the circle. |
-| Use choice cards for options that each need a title and a line of explanation. | The whole card is the target, and the picked card is tinted, so people compare the options. |
+| Use choice cards for options that each need a title and a line of explanation. | The whole card is the target, and the picked card is tinted, so users compare the options. |
 | Use a row for a few short options. | A row takes one line of a dense form. |
 | Use a column for every other group. | Each option keeps a line of its own, and help text wraps under its label. |
 
@@ -96,13 +91,14 @@ The rules run in order.
 ### Give an optional pick a None option
 
 Put an option for none in the list. A picked radio button cannot be cleared, so a group with no way back to
-nothing picked leaves people stuck with a choice they did not mean to make.
+nothing picked leaves users stuck with a choice they did not mean to make.
 
 - **Do:** Add an option that names the empty choice, such as None among a contact method's options.
 - **Don't:** Leave an optional group with no option for nothing, so a pick made by mistake stays.
 
 ## Composition
 
+- A column of radio buttons in a table has a heading that names the pick, such as Primary, and each row holds one radio button.
 - A group is `RadioGroup` holding a [`Field`](field.md) with `orientation="horizontal"` for each option, which holds a
   `RadioGroupItem` and a `FieldLabel` whose `htmlFor` is the item's `id`.
 - Put each label and its help text in a `FieldContent`, so the help text sits under the label. Add no margin to the
@@ -117,7 +113,7 @@ nothing picked leaves people stuck with a choice they did not mean to make.
   target.
 - A choice card holds the radio button and its text in a `Field`, inside a `FieldLabel`.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:31b39d86c29c -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:84154de37ef1 -->
 
 ## Usage
 
@@ -272,12 +268,12 @@ export function RadioGroupAsChoiceCards() {
 | --- | --- | --- | --- |
 | `value` | `string` |  | The picked option's value, for a group the app controls. Pass it with `onValueChange`. |
 | `defaultValue` | `string` |  | The option picked at the start, for a group that keeps its own state. |
-| `onValueChange` | `(value: string) => void` |  | Called with the value of the option people pick. |
-| `disabled` | `boolean` |  | Stops people from picking any option. |
+| `onValueChange` | `(value: string) => void` |  | Called with the value of the option users pick. |
+| `disabled` | `boolean` |  | Stops users from picking any option. |
 
 ### RadioGroupItem
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` (required) | `string` |  | The value the group takes when people pick this option. |
-| `disabled` | `boolean` |  | Stops people from picking this option. |
+| `value` (required) | `string` |  | The value the group takes when users pick this option. |
+| `disabled` | `boolean` |  | Stops users from picking this option. |

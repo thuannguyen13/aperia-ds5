@@ -1,27 +1,26 @@
 # Date Picker
 
-A date picker helps people choose a day, or a span of days, from a calendar, with no date to mistype.
+A date picker helps users choose a day, or a span of days, from a calendar, with no date to mistype.
 
 ## When to use
 
 Use a date picker when both of these hold:
 - The value is one day, or one span with a start and an end.
-- A calendar helps people choose it, because the day sits in a month or a week they can see, or because some days cannot be picked.
+- A calendar helps users choose it, because the day sits in a month or a week they can see, or because some days cannot be picked.
 
 It fits a task's due date, an opportunity's expected close, and the day a figure was counted. A span fits a report's period, such as the days a request was made.
 
 ## When not to use
 
 - For a month grid that stays open on the page, instead of opening from a field, use a [Calendar](calendar.md).
-- For a few ready-made spans, such as This Quarter or Last 12 Months, use a [Select](select.md). A date picker fits a span that people set themselves.
+- For a few ready-made spans, such as This Quarter or Last 12 Months, use a [Select](select.md). A date picker fits a span that users set themselves.
 - For a list's own day filter, use the [List Toolbar](list-toolbar.md), which holds the range picker and applies it at once.
 - For a value that is not a day, such as a time of day or an amount, use an [Input](input.md) or a [Money Input](money-input.md).
 
 ## Principles
 
-- A picked day reads as MM/DD/YYYY and a span as From and To, as dates read everywhere. See [Copy](../foundations/copy.md).
-- A span has either end open, so people can set a start with no end, or an end with no start.
-- A date picker in a form is as wide as the controls above and below it, so their edges line up.
+- **Dates read as they do everywhere.** A picked day reads MM/DD/YYYY and a span as From and To, so dates match the rest of the app.
+- **A span can be open at either end.** Users can set a start with no end, or an end with no start.
 
 ## Behavior
 
@@ -40,7 +39,7 @@ It fits a task's due date, an opportunity's expected close, and the day a figure
 - Picking the picked day again keeps it and closes the calendar, as any pick does. In a field of one day, only Clear empties the field.
 - Tab leaves the day grid for Clear, then the previous and next month buttons, then the month and year lists. Clear shows only while a day is picked.
 - Clear empties the field, closes the calendar, and returns focus to the field.
-- Escape closes the calendar and returns focus to the field. A click outside closes it too, and focus stays where people clicked.
+- Escape closes the calendar and returns focus to the field. A click outside closes it too, and focus stays where users clicked.
 - In a span, the first pick sets the start and leaves the end open, and the second sets the end. The calendar stays open after both, and closes with Escape, a click outside, or Clear.
 - In a span with both ends set, a pick before the start moves the start, and any other pick moves the end.
 - In a span with only its start, a pick before it makes that day the start and the old start the end. In a span with only its end, a pick on or before that end sets the start. A pick after that end starts a new span with its end open.
@@ -50,7 +49,7 @@ It fits a task's due date, an opportunity's expected close, and the day a figure
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Empty | The format, MM/DD/YYYY, in muted text | Open the calendar and pick a day |
 | Picked | The day, as MM/DD/YYYY | Open the calendar, pick another day, or clear it |
@@ -98,6 +97,7 @@ Use a Date Picker for every date, whether it is a form field or a filter. A nati
 
 ## Composition
 
+- Write dates as [Copy](../foundations/copy.md) sets. A date picker in a form is as wide as the controls above and below it, so their borders line up.
 - A date field is a `DatePicker` in a [`Field`](field.md), with a `FieldLabel` for its `id`, or an `aria-label` when no label shows. A `FieldDescription` or `FieldError` goes under it. See [Accessibility](../foundations/accessibility.md).
 - `value` and `onChange` are YYYY-MM-DD days, and "" for none. A range's value is `{ from, to }`, with "" for an open end.
 - `min` and `max` are YYYY-MM-DD days that disable the days outside them. Pass `today()` from `aperia-ds5/format` as `max` for a day that has passed. See the rule to prevent an error on [Errors and Validation](../foundations/errors-and-validation.md).

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import { ChevronRightIcon } from "lucide-react"
+import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import {
   Button,
   CardContent,
@@ -23,7 +23,7 @@ import {
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Captioned, DoDont, LiveOptions } from "../blocks"
-import { StateCards, forceState } from "../states"
+import { StateCards, forceState, useForcedStates } from "../states"
 import { TitledCard } from "./shared"
 
 // Live examples for Surfaces and Elevation, keyed by the skill page's headings. Every fill here is a token class or a
@@ -114,6 +114,29 @@ function Panel({
   )
 }
 
+/** A phone's filter sheet: its lines on one card, or loose on the panel. The second line is under the pointer. */
+function FilterSheet({ onCard }: { onCard: boolean }) {
+  useForcedStates()
+  return (
+    <Panel title="Filters">
+      <div
+        className={cn(
+          "flex flex-col divide-y",
+          onCard && "overflow-hidden surface"
+        )}
+      >
+        {FILTERS.map((filter, i) => (
+          <FilterLine key={filter.label} {...filter} hover={i === 1} />
+        ))}
+      </div>
+      <Button variant="ghost" className="mt-2 -ml-2.5 self-start">
+        <PlusIcon data-icon="inline-start" />
+        Add Filter
+      </Button>
+    </Panel>
+  )
+}
+
 /** The layers of one screen, each named with the class that draws it. */
 function Layers() {
   return (
@@ -189,21 +212,6 @@ function LightDark({ children }: { children: ReactNode }) {
   )
 }
 
-/** A dialog's foot: one primary action beside an outline one, or two primaries. */
-function Actions({ twoPrimary }: { twoPrimary: boolean }) {
-  return (
-    <Panel title="Add Task" className="max-w-72">
-      <p className="text-muted-foreground">Send the pricing proposal.</p>
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <Button variant={twoPrimary ? "default" : "outline"}>
-          {twoPrimary ? "Save and Add Another" : "Cancel"}
-        </Button>
-        <Button>Save</Button>
-      </div>
-    </Panel>
-  )
-}
-
 const ACCOUNTS = ["Northwind Payments", "Contoso Retail", "Fabrikam Foods"]
 
 /** Three table rows on a surface, the second drawn in one state by the table's own classes. */
@@ -240,8 +248,8 @@ function Rows({ state }: { state: "hover" | "selected" | "focus" }) {
 
 /**
  * A sort panel drawn with the popover's own classes: its column list, then Ascending and Descending as a second group.
- * Good: two sections, each with the popover's 12px inset, and a line from edge to edge. Bad: one padded box with a
- * line stopped at the inset, which reads as one more row.
+ * Good: two sections, each with the popover's 12px padding, and a line from edge to edge. Bad: one padded box with a
+ * line stopped at the padding, which reads as one more row.
  */
 function SortPanel({ sections }: { sections: boolean }) {
   const list = (
@@ -396,38 +404,179 @@ const shadows = (
   />
 )
 
-/** A box with one corner, and the radius the browser reads from it. */
-function Corner({ className }: { className: string }) {
+// ─── Reading values live ───────────────────────────────────────────────────
+
+type Read = (style: CSSStyleDeclaration) => string
+
+const px = (value: string) => `${Math.round(parseFloat(value) * 100) / 100}px`
+const radius: Read = (s) =>
+  parseFloat(s.borderTopLeftRadius) > 999 ? "full" : px(s.borderTopLeftRadius)
+const customProperty =
+  (name: string): Read =>
+  (style) =>
+    style.getPropertyValue(name).trim()
+
+/** The Value column: what the browser reads from a class or a token, so the page never writes it. */
+function Reading({
+  className,
+  read,
+  dark = false,
+}: {
+  className?: string
+  read: Read
+  dark?: boolean
+}) {
   const ref = useRef<HTMLSpanElement>(null)
   const [value, setValue] = useState("")
   useLayoutEffect(() => {
-    if (!ref.current) return
-    const r = parseFloat(getComputedStyle(ref.current).borderTopLeftRadius)
-    setValue(r > 999 ? "full" : `${Math.round(r * 100) / 100}px`)
-  }, [])
+    if (ref.current) setValue(read(getComputedStyle(ref.current)))
+  }, [read])
   return (
-    <span className="flex items-center gap-3">
-      <span ref={ref} className={cn("block size-9 surface", className)} />
-      <code className="font-mono text-xs text-muted-foreground tabular-nums">
+    <>
+      <span ref={ref} hidden className={cn(dark && "dark", className)} />
+      <code className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
         {value}
       </code>
-    </span>
+    </>
   )
 }
 
+/** A box with one corner. */
+function Corner({ className }: { className: string }) {
+  return <span className={cn("block size-9 surface", className)} />
+}
+
+const CORNERS: [string, string][] = [
+  ["rounded-sm", "rounded-sm"],
+  ["rounded-md", "rounded-md"],
+  ["rounded-lg", "rounded-lg"],
+  ["rounded-xl", "rounded-xl"],
+  ["rounded-4xl", "rounded-4xl"],
+  ["rounded-full", "rounded-full"],
+  ["rounded-2xl", "rounded-2xl"],
+  ["rounded-3xl", "rounded-3xl"],
+]
+
 const corners = (
   <LiveOptions
+    values={Object.fromEntries(
+      CORNERS.map(([name, c]) => [
+        name,
+        <Reading className={c} read={radius} />,
+      ])
+    )}
+    items={Object.fromEntries(
+      CORNERS.map(([name, c]) => [name, <Corner className={c} />])
+    )}
+  />
+)
+
+/** A color role's name, linked to the Color page, which holds its value in Light and in Dark. */
+function ColorRole({ token }: { token: string }) {
+  return (
+    <a
+      href="./?path=/docs/foundations-visual-color--docs"
+      target="_top"
+      className="font-sans text-xs text-link hover:underline"
+    >
+      {token}
+    </a>
+  )
+}
+
+const borders = (
+  <LiveOptions
+    values={{
+      "--default-border-width": (
+        <Reading read={customProperty("--default-border-width")} />
+      ),
+      "ring-border": <ColorRole token="--border" />,
+      "ring-input": <ColorRole token="--input" />,
+      "ring-ring": <ColorRole token="--ring" />,
+      "aria-invalid": <ColorRole token="--destructive" />,
+    }}
     items={{
-      "rounded-sm": <Corner className="rounded-sm" />,
-      "rounded-md": <Corner className="rounded-md" />,
-      "rounded-lg": <Corner className="rounded-lg" />,
-      "rounded-xl": <Corner className="rounded-xl" />,
-      "rounded-4xl": <Corner className="rounded-4xl" />,
-      "rounded-full": <Corner className="rounded-full" />,
-      "rounded-2xl, rounded-3xl": <Corner className="rounded-2xl" />,
+      "--default-border-width": <span className="block h-8 w-28 surface" />,
+      "ring-border": <span className="block h-8 w-28 surface" />,
+      "ring-input": (
+        <Input aria-label="Input" placeholder="Input" className="w-28" />
+      ),
+      "ring-ring": (
+        <Input
+          aria-label="Focus"
+          placeholder="Focus"
+          className="w-28 ring-3 inset-ring-1 ring-ring/50 inset-ring-ring"
+        />
+      ),
+      "aria-invalid": (
+        <Input
+          aria-label="Invalid"
+          placeholder="Invalid"
+          aria-invalid
+          className="w-28"
+        />
+      ),
     }}
   />
 )
+
+const overlay = (
+  <LiveOptions
+    values={{
+      "bg-overlay": (
+        <span className="grid gap-1">
+          <Reading read={customProperty("--overlay")} />
+          <Reading dark read={customProperty("--overlay")} />
+        </span>
+      ),
+    }}
+    items={{ "bg-overlay": <OnPage dim className="rounded-lg bg-card" /> }}
+  />
+)
+
+/** A menu opened from a card (good), or a card lifted by the panel shadow (bad). */
+function ShadowOfHeight({ good }: { good: boolean }) {
+  return (
+    <div className="relative h-36 w-full max-w-64">
+      <div
+        className={cn(
+          "absolute inset-x-0 top-0 grid gap-1 rounded-xl bg-card p-4 ring-[0.5px] ring-border",
+          good ? "shadow-sm" : "shadow-lg"
+        )}
+      >
+        <span className="text-base font-semibold">Details</span>
+        <span className="text-muted-foreground">Owner: Dana Whitfield</span>
+      </div>
+      {good && <Menu className="absolute top-14 right-3 z-10" />}
+    </div>
+  )
+}
+
+/** A dialog over the window's text with the one overlay (good), or over a blurred backdrop (bad). */
+function Behind({ blur }: { blur: boolean }) {
+  return (
+    <div className="relative grid h-44 w-full max-w-64 place-items-end overflow-hidden rounded-lg bg-card ring-[0.5px] ring-border">
+      <div className="absolute inset-0 grid content-start gap-2 p-3 text-xs">
+        <span className="text-sm font-semibold">Tasks</span>
+        <span>Send the pricing proposal</span>
+        <span>Review the signed agreement</span>
+        <span>Schedule onboarding</span>
+      </div>
+      <div
+        className="absolute inset-0 bg-overlay"
+        style={blur ? { backdropFilter: "blur(4px)" } : undefined}
+      />
+      <Panel
+        title="Confirm Delete Note"
+        className="relative m-3 mt-auto max-w-48"
+      >
+        <p className="text-xs text-muted-foreground">
+          This permanently deletes the note.
+        </p>
+      </Panel>
+    </div>
+  )
+}
 
 /** An import's result counts: tiles drawn with the surface utility (good), or boxes drawn with a border (bad). */
 function ImportCounts({ good }: { good: boolean }) {
@@ -455,7 +604,9 @@ function ImportCounts({ good }: { good: boolean }) {
 export const surfacesExamples = {
   Layers: layers,
   Shadows: shadows,
-  Corners: corners,
+  "Border radius": corners,
+  Borders: borders,
+  Overlay: overlay,
   "Draw a box with its layer's utility, never a border": (
     <DoDont good={<ImportCounts good />} bad={<ImportCounts good={false} />} />
   ),
@@ -477,12 +628,36 @@ export const surfacesExamples = {
       ]}
     />
   ),
+  "Put a list of rows on a card": (
+    <DoDont
+      good={<FilterSheet onCard />}
+      bad={<FilterSheet onCard={false} />}
+      goodNote="The filters on one card, a divider between lines."
+      badNote="Lines loose on the sheet's gray fill, where the hover barely shows."
+    />
+  ),
+  "Give each layer the shadow of its height": (
+    <DoDont
+      good={<ShadowOfHeight good />}
+      bad={<ShadowOfHeight good={false} />}
+      goodNote="The menu's shadow lifts it above the card."
+      badNote="A card given the panel shadow to stand out."
+    />
+  ),
+  "Dim with one overlay and no blur": (
+    <DoDont
+      good={<Behind blur={false} />}
+      bad={<Behind blur />}
+      goodNote="The window dims and stays sharp."
+      badNote="A blurred backdrop."
+    />
+  ),
   "Run every divider edge to edge": (
     <DoDont
       good={<SortPanel sections />}
       bad={<SortPanel sections={false} />}
       goodNote="Two sections, the divider from edge to edge."
-      badNote="The divider stops at the inset and reads as one more row."
+      badNote="The divider stops at the padding and reads as one more row."
     />
   ),
   "Show what responds before the pointer reaches it": (
@@ -491,14 +666,6 @@ export const surfacesExamples = {
       bad={<OpeningRows marked={false} />}
       goodNote="Each row's name is medium weight, so the rows read as records that open."
       badNote="Nothing marks the rows that open until the pointer reaches one."
-    />
-  ),
-  "Let one element lead each area": (
-    <DoDont
-      good={<Actions twoPrimary={false} />}
-      bad={<Actions twoPrimary />}
-      goodNote="One primary action, the other in outline."
-      badNote="Two primary buttons compete."
     />
   ),
 }

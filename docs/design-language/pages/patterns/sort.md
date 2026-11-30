@@ -1,23 +1,24 @@
 # Sort
 
-Sort lets people put a list in the order they need, by choosing a column and a direction.
+Sort lets users put a list in the order they need, by choosing a column and a direction.
 
 ## When to use
 
-- Putting a list in the order people need for reading, by a column and a direction.
+- Putting a list in the order users need for reading, by a column and a direction.
 
 ## When not to use
 
-- The order people save by hand takes [Reordering](reordering.md).
+- The order users save by hand takes [Reordering](reordering.md).
 
 ## Principles
 
-- The Sort button reads "Sort" while the list is in its own order. Once a column is chosen, it names the column, such as
-  "Sort: Last Alert".
-- Every choice applies at once.
-- Items with no value sort lowest, and names sort as people read them. Capitals and accents do not split names, and
-  "Queue 10" follows "Queue 9".
-- A table's column headings sort only when the table turns heading sort on. A heading and Sort set one order.
+- **A sort applies at once.** Users see the new order as they choose it, with nothing to confirm.
+- **A list has one order.** A column heading and Sort set the same order, so users never see two that compete.
+
+## Behavior
+
+- The Sort button reads "Sort" while the list is in its own order. Once a column is chosen, it names the column, such as "Sort: Last Alert".
+- Items with no value sort lowest, and names sort the way users read them. Capitals and accents do not split names, and "Queue 10" follows "Queue 9".
 
 ## The app decides
 
@@ -43,15 +44,15 @@ Sort lets people put a list in the order they need, by choosing a column and a d
 
 ### Use one Sort per list
 
-Sort a list with the one shared Sort control, so people find Sort in one place. A table that also sorts from its headings keeps the
+Sort a list with the one shared Sort control, so users find Sort in one place. A table that also sorts from its headings keeps the
 Sort control, because a phone, a board, and a list in a card have no headings to press.
 
-- **Do:** Turn heading sort on for a wide grid that people re-sort often, and keep the Sort control beside it.
+- **Do:** Turn heading sort on for a wide grid that users re-sort often, and keep the Sort control beside it.
 - **Don't:** Sort from the headings alone, or build an app's own sort dropdown.
 
-### Start each column in the direction people want
+### Start each column in the direction users want
 
-People rarely flip the direction when each column starts the way they most often read it.
+Users rarely flip the direction when each column starts the way they most often read it.
 
 - **Do:** Start Monthly Volume at the largest amount and Created at the newest date.
 - **Don't:** Start an amount at the smallest.
@@ -71,3 +72,4 @@ People rarely flip the direction when each column starts the way they most often
 - Sort rows with `sortRows` from `aperia-ds5/list`, with the same fields on the server.
 - Pass `headingSort` to `DataTable` to let headings sort too, or `sort` to `DataTableContent` in a table built from the
   parts. Build no sortable `TableHead` by hand.
+- A table's column headings sort only when the table turns on `headingSort`.

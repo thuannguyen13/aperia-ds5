@@ -1,37 +1,34 @@
 # Alert Dialog
 
-An alert dialog makes people stop and answer a question before the app goes on, so a change that matters does not happen by accident.
+An alert dialog makes users stop and answer a question before the app goes on, so a change that matters does not happen by accident.
 
 ## When to use
 
 Use an alert dialog when all of these hold:
-- The app is about to make a change, and people need to know its consequence before it happens.
-- People answer with Cancel or the action. At most one thing the action needs sits in the dialog, such as a reason.
-- People do not work through the dialog. A task with several fields or rows to check takes a dialog.
+- The app is about to make a change, and users need to know its consequence before it happens.
+- Users answer with Cancel or the action. At most one thing the action needs sits in the dialog, such as a reason.
+- Users do not work through the dialog. A task with several fields or rows to check takes a dialog.
 
-It fits a delete or a removal, and a step that replaces what people entered, such as Apply Template. It fits the Discard
-Changes? that a [Dialog](dialog.md) and a [Sheet Form](sheet-form.md) open themselves when people close them with
+It fits a delete or a removal, and a step that replaces what users entered, such as Apply Template. It fits the Discard
+Changes? that a [Dialog](dialog.md) and a [Sheet Form](sheet-form.md) open themselves when users close them with
 something typed. It fits a status change that needs a reason, such as Change to Lost. It also fits a notice that stops
-people from going on until they close it, such as a usage limit reached, when Close is the only answer.
+users from going on until they close it, such as a usage limit reached, when Close is the only answer.
 
 ## When not to use
 
-- For a task people work through, such as rows to check or fields to fill, rather than a consequence they confirm, use a
+- For a task users work through, such as rows to check or fields to fill, rather than a consequence they confirm, use a
   [Dialog](dialog.md).
 - For a form that adds or edits a record, even a short one, use a [Sheet Form](sheet-form.md). This is Aperia's
-  convention, so people find every record's form in the same place in every app.
-- For a change people can take back, which saves at once and offers Undo with no question, see
+  convention, so users find every record's form in the same place in every app.
+- For a change users can take back, which saves at once and offers Undo with no question, see
   [Saving and Feedback](../foundations/saving-and-feedback.md).
 - For a message that needs no answer, such as a save that went through, use a [Toast](sonner.md). A message that stays
   on the page, such as a warning above a form, is an [Alert](alert.md).
 
 ## Principles
 
-- Its title is the question that names the change, and one line under it says what the change will do. See
-  [Message Templates](../foundations/copy-templates.md).
-- Cancel comes first in its footer and the action last, at the right. A notice that only needs acknowledging holds Close alone.
-- The action takes the destructive color only when something saved is lost for good, by the destructive-color rule on
-  [Confirmations and Delete](../patterns/confirmations-and-delete.md).
+- **Users know exactly what they agree to.** The title names the change, and one line under it says what the change will do.
+- **The safe choice comes first.** Cancel comes first and the action last, at the right. A notice that only needs acknowledging holds Close alone.
 
 ## Behavior
 
@@ -39,9 +36,9 @@ people from going on until they close it, such as a usage limit reached, when Cl
 
 - An alert dialog opens in the middle of the window, over every pane. The window dims behind it, and the page does not scroll.
 - On a tablet or a desktop, the default size is 384 wide and the small size is 320. On a phone, both are 320.
-- Its height fits its content, and stops 24 short of the screen's top and bottom, with the footer in view, however long
-  the consequence. Content between the header and the footer scrolls, such as a reason field, and the header stays in
-  view too.
+- Its height fits its content, and stops 24 short of the screen's top and bottom at every width, with the footer in
+  view, however long the consequence. Content between the header and the footer scrolls, such as a reason field, and
+  the header stays in view too.
 - A long title or consequence wraps in full and is never cut. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - In the default size, the title and the consequence line up at the left, and the footer's buttons sit at the right.
@@ -73,7 +70,7 @@ Escape, a click outside, and Cancel answer by state. The dialog has no ×.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Open | The question, the consequence, Cancel, and the action | Cancel, or confirm the change |
 | Working | A spinner beside the action's label, with Cancel and the action disabled | Wait. Nothing closes the dialog. |
@@ -88,15 +85,15 @@ Escape, a click outside, and Cancel answer by state. The dialog has no ×.
 - Whether the action waits for something, such as a reason, and the reason it gives. See
   [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - The words of the error, and of a question or action that its template does not cover. See [Copy](../foundations/copy.md).
-- What the action does, and where people land after it goes through.
+- What the action does, and where users land after it goes through.
 
 ## Options
 
 ### Sizes
 
-| Size | Width | For |
+| Size | Width on a tablet or a desktop | For |
 |---|---|---|
-| `default` | 384 | A question with a consequence of a sentence or two, or with a field, such as Delete Project? or Change to Lost? |
+| `default` | 384 | A question with a consequence of a sentence or two, or with a field, such as Confirm Delete Project or Change to Lost? |
 | `sm` | 320 | A short question with a one-line consequence, such as Send to Next Stage? |
 
 ## Choosing a size
@@ -108,6 +105,7 @@ Escape, a click outside, and Cancel answer by state. The dialog has no ×.
 
 ## Composition
 
+- Write the title and the line from [Message Templates](../foundations/copy-templates.md). The action takes the destructive color only when something saved is lost for good, by the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md).
 - `AlertDialog` holds `AlertDialogTrigger` and `AlertDialogContent`. `AlertDialogContent` holds `AlertDialogHeader` with
   `AlertDialogTitle` and `AlertDialogDescription`, then `AlertDialogFooter` with `AlertDialogCancel` and
   `AlertDialogAction`.
@@ -121,15 +119,15 @@ Escape, a click outside, and Cancel answer by state. The dialog has no ×.
 - The question, the consequence, the action's words, and where a Delete sits are in
   [Confirmations and Delete](../patterns/confirmations-and-delete.md).
 - `AlertDialogAction` and `AlertDialogCancel` take a [`Button`](button.md)'s `variant` and `size`. Cancel takes another
-  label when it names the way back, such as Continue Editing for Discard Changes?.
+  label when it names the way back, such as Continue Editing for Unsaved Changes.
 - A reason dialog is an `AlertDialog` with a [`Field`](field.md) between its header and its footer. When the badges or
   text above the field already show the change, `AlertDialogDescription` takes `sr-only` so a screen reader still hears
   it.
 - An icon is `AlertDialogMedia` inside `AlertDialogHeader`, before the title.
-- The Discard Changes? that a `Dialog` or a `SheetForm` asks is built in. The app builds none for them.
+- The Unsaved Changes that a `Dialog` or a `SheetForm` shows is built in. The app builds none for them.
 - Cancel and the action are plain buttons, so a confirmation opened inside a form never submits the form.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:9867577ed9db -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:19694f9b7bf9 -->
 
 Guidance: [Confirmations and Delete](../patterns/confirmations-and-delete.md)
 
@@ -247,7 +245,7 @@ export function AlertDialogDestructive() {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Account</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Account</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete your account and all of your data. This
             action is irreversible.
@@ -255,9 +253,7 @@ export function AlertDialogDestructive() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">
-            Delete Account
-          </AlertDialogAction>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -296,7 +292,7 @@ export function AlertDialogWithMedia() {
           <AlertDialogMedia>
             <TrashIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete file?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete File</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete <strong>report-q4.pdf</strong>. You
             cannot undo this action.
@@ -379,7 +375,7 @@ export function AlertDialogWorking() {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.
@@ -388,7 +384,7 @@ export function AlertDialogWorking() {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={() => wait(1500)}>
-            Delete Prospect
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -423,7 +419,7 @@ export function AlertDialogFailed() {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.

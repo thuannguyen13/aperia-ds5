@@ -64,7 +64,7 @@ function ContactForm({ onDone }: { onDone: () => void }) {
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+              <AlertDialogTitle>Confirm Delete Contact</AlertDialogTitle>
               <AlertDialogDescription>
                 This permanently deletes {DANA.name}.
               </AlertDialogDescription>
@@ -72,7 +72,7 @@ function ContactForm({ onDone }: { onDone: () => void }) {
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction variant="destructive" onClick={onDone}>
-                Delete Contact
+                Delete
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

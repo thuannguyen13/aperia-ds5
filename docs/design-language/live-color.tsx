@@ -35,14 +35,19 @@ function Swatch({ token }: { token: string }) {
       setValue(readable(getComputedStyle(ref.current).backgroundColor))
   }, [token])
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-3.5">
       <span
         ref={ref}
         className="size-6 shrink-0 rounded-md ring-[0.5px] ring-foreground/20"
         style={{ background: `var(${token})` }}
       />
-      <span className="font-mono text-xs whitespace-nowrap text-foreground tabular-nums">
-        {value}
+      <span className="flex flex-col font-mono text-xs leading-4 whitespace-nowrap text-foreground tabular-nums">
+        {/* A see-through color puts "at 4%" on its own line, so the column stays narrow. */}
+        {value.split(" at ").map((part, i) => (
+          <span key={i} className={i ? "text-muted-foreground" : undefined}>
+            {i ? `at ${part}` : part}
+          </span>
+        ))}
       </span>
     </span>
   )

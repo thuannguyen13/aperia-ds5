@@ -1,6 +1,6 @@
 # File Picker
 
-A file picker shows people the files attached to a record and lets them attach more from a form.
+A file picker shows users the files attached to a record and lets them attach more from a form.
 
 ## When not to use
 

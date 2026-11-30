@@ -13,7 +13,7 @@ function TooltipProvider({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider> & {
   // Aperia: written out so the props table can describe it.
-  /** How long people point at a trigger before its tooltip opens, in milliseconds. */
+  /** How long users point at a trigger before its tooltip opens, in milliseconds. */
   delayDuration?: number
 }) {
   return (

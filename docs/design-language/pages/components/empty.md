@@ -1,13 +1,13 @@
 # Empty
 
-An empty state tells people that a place has nothing to show, and what they can do about it.
+An empty state tells users that a place has nothing to show, and what they can do about it.
 
 ## When to use
 
 Use an empty state when both of these hold:
 - A place that is meant to hold content has none. Nothing was added, a search or filters match nothing, the content could
   not load, or the page cannot show.
-- People can do something about it, or need to know why it is empty, such as adding the first record or going home.
+- Users can do something about it, or need to know why it is empty, such as adding the first record or going home.
 
 It fits a card with no records yet, such as No Tasks, and a page for a record that is not found. [Empty States](../foundations/empty-states.md) sets what each case says and offers.
 
@@ -15,11 +15,11 @@ It fits a card with no records yet, such as No Tasks, and a page for a record th
 
 - For a table with no rows at all, use a [Data Table](data-table.md), which draws this empty state itself and leaves out
   its toolbar and footer.
-- For a list whose search or filters match nothing, which keeps its toolbar so people can change them, use the
+- For a list whose search or filters match nothing, which keeps its toolbar so users can change them, use the
   [List Toolbar](list-toolbar.md)'s `NoResults`.
 - For one missing value among other values, in a table cell or a detail row, where a centered block would break the line,
   show a muted em dash. See the empty-value rule on [Empty States](../foundations/empty-states.md).
-- For an area where people drop files, which stays in place and keeps its job when it holds nothing, use a
+- For an area where users drop files, which stays in place and keeps its job when it holds nothing, use a
   [File Drop](file-drop.md).
 - For content that exists but has not arrived yet, which is on its way rather than missing, use a
   [Skeleton](skeleton.md).
@@ -32,7 +32,7 @@ It fits a card with no records yet, such as No Tasks, and a page for a record th
   inside the column instead of running past it.
 - Its buttons sit side by side, centered, and drop onto a new line when they do not fit.
 - The empty state cannot be focused and announces nothing when it appears, so a screen reader hears no change when a
-  list turns into one. People reach its buttons with Tab, left to right.
+  list turns into one. Users reach its buttons with Tab, left to right.
 
 ## The app decides
 

@@ -30,7 +30,7 @@ export function pageSlots(at: number, pages: number): (number | "gap")[] {
 
 /**
  * The footer under a list: how many rows it holds, and its pages when they run past one. A list on one page reads
- * "6 merchants"; a longer one reads "26–50 of 312 merchants", with Previous, the page numbers, and Next, so people can
+ * "6 merchants"; a longer one reads "26–50 of 312 merchants", with Previous, the page numbers, and Next, so users can
  * jump to any page. With no rows it renders nothing, since the list shows No Results instead.
  *
  * `total` counts the rows the search and filters leave, not the list before them. Keep `page` in the URL (`href` gives

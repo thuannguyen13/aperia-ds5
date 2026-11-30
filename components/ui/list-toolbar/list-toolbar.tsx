@@ -732,15 +732,12 @@ function toolbarStart(element: HTMLElement) {
   return undefined
 }
 
-const NO_RESULTS_LINE = {
-  search: "Adjust your search criteria.",
-  filters: "Adjust your filter criteria.",
-  both: "Adjust your search or filters.",
-} as const
+// Aperia: the UI Style Guide's line for nothing found, the same whatever narrowed the list.
+const NO_RESULTS_LINE = "Modify your criteria and search again."
 
 /**
- * What a search or a set of filters finds nothing for: "No Results" and a line that says what to change. `by` names
- * what narrowed the list: a search, filters, or both. Left out, it is both with `onClear` and a search without.
+ * What a search or a set of filters finds nothing for: "No Results" and "Modify your criteria and search again.". `by`
+ * names what narrowed the list: a search, filters, or both. Left out, it is both with `onClear` and a search without.
  * `onClear` adds Clear Filters, a list's way back, where there are filters to clear.
  */
 export function NoResults({
@@ -748,7 +745,7 @@ export function NoResults({
   onClear,
   className,
 }: {
-  by?: keyof typeof NO_RESULTS_LINE
+  by?: "search" | "filters" | "both"
   onClear?: () => void
   className?: string
 }) {
@@ -760,7 +757,7 @@ export function NoResults({
           <SearchIcon />
         </EmptyMedia>
         <EmptyTitle>No Results</EmptyTitle>
-        <EmptyDescription>{NO_RESULTS_LINE[narrowedBy]}</EmptyDescription>
+        <EmptyDescription>{NO_RESULTS_LINE}</EmptyDescription>
       </EmptyHeader>
       {onClear && narrowedBy !== "search" && (
         <EmptyContent>

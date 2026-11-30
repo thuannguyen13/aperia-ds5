@@ -42,7 +42,7 @@ export const emptyStateExamples = {
         <EmptyMessage
           icon={SearchIcon}
           title="No Results"
-          description="Adjust your filter criteria."
+          description="Modify your criteria and search again."
           action={<Button variant="outline">Clear Filters</Button>}
         />
       </InCard>
@@ -62,25 +62,6 @@ export const emptyStateExamples = {
           </TitledCard>
         </Wide>
       }
-    />
-  ),
-  "Say only what helps": (
-    <DoDont
-      good={
-        <InCard>
-          <EmptyMessage icon={InboxIcon} title="No Tasks" />
-        </InCard>
-      }
-      bad={
-        <InCard>
-          <EmptyMessage
-            icon={InboxIcon}
-            title="No Tasks"
-            description="No tasks yet."
-          />
-        </InCard>
-      }
-      badNote="the line repeats the title"
     />
   ),
   "Use the empty state, never bare text": (

@@ -47,7 +47,7 @@ export const Destructive: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.
@@ -55,9 +55,7 @@ export const Destructive: Story = {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">
-            Delete Prospect
-          </AlertDialogAction>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -99,7 +97,7 @@ export const Working: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.
@@ -108,7 +106,7 @@ export const Working: Story = {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={() => wait(1500)}>
-            Delete Prospect
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -125,7 +123,7 @@ export const Failed: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.
@@ -170,7 +168,7 @@ function RecordDelete({ reason }: { reason: string | null }) {
       </ReasonTooltip>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Merchant?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Merchant</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Lakeside Grocers and its 3 locations.
           </AlertDialogDescription>
@@ -178,7 +176,7 @@ function RecordDelete({ reason }: { reason: string | null }) {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={() => wait(800)}>
-            Delete Merchant
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

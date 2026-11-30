@@ -33,12 +33,12 @@ function Dialog({
   /** Whether the dialog starts open, for a dialog that keeps its own state. */
   defaultOpen?: boolean
   /**
-   * Called when the dialog opens or closes. Not called for a close that `dirty` asks about first, until people
+   * Called when the dialog opens or closes. Not called for a close that `dirty` asks about first, until users
    * discard, nor for one while `pending`.
    */
   onOpenChange?: (open: boolean) => void
   /**
-   * Whether something was typed. Escape, a click outside, the × and Cancel (`DialogClose`) then ask Discard Changes?
+   * Whether something was typed. Escape, a click outside, the × and Cancel (`DialogClose`) then show Unsaved Changes
    * before the dialog closes. An action that went through closes it by setting `open` to false, which asks nothing.
    */
   dirty?: boolean
@@ -53,7 +53,7 @@ function Dialog({
     setOpenState(next)
     onOpenChange?.(next)
   }
-  // Aperia: a close people ask for waits while `pending` and asks first while `dirty` (close-guard.tsx), as a
+  // Aperia: a close users ask for waits while `pending` and asks first while `dirty` (close-guard.tsx), as a
   // FormSheet does.
   const { request, confirm } = useCloseGuard(
     () => ({ dirty: Boolean(dirty), pending: Boolean(pending) }),

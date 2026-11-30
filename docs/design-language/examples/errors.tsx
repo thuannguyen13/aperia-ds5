@@ -102,7 +102,7 @@ function Refused({ blameFields = false }: { blameFields?: boolean }) {
 }
 
 export const errorsExamples = {
-  "Check on save, not while people type": (
+  Interaction: (
     <DoDont
       good={<EmailForm id="errors-do-email" initial="dana@north" />}
       goodNote="still typing, so nothing is red yet"

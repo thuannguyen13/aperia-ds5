@@ -470,7 +470,7 @@ export const EmptyWithActions: Story = {
   ),
 }
 
-/** A search or filters that match nothing keep the toolbar, so people can change them, and show No Results with Clear Filters. */
+/** A search or filters that match nothing keep the toolbar, so users can change them, and show No Results with Clear Filters. */
 export const NoResults: Story = {
   render: () => <DataTable {...base} />,
   play: async ({ canvasElement }) => {

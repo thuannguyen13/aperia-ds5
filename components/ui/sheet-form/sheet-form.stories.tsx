@@ -152,7 +152,7 @@ function ContactForm({
             </ReasonTooltip>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+                <AlertDialogTitle>Confirm Delete Contact</AlertDialogTitle>
                 <AlertDialogDescription>
                   This permanently deletes {contact.name}.
                 </AlertDialogDescription>
@@ -163,7 +163,7 @@ function ContactForm({
                   variant="destructive"
                   onClick={remove ? () => remove().then(onDone) : onDone}
                 >
-                  Delete Contact
+                  Delete
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

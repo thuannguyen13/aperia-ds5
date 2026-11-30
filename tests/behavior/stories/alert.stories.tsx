@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CircleAlert, Terminal } from "lucide-react"
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert/alert"
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert/alert"
 import { Button } from "@/components/ui/button/button"
 
 // Test-only stories for tests/behavior/alert.spec.ts: states no story in components/ui/alert shows.
@@ -43,7 +48,9 @@ export const LongTitleWithAction: Story = {
     <div className="flex w-[28rem] flex-col gap-4">
       <Alert data-testid="with-icon">
         <CircleAlert />
-        <AlertTitle>A new version of the application is ready to install on every device</AlertTitle>
+        <AlertTitle>
+          A new version of the application is ready to install on every device
+        </AlertTitle>
         <AlertDescription>It takes about five minutes.</AlertDescription>
         <AlertAction>
           <Button variant="outline" size="sm">
@@ -52,13 +59,37 @@ export const LongTitleWithAction: Story = {
         </AlertAction>
       </Alert>
       <Alert data-testid="no-icon">
-        <AlertTitle>A new version of the application is ready to install on every device</AlertTitle>
+        <AlertTitle>
+          A new version of the application is ready to install on every device
+        </AlertTitle>
         <AlertAction>
           <Button variant="outline" size="sm">
             Install Update
           </Button>
         </AlertAction>
       </Alert>
+    </div>
+  ),
+}
+
+/** A destructive alert beside a default one, each with an icon, a title, a description and an outline action. */
+export const DestructiveWithAction: Story = {
+  render: () => (
+    <div className="flex w-[28rem] flex-col gap-4">
+      {(["destructive", "default"] as const).map((variant) => (
+        <Alert key={variant} variant={variant} data-testid={variant}>
+          <CircleAlert />
+          <AlertTitle>Import Failed</AlertTitle>
+          <AlertDescription>
+            The import could not finish. Try again.
+          </AlertDescription>
+          <AlertAction>
+            <Button variant="outline" size="sm">
+              Try Again
+            </Button>
+          </AlertAction>
+        </Alert>
+      ))}
     </div>
   ),
 }

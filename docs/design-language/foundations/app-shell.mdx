@@ -30,6 +30,15 @@ import { appShellSplitExamples } from "../examples/app-shell-split"
             sourceState="none"
           />
         </Captioned>
+        <div style={{ maxWidth: 400 }}>
+          <Captioned caption="The shell on a phone. The sidebar is hidden, and the pane header holds the button that opens it and the breadcrumb.">
+            <Canvas
+              of={AppShell.Phone}
+              story={{ inline: false, height: "640px" }}
+              sourceState="none"
+            />
+          </Captioned>
+        </div>
       </>
     ),
   }}

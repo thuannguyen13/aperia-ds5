@@ -14,7 +14,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     xs: "xs",
     "2xs": "2xs",
   })
-  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
+  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (a person is a circle; companies,
   // products and teams square).
   const shape = figma.selectedInstance.getEnum("Shape", {
     Circle: undefined,
@@ -45,7 +45,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     xs: "xs",
     "2xs": "2xs",
   })
-  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
+  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (a person is a circle; companies,
   // products and teams square).
   const shape = figma.selectedInstance.getEnum("Shape", {
     Circle: undefined,
@@ -64,7 +64,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     ],
     example: figma.code`<Avatar${figma.helpers.react.renderProp("size", size)}${figma.helpers.react.renderProp("shape", shape)}>
       <AvatarFallback>${figma.helpers.react.renderChildren(
-        fallback,
+        fallback
       )}</AvatarFallback>
       ${figma.helpers.react.renderChildren(badge)}
     </Avatar>`,
@@ -79,7 +79,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     xs: "xs",
     "2xs": "2xs",
   })
-  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
+  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (a person is a circle; companies,
   // products and teams square).
   const shape = figma.selectedInstance.getEnum("Shape", {
     Circle: undefined,
@@ -107,7 +107,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     ],
     example: figma.code`<Avatar${figma.helpers.react.renderProp("size", size)}${figma.helpers.react.renderProp("shape", shape)}>
       <AvatarFallback>${figma.helpers.react.renderChildren(
-        icon.icon,
+        icon.icon
       )}</AvatarFallback>
       ${figma.helpers.react.renderChildren(badge)}
     </Avatar>`,
@@ -122,7 +122,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     xs: "xs",
     "2xs": "2xs",
   })
-  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (people circles; companies,
+  // Circle is the default and prints nothing. Shape is the Figma property for `shape` (a person is a circle; companies,
   // products and teams square).
   const shape = figma.selectedInstance.getEnum("Shape", {
     Circle: undefined,
@@ -150,7 +150,7 @@ if (figma.selectedInstance.getPropertyValue("Type") === "Image") {
     ],
     example: figma.code`<Avatar${figma.helpers.react.renderProp("size", size)}${figma.helpers.react.renderProp("shape", shape)}>
       <AvatarFallback>${figma.helpers.react.renderChildren(
-        icon.icon,
+        icon.icon
       )}</AvatarFallback>
       ${figma.helpers.react.renderChildren(badge)}
     </Avatar>`,

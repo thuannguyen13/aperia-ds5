@@ -531,7 +531,7 @@ function checkWriting(lines, blocks, add) {
       if (words > LONG)
         add(
           u.n,
-          "error",
+          "warning",
           "long",
           `${words} words in a table cell (the limit is ${LONG}): "${u.raw.slice(offset, offset + 50).trim()}…"`
         )
@@ -579,7 +579,11 @@ function checkLead(lead, add) {
           "lead",
           `the lead names \`${m[1]}\`, which is not a component: a lead never lists props, values, ARIA, or behavior`
         )
-    const plain = text.replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
+    // A grid's base names the constraint a Foundations page sets, such as "a shared 4px grid" (owner, 2026-11-29), so a
+    // value right before "grid" is allowed.
+    const plain = text
+      .replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
+      .replace(/\b\d+(?:\.\d+)?px(?= grid\b)/g, (m) => " ".repeat(m.length))
     for (const [pattern, what] of [
       [ARIA, "ARIA"],
       [HARD_CODED, "a value"],
@@ -658,8 +662,12 @@ const CORRECTION_LEVEL = {
   removed: "error",
   choosing: "error",
   alternative: "error",
-  // Six findings left on 2026-11-29, each a size that holds at every width and wants "at every width".
-  "size-screen": "warning",
+  "size-screen": "error",
+  "typography-color": "error",
+  // Every page was swept on 2026-11-29, so a new "people" for users is an error.
+  "people-user": "error",
+  // Every table was fixed on 2026-11-29, so a name beside a token is an error.
+  "label-token": "error",
 }
 
 /** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
@@ -670,7 +678,7 @@ const AUDIENCE = [
   [
     /\b(?:product owners?|product managers?|project managers?|business analysts?|engineers?|stakeholders?|testers?|quality assurance)\b|\bQA\b/gi,
     "a reader role",
-    "a page is for anyone who works on an app, so it names no role. Say \"people\" for the app's users, and link For Designers or For Developers for a role's own steps",
+    "a page is for anyone who works on an app, so it names no role. Say \"users\" for the people who use the app, and link For Designers or For Developers for a role's own steps",
   ],
   [
     /\b(?:finance|fintech|financial (?:services|apps?|products?|tools?)|banking apps?|enterprise|consumer(?:-facing)? (?:apps?|products?|software|tools?)|B2B|B2C)\b/gi,
@@ -1052,6 +1060,62 @@ function checkSizeScreens(lines, blocks, add) {
   }
 }
 
+// ── Typography shows size and weight only (2026-11-29) ───────────────────────────────────────────────────────────────
+// The owner, on Typography's Text styles table: "why do you need to put color in a typography document?" Color is the
+// Color page's subject. On Typography, no table and no code span holds a color class or token: a `text-` class that is
+// not a size, an alignment or a wrap, and any `bg-` class.
+const NOT_A_COLOR_TEXT = /^(?:xs|sm|base|lg|xl|[2-9]xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|\[\d[\w.]*\])$/
+const TYPOGRAPHY_COLOR_SAY = "Typography shows size and weight only. Color belongs on the Color page."
+function checkTypographyColor(lines, add) {
+  for (const line of lines) {
+    if (line.kind !== "table" && line.kind !== "code" && !line.text.includes("`")) continue
+    // A table row and a code block are read whole; elsewhere only what sits between backticks.
+    const scanned =
+      line.kind === "table" || line.kind === "code"
+        ? [line.text]
+        : [...line.text.matchAll(/`([^`]+)`/g)].map((m) => m[1])
+    for (const part of scanned)
+      for (const m of part.matchAll(/(?<![\w-])((?:[a-z-]+:)*)(text|bg)-([\w.[\]#()/%-]+)/g)) {
+        if (m[2] === "text" && NOT_A_COLOR_TEXT.test(m[3])) continue
+        add(line.n, CORRECTION_LEVEL["typography-color"], "typography-color", `"${m[0]}": ${TYPOGRAPHY_COLOR_SAY}`)
+      }
+  }
+}
+
+// ── "Users", not "people" (2026-11-29) ────────────────────────────────────────────────────────────────────────────────
+// The owner: 'use the word "user" instead of "people"'. The people who use an app are its users, on every page. Code,
+// code spans and quoted app text are left alone.
+const PEOPLE_SAY = 'say "users" ("a user", "users\'") for the people who use the app'
+function checkPeopleWord(lines, add) {
+  let fenced = false
+  for (const line of lines) {
+    // A fenced code sample holds variable names, such as `people`, not prose.
+    if (/^\s*```/.test(line.text)) {
+      fenced = !fenced
+      continue
+    }
+    if (fenced || line.kind === "code") continue
+    const prose = line.text.replace(/`[^`]*`/g, "").replace(/"[^"]*"/g, "")
+    for (const m of prose.matchAll(/\bpeople(?:'s)?\b/gi))
+      add(line.n, CORRECTION_LEVEL["people-user"], "people-user", `"${m[0]}": ${PEOPLE_SAY}`)
+  }
+}
+
+// ── A token with no name beside it (2026-11-29) ──────────────────────────────────────────────────────────────────────
+// The owner, on Typography's and Spacing's tables: "remove the label and keep the token, there is no point to double
+// display", and a label such as "Page column" beside `p-5` "made user think those only apply for certain place". A table
+// row that starts with a bold name and then a code span, "| **Step 4.** `gap-4` |", is flagged.
+const LABEL_TOKEN_SAY = "show the token alone in the first column; say where it is used in a Choosing table or a rule"
+function checkLabelToken(lines, add) {
+  for (const line of lines) {
+    if (line.kind !== "table") continue
+    const m = line.text.match(/^\|\s*\*\*([^*]+)\*\*\s*`([^`]+)`/)
+    // A breakpoint prefix, such as `max-sm:`, is not a value: its name (Phone, Tablet) is the subject, so it stays
+    // (owner, 2026-11-29, on Screen Sizes).
+    if (m && !m[2].endsWith(":")) add(line.n, CORRECTION_LEVEL["label-token"], "label-token", `"${m[1].trim()}" beside a token: ${LABEL_TOKEN_SAY}`)
+  }
+}
+
 function checkPage(file, text, ctx) {
   const findings = []
   const add = (n, level, check, message) =>
@@ -1080,6 +1144,9 @@ function checkPage(file, text, ctx) {
 
   checkOptionsTables(lines, add)
   checkSizeScreens(lines, blocks, add)
+  if (file === "foundations/typography.md") checkTypographyColor(lines, add)
+  checkPeopleWord(lines, add)
+  checkLabelToken(lines, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
   // has only its title and lead above the marker.
@@ -1370,7 +1437,8 @@ function checkPage(file, text, ctx) {
       if (guidance && words >= LONG)
         add(
           lineAt(block, offset),
-          words > LONG && CONVERTED.has(file) ? "error" : "warning",
+          // A long sentence is editorial, not structural (owner, 2026-11-29): a warning, for judgment.
+          "warning",
           "long",
           `${words} words${words > LONG && CONVERTED.has(file) ? ` (the limit is ${LONG})` : ""}: "${raw
             .slice(offset, offset + 70)
@@ -1451,7 +1519,7 @@ function checkPage(file, text, ctx) {
           "principles",
           component
             ? `${items} principles (at most six, each something people see that the component does not render by itself)`
-            : `${items} principles (three to six, each something a person can see on the screen)`
+            : `${items} principles (three to six, each a decision every app shares)`
         )
     }
     const words = lines
@@ -1663,6 +1731,9 @@ const CORRECTION_CHECKS = [
   ["alternative", "alternatives not linked"],
   ["options-table", "Options tables of two options"],
   ["size-screen", "sizes with no screen"],
+  ["typography-color", "color on Typography"],
+  ["people-user", '"people" for users'],
+  ["label-token", "a name beside a token"],
 ]
 
 function main() {

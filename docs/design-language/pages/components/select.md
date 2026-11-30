@@ -1,46 +1,42 @@
 # Select
 
-A select lets people pick one value from a list of options that stays out of the way until they need it.
+A select lets users pick one value from a list of options that stays out of the way until they need it.
 
 ## When to use
 
 Use a select when all of these hold:
-- People pick exactly one option, from up to 10.
-- The options are short labels that people recognize, not records they look up, such as a stage, a risk tier, or a
+- Users pick exactly one option, from up to 10.
+- The options are short labels that users recognize, not records they look up, such as a stage, a risk tier, or a
   reason.
-- The options can stay out of sight until people open the list, because the space is short.
+- The options can stay out of sight until users open the list, because the space is short.
 
 It fits a field in a form, and a pick on a table row, such as what an import does with each row. It also fits a pick in
 a card's header or a page's toolbar that changes what the page shows, such as a dashboard's date range.
 
 ## When not to use
 
-- For more than 10 options, or for records such as prospects or people, which people find by typing, use a
+- For more than 10 options, or for records such as prospects or users, which users find by typing, use a
   [Combobox](combobox.md).
-- For a list that people add to while they pick, use a Combobox with an Add row, which opens the new record's form. A
+- For a list that users add to while they pick, use a Combobox with an Add row, which opens the new record's form. A
   select's list holds only values, so an action in it, such as Add or Edit, reads as one more value.
 - For a filter or the order of a list, which sit on the list's toolbar and apply at once, use the
   [List Toolbar](list-toolbar.md)'s filters and its [Sort Control](sort-control.md).
-- For a few options that people compare side by side, which stay in view instead of in a list, use a
+- For a few options that users compare side by side, which stay in view instead of in a list, use a
   [Radio Group](radio-group.md).
 - For actions, such as Edit and Delete, which do something instead of setting a value, use a
   [Dropdown Menu](dropdown-menu.md).
 
 ## Principles
 
-- In a form, a select spans the same width as the controls above and below it, so their edges line up.
-- An option that cannot be picked stays in the list, dimmed, with its reason in a tooltip. A select that
-  cannot be changed gives its reason in a line under it. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-- The line under a select whose list has no options yet says so, and says where to add them, such as "No teams yet.
-  Add one in Settings."
+- **A select with no options says where to add them.** The line under it says the list is empty and where to add options, such as "No teams yet. Add one in Settings."
 
 ## Behavior
 
 ### Layout and sizing
 
 - A select is as wide as its picked option or its prompt, so its width changes with each pick, unless the app sets one.
-- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320 wide.
-  An option too long for that width ends in "…" in the list and in the select. See the long-text rule on
+- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320 wide at
+  every width. An option too long for that width ends in "…" in the list and in the select. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - When there is no room below, the list opens above the select. A list taller than its room scrolls, with an arrow at
   its top or bottom.
@@ -68,7 +64,7 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Empty | The prompt, in muted text | Open the list and pick an option |
 | Picked | The picked option, and a check beside it in the list | Pick another option. No option takes the select back to its prompt. |
@@ -127,10 +123,10 @@ words as the error the field shows when the select is left empty. A select with 
 ### Give an optional select an option for none
 
 Put the option for none first in the list, and name what it means, such as No Team. A select cannot go back to its
-prompt once people pick an option, so a pick made by mistake stays.
+prompt once users pick an option, so a pick made by mistake stays.
 
 - **Do:** Start an optional select's list with an option that names the empty value, such as No Team.
-- **Don't:** Name the empty value only in the prompt, where people cannot pick it again.
+- **Don't:** Name the empty value only in the prompt, where users cannot pick it again.
 
 ### Give a select in a toolbar a fixed width
 
@@ -142,6 +138,8 @@ toolbar or a card's header itself. A select's width otherwise changes with each 
 
 ## Composition
 
+- In a form, a select spans the same width as the controls above and below it, so their borders line up.
+- An option that cannot be picked stays in the list, dimmed, with its reason in a tooltip, and a select that cannot be changed gives its reason in a line under it, as [Disabled With a Reason](../foundations/disabled-with-a-reason.md) sets.
 - `Select` holds `SelectTrigger` with a `SelectValue`, and `SelectContent` with a `SelectItem` for each option.
   Options in groups sit in `SelectGroup`s, each with a `SelectLabel`, with a `SelectSeparator` between groups.
 - In a form, the select sits in a [`Field`](field.md) with a `FieldLabel` whose `htmlFor` is the trigger's `id`. The
@@ -157,7 +155,7 @@ toolbar or a card's header itself. A select's width otherwise changes with each 
   empty.
 - A select in a toolbar takes its width as a class on the trigger, such as `w-40`.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:c791fe95985b -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:f09bd3410ac0 -->
 
 ## Usage
 
@@ -318,7 +316,7 @@ export function SelectSmallTrigger() {
 
 ### Disabled
 
-A select people cannot change, with why in the line under it. The keyboard still reaches it, and a screen reader reads the line with it.
+A select users cannot change, with why in the line under it. The keyboard still reaches it, and a screen reader reads the line with it.
 
 ```tsx
 import {
@@ -445,8 +443,8 @@ export function SelectInAField() {
 | --- | --- | --- | --- |
 | `value` | `string` |  | The picked option's value, for a select the app controls. Pass it with `onValueChange`. |
 | `defaultValue` | `string` |  | The option picked at the start, for a select that keeps its own state. |
-| `onValueChange` | `(value: string) => void` |  | Called with the value of the option people pick. |
-| `disabled` | `boolean` |  | Stops people from opening or changing the select. It still takes the keyboard focus, so give its reason in a `FieldDescription` under it. |
+| `onValueChange` | `(value: string) => void` |  | Called with the value of the option users pick. |
+| `disabled` | `boolean` |  | Stops users from opening or changing the select. It still takes the keyboard focus, so give its reason in a `FieldDescription` under it. |
 
 ### SelectTrigger
 
@@ -458,5 +456,5 @@ export function SelectInAField() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` (required) | `string` |  | The value the select takes when people pick this option. |
+| `value` (required) | `string` |  | The value the select takes when users pick this option. |
 | `disabled` | `boolean` |  | Keeps the option from being picked. The arrow keys still reach it; give its reason in a `ReasonTooltip`. |

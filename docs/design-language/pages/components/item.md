@@ -1,12 +1,12 @@
 # Item
 
-An item lets people recognize one thing, such as a task or a file, and act on it without opening it.
+An item lets users recognize one thing, such as a task or a file, and act on it without opening it.
 
 ## When to use
 
 Use an item when all of these hold:
-- The things share no columns. Each is a name with a line of detail, not a row of values that people compare.
-- People read the things one after the other and act on one at a time.
+- The things share no columns. Each is a name with a line of detail, not a row of values that users compare.
+- Users read the things one after the other and act on one at a time.
 - Each thing is a summary, and its full record opens elsewhere, in a sheet or on a page.
 
 It fits tasks, contacts, files, and activity in a card on a record's page, and a notification in a panel. It also fits a
@@ -14,23 +14,18 @@ short list in a hover card or a popover, and one linked record that stands alone
 
 ## When not to use
 
-- For records that have the same kinds of values, which people compare by scanning down a column, use a
+- For records that have the same kinds of values, which users compare by scanning down a column, use a
   [Table](table.md). An item has no columns.
 - For a titled box that holds a group of things, use a [Card](card.md). The items sit inside the card, and the card
   has the header, the count, and the footer.
-- For choices that do something when picked, use a [Dropdown Menu](dropdown-menu.md). A menu closes once people pick, and
+- For choices that do something when picked, use a [Dropdown Menu](dropdown-menu.md). A menu closes once users pick, and
   an item stays on the page.
 - For one record's own values, which are labels with values, use a [Card](card.md) with its values lined up in one column.
 
 ## Principles
 
-- An item reads media first, then the title and description, then its actions at the end.
-- A group of items sits in a Card, on a page, in a sheet, or in a dialog. A hover card or a popover is already a panel,
-  so its items sit in it with no card around them.
-- A person in an item shows an avatar, not a square thumbnail. See the rule on circles and squares on
-  [Avatar](avatar.md).
-- An item that goes to a page is a link as a whole.
-- A list of things that happened, such as a record's activity, runs newest first, and each item says what happened, then when and by whom.
+- **An item reads in one order.** Media first, then the title and description, then its actions at the end.
+- **An item that goes somewhere is a link as a whole.** Users click anywhere on it, as on a table row.
 
 ## Behavior
 
@@ -115,6 +110,9 @@ The rules run in order, and the first one that fits decides.
 
 ## Composition
 
+- A group of items sits in a Card, on a page, in a sheet, or in a dialog, as the card rule on [Card](card.md) sets. A hover card or a popover is already a panel, so its items sit in it with no card around them.
+- A person in an item shows an avatar, not a square thumbnail, as the rule on circles and squares on [Avatar](avatar.md) sets.
+- A list of things that happened, such as a record's activity, runs newest first, and each item says what happened, then when and by whom.
 - `Item` holds `ItemMedia`, `ItemContent` with `ItemTitle` and `ItemDescription`, and `ItemActions`. `ItemHeader` and
   `ItemFooter` add a row above or below the text.
 - `ItemGroup` holds the items as a list, and `ItemSeparator` draws a divider between them. An item in the group is a list

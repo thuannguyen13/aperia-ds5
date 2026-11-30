@@ -1,11 +1,13 @@
-import { AlertCircleIcon, PencilIcon, StarIcon } from "lucide-react"
-import { Badge } from "aperia-ds5"
-import { DoDont } from "../blocks"
+import type { ReactNode } from "react"
+import { AlertCircleIcon, PencilIcon, SearchIcon, StarIcon } from "lucide-react"
+import { Badge, Button } from "aperia-ds5"
+import { DoDont, LiveOptions } from "../blocks"
+import { px, Reading } from "./measured"
 import { IconButton } from "./shared"
 
-// The live pairs of the Icons page's rules. The size table is `iconsExamples` in foundations.tsx.
+// The live pairs of the Icons page's rules. Its Options table is `iconsOptions`.
 export const iconsRuleExamples = {
-  "Use an icon only where it helps": (
+  "Add an icon only when it carries meaning": (
     <DoDont
       good={
         <IconButton label="Edit Note">
@@ -40,3 +42,46 @@ export const iconsRuleExamples = {
     />
   ),
 }
+
+// ─── Options ───────────────────────────────────────────────────────────────
+
+/** The Value column reads the width of the icon marked `data-measure`; a sample draws the same icon in its component. */
+const iconWidth = (s: CSSStyleDeclaration) => px(s.width)
+
+const SIZE_SAMPLES: [string, ReactNode][] = [
+  [
+    "size-4",
+    <Button variant="outline" tabIndex={-1}>
+      <SearchIcon data-measure />
+      Search
+    </Button>,
+  ],
+  [
+    "size-3.5",
+    <Button variant="outline" size="sm" tabIndex={-1}>
+      <SearchIcon data-measure />
+      Search
+    </Button>,
+  ],
+  [
+    "size-3",
+    <Button variant="outline" size="xs" tabIndex={-1}>
+      <SearchIcon data-measure />
+      Search
+    </Button>,
+  ],
+]
+
+const iconSizes = (
+  <LiveOptions
+    values={Object.fromEntries(
+      SIZE_SAMPLES.map(([name, sample]) => [
+        name,
+        <Reading read={iconWidth}>{sample}</Reading>,
+      ])
+    )}
+    items={Object.fromEntries(SIZE_SAMPLES)}
+  />
+)
+
+export const iconsOptions = { Sizes: iconSizes }

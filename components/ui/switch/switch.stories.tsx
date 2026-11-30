@@ -32,17 +32,18 @@ const meta: Meta<typeof Switch> = {
     defaultChecked: {
       control: false,
       table: { type: { summary: "boolean" } },
-      description: "Whether the switch starts on, for a switch that keeps its own state.",
+      description:
+        "Whether the switch starts on, for a switch that keeps its own state.",
     },
     onCheckedChange: {
       control: false,
       table: { type: { summary: "(checked: boolean) => void" } },
-      description: "Called when people turn the switch on or off.",
+      description: "Called when users turn the switch on or off.",
     },
     disabled: {
       control: "boolean",
       table: { type: { summary: "boolean" } },
-      description: "Stops people from changing the switch.",
+      description: "Stops users from changing the switch.",
     },
   },
 }
@@ -50,7 +51,7 @@ const meta: Meta<typeof Switch> = {
 export default meta
 type Story = StoryObj<typeof Switch>
 
-/** A switch with its label, which people can click to toggle it. */
+/** A switch with its label, which users can click to toggle it. */
 export const Default: Story = {
   render: (args) => (
     <Field orientation="horizontal" className="w-64">

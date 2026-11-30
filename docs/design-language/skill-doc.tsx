@@ -33,14 +33,11 @@ const REPO =
 // Every skill page, so a link can open its Storybook page without a hand-kept list. A page's Storybook title comes from
 // the site map (site.ts) and its "# Title".
 const ROOT = "./pages/"
-export const FILES = import.meta.glob(
-  "./pages/**/*.md",
-  {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  }
-) as Record<string, string>
+export const FILES = import.meta.glob("./pages/**/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>
 
 /**
  * A component file's generated part: the marker line and everything under it, which scripts/component-docs.mjs writes.
@@ -355,8 +352,37 @@ function tokensIn(cell: ReactNode) {
   return named
 }
 
+/**
+ * A first cell written as "**Name.** What it is for": the name, without its closing period or colon, and the use after
+ * it. A cell with no bold name first, such as a class in backticks, is drawn as written (null).
+ */
+function nameAndUse(cell: ReactNode) {
+  // Markdown leaves whitespace text around a cell's content, so it is skipped before the bold name.
+  const [first, ...rest] = React.Children.toArray(cell).filter(
+    (n) => typeof n !== "string" || n.trim()
+  )
+  if (!React.isValidElement(first) || first.type !== Strong) return null
+  return {
+    name: textOf(first).replace(/[.:]$/, "").trim(),
+    use: rest.length ? <>{trimStart(rest)}</> : null,
+  }
+}
+/** Whether a cell's rest is only inline code, such as the class under a step's name. */
+const codeOnly = (node: ReactNode) =>
+  React.Children.toArray(node).every(
+    (n) =>
+      (typeof n === "string" && !n.trim()) ||
+      (React.isValidElement(n) && (n.type === Code || n.type === "code"))
+  )
+const trimStart = (nodes: ReactNode[]) =>
+  typeof nodes[0] === "string"
+    ? [nodes[0].trimStart(), ...nodes.slice(1)]
+    : nodes
+
 /** The live values of the Options table being drawn (`LiveOptions`), by the value its first column writes. */
-const Live = React.createContext<Record<string, ReactNode> | null>(null)
+const Live = React.createContext<React.ComponentProps<
+  typeof LiveOptions
+> | null>(null)
 
 /**
  * A table. One with Tokens, In Light and In Dark columns (Foundations › Color) shows each color live: the In Light
@@ -372,13 +398,19 @@ function Table({ children, ...props }: El<"table">) {
   // An Options table (page-template.md, Options): each row's value, drawn live in a last column. A picture never leads a
   // row: people read the value and what it is for first.
   const live = React.useContext(Live)
+  // With a Value column (Typography's Sizes and Weights), the raw value sits second, after the name. A first cell
+  // written as "**Name.** `class`" shows the name with its class under it, as one cell.
+  const values = live?.values
   if (live && headRow)
     return (
       <TableFrame {...props}>
         <thead>
           <tr>
             {cellsOf(headRow).map((cell, c) => (
-              <TH key={c}>{cell.props.children}</TH>
+              <React.Fragment key={c}>
+                <TH>{cell.props.children}</TH>
+                {values && c === 0 && <TH>Value</TH>}
+              </React.Fragment>
             ))}
             <TH>Example</TH>
           </tr>
@@ -386,26 +418,53 @@ function Table({ children, ...props }: El<"table">) {
         <tbody>
           {rowsOf(body).map((row, r) => {
             const cells = cellsOf(row)
-            const value = textOf(cells[0]?.props.children).trim()
+            const named = values ? nameAndUse(cells[0]?.props.children) : null
+            const value = named
+              ? named.name
+              : textOf(cells[0]?.props.children).trim()
             return (
               <tr key={r}>
                 {cells.map((cell, c) => (
-                  // The For column keeps a reading width; on a phone the table scrolls sideways instead.
-                  <TD
-                    key={c}
-                    className={cx(
-                      "align-middle",
-                      c === cells.length - 1 && "min-w-56"
+                  <React.Fragment key={c}>
+                    {/* The For column keeps a reading width; on a phone the table scrolls sideways instead. */}
+                    <TD
+                      className={cx(
+                        "align-middle",
+                        c === cells.length - 1 && "min-w-56",
+                        named && c === 0 && "whitespace-nowrap"
+                      )}
+                    >
+                      {named && c === 0 ? (
+                        <>
+                          <span className="block">{named.name}</span>
+                          {named.use &&
+                            (codeOnly(named.use) ? (
+                              <code className="mt-0.5 block font-mono text-xs text-muted-foreground">
+                                {textOf(named.use).trim()}
+                              </code>
+                            ) : (
+                              <span className="block text-xs leading-5 text-muted-foreground">
+                                {named.use}
+                              </span>
+                            ))}
+                        </>
+                      ) : (
+                        cell.props.children
+                      )}
+                    </TD>
+                    {/* The raw value sits right after the name, before what it is for. */}
+                    {values && c === 0 && (
+                      <TD className="align-middle font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                        <Unstyled>{values[value]}</Unstyled>
+                      </TD>
                     )}
-                  >
-                    {cell.props.children}
-                  </TD>
+                  </React.Fragment>
                 ))}
                 <TD className="align-middle whitespace-nowrap">
                   <Unstyled>
                     <TooltipProvider>
                       <span className="flex items-center text-sm text-foreground">
-                        {live[value]}
+                        {live.items[value]}
                       </span>
                     </TooltipProvider>
                   </Unstyled>
@@ -420,7 +479,7 @@ function Table({ children, ...props }: El<"table">) {
   const light = headings.indexOf("In Light")
   const dark = headings.indexOf("In Dark")
   const darkCell = "dark bg-background text-muted-foreground"
-  // A table with a Token column and a For (or Fits) column, such as an Options table on Foundations › Color, gets the
+  // A table with a Token column and a For, Fits or Role column, such as an Options table on Foundations › Color, gets the
   // live In Light and In Dark columns beside them.
   const token = headings.indexOf("Token")
   if (
@@ -428,17 +487,24 @@ function Table({ children, ...props }: El<"table">) {
     light < 0 &&
     dark < 0 &&
     token >= 0 &&
-    (headings.includes("For") || headings.includes("Fits"))
+    (headings.includes("For") ||
+      headings.includes("Fits") ||
+      headings.includes("Role"))
   )
     return (
       <TableFrame {...props}>
         <thead>
           <tr>
             {cellsOf(headRow).map((cell, c) => (
-              <TH key={c}>{cell.props.children}</TH>
+              <TH
+                key={c}
+                className={c === headings.length - 1 ? "px-6" : "px-5"}
+              >
+                {cell.props.children}
+              </TH>
             ))}
-            <TH>In Light</TH>
-            <TH className={darkCell}>In Dark</TH>
+            <TH className="px-6">In Light</TH>
+            <TH className={cx("px-6", darkCell)}>In Dark</TH>
           </tr>
         </thead>
         <tbody>
@@ -448,14 +514,20 @@ function Table({ children, ...props }: El<"table">) {
             return (
               <tr key={r}>
                 {cells.map((cell, c) => (
-                  <TD key={c} className={c === token ? "min-w-32" : "min-w-32"}>
+                  <TD
+                    key={c}
+                    // The Token column shrinks to its longest token, so the Role column takes the room left.
+                    className={
+                      c === cells.length - 1 ? "min-w-56 px-6" : "w-px px-5"
+                    }
+                  >
                     {cell.props.children}
                   </TD>
                 ))}
-                <TD className="min-w-28">
+                <TD className="w-px px-6">
                   <LiveColor tokens={named} />
                 </TD>
-                <TD className={cx("min-w-28", darkCell)}>
+                <TD className={cx("w-px px-6", darkCell)}>
                   <LiveColor tokens={named} />
                 </TD>
               </tr>
@@ -854,7 +926,7 @@ function Sections({
     const options =
       React.isValidElement<React.ComponentProps<typeof LiveOptions>>(example) &&
       example.type === LiveOptions
-        ? example.props.items
+        ? example.props
         : null
     if (options)
       return (
@@ -1047,9 +1119,7 @@ export function ComingSoonPage({
   title: string
   line?: string
 }) {
-  return (
-    <SkillDoc source={`# ${title}\n\n${line ?? ""}\n`} page={page} />
-  )
+  return <SkillDoc source={`# ${title}\n\n${line ?? ""}\n`} page={page} />
 }
 
 /**

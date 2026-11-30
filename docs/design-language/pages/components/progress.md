@@ -1,15 +1,15 @@
 # Progress
 
-A progress bar shows people how much of a task is done, or how much of a limit is used, so they know how much
+A progress bar shows users how much of a task is done, or how much of a limit is used, so they know how much
 remains.
 
 ## When to use
 
 Use a progress bar when both of these hold:
 - The amount done or used is known and can be counted, such as rows imported or tokens used.
-- People need to see how far it has come against a total, a target, or a limit.
+- Users need to see how far it has come against a total, a target, or a limit.
 
-It fits a task people wait on, such as an import of 120 rows. It also fits a count against a target or a limit, such
+It fits a task users wait on, such as an import of 120 rows. It also fits a count against a target or a limit, such
 as the tasks done today or the tokens used this month.
 
 ## When not to use
@@ -20,10 +20,9 @@ as the tasks done today or the tokens used this month.
 
 ## Principles
 
-- The bar's label sits at the start of the line above it, and the amount at the end, such as Importing Prospects and
-  40 of 120. The label has no ellipsis. See [Copy](../foundations/copy.md).
-- A bar in a tile sits under the tile's number, and the tile's label names what the bar measures.
-- A bar gives way to its task's result when the task ends, such as an import's counts.
+- **A bar says what it measures and how far it is.** Its label sits at the start and the amount at the end, such as
+  Importing Prospects and 40 of 120.
+- **A bar gives way to the result.** When the task ends, the result replaces the bar, such as an import's counts.
 
 ## Behavior
 
@@ -33,7 +32,7 @@ as the tasks done today or the tokens used this month.
 - With no amount, the bar stays empty, and a screen reader hears no amount.
 - A screen reader hears the bar as a progress bar, with its name and its amount as a percent of the maximum, such as
   60%. The bar itself sets no live region, so it does not announce each change.
-- People cannot focus or change a bar.
+- Users cannot focus or change a bar.
 
 ## The app decides
 
@@ -50,14 +49,15 @@ Give the bar its label's words as its name for a screen reader too. A bar with n
 "progress bar", with nothing to say what it measures.
 
 - **Do:** Give every bar a label in view and the same words as its name, such as Tokens Used.
-- **Don't:** Show a bar with no words, or with words that only sighted people get.
+- **Don't:** Show a bar with no words, or with words that only sighted users get.
 
 ## Composition
 
 - A bar is `Progress` with a `value` and an `aria-label` with its label's words. A task with its own total, such as
   120 rows, passes it as `max`, and the count done as `value`.
-- The label and the amount are a row of text above the bar, built in the app. The amount takes `tabular-nums`, so it
-  does not shift as it changes.
+- The label and the amount are a row of text above the bar, built in the app. The label has no ellipsis. See
+  [Copy](../foundations/copy.md). The amount takes `tabular-nums`, so it does not shift as it changes.
+- A bar in a tile sits under the tile's number, and the tile's label names what the bar measures.
 - A long task's row of text sits in a `role="status"` region, so a screen reader hears the amount change.
 - A bar that turns red at its limit takes `bg-destructive` on its indicator.
 

@@ -1,12 +1,12 @@
 # Skeleton
 
-A skeleton holds the place of content that is on its way, so people see the shape of a page or a card while they wait.
+A skeleton holds the place of content that is on its way, so users see the shape of a page or a card while they wait.
 
 ## When to use
 
 Use a skeleton when both of these hold:
 - The content is on its way, and the app knows its shape before it arrives, such as which parts, how many, and how large.
-- The wait is for a page or a card, where people need to see where each part will land.
+- The wait is for a page or a card, where users need to see where each part will land.
 
 It fits a list page, a record page, a card of rows, and a row of tiles. [Loading](../foundations/loading.md) sets the
 layout of each.
@@ -15,15 +15,14 @@ layout of each.
 
 - For a button or a file at work, where there is no shape to hold and the only news is that work is running, use a
   [Spinner](spinner.md).
-- For a task whose amount done is known and that people watch, which shows how far it has come, use a
+- For a task whose amount done is known and that users watch, which shows how far it has come, use a
   [Progress](progress.md) bar.
 - For a place that finished loading and has nothing to show, which is a result rather than a wait, use an
   [Empty](empty.md) state.
 
 ## Principles
 
-- A skeleton holds no text, icon, or button, only blocks.
-- The lines of text in a list differ in width from row to row, so the list does not look stamped.
+- **A skeleton is only blocks.** It holds no text, icon, or button, so it never reads as real content.
 
 ## Behavior
 
@@ -41,8 +40,9 @@ layout of each.
 - A block is `Skeleton`, sized with `className` to the part it stands for, so the part lands in the same box.
 - A line of text is `h-4`, and a control or a row of one line is `h-8`. A person's picture is `rounded-full` with a
   `size-*`, and a tile takes its own height with `rounded-xl`.
-- A line's width is `style={{ width }}`, a percentage that varies by row and column but is the same on every load, so
-  the server and the browser agree.
+- The lines of text in a list differ in width from row to row, so the list does not look stamped. A line's width is
+  `style={{ width }}`, a percentage that varies by row and column but is the same on every load, so the server and the
+  browser agree.
 - A loading state sits inside [`AppContent`](app-shell.md) with a visually hidden `<p role="status">Loading</p>`, so a
   screen reader hears the wait once.
 

@@ -1,25 +1,25 @@
 # Hover Card
 
-A hover card shows a read-only summary of what people point at, such as a person's link or a count, so they learn more
+A hover card shows a read-only summary of what users point at, such as a person's link or a count, so they learn more
 without leaving the page.
 
 ## When to use
 
 Use a hover card when all of these hold:
-- People point at one link or value, and the summary describes that one thing.
-- Everything in the summary is also on the record's page or elsewhere on the screen, so people who never see the card
+- Users point at one link or value, and the summary describes that one thing.
+- Everything in the summary is also on the record's page or elsewhere on the screen, so users who never see the card
   lose only a convenience.
 - The summary is read-only and fits in a few lines or rows.
 
-It fits a person or a company in a table cell, the people behind a stack of pictures, and the latest notes behind a
+It fits a person or a company in a table cell, everyone behind a stack of pictures, and the latest notes behind a
 count of notes.
 
 ## When not to use
 
 - For a name or one short detail about a control, use a [Tooltip](tooltip.md). A hover card is a summary of several
   lines or rows about a record.
-- For a button, a link, or a field that people need to finish a task, use a [Popover](popover.md). A popover opens when
-  people press its button, so a touch screen shows it and the keyboard reaches what is in it.
+- For a button, a link, or a field that users need to finish a task, use a [Popover](popover.md). A popover opens when
+  users press its button, so a touch screen shows it and the keyboard reaches what is in it.
 - For a record's own content, use the record's page, which the link opens.
 
 ## Behavior
@@ -33,20 +33,20 @@ count of notes.
 
 ### Interaction
 
-- A card opens after people point at its trigger for 700 milliseconds, and after the keyboard has stayed on the trigger
+- A card opens after users point at its trigger for 700 milliseconds, and after the keyboard has stayed on the trigger
   for the same time. The app can set a shorter wait.
 - A card closes shortly after the pointer leaves, and the pointer can move from the trigger onto the card without
   closing it. Pressing the trigger, pressing Escape, and pressing Tab each close the card.
 - Focus stays on the trigger while the card is open and never moves into it, so the keyboard reaches nothing in the
   card.
 - A touch screen has no pointing to open a card. In Chrome, a tap on a link or a button focuses it, and the card then opens
-  after its wait and stays until people tap elsewhere. Other touch browsers can differ, so people cannot count on the
+  after its wait and stays until users tap elsewhere. Other touch browsers can differ, so users cannot count on the
   card.
 - A screen reader is not told that the trigger has a card. The card has no role, and the trigger names it nowhere.
 
 ## The app decides
 
-- How long people point before the card opens, such as 300 milliseconds in a table.
+- How long users point before the card opens, such as 300 milliseconds in a table.
 - How wide the card is, when its summary needs a different width.
 - Which side and alignment it takes, when the default does not fit the link's place.
 
@@ -76,13 +76,13 @@ The rules run in order.
 | Rule, in order | Why |
 |---|---|
 | Use `end` for a link at the right edge of the screen or a card. | A card aligned to its start would shift left to stay on the screen and no longer line up with the link. |
-| Keep the default, `start`, for every other link. | The card's edge lines up with the link's start, so people see whose summary it is. |
+| Keep the default, `start`, for every other link. | The card's edge lines up with the link's start, so users see whose summary it is. |
 
 ## Choosing a side
 
 | Rule | Why |
 |---|---|
-| Use `bottom` for a link in a table or a line of text. | The card opens under what people are reading, not over it. |
+| Use `bottom` for a link in a table or a line of text. | The card opens under what users are reading, not over it. |
 | Use `right` for a value with free space beside it, such as a count on a card. | The card opens into the free space and covers neither the line below nor the text. |
 | Use `top` for a link at the bottom of the screen. | The card opens on the side with room, so it does not jump to the other side as it opens. |
 | Use `left` for a link at the right edge of the screen. | The card opens into the free space beside the link. |
@@ -91,7 +91,7 @@ The rules run in order.
 
 ### Put a hover card on a link or a button
 
-People on a keyboard open a card by focusing its trigger. Tab skips a value that is plain text, so its card never opens
+Users on a keyboard open a card by focusing its trigger. Tab skips a value that is plain text, so its card never opens
 for them.
 
 - **Do:** Put the card on a link or a button, such as a person's name that opens their page.
@@ -101,7 +101,7 @@ for them.
 
 The pointer can move onto the card, but focus never enters it, so the keyboard cannot reach a link or a button inside.
 
-- **Do:** Show facts that people read, such as a person's name, role, and company.
+- **Do:** Show facts that users read, such as a person's name, role, and company.
 - **Don't:** Put something to press in the card, such as an Email button.
 
 ### Put nothing in a hover card that only it shows
@@ -116,13 +116,13 @@ card exists, and a touch screen cannot be counted on to open it.
 
 - `HoverCard` holds `HoverCardTrigger` and `HoverCardContent`. `HoverCardTrigger` takes `asChild` around the record's
   link.
-- The link is the app's own link, so people can still open it in a new tab.
+- The link is the app's own link, so users can still open it in a new tab.
 - A trigger that is neither a link nor a button, such as a count in a `span`, takes `tabIndex={0}`.
 - A list in the card is [`Item`](item.md) rows in an `ItemGroup`.
 - A card that the app opens itself, such as on a tap, takes `open` and `onOpenChange`.
 - A shorter wait before the card opens is `openDelay` on `HoverCard`, in milliseconds.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:89f30dbb720f -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:cae6b042b373 -->
 
 ## Usage
 
@@ -249,5 +249,5 @@ export function HoverCardWithDetails() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `closeDelay` | `number` | `100` | How long after people move away before the card closes, in milliseconds. |
-| `openDelay` | `number` | `700` | How long people point at the trigger before the card opens, in milliseconds. |
+| `closeDelay` | `number` | `100` | How long after users move away before the card closes, in milliseconds. |
+| `openDelay` | `number` | `700` | How long users point at the trigger before the card opens, in milliseconds. |

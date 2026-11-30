@@ -15,7 +15,7 @@ import { DoDont, Example } from "../blocks"
 import { TitledCard } from "../recipes"
 import { AppStatusColors, STATES } from "./app-status"
 
-// A record's status: a word in a badge, in the app's own status pairs (stood in for by brand.example.css), in one
+// A record's status: a word in a badge, in the app's own status pairs (stood in for by app-status.tsx), in one
 // place on every screen.
 
 type State = keyof typeof STATES

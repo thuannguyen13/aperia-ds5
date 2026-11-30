@@ -11,18 +11,21 @@ A form in a sheet adds or edits a record without leaving the page.
 ## When not to use
 
 - Reading a record with its own related content, such as a prospect with contacts and activity, takes the record's own page.
-- Deleting or removing something, or a step whose consequence people must know first, takes an [Alert Dialog](../components/alert-dialog.md). See [Confirmations and Delete](confirmations-and-delete.md).
-- A short question that needs an answer before people go on takes a [Dialog](../components/dialog.md).
+- Deleting or removing something, or a step whose consequence users must know first, takes an [Alert Dialog](../components/alert-dialog.md). See [Confirmations and Delete](confirmations-and-delete.md).
+- A short question that needs an answer before users go on takes a [Dialog](../components/dialog.md).
 - Changing a record's status with a reason takes a small [Popover](../components/popover.md) in a table row, or an [Alert Dialog](../components/alert-dialog.md) with a reason field on a record's page or a board.
 - Bringing records in from a file takes a small [Popover](../components/popover.md) under the Import button, then the review [Dialog](../components/dialog.md).
 
 ## Principles
 
+- **A form keeps users on their page.** Adding or editing a record opens over the page, not in place of it, so users never lose their place.
+
+## Behavior
+
 - The sheet has the task's title, the form under it, and Cancel and the save button. It is a [Sheet](../components/sheet.md) in every other way.
 - Pressing the save button checks the form, then shows the working state while the save runs. See [Errors and Validation](../foundations/errors-and-validation.md) and [Saving and Feedback](../foundations/saving-and-feedback.md).
-- A save that goes through closes the sheet, and a toast states the result. See [Errors and Validation](../foundations/errors-and-validation.md) for a refused save.
-- Closing after typing asks "Discard Changes?" first.
-- A small record's Delete, when the sheet has one, sits apart at the start of the footer. See the rule on Delete's fixed place on [Confirmations and Delete](confirmations-and-delete.md).
+- A save that goes through closes the sheet, and a toast states the result. A refused save keeps the sheet open, as [Errors and Validation](../foundations/errors-and-validation.md) shows.
+- Closing after typing shows "Unsaved Changes" first.
 
 ## The app decides
 
@@ -39,13 +42,13 @@ The rules run in order, and the first one that fits decides.
 | Use a sheet with a table of switches and no save button for settings, such as Notification Settings. | Each switch saves as it is flipped, so a save button would promise a step that does not exist. |
 | Use a read-only sheet for a small record that the person may not change. | See the read-only rule on [Disabled With a Reason](../foundations/disabled-with-a-reason.md). |
 | Use a wider sheet, with a titled card for each group of lines, for rows of amounts that add up, such as an opportunity's line items. The record's page shows the lines read-only. | The lines need the width to line up with their totals. |
-| Use the default sheet for every other record's form. | People find the same form in the same place in every app. |
+| Use the default sheet for every other record's form. | Users find the same form in the same place in every app. |
 
 ## Rules
 
 ### Use one form for each record
 
-The form adds and edits the record wherever that happens, such as a list, a page, or a picker. People learn one form for each record.
+The form adds and edits the record wherever that happens, such as a list, a page, or a picker. Users learn one form for each record.
 
 - **Do:** Open the same add form from a Prospect picker as from the prospects list.
 - **Don't:** Add a smaller "quick add" form beside the full one.
@@ -86,3 +89,4 @@ When a checked checkbox reveals a field, show the field under it, indented to th
   </FieldDescription>
 )}
 ```
+- A small record's Delete, when the sheet has one, sits apart at the start of the footer, as the rule on Delete's fixed place on [Confirmations and Delete](confirmations-and-delete.md) sets.

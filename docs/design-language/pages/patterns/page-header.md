@@ -1,12 +1,12 @@
 # Page Header
 
-A page header tells people which page they are on and puts the page's key facts and actions within reach.
+A page header tells users which page they are on and puts the page's key facts and actions within reach.
 
 ## Principles
 
-- A page header holds the page's title, with a picture before it and a subtitle under it on a record's page. A row of properties, each a small label over its value, sits under the title.
-- Actions sit at the end of the title's line, with the page's primary action last.
-- A record's actions follow the page's actions at the end of the title's line.
+- **The page names itself first.** The title leads the header, with a record's picture before it and its subtitle under it, so users know at a glance where they are.
+- **A record's key facts sit under its title.** A row of properties, each a small label over its value, gives users the facts before they scroll.
+- **Actions end the title's line.** The page's actions come first, with its primary action last, then a record's actions, so users find them in the same place on every page.
 
 ## Behavior
 
@@ -50,7 +50,7 @@ Put tiles, toolbars, tabs, and cards after the page header. A list's filters go 
 
 ### Start a record's subtitle with its kind and number
 
-Write the record's kind and its number first, then the record it belongs to. People then know what they are looking at and where it sits.
+Write the record's kind and its number first, then the record it belongs to. Users then know what they are looking at and where it sits.
 
 - **Do:** Write the kind with the number, such as "Opportunity #659".
 - **Don't:** Show the number alone, such as "#659".
@@ -63,4 +63,4 @@ Write the record's kind and its number first, then the record it belongs to. Peo
 - `actions` holds buttons in the order that [Button](../components/button.md) sets for a row of buttons.
 - `menu` takes `RecordActions`, which sets Edit with `onEdit`, the record's other actions with `actions`, and Delete with `onDelete`. A false item in `actions` is left out. An action blocked on this record keeps its place and gives its reason, through `deleteBlocked` or an action's `blocked`. An action that the person's role can never take is left out. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - Delete asks for a confirmation before it removes the record. See [Confirmations and Delete](confirmations-and-delete.md).
-- People go in the subtitle or in a property as a group of avatars. See [Avatar](../components/avatar.md).
+- Users go in the subtitle or in a property as a group of avatars. See [Avatar](../components/avatar.md).

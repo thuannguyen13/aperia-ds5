@@ -83,7 +83,7 @@ const UNTOUCHED: SendBack = { stage: "", reason: "" }
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 /**
- * Send Back: pick an earlier stage and say why. `dirty` makes a close people ask for ask Discard Changes? first, and
+ * Send Back: pick an earlier stage and say why. `dirty` makes a close users ask for show Unsaved Changes first, and
  * `pending` holds the dialog open while the action runs. The action stands in for the app's server action.
  */
 function SendBackDialog({
@@ -367,7 +367,7 @@ export const Sizes: Story = {
 }
 
 /**
- * Type a reason, then press Escape, click outside, or press the × or Cancel: the dialog asks Discard Changes? first.
+ * Type a reason, then press Escape, click outside, or press the × or Cancel: the dialog shows Unsaved Changes first.
  * With nothing typed, it closes at once. Send Back runs for a moment and closes it without asking.
  */
 export const UnsavedInput: Story = {

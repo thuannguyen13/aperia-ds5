@@ -1,8 +1,6 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import source from "../pages/foundations/surfaces-and-elevation.md?raw"
 import { SkillDoc } from "../skill-doc"
-import { Captioned } from "../blocks"
-import { bordersTable } from "../examples/foundations"
 import { surfacesExamples } from "../examples/surfaces"
 import { surfacesAndElevationAnatomy } from "../examples/surfaces-and-elevation-anatomy"
 
@@ -13,10 +11,5 @@ import { surfacesAndElevationAnatomy } from "../examples/surfaces-and-elevation-
   after={{
     Anatomy: surfacesAndElevationAnatomy,
     ...surfacesExamples,
-    Composition: (
-      <Captioned caption="The border width and the four kinds of border, each drawn with its color role.">
-        {bordersTable}
-      </Captioned>
-    ),
   }}
 />

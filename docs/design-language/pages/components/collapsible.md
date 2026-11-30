@@ -1,21 +1,21 @@
 # Collapsible
 
-A collapsible lets people show or hide one section of content, so the section is there when they need it and out of the way when they do not.
+A collapsible lets users show or hide one section of content, so the section is there when they need it and out of the way when they do not.
 
 ## When to use
 
 Use a collapsible when all of these hold:
-- The content is one section, with a name that tells people what is inside.
-- People can finish their task without it, so a hidden section holds nothing they must read.
-- The content around the section is what people mostly use, so the room it takes is worth giving back.
+- The content is one section, with a name that tells users what is inside.
+- Users can finish their task without it, so a hidden section holds nothing they must read.
+- The content around the section is what users mostly use, so the room it takes is worth giving back.
 
-It fits a section that some people read and others skip, such as a playbook beside a record. It also fits a few settings that people rarely change, such as advanced options in a form.
+It fits a section that some users read and others skip, such as a playbook beside a record. It also fits a few settings that users rarely change, such as advanced options in a form.
 
 ## When not to use
 
-- For a list of sections under headings, where people open several and move between the headings with the arrow keys, use an [Accordion](accordion.md).
+- For a list of sections under headings, where users open several and move between the headings with the arrow keys, use an [Accordion](accordion.md).
 - For views that replace one another in the same place, use [Tabs](tabs.md).
-- For a card's content that people hide, use the card's own collapsible header, where the title is the button. It is Aperia's convention, because Show and Hide buttons take room in the header and differ from card to card. See [Card](card.md).
+- For a card's content that users hide, use the card's own collapsible header, where the title is the button. It is Aperia's convention, because Show and Hide buttons take room in the header and differ from card to card. See [Card](card.md).
 - For a long text cut to three lines, use Show More. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 
 ## Behavior
@@ -35,14 +35,14 @@ It fits a section that some people read and others skip, such as a playbook besi
 
 ### Make the trigger a button
 
-A bare trigger has no look, so people cannot see it or find it with a keyboard.
+A bare trigger has no look, so users cannot see it or find it with a keyboard.
 
 - **Do:** Use a ghost icon button with a chevron, at the end of the line that names the section, such as Playbook.
 - **Don't:** Leave an icon on its own as the trigger, such as a chevron with no button around it.
 
 ### Show the section's state on its trigger
 
-People cannot tell from a hidden section whether it is closed or empty. The chevron points down while the section is hidden and up while it is open, as an [Accordion](accordion.md)'s does.
+Users cannot tell from a hidden section whether it is closed or empty. The chevron points down while the section is hidden and up while it is open, as an [Accordion](accordion.md)'s does.
 
 - **Do:** Turn the chevron up when the section is open, and name the trigger for what it does next, such as "Hide Playbook" or "Show Playbook".
 - **Don't:** Use one icon and one name for both states.
@@ -51,7 +51,7 @@ People cannot tell from a hidden section whether it is closed or empty. The chev
 
 When a field in a hidden section fails its check, open the section. A hidden field cannot take focus, so its message goes unseen and the form seems to refuse to save for no reason. See [Errors and Validation](../foundations/errors-and-validation.md) for where the message shows.
 
-- **Do:** Open the section that holds the first error when people press Save, such as advanced options with an invalid value.
+- **Do:** Open the section that holds the first error when users press Save, such as advanced options with an invalid value.
 - **Don't:** Refuse the save with the error in a section that stays hidden.
 
 ## Composition

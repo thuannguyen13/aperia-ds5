@@ -146,7 +146,13 @@ export function DoDont({
  * last column of each row, after the value and what it is for, so the table's words stay in the Markdown alone. On its own it shows the values in a
  * row.
  */
-export function LiveOptions({ items }: { items: Record<string, ReactNode> }) {
+export function LiveOptions({
+  items,
+}: {
+  items: Record<string, ReactNode>
+  /** A Value column before Example, one cell per row, drawn by Storybook so the page never writes a value. A table with it also splits its first column's bold name from what the style is for. */
+  values?: Record<string, ReactNode>
+}) {
   return (
     <Example>
       {Object.entries(items).map(([value, element]) => (

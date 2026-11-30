@@ -39,7 +39,7 @@ const meta: Meta<typeof Toggle> = {
     },
     onPressedChange: {
       control: false,
-      description: "Called with the new state when people press the toggle.",
+      description: "Called with the new state when users press the toggle.",
       table: { type: { summary: "(pressed: boolean) => void" } },
     },
     disabled: {
@@ -53,7 +53,7 @@ const meta: Meta<typeof Toggle> = {
 export default meta
 type Story = StoryObj<typeof Toggle>
 
-/** A toggle that people press to turn its option on and off. */
+/** A toggle that users press to turn its option on and off. */
 export const Default: Story = {
   args: { children: "Toggle" },
 }

@@ -1,13 +1,13 @@
 # Toast
 
-A toast tells people what just happened, such as a saved note or a new notification, without taking them away from their work.
+A toast tells users what just happened, such as a saved note or a new notification, without taking them away from their work.
 
 ## When to use
 
 Use a toast when all of these hold:
 - The message is about something that already happened, a result or an arrival, not a state the page is in.
 - The screen does not already show it.
-- People do not need to answer it before they go on.
+- Users do not need to answer it before they go on.
 
 It fits a result after a sheet saves and closes, such as "Note added.", with Undo when the change can be reversed. It also
 fits a new notification, and an error that nothing on screen holds, such as a background job that failed.
@@ -18,7 +18,7 @@ fits a new notification, and an error that nothing on screen holds, such as a ba
   an [Alert](alert.md). A toast closes on its own, except an error, and sits in a corner outside the page's content.
 - For an error that a field, a form, a grid, or a dialog can hold, show it there. A toast over a form that is still
   open is easy to miss. See [Errors and Validation](../foundations/errors-and-validation.md).
-- For a decision people must make before they go on, use an [Alert Dialog](alert-dialog.md). A toast blocks nothing
+- For a decision users must make before they go on, use an [Alert Dialog](alert-dialog.md). A toast blocks nothing
   and asks for nothing, except Undo.
 - For a record's state, such as Overdue, use a [Badge](badge.md), which stays beside the record.
 - For a change the screen already shows, such as a flipped switch or a moved row, show no toast. See
@@ -28,8 +28,8 @@ fits a new notification, and an error that nothing on screen holds, such as a ba
 
 ### Layout and sizing
 
-- The stack of toasts sits at the top right of the window. On a phone, it spans the top of the screen, with a margin
-  at each side.
+- The stack of toasts sits at the top right of the window. On a narrow screen, it spans the top of the screen, with a
+  margin at each side.
 - Three toasts show at most, the newest in front. Past three new notifications, one toast counts the
   extra ones, such as "2 more new notifications."
 - A toast's text takes the free width and wraps, so a long message makes the toast taller. Its actions and its × end
@@ -74,7 +74,7 @@ The rules run in order, and the first one that fits decides.
 | Use `toast.error` only for a failure that nothing on screen holds, and offer the fix as its action. | It stays until it is closed, so no one misses it. |
 | Use `toastNotification` for a new notification. | It has the notification's picture and sentence, and opens its record. |
 | Use `toast.warning` for a result that went through with a limit. | The mark says to look twice. |
-| Use `toast.success` for every other finished action, with Undo when the change can be reversed. Keep `toast.info` and plain `toast` for a message that is no finished action. | Every finished action shows the same check mark, so people stop looking. |
+| Use `toast.success` for every other finished action, with Undo when the change can be reversed. Keep `toast.info` and plain `toast` for a message that is no finished action. | Every finished action shows the same check mark, so users stop looking. |
 
 ## Composition
 

@@ -5,7 +5,6 @@ import source from "../pages/foundations/saving-and-feedback.md?raw"
 import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.stories"
 import { savingExamples } from "../examples/behavior"
 import { NotificationSettingsExample } from "../examples/roles-and-permissions.example"
-import { savingAndFeedbackAnatomy } from "../examples/saving-and-feedback-anatomy"
 import { SkillDoc } from "../skill-doc"
 import { Captioned } from "../blocks"
 
@@ -18,18 +17,22 @@ import { Captioned } from "../blocks"
 <SkillDoc
   source={source}
   after={{
-    Anatomy: savingAndFeedbackAnatomy,
-    Principles: (
-      <>
-        <Captioned caption="An Edit Contact sheet while its save runs. Every field is disabled, and the save button shows a spinner beside its label.">
-          <Canvas of={SheetFormStories.Saving} sourceState="none" />
-        </Captioned>
-        <NotificationSettingsExample />
-        <Captioned caption="An Add Contact sheet. Type a name and press Escape, and the sheet asks Discard Changes? before it closes.">
-          <Canvas of={SheetFormStories.AddContact} sourceState="none" />
-        </Captioned>
-      </>
+    "While it saves": (
+      <Captioned caption="An Edit Contact sheet while its save runs. Every field is disabled, and the save button shows a spinner beside its label.">
+        <Canvas of={SheetFormStories.Saving} sourceState="none" />
+      </Captioned>
     ),
     ...savingExamples,
+    Principles: (
+      <>
+        <NotificationSettingsExample />
+        {savingExamples["Save a choice where it is made"]}
+      </>
+    ),
+    Interaction: (
+      <Captioned caption="An Add Contact sheet. Type a name and press Escape, and the sheet shows Unsaved Changes before it closes.">
+        <Canvas of={SheetFormStories.AddContact} sourceState="none" />
+      </Captioned>
+    ),
   }}
 />

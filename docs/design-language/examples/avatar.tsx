@@ -172,7 +172,7 @@ export const avatarExamples = {
       badNote="a dot that only its color explains"
     />
   ),
-  "Show people as circles and companies, products, and teams as squares": (
+  "Show a person as a circle and a company, product, or team as a square": (
     <DoDont
       good={
         <>

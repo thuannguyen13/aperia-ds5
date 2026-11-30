@@ -1,12 +1,16 @@
 # Files and Images
 
-Files and images let people attach files to a record and set its logo or picture, by dropping or choosing them.
+Files and images let users attach files to a record and set its logo or picture, by dropping or choosing them.
 
 ## Principles
 
+- **Users see every file they added.** Each file stays in the list with its name and size, and a refused one stays with its reason, so nothing disappears without a word.
+
+## Behavior
+
 - A drop zone is a box with an upload icon that takes a dropped file, or opens the file chooser when selected.
 - Files on a form are listed above the drop zone. Each shows an icon or a thumbnail, its name, and its size. It downloads when selected, and a trash button takes it off.
-- Each file uploads as soon as it is picked, one at a time, with "Uploading" under its name. A file cannot be taken off while it uploads.
+- Each file uploads as soon as it is picked, one at a time, with "Uploading" under its name. A file cannot be taken off while it uploads. See [Saving and Feedback](../foundations/saving-and-feedback.md) for when a file saves.
 - A file is refused before it uploads when it is empty, over the size limit, or past the number allowed. The server may refuse it too. A refused file stays in the list with its reason, such as "Q3 report.pdf is over 4 MB."
 - Once the list is full, the drop zone goes away.
 - In a read-only form, files show as downloads only, and an empty list reads "No attachments".
@@ -44,7 +48,7 @@ Files and images let people attach files to a record and set its logo or picture
 
 | Rule | Example | Why |
 |---|---|---|
-| Use `multiple` when the app reads several files at once. | Merchant statements | People pick once, and every file comes through together. |
+| Use `multiple` when the app reads several files at once. | Merchant statements | Users pick once, and every file comes through together. |
 | Leave `multiple` off for every other drop zone. | A prospect import | Its text says "Drop a file here", and only the first file counts. |
 
 ## Choosing a picker layout
@@ -58,10 +62,10 @@ Files and images let people attach files to a record and set its logo or picture
 
 ### Say what the drop zone accepts
 
-State the types and the size under the zone. People then pick the right file the first time.
+State the types and the size under the zone. Users then pick the right file the first time.
 
 - **Do:** Write "CSV or XLSX, up to 5,000 rows." under an import's drop zone.
-- **Don't:** Leave only "Drop files here". People then find the limits by failing.
+- **Don't:** Leave only "Drop files here". Users then find the limits by failing.
 
 ### Hold the save while a file uploads
 

@@ -33,7 +33,7 @@ const meta: Meta<typeof InputOTP> = {
     onChange: {
       control: false,
       table: { type: { summary: "(value: string) => void" } },
-      description: "Called as people type.",
+      description: "Called as users type.",
     },
     onComplete: {
       control: false,
@@ -43,7 +43,7 @@ const meta: Meta<typeof InputOTP> = {
     disabled: {
       control: false,
       table: { type: { summary: "boolean" } },
-      description: "Stops people from typing a code.",
+      description: "Stops users from typing a code.",
     },
   },
 }
@@ -100,7 +100,7 @@ export const FourDigit: Story = {
   ),
 }
 
-/** A code field that people cannot type in. */
+/** A code field that users cannot type in. */
 export const Disabled: Story = {
   render: () => (
     <InputOTP maxLength={6} disabled>

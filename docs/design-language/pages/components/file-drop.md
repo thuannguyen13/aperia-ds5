@@ -1,6 +1,6 @@
 # File Drop
 
-A file drop lets people add files by dropping them in place or choosing them from their device.
+A file drop lets users add files by dropping them in place or choosing them from their device.
 
 ## When to use
 

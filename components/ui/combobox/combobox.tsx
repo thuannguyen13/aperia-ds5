@@ -92,7 +92,7 @@ function ComboboxInput({
   ...props
 }: ComboboxPrimitive.Input.Props & {
   // Aperia: written out so the props table can describe them.
-  /** Stops people from opening the list or changing the pick. The field still takes the keyboard focus, so give its reason in a `FieldDescription` under it. */
+  /** Stops users from opening the list or changing the pick. The field still takes the keyboard focus, so give its reason in a `FieldDescription` under it. */
   disabled?: boolean
   /** Shows the chevron button that opens the list. */
   showTrigger?: boolean
@@ -262,7 +262,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
-// Aperia: whether people last pressed a key or used the pointer, so an option's reason opens when the keyboard lands
+// Aperia: whether users last pressed a key or used the pointer, so an option's reason opens when the keyboard lands
 // on it and not when the pointer passes over its row (the tooltip opens on hover over its text by itself).
 let lastInput: "keyboard" | "pointer" = "pointer"
 let tracking = false
@@ -459,7 +459,7 @@ function ComboboxChip({
   ...props
 }: ComboboxPrimitive.Chip.Props & {
   // Aperia: written out so the props table can describe it.
-  /** Shows the remove button. Leave it off for a chip people cannot remove, and give its reason in a `ReasonTooltip`. */
+  /** Shows the remove button. Leave it off for a chip users cannot remove, and give its reason in a `ReasonTooltip`. */
   showRemove?: boolean
 }) {
   return (

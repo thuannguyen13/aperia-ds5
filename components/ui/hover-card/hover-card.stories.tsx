@@ -1,9 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import {
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
-} from "./hover-card"
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "./hover-card"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 
 const meta: Meta<typeof HoverCard> = {
@@ -12,11 +8,13 @@ const meta: Meta<typeof HoverCard> = {
   // Docgen cannot read the root's props, which come from Radix, so the ones apps set are written here.
   argTypes: {
     openDelay: {
-      description: "How long people point at the trigger before the card opens, in milliseconds.",
+      description:
+        "How long users point at the trigger before the card opens, in milliseconds.",
       table: { type: { summary: "number" }, defaultValue: { summary: "700" } },
     },
     closeDelay: {
-      description: "How long after people move away before the card closes, in milliseconds.",
+      description:
+        "How long after users move away before the card closes, in milliseconds.",
       table: { type: { summary: "number" }, defaultValue: { summary: "100" } },
     },
   },
@@ -47,9 +45,7 @@ export const Default: Story = {
             <p className="text-xs text-muted-foreground">
               Building the future of risk management — since 2019.
             </p>
-            <p className="text-xs text-muted-foreground">
-              San Francisco, CA
-            </p>
+            <p className="text-xs text-muted-foreground">San Francisco, CA</p>
           </div>
         </div>
       </HoverCardContent>
@@ -68,7 +64,9 @@ export const WithDetails: Story = {
       </HoverCardTrigger>
       <HoverCardContent side="top">
         <div className="space-y-2">
-          <h4 className="text-sm font-semibold">Authentication bug in login flow</h4>
+          <h4 className="text-sm font-semibold">
+            Authentication bug in login flow
+          </h4>
           <p className="text-xs text-muted-foreground">
             Users are being redirected to a 404 page after OAuth callback.
             Affects production.

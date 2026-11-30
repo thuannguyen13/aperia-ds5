@@ -16,7 +16,7 @@ function Tabs({
   value?: string
   /** The `value` of the tab that starts selected, for tabs that keep their own state. */
   defaultValue?: string
-  /** Called with the `value` of the tab people select. */
+  /** Called with the `value` of the tab users select. */
   onValueChange?: (value: string) => void
   /** Whether the tabs run in a row or in a column. */
   orientation?: "horizontal" | "vertical"
@@ -75,7 +75,7 @@ function TabsTrigger({
   // Aperia: Radix's own props, written out so the props table can describe them.
   /** Names the tab, and its `TabsContent` has the same `value`. */
   value: string
-  /** Stops people from selecting the tab. */
+  /** Stops users from selecting the tab. */
   disabled?: boolean
 }) {
   return (

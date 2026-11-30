@@ -13,10 +13,8 @@ Charts show how numbers change over time or compare across groups.
 
 ## Principles
 
-- A chart sits in a titled card, with the plot under the card's header, filling the card's width.
-- The card's title names what the chart counts and by what, such as "Opportunities by Month".
-- Pointing at a bar or a point opens a tooltip with the period, then each series with its color, name, and value.
-- A chart with nothing to count keeps its card and shows an empty state in place of the plot, such as "No Opportunities".
+- **A chart answers one question.** Its title names what it counts and by what, such as "Opportunities by Month", so users know what they are reading.
+- **Details come when users ask.** Pointing at a bar or a point shows its period and each series' value, so the chart stays clean until users need the numbers.
 
 ## The app decides
 
@@ -42,7 +40,7 @@ The rules run in order, and the first one that fits decides.
 | Rule, in order | Why |
 |---|---|
 | Use a funnel chart for how many records reach each stage of a process. | The narrowing shows where records drop out. |
-| Use a stacked bar chart for the parts of a whole, per period or per group. | People compare the lengths of bars more exactly than the angles of slices. |
+| Use a stacked bar chart for the parts of a whole, per period or per group. | Users compare the lengths of bars more exactly than the angles of slices. |
 | Use a line chart for a rate or a running value over many periods. | A line joins points that have an order. |
 | Use a horizontal bar chart for groups with long names. | The names read down the left side and never slant. |
 | Use a bar chart for a count or an amount per period or per group, with up to three series side by side. | It is the plain comparison, and every other form answers a narrower question. |
@@ -66,10 +64,10 @@ The series take `chart-1`, `chart-2`, and on, in order. Every chart in the app t
 
 ### Name every series
 
-A chart with two or more series has a legend, so people know which color is which. A funnel chart may put its legend in the card's header.
+A chart with two or more series has a legend, so users know which color is which. A funnel chart may put its legend in the card's header.
 
 - **Do:** Add a legend under the plot when the chart shows Created and Won.
-- **Don't:** Name the series only in the tooltip, where people must point at the plot to learn what a color means.
+- **Don't:** Name the series only in the tooltip, where users must point at the plot to learn what a color means.
 
 ### Use the shared axes and grid
 
@@ -119,3 +117,4 @@ const config = {
 - A stacked bar gives each `Bar` the same `stackId`. A bar chart laid across is `<BarChart layout="vertical">`, with `<XAxis type="number">` and `<YAxis type="category">`.
 - A line is `<Line type="monotone" stroke="var(--color-rate)" strokeWidth={2} dot={false} />`.
 - A funnel chart is `FunnelChart` with `Funnel` from `aperia-ds5/chart`, and it follows the same rules.
+- A chart sits in a titled card, with the plot under the card's header, filling the card's width. A chart with nothing to count keeps its card and shows an empty state in place of the plot, as the rule to keep the card in its place on [Empty States](../foundations/empty-states.md) sets.

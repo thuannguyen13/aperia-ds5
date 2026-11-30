@@ -88,26 +88,15 @@ test("contractions are errors in prose and table cells, and Do/Don't labels pass
   assert.equal(errors("contraction", ok).length, 0)
 })
 
-test("a sentence over 30 words is an error, in prose and in a table cell", () => {
+test("a sentence over 30 words is a warning, never an error, in prose and in a table cell", () => {
   const long = `${"word ".repeat(31).trim()}.`
-  assert.equal(errors("long", page(`${long}\n`)).length, 1)
-  assert.equal(
-    errors("long", page(`| A | B |\n|---|---|\n| One | ${long} |\n`)).length,
-    1
-  )
+  const levels = (text) => found("long", text).map((m) => m.split(":")[0])
+  assert.deepEqual(levels(page(`${long}\n`)), ["warning"])
+  assert.deepEqual(levels(page(`| A | B |\n|---|---|\n| One | ${long} |\n`)), ["warning"])
+  assert.equal(errors("long", page(`${long}\n`)).length, 0)
   const edge = `Word ${"word ".repeat(28).trim()}.`
-  assert.equal(errors("long", page(`${edge} ${edge}\n`)).length, 0)
-  assert.equal(
-    errors("long", page(`| A | B |\n|---|---|\n| One | ${edge} ${edge} |\n`))
-      .length,
-    0
-  )
-  // Exactly 30 words is a warning, as before.
-  const thirty = `${"word ".repeat(30).trim()}.`
-  assert.deepEqual(
-    found("long", page(`${thirty}\n`)).map((m) => m.slice(0, 7)),
-    ["warning"]
-  )
+  assert.equal(found("long", page(`${edge} ${edge}\n`)).length, 0)
+  assert.match(found("long", page(`${long}\n`))[0], /the limit is 30/)
 })
 
 test("a colon inside a sentence is an error; list colons and labels pass", () => {
@@ -406,7 +395,7 @@ test("SKILL.md links each page by its URL on the docs site, and that URL must re
   assert.deepEqual(
     links(
       skill(
-        `- [App Shell](${SITE_URL}/llms/foundations/app-shell.md)\n- [brand.example.css](${SITE_URL}/llms/assets/brand.example.css)\n- Fetch \`${SITE_URL}/llms.txt\`, then \`${SITE_URL}/llms/<path>.md\`.`
+        `- [App Shell](${SITE_URL}/llms/foundations/app-shell.md)\n- Fetch \`${SITE_URL}/llms.txt\`, then \`${SITE_URL}/llms/<path>.md\`.`
       )
     ),
     []
@@ -616,4 +605,177 @@ test("an Options table covers one option: no size column beside another option, 
     ).length,
     0
   )
+})
+
+test("an Options table that names another option in a later column is an error, whatever the two options are", () => {
+  const options = (heading, columns) =>
+    page(
+      `## Options\n\n### ${heading}\n\n| ${columns.join(" | ")} |\n|${columns.map(() => "---").join("|")}|\n| ${columns.map(() => "x").join(" | ")} |\n`
+    )
+  // Sheet's table before the owner's correction, as it was.
+  const sheet = page(
+    "## Options\n\n### Sides\n\n| Side | Size | For |\n|---|---|---|\n| `right` | 576 wide, full height | A record's details or a preview, such as a note's full text |\n| `left` | 576 wide, full height | A panel that opens from a button at the start of the screen |\n| `bottom` | The screen's width, up to 85% of its height | A panel that opens from a bar at the bottom of the screen |\n| `top` | The screen's width, up to 85% of its height | A panel that opens from a bar at the top of the screen |\n"
+  )
+  assert.equal(errors("options-table", sheet).length, 1)
+  // Two options neither of which is a size.
+  for (const [heading, columns] of [
+    ["Sides", ["Side", "Alignment", "For"]],
+    ["Variants", ["Variant", "Side", "For"]],
+    ["Orientations", ["Orientation", "Variant", "For"]],
+    ["Shapes", ["Shape", "Kind", "For"]],
+    ["Media", ["Variant", "Max width", "For"]],
+  ]) {
+    const mixed = errors("options-table", options(heading, columns))
+    assert.equal(mixed.length, 1, heading)
+    assert.match(mixed[0], /An Options table covers one option\./)
+  }
+  // The first column names the table's own option, even when the heading names the part it belongs to.
+  for (const [heading, columns] of [
+    ["Media", ["Variant", "Holds", "For"]],
+    ["Frames", ["Variant", "Frame", "For"]],
+    ["Alignments", ["Align", "The menu's edge", "For"]],
+    ["Upload states", ["State", "Where the file is", "For"]],
+    ["Line heights", ["Line height", "With", "For"]],
+  ])
+    assert.equal(errors("options-table", options(heading, columns)).length, 0, heading)
+})
+
+test("a size in Layout and sizing names the screen it holds on, when Behavior says the component changes with the screen", () => {
+  const behavior = (layout, more = "") =>
+    page(
+      `## Behavior\n\n### Layout and sizing\n\n- On a phone, a sheet from any edge fills the screen.\n${layout}\n\n### Interaction\n\n${more || "- Escape closes it."}\n`
+    )
+  const sized = (text) => errors("size-screen", text)
+  // Sheet's sizes before the owner's correction: true from the tablet width up only.
+  const old = sized(
+    behavior(
+      "- A sheet from the left or right is 576 wide and as tall as the screen less its margin, however little it holds. A sheet from the top or bottom spans the screen's width and is as tall as its content, up to 85% of the screen's height."
+    )
+  )
+  assert.equal(old.length, 1)
+  assert.match(old[0], /"576 wide"/)
+  assert.match(old[0], /Say which screen this size holds on, such as "On a phone" or "From the tablet width up", or "at every width" when it does not change\./)
+  // The same sizes with their screen, in the bullet or the paragraph.
+  for (const said of [
+    "- From the tablet width up, a sheet from the left or right is 576 wide. A sheet from the top or bottom is up to 85% of the screen's height.",
+    "- A dialog is as tall as its content, up to the screen's height less 24, at every width.",
+    "- Below 768 wide, the panel is 288 wide.",
+    "- On a touch screen, each heading is at least 44 tall.",
+    "- A popover is 720 wide, or the window's width less 32 in a narrower window.",
+  ])
+    assert.equal(sized(behavior(said)).length, 0, said)
+  // Counts, and sizes of nothing, are not sizes.
+  assert.equal(
+    sized(behavior("- The year list runs from 100 years back to 10 ahead.\n- A record shows up to three actions.\n- Up to 3 toasts show.")).length,
+    0
+  )
+  // Only Layout and sizing: a number of milliseconds or a size in Interaction is not checked here.
+  assert.equal(sized(behavior("- A sheet floats.", "- A card opens after 700 milliseconds, 288 wide.")).length, 0)
+  // A Behavior with no ### headings is read whole.
+  assert.equal(sized(page("## Behavior\n\n- On a phone, the stack spans the top of the screen.\n- A toast is 356 wide.\n")).length, 1)
+  // A page whose Behavior never says it changes with the screen, or says only that it does not, is not read.
+  assert.equal(sized(page("## Behavior\n\n### Layout and sizing\n\n- A tooltip is as wide as its text, up to 320 wide.\n")).length, 0)
+  assert.equal(
+    sized(page("## Behavior\n\n### Layout and sizing\n\n- A cell's text past 320 wide ends in an ellipsis.\n- The box scrolls sideways, on a phone too.\n- A group keeps its size on a phone.\n")).length,
+    0
+  )
+})
+
+test("Typography shows size and weight only, never a color class or token", () => {
+  const TYPOGRAPHY = "foundations/typography.md"
+  const colors = (text) => errors("typography-color", text, TYPOGRAPHY)
+  // A color chip in a table, the owner's case, and a color class in a code span or a code block.
+  for (const bad of [
+    "| Description | `text-sm` `text-muted-foreground` |\n",
+    "| Caption | text-xs text-foreground |\n",
+    "| Title | `text-2xl` `text-primary` |\n",
+    "| Error | `text-destructive` |\n",
+    "| Tile | `bg-muted` |\n",
+    "| Link | `text-blue-600` |\n",
+    "| Dark | `dark:text-white` |\n",
+    "Set it in `text-muted-foreground`.\n",
+    "```tsx\n<p className=\"text-sm text-muted-foreground\">Hint</p>\n```\n",
+  ])
+    assert.equal(colors(page(bad)).length, 1, bad)
+  assert.match(colors(page("| Caption | `text-xs` `text-foreground` |\n"))[0], /Typography shows size and weight only\. Color belongs on the Color page\./)
+  // Sizes, alignments and weights are not colors, and color in words or on another page is not this check's.
+  for (const good of [
+    "| Page title | `text-2xl` `font-semibold` |\n| Label | `text-sm` `font-medium` `tabular-nums` |\n| Small | `text-xs` `text-base` `text-lg` `text-9xl` |\n",
+    "| Align | `text-left` `text-center` `text-balance` `text-ellipsis` `text-[13px]` |\n",
+    "Set a label in `text-sm` and `leading-6`.\n",
+    "A read-only value's label is smaller or muted.\n",
+    "A muted-foreground word in prose, with text-muted-foreground not in a span.\n",
+  ])
+    assert.equal(colors(page(good)).length, 0, good)
+  assert.equal(errors("typography-color", page("| Caption | `text-muted-foreground` |\n"), "foundations/color.md").length, 0)
+})
+
+test('"people" for the app\'s users is flagged, with "users" as the fix', () => {
+  const people = (text) => found("people-user", text)
+  for (const bad of [
+    "Most text fits many rows, so people see more at once.\n",
+    "| Body | Text people read |\n",
+    "- **Do:** Keep the label people's eyes land on first.\n",
+    "People find a row by scanning down its names.\n",
+  ])
+    assert.equal(people(page(bad)).length, 1, bad)
+  assert.match(people(page("So people see more.\n"))[0], /^error:.*say "users"/)
+  for (const good of [
+    "Users find a row by scanning down its names.\n",
+    "Set the label in `people-picker`.\n",
+    'Head the menu "People and Teams".\n',
+    "```tsx\nconst people = []\n```\n",
+    "```tsx\nconst rows = [\n  { people: 3 },\n]\n```\n",
+    "A peoples' word is not this check's.\n",
+  ])
+    assert.equal(people(page(good)).length, 0, good)
+})
+
+test("a lead may name a grid's base, and no other value", () => {
+  const lead = (text) => found("lead", page("Body.\n", text)).filter((m) => m.includes("a value"))
+  assert.equal(lead("Spacing and sizes follow a shared 4px grid, so gaps align.").length, 0)
+  assert.equal(lead("A card is a 16px box.").length, 1)
+  assert.equal(lead("A 4px grid sets a 32px row.").length, 1)
+})
+
+test("a name beside a token in a table's first column is flagged", () => {
+  const labels = (text) => found("label-token", text)
+  for (const bad of ["| **Step 4.** `gap-4` | 16px |\n", "| **Page column.** `p-5` |\n", "|**Small.** `rounded-sm` |\n"])
+    assert.equal(labels(page(bad)).length, 1, bad)
+  assert.match(labels(page("| **Step 4.** `gap-4` |\n"))[0], /^error:"Step 4\." beside a token: show the token alone/)
+  for (const good of [
+    "| `gap-4` |\n",
+    "| **Page title.** The title in the page header | x |\n",
+    "| Use `gap-4` between cards. | Why |\n",
+    "- **Do:** Use `gap-4`.\n",
+    "| **Phone.** `max-sm:` | The layout changes the most. |\n",
+  ])
+    assert.equal(labels(page(good)).length, 0, good)
+})
+
+// ── The base CSS template on Color's Code tab (docs/design-language/base-css-template.ts)
+
+test("the base CSS template holds every color token of base.css with its value, and nothing that is not a color", async () => {
+  const { baseCssTemplate } = await import("../docs/design-language/base-css-template.ts")
+  const { readFileSync } = await import("node:fs")
+  const css = readFileSync(new URL("../styles/base.css", import.meta.url), "utf8")
+  const out = baseCssTemplate(css)
+  for (const selector of [":root", ".dark"]) {
+    const re = new RegExp(`^${selector.replace(".", "\\.")}\\s*\\{([\\s\\S]*?)^\\}`, "m")
+    const source = css.match(re)[1]
+    const mine = out.match(re)[1]
+    // Every color declaration of base.css is there with the same value.
+    for (const [, name, value] of source.matchAll(/--([\w-]+):\s*([^;]*);/g)) {
+      if (/^(radius|font|shadow|panel|rail)(-|$)/.test(name)) {
+        assert.ok(!mine.includes(`--${name}:`), `${selector} --${name} is not a color`)
+      } else {
+        assert.ok(
+          mine.includes(`--${name}: ${value.replace(/\s+/g, " ").trim()};`),
+          `${selector} --${name} is missing or has another value than base.css`
+        )
+      }
+    }
+  }
+  assert.match(out, /Import this file after aperia-ds5\/base\.css/)
+  assert.throws(() => baseCssTemplate("a { color: red }"), /no :root block/)
 })

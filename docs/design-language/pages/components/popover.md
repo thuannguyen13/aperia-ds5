@@ -1,24 +1,24 @@
 # Popover
 
-A popover puts a few controls, a short list, or a short summary beside the button they belong to, so people use them without leaving the screen.
+A popover puts a few controls, a short list, or a short summary beside the button they belong to, so users use them without leaving the screen.
 
 ## When to use
 
 Use a popover when all of these hold:
-- The content belongs to one button, and people open it from that button.
+- The content belongs to one button, and users open it from that button.
 - The content is small enough to show without scrolling, because a popover does not scroll.
-- People finish in one step and go back to the page, which stays in view and in use.
+- Users finish in one step and go back to the page, which stays in view and in use.
 
-It fits a field and its action, such as a link to add, and a list people pick from, such as an email's merge fields. It also fits a choice under the button that starts it, such as the file under Import, and a short summary, such as a plan's usage.
+It fits a field and its action, such as a link to add, and a list users pick from, such as an email's merge fields. It also fits a choice under the button that starts it, such as the file under Import, and a short summary, such as a plan's usage.
 
 ## When not to use
 
-- For a list of actions, such as Edit and Delete, which close as people pick one, use a [Dropdown Menu](dropdown-menu.md).
-- For the value of a field, which people pick from the field itself, use a [Select](select.md) or a [Combobox](combobox.md).
-- For text that shows when people point, which a touch screen never shows, use a [Tooltip](tooltip.md), or a [Hover Card](hover-card.md) for a preview of a record.
-- For a form that adds or edits a record, use a [Sheet Form](sheet-form.md). Opening a record's form in a sheet is Aperia's convention, so people find it in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
+- For a list of actions, such as Edit and Delete, which close as users pick one, use a [Dropdown Menu](dropdown-menu.md).
+- For the value of a field, which users pick from the field itself, use a [Select](select.md) or a [Combobox](combobox.md).
+- For text that shows when users point, which a touch screen never shows, use a [Tooltip](tooltip.md), or a [Hover Card](hover-card.md) for a preview of a record.
+- For a form that adds or edits a record, use a [Sheet Form](sheet-form.md). Opening a record's form in a sheet is Aperia's convention, so users find it in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 - For content that needs more room or scrolls, use a [Sheet](sheet.md).
-- For a task that needs people's full attention before they go on, with the window dimmed behind it, use a [Dialog](dialog.md).
+- For a task that needs users' full attention before they go on, with the window dimmed behind it, use a [Dialog](dialog.md).
 
 ## Behavior
 
@@ -33,13 +33,13 @@ It fits a field and its action, such as a link to add, and a list people pick fr
 
 - Pressing the trigger, or Enter or Space on it, opens the popover. Pressing the trigger again closes it. Pressing another popover's trigger closes this one and opens that one.
 - Focus moves to the first control inside as the popover opens, or to the panel itself when it holds no control. Tab and Shift+Tab move through the controls inside and wrap, so they never reach the page behind.
-- Escape closes the popover, and focus returns to its trigger. A click outside closes it, and focus stays where people clicked.
-- Nothing dims, and the page behind stays unlocked, so people can scroll it and press its controls.
+- Escape closes the popover, and focus returns to its trigger. A click outside closes it, and focus stays where users clicked.
+- Nothing dims, and the page behind stays unlocked, so users can scroll it and press its controls.
 - A screen reader hears the trigger as opening a dialog, expanded or collapsed. It hears the panel as a dialog named by its title, and described by its description.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Closed | Only the trigger | Open the popover |
 | Open | The panel beside the trigger, with focus inside it | Use its controls, and close it with Escape or a click outside |
@@ -78,13 +78,13 @@ The rules run in order, and the first one that fits decides.
 | Rule, in order | Why |
 |---|---|
 | Use `end` for a button at the right edge of the screen, a card, or a header. | A panel aligned to its start would shift left to stay on the screen and no longer line up with the button. |
-| Keep the default, `start`, for every other button. | The panel's edge lines up with the button's, as a menu's does, so people see which button opened it. |
+| Keep the default, `start`, for every other button. | The panel's edge lines up with the button's, as a menu's does, so users see which button opened it. |
 
 ## Choosing a side
 
 | Rule | Why |
 |---|---|
-| Use `bottom` for a button in a toolbar, a header, or a form. | People look down from a button for what it opens. |
+| Use `bottom` for a button in a toolbar, a header, or a form. | Users look down from a button for what it opens. |
 | Use `top` for a button at the bottom of the screen. | The panel opens on the side with room, so it does not jump to the other side as it opens. |
 | Use `right` or `left` for a button in a narrow column. | The panel opens into the free space beside the column. |
 

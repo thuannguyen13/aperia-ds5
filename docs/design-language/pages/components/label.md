@@ -1,6 +1,6 @@
 # Label
 
-A label tells people what a control is for, in words that also name it for a screen reader and make it easier to press.
+A label tells users what a control is for, in words that also name it for a screen reader and make it easier to press.
 
 ## When to use
 
@@ -13,12 +13,7 @@ Use a label when a control sits outside a form's `Field`, and the label's words 
 - For a control in a form, use a [Field](field.md) with a `FieldLabel`, which adds the help text and the error line that
   a bare label lacks.
 - For a heading or a caption that names no control, use plain text. A label that names no control does nothing when
-  people press it.
-
-## Principles
-
-- A label sits above a text control, and beside a checkbox, a radio button, or a switch. See [Field](field.md).
-- A label is in Title Case. See [Copy](../foundations/copy.md).
+  users press it.
 
 ## Behavior
 
@@ -54,6 +49,7 @@ target. A label around the text alone leaves a control that is hard to hit on a 
 
 ## Composition
 
+- A label sits above a text control, and beside a checkbox, a radio button, or a switch, as [Field](field.md) sets. Write it in Title Case, as [Copy](../foundations/copy.md) sets.
 - A label names a control through `htmlFor`, set to the control's `id`, or by wrapping the control.
 - A control in a form goes in a [`Field`](field.md), never a bare `Label`.
 - A choice in a `RadioGroup` is a `Label` that wraps its `RadioGroupItem` and its words.

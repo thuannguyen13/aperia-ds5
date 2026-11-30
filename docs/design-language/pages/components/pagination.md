@@ -1,11 +1,11 @@
 # Pagination
 
-Pagination gives people links to move to the previous page, the next page, or any numbered page of a long set of results.
+Pagination gives users links to move to the previous page, the next page, or any numbered page of a long set of results.
 
 ## When to use
 
 Use pagination when both of these hold:
-- The content runs over numbered pages that people move through, and links alone are enough, with no count of records.
+- The content runs over numbered pages that users move through, and links alone are enough, with no count of records.
 - The content is not a list of records, which has its own footer.
 
 It fits a set of results that has pages but no list toolbar, such as the pages of a search result.
@@ -33,7 +33,7 @@ It fits a set of results that has pages but no list toolbar, such as the pages o
   Previous and Next as "Go to previous page" and "Go to next page".
 - Pagination does not turn off Previous on the first page or Next on the last. Each stays a working link until the app
   leaves it out.
-- The ellipsis stands for skipped pages but is not a link. People cannot click it or tab to it, and a screen reader
+- The ellipsis stands for skipped pages but is not a link. Users cannot click it or tab to it, and a screen reader
   skips it.
 
 ## The app decides
@@ -69,10 +69,10 @@ A link takes the sizes of a [Button](button.md).
 
 ### Mark the current page's link
 
-The mark shows people which page they are on and tells a screen reader.
+The mark shows users which page they are on and tells a screen reader.
 
 - **Do:** Mark the link of the page that shows, such as page 2 of 3.
-- **Don't:** Show every page number the same, so none says where people are.
+- **Don't:** Show every page number the same, so none says where users are.
 
 ## Composition
 

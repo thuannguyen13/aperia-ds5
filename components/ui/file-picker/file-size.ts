@@ -1,6 +1,6 @@
 // File sizes and refusals in words, the same in the browser and on the server. Pure, no React.
 
-/** A size for people: "812 KB", "3.2 MB". */
+/** A size as users read it: "812 KB", "3.2 MB". */
 export function fileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   const kb = Math.ceil(bytes / 1024)

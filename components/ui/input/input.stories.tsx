@@ -37,7 +37,7 @@ const meta: Meta<typeof Input> = {
       table: {
         type: { summary: "(event: ChangeEvent<HTMLInputElement>) => void" },
       },
-      description: "Called as people type.",
+      description: "Called as users type.",
     },
     placeholder: {
       control: "text",
@@ -48,7 +48,7 @@ const meta: Meta<typeof Input> = {
     disabled: {
       control: "boolean",
       table: { type: { summary: "boolean" } },
-      description: "Stops people from typing in the field.",
+      description: "Stops users from typing in the field.",
     },
     "aria-invalid": {
       control: false,
@@ -86,7 +86,7 @@ export const WithValue: Story = {
   render: () => <Input aria-label="Name" defaultValue="Pre-filled value" />,
 }
 
-/** A field that people cannot change. */
+/** A field that users cannot change. */
 export const Disabled: Story = {
   render: () => (
     <Input aria-label="Name" disabled defaultValue="Disabled value" />

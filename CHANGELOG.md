@@ -76,12 +76,12 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   <AlertDialog open={open} onOpenChange={setOpen}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
+        <AlertDialogTitle>Confirm Delete Contact</AlertDialogTitle>
         <AlertDialogDescription>This permanently deletes Dana Whitfield.</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction variant="destructive" onClick={() => deleteContact(id)}>Delete Contact</AlertDialogAction>
+        <AlertDialogAction variant="destructive" onClick={() => deleteContact(id)}>Delete</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -347,10 +347,15 @@ below. No app uses the removed DataTable parts.
 
 ### Other changes
 
+- **Unsaved Changes.** The confirmation that `FormSheet`, `SheetForm` and a `Dialog` with `dirty` show before closing
+  typed work takes the UI Style Guide's words: the title "Unsaved Changes" (was "Discard Changes?") and the message
+  "You have unsaved changes. Do you want to discard your changes?" (was "What you entered in this form is lost.").
+  Continue Editing and Discard Changes stay. Delete confirmations in the docs follow the guide too: "Confirm Delete
+  \<Item\>" with Cancel and Delete.
 - **Combobox: With Media story.** A picture at the start of each option, and the picked one's at the start of the field.
-- **NoResults** says what to change: "Adjust your search criteria.", "Adjust your filter criteria.", or "Adjust your
-  search or filters.", chosen by the new `by` (`"search"`, `"filters"`, `"both"`). It replaces "No matching results."
-  A search alone now shows its line, where it showed the title alone. Clear Filters shows only with filters. `DataTable`
+- **NoResults** says what to change, in the UI Style Guide's words: "Modify your criteria and search again." It
+  replaces "No matching results." The new `by` (`"search"`, `"filters"`, `"both"`) names what narrowed the list. A
+  search alone now shows the line, where it showed the title alone. Clear Filters shows only with filters. `DataTable`
   passes `by` itself.
 - **Shell zones.** The shell is now named in five zones: App Shell, Sidebar, Top Bar, Main Content, and Pane. An app
   has a sidebar, a top bar, or both. The bar with the breadcrumb, called the top bar until now, is the pane header.
@@ -415,7 +420,7 @@ below. No app uses the removed DataTable parts.
   existing dialog changes. The Sizes story shows each one.
 
 - **Dialog** `dirty` and `pending` on `Dialog`, the check before closing that `FormSheet` has. With `dirty`, Escape, a
-  click outside, the × and a `DialogClose` such as Cancel ask Discard Changes? first, and Continue Editing returns focus
+  click outside, the × and a `DialogClose` such as Cancel show Unsaved Changes first, and Continue Editing returns focus
   to where it was. With `pending`, the dialog ignores every close, hides its ×, and disables its footer's buttons, so an
   app no longer passes `showCloseButton={false}` or wraps `onOpenChange` while its action runs. The action's spinner
   stays the app's. A dialog that sets neither behaves as before; in one that sets `pending`, `DialogFooter` is a
@@ -547,7 +552,12 @@ What changed:
   many, and its sheet lists and clears them.
 - **`Badge`:** `ghost` and `link` change on hover only as a link does, and a destructive link badge now changes on hover in
   Dark.
-- **`AlertDescription` follows an Alert an app colors,** so a colored Alert needs no description color.
+- **A destructive `Alert` colors only its icon.** The title stays in the foreground color and the description in the
+  muted description color, as on a default Alert, and a button in `AlertAction` keeps its own colors in every variant,
+  so an outline Try Again is no longer red. Why: the color rule on Color (Keep each color for what it marks) puts a
+  color only on the element that marks, here the icon that shows the alert's kind. An app's warning sets its fill on the
+  `Alert` and its color on the icon alone, such as `bg-status-amber` and `text-status-amber-foreground`; the
+  description no longer follows a color set on the `Alert`.
 - **`EmptyContent`'s actions sit in a centered row that wraps.**
 - **An `ItemGroup` straight inside a `Card` runs edge to edge,** with its text on the card's 16px line. This holds only
   when it sits right in the `Card`, not inside `CardContent`: move one in `CardContent` up a level and drop its

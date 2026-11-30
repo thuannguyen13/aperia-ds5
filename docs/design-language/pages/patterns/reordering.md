@@ -1,6 +1,6 @@
 # Reordering
 
-Reordering lets people set the order of a list's rows by hand, with a grip on each row.
+Reordering lets users set the order of a list's rows by hand, with a grip on each row.
 
 ## When to use
 
@@ -12,13 +12,11 @@ Reordering lets people set the order of a list's rows by hand, with a grip on ea
 
 ## Principles
 
-- A grip sits at the start of every row that can move. People drag it with a pointer or pick it up with the keyboard.
-- A list of options in settings saves its new order at once, and the list shows the change, so no toast follows. On a
-  form, the order saves with the form.
+- **Pointer and keyboard move a row alike.** Users drag the grip or pick it up with the keyboard, and both give the same result.
 
 ## The app decides
 
-- Which lists people can reorder, such as the stages of a pipeline, the items of a template, or the columns of a view.
+- Which lists users can reorder, such as the stages of a pipeline, the items of a template, or the columns of a view.
 - Whether the rows are a table's, or a form's that edit in place.
 
 ## Rules
@@ -32,10 +30,10 @@ A keyboard user and a pointer user then reorder the same way, and the rows stay 
 
 ### Let a row's place set its order
 
-A row's place in the list is its order, so what people see is what is saved. A typed number can clash or skip, and the
+A row's place in the list is its order, so what users see is what is saved. A typed number can clash or skip, and the
 order falls out of sync with the rows.
 
-- **Don't:** Add an Order or Position number field that people type into.
+- **Don't:** Add an Order or Position number field that users type into.
 
 ### Say "Move" only for moving
 
@@ -51,3 +49,4 @@ puts an item in another list or place.
   `onMove(from, to)`. Apply a move with `moveItem`.
 - Spread `row` on the row element and place `handle(label)`, such as `handle("Reorder Demo")`, inside it.
 - In a table, put the list in its own `TableBody`.
+- A list of options in settings saves its new order at once, and the list shows the change, so no toast follows. On a form, the order saves with the form. See [Saving and Feedback](../foundations/saving-and-feedback.md).

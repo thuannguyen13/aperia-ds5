@@ -90,7 +90,7 @@ function SelectTrigger({
   // and hear the reason its `aria-describedby` points at (accessibility: a control that cannot be used stays
   // focusable). Radix still knows it is disabled, so it doesn't open and its form value stays out of the form; only
   // the native `disabled`, which takes it out of the Tab order, is left off the button. Radix also picks an option when
-  // people type on a closed select, so the keys that open it and typed keys do nothing.
+  // users type on a closed select, so the keys that open it and typed keys do nothing.
   return (
     <SelectPrimitive.Trigger
       disabled={disabled}
@@ -207,7 +207,7 @@ function SelectItem({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Item> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
-  /** The value the select takes when people pick this option. */
+  /** The value the select takes when users pick this option. */
   value: string
   /** Keeps the option from being picked. The arrow keys still reach it; give its reason in a `ReasonTooltip`. */
   disabled?: boolean

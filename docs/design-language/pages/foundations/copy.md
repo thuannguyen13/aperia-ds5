@@ -1,12 +1,12 @@
 # Copy
 
-Copy gives every piece of text in an app one plain voice and one format, so people understand it the same way on every screen.
+Screen text follows Aperia's UI Style Guide, so users meet one clear, consistent voice across every product.
 
 ## Principles
 
-- Screen text speaks in one plain voice, to the person, with no marketing words.
-- Dates, times, phone numbers, and addresses are written one way on every screen, such as 09/22/2026 and 02:40 PM CST.
-- Text is in US English, with the serial comma.
+- **Text is clear, accurate, and concise.** Users understand a screen on the first read and can act on it.
+- **The app never speaks as a person.** No "I", "we", "please", or "thank you", so an instruction reads as an instruction, not a request.
+- **Each kind of value has one format.** Dates, times, phone numbers, and addresses are written the same way everywhere, so users never translate between screens.
 
 ## The app decides
 
@@ -19,63 +19,56 @@ Copy gives every piece of text in an app one plain voice and one format, so peop
 
 ### Name things in Title Case and say things in sentence case
 
-Names then stand apart from messages.
+The elements in each case are listed under Case and titles below. Case alone then tells users a name from a message.
 
 - **Do:** Write a heading in Title Case and a description in sentence case, such as "Recent Activity" and "No tasks assigned to you."
 - **Don't:** Write a heading in sentence case or a description in Title Case, such as "Recent activity" and "No Tasks Assigned To You."
 
 ### Name the action
 
-Label a button with its action and the record it acts on, so people know what happens before they click.
+Label a button with its action and the record it acts on, so users know what happens before they click.
 
 - **Do:** Label a button with a verb and its object, such as "Add Member", "Delete Note", or "Change to Demo".
 - **Don't:** Label a button with a word that names no action, such as "Submit", "OK", "Continue", or "Manage", or end it with an ellipsis.
 
-### Say what happened and what to do
-
-Write an error as the rule or the fix, and never tell people they did something wrong. See [Errors and Validation](errors-and-validation.md) for where each error shows and the words of every error.
-
-- **Do:** State the rule or the fix, such as "File must be smaller than 10 MB."
-- **Don't:** Give neither a cause nor a fix, such as "Something went wrong."
-
 ### Ask with the action's name
 
-Name the action in a confirmation's title and on its button, so people know what they agree to. See [Message Templates](copy-templates.md) for the words of each confirmation.
+Name the action in a confirmation's title and on its button, so users know what they agree to. See [Message Templates](copy-templates.md) for the words of each confirmation.
 
-- **Do:** Name the action in the title and on its button, such as "Delete Project?" with Cancel and "Delete Project".
+- **Do:** Name the action in the title and on its button, such as "Confirm Delete Project" with Cancel and "Delete".
 - **Don't:** Ask a question that names no action, such as "Are you sure?" with OK, or with Yes and No.
 
-### Say only what people need
+### Say only what users need
 
-Never say where data is saved, what it counts toward, what the app does next, or why a rule exists, unless people must act on it. Cut any sentence people would not miss.
+Never say where data is saved, what it counts toward, what the app does next, or why a rule exists, unless users must act on it. Cut any sentence users would not miss.
 
 - **Do:** State only the result, such as "Changes saved."
 - **Don't:** Add what the app does next, such as "Great! Your changes have been saved and will appear in your weekly report."
 
 ### Use the same words as the app's other screens
 
-Use the wording a similar screen already uses for the same action, state, or message. Give one thing one name, taken from the app's glossary, so no one wonders whether two names are two things. A new word is agreed with the team and added to the glossary.
+Use the wording a similar screen already uses for the same action, state, or message. Give one thing one name, taken from the app's glossary, so users never wonder whether two names mean two things. Before you add a new word, agree on it with the team and add it to the glossary.
 
-- **Do:** Write "Add Contact" on a new list when the app's other lists say "Add".
+- **Do:** Label a new list's button "Add Contact" when the app's other lists say "Add Prospect" and "Add Task".
 - **Don't:** Call one record a merchant account, a merchant record, and a merchant profile.
 
 ### Keep business and legal terms as written
 
-Business, product, legal, compliance, and technical terms keep the exact words the business uses, and legal text is quoted as written. People who know the terms then recognize them.
+Business, product, legal, compliance, and technical terms keep the exact words the business uses, and legal text is quoted as written. Users who know the terms then recognize them.
 
 - **Do:** Ask when a term is unclear.
 - **Don't:** Swap a term for one that sounds better.
 
-### Hide internal labels
+### Remove internal labels
 
-People then see only the product.
+Remove words only the team uses, such as a release phase or a mark on sample data, from every place users can see. They mean nothing to users and make the product look unfinished.
 
-- **Do:** Leave out what is not built yet, and show demo sample data unmarked.
-- **Don't:** Show "MVP", "Not in MVP", "Phase 2", "Demo Data", or "Mock" where a user can see it.
+- **Do:** Leave out a feature that is not built yet, rather than label it.
+- **Don't:** Show "MVP", "Not in MVP", "Phase 2", "Demo Data", or "Mock" where users can see it.
 
 ## Reference
 
-These tables follow Aperia's User Interface Style Guide V4.3. See [Message Templates](copy-templates.md) for the wording of each message.
+These tables follow Aperia's User Interface Style Guide V4.3. They cover every text users see, such as titles, labels, buttons, hints, errors, and tooltips. They also cover how dates, times, amounts, and other values are written. See [Message Templates](copy-templates.md) for the wording of each message.
 
 ### By element
 
@@ -90,16 +83,51 @@ Examples such as "Prospects" stand for any app's records.
 | Form button | The title again when it adds, such as "Add Contact" in Add Contact, or "Save Changes" when it edits. It keeps that label while it works. | "Submit", "Saving…" |
 | Destructive action | The precise verb, such as Delete, Remove, Revoke, or Archive | "Confirm", "Continue" |
 | Link | Where it goes or what it does, such as "View All Activity" | "Click Here", "Read More" |
-| Label | The field's name, such as "Stage" or "Reason for Change". An optional field ends with "(Optional)". A field that people must fill has no mark. | "Please enter the start date", "Start Date*" |
+| Label | The field's name, such as "Stage" or "Reason for Change". An optional field ends with "(Optional)". A field that users must fill has no mark. | "Please enter the start date", "Start Date*" |
 | Placeholder | An example or a format, such as "name@example.com" | The label again, "Enter your name here", "…" |
 | Hint (helper text) | An instruction, only when the field needs it | A repeat of the label |
 | Empty state | See [Empty States](empty-states.md) | "No data" |
 | Error | What happened and how to fix it, such as "File must be smaller than 10 MB." See [Errors and Validation](errors-and-validation.md). | "Something went wrong." |
 | Validation | What must change, beside the field, such as "Enter a valid email address." or "Pick a stage." | "Invalid input." |
 | Toast | The result, such as "Changes saved." or "Note added." | "Great! Your changes have been saved successfully!" |
-| Confirmation | "Delete Project?" / "This permanently deletes the project and its files." / Cancel · **Delete Project** | "Are you sure?" / OK |
+| Confirmation | "Confirm Delete Project" / "This permanently deletes the project and its files." / Cancel · **Delete** | "Are you sure?" / OK |
 | Status | The state, such as "Draft", "Active", "In Progress", or "Done" | "Currently Active", "Successfully Completed" |
 | Tooltip | Only when the screen needs explaining. An action's name is in Title Case, such as "Edit Task" or "More Actions". A reason is a sentence, such as "This item is in use and cannot be deleted." | "Click here to edit", "Edit task", a repeat of the label |
+
+### Words and phrasings that confuse users
+
+Each phrasing in this table confuses users. The last column gives the wording to use in its place.
+
+| Do not write | Why it confuses | Write instead |
+|---|---|---|
+| MVP, Not in MVP, Phase, Demo Data, Mock | Internal labels mean nothing to the person using the app | Nothing. Remove them. |
+| Manage, Continue, Proceed, Get Started, Take Action | Does not say what will happen | The verb and its object, such as "Add Contact" |
+| Submit, for an ordinary save | Suggests it goes on to be checked or approved | "Save", "Save Changes" |
+| OK, Yes, No, Confirm on a confirmation's button | Does not name the action | The action, such as "Delete Note" |
+| Are you sure? | Does not say what changes | "Confirm Delete Note" and the consequence |
+| Click \<Action\> to continue. | Repeats the button | Nothing |
+| New, Add New | Add is the one verb for a new record | "Add Opportunity" |
+| Click Here, Read More | Does not say where it goes | "View All Activity" |
+| Something went wrong. Invalid input. | Names neither the cause nor the fix | "Enter a valid email address." |
+| Wrong, bad, invalid, illegal, unacceptable | Blames the person | The rule, such as "Merchant IDs only include letters and numbers." |
+| A table or column name in a message | Not a word users know | The record as users name it, such as "Note" |
+| Three names for one thing (merchant account, merchant record, merchant profile) | Users think they are different things | One name, from the app's glossary |
+| Please, thank you | Makes the action sound optional | "Enter…", "Review…" |
+| We, I, me, for the app | The app is not a person | "The application will be available soon." |
+| "Let's get started", Unlock, Seamlessly, "You're all set!", Great!, Successfully | Marketing words between users and the result | The result, such as "Changes saved." |
+| Has been ("The credit line has been increased.") | Longer than the result | "Credit line increased." |
+| Saving…, Loading…, Uploading… | Progress shows in the spinner, not the label | The button's own label, with a spinner |
+| Move, for a change of state | Sounds like moving rows or cards | "Change to Demo" |
+| Change, update, modify on an action | Edit is the one verb for changing fields | "Edit" |
+| Look up, lookup | Search is the one word | "Search" |
+| Currently Active, Successfully Completed | Extra words around the state | "Active", "Completed" |
+| Below, page, window, modal, panel, pane, area | Does not name the part | The part's heading, such as "the Manage Assignments section" |
+| Merchant(s) | The plural already covers one or more | "Merchants" |
+| BIN number, PIN number, ATM machine | Repeats the acronym | "BIN", "PIN", "ATM" |
+| Sign In, Sign Out, Log Off | Aperia apps use one pair of words for signing in and out | "Log In", "Log Out" |
+| -, N/A, None, or 0 for a missing value | 0 is a value. The dash is the one sign for nothing. | The mark for a missing value on [Empty States](empty-states.md) |
+| Your Prospect Workspace, Stay on Top of Things | A slogan instead of a name | "Prospects", "Recent Activity" |
+| Permission or role names, "Ask an admin" in a no-access message | Users cannot act on them | "You do not have access to \<action\>." |
 
 ### Voice
 
@@ -137,6 +165,8 @@ Each action has one word.
 | Move | Physically moving rows or cards | A change of state |
 | Copy | Text, a value, or a group of values, such as an address | |
 | Clone | A new record with all of another record's data | |
+| Cancel | The way out of a dialog that stops an operation | Close |
+| Close | The way out of a dialog that only informs, such as an import's results | Cancel, which has nothing to cancel there |
 | Search | Finding things | Look up, lookup |
 | Log In (the button), Login (its page), Log Out | Signing in and out. An app that signs in through Microsoft writes "Log In with Microsoft" on the button. | Sign In, Sign Out, Log Off, "Login" on a button |
 | Custom | Defined by an admin for others, such as a custom role | |
@@ -156,10 +186,9 @@ Delete, Remove, and Revoke stay the words for an action that takes something awa
 | Time | 12-hour, with a space before AM or PM and before the zone, and no parentheses, such as 02:40 PM CST (CDT in summer). With seconds, 02:40:32 PM CST. | 2:40pm, 14:40, (CST) |
 | Date and time | Joined by a space, such as 11/03/2026 02:05 PM CST | |
 | Range | An en dash with no spaces, such as 01/05/2026–01/09/2026, A–C, 10–20, or January–March. After "from" or "between", use "to". | 01/05/2026 - 01/09/2026 |
-| How long ago | "3d ago", with the full date on hover | |
-| Money, a percentage, a count, a hidden amount | See [Money and Numbers](money-and-numbers.md) | |
+| How long ago | "3d ago" | |
+| Money, a negative number, a percentage, a count, a hidden amount | See [Money and Numbers](money-and-numbers.md) | |
 | Missing value, empty optional pick | See [Empty States](empty-states.md) | |
-| Another negative number | In red, with a minus, such as -12 | |
 | File size | A space, such as 2 MB | 2MB |
 | US phone | (214) 555-0100, always with the area code, kept on one line | 214.555.0100 |
 | International phone | E.164. A number an API sends without a country shows as received. | |
@@ -266,9 +295,11 @@ On a record's page, phone numbers, emails, and websites link to call, email, or 
 
 ### Changing copy
 
-A copy change changes words only. It does not change the layout, data, flows, permissions, behavior, or visual design. Make a copy change only when the new words follow a rule on this page that the old words break.
+A copy change changes words only. It does not change the layout, data, flows, permissions, behavior, or visual design. Make a copy change only when the new words follow a rule on this page that the old words break. A screen that disagrees with these rules and has no recorded reason is brought back in line.
 
 ## Composition
 
 - Format with `aperia-ds5/format`. It has `formatDate` (09/22/2026), `formatMoment` (with time and zone), `dayRangeLabel`, `ago` ("3d ago"), `money`, `HIDDEN_MONEY`, `percent`, `plural`, and `listed`. Never format a date or an amount by hand.
-- `ago()` reads the clock when it is called.
+- `ago()` counts from the moment it is called. Pass it `now`, the time the page already read, so a page rendered on the server and in the browser shows the same words.
+- Build the empty value and the "No [field]" text in the app from [Empty States](empty-states.md), and the hidden value from [Money and Numbers](money-and-numbers.md).
+- Write every error by the error rules on [Errors and Validation](errors-and-validation.md), which own the words of each error and where it shows.

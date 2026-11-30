@@ -1,34 +1,33 @@
 # Button
 
-A button gives people a clear way to act on what they see, such as saving a form, opening a sheet, or deleting a record.
+A button gives users a clear way to act on what they see, such as saving a form, opening a sheet, or deleting a record.
 
 ## When to use
 
 Use a button when all of these hold:
 - Pressing it starts something, such as saving, adding, exporting, opening a sheet, or going to another page.
-- People press it once to start the action, and the screen shows the result. It does not stay on or off afterward.
-- It names its action in a label, or in a picture people know, such as a pencil for Edit.
+- Users press it once to start the action, and the screen shows the result. It does not stay on or off afterward.
+- It names its action in a label, or in a picture users know, such as a pencil for Edit.
 
 It fits the actions of a page header, a list toolbar, a card, a sheet's footer, and a dialog, such as Save, Add Task, or
-Export. It also fits an icon button for an action people know by its picture, such as Edit or More Actions.
+Export. It also fits an icon button for an action users know by its picture, such as Edit or More Actions.
 
 ## When not to use
 
-- For a state that people read and do not press, such as Active or Overdue, use a [Badge](badge.md). A state drawn as a
-  button gets pressed by people who expect something to happen.
-- For a setting that stays on or off after people press it, such as Bold, use a [Toggle](toggle.md). A button returns
+- For a state that users read and do not press, such as Active or Overdue, use a [Badge](badge.md). A state drawn as a
+  button gets pressed by users who expect something to happen.
+- For a setting that stays on or off after users press it, such as Bold, use a [Toggle](toggle.md). A button returns
   to rest after a press.
 - For a setting that saves as it flips, such as a notification, use a [Switch](switch.md).
-- For the less frequent actions of a record or a row, such as Duplicate and Archive, which people choose among, use a
+- For the less frequent actions of a record or a row, such as Duplicate and Archive, which users choose among, use a
   [Dropdown Menu](dropdown-menu.md) behind More Actions. A button starts one action, and a menu holds several.
 - For two actions joined into one control, such as Export with a menu of formats, use a
   [Button Group](button-group.md).
 
 ## Principles
 
-- Buttons show three levels of emphasis, high, medium, and low, so the main action stands out and the others stay
-  quiet.
-- The same action takes the same variant and sits in the same place on every screen.
+- **Emphasis follows importance.** Buttons come in high, medium, and low emphasis, so the main action stands out and the others stay quiet.
+- **The same action looks the same everywhere.** It takes the same variant and sits in the same place on every screen, so users find it without searching.
 
 ## Behavior
 
@@ -50,10 +49,10 @@ Export. It also fits an icon button for an action people know by its picture, su
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Rest | The label, with its icon when it has one | Press it |
-| Focused | A ring around the button, when people reach it with the keyboard | Press it with Enter or Space |
+| Focused | A ring around the button, when users reach it with the keyboard | Press it with Enter or Space |
 | Disabled | The button dimmed | Nothing, and Tab skips it |
 | Disabled with a reason | The button dimmed, with its reason in a tooltip on hover or focus | Read the reason |
 
@@ -97,9 +96,9 @@ The rules run in order, and the first one that fits decides.
 
 | Rule, in order | Example | Why |
 |---|---|---|
-| Use `destructive` for an action that loses saved data or work for good, as the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines. | Delete Project, Remove Member, Discard Changes | Red kept for real losses still stops people. |
+| Use `destructive` for an action that loses saved data or work for good, as the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines. | Delete Project, Remove Member, Discard Changes | Red kept for real losses still stops users. |
 | Use `default` for the one action the area exists for. | Save, Add Prospect | One filled button shows where a task ends. |
-| Use `secondary` for a second action beside the Primary that people take nearly as often, on a card or in a popover. | Back beside Send Request | Its fill gives it more weight than an edge. In Light, it nearly matches the gray page, a sheet, and a dialog. |
+| Use `secondary` for a second action beside the Primary that users take nearly as often, on a card or in a popover. | Back beside Send Request | Its fill gives it more weight than an edge. In Light, it nearly matches the gray page, a sheet, and a dialog. |
 | Use `link` for an action that goes to another page or shows more text in place. | Go to Pipeline, Show More | It reads as text to follow, not a step to finish. |
 | Use `ghost` for an action on every row, or one that is part of another control. | A row's Edit, the × of a dialog | An edge on every row turns a table into a grid of boxes. |
 | Use `outline` for every other action. | Cancel, Edit, Export, View All, Add in a card's header | Its edge shows on every surface, the gray page and sheet included. |
@@ -118,11 +117,11 @@ The rules run in order, and the first one that fits decides.
 
 ### Give every icon button a tooltip
 
-The tooltip names the action for people who cannot tell what the icon means. Give the button an `aria-label` with the
+The tooltip names the action for users who cannot tell what the icon means. Give the button an `aria-label` with the
 same text, so a screen reader reads its name.
 
 - **Do:** Give an icon button a tooltip that names the action, such as "Edit Task".
-- **Don't:** Rely on an `aria-label` alone, which gives sighted people no name.
+- **Don't:** Rely on an `aria-label` alone, which gives sighted users no name.
 
 ### Use one primary button per area
 
@@ -186,11 +185,11 @@ Labels that do not line up make a dense row look broken.
 - An icon button is a `Button` with an icon and `size="icon"` or `size="icon-sm"`, inside a [`Tooltip`](tooltip.md). The
   `TooltipTrigger` takes `asChild`.
 - A button disabled for a reason is a `disabled` `Button` inside [`ReasonTooltip`](reason-tooltip.md).
-- A button that starts a task people wait on takes `disabled` and a [`Spinner`](spinner.md) with
+- A button that starts a task users wait on takes `disabled` and a [`Spinner`](spinner.md) with
   `data-icon="inline-start"` before its label, and keeps its label. See
   [Saving and Feedback](../foundations/saving-and-feedback.md).
 - A button inside a form takes `type="button"` unless it submits the form.
-- A `link` button that opens a page takes `asChild` around the app's link, so people can open it in a new tab.
+- A `link` button that opens a page takes `asChild` around the app's link, so users can open it in a new tab.
 - A sheet's footer is [`SheetForm`](sheet-form.md). A confirmation's buttons are `AlertDialogCancel` and
   `AlertDialogAction` of an [`AlertDialog`](alert-dialog.md).
 - A red action is the `destructive` variant, never another variant colored red with a class.

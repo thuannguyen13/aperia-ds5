@@ -1,13 +1,14 @@
 # Surfaces and Elevation
 
-Surfaces and elevation show people which parts belong together, which part leads, and which part sits above another.
+Surfaces and elevation follow a fixed order of layers, so users see which elements belong together and which sit above others.
 
 ## Principles
 
-- A screen has four layers. They are the page, cards, controls such as fields, and panels such as menus, sheets, and dialogs.
-- A card sits on the page or in a panel. A control sits on the page, in a card, or in a panel. A panel floats above every other layer.
-- A dialog or a sheet dims the window behind it. A menu or a popover dims nothing and never holds a card.
-- Rows and items show hover, selection, and the keyboard's position with the muted fill.
+- **Higher layers cast deeper shadows.** What users just opened stands above what it came from.
+- **The order holds in Light and in Dark.** In Dark, higher layers get lighter instead of relying on shadow, so the order stays clear.
+- **Only a task that needs full attention dims the window.** A quick choice leaves it as it is, so users can tell the two apart.
+- **Content that opens over the page keeps the page's order.** Users find things where they learned to look.
+- **Hover, selection, and keyboard focus share one subtle fill.** Users see where they are the same way with a mouse or a keyboard.
 
 ## Options
 
@@ -16,11 +17,11 @@ Surfaces and elevation show people which parts belong together, which part leads
 | Layer | Classes | For |
 |---|---|---|
 | Page | `bg-background` | The page column, the pane header, and the list toolbar |
-| Card | `surface` | A card, the box around a list page's table, and a tile |
-| Control | `control` | A field, an outline button, a checkbox, a radio, and the chosen tab |
+| Card | `surface` | A card, the box around a list page's table, and a tile, on the page or in a panel |
+| Control | `control` | A field, an outline button, a checkbox, a radio, and the chosen tab, on any layer |
 | Menu | `bg-popover` `shadow-md` `rounded-lg` | A menu, a popover, or a select's list that opens from a control |
 | Dialog or sheet | `bg-background` `shadow-lg` `rounded-xl` | A panel that asks for a decision or holds a form, over the overlay |
-| Dragged | `shadow-xl` | A row or a card while people drag it, on its own fill |
+| Dragged | `shadow-xl` | A row or a card while users drag it, on its own fill |
 
 ### Shadows
 
@@ -29,20 +30,41 @@ Surfaces and elevation show people which parts belong together, which part leads
 | `shadow-sm` | Resting | Cards and controls, which rest on the page |
 | `shadow-md` | Menu | Menus, popovers, and select lists |
 | `shadow-lg` | Panel | Dialogs and sheets |
-| `shadow-xl` | Dragging | A row or a card while people drag it |
+| `shadow-xl` | Dragging | A row or a card while users drag it |
 | `shadow-2xs`, `shadow-xs`, `shadow-2xl` | None | No use on an Aperia screen |
 
-### Corners
+### Border radius
 
-| Corner | For |
+| Radius | For |
 |---|---|
 | `rounded-sm` | The smallest square picture, and a keyboard key |
 | `rounded-md` | Menu items, tooltips, small buttons, and loading blocks |
 | `rounded-lg` | Buttons, fields, menus, popovers, and select lists |
 | `rounded-xl` | Cards, dialogs, sheets, and empty states |
-| `rounded-4xl` | A badge's pill |
-| `rounded-full` | People's pictures, switches, radios, and sliders |
-| `rounded-2xl`, `rounded-3xl` | No use on an Aperia screen |
+| `rounded-4xl` | A badge |
+| `rounded-full` | A person's or a company's picture, switches, radios, and sliders |
+| `rounded-2xl` | No use on an Aperia screen |
+| `rounded-3xl` | No use on an Aperia screen |
+
+Larger boxes take a larger border radius, so a card is rounder than the button inside it.
+
+### Borders
+
+Every border and divider has one width, set once in the library. A focus line and an error line draw inside and around a control, so nothing shifts when one appears.
+
+| Border | For |
+|---|---|
+| `--default-border-width` | Every border and every divider |
+| `ring-border` | A card, a table, a dialog, a sheet, and the dividers between rows |
+| `ring-input` | A field, an outline button, a checkbox, a radio, and the chosen tab, a little stronger than `ring-border` |
+| `ring-ring` | A thin line inside a control that has focus, and a halo around it |
+| `aria-invalid` | The same line and halo in the destructive color, on a field with an error |
+
+### Overlay
+
+| Overlay | For |
+|---|---|
+| `bg-overlay` | The dim behind a dialog, an alert dialog, and a sheet. It covers the whole window, and the window stays sharp beneath it |
 
 ## Choosing a layer
 
@@ -50,18 +72,37 @@ Surfaces and elevation show people which parts belong together, which part leads
 |---|---|
 | Put a group of items in the Card layer, on a page, in a sheet, or in a dialog, as [Card](../components/card.md) sets out. | The card's fill and border hold the group apart from what surrounds it. |
 | Leave the page header and the list toolbar on the Page layer, with no box. | They belong to the whole page, so a box would set them apart from it. |
-| Use the Menu layer for a panel that opens from a control and closes when people click away. | Its shadow lifts it above the card it opened from, and nothing behind it dims. |
-| Use the Dialog or sheet layer, with the overlay, for a panel that keeps people until they finish or cancel. | The dim shows that the window waits behind it. |
-| Use the Dragged layer only while people drag. | A deeper shadow at rest reads as a panel that floats. |
+| Use the Menu layer for a panel that opens from a control and closes when users click away. | Its shadow lifts it above the card it opened from, and nothing behind it dims. |
+| Use the Dialog or sheet layer, with the overlay, for a panel that keeps users until they finish or cancel. | The dim shows that the window waits behind it. |
+| Use the Dragged layer only while users drag. | A deeper shadow at rest reads as a panel that floats. |
+
+## Choosing a separation
+
+See [Spacing and Sizes](spacing-and-sizes.md) for the gap between cards and between sections.
+
+| Rule | Why |
+|---|---|
+| Separate rows that users act on one by one, such as table rows, tasks, or filters, with a divider between rows. | Each row moves and highlights as one piece. |
+| Separate a short list read as one block, such as the contacts on a record, with each row's padding, in the card's content. | The card already frames the list. |
+| Line up one record's values, such as its details, in one column with space between them, in the card's content. | The values read as one set inside the one frame. |
+| Separate the sections of one form or one details card with a divider above each section, or with space and a heading. | A section needs no box of its own. |
+| Give a group with its own title and its own actions a card of its own, such as one card for each product's line items. | Each card has its own Add, so users see which group an action belongs to. |
 
 ## Rules
 
+### Put a list of rows on a card
+
+This holds in a sheet and a dialog too. A panel has the page's fill, so a row's hover fill barely shows unless the rows sit on a card.
+
+- **Do:** Put the lines users tap in a sheet on one card with a divider between lines, such as a phone's filter lines.
+- **Don't:** Leave the lines loose on the sheet's gray fill, where the hover barely shows.
+
 ### Run every divider edge to edge
 
-A divider runs from its container's left edge to its right edge, and the content keeps the container's inset. A divider inside one padded box stops at the inset and reads as one more row.
+A divider runs the full width of its container, and the content on each side keeps the container's padding. A divider that stops at the padding reads as one more row.
 
-- **Do:** Split a padded container into sections that each keep the inset, so the divider spans the container, such as a popover.
-- **Don't:** Draw a divider inside one padded box.
+- **Do:** Split a popover into sections with their own padding, so the divider between them runs the popover's full width.
+- **Don't:** Draw a divider inside a box's padding, so it stops short of both sides.
 
 ### Show what responds before the pointer reaches it
 
@@ -70,23 +111,60 @@ A touch screen has no hover and a keyboard never points, so anything that respon
 - **Do:** Set the name of a row that opens in medium weight, such as a table's name column.
 - **Don't:** Leave every cell plain, so only a hover shows which rows open.
 
-### Let one element lead each area
-
-Mark the element people see first by weight and size, then mute what is secondary, and use color last. Two elements at the same strength leave no lead. See the one-primary rule on [Button](../components/button.md) for primary buttons.
-
-- **Do:** Give an area one primary button and make the others outline buttons, such as a dialog's two.
-- **Don't:** Put two primary buttons side by side.
-
 ### Draw a box with its layer's utility, never a border
 
-Give a box of your own the `surface` utility, and a control of your own the `control` utility. A box drawn with `border` has no fill or shadow, and its corner differs from the cards beside it.
+Give a box of your own the `surface` utility, and a control of your own the `control` utility. A box drawn with `border` has no fill or shadow, and a border radius that differs from the cards beside it.
 
 - **Do:** Draw a group of counts as tiles with `surface`, such as an import's results.
 - **Don't:** Draw them as boxes with `rounded-md border`, or a text editor with `border border-input`.
 
+### Give each layer the shadow of its height
+
+This holds for a box or a panel the app builds. Write no shadow value of your own, and never deepen a card's shadow to make it stand out, because users then cannot tell which layer sits above which.
+
+- **Do:** Give a menu that opens from a card the menu shadow, so it shows above the card.
+- **Don't:** Give a card the panel shadow to make it stand out.
+
+### Dim with one overlay and no blur
+
+This holds for every panel that dims the window, the app's own included. A blur hides what users were working on, and a dim of its own makes one panel look unlike the others.
+
+- **Do:** Put the same dim behind a dialog and a sheet, with the window still sharp beneath it.
+- **Don't:** Blur the backdrop, or give one kind of panel its own dim.
+
+## Reference
+
+### What shows that a part responds
+
+See [Tables](../patterns/tables.md) for the rows that open a record.
+
+| Part | At rest | On hover | From the keyboard |
+|---|---|---|---|
+| A button, a link, or a tab | Its fill, its border, or its blue text | Its hover state and the hand cursor | The focus line |
+| A table row that opens a record | The record's name in medium weight | The Muted fill and the hand cursor | The focus line |
+| A row in a list on a card | A chevron at the row's end | The Muted fill and the hand cursor | The focus line |
+| Something that only shows information | Nothing | Nothing | Not focusable |
+
+### States on a card
+
+A selected row, a pressed toggle, and the current tab never take the primary color. A row's focus line sits inside the row, because the card cuts off anything outside its edge, and no state changes a row's height.
+
+| State | What it takes | Where it shows |
+|---|---|---|
+| Hover | Muted, lighter than Selected | A table row, and a row in a list on a card |
+| Highlighted | Muted | A menu row under the pointer or the arrow keys, and a search result |
+| Selected | Muted | A selected table row, and a pressed toggle |
+| Chosen option | The primary color on the option's mark | A ticked checkbox, a picked radio, a switch that is on, and a picked choice card |
+| Current tab | The control fill and its border, or a line under the tab in line tabs | The tab whose content shows |
+| Focus on a row | Muted, lighter than Selected, with a focus line inside the row's edge | A row that opens its record, and a row in a list on a card |
+
 ## Composition
 
-- `surface` is the style [`Card`](../components/card.md) is built from. `surface` and `control` each carry their fill, border, and shadow, and `surface` carries the corner too.
-- Give a panel of your own its layer's fill, shadow, and corner from the Layers options. Write no shadow value of your own.
-- Dim the window behind a panel of your own with `bg-overlay`, and never blur it.
-- Take a corner from the component, such as [`Avatar`](../components/avatar.md) with `shape="square"` for a company's picture. Never square a picture with a radius class.
+- `surface` is the style [`Card`](../components/card.md) is built from. `surface` and `control` each carry their fill, border, and shadow, and `surface` carries the border radius too.
+- Give a panel of your own its layer's fill, shadow, and border radius from the Layers options.
+- Dim the window behind a panel of your own with `bg-overlay`.
+- Build a list of rows on a card from `surface`, `divide-y`, and `overflow-hidden`, which keeps the row fills inside the rounded corners. A row that opens a record takes `openable` or `opensOnClick`, which give it the focus look of a table row.
+- `base.css` gives every clickable element the hand cursor, including a row marked with `opensOnClick`, and skips a disabled one.
+- Draw a board's columns as a tint over the page, not as cards, and set its cards in the columns as they sit on the page.
+- Take a border radius from the component, such as [`Avatar`](../components/avatar.md) with `shape="square"` for a company's picture. Never square a picture with a radius class.
+- A menu or a popover holds its rows straight on its fill and never holds a card. Inside a dialog or a sheet, fields and a form's sections sit straight on the panel, and a table goes in a card, as the card rule on [Card](../components/card.md) sets.

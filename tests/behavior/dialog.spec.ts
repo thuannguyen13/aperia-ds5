@@ -1,5 +1,14 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, linesOf, endsInEllipsis, PHONE } from "../support"
+import {
+  test,
+  expect,
+  openStory,
+  settle,
+  boxOf,
+  linesOf,
+  endsInEllipsis,
+  PHONE,
+} from "../support"
 
 // Dialog: docs/design-language/pages/components/dialog.md, Behavior. Each title is the page's sentence.
 // Stories: components/ui/dialog/dialog.stories.tsx. Sizes has three triggers (Default, Large, Extra Large); Unsaved
@@ -15,12 +24,14 @@ const WORKING = "components-containment-dialog--working"
 const NO_CLOSE = "components-containment-dialog--without-close-button"
 const REVIEW = "components-containment-dialog--default"
 
-/** The dialog's panel. Found by its slot, since Discard Changes? hides it from the accessibility tree while it asks. */
+/** The dialog's panel. Found by its slot, since Unsaved Changes hides it from the accessibility tree while it asks. */
 const dialog = (page: Page) => page.locator("[data-slot=dialog-content]")
-const discardAsk = (page: Page) => page.getByRole("alertdialog", { name: "Discard Changes?" })
+const discardAsk = (page: Page) =>
+  page.getByRole("alertdialog", { name: "Unsaved Changes" })
 const reason = (page: Page) => page.locator("#send-back-reason")
 /** The × at the dialog's top right (not a Cancel in the footer, which is a DialogClose too). */
-const closeX = (page: Page) => page.locator("[data-slot=dialog-content] > [data-slot=dialog-close]")
+const closeX = (page: Page) =>
+  page.locator("[data-slot=dialog-content] > [data-slot=dialog-close]")
 const clickOutside = (page: Page) => page.mouse.click(5, 5)
 
 async function openFrom(page: Page, trigger: string) {
@@ -41,15 +52,22 @@ test.describe("Layout and sizing", () => {
   const SIZE_WIDTHS = { Default: 384, Large: 672, "Extra Large": 1152 }
 
   for (const width of [1440, 1000]) {
-    test(`On a tablet or a desktop, a dialog takes the width of its size, 384, 672, or 1152 wide, and stops 16 from each edge of a narrower screen (${width} wide)`, async ({ page }) => {
+    test(`On a tablet or a desktop, a dialog takes the width of its size, 384, 672, or 1152 wide, and stops 16 from each edge of a narrower screen (${width} wide)`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 900 })
       for (const [trigger, cap] of Object.entries(SIZE_WIDTHS)) {
         await openStory(page, SIZES)
         await openFrom(page, trigger)
         const box = await boxOf(page, "[data-slot=dialog-content]")
-        expect(box.width, `${trigger} at ${width}`).toBe(Math.min(cap, width - 32))
+        expect(box.width, `${trigger} at ${width}`).toBe(
+          Math.min(cap, width - 32)
+        )
         expect(box.x, `${trigger} left margin`).toBeGreaterThanOrEqual(16)
-        expect(width - box.right, `${trigger} right margin`).toBeGreaterThanOrEqual(16)
+        expect(
+          width - box.right,
+          `${trigger} right margin`
+        ).toBeGreaterThanOrEqual(16)
       }
     })
   }
@@ -57,29 +75,42 @@ test.describe("Layout and sizing", () => {
   test.describe("on a phone", () => {
     test.use(PHONE)
 
-    test("On a phone, every size spans the screen less 16 on each side", async ({ page }) => {
+    test("On a phone, every size spans the screen less 16 on each side", async ({
+      page,
+    }) => {
       for (const trigger of ["Default", "Large", "Extra Large"]) {
         await openStory(page, SIZES)
         await page.getByRole("button", { name: trigger, exact: true }).tap()
         await expect(dialog(page)).toBeVisible()
         const box = await boxOf(page, "[data-slot=dialog-content]")
-        expect({ left: box.x, width: box.width }, trigger).toEqual({ left: 16, width: 390 - 32 })
+        expect({ left: box.x, width: box.width }, trigger).toEqual({
+          left: 16,
+          width: 390 - 32,
+        })
       }
     })
 
-    test("On a phone, the footer's buttons stack, with the action on top", async ({ page }) => {
+    test("On a phone, the footer's buttons stack, with the action on top", async ({
+      page,
+    }) => {
       await openStory(page, SIZES)
       await page.getByRole("button", { name: "Default", exact: true }).tap()
       await expect(dialog(page)).toBeVisible()
       await settle(page)
-      const action = await page.getByRole("button", { name: "Send Flag" }).boundingBox()
-      const cancel = await page.getByRole("button", { name: "Cancel" }).boundingBox()
+      const action = await page
+        .getByRole("button", { name: "Send Flag" })
+        .boundingBox()
+      const cancel = await page
+        .getByRole("button", { name: "Cancel" })
+        .boundingBox()
       expect(action!.y + action!.height).toBeLessThanOrEqual(cancel!.y)
       expect(Math.round(action!.width)).toBe(Math.round(cancel!.width))
     })
   })
 
-  test("Its header and footer stay in view, and only the content between them scrolls", async ({ page }) => {
+  test("Its header and footer stay in view, and only the content between them scrolls", async ({
+    page,
+  }) => {
     // Review Import's table is taller than a 320 high window allows.
     await page.setViewportSize({ width: 1440, height: 320 })
     await openStory(page, REVIEW)
@@ -94,54 +125,84 @@ test.describe("Layout and sizing", () => {
     const header = await boxOf(page, "[data-slot=dialog-header]")
     await body.hover()
     await page.mouse.wheel(0, 400)
-    await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(0)
-    expect(await boxOf(page, "[data-slot=dialog-header]"), "the header did not move").toEqual(header)
+    await expect
+      .poll(() => body.evaluate((b) => b.scrollTop))
+      .toBeGreaterThan(0)
+    expect(
+      await boxOf(page, "[data-slot=dialog-header]"),
+      "the header did not move"
+    ).toEqual(header)
     const footer = await boxOf(page, "[data-slot=dialog-footer]")
     expect(footer.bottom).toBeLessThanOrEqual(content.bottom)
-    expect(await dialog(page).evaluate((d) => d.scrollTop), "the dialog itself does not scroll").toBe(0)
+    expect(
+      await dialog(page).evaluate((d) => d.scrollTop),
+      "the dialog itself does not scroll"
+    ).toBe(0)
   })
 })
 
 test.describe("Interaction", () => {
-  test("Opening moves focus to the first control in the dialog", async ({ page }) => {
+  test("Opening moves focus to the first control in the dialog", async ({
+    page,
+  }) => {
     await openStory(page, SIZES)
     await openFrom(page, "Default")
     await expect(page.locator("#flag-note")).toBeFocused()
   })
 
-  test("When the content scrolls and holds no control, Tab reaches the content, so the arrow keys scroll it", async ({ page }) => {
+  test("When the content scrolls and holds no control, Tab reaches the content, so the arrow keys scroll it", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 320 })
     await openStory(page, REVIEW)
     await openFrom(page, "Review Import")
     const body = page.locator("[data-slot=dialog-body]")
     await expect(body).toBeFocused()
     await page.keyboard.press("ArrowDown")
-    await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(0)
+    await expect
+      .poll(() => body.evaluate((b) => b.scrollTop))
+      .toBeGreaterThan(0)
   })
 
-  test("Tab and Shift+Tab move between the dialog's controls and never leave the dialog while it is open", async ({ page }) => {
+  test("Tab and Shift+Tab move between the dialog's controls and never leave the dialog while it is open", async ({
+    page,
+  }) => {
     await openStory(page, SIZES)
     await openFrom(page, "Default")
-    for (const key of [...Array(6).fill("Tab"), ...Array(6).fill("Shift+Tab")]) {
+    for (const key of [
+      ...Array(6).fill("Tab"),
+      ...Array(6).fill("Shift+Tab"),
+    ]) {
       await page.keyboard.press(key)
-      await expect(dialog(page).locator(":focus"), `after ${key}`).toHaveCount(1)
+      await expect(dialog(page).locator(":focus"), `after ${key}`).toHaveCount(
+        1
+      )
     }
   })
 
-  test("A screen reader hears the dialog's title as its name, and its description when it has one", async ({ page }) => {
+  test("A screen reader hears the dialog's title as its name, and its description when it has one", async ({
+    page,
+  }) => {
     await openStory(page, UNSAVED)
     const named = page.getByRole("dialog", { name: "Send Back" })
     await expect(named).toBeVisible()
-    await expect(named).toHaveAccessibleDescription(/Send Harbor Lane Bistro back to an earlier stage/)
+    await expect(named).toHaveAccessibleDescription(
+      /Send Harbor Lane Bistro back to an earlier stage/
+    )
   })
 
-  test("Closing gives focus back to the button that opened the dialog through its trigger", async ({ page }) => {
+  test("Closing gives focus back to the button that opened the dialog through its trigger", async ({
+    page,
+  }) => {
     for (const [way, close] of Object.entries(WAYS)) {
       await openStory(page, SIZES)
       await openFrom(page, "Large")
       await close(page)
       await expect(dialog(page), way).toHaveCount(0)
-      await expect(page.getByRole("button", { name: "Large", exact: true }), `focus after ${way}`).toBeFocused()
+      await expect(
+        page.getByRole("button", { name: "Large", exact: true }),
+        `focus after ${way}`
+      ).toBeFocused()
     }
   })
 
@@ -149,32 +210,46 @@ test.describe("Interaction", () => {
   const FROM_STATE = "tests-dialog--opened-from-app-state"
   const CLOSES = {
     ...WAYS,
-    "its action": (page: Page) => dialog(page).getByRole("button", { name: "Send Flag" }).click(),
+    "its action": (page: Page) =>
+      dialog(page).getByRole("button", { name: "Send Flag" }).click(),
   }
 
   for (const [way, close] of Object.entries(CLOSES)) {
-    test(`A dialog the app opens from its own state gives focus back to the button that opened it (${way})`, async ({ page }) => {
+    test(`A dialog the app opens from its own state gives focus back to the button that opened it (${way})`, async ({
+      page,
+    }) => {
       await openStory(page, FROM_STATE)
       await openFrom(page, "Flag")
       await close(page)
       await expect(dialog(page)).toHaveCount(0)
-      await expect(page.getByRole("button", { name: "Flag", exact: true })).toBeFocused()
+      await expect(
+        page.getByRole("button", { name: "Flag", exact: true })
+      ).toBeFocused()
     })
   }
 
-  test("A dialog opened from a menu item gives focus back to the menu's button", async ({ page }) => {
+  test("A dialog opened from a menu item gives focus back to the menu's button", async ({
+    page,
+  }) => {
     await openStory(page, FROM_STATE)
     await page.getByRole("button", { name: "More Actions" }).click()
     await page.getByRole("menuitem", { name: "Flag for Review" }).click()
     await expect(dialog(page)).toBeVisible()
     await settle(page)
-    await expect(dialog(page).locator(":focus"), "focus is in the dialog").toHaveCount(1)
+    await expect(
+      dialog(page).locator(":focus"),
+      "focus is in the dialog"
+    ).toHaveCount(1)
     await page.keyboard.press("Escape")
     await expect(dialog(page)).toHaveCount(0)
-    await expect(page.getByRole("button", { name: "More Actions" })).toBeFocused()
+    await expect(
+      page.getByRole("button", { name: "More Actions" })
+    ).toBeFocused()
   })
 
-  test("A dialog opened from the keyboard gives focus back to the button that opened it", async ({ page }) => {
+  test("A dialog opened from the keyboard gives focus back to the button that opened it", async ({
+    page,
+  }) => {
     await openStory(page, FROM_STATE)
     await page.getByRole("button", { name: "Flag", exact: true }).focus()
     await page.keyboard.press("Enter")
@@ -182,13 +257,17 @@ test.describe("Interaction", () => {
     await settle(page)
     await page.keyboard.press("Escape")
     await expect(dialog(page)).toHaveCount(0)
-    await expect(page.getByRole("button", { name: "Flag", exact: true })).toBeFocused()
+    await expect(
+      page.getByRole("button", { name: "Flag", exact: true })
+    ).toBeFocused()
   })
 })
 
 test.describe("Closing, by the dialog's state", () => {
   for (const [way, close] of Object.entries(WAYS)) {
-    test(`Nothing typed: ${way} closes the dialog at once`, async ({ page }) => {
+    test(`Nothing typed: ${way} closes the dialog at once`, async ({
+      page,
+    }) => {
       await openStory(page, UNSAVED)
       await expect(dialog(page)).toBeVisible()
       await close(page)
@@ -196,17 +275,23 @@ test.describe("Closing, by the dialog's state", () => {
       await expect(discardAsk(page)).toHaveCount(0)
     })
 
-    test(`Something typed and not saved: ${way} opens Discard Changes? over the dialog first`, async ({ page }) => {
+    test(`Something typed and not saved: ${way} opens Unsaved Changes over the dialog first`, async ({
+      page,
+    }) => {
       await openStory(page, UNSAVED)
       await reason(page).fill("The bank letter is missing.")
       await close(page)
       await expect(discardAsk(page)).toBeVisible()
       await expect(dialog(page)).toBeVisible()
-      await expect(discardAsk(page)).toContainText("What you entered in this form is lost.")
+      await expect(discardAsk(page)).toContainText(
+        "You have unsaved changes. Do you want to discard your changes?"
+      )
     })
   }
 
-  test("Its action running: Escape, a click outside, the ×, or Cancel does nothing. The × is hidden, and Cancel and the action are disabled.", async ({ page }) => {
+  test("Its action running: Escape, a click outside, the ×, or Cancel does nothing. The × is hidden, and Cancel and the action are disabled.", async ({
+    page,
+  }) => {
     await openStory(page, WORKING)
     await expect(closeX(page)).toBeHidden()
     await expect(page.getByRole("button", { name: "Cancel" })).toBeDisabled()
@@ -218,37 +303,59 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(discardAsk(page)).toHaveCount(0)
   })
 
-  test("In Discard Changes?, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was", async ({ page }) => {
+  test("In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was", async ({
+    page,
+  }) => {
     await openStory(page, UNSAVED)
     await reason(page).fill("The bank letter is missing.")
     await page.keyboard.press("Escape")
-    await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
+    await discardAsk(page)
+      .getByRole("button", { name: "Continue Editing" })
+      .click()
     await expect(discardAsk(page)).toHaveCount(0)
     await expect(dialog(page)).toBeVisible()
     await expect(reason(page)).toHaveValue("The bank letter is missing.")
-    await expect(reason(page), "after Escape, focus is back in the field").toBeFocused()
+    await expect(
+      reason(page),
+      "after Escape, focus is back in the field"
+    ).toBeFocused()
 
     await closeX(page).click()
-    await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
-    await expect(closeX(page), "after the ×, focus is back on the ×").toBeFocused()
+    await discardAsk(page)
+      .getByRole("button", { name: "Continue Editing" })
+      .click()
+    await expect(
+      closeX(page),
+      "after the ×, focus is back on the ×"
+    ).toBeFocused()
 
     await page.getByRole("button", { name: "Cancel" }).click()
     await page.keyboard.press("Escape") // Escape on the ask is Continue Editing
     await expect(discardAsk(page)).toHaveCount(0)
-    await expect(page.getByRole("button", { name: "Cancel" }), "after Cancel, focus is back on Cancel").toBeFocused()
+    await expect(
+      page.getByRole("button", { name: "Cancel" }),
+      "after Cancel, focus is back on Cancel"
+    ).toBeFocused()
   })
 
   test("Discard Changes closes both", async ({ page }) => {
     await openStory(page, UNSAVED)
     await reason(page).fill("The bank letter is missing.")
     await page.getByRole("button", { name: "Cancel" }).click()
-    await discardAsk(page).getByRole("button", { name: "Discard Changes" }).click()
+    await discardAsk(page)
+      .getByRole("button", { name: "Discard Changes" })
+      .click()
     await expect(discardAsk(page)).toHaveCount(0)
     await expect(dialog(page)).toHaveCount(0)
-    await expect(page.getByRole("button", { name: "Send Back" }), "focus returns to the trigger").toBeFocused()
+    await expect(
+      page.getByRole("button", { name: "Send Back" }),
+      "focus returns to the trigger"
+    ).toBeFocused()
   })
 
-  test("An action that goes through closes the dialog with no question, even with something typed", async ({ page }) => {
+  test("An action that goes through closes the dialog with no question, even with something typed", async ({
+    page,
+  }) => {
     await openStory(page, UNSAVED)
     await reason(page).fill("The bank letter is missing.")
     await dialog(page).getByRole("button", { name: "Send Back" }).click()
@@ -262,7 +369,9 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(discardAsk(page)).toHaveCount(0)
   })
 
-  test("A dialog with no × still closes on Escape and on a click outside", async ({ page }) => {
+  test("A dialog with no × still closes on Escape and on a click outside", async ({
+    page,
+  }) => {
     await openStory(page, NO_CLOSE)
     await openFrom(page, "Open Dialog")
     await expect(closeX(page)).toHaveCount(0)
@@ -274,7 +383,7 @@ test.describe("Closing, by the dialog's state", () => {
   })
 })
 
-test("A long title stays on one line and ends in \"…\"", async ({ page }) => {
+test('A long title stays on one line and ends in "…"', async ({ page }) => {
   await openStory(page, "tests-dialog--long-title")
   const title = page.locator("[data-slot=dialog-title]")
   await expect(title).toBeVisible()

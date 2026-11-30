@@ -44,9 +44,9 @@
       "note": ""
     },
     "get-started/for-developers.md": {
-      "state": "reviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": "Install and Where to Read rewritten for the live docs."
+      "note": "The app's status and chart colors go in the app's own CSS after base.css; the brand file is gone."
     },
     "get-started/status.md": {
       "state": "reviewed",
@@ -66,52 +66,52 @@
     "foundations/accessibility.md": {
       "state": "reviewed",
       "date": "2026-11-29",
-      "note": "Open: a hover card on a tap disagrees with a browser test, and needs a check on a real phone."
+      "note": ""
     },
     "foundations/app-shell.md": {
-      "state": "look-again",
+      "state": "reviewed",
       "date": "2026-11-29",
-      "note": "Wireframe anatomy, three principles, no condition about signing in, and a new split-view rule."
+      "note": ""
     },
     "foundations/page-layout.md": {
-      "state": "look-again",
+      "state": "reviewed",
       "date": "2026-11-29",
-      "note": "Wireframe anatomy, layout only, and splits at the 60rem step."
+      "note": ""
     },
     "foundations/screen-sizes.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/color.md": {
-      "state": "unreviewed",
+      "state": "changed",
       "date": "2026-11-29",
-      "note": ""
+      "note": "New rule, Keep each color for what it marks, replaces the primary-only rule; the Choosing a role rows and the destructive row follow it."
     },
     "foundations/typography.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/spacing-and-sizes.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/surfaces-and-elevation.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/motion.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/icons.md": {
-      "state": "unreviewed",
+      "state": "changed",
       "date": "2026-11-29",
-      "note": ""
+      "note": "An icon follows its text, unless the icon itself marks a state or a kind."
     },
     "foundations/copy.md": {
       "state": "reviewed",
@@ -119,37 +119,37 @@
       "note": ""
     },
     "foundations/copy-templates.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/money-and-numbers.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/loading.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/saving-and-feedback.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/errors-and-validation.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/empty-states.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
     "foundations/disabled-with-a-reason.md": {
-      "state": "unreviewed",
+      "state": "reviewed",
       "date": "2026-11-29",
       "note": ""
     },
@@ -159,179 +159,179 @@
       "note": "Card index."
     },
     "components/button.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/button-group.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/toggle.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/toggle-group.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/dropdown-menu.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/alert.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "New principles; a destructive alert colors only its icon; the warning recipe colors only the icon; Try Again replaces Retry; each kind shown in its own frame."
     },
     "components/badge.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principle in the decision-then-consequence form; default is never bare, always with its state color pair."
     },
     "components/sonner.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Wording: users instead of people."
     },
     "components/tooltip.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles removed: the case rule lives on Copy; \"users\" for people. "
     },
     "components/hover-card.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/progress.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "New principles; the tile placement moved to Composition."
     },
     "components/spinner.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "One principle, the spinner beside the words of its work; the button placement left to Button."
     },
     "components/skeleton.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "One principle, a skeleton is only blocks; the varied line widths moved to Composition."
     },
     "components/empty.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Wording: users instead of people."
     },
     "components/kbd.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/card.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/item.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/dialog.md": {
       "state": "look-again",
       "date": "2026-11-29",
-      "note": "Rewritten after review, with its sizes and the guard against losing changes."
+      "note": "Principles rewritten to the new standard; \"users\" for people. Unsaved Changes wording follows the UI Style Guide; Rewritten after review, with its sizes and the guard against losing changes."
     },
     "components/alert-dialog.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/sheet.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/popover.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/accordion.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/collapsible.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/tabs.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/app-shell.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/sidebar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/top-bar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/breadcrumb.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles removed: they repeated Page Layout; \"users\" for people. "
     },
     "components/pagination.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/command.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles removed: they repeated Global Search and Empty States; \"users\" for people. "
     },
     "components/checkbox.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. "
     },
     "components/radio-group.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/switch.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/select.md": {
       "state": "changed",
       "date": "2026-11-29",
-      "note": "Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards."
+      "note": "Principles rewritten to the new standard; \"users\" for people. Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards."
     },
     "components/combobox.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/slider.md": {
       "state": "no-guidance",
@@ -339,24 +339,24 @@
       "note": ""
     },
     "components/calendar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/date-picker.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/input.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/input-group.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/input-otp.md": {
       "state": "no-guidance",
@@ -364,39 +364,39 @@
       "note": ""
     },
     "components/textarea.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/field.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/label.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles removed: they repeated Field and Copy; \"users\" for people. "
     },
     "components/avatar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/attachment.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/table.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles moved to Composition: they were conventions for one kind of column; \"users\" for people. "
     },
     "components/data-table.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -404,14 +404,14 @@
       "note": ""
     },
     "components/chart.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/message.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/bubble.md": {
       "state": "no-guidance",
@@ -424,59 +424,59 @@
       "note": ""
     },
     "components/separator.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/scroll-area.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/list-toolbar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/sort-control.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/list-pager.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/sortable-list.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/file-drop.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/file-picker.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/reason-tooltip.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/sheet-form.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "components/money-input.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; \"users\" for people. "
     },
     "Patterns/Overview": {
       "state": "reviewed",
@@ -484,74 +484,74 @@
       "note": "Card index."
     },
     "patterns/global-search.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
     },
     "patterns/notifications.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
     },
     "patterns/page-header.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
     },
     "patterns/charts.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
     },
     "patterns/status.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Status colors are defined in the app's own CSS after base.css, with a short example; the brand file is gone."
     },
     "patterns/list-toolbar.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
     },
     "patterns/filters.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
     },
     "patterns/sort.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
     },
     "patterns/paging.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
     },
     "patterns/tables.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
     },
     "patterns/reordering.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
     },
     "patterns/forms-in-sheets.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. "
     },
     "patterns/confirmations-and-delete.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. "
     },
     "patterns/files-and-images.md": {
-      "state": "unreviewed",
+      "state": "look-again",
       "date": "2026-11-29",
-      "note": ""
+      "note": "Principles rewritten; what the components do moved to Behavior; \"users\" for people. "
     },
     "Examples/Overview": {
       "state": "reviewed",

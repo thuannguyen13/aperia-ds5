@@ -1,11 +1,11 @@
 # Calendar
 
-A calendar lets people see a month's days together and pick a day, several days, or a span.
+A calendar lets users see a month's days together and pick a day, several days, or a span.
 
 ## When to use
 
 Use a calendar when both of these hold:
-- People need to see the month around a day, such as which weekday it falls on and what sits beside it.
+- Users need to see the month around a day, such as which weekday it falls on and what sits beside it.
 - The grid belongs on the screen itself, in a card or a side column, not behind a field.
 
 It fits picking separate days from one month, such as the days a schedule skips, and a span shown across two months.
@@ -13,12 +13,6 @@ It fits picking separate days from one month, such as the days a schedule skips,
 ## When not to use
 
 - For a day or a span in a form field, which opens a calendar and closes it after the pick, use a [Date Picker](date-picker.md). It also adds a Clear button, today in Chicago, and a first and last allowed day.
-
-## Principles
-
-- A calendar on a page sits in a card, because it has no surface of its own and shows what it sits on. See [Card](card.md).
-- The days of the neighboring months show dimmed around the month, so a week that crosses two months stays whole.
-- The current day is marked on the grid, and a picked day stands out from it.
 
 ## Behavior
 
@@ -42,7 +36,7 @@ It fits picking separate days from one month, such as the days a schedule skips,
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Today | The current day marked on the grid | Pick it like any day |
 | Picked | The day, or each of the days, stands out | Pick it again to unpick it |
@@ -64,7 +58,7 @@ It fits picking separate days from one month, such as the days a schedule skips,
 
 | Mode | What it holds | For |
 |---|---|---|
-| `single` | One day | One day that people see among its neighbors |
+| `single` | One day | One day that users see among its neighbors |
 | `multiple` | Several separate days | Days that need not touch, such as the days a schedule skips |
 | `range` | A start and an end | A span, such as a period across two months |
 
@@ -72,16 +66,16 @@ It fits picking separate days from one month, such as the days a schedule skips,
 
 | Layout | What the header shows | For |
 |---|---|---|
-| `label` | The month and year as text, with an arrow to each side | A calendar where people pick near the shown month |
-| `dropdown` | The month and the year as lists | A calendar where people pick a day years away |
+| `label` | The month and year as text, with an arrow to each side | A calendar where users pick near the shown month |
+| `dropdown` | The month and the year as lists | A calendar where users pick a day years away |
 | `dropdown-months` | The month as a list, the year as text | A calendar that covers one year |
-| `dropdown-years` | The year as a list, the month as text | A calendar where people jump years and move by month with the arrows |
+| `dropdown-years` | The year as a list, the month as text | A calendar where users jump years and move by month with the arrows |
 
 ## Choosing a mode
 
 | Rule | Why |
 |---|---|
-| Use `range` for a span with a start and an end. | The days between the ends are marked, so people see the whole span. |
+| Use `range` for a span with a start and an end. | The days between the ends are marked, so users see the whole span. |
 | Use `multiple` for days that need not touch. | Each pick adds or removes one day. |
 | Use `single` for one day. | A pick replaces the last one. |
 
@@ -89,12 +83,13 @@ It fits picking separate days from one month, such as the days a schedule skips,
 
 | Rule | Why |
 |---|---|
-| Use `label` when people pick near the shown month. | The arrows move one month at a time, which is quick for a day close by. |
-| Use `dropdown` when people pick a day years away. | The lists reach a far month in two picks. |
+| Use `label` when users pick near the shown month. | The arrows move one month at a time, which is quick for a day close by. |
+| Use `dropdown` when users pick a day years away. | The lists reach a far month in two picks. |
 | Use `dropdown-months` or `dropdown-years` only when the other list would offer nothing, such as `dropdown-months` for a calendar limited to one year. | A list with one entry is a control that does nothing. |
 
 ## Composition
 
+- Put a calendar on a page in a [Card](card.md).
 - A calendar on a page sits in a [`Card`](card.md). A date field in a form is a [`DatePicker`](date-picker.md), which holds this calendar in a [`Popover`](popover.md).
 - `selected` takes the shape of `mode`, which is a `Date`, an array of dates, or `{ from, to }`, and `onSelect` hands the app the same shape.
 - A span with two months takes `numberOfMonths={2}`. The header takes `captionLayout`.

@@ -42,8 +42,8 @@ export const emptyStatesAnatomy = (
         records are missing.
       </AnatomyPart>,
       <AnatomyPart name="Button" optional>
-        A button that fills the empty place or gets people out of it, such as
-        Add Task.
+        A button that fills the empty place or gets users out of it, such as Add
+        Task.
       </AnatomyPart>,
     ]}
     targets={{

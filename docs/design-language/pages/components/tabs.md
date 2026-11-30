@@ -1,27 +1,26 @@
 # Tabs
 
-Tabs let people move between related views of the same thing in one place, so each view stays within reach without a new page.
+Tabs let users move between related views of the same thing in one place, so each view stays within reach without a new page.
 
 ## When to use
 
 Use tabs when all of these hold:
-- The views belong to one thing, such as a record, a card, or a panel, and people see one at a time in the same place.
-- People can open the views in any order, and switching loses nothing and sends nothing.
+- The views belong to one thing, such as a record, a card, or a panel, and users see one at a time in the same place.
+- Users can open the views in any order, and switching loses nothing and sends nothing.
 - The set is short, with labels of one or two words, so every tab shows in one row.
 
 It fits a card's views, such as Notes and Calls in an Activity card, and a panel's, such as Unread and All in the notifications panel. It fits a record's page split into views, such as Overview and Activity, when the app chooses tabs over cards. It also fits the sections of a settings page, in a list beside the section's panel.
 
 ## When not to use
 
-- For sections on one page that people open and close under their headings, so several can be open at once, use an [Accordion](accordion.md).
-- For one section that people show or hide, rather than one view among several, use a [Collapsible](collapsible.md).
+- For sections on one page that users open and close under their headings, so several can be open at once, use an [Accordion](accordion.md).
+- For one section that users show or hide, rather than one view among several, use a [Collapsible](collapsible.md).
 - For moving between the app's pages, which are not views of one thing, use a [Sidebar](sidebar.md).
 - For switching how the same data is laid out, such as Table or Board, which changes the form and not the content, use a [Toggle Group](toggle-group.md).
 
 ## Principles
 
-- A record page's tabs sit under its page header, before its cards. See [Page Header](../patterns/page-header.md).
-- A tab's label names its view in one or two words, in Title Case. See [Copy](../foundations/copy.md).
+- **A tab is named for its view.** One or two words, so users pick a view at a glance.
 
 ## Behavior
 
@@ -41,11 +40,11 @@ It fits a card's views, such as Notes and Calls in an Activity card, and a panel
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Not selected | The label, muted | Select it |
 | Selected | The label marked, as the variant does, with its view under or beside the tabs | Read the view, or select another tab |
-| Focused | A ring around the tab, when people reach it with the keyboard | Select it with the arrow keys or a click |
+| Focused | A ring around the tab, when users reach it with the keyboard | Select it with the arrow keys or a click |
 | Disabled | The label dimmed | Nothing, and the arrow keys skip it |
 
 ## The app decides
@@ -86,18 +85,18 @@ It fits a card's views, such as Notes and Calls in an Activity card, and a panel
 
 ## Rules
 
-### Keep what people need first outside the tabs
+### Keep what users need first outside the tabs
 
-A view behind a tab stays unseen until someone selects it. Put the facts people need on every visit above the tabs.
+A view behind a tab stays unseen until someone selects it. Put the facts users need on every visit above the tabs.
 
-- **Do:** Keep the facts people need on every visit above the tabs, such as a record's status above Notes and Calls.
+- **Do:** Keep the facts users need on every visit above the tabs, such as a record's status above Notes and Calls.
 - **Don't:** Hide those facts in a tab, such as a record's status in a tab named Details.
 
-### Use tabs for views people visit in any order
+### Use tabs for views users visit in any order
 
-Tabs let people jump to any view. Steps people take in order need a place that says which step is next.
+Tabs let users jump to any view. Steps users take in order need a place that says which step is next.
 
-- **Do:** Make each view one that people can open first, such as Notes and Calls.
+- **Do:** Make each view one that users can open first, such as Notes and Calls.
 - **Don't:** Make steps into tabs, such as Step 1, Step 2, and Step 3.
 
 ### Keep the set of tabs within one row
@@ -109,13 +108,14 @@ The row does not wrap or scroll, so tabs past the container's edge run off it, a
 
 ## Composition
 
+- A record page's tabs sit under its [Page Header](../patterns/page-header.md), before its cards. Write each label in Title Case, as [Copy](../foundations/copy.md) sets.
 - `Tabs` holds a `TabsList` of `TabsTrigger`s and one `TabsContent` for each. A trigger and its content share a `value`.
 - Tabs that the app keeps in the page's address take `value` and `onValueChange`. Tabs that hold their own state take `defaultValue`.
 - A `TabsList` for a popover or a panel takes `variant="line"`. A list in a column takes `orientation="vertical"` on `Tabs`.
-- A tab people cannot open takes `disabled`. Its reason shows through a [`ReasonTooltip`](reason-tooltip.md).
+- A tab users cannot open takes `disabled`. Its reason shows through a [`ReasonTooltip`](reason-tooltip.md).
 - A tab with an icon takes the icon as its first child, with `data-icon="inline-start"`.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:64dc19bc91ff -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:93dfa57a1c42 -->
 
 ## Usage
 
@@ -237,7 +237,7 @@ export function TabsWithIcons() {
 
 ### Disabled
 
-A tab people cannot select.
+A tab users cannot select.
 
 ```tsx
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "aperia-ds5"
@@ -268,7 +268,7 @@ export function TabsDisabled() {
 | --- | --- | --- | --- |
 | `value` | `string` |  | The `value` of the tab that is selected, for tabs the app controls. |
 | `defaultValue` | `string` |  | The `value` of the tab that starts selected, for tabs that keep their own state. |
-| `onValueChange` | `(value: string) => void` |  | Called with the `value` of the tab people select. |
+| `onValueChange` | `(value: string) => void` |  | Called with the `value` of the tab users select. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the tabs run in a row or in a column. |
 
 ### TabsList
@@ -282,4 +282,4 @@ export function TabsDisabled() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` (required) | `string` |  | Names the tab, and its `TabsContent` has the same `value`. |
-| `disabled` | `boolean` |  | Stops people from selecting the tab. |
+| `disabled` | `boolean` |  | Stops users from selecting the tab. |

@@ -6,7 +6,7 @@
 //   llms-full.txt   the same header, then every page in one file, in site order, each preceded by its URL
 //   llms/<path>.md  every page at the same relative path as in docs/design-language/pages, so the links between pages
 //                   keep working
-//   llms/<path>     every file under assets/, such as assets/brand.example.css, which SKILL.md links, and any other
+//   llms/<path>     every file under assets/ (when the folder exists), which SKILL.md may link, and any other
 //                   non-page file a page links to
 // The site map is docs/design-language/site.ts, read by scripts/lib/site-map.mjs.
 // A page that the review list (docs/design-language/review.json) does not publish is served trimmed: its title, its lead,

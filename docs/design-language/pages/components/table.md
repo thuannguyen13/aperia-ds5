@@ -1,12 +1,12 @@
 # Table
 
-A table lines records up in rows under shared columns, so people can scan down a column and compare the records.
+A table lines records up in rows under shared columns, so users can scan down a column and compare the records.
 
 ## When to use
 
 Use a table when both of these hold:
 - Every record has the same kinds of values, so each column holds one kind, such as a stage or a volume.
-- People compare records by scanning down a column, not by reading one record at a time.
+- Users compare records by scanning down a column, not by reading one record at a time.
 
 It fits the records that belong to another record, such as an opportunity's line items. It fits a short list that the
 app shows whole, such as a settings lookup or an audit log. It also fits a grid of switches, one row per event and
@@ -14,23 +14,12 @@ one column per channel.
 
 ## When not to use
 
-- For a page's list of records that people search, filter, sort, and page through, use a [Data Table](data-table.md).
+- For a page's list of records that users search, filter, sort, and page through, use a [Data Table](data-table.md).
   A table shows every row it is given, with no search, filters, Sort, or pages, which a Data Table builds from these
   parts and adds. Build a table from the parts when the list has none of those, as in a card on a record's page.
 - For one record's own values, which have no columns to compare, use a [Card](card.md) with its values lined up in one column.
-- For tasks or notes that share no columns, which people read one after the other, use an [Item](item.md) list in a
+- For tasks or notes that share no columns, which users read one after the other, use an [Item](item.md) list in a
   card.
-
-## Principles
-
-- A column of numbers lines up on its right edge, heading included. See
-  [Money and Numbers](../foundations/money-and-numbers.md).
-- A cell with several people shows the first name and a count, such as "Dana Whitfield +2". Selecting the count lists
-  everyone.
-- A record with a number shows the bare number in the table, such as "659". Its own page shows the full name, such as
-  "Opportunity #659".
-- A table whose rows people select starts each row with a checkbox. Select all, in the column headings, shows a dash
-  while only some rows are selected.
 
 ## Behavior
 
@@ -63,7 +52,7 @@ one column per channel.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Resting | The values on one line, with a divider under the row | Read, or use a control in a cell |
 | Under the pointer | A light fill across the row | Select the row, when it opens a record |
@@ -82,7 +71,7 @@ one column per channel.
 
 ### Make the whole row open its record
 
-When a table lists records that open, the row is the target, so people do not have to aim at a name. See
+When a table lists records that open, the row is the target, so users do not have to aim at a name. See
 [Tables](../patterns/tables.md) for which records open on their own page and which in a sheet, and for the actions a
 row has.
 
@@ -115,18 +104,20 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 
 ## Composition
 
+- A record's ID shows alone in its column, such as "659". Its own page shows the full name, such as "Opportunity #659".
+- A selectable table starts each row with a checkbox. Select all sits in the column headings and shows a dash while only some rows are selected.
 - Build a table from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, and `TableCell`. `TableFooter` and
   `TableCaption` are the optional parts.
 - A row that opens its record takes `opensOnClick(label, open)`, spread on its `TableRow`. A row with no controls in it
   takes `openable(label, open)` instead. The label names what identifies the record, such as "Open Northwind Payments".
 - A selected row takes `data-state="selected"` on its `TableRow`.
 - A column of numbers takes `text-right` on its `TableHead` and its `TableCell`s, and `tabular-nums` on the cells, so the
-  digits line up.
+  digits line up, as the rule to line up the digits of numbers on [Money and Numbers](../foundations/money-and-numbers.md) sets.
 - A cell that holds a record's own details, an error, or help text takes `whitespace-normal`, so it wraps in full. A
   column that holds longer plain text takes `*:max-w-*` on its cells. A column with a set width takes `w-*` on its
   `TableHead`.
-- A cell with several people shows the first name and a count that opens a [`HoverCard`](hover-card.md), which lists
-  everyone as [`Item`](item.md)s, the same list the people stack shows. A cell never holds the avatar stack.
+- A cell with several names shows the first and a count, such as "Dana Whitfield +2", that opens a [`HoverCard`](hover-card.md), which lists
+  everyone as [`Item`](item.md)s, the same list a stack of avatars shows. A cell never holds the avatar stack.
 - A group row and a table that scrolls sideways under the keyboard are recipes on [Tables](../patterns/tables.md), built
   from these parts.
 - A table with no records is an empty state in the place of the table, never a row with a message. See the empty-list
@@ -135,7 +126,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - For a list page, use `DataTable` from `aperia-ds5/data-table`, which is built from these parts. See
   [Data Table](data-table.md).
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:f205c890855f -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:4a9f04beea9c -->
 
 Guidance: [Tables](../patterns/tables.md)
 
@@ -303,7 +294,7 @@ export function TableWithFooter() {
 
 ### Opens Record
 
-A row that opens its record when people select it, press Enter, or press Space.
+A row that opens its record when users select it, press Enter, or press Space.
 
 ```tsx
 import {

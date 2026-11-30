@@ -75,7 +75,7 @@ export const tooltipExamples = {
     />
   ),
   Sides: <LiveOptions items={sides} />,
-  "Put a tooltip on something people can focus": (
+  "Put a tooltip on something users can focus": (
     <DoDont
       good={<Focusable />}
       goodNote="a button, which Tab reaches and which opens its tooltip on focus"

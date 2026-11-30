@@ -1,6 +1,6 @@
 # Sortable List
 
-A sortable list lets people reorder its rows by dragging a grip or from the keyboard.
+A sortable list lets users reorder its rows by dragging a grip or from the keyboard.
 
 ## When to use
 

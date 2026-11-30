@@ -1,6 +1,6 @@
 # List Toolbar
 
-A list toolbar gives people one place above a list to find records, narrow them, and change their order, with the list's own actions beside them.
+A list toolbar gives users one place above a list to find records, narrow them, and change their order, with the list's own actions beside them.
 
 ## When to use
 

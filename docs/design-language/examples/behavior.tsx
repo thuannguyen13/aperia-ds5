@@ -149,7 +149,7 @@ function TickWithQuestion() {
   )
 }
 
-/** The note form as an app writes it: a fresh draft each opening, and Discard Changes? once something was typed. */
+/** The note form as an app writes it: a fresh draft each opening, and Unsaved Changes once something was typed. */
 function NoteForm({ onDone }: { onDone: () => void }) {
   const form = useSheetForm({ note: "" })
   return (
@@ -256,7 +256,7 @@ export const savingExamples = {
       badNote="the label says what is happening"
     />
   ),
-  "Confirm only what the screen does not show": (
+  "Show a toast only for a result the screen does not show": (
     <DoDont
       good={<Channels />}
       goodNote="flip it: the switch shows the change"
@@ -369,7 +369,7 @@ export const roleLimitExamples = {
       </DropdownMenu>
     </Example>
   ),
-  "Leave out what a role can never do": (
+  "Leave out an action users can never take": (
     <DoDont
       good={<RecordActions onEdit={noop} />}
       goodNote="a role that never deletes"
@@ -383,7 +383,7 @@ export const roleLimitExamples = {
       badNote="a disabled Delete that the role can never use"
     />
   ),
-  "Show a record read-only to someone who cannot change it": (
+  "Show a small record read-only to users who cannot change it": (
     <DoDont
       good={
         <div className="flex w-full max-w-60 flex-col gap-4">

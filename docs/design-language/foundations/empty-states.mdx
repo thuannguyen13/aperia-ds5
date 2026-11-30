@@ -4,8 +4,9 @@ import source from "../pages/foundations/empty-states.md?raw"
 import * as EmptyValue from "../recipes/empty-value.stories"
 import { SkillDoc } from "../skill-doc"
 import { Captioned } from "../blocks"
-import { missingValueExamples } from "../examples/page-patterns"
-import { emptyStateExamples } from "../examples/empty-state"
+import {
+  emptyStateExamples,
+} from "../examples/empty-state"
 import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
 
 <Meta title="Foundations/States/Empty States" />
@@ -14,7 +15,7 @@ import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
   source={source}
   after={{
     Anatomy: emptyStatesAnatomy,
-    Principles: (
+    "Choosing a mark for a missing value": (
       <>
         <Captioned caption="A table of merchants. A missing value is a dash, 0 shows as 0, and an amount this user may not see shows as $XX,XXX.">
           <Canvas of={EmptyValue.InTable} sourceState="none" />
@@ -34,9 +35,6 @@ import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
       emptyStateExamples["Use the empty state, never bare text"],
     "Move Add into an empty card":
       emptyStateExamples["Move Add into an empty card"],
-    "Say only what helps": emptyStateExamples["Say only what helps"],
     "Never say who to ask": emptyStateExamples["Never say who to ask"],
-    "Show every empty value the same way":
-      missingValueExamples["Show a missing value as a dash"],
   }}
 />

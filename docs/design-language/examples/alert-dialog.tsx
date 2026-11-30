@@ -17,7 +17,7 @@ function Dialog({ size }: { size: "default" | "sm" }) {
     >
       <div className="flex flex-col gap-1.5 text-left">
         <p className="text-base font-medium">
-          {size === "sm" ? "Change to Lost?" : "Delete Project?"}
+          {size === "sm" ? "Change to Lost?" : "Confirm Delete Project"}
         </p>
         <p className="text-muted-foreground">
           {size === "sm"
@@ -33,7 +33,7 @@ function Dialog({ size }: { size: "default" | "sm" }) {
           variant={size === "sm" ? "default" : "destructive"}
           tabIndex={-1}
         >
-          {size === "sm" ? "Change to Lost" : "Delete Project"}
+          {size === "sm" ? "Change to Lost" : "Delete"}
         </Button>
       </div>
     </div>
@@ -59,7 +59,7 @@ const PARTS = [
     The box in the middle of the screen that holds the other parts.
   </AnatomyPart>,
   <AnatomyPart name="Title">
-    The question that names the change, such as Delete Prospect?
+    The title that names the change, such as Confirm Delete Prospect
   </AnatomyPart>,
   <AnatomyPart name="Consequence">
     One line under the title that says what the change will do.

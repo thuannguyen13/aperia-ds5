@@ -1,13 +1,13 @@
 # Dropdown Menu
 
-A dropdown menu keeps related actions or options out of the way until people need them, so a screen stays uncluttered and each action stays one click away.
+A dropdown menu keeps related actions or options out of the way until users need them, so a screen stays uncluttered and each action stays one click away.
 
 ## When to use
 
 Use a dropdown menu when all of these hold:
-- People choose among two or more actions or options, which would crowd the screen as buttons.
-- Each choice has a short label and does or sets something as soon as people pick it.
-- People open it on purpose from a button, choose, and carry on.
+- Users choose among two or more actions or options, which would crowd the screen as buttons.
+- Each choice has a short label and does or sets something as soon as users pick it.
+- Users open it on purpose from a button, choose, and carry on.
 
 It fits the actions of a record or a row behind More Actions, such as Edit, Reassign, and Delete. A row with more than two actions fits it, as the row-actions rule on [Tables](../patterns/tables.md) says. It also fits the account's actions, such as Settings and Log Out, and a setting or a view picked from a button, such as the columns a table shows.
 
@@ -15,19 +15,19 @@ It fits the actions of a record or a row behind More Actions, such as Edit, Reas
 
 - For one action alone, use a [Button](button.md). A menu around one item costs a click and hides the action.
 - For a value in a form, which the field shows once picked, use a [Select](select.md).
-- For a panel with fields, filters, or text that people read and edit, rather than items that run when picked, use a [Popover](popover.md).
+- For a panel with fields, filters, or text that users read and edit, rather than items that run when picked, use a [Popover](popover.md).
 
 ## Principles
 
-- A record's or a row's menu opens from a More Actions icon button at the end of its row or header.
-- A divider separates groups of related items.
+- **More Actions sits at the end.** A record's or a row's menu opens from a More Actions button at the end of its row or header, so users find it in the same place everywhere.
+- **Related items stay together.** A divider separates each group of related items, so users scan the menu by group.
 
 ## Behavior
 
 ### Layout and sizing
 
 - A menu opens under its button, lined up with the button's start edge unless the app aligns it to the center or the end.
-- A menu is as wide as its widest item, at least as wide as its button and 128 wide, and at most 320 wide. A longer item ends in "…". See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
+- A menu is as wide as its widest item, at least as wide as its button and 128 wide, and at most 320 wide, at every width. A longer item ends in "…". See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, a menu moves sideways to stay inside the screen.
 - A menu taller than the room under its button scrolls inside the screen.
 - A submenu opens beside its item.
@@ -47,7 +47,7 @@ It fits the actions of a record or a row behind More Actions, such as Edit, Reas
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Closed | The button | Open the menu |
 | Open | The menu under the button, with the page behind it unreachable | Move between items, type to jump, choose one, or close the menu |
@@ -59,7 +59,7 @@ It fits the actions of a record or a row behind More Actions, such as Edit, Reas
 
 - Which button opens the menu, a text button or the More Actions icon button.
 - Whether items show an icon before the label.
-- Whether a menu of settings stays open while people turn on several.
+- Whether a menu of settings stays open while users turn on several.
 - Whether related items sit in groups under labels.
 
 ## Options
@@ -95,7 +95,7 @@ The first rule that fits decides.
 | Rule, in order | Example | Why |
 |---|---|---|
 | Use `DropdownMenuSub` for a group of related actions that would make the menu long. | Export As, with CSV and Excel | A second menu keeps the first one short. |
-| Use `DropdownMenuCheckboxItem` for a setting people turn on or off. | A table's Show Columns | Its check shows the state. An item that flips between Show and Hide does not. |
+| Use `DropdownMenuCheckboxItem` for a setting users turn on or off. | A table's Show Columns | Its check shows the state. An item that flips between Show and Hide does not. |
 | Use `DropdownMenuRadioItem` for one choice among a short set. | Table or Board | Its check marks the one that is on. |
 | Use `DropdownMenuItem` for every other action. | Edit, Reassign, Delete | It runs at once and closes the menu. |
 
@@ -103,8 +103,8 @@ The first rule that fits decides.
 
 | Rule | Example | Why |
 |---|---|---|
-| Use `destructive` for an item that loses saved data or work for good, as the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines. | Delete Prospect, Remove Member | Red kept for real losses still stops people. |
-| Use `default` for every other item. | Log Out, Archive with Undo | Red on a safe item teaches people to ignore it. |
+| Use `destructive` for an item that loses saved data or work for good, as the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines. | Delete Prospect, Remove Member | Red kept for real losses still stops users. |
+| Use `default` for every other item. | Log Out, Archive with Undo | Red on a safe item teaches users to ignore it. |
 
 ## Choosing an alignment
 
@@ -117,7 +117,7 @@ The first rule that fits decides.
 
 ### End the menu with its destructive item, after a divider
 
-A destructive item among the others sits next to actions people press often. See the row-actions rule on [Tables](../patterns/tables.md) for a row's menu.
+A destructive item among the others sits next to actions users press often. See the row-actions rule on [Tables](../patterns/tables.md) for a row's menu.
 
 - **Do:** End a menu with its destructive item, after a divider, such as Delete after Edit and Reassign.
 - **Don't:** Put a destructive item among the others, such as Delete between Edit and Reassign.
@@ -143,7 +143,7 @@ A submenu inside a submenu is hard to hit with a pointer and hard to follow on a
 - Set no width on `DropdownMenuContent`. It fits its items, so a width class from an older version, such as `w-auto` or `w-56`, is removed.
 - A row's menu is the More Actions menu that [Tables](../patterns/tables.md) sets. A record page's menu is [`RecordActions`](app-shell.md). The account's menu is `AppAccount`.
 - An action blocked on this record stays in the menu as a `BlockedMenuItem`, which gives its reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-- To keep a menu of checkbox items open while people turn on several, call `event.preventDefault()` in each item's `onSelect`, as the Columns menu of [`DataTable`](data-table.md) does.
+- To keep a menu of checkbox items open while users turn on several, call `event.preventDefault()` in each item's `onSelect`, as the Columns menu of [`DataTable`](data-table.md) does.
 - A menu has no limit on its items. A long one groups them with `DropdownMenuLabel` and `DropdownMenuSeparator`.
 - A destructive item asks first. See [Confirmations and Delete](../patterns/confirmations-and-delete.md).
 

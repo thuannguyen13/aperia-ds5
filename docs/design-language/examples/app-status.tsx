@@ -1,16 +1,33 @@
-import brandCss from "../pages/assets/brand.example.css?raw"
-
 // Status colors are the app's own: the library ships none, so Storybook has no `bg-status-*` classes. These examples
-// stand in for an app's brand file by reading the model file (assets/brand.example.css) and writing the classes an
-// app's Tailwind would generate from it, so the examples use the same class names the pages tell an app to use.
+// stand in for an app's own CSS by writing the values here and the classes an app's Tailwind would generate from them,
+// so the examples use the same class names the pages tell an app to use. These are Sales Portal's values.
 
-const pairs = (block: string) =>
-  [...block.matchAll(/--color-(status-[\w-]+):\s*([^;]+);/g)].map(
-    ([, name, value]) => [name, value.trim()] as const
-  )
+// A pale fill with deep text, one pair per state, each with a Dark pair.
+const light = [
+  ["status-gray", "#eceef2"],
+  ["status-gray-foreground", "#454a54"],
+  ["status-blue", "#dceefb"],
+  ["status-blue-foreground", "#0b5a91"],
+  ["status-green", "#dcf3e4"],
+  ["status-green-foreground", "#14663a"],
+  ["status-amber", "#fbeed3"],
+  ["status-amber-foreground", "#7a4c07"],
+  ["status-red", "#fbe3e3"],
+  ["status-red-foreground", "#8f1f1f"],
+] as const
 
-const light = pairs(brandCss.slice(0, brandCss.indexOf(".dark")))
-const dark = pairs(brandCss.slice(brandCss.indexOf(".dark")))
+const dark = [
+  ["status-gray", "#3b3c41"],
+  ["status-gray-foreground", "#c9cdd6"],
+  ["status-blue", "#123349"],
+  ["status-blue-foreground", "#96cdf1"],
+  ["status-green", "#12331f"],
+  ["status-green-foreground", "#86dca8"],
+  ["status-amber", "#3a2c0c"],
+  ["status-amber-foreground", "#e8c470"],
+  ["status-red", "#3b1717"],
+  ["status-red-foreground", "#f3a6a6"],
+] as const
 
 const CSS = [
   `:root { ${light.map(([n, v]) => `--color-${n}: ${v};`).join(" ")} }`,

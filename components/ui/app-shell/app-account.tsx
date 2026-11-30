@@ -42,7 +42,7 @@ export type AppAccountProps = {
   detail?: React.ReactNode
   /** `DropdownMenuItem`s between the user and the theme, such as Notification Settings. */
   items?: React.ReactNode
-  /** Called when people choose Log Out. */
+  /** Called when users choose Log Out. */
   onSignOut?: () => void
   /** Disables Log Out while signing out. */
   signingOut?: boolean

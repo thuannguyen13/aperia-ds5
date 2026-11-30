@@ -69,16 +69,14 @@ export const Confirmation: Story = {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Project?</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Project</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes the project and its files.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive">
-              Delete Project
-            </AlertDialogAction>
+            <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -94,7 +92,7 @@ export const ConfirmationWorking: Story = {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Project?</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Project</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes the project and its files.
             </AlertDialogDescription>
@@ -103,7 +101,7 @@ export const ConfirmationWorking: Story = {
             <AlertDialogCancel disabled>Cancel</AlertDialogCancel>
             <AlertDialogAction variant="destructive" disabled>
               <Spinner data-icon="inline-start" />
-              Delete Project
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -120,7 +118,7 @@ export const ConfirmationError: Story = {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Project?</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Project</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes the project and its files.
             </AlertDialogDescription>
@@ -128,9 +126,7 @@ export const ConfirmationError: Story = {
           <FieldError>Project failed to delete. Try again.</FieldError>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive">
-              Delete Project
-            </AlertDialogAction>
+            <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -167,14 +163,14 @@ export const BlueDelete: Story = {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Project?</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Project</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes the project and its files.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Delete Project</AlertDialogAction>
+            <AlertDialogAction>Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -265,7 +261,7 @@ export const RecordSheet: Story = {
 }
 
 // The component's Send Back dialog (dialog.stories.tsx, Unsaved Input and Working) in the two states its stories do not
-// hold still: asking Discard Changes? after a close with something typed, and refused after its action.
+// hold still: asking Unsaved Changes after a close with something typed, and refused after its action.
 const STAGES = ["Application", "Underwriting", "Risk Review"]
 
 function SendBack({ refused = false }: { refused?: boolean }) {
@@ -318,7 +314,7 @@ function SendBack({ refused = false }: { refused?: boolean }) {
   )
 }
 
-/** A close with something typed: Discard Changes? over the dialog, as the dialog's `dirty` opens it. */
+/** A close with something typed: Unsaved Changes over the dialog, as the dialog's `dirty` opens it. */
 export const SendBackAsking: Story = {
   render: () => (
     <>
@@ -327,9 +323,9 @@ export const SendBackAsking: Story = {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard Changes?</AlertDialogTitle>
+            <AlertDialogTitle>Unsaved Changes</AlertDialogTitle>
             <AlertDialogDescription>
-              What you entered in this form is lost.
+              You have unsaved changes. Do you want to discard your changes?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

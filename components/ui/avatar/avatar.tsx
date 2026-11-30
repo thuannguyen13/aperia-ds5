@@ -5,7 +5,7 @@ import { Avatar as AvatarPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// A record's picture. People are circles; companies, products and teams are `shape="square"`. The root owns the shape
+// A record's picture. A person is a circle; companies, products and teams are `shape="square"`. The root owns the shape
 // and every slot (the inner line, the image, the fallback) inherits its radius, so a square is square all the way
 // through. The square's radius steps down with the size, so a small square never reads as a circle.
 //

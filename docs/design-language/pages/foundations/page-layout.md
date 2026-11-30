@@ -1,17 +1,15 @@
 # Page Layout
 
-Page layout places a page's sections in the page column, the area under the pane header that scrolls.
+Every page follows one layout, so users find its location, its content, and its sections in the same places across the interface.
 
 ## Principles
 
-- The pane header shows where people are. Its breadcrumb starts with the page's section and ends with the page's title. See [App Shell](app-shell.md) for the zones around the pane.
-- The breadcrumb follows where a page sits, not how people reached it. A record that belongs to another record shows
-  the parent record's page in its breadcrumb.
-- A page's sections stack in the page column in the order of the page's work, with the same space between each pair.
-- The page column is centered, and on a wide screen it stops growing, so lines and rows stay a readable length.
-- Columns sit on a 12-column grid, and a split is named by the columns each part spans, such as 9/3.
-- In a page column narrower than `@min-page-lg`, a split's parts stack into one column, in their order. A split follows
-  the page column's width, not the window's, so it stacks correctly when the sidebar is open or a pane sits beside it.
+- **Every page shows where it sits.** Its section and its title appear at the top, so users never lose their place.
+- **A page shows where it lives, not how users reached it.** The same page always shows the same location.
+- **Sections follow the order of the work.** What users need first comes first.
+- **Lines stay a readable length.** On a wide screen, the content stops widening and stays centered.
+- **Content side by side lines up on one column grid.** Every page splits its width the same way, so layouts look planned, not placed by eye.
+- **Side-by-side content stacks when space runs out.** It falls into one column in the same order, so nothing is squeezed or lost.
 
 ## The app decides
 
@@ -32,11 +30,13 @@ Page layout places a page's sections in the page column, the area under the pane
 
 ### Splits
 
+Splits sit on a 12-column grid, and each is named by the columns its parts span.
+
 | Split | In a column under `@min-page-lg` | For |
 |---|---|---|
 | Full | One column | A section that needs the column's whole width, such as a list or a table |
-| 9/3 | Main column, then side column | A page's own work, with its context beside it, such as a record and its related people |
-| 6/6 | Left part, then right part | Two sections of one kind that people compare, such as two charts |
+| 9/3 | Main column, then side column | A page's own work, with its context beside it, such as a record and its related records and contacts |
+| 6/6 | Left part, then right part | Two sections of one kind that users compare, such as two charts |
 | 3/6/3 | Start column, main column, then end column | A main column between two narrow columns, such as navigation or filters at the start and context at the end |
 
 ## Choosing a width
@@ -52,24 +52,33 @@ The rules run in order, and the first one that fits decides.
 
 | Rule, in order | Why |
 |---|---|
-| Use 9/3 when a page's own work has context to keep in view, such as a record's related records and people. | The page's own work keeps most of the width, and its context stays in view beside it. |
+| Use 9/3 when a page's own work has context to keep in view, such as a record's related records and contacts. | The page's own work keeps most of the width, and its context stays in view beside it. |
 | Use 3/6/3 only when a page has a narrow column for each side, such as navigation or filters at the start and context at the end. | With one side alone, 9/3 leaves the main column more room. |
-| Use 6/6 for two sections of one kind that people compare, such as two charts. | Two parts of one width and one height read as a pair. |
+| Use 6/6 for two sections of one kind that users compare, such as two charts. | Two parts of one width and one height read as a pair. |
 | Use Full for every other section. | A split narrows each part, which helps only when the parts belong side by side. |
 
 ## Rules
 
 ### Start every page with its page header
 
-A page that opens with anything else leaves people unsure which page they are on. See the rule on naming the page
+A page that opens with anything else leaves users unsure which page they are on. See the rule on naming the page
 once, on [Page Header](../patterns/page-header.md), for the one case where a page may skip it.
 
 - **Do:** Put the page header above every other section, even on a page that fills the pane, such as a board.
 - **Don't:** Leave a page without a title.
 
+### Space a page's sections evenly
+
+Place each section straight in the page column, with no margin of its own and no box around two sections. The page
+column then puts the same space between every pair, the step on [Spacing and Sizes](spacing-and-sizes.md). Two sections
+in one box touch, and a section with no space under it reads as part of the next one.
+
+- **Do:** Give each part of a page its own section, such as the page header, a row of tiles, and a card.
+- **Don't:** Wrap a page's title and its search box in one box, so they touch.
+
 ### Put the page's own work in the main column
 
-Put the work's context in the side column, such as related records and people. People then read the work first and
+Put the work's context in the side column, such as related records and contacts. Users then read the work first and
 find the context beside it.
 
 - **Do:** Keep every part of the page's own work in the main column, such as a record's details and its tasks.
@@ -86,7 +95,7 @@ section that scrolls up and down on its own catches the mouse wheel, and the pag
 ### Keep a page's own content out of the pane header
 
 Put everything that belongs to one page in its sections, such as its title in the page header and its filters in the
-list toolbar. The pane header then shows only where people are, the same way on every page.
+list toolbar. The pane header then shows only where users are, the same way on every page.
 
 - **Do:** Show "Prospects / Northwind Payments" in the pane header.
 - **Don't:** Put a record's status chip or an Add button in the pane header.
@@ -113,10 +122,13 @@ set height.
 - [`AppHeader`](../components/app-shell.md) is the pane header, and `AppContent` inside it is the page column. Each
   section of a page is a direct child of `AppContent`, with no margin of its own.
 - `PageHeader` is the first section, and its title fills the last crumb of the breadcrumb.
+- The breadcrumb starts with the page's section and ends with the page's title. A section's own page shows its title alone, and a page outside every section shows the product name. See [App Shell](app-shell.md) for the zones around the pane.
+- A record that belongs to another record shows the parent record's page in its breadcrumb, wherever users came from.
+- A record page puts its tiles before its cards, and a list page puts its toolbar before its table or board.
 - `AppContent` centers the page column and caps its width. `FullWidth` anywhere in a page gives the page the whole pane.
 - Build a split from Tailwind's grid classes on `grid-cols-12`, with its parts side by side from `@min-page-lg:`, the
   page column's container step on `AppContent`. A split follows the page column's width, not the window's, so it
-  still stacks correctly when the sidebar is open or a pane sits beside it. Never use the window's `lg:` for a split.
+  still stacks correctly when the sidebar is open or a pane sits beside it, as the column-width rule on [Screen Sizes](screen-sizes.md) asks.
 - A split is a direct child of `AppContent`, so the query measures the page column and no container inside it.
 - A split of columns is `items-start`, so each column ends where its sections end. A 6/6 keeps the grid's own stretch.
 

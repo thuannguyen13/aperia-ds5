@@ -1,11 +1,11 @@
 # Button Group
 
-A button group lets people reach a few closely related actions as one control, such as an action and the menu of its other forms.
+A button group lets users reach a few closely related actions as one control, such as an action and the menu of its other forms.
 
 ## When to use
 
 Use a button group when all of these hold:
-- The buttons are parts of one job, so people read them as one control.
+- The buttons are parts of one job, so users read them as one control.
 - Each button still does its own thing when pressed.
 - The buttons are the same kind of action, so one fill and one edge fit them all.
 
@@ -14,18 +14,18 @@ menu that changes it.
 
 ## When not to use
 
-- For several actions that people choose among, such as Duplicate and Archive, use a [Dropdown Menu](dropdown-menu.md)
+- For several actions that users choose among, such as Duplicate and Archive, use a [Dropdown Menu](dropdown-menu.md)
   behind More Actions. A group shows every button at once, and a menu holds them out of sight.
-- For actions that do not belong together, use separate [Buttons](button.md) with a gap. Joined edges tell people the
+- For actions that do not belong together, use separate [Buttons](button.md) with a gap. Joined edges tell users the
   buttons are one control.
-- For options that stay on after people press them, or a choice among options, use a [Toggle Group](toggle-group.md).
+- For options that stay on after users press them, or a choice among options, use a [Toggle Group](toggle-group.md).
   A button in a group does something and returns to rest.
 - For a field with an icon, a prefix, a unit, or a button inside its edge, use an [Input Group](input-group.md). A
   button group joins separate buttons.
 
 ## Principles
 
-- In an action with a menu, the action comes first and the button that opens the menu comes last, with a chevron.
+- **The action comes before its menu.** In an action with a menu, the action is first and the chevron that opens the menu is last, so pressing the label always does the main thing.
 
 ## Behavior
 
@@ -46,10 +46,10 @@ menu that changes it.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Rest | The buttons joined | Press any button |
-| A button focused | A ring around that button, when people reach it with the keyboard | Press it with Enter or Space |
+| A button focused | A ring around that button, when users reach it with the keyboard | Press it with Enter or Space |
 | A button disabled | That button dimmed, the others unchanged | Press the other buttons |
 
 ## The app decides

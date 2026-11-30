@@ -18,7 +18,10 @@ function RadioGroup({
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
       // Aperia: orientation="horizontal" lays the options in a row that wraps on a narrow screen.
-      className={cn("grid w-full gap-2 data-[orientation=horizontal]:flex data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-4", className)}
+      className={cn(
+        "grid w-full gap-2 data-[orientation=horizontal]:flex data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-4",
+        className
+      )}
       {...props}
       aria-describedby={describedBy}
     >
@@ -32,9 +35,9 @@ function RadioGroupItem({
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
-  /** The value the group takes when people pick this option. */
+  /** The value the group takes when users pick this option. */
   value: string
-  /** Stops people from picking this option. */
+  /** Stops users from picking this option. */
   disabled?: boolean
 }) {
   // Aperia: in a Field of its own, its help text describes the option, and a disabled option dims its label.
@@ -43,7 +46,7 @@ function RadioGroupItem({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full bg-control shadow-sm ring-[0.5px] ring-input outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:inset-ring-1 focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:inset-ring-1 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:inset-ring-0 dark:aria-invalid:ring-destructive/40 data-checked:ring-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
+        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full bg-control shadow-sm ring-[0.5px] ring-input outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:ring-3 focus-visible:inset-ring-1 focus-visible:ring-ring/50 focus-visible:inset-ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 aria-invalid:inset-ring-1 aria-invalid:ring-destructive/20 aria-invalid:inset-ring-destructive aria-invalid:aria-checked:inset-ring-0 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-checked:text-primary-foreground data-checked:ring-primary dark:data-checked:bg-primary",
         className
       )}
       {...props}

@@ -30,15 +30,25 @@ const PARTS = [
     What the message is about, in a few words.
   </AnatomyPart>,
   <AnatomyPart name="Description" optional>
-    What the message means for people and what to do.
+    What the message means for users and what to do.
   </AnatomyPart>,
   <AnatomyPart name="Action" optional>
-    One button at the top right, such as Retry.
+    One button at the top right, such as Try Again.
   </AnatomyPart>,
 ]
 
-// The warning's amber is the app's own status pair, stood in for by brand.example.css.
-const WARNING = "bg-status-amber text-status-amber-foreground"
+// The warning's amber is the app's own status pair, stood in for by app-status.tsx: the fill on the alert, the color on
+// the icon alone, so the title and the description stay neutral (the color rule on Color).
+const WARNING_FILL = "bg-status-amber"
+const WARNING_ICON = "text-status-amber-foreground"
+
+const tryAgain = (
+  <AlertAction>
+    <Button variant="outline" size="sm">
+      Try Again
+    </Button>
+  </AlertAction>
+)
 
 function Closed({ closable = false }: { closable?: boolean }) {
   return (
@@ -61,8 +71,8 @@ function Closed({ closable = false }: { closable?: boolean }) {
 
 function Stale() {
   return (
-    <Alert role="status" className={WARNING}>
-      <TriangleAlertIcon />
+    <Alert role="status" className={WARNING_FILL}>
+      <TriangleAlertIcon className={WARNING_ICON} />
       <AlertTitle>Figures Out of Date</AlertTitle>
       <AlertDescription>
         Volume figures are from 11/22/2026. Today&apos;s figures arrive after
@@ -80,11 +90,19 @@ function Outage() {
       <AlertDescription>
         The file service is not responding. Try again in a few minutes.
       </AlertDescription>
-      <AlertAction>
-        <Button variant="outline" size="xs">
-          Try Again
-        </Button>
-      </AlertAction>
+    </Alert>
+  )
+}
+
+function ImportFailed() {
+  return (
+    <Alert variant="destructive">
+      <CircleAlertIcon />
+      <AlertTitle>Import Failed</AlertTitle>
+      <AlertDescription>
+        The import could not finish. Try again.
+      </AlertDescription>
+      {tryAgain}
     </Alert>
   )
 }
@@ -127,14 +145,6 @@ function Page({ children }: { children: ReactNode }) {
   )
 }
 
-const retry = (
-  <AlertAction>
-    <Button variant="outline" size="sm">
-      Retry
-    </Button>
-  </AlertAction>
-)
-
 export const alertExamples = {
   Variants: (
     <LiveOptions
@@ -173,7 +183,7 @@ export const alertExamples = {
         <TriangleAlertIcon />
         <AlertTitle>Figures Out of Date</AlertTitle>
         <AlertDescription>Volume figures are from 11/22/2026.</AlertDescription>
-        {retry}
+        {tryAgain}
       </Alert>
     </Anatomy>
   ),
@@ -187,13 +197,13 @@ export const alertExamples = {
         </Alert>
       }
       bad={
-        <Alert className="w-80 border-red-300 bg-red-50">
+        <Alert className="w-80 border-red-300 bg-red-50 text-red-700">
           <CircleAlertIcon />
           <AlertTitle>Import Failed</AlertTitle>
           <AlertDescription>12 rows have no email.</AlertDescription>
         </Alert>
       }
-      badNote="A red fill on a default alert, with the text left neutral."
+      badNote="Raw red classes on a default alert, which do not follow the error color or Dark mode."
     />
   ),
   "Put the action in the alert's action slot": (
@@ -203,7 +213,7 @@ export const alertExamples = {
           <CircleAlertIcon />
           <AlertTitle>Import Failed</AlertTitle>
           <AlertDescription>12 rows have no email.</AlertDescription>
-          {retry}
+          {tryAgain}
         </Alert>
       }
       bad={
@@ -213,7 +223,7 @@ export const alertExamples = {
           <AlertDescription>
             12 rows have no email.
             <Button variant="outline" size="sm" className="mt-2 block">
-              Retry
+              Try Again
             </Button>
           </AlertDescription>
         </Alert>
@@ -222,15 +232,27 @@ export const alertExamples = {
     />
   ),
   Principles: (
-    <Example
-      caption="The three kinds: information, a warning in a color pair the app sets (amber here), and an error."
-      className="flex-col items-stretch"
-    >
-      <AppStatusColors />
-      <Closed />
-      <Stale />
-      <Outage />
-    </Example>
+    <>
+      <Example
+        caption="Information: a neutral alert with the information icon."
+        className="flex-col items-stretch"
+      >
+        <Closed />
+      </Example>
+      <Example
+        caption="A warning: the app's pale warning fill (amber here) and a colored icon, with neutral text."
+        className="flex-col items-stretch"
+      >
+        <AppStatusColors />
+        <Stale />
+      </Example>
+      <Example
+        caption="An error: the destructive variant colors only its icon, and Try Again keeps its button's colors."
+        className="flex-col items-stretch"
+      >
+        <ImportFailed />
+      </Example>
+    </>
   ),
   "Show one alert about the page, under the page header": (
     <DoDont

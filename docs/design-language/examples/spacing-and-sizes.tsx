@@ -1,144 +1,119 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
-import { PlusIcon, XIcon } from "lucide-react"
-import { Button, Input } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { DoDont, LiveOptions } from "../blocks"
+import { px, Reading, type Read } from "./measured"
 
-// Live cells for the Options tables of Spacing and Sizes, keyed by each table's ### heading. Every sample prints what the
-// browser reads from it, so the page never writes a gap, a height, or a width.
+// Live cells for the Options tables of Spacing and Sizes, keyed by each row's token. Each table draws its Value
+// column from what the browser reads off a probe of the same class or component, so the page never writes a gap or a
+// padding.
 
-const px = (value: string) => `${Math.round(parseFloat(value) * 100) / 100}px`
+const gap: Read = (s) => px(s.columnGap)
+const inset: Read = (s) => px(s.paddingLeft)
+const width: Read = (s) => px(s.width)
 
-/** A sample beside the value the browser reads from the element marked `data-measure` inside it. */
-function Measured({
-  read,
-  children,
-}: {
-  read: (style: CSSStyleDeclaration) => string
-  children: ReactNode
-}) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const [value, setValue] = useState("")
-  useLayoutEffect(() => {
-    const el = ref.current?.querySelector<HTMLElement>("[data-measure]")
-    if (el) setValue(read(getComputedStyle(el)))
-  }, [read])
+/** The grid's base step, read from a box one step wide, and a strip of 4px squares that shows the grid. */
+const grid = (
+  <LiveOptions
+    values={{
+      "--spacing": (
+        <Reading read={width}>
+          <span data-measure className="block w-1" />
+        </Reading>
+      ),
+    }}
+    items={{
+      "--spacing": (
+        <span
+          aria-hidden
+          className="block h-6 w-24 rounded-sm ring-[0.5px] ring-border"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, color-mix(in oklab, var(--primary) 25%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--primary) 25%, transparent) 1px, transparent 1px)",
+            backgroundSize: "calc(var(--spacing)) calc(var(--spacing))",
+          }}
+        />
+      ),
+    }}
+  />
+)
+
+/** Two blocks with one step between them. */
+function Blocks({ className, measure }: { className: string; measure?: true }) {
   return (
-    <span ref={ref} className="flex items-center gap-3">
-      {children}
-      <code className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-        {value}
-      </code>
+    <span data-measure={measure} className={cn("flex", className)}>
+      <span className="size-5 rounded-sm bg-primary/30" />
+      <span className="size-5 rounded-sm bg-primary/30" />
     </span>
   )
 }
 
-const gap = (s: CSSStyleDeclaration) => px(s.columnGap)
-const height = (s: CSSStyleDeclaration) => px(s.height)
-const width = (s: CSSStyleDeclaration) => px(s.width)
-
-/** Two blocks with one step between them. */
-function Step({ className }: { className: string }) {
-  return (
-    <Measured read={gap}>
-      <span data-measure className={cn("flex", className)}>
-        <span className="size-5 rounded-sm bg-primary/30" />
-        <span className="size-5 rounded-sm bg-primary/30" />
-      </span>
-    </Measured>
-  )
-}
+const STEPS: [string, string][] = [
+  ["gap-0.5", "gap-0.5"],
+  ["gap-1", "gap-1"],
+  ["gap-1.5", "gap-1.5"],
+  ["gap-2", "gap-2"],
+  ["gap-2.5", "gap-2.5"],
+  ["gap-3", "gap-3"],
+  ["gap-4", "gap-4"],
+  ["gap-5", "gap-5"],
+  ["gap-6", "gap-6"],
+]
 
 const spacingSteps = (
   <LiveOptions
-    items={{
-      "gap-0.5": <Step className="gap-0.5" />,
-      "gap-1": <Step className="gap-1" />,
-      "gap-1.5": <Step className="gap-1.5" />,
-      "gap-2": <Step className="gap-2" />,
-      "gap-2.5": <Step className="gap-2.5" />,
-      "gap-3": <Step className="gap-3" />,
-      "gap-4": <Step className="gap-4" />,
-      "gap-5": <Step className="gap-5" />,
-      "gap-6 and up": <Step className="gap-6" />,
+    values={{
+      ...Object.fromEntries(
+        STEPS.map(([name, c]) => [
+          name,
+          <Reading read={gap}>
+            <Blocks measure className={c} />
+          </Reading>,
+        ])
+      ),
     }}
-  />
-)
-
-const controlHeights = (
-  <LiveOptions
     items={{
-      "h-6": (
-        <Measured read={height}>
-          <Button data-measure size="xs" variant="outline" tabIndex={-1}>
-            Show More
-          </Button>
-        </Measured>
-      ),
-      "h-7": (
-        <Measured read={height}>
-          <Button data-measure size="sm" variant="outline" tabIndex={-1}>
-            <PlusIcon />
-            Add Filter
-          </Button>
-        </Measured>
-      ),
-      "h-8": (
-        <Measured read={height}>
-          <span className="flex gap-2">
-            <Input
-              data-measure
-              aria-label="Search"
-              placeholder="Search"
-              className="w-28"
-              tabIndex={-1}
-            />
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Clear"
-              tabIndex={-1}
-            >
-              <XIcon />
-            </Button>
-          </span>
-        </Measured>
-      ),
-      "h-9": (
-        <Measured read={height}>
-          <Button data-measure size="lg" tabIndex={-1}>
-            Sign In
-          </Button>
-        </Measured>
+      ...Object.fromEntries(
+        STEPS.map(([name, c]) => [name, <Blocks className={c} />])
       ),
     }}
   />
 )
 
-/** A popover width, read from an empty box of that width laid out out of sight. */
-function Width({ className }: { className: string }) {
+/** A box with one inset, holding a block that shows how far in its content sits. */
+function Inset({ className }: { className: string }) {
   return (
-    <Measured read={width}>
-      <span className="relative block h-0 w-0 overflow-hidden">
-        <span data-measure className={cn("absolute block h-px", className)} />
-      </span>
-    </Measured>
+    <span className={cn("block surface", className)}>
+      <span className="block h-4 w-10 rounded-sm bg-primary/30" />
+    </span>
   )
 }
 
-const popoverWidths = (
+const INSETS: [string, string][] = [
+  ["p-5", "p-5"],
+  ["p-4", "p-4"],
+  ["p-3", "p-3"],
+  ["p-1", "p-1"],
+]
+
+const insets = (
   <LiveOptions
-    items={{
-      "w-popover-sm": <Width className="w-popover-sm" />,
-      "w-popover-lg": <Width className="w-popover-lg" />,
-    }}
+    values={Object.fromEntries(
+      INSETS.map(([name, c]) => [
+        name,
+        <Reading read={inset}>
+          <span data-measure className={cn("block", c)} />
+        </Reading>,
+      ])
+    )}
+    items={Object.fromEntries(
+      INSETS.map(([name, c]) => [name, <Inset className={c} />])
+    )}
   />
 )
 
 export const spacingAndSizesOptions = {
+  Grid: grid,
   "Spacing steps": spacingSteps,
-  "Control heights": controlHeights,
-  "Popover widths": popoverWidths,
+  Padding: insets,
 }
 
 /** A page's sections at one step apart (good), or with the last pushed away by a margin of its own (bad). */
@@ -156,7 +131,7 @@ function Sections({ good }: { good: boolean }) {
 }
 
 export const spacingRuleExamples = {
-  "Stay on the scale": (
+  "Stay on the grid": (
     <DoDont good={<Sections good />} bad={<Sections good={false} />} />
   ),
 }

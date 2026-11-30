@@ -14,7 +14,7 @@ const PARTS = [
     choose.
   </AnatomyPart>,
   <AnatomyPart name="Title">
-    The question that names the change, such as "Delete Prospect?".
+    The title that names the change, such as "Confirm Delete Prospect".
   </AnatomyPart>,
   <AnatomyPart name="Consequence">
     One line under the title that says what will happen, such as "This
@@ -25,7 +25,7 @@ const PARTS = [
   </AnatomyPart>,
   <AnatomyPart name="Action">
     The button that makes the change. Its label names the change, such as
-    "Delete Prospect".
+    "Delete".
   </AnatomyPart>,
 ]
 

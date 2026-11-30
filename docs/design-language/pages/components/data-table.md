@@ -1,25 +1,25 @@
 # Data Table
 
-A data table helps people find and work through a long list of records, with search, filters, Sort, and pages already in their usual places.
+A data table helps users find and work through a long list of records, with search, filters, Sort, and pages already in their usual places.
 
 ## When to use
 
 Use a data table when all of these hold:
-- The list is what the page is for, because people come to find a record in it.
+- The list is what the page is for, because users come to find a record in it.
 - Every record has the same kinds of values, so each column holds one kind, such as a stage or a volume.
-- The list can grow past one screen, so people need to search, filter, sort, or page through it.
+- The list can grow past one screen, so users need to search, filter, sort, or page through it.
 
-It fits an app's main lists, such as Prospects, Asset Requests, or an audit log. A short list fits only when people also search it. Otherwise it is a Table.
+It fits an app's main lists, such as Prospects, Asset Requests, or an audit log. A short list fits only when users also search it. Otherwise it is a Table.
 
 ## When not to use
 
-- For records that belong to another record and show whole, such as an opportunity's line items or a settings list, use a [Table](table.md). A table has no search, filters, Sort, or pages, because people read every row.
-- For records that people move between stages, shown as columns of cards, use the [List Toolbar](list-toolbar.md) over a board. A data table draws a table only, and its toolbar holds a Board / Table switch for an app that offers both.
+- For records that belong to another record and show whole, such as an opportunity's line items or a settings list, use a [Table](table.md). A table has no search, filters, Sort, or pages, because users read every row.
+- For records that users move between stages, shown as columns of cards, use the [List Toolbar](list-toolbar.md) over a board. A data table draws a table only, and its toolbar holds a Board / Table switch for an app that offers both.
 - For a short list inside a card that only sorts, use the Sort button alone. See [Sort](../patterns/sort.md).
 
 ## Principles
 
-- In a list whose rows people select, ticking a row puts the count and the actions on the selected rows in place of the list's own actions. The search, filters, and Sort stay.
+- **Selecting rows changes the actions, not the tools.** Ticking a row puts the count and the selection's actions in place of the list's own actions, while search, filters, and Sort stay, so users keep their place.
 
 ## Behavior
 
@@ -27,26 +27,26 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 
 - The toolbar and the footer sit on the page, and the table sits in a white box between them. The toolbar shows only the parts the app turns on.
 - A wide table scrolls sideways inside its white box, on a phone too, and the page stays still.
-- Plain text in a cell ends in "…" past 320 wide, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
+- Plain text in a cell ends in "…" past 320 wide at every width, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, the toolbar folds to the search with Filter and Sort as icon buttons. The list's actions come first. See [List Toolbar](list-toolbar.md).
 - A list with no rows at all shows only its empty state in the white box, with no toolbar, headings, or footer.
 
 ### Interaction
 
-- Search narrows the rows as people type and ignores capitals. It looks in every column, or in the one column the app names.
+- Search narrows the rows as users type and ignores capitals. It looks in every column, or in the one column the app names.
 - Search finds a row by the text its cells show and by the values they store. A Volume shown as "$482,150" is found by "$482", "482,150", or "482150".
 - Search ignores accents, punctuation, and the spaces around the text, as list search does. The spaces between words count.
 - The list returns to page 1 after a new search, filter, or sort.
 - Sort sets the list's one order. When headings sort too, pressing a heading sorts by that column, first in the column's own direction and then in the other. A heading never returns the list to its default order, and Sort does.
 - A heading and Sort show the same sort at once, and a pressed heading keeps focus. A screen reader hears each sorting heading as ascending, descending, or not sorted.
-- Columns, when the list has it, opens a list of checkboxes with a column in each. The list stays open while people tick several, and Escape closes it and returns focus to Columns. A column the app locks is not listed.
+- Columns, when the list has it, opens a list of checkboxes with a column in each. The list stays open while users tick several, and Escape closes it and returns focus to Columns. A column the app locks is not listed.
 - A row that opens its record takes a click anywhere on it, or Enter or Space while it has focus. A click on a control in the row, such as its checkbox or its More actions menu, belongs to that control.
 - A row that opens is one Tab stop, and the controls inside it are Tab stops of their own after it. A screen reader reads it by the label the app gives it, or by its cells when the app gives none.
 - Clear Filters empties the search and every filter at once, and the message goes with them. Focus then moves to the search.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Rows | The toolbar, the rows in a white box, and the count and pages under them | Search, filter, sort, move between pages, and open a row |
 | Narrowed | Only the rows that the search and filters leave, with the count of those | Change or clear the search and filters |
@@ -72,18 +72,18 @@ Each part is optional, and a list with none of them shows only its table and foo
 
 | Part | Shows | For |
 |---|---|---|
-| `search` | A search field that names what it searches | A list whose rows people look up by a name or an ID |
-| `filters` | One Filter button, or fixed controls with `form: "simple"` | A list whose columns people narrow |
-| `sort` | One Sort button | A list whose order people change |
+| `search` | A search field that names what it searches | A list whose rows users look up by a name or an ID |
+| `filters` | One Filter button, or fixed controls with `form: "simple"` | A list whose columns users narrow |
+| `sort` | One Sort button | A list whose order users change |
 | `actions` | The list's buttons at the right end, the primary last | Add Merchant, Import, Export |
-| `columnsMenu` | A Columns menu before Sort | A list with more columns than fit, where people choose which to see |
+| `columnsMenu` | A Columns menu before Sort | A list with more columns than fit, where users choose which to see |
 
 ### Column headings
 
 | Heading sort | Headings | For |
 |---|---|---|
-| `false` | Plain text | A list that people sort from Sort, such as Merchants by Volume |
-| `true` | The headings that `sort` names sort the table too, sharing Sort's one sort | A list whose people also sort by pressing a heading |
+| `false` | Plain text | A list that users sort from Sort, such as Merchants by Volume |
+| `true` | The headings that `sort` names sort the table too, sharing Sort's one sort | A list whose users also sort by pressing a heading |
 
 ## Choosing a heading
 
@@ -97,7 +97,7 @@ The rules run in order.
 
 | Rule | Why |
 |---|---|
-| Set `columnsMenu` on a table that has more columns than fit, where people choose which to see. | People hide the columns they do not need, so the rest fit. |
+| Set `columnsMenu` on a table that has more columns than fit, where users choose which to see. | Users hide the columns they do not need, so the rest fit. |
 | Leave `columnsMenu` off on every other table. | The menu only shows and hides columns. It saves no view and keeps no column order. |
 
 ## Rules
@@ -111,14 +111,14 @@ When a list page holds a data table, put it under the page header in the page co
 
 ### Select the rows on the page shown
 
-Nothing then happens to a record that people have not seen.
+Nothing then happens to a record that users have not seen.
 
 - **Do:** Let Select all tick the rows in view, such as 4 of 57.
 - **Don't:** Let one tick select all 57 records, most of them on pages no one has opened.
 
 ### Clear the selection when the search or filters change
 
-A new search or filter can hide selected rows. Clearing the selection means every selected row is one people can see.
+A new search or filter can hide selected rows. Clearing the selection means every selected row is one users can see.
 
 - **Do:** Clear the selection when a search narrows the list.
 - **Don't:** Keep rows selected after a search or a filter hides them. Delete Selected would then remove records that
@@ -140,7 +140,7 @@ A new search or filter can hide selected rows. Clearing the selection means ever
 - Build from the parts for a different layout, actions on the selected rows, or state that the app keeps, such as server paging.
 - `useDataTable` holds the state, and `DataTableToolbar`, `DataTableContent`, and `DataTablePagination` take its table. Leave out the toolbar and footer when `isDataTableEmpty(table)` is true.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:16b8fc0d1fce -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:6c55f61a31bf -->
 
 Guidance: [Tables](../patterns/tables.md)
 
@@ -600,7 +600,7 @@ export function DataTableEmptyWithActions() {
 
 ### No Results
 
-A search or filters that match nothing keep the toolbar, so people can change them, and show No Results with Clear Filters.
+A search or filters that match nothing keep the toolbar, so users can change them, and show No Results with Clear Filters.
 
 ```tsx
 import { DataTable } from "aperia-ds5/data-table"

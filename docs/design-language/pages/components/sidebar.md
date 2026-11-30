@@ -1,11 +1,11 @@
 # Sidebar
 
-A sidebar keeps an app's pages, Search, Notifications, and the account in reach while people work, so they can move between pages without leaving what they are doing.
+A sidebar keeps an app's pages, Search, Notifications, and the account in reach while users work, so they can move between pages without leaving what they are doing.
 
 ## When to use
 
 Use a sidebar when all of these hold:
-- The app has several pages that people move between all day, so its navigation stays in view beside the work.
+- The app has several pages that users move between all day, so its navigation stays in view beside the work.
 - The pages read as a column of short names, in one group or several.
 - Search, Notifications, and the account belong with the navigation, rather than across the top.
 
@@ -19,11 +19,8 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 
 ## Principles
 
-- The app's logo and name sit at the top of the sidebar, and selecting them opens the home page.
-- Search, when the sidebar has it, is the first entry. Notifications comes next, or after a personal work list such as To Do.
-- In the open sidebar, an entry shows an icon and a name.
-- The account sits at the foot of the sidebar and shows the user's name over their email or role. Its menu ends with the theme and Log Out.
-- On a phone and a narrow tablet, the button that opens the sidebar sits at the start of the pane header.
+- **The logo leads home.** The app's logo and name sit at the top, and selecting them opens the home page, so users always have a way back.
+- **Tools come before pages.** Search leads the entries, then Notifications, so users find them in the same place in every app.
 
 ## Behavior
 
@@ -48,7 +45,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Open | Each entry with its icon and name, the current page filled | Open a page, or collapse the sidebar |
 | Rail | Icons alone, with each name in a tooltip | Open a page, hover or focus an entry to read its name, or expand the sidebar |
@@ -65,7 +62,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - Whether Notifications follows Search or a personal work list, such as To Do.
 - The app's own items in the account menu, such as Notification Settings.
 - Whether an entry opens a list of pages.
-- Whether the sidebar starts open or as people last left it.
+- Whether the sidebar starts open or as users last left it.
 - Whether choosing an entry closes the panel on a phone.
 
 ## Options
@@ -86,8 +83,8 @@ The `collapsible` of `Sidebar`.
 
 | Collapse | What collapsing does | For |
 |---|---|---|
-| `offcanvas` | The sidebar slides off the screen | A sidebar people open only when they need it |
-| `icon` | The sidebar shrinks to a rail of icons | A sidebar people use all day, so its entries stay one click away |
+| `offcanvas` | The sidebar slides off the screen | A sidebar users open only when they need it |
+| `icon` | The sidebar shrinks to a rail of icons | A sidebar users use all day, so its entries stay one click away |
 | `none` | The sidebar never collapses | A sidebar that stays open at every width |
 
 ### Entry variants
@@ -137,7 +134,7 @@ The `size` of `SidebarMenuButton`.
 
 ### Name every entry on the rail
 
-On the rail an entry shows only its icon, so its tooltip is the only name people see.
+On the rail an entry shows only its icon, so its tooltip is the only name users see.
 
 - **Do:** Give each entry a name that shows on the rail, such as Prospects.
 - **Don't:** Leave an entry that shows an icon with no name on the rail.
@@ -151,6 +148,8 @@ A height, padding, border, or divider added to the header or the footer moves th
 
 ## Composition
 
+- When the app has an account, it sits at the foot of the sidebar and shows the user's name over their email or role. Its menu ends with the theme and Log Out.
+- Notifications can follow a personal work list, such as To Do.
 - Each app writes its own sidebar in `components/layout/app-sidebar.tsx`, from the library's parts. A sidebar built from a plain panel has no rail and no phone panel, and no other Aperia app has its parts in the same places.
 - It is a `Sidebar` inside `SidebarProvider`, beside [`AppMain`](app-shell.md). Its `inset` variant gives the parts the Aperia look, and `collapsible="icon"` collapses it to the rail.
 - A `nav` with `aria-label="Main"` wraps the sidebar's content, because `Sidebar` is a plain panel and a screen reader jumps to a landmark.

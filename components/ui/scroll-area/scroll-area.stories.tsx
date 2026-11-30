@@ -48,7 +48,7 @@ export const Default: Story = {
 /** Content wider than the box, with a horizontal bar. */
 export const Horizontal: Story = {
   render: () => (
-    <ScrollArea className="w-72 whitespace-nowrap rounded-lg border">
+    <ScrollArea className="w-72 rounded-lg border whitespace-nowrap">
       <div className="flex gap-3 p-3">
         {Array.from({ length: 12 }).map((_, i) => (
           <div
@@ -64,7 +64,7 @@ export const Horizontal: Story = {
   ),
 }
 
-/** A list of people that scrolls in a box. */
+/** A list of contacts that scrolls in a box. */
 export const TallContent: Story = {
   render: () => (
     <ScrollArea className="h-72 w-80 rounded-lg border">
@@ -74,7 +74,9 @@ export const TallContent: Story = {
             <div className="size-8 rounded-full bg-muted" />
             <div className="space-y-1">
               <p className="text-sm font-medium">User {i + 1}</p>
-              <p className="text-xs text-muted-foreground">user{i + 1}@example.com</p>
+              <p className="text-xs text-muted-foreground">
+                user{i + 1}@example.com
+              </p>
             </div>
           </div>
         ))}

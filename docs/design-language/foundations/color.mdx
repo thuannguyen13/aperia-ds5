@@ -1,20 +1,18 @@
-import { Meta, Source } from "@storybook/addon-docs/blocks"
+import { Meta } from "@storybook/addon-docs/blocks"
 import source from "../pages/foundations/color.md?raw"
-import brandCss from "../pages/assets/brand.example.css?raw"
 import { SkillDoc } from "../skill-doc"
 import { colorExamples } from "../examples/foundations"
+import { BaseCssTemplate } from "../examples/base-css-template"
 
 <Meta title="Foundations/Visual/Color" />
 
 <SkillDoc
   source={source}
   after={{
-    "Use the primary color only for what it marks":
-      colorExamples["Use the primary color only for what it marks"],
+    "Keep each color for what it marks":
+      colorExamples["Keep each color for what it marks"],
     "Pick the role, not a fixed value":
       colorExamples["Pick the role, not a fixed value"],
-    "Leave every shared color to the library":
-      colorExamples["Leave every shared color to the library"],
-    Composition: <Source code={brandCss} language="css" dark />,
+    Composition: <BaseCssTemplate />,
   }}
 />

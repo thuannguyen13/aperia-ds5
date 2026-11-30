@@ -1,27 +1,27 @@
 # Message
 
-A message shows one turn of a conversation, so people can follow who said what and in what order.
+A message shows one turn of a conversation, so users can follow who said what and in what order.
 
 ## When to use
 
 Use a message when both of these hold:
-- The text is one person's or one assistant's turn, in a conversation people read from top to bottom.
+- The text is one person's or one assistant's turn, in a conversation users read from top to bottom.
 - Turns from two or more sides share one column, so each side needs its own edge.
 
 It fits a question to an assistant and its reply, and a chat between teammates. A file sent with a turn fits it too.
 
 ## When not to use
 
-- For a note on a record, which people read apart from any conversation, use an [Item](item.md) in a card on the
+- For a note on a record, which users read apart from any conversation, use an [Item](item.md) in a card on the
   record's page.
 - For a day or an event between turns, such as "Today" or "Nanci joined", use a [Marker](marker.md).
-- For a short notice that the app sends about something people did, use a [Toast](sonner.md).
+- For a short notice that the app sends about something users did, use a [Toast](sonner.md).
 
 ## Principles
 
-- A name sits above the bubble and the time under it, when the app shows them.
-- A file sent with a message sits above its text, on the same side.
-- Messages from every side stack in one column, in the order they were sent.
+- **A message shows its name above and its time below.** When they show, the name sits above the message and the time under it, so every conversation reads the same way.
+- **A file sits with its message.** It sits above the message's text, on the same side, so users see what was sent together.
+- **A conversation reads in one column, oldest first.** Messages from every side stack in the order they were sent.
 
 ## Behavior
 
@@ -78,7 +78,7 @@ A message's time goes under the bubble, written as [Copy](../foundations/copy.md
 
 ### Show a picture only on the other side's messages
 
-This is Aperia's convention. People find their own turns by their edge, so a picture on both sides adds weight to the column and nothing to tell the sides apart. The picture beside each reply shows who is speaking when the conversation has more than one voice.
+This is Aperia's convention. Users find their own turns by their edge, so a picture on both sides adds weight to the column and nothing to tell the sides apart. The picture beside each reply shows who is speaking when the conversation has more than one voice.
 
 - **Do:** Show the assistant's picture beside each reply, and none beside the person's messages.
 - **Don't:** Show a picture beside the person's own message.

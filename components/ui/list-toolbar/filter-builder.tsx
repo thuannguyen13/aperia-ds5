@@ -37,7 +37,7 @@ const ROW =
 /**
  * The filter builder: one Filter button that counts the filters on, and a popover where each filter is a row of
  * Column, Operator and Value, with Add Filter and Clear All under them. Add Filter adds an empty row at any time, so
- * people can lay out several rows and then fill them in. One column can hold several filters, such as MC Score ≥ 700
+ * users can lay out several rows and then fill them in. One column can hold several filters, such as MC Score ≥ 700
  * and MC Score ≤ 900, and every filter must pass. A row's column can change in place, which starts that filter over.
  * The toolbar stays one short row however many filters are on, and every change applies at once.
  */
@@ -203,7 +203,7 @@ function ColumnSelect({
         <SelectValue placeholder="Pick a column" />
       </SelectTrigger>
       <SelectContent position="popper">
-        {/* Aperia: the column's name alone. Its type is how the app stores it, not something people pick by. */}
+        {/* Aperia: the column's name alone. Its type is how the app stores it, not something users pick by. */}
         {columns.map((field) => (
           <SelectItem key={field.id} value={field.id}>
             {field.label}

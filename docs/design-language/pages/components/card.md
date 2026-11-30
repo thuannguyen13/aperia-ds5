@@ -1,12 +1,12 @@
 # Card
 
-A card sets a group of related items apart from what surrounds it, so people can scan it or act on it as one unit.
+A card sets a group of related items apart from what surrounds it, so users can scan it or act on it as one unit.
 
 ## When to use
 
 Use a card when both of these hold:
 - The items belong together, such as the rows of a table, a list of records, or a group of values.
-- People scan the group or act on it as a unit, rather than reading a single item or filling in a form.
+- Users scan the group or act on it as a unit, rather than reading a single item or filling in a form.
 
 A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog. A record's Activity is a card on the record's page, and the same card in its View All sheet.
 
@@ -15,12 +15,12 @@ A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog.
 - For a part set apart inside a card, use a [divider](separator.md), space, or the muted fill. A card never sits inside another card, and a menu or a popover holds no card either.
 - For a form's fields, use a [Field](field.md) with no card. How fields are grouped is the app's decision.
 - For one thing in a list, such as a contact, use an [Item](item.md).
-- For one number that people check at a glance, use a tile.
-- For a message that people must notice, such as a warning, use an [Alert](alert.md). A tinted card does not read as an alert.
+- For one number that users check at a glance, use a tile.
+- For a message that users must notice, such as a warning, use an [Alert](alert.md). A tinted card does not read as an alert.
 
 ## Principles
 
-- A card's footer holds a line about the whole card, such as when it was last updated.
+- **A footer speaks for the whole card.** It holds a line about the whole card, such as when it was last updated, so users never read it as part of the last item.
 
 ## Behavior
 
@@ -65,7 +65,7 @@ Put the title, the count, and the action on the header's one row, so cards side 
 
 Make the title the button, and put a chevron at the header's right edge, after the count and any action. Show and Hide buttons take room in the header and differ from card to card.
 
-- **Do:** Let people select the title to hide a card's content, such as a table, with the chevron at the right edge.
+- **Do:** Let users select the title to hide a card's content, such as a table, with the chevron at the right edge.
 - **Don't:** Add Show and Hide buttons to the header.
 
 ### Put tabs inside the card

@@ -1,31 +1,26 @@
 # Combobox
 
-A combobox helps people find one or several records or values in a long list by typing part of a name.
+A combobox helps users find one or several records or values in a long list by typing part of a name.
 
 ## When to use
 
 Use a combobox when any of these holds:
 - The list has more than 10 options, so typing finds one faster than scanning does.
-- The options are records that people know by name, not labels they recognize at a glance.
-- People add to the list as they pick, because the record they want may not exist yet.
+- The options are records that users know by name, not labels they recognize at a glance.
+- Users add to the list as they pick, because the record they want may not exist yet.
 
 It fits a prospect on an opportunity, a person on a sales team, and a template for a new task. With several picks, which show as chips in the field, it fits the products of an opportunity.
 
 ## When not to use
 
-- For up to 10 short labels, such as a stage or a risk tier, which people scan rather than search, use a [Select](select.md).
-- For a value people type freely, such as a name or an amount, use an [Input](input.md). A combobox accepts only an option from its list.
-- For a few options that people compare side by side, which stay in view instead of in a list, use a [Radio Group](radio-group.md).
+- For up to 10 short labels, such as a stage or a risk tier, which users scan rather than search, use a [Select](select.md).
+- For a value users type freely, such as a name or an amount, use an [Input](input.md). A combobox accepts only an option from its list.
+- For a few options that users compare side by side, which stay in view instead of in a list, use a [Radio Group](radio-group.md).
 - For finding a page, a record, or an action anywhere in the app, which opens it or runs it instead of setting a field's value, use a [Command](command.md).
 
 ## Principles
 
-- A record's option shows its picture, its name, a line of detail in muted text, and a badge when it has a status, so people tell similar names apart. The picked record shows its picture at the start of the field, and a chip shows its record's picture. See [Avatar](avatar.md).
-- Typing finds a name whatever its case, accents, or punctuation, as list search does, so "oneil" finds "O'Neil Foods". The first match is highlighted as people type, so Enter picks it.
-- An empty field shows "Pick a" and the thing to pick, in the words of the prompt rule on [Select](select.md).
-- An option that cannot be picked stays in the list, dimmed, and a tooltip gives its reason. A chip that cannot be removed has no remove button, and says why the same way. A combobox that waits on another pick is disabled, with its reason under it. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-- When people may add a record, the list ends with an Add row that stays whatever is typed. It opens the record's own form in a sheet, with the typed text as its name, and saving the form picks the new record. The Add row is Aperia's convention, so people never leave the task and meet one form for each record. See [Forms in Sheets](../patterns/forms-in-sheets.md).
-- A combobox in a form is as wide as the controls above and below it, so their edges line up.
+- **Similar records stay apart.** An option shows the record's picture, name, a detail line, and a status badge when it has one, so users tell similar names apart.
 
 ## Behavior
 
@@ -39,6 +34,8 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 
 ### Interaction
 
+- Typing finds a name whatever its case, accents, or punctuation, so "oneil" finds "O'Neil Foods". The first match is highlighted as users type, so Enter picks it.
+- An empty field shows "Pick a" and the thing to pick, in the words of the prompt rule on [Select](select.md).
 - A click on the field or its chevron opens the list, and so does the Down arrow. Focus stays in the field, so typing narrows the list at once. The chevron is not a Tab stop.
 - Focus selects the picked name as the field takes it, so typing replaces the pick.
 - The arrow keys move through the options. Enter, or a click, picks the highlighted option and closes the list, and focus stays in the field. With no option highlighted, Enter closes the list and drops the typed text.
@@ -54,7 +51,7 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Empty | The prompt, in muted text | Type, or open the list and pick |
 | Searching | The list narrowed to the matches, the first one highlighted | Pick one, or change the text |
@@ -69,7 +66,7 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 ## The app decides
 
 - Whether the field takes one record or several.
-- Whether people can clear an optional pick.
+- Whether users can clear an optional pick.
 - Which line of detail and which badge each option shows beside its name.
 - Whether options sit in groups under labels.
 - Which options cannot be picked, which chips cannot be removed, and their reasons.
@@ -96,7 +93,7 @@ The rules run in order, and the first one that fits decides.
 |---|---|
 | Use `ComboboxChips` when a field takes several records. | Chips show every pick, and each has its own remove button. |
 | Use `ComboboxTrigger` for a pick that sits among buttons. | It reads as a button in the row, and the search stays inside the list. |
-| Use `ComboboxInput` for every other pick. | People type the name where the pick shows. |
+| Use `ComboboxInput` for every other pick. | Users type the name where the pick shows. |
 
 ## Rules
 
@@ -120,13 +117,17 @@ A field that filters records and can mean every record has an "All …" option, 
 
 ### Leave the Add row out of a form that an Add row opened
 
-A field inside the form that an Add row opened lists only its options, so sheets stack two deep at most. A third sheet leaves people three forms away from the task they began.
+A field inside the form that an Add row opened lists only its options, so sheets stack two deep at most. A third sheet leaves users three forms away from the task they began.
 
 - **Do:** List only a field's options in a form that an Add row opened, such as Add Prospect.
 - **Don't:** Put an Add row in a field inside the form that an Add row opened.
 
 ## Composition
 
+- When users may add a record, the list ends with an Add row that opens the record's form in a sheet and picks the new record on save. This is Aperia's convention, so users meet one form for each record.
+- The picked record shows its picture at the start of the field, and a chip shows its record's picture. See [Avatar](avatar.md).
+- An option that cannot be picked stays in the list, dimmed, with its reason, as [Disabled With a Reason](../foundations/disabled-with-a-reason.md) sets. A combobox that waits on another pick is disabled, with its reason under it.
+- A combobox in a form is as wide as the controls above and below it, so their borders line up. The Add row's form follows [Forms in Sheets](../patterns/forms-in-sheets.md).
 - A record field is a `Combobox` in a [`Field`](field.md), with a `FieldLabel` and a `FieldError`. Each option is a `ComboboxItem` with the record's [`Avatar`](avatar.md), its name, its detail, and a [`Badge`](badge.md) when it has a status. A field with several picks is `ComboboxChips`, with `multiple`.
 - In a form, the input takes `w-full`, so it fills the field.
 - Set `items` and `filter` so the list narrows. Pass `filter` the library's `matches`, which ignores case, accents, and punctuation but not spaces. A filter that compares exact characters, such as `name.includes(query)`, makes "oneil" miss "O'Neil Foods".
@@ -139,7 +140,7 @@ A field inside the form that an Add row opened lists only its options, so sheets
 - The empty list's text is a `ComboboxEmpty`.
 - The Add row is one more `ComboboxItem` that `filter` always keeps. Picking it calls `details.cancel()` and opens the form in a `FormSheet` through `useSheet`, with the typed text. The form's save closes the sheet and sets the new record as the value. A role that can never add leaves the row out.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:49dc76933d3a -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:7c425c3437e3 -->
 
 ## Usage
 
@@ -248,7 +249,7 @@ function StateField() {
 
 ### Default
 
-One option from a list, narrowed as people type.
+One option from a list, narrowed as users type.
 
 ```tsx
 import {
@@ -810,14 +811,14 @@ export function ComboboxInADialog() {
 | `multiple` | `boolean` |  | Picks several items, which show as chips. |
 | `filter` | `(item, query) => boolean` |  | Decides which items match what was typed. Use `matches` from the library for case, accents, and punctuation. |
 | `itemToStringLabel` | `(item) => string` |  | The text of an item, for items that are objects. |
-| `autoHighlight` | `boolean` |  | Highlights the first match as people type, so Enter picks it. |
-| `disabled` | `boolean` |  | Stops people from using the field. |
+| `autoHighlight` | `boolean` |  | Highlights the first match as users type, so Enter picks it. |
+| `disabled` | `boolean` |  | Stops users from using the field. |
 
 ### ComboboxInput
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | `false` | Stops people from opening the list or changing the pick. The field still takes the keyboard focus, so give its reason in a `FieldDescription` under it. |
+| `disabled` | `boolean` | `false` | Stops users from opening the list or changing the pick. The field still takes the keyboard focus, so give its reason in a `FieldDescription` under it. |
 | `showTrigger` | `boolean` | `true` | Shows the chevron button that opens the list. |
 | `showClear` | `boolean` | `false` | Shows a clear button while an option is picked. |
 
@@ -825,4 +826,4 @@ export function ComboboxInADialog() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showRemove` | `boolean` | `true` | Shows the remove button. Leave it off for a chip people cannot remove, and give its reason in a `ReasonTooltip`. |
+| `showRemove` | `boolean` | `true` | Shows the remove button. Leave it off for a chip users cannot remove, and give its reason in a `ReasonTooltip`. |

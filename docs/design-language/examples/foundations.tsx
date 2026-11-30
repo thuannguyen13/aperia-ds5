@@ -1,7 +1,17 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
-import { InboxIcon, PlusIcon, SearchIcon, TrashIcon, XIcon } from "lucide-react"
 import {
+  CircleAlertIcon,
+  InboxIcon,
+  PlusIcon,
+  SearchIcon,
+  TrashIcon,
+  XIcon,
+} from "lucide-react"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -19,9 +29,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  Field,
-  FieldError,
-  FieldLabel,
   Input,
   Sheet,
   SheetContent,
@@ -76,51 +83,41 @@ function HoverRows({ highlight }: { highlight: string }) {
   )
 }
 
-/** An app's brand.css: only its own colors (good), or a shared color set in the app (bad). Values are left out. */
-function BrandCss({ good }: { good: boolean }) {
-  const lines = good
-    ? [
-        "@theme {",
-        "  --color-status-green: …;",
-        "}",
-        ":root {",
-        "  --chart-1: …;",
-        "}",
-      ]
-    : [":root {", "  --primary: …;", "  --sidebar: …;", "}"]
-  return (
-    <pre className="w-56 rounded-lg bg-card p-3 font-mono text-xs leading-5 text-foreground ring-[0.5px] ring-border">
-      <span className="text-muted-foreground">/* brand.css */</span>
-      {"\n" + lines.join("\n")}
-    </pre>
-  )
-}
-
 export const colorExamples = {
-  "Use the primary color only for what it marks": (
+  "Keep each color for what it marks": (
     <DoDont
       good={
-        <div className="grid w-full max-w-60 gap-3">
+        <div className="grid w-full max-w-64 gap-3">
           <h3 className="text-base font-semibold">Tasks</h3>
           <Button className="justify-self-start">
             <PlusIcon />
             Add Task
           </Button>
+          <Alert variant="destructive">
+            <CircleAlertIcon />
+            <AlertTitle>Import Failed</AlertTitle>
+            <AlertDescription>The import could not finish.</AlertDescription>
+          </Alert>
         </div>
       }
       bad={
-        <div className="grid w-full max-w-60 gap-3">
+        <div className="grid w-full max-w-64 gap-3">
           <h3 className="flex items-center gap-1.5 text-base font-semibold text-primary">
             <InboxIcon className="size-4" />
             Tasks
           </h3>
-          <Button size="xs" className="justify-self-start">
-            Active
-          </Button>
+          <Badge className="justify-self-start">Active</Badge>
+          <Alert variant="destructive">
+            <CircleAlertIcon />
+            <AlertTitle>Import Failed</AlertTitle>
+            <AlertDescription className="text-destructive">
+              The import could not finish.
+            </AlertDescription>
+          </Alert>
         </div>
       }
-      goodNote="The primary color on the main action."
-      badNote="A heading and icon in the primary color, a primary button as a status."
+      goodNote="Color on the main button and the error's icon; the heading and the text stay neutral."
+      badNote="A primary heading and icon, a bare primary badge as a state, and a red alert description."
     />
   ),
   "Pick the role, not a fixed value": (
@@ -141,9 +138,6 @@ export const colorExamples = {
       goodNote="The app's Overdue badge: the color and the word."
       badNote="A red number alone."
     />
-  ),
-  "Leave every shared color to the library": (
-    <DoDont good={<BrandCss good />} bad={<BrandCss good={false} />} />
   ),
 }
 
@@ -203,22 +197,6 @@ function SpecRow({
   )
 }
 
-/** A color token's role, linked to the Color page, which holds every color's value. */
-function ColorToken({ role, token }: { role: string; token: string }) {
-  return (
-    <a
-      href="./?path=/docs/foundations-visual-color--docs"
-      target="_top"
-      className="font-sans text-xs text-link hover:underline"
-    >
-      {role}
-      <code className="block font-mono text-[11px] text-muted-foreground">
-        {token}
-      </code>
-    </a>
-  )
-}
-
 /** A spec table in its frame: one row per value, the columns named by `head`, the sample last. */
 function SpecTable({
   head,
@@ -267,7 +245,7 @@ function SpacedRow({ good }: { good: boolean }) {
 }
 
 export const spacingExamples = {
-  "Space controls by their boxes": (
+  "Measure a gap from a control's border": (
     <DoDont
       good={<SpacedRow good />}
       bad={<SpacedRow good={false} />}
@@ -276,54 +254,6 @@ export const spacingExamples = {
     />
   ),
 }
-
-// ─── Borders ─────────────────────────────────────────────────────
-
-/** The border width and the four kinds of border, each read live. */
-export const bordersTable = (
-  <SpecTable head={["Border", "Value", "Used for"]}>
-    <SpecRow
-      name="Width"
-      code="--default-border-width"
-      read={cssVar("--default-border-width")}
-      note="Every border and divider"
-      sample={<div className="h-8 w-28 surface" />}
-    />
-    <SpecRow
-      name="Border"
-      code="ring-border · border"
-      value={<ColorToken role="Border" token="--border" />}
-      note="Cards, tables, dialogs, sheets, and dividers"
-      sample={<div className="h-8 w-28 surface" />}
-    />
-    <SpecRow
-      name="Input"
-      code="ring-input"
-      value={<ColorToken role="Input" token="--input" />}
-      note="Fields, outline buttons, checkboxes, and radios"
-      sample={<Input placeholder="Input" className="w-28" />}
-    />
-    <SpecRow
-      name="Focus"
-      code="inset-ring-ring · ring-ring/50"
-      value={<ColorToken role="Ring" token="--ring" />}
-      note="Any control with keyboard focus"
-      sample={
-        <Input
-          placeholder="Focus"
-          className="w-28 ring-3 inset-ring-1 ring-ring/50 inset-ring-ring"
-        />
-      }
-    />
-    <SpecRow
-      name="Invalid"
-      code="aria-invalid"
-      value={<ColorToken role="Destructive" token="--destructive" />}
-      note="A field with an error"
-      sample={<Input placeholder="Invalid" aria-invalid className="w-28" />}
-    />
-  </SpecTable>
-)
 
 // ─── Motion ────────────────────────────────────────────────────────────────
 
@@ -539,26 +469,6 @@ export const copyExamples = {
       badNote="A word that doesn't say what happens."
     />
   ),
-  "Say what happened and what to do": (
-    <DoDont
-      good={
-        <Field data-invalid className="max-w-64">
-          <FieldLabel htmlFor="do-email">Email</FieldLabel>
-          <Input id="do-email" defaultValue="dana@acme" aria-invalid />
-          <FieldError>Enter a valid email address.</FieldError>
-        </Field>
-      }
-      bad={
-        <Field data-invalid className="max-w-64">
-          <FieldLabel htmlFor="dont-email">Email</FieldLabel>
-          <Input id="dont-email" defaultValue="dana@acme" aria-invalid />
-          <FieldError>Invalid input.</FieldError>
-        </Field>
-      }
-      goodNote="What must change, beside the field."
-      badNote="Neither the cause nor the fix."
-    />
-  ),
 }
 
 // ─── Message Templates ─────────────────────────────────────────────────────
@@ -604,8 +514,8 @@ export const templateExamples = {
   Confirmations: (
     <Example caption="Two confirmations, a delete in the destructive color and a change in the primary color. Press a button to open each.">
       <Confirm
-        title="Delete Contact?"
-        action="Delete Contact"
+        title="Confirm Delete Contact"
+        action="Delete"
         message="This permanently deletes Dana Whitfield."
       />
       <Confirm
@@ -617,12 +527,12 @@ export const templateExamples = {
     </Example>
   ),
   "Unsaved changes": (
-    <Example caption="The Discard Changes? confirmation for one form, with Continue Editing and Discard Changes. Press the button to open it.">
+    <Example caption="The Unsaved Changes confirmation for one form, with Continue Editing and Discard Changes. Press the button to open it.">
       <Confirm
-        title="Discard Changes?"
+        title="Unsaved Changes"
         action="Discard Changes"
         cancel="Continue Editing"
-        message="What you entered in this form is lost."
+        message="You have unsaved changes. Do you want to discard your changes?"
       />
     </Example>
   ),

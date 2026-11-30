@@ -28,12 +28,12 @@ export const LongDescription: Story = {
     <AlertDialog defaultOpen>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Northwind Payments?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>{LONG}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Delete Prospect</AlertDialogAction>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -46,12 +46,14 @@ export const Widened: Story = {
     <AlertDialog defaultOpen>
       <AlertDialogContent className="sm:max-w-lg">
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Northwind Payments?</AlertDialogTitle>
-          <AlertDialogDescription>Its contacts and notes are deleted with it.</AlertDialogDescription>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
+          <AlertDialogDescription>
+            Its contacts and notes are deleted with it.
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Delete Prospect</AlertDialogAction>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

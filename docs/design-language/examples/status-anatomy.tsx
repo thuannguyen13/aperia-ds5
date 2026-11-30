@@ -13,7 +13,7 @@ import { StatusDot } from "../recipes"
 import { AppStatusColors, STATES } from "./app-status"
 
 // The Anatomy drawing of the Status pattern page: a table of prospects with a Stage column (plain badges), a Status
-// column (colored badges in the app's status pairs, stood in for by brand.example.css), and an Import column (a dot
+// column (colored badges in the app's status pairs, stood in for by app-status.tsx), and an Import column (a dot
 // and a word), with its legend. Each part is marked in its last row, in the order of PARTS.
 
 const ROWS = [

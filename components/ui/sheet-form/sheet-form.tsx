@@ -30,7 +30,7 @@ const GuardContext = createContext<{ current: CloseGuard } | null>(null)
  * under it, which is a `SheetForm`. Every form opens in one, so they all look and close alike.
  *
  * Closing it, by Cancel, the ×, Escape or a click outside, waits while a save runs, as what it will have saved isn't
- * known yet, and asks first with Discard Changes? once something was typed. A save that went through closes it
+ * known yet, and asks first with Unsaved Changes once something was typed. A save that went through closes it
  * by calling `onOpenChange(false)` itself, which asks nothing. The form inside reports what was typed through its
  * `form`, so the check works wherever `useSheetForm` sits, in the sheet's component or a form component inside it.
  */
@@ -126,7 +126,7 @@ export function SheetForm({
 }: {
   /** The form's `useSheetForm`. */
   form: SheetFormStatus & { dirty?: boolean }
-  /** Called when people press the save button, or Enter in a field. */
+  /** Called when users press the save button, or Enter in a field. */
   onSubmit: () => void
   /** Whether the save is running. The fields and the buttons wait. */
   pending: boolean

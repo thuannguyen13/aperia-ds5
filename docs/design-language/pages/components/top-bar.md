@@ -10,13 +10,13 @@ Use a top bar when one of these holds:
 
 ## When not to use
 
-- For many pages, pages in groups, or pages that stay in view while people work, use a [Sidebar](sidebar.md). A sidebar lists pages down the left edge and collapses to a rail, and a top bar has one row.
+- For many pages, pages in groups, or pages that stay in view while users work, use a [Sidebar](sidebar.md). A sidebar lists pages down the left edge and collapses to a rail, and a top bar has one row.
 - For a page's title, facts, and actions, use the page header. See [App Shell](app-shell.md).
 - For a control that changes one list, such as a filter or Sort, use the [List Toolbar](list-toolbar.md). A top bar control applies to every page.
 
 ## Principles
 
-- The start of the bar holds the logo and the product's name, its content holds the pages or Search, and its end holds Notifications and the account.
+- **The top bar reads start to end like the sidebar.** The logo and the product's name at the start, the pages or Search in the middle, and Notifications at the end, so users find each where a sidebar app puts it.
 
 ## Behavior
 
@@ -45,7 +45,7 @@ Use a top bar when one of these holds:
 
 - A `TopBar` is passed to `AppMain`'s `topBar`. It holds `TopBarStart`, `TopBarContent`, and `TopBarEnd`. `end` on `TopBar` stands for a `TopBarEnd`.
 - Search is `TopBarSearch`, with `onOpen` set to the function that opens the app's search dialog. See [Global Search](../patterns/global-search.md). It takes the place of `SidebarSearch`, never sits beside it.
-- The account is [`AppAccount`](app-shell.md) in `TopBarEnd`, which draws the picture alone there. See [Notifications](../patterns/notifications.md) for the panel.
+- The account, when the app has one, is [`AppAccount`](app-shell.md) in `TopBarEnd`, after Notifications, where it shows the picture alone. See [Notifications](../patterns/notifications.md) for the panel.
 - The library has no ready-made top navigation. The app builds its pages in `TopBarContent`.
 - The bar sets no text color, so a control keeps its own. Text and icons put directly on the bar take `text-sidebar-foreground`.
 - See [App Shell](../foundations/app-shell.md) for where the bar sits among the zones, and for where Search and Notifications go.

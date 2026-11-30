@@ -1,28 +1,28 @@
 # Sheet
 
-A sheet gives people room to read or work through more than the page can hold, while the page they came from stays in view behind it.
+A sheet gives users room to read or work through more than the page can hold, while the page they came from stays in view behind it.
 
 ## When to use
 
 Use a sheet when all of these hold:
-- The content belongs to the page people are on, so they return to that page when they close the sheet.
+- The content belongs to the page users are on, so they return to that page when they close the sheet.
 - The content needs more room than the page gives it, or would crowd the page.
-- People read it, or work through it, and then go back, rather than moving on to another page.
+- Users read it, or work through it, and then go back, rather than moving on to another page.
 
 It fits the full list behind a card's View All, the full text of a note or an email, and a record's preview.
 
 ## When not to use
 
-- For a form that adds or edits a record, use a [Sheet Form](sheet-form.md). It is a sheet with the form's body and footer built in. Opening a record's form in a sheet is Aperia's convention, so people find it in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
+- For a form that adds or edits a record, use a [Sheet Form](sheet-form.md). It is a sheet with the form's body and footer built in. Opening a record's form in a sheet is Aperia's convention, so users find it in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 - For a record's details or a preview in a view with several panes, use a pane beside the list. See the rule to show details in a pane on [App Shell](../foundations/app-shell.md).
 - For a record with related content of its own, such as a prospect with contacts and activity, use the record's own page. See [Page Layout](../foundations/page-layout.md).
-- For a task or a review that people finish before they go on, use a [Dialog](dialog.md), which holds it in the middle of the screen.
+- For a task or a review that users finish before they go on, use a [Dialog](dialog.md), which holds it in the middle of the screen.
 - For a question that confirms an action before it runs, such as a delete, use an [Alert Dialog](alert-dialog.md).
 - For a few controls tied to one button, which open beside it and dim nothing, use a [Popover](popover.md).
 
 ## Principles
 
-- A sheet's title names what it shows, such as the record or the list. The line under the title adds context, such as who wrote a note and when.
+- **The title names what the sheet shows.** The record or the list, with a line under it for context, such as who wrote a note and when.
 
 ## Behavior
 
@@ -36,7 +36,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 
 ### Interaction
 
-- A sheet slides in from its edge when people press its trigger, or when the app opens it. The page behind it cannot be scrolled or pressed, and a screen reader skips it.
+- A sheet slides in from its edge when users press its trigger, or when the app opens it. The page behind it cannot be scrolled or pressed, and a screen reader skips it.
 - The × at the top right of the header, Escape, and a click on the dimmed window each close the sheet. A sheet with no × still closes on Escape and on a click outside it. Close in the footer closes it too.
 - Focus moves into the sheet as it opens. It goes to the first control in view, with the caret at the end of a field and its text not selected. When the body scrolls and holds no control, such as a long read-only list, focus goes to the body, so the arrow keys scroll it.
 - Tab moves through the sheet's controls in order, the body's first, then the footer's buttons, then the ×, and wraps back to the start. It never reaches the page behind.
@@ -46,7 +46,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Open | The sheet over the dimmed window, with its header, body, and footer | Read, and close the sheet |
 | Taller than the screen | The header and footer in place, and the body scrolled, with one scrollbar | Scroll the body with the wheel or the keys. Tab reaches the body when it holds no control. |
@@ -60,7 +60,7 @@ A sheet has no working or refused state of its own. A form in a sheet has them, 
 - How wide it is, when it needs more than the default.
 - Whether it has a description under its title.
 - Whether it has a footer, and the words of its buttons.
-- Whether closing needs a check first, such as for text people typed.
+- Whether closing needs a check first, such as for text users typed.
 
 ## Options
 
@@ -79,7 +79,7 @@ On a phone every sheet fills the screen, so the side matters from the tablet wid
 
 | Rule, in order | Why |
 |---|---|
-| Use `right` for details, a preview, a list, and every form. | It is Aperia's convention, so people look for a record's panel at one edge in every app, and the start of the page stays in view. |
+| Use `right` for details, a preview, a list, and every form. | It is Aperia's convention, so users look for a record's panel at one edge in every app, and the start of the page stays in view. |
 | Use `left`, `bottom`, or `top` only for a panel that opens from a button at that edge of the screen. | A panel opens from the edge its button sits on. |
 
 ## Rules

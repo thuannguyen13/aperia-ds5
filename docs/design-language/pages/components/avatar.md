@@ -1,15 +1,15 @@
 # Avatar
 
-An avatar helps people recognize a person, a company, a product, or a team at a glance, with its picture or, when it has none, its initials.
+An avatar helps users recognize a person, a company, a product, or a team at a glance, with its picture or, when it has none, its initials.
 
 ## When to use
 
 Use an avatar when both of these hold:
 - The thing is a record with an identity of its own, such as a person, a company, a product, or a team.
-- People find the record faster by its picture than by reading its name, or the name is not in view.
+- Users find the record faster by its picture than by reading its name, or the name is not in view.
 
 It fits beside a name in a table cell, a list, a picker row, or a card, such as an owner or a contact. It also fits the
-record in a page header, the account in the sidebar, and a stack of people. An empty avatar fits a record that has no one
+record in a page header, the account in the sidebar, and a stack of pictures. An empty avatar fits a record that has no one
 yet, such as an unassigned owner.
 
 ## When not to use
@@ -23,7 +23,7 @@ yet, such as an unassigned owner.
 
 ## Principles
 
-- A group of people shows up to three avatars, then "+N" for the people it leaves out.
+- **A group shows three avatars, then a count.** Up to three avatars, then "+N" for the rest, so a group stays compact and users still see how many there are.
 
 ## Behavior
 
@@ -102,9 +102,9 @@ Put the state in words, in the avatar's label or in text beside it, such as "Dan
 - **Do:** Write the state beside the name, such as "Online", next to the dot.
 - **Don't:** Show a dot whose meaning only its color tells.
 
-### Show people as circles and companies, products, and teams as squares
+### Show a person as a circle and a company, product, or team as a square
 
-The shape tells people the kind of record before they read its name.
+The shape tells users the kind of record before they read its name.
 
 - **Do:** Show a person in a circle and a company in a square, such as a contact and the company they work for.
 - **Don't:** Put a company in a circle, or a person in a square.
@@ -128,7 +128,7 @@ Give a record the same picture, initials, and colors on every page and in every 
 - A lone avatar takes `label`. A `title` is not a label.
 - The app's fill and text colors for initials go in `colors`, picked from the record's id.
 - A square takes `shape="square"`. No one is `empty`, with the role named in words beside it, such as "No assignee".
-- A group is `AvatarGroup`, with `AvatarGroupCount` for the people it leaves out.
+- A group is `AvatarGroup`, with `AvatarGroupCount` for the rest.
 - A dot on the corner is `AvatarBadge`.
 - In a list of records, an avatar sits in an `ItemMedia`. See [Item](item.md).
 

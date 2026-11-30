@@ -78,7 +78,7 @@ export const NoResults: Story = {
   args: {
     icon: SearchIcon,
     title: "No Results",
-    description: "Adjust your search or filters.",
+    description: "Modify your criteria and search again.",
   },
   render: (args) => (
     <TitledCard title="Prospects">
@@ -161,7 +161,7 @@ export const InPicker: Story = {
   args: {
     icon: SearchIcon,
     title: "No Results",
-    description: "Adjust your search criteria.",
+    description: "Modify your criteria and search again.",
     className: "p-4",
   },
   decorators: [

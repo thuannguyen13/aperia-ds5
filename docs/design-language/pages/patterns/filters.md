@@ -1,11 +1,11 @@
 # Filters
 
-Filters let people narrow a list to the rows they need, by the values they set on its columns.
+Filters let users narrow a list to the rows they need, by the values they set on its columns.
 
 ## Principles
 
-- Clear All and the × on one filter row are plain buttons, not the destructive color, because clearing filters changes only what the list shows. See the rule on the destructive color on [Confirmations and Delete](confirmations-and-delete.md).
-- A column's name in the filters is its heading, in Title Case, with no icon for its type.
+- **Clearing filters is not destructive.** It only changes what the list shows, so Clear All and each row's × stay plain buttons.
+- **A filter uses its column's name.** It matches the column heading, so users connect a filter to the column it narrows.
 
 ## Behavior
 
@@ -26,7 +26,7 @@ Advanced filters on a desktop:
 - Add Filter adds an empty row and keeps focus on Add Filter. A row with no column picked narrows nothing.
 - Column lists every column, the ones already filtered too, so one column can hold several filters, such as Annual Volume ≥ 1,000,000 and ≤ 5,000,000. A row must pass every filter that is on.
 - Picking another column in a row starts that filter over, with the column's first way to compare and no value. A filter with no value stays in its row, narrows nothing, and is not counted.
-- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens a list with a search, where people pick several choices and the list stays open. A row passes when it matches any picked choice.
+- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens a list with a search, where users pick several choices and the list stays open. A row passes when it matches any picked choice.
 - Escape closes an open list of choices. A second Escape closes the popover and returns focus to the Filter button.
 - Tab goes along each row, from Column to Operator, Value, and ×, then to the next row, then to Add Filter and Clear All.
 - The × removes its row. Clear All removes every filter and leaves one empty row. While there is nothing to clear, Clear All is dimmed, with the reason "No filters to clear."
@@ -53,7 +53,7 @@ Clearing from the empty list:
 
 ### States and feedback
 
-| State                     | What people see                                                                                                         | What people can do                                         |
+| State                     | What users see                                                                                                         | What users can do                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | No filter is on           | The Filter button with no count                                                                                         | Pick a column and set a filter                             |
 | Filters are on            | The count on the Filter button, and the list narrowed to the rows that pass every filter                                | Change a value, add or remove a filter, or press Clear All |
@@ -73,7 +73,7 @@ Clearing from the empty list:
 
 | Form       | Shows                                          | For                                                                                        |
 | ---------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `advanced` | One Filter button that opens a popover of rows | A list people narrow by several columns, by text or numbers, or by several choices at once |
+| `advanced` | One Filter button that opens a popover of rows | A list users narrow by several columns, by text or numbers, or by several choices at once |
 | `simple`   | A fixed control on the toolbar for each filter | A short list of filters that each take one pick, a yes or no, or a span of days            |
 
 ## Choosing a form
@@ -85,7 +85,7 @@ The rules run in order, and the first one that fits decides.
 | Use advanced filters for more than 4 filters.                                                                          | One Filter button holds any number of filters, and the toolbar stays one short row. |
 | Use advanced filters for a filter on text, a number, or an amount, which needs a way to compare such as contains or ≥. | Only the advanced rows have Operator.                                               |
 | Use advanced filters for a filter that takes several values at once, such as Stage is Demo or Proposal.                | A simple filter takes one choice.                                                   |
-| Use advanced filters for a long list of choices that people search, such as every owner in a large team.               | The advanced list of choices has a search.                                          |
+| Use advanced filters for a long list of choices that users search, such as every owner in a large team.               | The advanced list of choices has a search.                                          |
 | Use simple filters for 4 filters or fewer, each a pick from a short list, a yes or no, or a span of days.              | One click sets each, with every filter in view.                                     |
 
 ## Rules
@@ -119,3 +119,4 @@ Simple filters take only a choice, a yes or no, and a day.
 - Apply the filters with `filterRows` from `aperia-ds5/list`. A filter is a column, a way to compare, and its values as text, so a list can keep its filters in the page's address.
 - The phone sheet's count line takes `shown`, `total`, and `noun` on `ListToolbar`.
 - A list with nothing left renders `NoResults`, with `by` and `onClear`. See [Empty States](../foundations/empty-states.md).
+- A column's name in the filters is its heading, in Title Case, with no icon for its type. Clear All and the × follow the destructive-color rule on [Confirmations and Delete](confirmations-and-delete.md).

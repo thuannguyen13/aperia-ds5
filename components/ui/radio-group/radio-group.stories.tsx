@@ -29,12 +29,12 @@ const meta: Meta<typeof RadioGroup> = {
     onValueChange: {
       control: false,
       table: { type: { summary: "(value: string) => void" } },
-      description: "Called with the value of the option people pick.",
+      description: "Called with the value of the option users pick.",
     },
     disabled: {
       control: false,
       table: { type: { summary: "boolean" } },
-      description: "Stops people from picking any option.",
+      description: "Stops users from picking any option.",
     },
   },
 }

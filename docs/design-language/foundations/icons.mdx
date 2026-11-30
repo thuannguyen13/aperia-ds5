@@ -1,20 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import source from "../pages/foundations/icons.md?raw"
 import { SkillDoc } from "../skill-doc"
-import { Captioned } from "../blocks"
-import { iconsExamples } from "../examples/foundations"
-import { iconsRuleExamples } from "../examples/icons-rules"
+import { iconsOptions, iconsRuleExamples } from "../examples/icons-rules"
 
 <Meta title="Foundations/Visual/Icons" />
 
-<SkillDoc
-  source={source}
-  after={{
-    Principles: (
-      <Captioned caption="The icon size each component sets, read from the browser.">
-        {iconsExamples["What is available"]}
-      </Captioned>
-    ),
-    ...iconsRuleExamples,
-  }}
-/>
+<SkillDoc source={source} after={{ ...iconsOptions, ...iconsRuleExamples }} />

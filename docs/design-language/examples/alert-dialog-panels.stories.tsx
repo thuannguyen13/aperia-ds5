@@ -59,7 +59,7 @@ function Delete({ work }: { work?: () => Promise<unknown> }) {
       <AlertDialog open>
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes Harbor Lane Bistro and its 3 contacts.
             </AlertDialogDescription>
@@ -167,8 +167,8 @@ export const LongText: Story = {
         <AlertDialogContent onOpenAutoFocus={keepFocus}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Delete
-              harbor-lane-bistro-quarterly-volume-export-2026-11-final-v2-reviewed.csv?
+              Confirm Delete
+              harbor-lane-bistro-quarterly-volume-export-2026-11-final-v2-reviewed.csv
             </AlertDialogTitle>
             <AlertDialogDescription>
               {Array.from(
@@ -179,9 +179,7 @@ export const LongText: Story = {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive">
-              Delete File
-            </AlertDialogAction>
+            <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

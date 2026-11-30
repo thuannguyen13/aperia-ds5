@@ -71,7 +71,7 @@ export const Destructive: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Account</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Account</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete your account and all of your data. This
             action is irreversible.
@@ -79,9 +79,7 @@ export const Destructive: Story = {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">
-            Delete Account
-          </AlertDialogAction>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -100,7 +98,7 @@ export const WithMedia: Story = {
           <AlertDialogMedia>
             <TrashIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete file?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete File</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete <strong>report-q4.pdf</strong>. You
             cannot undo this action.
@@ -149,7 +147,7 @@ export const Working: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.
@@ -158,7 +156,7 @@ export const Working: Story = {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={() => wait(1500)}>
-            Delete Prospect
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -175,7 +173,7 @@ export const Failed: Story = {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Prospect?</AlertDialogTitle>
+          <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
           <AlertDialogDescription>
             This permanently deletes Harbor Freight Payments and all its
             opportunities and tasks.

@@ -1,21 +1,21 @@
 # Badge
 
-A badge gives a record's state, or a short fact about it, in a word or two that people can pick out at a glance.
+A badge gives a record's state, or a short fact about it, in a word or two that users can pick out at a glance.
 
 ## When to use
 
 Use a badge when all of these hold:
 - The label is a word or two that names the state of one thing, or one fact about it.
 - The thing it describes is already on screen, and the badge sits beside it.
-- People read the label. Nothing happens when they press it, except on a badge that is a link.
+- Users read the label. Nothing happens when they press it, except on a badge that is a link.
 
 It fits a record's state in a table or a page header, a person's role beside their name, and a count. It also fits a
 reference that opens when pressed, such as a ticket number, as a link badge.
 
 ## When not to use
 
-- For something people press to do, such as Retry or Change Status, use a [Button](button.md). A badge shows
-  information and does nothing when pressed. A status that people can change has a small button beside its badge.
+- For something users press to do, such as Retry or Change Status, use a [Button](button.md). A badge shows
+  information and does nothing when pressed. A status that users can change has a small button beside its badge.
 - For a message that explains or asks for something, such as why a record is closed, use an [Alert](alert.md). A badge
   holds a word or two.
 - For a count on a sidebar entry, such as unread items, use the `SidebarMenuBadge` of the [Sidebar](sidebar.md).
@@ -25,7 +25,7 @@ reference that opens when pressed, such as a ticket number, as a link badge.
 
 ## Principles
 
-- A badge sits beside what it describes, such as a record's name, a page header's property, or a table cell.
+- **A badge sits beside what it describes.** Such as a record's name or a table cell, so users read it as part of that thing.
 
 ## Behavior
 
@@ -49,7 +49,7 @@ reference that opens when pressed, such as a ticket number, as a link badge.
 
 | Variant | Emphasis | For |
 |---|---|---|
-| `default` | Filled | A state people must notice that is not red, such as Active, with the state's color pair |
+| `default` | Filled | A state users must notice that is not red, such as Active, with the state's color pair |
 | `secondary` | Filled, quiet | A neutral fact beside a name, such as a role or a count |
 | `destructive` | Tinted red | A red state, such as Overdue or Failed |
 | `outline` | Edge | A state with no color of its own, such as Inactive |
@@ -62,10 +62,10 @@ The rules run in order, and the first one that fits decides.
 
 | Rule, in order | Example | Why |
 |---|---|---|
-| Use `link` for a reference to another item. | A ticket number | The link color, and the underline on hover, tell people it opens. |
+| Use `link` for a reference to another item. | A ticket number | The link color, and the underline on hover, tell users it opens. |
 | Use `ghost` for a name in a line of text that opens its record. | A person's name in a note | It keeps the text's color, and only a link around it reacts to the pointer. |
 | Use `destructive` for every red state. | Overdue, Failed, Rejected | One red badge for every red state means the app needs no red pair. |
-| Use `default` with the state's color pair for a state people must notice that is not red. | Active, Closed | Alone, `default` is the primary blue, which the same screen's buttons also use. |
+| Use `default` only with the state's color pair, never bare, for a state users must notice that is not red. | Active, Closed | Bare, `default` is the primary blue, which marks action and selection, so the badge reads as a button. |
 | Use `outline` for a state with no color of its own. | Inactive, Draft | Its edge shows on a white card and on the gray page. |
 | Use `secondary` for a fact about a record that is not its state. | A role, a count | Its fill is quiet, so it never competes with a state. |
 

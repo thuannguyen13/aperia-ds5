@@ -1,6 +1,6 @@
 # List Pager
 
-A list pager tells people how many records a list holds and lets them move between its pages.
+A list pager tells users how many records a list holds and lets them move between its pages.
 
 ## When to use
 

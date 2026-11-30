@@ -18,22 +18,25 @@ const meta: Meta<typeof Checkbox> = {
       control: false,
       table: { type: { summary: 'boolean | "indeterminate"' } },
       description:
-        "Whether the box is checked, or `\"indeterminate\"` for a box that stands for a mixed group of boxes. Pass it with `onCheckedChange`.",
+        'Whether the box is checked, or `"indeterminate"` for a box that stands for a mixed group of boxes. Pass it with `onCheckedChange`.',
     },
     defaultChecked: {
       control: false,
       table: { type: { summary: 'boolean | "indeterminate"' } },
-      description: "Whether the box starts checked, for a box that keeps its own state.",
+      description:
+        "Whether the box starts checked, for a box that keeps its own state.",
     },
     onCheckedChange: {
       control: false,
-      table: { type: { summary: "(checked: boolean | 'indeterminate') => void" } },
-      description: "Called when people check or uncheck the box.",
+      table: {
+        type: { summary: "(checked: boolean | 'indeterminate') => void" },
+      },
+      description: "Called when users check or uncheck the box.",
     },
     disabled: {
       control: "boolean",
       table: { type: { summary: "boolean" } },
-      description: "Stops people from changing the box.",
+      description: "Stops users from changing the box.",
     },
   },
 }
@@ -41,7 +44,7 @@ const meta: Meta<typeof Checkbox> = {
 export default meta
 type Story = StoryObj<typeof Checkbox>
 
-/** A checkbox with its label, which people can click to toggle it. */
+/** A checkbox with its label, which users can click to toggle it. */
 export const Default: Story = {
   render: (args) => (
     <Field orientation="horizontal" className="w-fit">

@@ -204,7 +204,7 @@ export const WithImage: Story = {
   ),
 }
 
-/** An attachment that opens the file when people select it. */
+/** An attachment that opens the file when users select it. */
 export const Clickable: Story = {
   render: ({ state, size, orientation }) => (
     <Attachment state={state} size={size} orientation={orientation}>

@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react"
 import { cn } from "@/lib/utils"
 import { DoDont } from "../blocks"
 
-// The live pair of the App Shell rule "In a view with several panes, show details in a pane": a wireframe of a shell
+// The live pair of the App Shell rule "Show a record's details in a pane beside its list": a wireframe of a shell
 // with a sidebar and two panes, drawn from tokens with no components and with generic labels, so it shows where
 // things sit and says nothing about what an app puts in them. In the Don't, a sheet opens from the window's right edge
 // over the second pane, and the dim covers the whole window, sidebar included. The dim is drawn stronger than the real
@@ -99,7 +99,7 @@ function Window({ sheet, details }: { sheet?: boolean; details?: boolean }) {
 }
 
 export const appShellSplitExamples = {
-  "In a view with several panes, show details in a pane": (
+  "Show a record's details in a pane beside its list": (
     <DoDont
       stack
       good={<Window details />}

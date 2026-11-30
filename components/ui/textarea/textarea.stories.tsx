@@ -12,32 +12,38 @@ const meta: Meta<typeof Textarea> = {
     value: {
       control: false,
       table: { type: { summary: "string" } },
-      description: "The text, for a field the app controls. Pass it with `onChange`.",
+      description:
+        "The text, for a field the app controls. Pass it with `onChange`.",
     },
     defaultValue: {
       control: false,
       table: { type: { summary: "string" } },
-      description: "The text at the start, for a field that keeps its own state.",
+      description:
+        "The text at the start, for a field that keeps its own state.",
     },
     onChange: {
       control: false,
-      table: { type: { summary: "(event: ChangeEvent<HTMLTextAreaElement>) => void" } },
-      description: "Called as people type.",
+      table: {
+        type: { summary: "(event: ChangeEvent<HTMLTextAreaElement>) => void" },
+      },
+      description: "Called as users type.",
     },
     placeholder: {
       control: "text",
       table: { type: { summary: "string" } },
-      description: "A hint of what to write, shown while the field is empty. It is never the field's label.",
+      description:
+        "A hint of what to write, shown while the field is empty. It is never the field's label.",
     },
     rows: {
       control: false,
       table: { type: { summary: "number" } },
-      description: "How many lines tall the field starts, up to 240. It still grows with its text. A minimum height in `className`, such as `min-h-32`, takes over.",
+      description:
+        "How many lines tall the field starts, up to 240. It still grows with its text. A minimum height in `className`, such as `min-h-32`, takes over.",
     },
     disabled: {
       control: "boolean",
       table: { type: { summary: "boolean" } },
-      description: "Stops people from typing in the field.",
+      description: "Stops users from typing in the field.",
     },
     "aria-invalid": {
       control: false,
@@ -65,7 +71,7 @@ export const WithValue: Story = {
   ),
 }
 
-/** A field that people cannot change. */
+/** A field that users cannot change. */
 export const Disabled: Story = {
   render: () => (
     <Textarea aria-label="Message" disabled placeholder="Disabled textarea" />

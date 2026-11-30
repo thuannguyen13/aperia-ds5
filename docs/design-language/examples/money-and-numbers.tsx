@@ -9,9 +9,9 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { money } from "aperia-ds5/format"
+import { money, percent, plural } from "aperia-ds5/format"
 import { DoDont, LiveOptions } from "../blocks"
-import { MoneyValue } from "../recipes"
+import { HiddenValue, MoneyValue } from "../recipes"
 
 // Live Do / Don't pairs for the Money and Numbers page, keyed by the rule's heading.
 
@@ -40,12 +40,44 @@ function Amount({ field }: { field?: boolean }) {
 }
 
 export const moneyAndNumbersExamples = {
+  Formats: (
+    <LiveOptions
+      items={{
+        "Money field": (
+          <div className="w-40">
+            <MoneyInput
+              aria-label="Annual Volume"
+              value="1234567"
+              onChange={() => {}}
+            />
+          </div>
+        ),
+        "Money as text": (
+          <span className="flex gap-4 text-sm">
+            <MoneyValue value={1840000} />
+            <MoneyValue value={12.5} />
+          </span>
+        ),
+        "Hidden amount": <HiddenValue />,
+        Percentage: <span className="text-sm">{percent(42, 100)}</span>,
+        Count: (
+          <span className="flex gap-4 text-sm">
+            <span>{plural(1, "prospect", "prospects")}</span>
+            <span>{plural(3, "prospect", "prospects")}</span>
+          </span>
+        ),
+        "Another negative number": (
+          <span className="text-sm text-destructive tabular-nums">-12</span>
+        ),
+      }}
+    />
+  ),
   "Money fields": (
     <LiveOptions
       items={{ MoneyField: <Amount field />, MoneyInput: <Amount /> }}
     />
   ),
-  "Line numbers up": (
+  "Line up the digits of numbers": (
     <DoDont
       stack
       good={

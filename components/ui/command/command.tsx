@@ -96,7 +96,7 @@ function CommandInput({
   placeholder?: string
   /** The text typed, for a field the app controls. */
   value?: string
-  /** Called with the text as people type. */
+  /** Called with the text as users type. */
   onValueChange?: (value: string) => void
 }) {
   return (
@@ -208,9 +208,9 @@ function CommandItem({
   // Aperia: cmdk's own props, written out so the props table can describe them.
   /** The text the item is searched by. It defaults to the item's own text. */
   value?: string
-  /** Called with the item's `value` when people choose it. */
+  /** Called with the item's `value` when users choose it. */
   onSelect?: (value: string) => void
-  /** Stops people from choosing the item. */
+  /** Stops users from choosing the item. */
   disabled?: boolean
 }) {
   return (

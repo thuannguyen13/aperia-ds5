@@ -116,12 +116,8 @@ export default defineConfig([
             "app-shell-anatomy.tsx": { reason: "App Shell's zones are a layout, not a component" },
             "app-shell-split.tsx": { reason: "App Shell's split view is a layout of panes, not a component" },
             "page-layout-anatomy.tsx": { reason: "Page Layout's regions and grid are a layout, not a component" },
-            "screen-sizes.example.tsx": {
-              reason: "Screen Sizes shows where the regions go at each width, not a component",
-              // `ToggleGroup` is the docs' switch above the frame, not part of the picture; `Badge` is the tag that
-              // names each region, an annotation like the anatomy's markers.
-              allow: ["ToggleGroup", "ToggleGroupItem", "Badge"],
-            },
+            "screen-sizes-anatomy.tsx": { reason: "Screen Sizes shows where the regions go at each width, not a component" },
+            "screen-sizes.example.tsx": { reason: "Screen Sizes' size drawings show a window's width, not a component" },
           },
         },
       ],

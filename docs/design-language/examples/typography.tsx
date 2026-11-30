@@ -1,12 +1,5 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "aperia-ds5"
+import { useLayoutEffect, useRef, useState } from "react"
+import { Button, Card, CardContent, CardHeader, CardTitle } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { DoDont, LiveOptions } from "../blocks"
 
@@ -21,190 +14,58 @@ type Read = (style: CSSStyleDeclaration) => string
 const px = (value: string) => `${Math.round(parseFloat(value) * 100) / 100}px`
 const size: Read = (s) => `${px(s.fontSize)} / ${px(s.lineHeight)}`
 const weight: Read = (s) => s.fontWeight
-const line: Read = (s) => px(s.lineHeight)
-const sizeAndWeight: Read = (s) => `${px(s.fontSize)} · ${s.fontWeight}`
 
-/** A sample in its classes, with the value the browser reads from it printed beside it. */
-function Sample({
-  className,
-  read,
-  stacked = false,
-  children,
-}: {
-  className?: string
-  read: Read
-  /** The value under the sample, for a paragraph. */
-  stacked?: boolean
-  children: ReactNode
-}) {
+// ─── Options ───────────────────────────────────────────────────────────────
+
+/** The Value column: what the browser reads from a class, so the page never writes it. */
+function Reading({ className, read }: { className: string; read: Read }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [value, setValue] = useState("")
   useLayoutEffect(() => {
     if (ref.current) setValue(read(getComputedStyle(ref.current)))
   }, [read])
   return (
-    <span
-      className={cn(
-        "flex gap-3",
-        stacked ? "flex-col gap-1" : "items-baseline"
-      )}
-    >
-      <span ref={ref} className={className}>
-        {children}
-      </span>
+    <>
+      <span ref={ref} hidden className={className} />
       <code className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
         {value}
       </code>
-    </span>
+    </>
   )
 }
 
-const NOTE =
-  "Called about the renewal. They want the new rate before the board meets on Friday."
-
-/** Two amounts in a right-aligned column, in the font's own digits or in tabular figures. */
-function Column({ tabular }: { tabular: boolean }) {
-  return (
-    <span
-      className={cn(
-        "flex flex-col items-end text-sm",
-        tabular && "tabular-nums"
-      )}
-    >
-      <span>$11,111</span>
-      <span>$88,888</span>
-    </span>
-  )
-}
-
-// ─── Options ───────────────────────────────────────────────────────────────
+const SIZES = ["xs", "sm", "base", "lg", "xl"]
+  .concat(["2xl", "3xl", "4xl", "5xl", "6xl", "7xl", "8xl", "9xl"])
+  .map((step) => `text-${step}`)
+const WEIGHTS = ["font-normal", "font-medium", "font-semibold", "font-bold"]
 
 const sizes = (
   <LiveOptions
-    items={{
-      "text-xs": (
-        <Sample className="text-xs" read={size}>
-          Prospects
-        </Sample>
-      ),
-      "text-sm": (
-        <Sample className="text-sm" read={size}>
-          Prospects
-        </Sample>
-      ),
-      "text-base": (
-        <Sample className="text-base" read={size}>
-          Prospects
-        </Sample>
-      ),
-      "text-2xl": (
-        <Sample className="text-2xl" read={size}>
-          Prospects
-        </Sample>
-      ),
-      "text-lg, text-xl": (
-        <Sample className="text-lg text-muted-foreground" read={size}>
-          Prospects
-        </Sample>
-      ),
-      "text-3xl to text-9xl": (
-        <Sample className="text-3xl text-muted-foreground" read={size}>
-          Prospects
-        </Sample>
-      ),
-    }}
-  />
-)
-
-const weights = (
-  <LiveOptions
+    values={Object.fromEntries(
+      SIZES.map((c) => [c, <Reading className={c} read={size} />])
+    )}
     items={Object.fromEntries(
-      ["font-normal", "font-medium", "font-semibold", "font-bold"].map((w) => [
-        w,
-        <Sample className={cn("text-sm", w)} read={weight}>
-          Recent Activity
-        </Sample>,
+      SIZES.map((c) => [
+        c,
+        <span className={cn(c, "whitespace-nowrap")}>Aa</span>,
       ])
     )}
   />
 )
 
-const lineHeights = (
+const weights = (
   <LiveOptions
-    items={{
-      "Each size's own": (
-        <Sample className="w-56 text-sm whitespace-normal" read={line} stacked>
-          {NOTE}
-        </Sample>
-      ),
-      "leading-5": (
-        <Sample
-          className="w-56 text-xs leading-5 whitespace-normal"
-          read={line}
-          stacked
-        >
-          {NOTE}
-        </Sample>
-      ),
-      "leading-6": (
-        <Sample
-          className="w-56 text-sm leading-6 whitespace-normal"
-          read={line}
-          stacked
-        >
-          {NOTE}
-        </Sample>
-      ),
-    }}
-  />
-)
-
-const figures = (
-  <LiveOptions
-    items={{
-      "tabular-nums": <Column tabular />,
-      "The font's own": <Column tabular={false} />,
-    }}
-  />
-)
-
-/** Each text style in its classes, with a real case from an Aperia screen. */
-const STYLES: [string, string, string][] = [
-  ["Page title", "text-2xl font-semibold", "Prospects"],
-  ["Figure", "text-2xl font-semibold tabular-nums", "$48,500"],
-  ["Card title", "text-base font-semibold", "Tasks"],
-  ["Panel title", "text-base font-medium", "Edit Prospect"],
-  ["Subheading", "text-sm font-semibold", "Details"],
-  ["Body", "text-sm", "Moved to Proposal"],
-  ["Label", "text-sm font-medium", "Annual Volume"],
-  ["Description", "text-sm text-muted-foreground", "Shown on every invoice."],
-  ["Caption", "text-xs text-muted-foreground", "Updated 2 hours ago"],
-]
-
-const textStyles = (
-  <LiveOptions
-    items={{
-      ...Object.fromEntries(
-        STYLES.map(([name, classes, text]) => [
-          name,
-          <Sample
-            className={cn("text-foreground", classes)}
-            read={sizeAndWeight}
-            stacked
-          >
-            {text}
-          </Sample>,
-        ])
-      ),
-      "Small label": (
-        <span className="flex items-center gap-3">
-          <Badge variant="secondary">Active</Badge>
-          <Sample className="text-xs font-medium" read={sizeAndWeight} stacked>
-            Recent Records
-          </Sample>
-        </span>
-      ),
-    }}
+    values={Object.fromEntries(
+      WEIGHTS.map((c) => [c, <Reading className={c} read={weight} />])
+    )}
+    items={Object.fromEntries(
+      WEIGHTS.map((c) => [
+        c,
+        <span className={cn("text-base whitespace-nowrap", c)}>
+          Recent Activity
+        </span>,
+      ])
+    )}
   />
 )
 
@@ -306,9 +167,6 @@ function Selections({ tabular }: { tabular: boolean }) {
 export const typographyExamples = {
   Sizes: sizes,
   Weights: weights,
-  "Line heights": lineHeights,
-  Figures: figures,
-  "Text styles": textStyles,
   "Use only the steps and weights an Aperia app uses": (
     <DoDont
       good={<LabelAndValue good />}

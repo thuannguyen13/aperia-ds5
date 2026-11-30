@@ -22,7 +22,7 @@ const meta: Meta<typeof Slider> = {
     onValueChange: {
       control: false,
       table: { type: { summary: "(value: number[]) => void" } },
-      description: "Called while people drag a thumb.",
+      description: "Called while users drag a thumb.",
     },
     min: {
       control: "number",
@@ -42,7 +42,7 @@ const meta: Meta<typeof Slider> = {
     disabled: {
       control: "boolean",
       table: { type: { summary: "boolean" } },
-      description: "Stops people from moving the thumbs.",
+      description: "Stops users from moving the thumbs.",
     },
   },
 }
@@ -53,7 +53,12 @@ type Story = StoryObj<typeof Slider>
 /** One thumb on a track. */
 export const Default: Story = {
   render: (args) => (
-    <Slider aria-label="Volume" defaultValue={[50]} className="w-64" {...args} />
+    <Slider
+      aria-label="Volume"
+      defaultValue={[50]}
+      className="w-64"
+      {...args}
+    />
   ),
 }
 
@@ -80,7 +85,7 @@ export const WithSteps: Story = {
   ),
 }
 
-/** A slider that people cannot move. */
+/** A slider that users cannot move. */
 export const Disabled: Story = {
   render: () => (
     <Slider aria-label="Volume" defaultValue={[60]} disabled className="w-64" />

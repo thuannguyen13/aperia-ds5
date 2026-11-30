@@ -119,7 +119,7 @@ export const tabsExamples = {
       caption="The first tab of each list is the one in the state. Hover and Focus are drawn by the tab's own state styles."
     />
   ),
-  "Keep what people need first outside the tabs": (
+  "Keep what users need first outside the tabs": (
     <DoDont
       good={
         <div className="flex w-64 flex-col gap-3">
@@ -150,7 +150,7 @@ export const tabsExamples = {
       badNote="the status sits in the Details tab"
     />
   ),
-  "Use tabs for views people visit in any order": (
+  "Use tabs for views users visit in any order": (
     <DoDont
       good={
         <Tabs defaultValue="notes">

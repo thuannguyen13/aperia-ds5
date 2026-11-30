@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import {
   Badge,
   Breadcrumb,
@@ -28,6 +28,23 @@ const SPAN = {
   9: "col-span-9",
   12: "col-span-12",
 } as const
+
+/** The Value column: the widest the page column grows, as the browser reads it from the class the shell's column carries. */
+function WidestColumn({ className }: { className: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [value, setValue] = useState("")
+  useLayoutEffect(() => {
+    if (ref.current) setValue(getComputedStyle(ref.current).maxWidth)
+  }, [])
+  return (
+    <>
+      <span ref={ref} hidden className={className} />
+      <code className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+        {value}
+      </code>
+    </>
+  )
+}
 
 /** A split on the 12-column grid, each part a labeled block. */
 function SplitDrawing({ parts }: { parts: [keyof typeof SPAN, string][] }) {
@@ -137,6 +154,25 @@ function Columns({
       <div className="col-span-3 grid grid-cols-[minmax(0,1fr)] gap-2">
         {side}
       </div>
+    </div>
+  )
+}
+
+/** A page's sections drawn small: its header, a search, and a card, with the page column's space between them or none. */
+function Sections({ spaced }: { spaced: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex w-full max-w-96 flex-col",
+        spaced ? "gap-5" : "gap-0"
+      )}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-semibold">Tasks</span>
+        <span className="h-6 w-16 rounded-md bg-primary" />
+      </div>
+      <span className="h-8 w-40 rounded-lg bg-control ring-[0.5px] ring-input" />
+      <Block title="Open Tasks" rows={3} />
     </div>
   )
 }
@@ -251,6 +287,10 @@ function Pair({ end }: { end: ReactNode }) {
 export const pageLayoutLive = {
   Widths: (
     <LiveOptions
+      values={{
+        Centered: <WidestColumn className="max-w-360" />,
+        FullWidth: <WidestColumn className="max-w-none" />,
+      }}
       items={{
         Centered: <WidthDrawing full={false} />,
         FullWidth: <WidthDrawing full />,
@@ -295,6 +335,14 @@ export const pageLayoutLive = {
       bad={<BoardTop header={false} />}
       goodNote="the page header above the board's toolbar"
       badNote="a toolbar first, and no title"
+    />
+  ),
+  "Space a page's sections evenly": (
+    <DoDont
+      good={<Sections spaced />}
+      bad={<Sections spaced={false} />}
+      goodNote="each section on its own, the same space apart"
+      badNote="a title and its search box in one box, touching"
     />
   ),
   "Put the page's own work in the main column": (

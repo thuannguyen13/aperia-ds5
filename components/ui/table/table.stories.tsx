@@ -73,7 +73,15 @@ export const WithFooter: Story = {
           <TableRow key={inv.id}>
             <TableCell className="font-medium">{inv.id}</TableCell>
             <TableCell>
-              <Badge variant={inv.status === "Paid" ? "default" : inv.status === "Pending" ? "secondary" : "destructive"}>
+              <Badge
+                variant={
+                  inv.status === "Paid"
+                    ? "default"
+                    : inv.status === "Pending"
+                      ? "secondary"
+                      : "destructive"
+                }
+              >
                 {inv.status}
               </Badge>
             </TableCell>
@@ -95,7 +103,7 @@ export const WithFooter: Story = {
   ),
 }
 
-/** A row that opens its record when people select it, press Enter, or press Space. */
+/** A row that opens its record when users select it, press Enter, or press Space. */
 export const OpensRecord: Story = {
   render: () => (
     <Table>

@@ -1,12 +1,20 @@
 # Money and Numbers
 
-Amounts, counts, and percentages are written one way on every screen, so people read and compare figures the same way wherever they appear.
+Amounts, counts, and percentages follow Aperia's UI Style Guide, so users read and compare figures the same way across the interface.
 
 ## Principles
 
-- A money field shows a $ before the number and commas inside it.
-- A percentage is a whole number followed by %, with no space, such as 42%. With nothing to divide by, it shows a missing value, not 0%.
-- A count is a number and its noun, such as "1 prospect" and "3 prospects".
+- **Numbers are written to be compared.** Users scan figures down a column and across screens, so every amount keeps one format, one precision, and one alignment.
+- **A number never stands alone.** A count carries its noun, and a percentage needs something to divide by, so users always know what a figure measures.
+
+## Behavior
+
+### Interaction
+
+- A money field keeps its $ in front, and commas appear in the number as users type or paste.
+- A space, a letter, or a minus sign is dropped as it is typed or pasted, so the field takes no negative amount. A typed comma is dropped too, and the commas fall back in their places.
+- The field passes the plain number to the app, without the $ and the commas.
+- A field for a hidden amount is disabled and empty, shows XX,XXX after the $, tells a screen reader that the amount is hidden, and gives the reason under it.
 
 ## Options
 
@@ -28,17 +36,17 @@ Amounts, counts, and percentages are written one way on every screen, so people 
 
 ### Write amounts in full
 
-Write every amount with commas. A whole amount has no cents, an amount with cents has two decimals, and an amount under a dollar keeps its zero, as in $0.64.
+Write every amount with its commas, with no cents on a whole amount, two decimals on an amount with cents, and a zero before the point under a dollar, as in $0.64. A shortened amount hides digits, and a dropped zero reads as a different amount.
 
-- **Do:** Write a whole amount without cents and an amount with cents to two decimals, such as $1,840,000 and $12.50.
-- **Don't:** Shorten an amount or drop a zero, such as $1.8M, $1,840K, $12.5, or "1840000 dollars". A shortened amount hides digits, and a missing zero reads as a different amount.
+- **Do:** Write $1,840,000 and $12.50.
+- **Don't:** Write $1.8M, $1,840K, $12.5, or "1840000 dollars".
 
 ### Use the money field for money
 
-A number field shows no $ or commas, and a field that saves "$1,234" stores text. The money field saves the plain number.
+Use the money field for every amount users type. It shows the $ and the commas, and saves the plain number. A number field shows neither, and a text field that holds "$1,234" saves text the app cannot add up.
 
-- **Do:** Use the money field for an amount, such as Monthly Volume, so people see $1,250,000 and the app saves 1250000.
-- **Don't:** Use a number field for an amount, such as Monthly Volume.
+- **Do:** Use the money field for Monthly Volume, so users see $1,250,000 and the app saves 1250000.
+- **Don't:** Use a number or a text field for an amount.
 
 ### Hide an amount with its shape
 
@@ -47,19 +55,34 @@ An amount the viewer may not see reads $XX,XXX, so a column keeps its width and 
 - **Do:** Show $XX,XXX in muted text in the cell for an amount this viewer may not see.
 - **Don't:** Use a blank cell, "Hidden", or asterisks. They change the column's width or read as a missing value.
 
-### Line numbers up
+### Line up the digits of numbers
 
-Right-align a number in a table and use tabular figures in tables and tiles, so digits of the same place sit in one line.
+Right-align numbers in a table, and set numbers in a table or a tile in tabular figures, so the digits of each place sit in one column. Proportional digits shift from row to row.
 
 - **Do:** Right-align amounts, so $48,500 sits over $1,840,000 digit for digit.
-- **Don't:** Left-align a column of numbers or set it in proportional digits. The digits shift from row to row.
+- **Don't:** Left-align a column of numbers, or set it in proportional digits.
 
 ### Write a negative amount in parentheses
 
-Write a negative amount in parentheses and in the destructive color. The parentheses carry the meaning, so the amount reads as negative without the color and without a minus sign.
+Add the destructive color too. The parentheses alone mark the amount as negative, so it still reads that way without the color, and it needs no minus sign.
 
 - **Do:** Write ($125.50) in the destructive color.
 - **Don't:** Write -$125.50, or show the destructive color on an amount with no parentheses.
+
+## Reference
+
+### Formats
+
+Each kind of figure has one format.
+
+| Format | How it reads |
+|---|---|
+| Money field | A $ before the number, with commas in it |
+| Money as text | The amount in full, with no cents on a whole amount and two decimals on an amount with cents |
+| Hidden amount | The shape of a figure, for an amount the viewer may not see |
+| Percentage | A whole number and %, with no space, such as 42%, or a missing value, never 0%, when there is nothing to divide by |
+| Count | A number and its noun, singular for one |
+| Another negative number | In the destructive color, with a minus, such as -12. A negative amount of money is in parentheses instead, as the rule above says. |
 
 ## Composition
 
@@ -86,3 +109,4 @@ Write a negative amount in parentheses and in the destructive color. The parenth
   {HIDDEN_MONEY}
 </span>
 ```
+- A missing amount shows the missing-value mark, never $0, as [Empty States](empty-states.md) sets.

@@ -35,13 +35,13 @@ const meta: Meta<typeof Select> = {
     onValueChange: {
       control: false,
       table: { type: { summary: "(value: string) => void" } },
-      description: "Called with the value of the option people pick.",
+      description: "Called with the value of the option users pick.",
     },
     disabled: {
       control: false,
       table: { type: { summary: "boolean" } },
       description:
-        "Stops people from opening or changing the select. It still takes the keyboard focus, so give its reason in a `FieldDescription` under it.",
+        "Stops users from opening or changing the select. It still takes the keyboard focus, so give its reason in a `FieldDescription` under it.",
     },
   },
 }
@@ -123,7 +123,7 @@ export const SmallTrigger: Story = {
   ),
 }
 
-/** A select people cannot change, with why in the line under it. The keyboard still reaches it, and a screen reader reads the line with it. */
+/** A select users cannot change, with why in the line under it. The keyboard still reaches it, and a screen reader reads the line with it. */
 export const Disabled: Story = {
   render: () => (
     <Field data-disabled className="w-72">

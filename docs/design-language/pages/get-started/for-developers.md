@@ -23,16 +23,16 @@ comes with the package.
 ## Set up the styles
 
 The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's
-classes. The `@source` path is relative to the stylesheet. The app's brand file comes last.
+classes. The `@source` path is relative to the stylesheet. The app's own CSS comes last.
 
 ```css
 @import "tailwindcss";
 @import "aperia-ds5/base.css";
 @source "../node_modules/aperia-ds5/dist";
-@import "./brand.css";
+@import "./app.css";
 ```
 
-The brand file holds only the app's status and chart colors. See [Color](../foundations/color.md) for what an app sets.
+That CSS holds only the app's status and chart colors. See [Color](../foundations/color.md) for what an app sets.
 
 The app wraps its root in `ThemeProvider`, which switches Light and Dark mode:
 

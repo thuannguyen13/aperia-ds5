@@ -5,7 +5,6 @@ import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.
 import { errorsExamples } from "../examples/errors"
 import { SkillDoc } from "../skill-doc"
 import { Captioned } from "../blocks"
-import { errorsAndValidationAnatomy } from "../examples/errors-and-validation-anatomy"
 
 <Meta title="Foundations/States/Errors and Validation" />
 
@@ -13,7 +12,6 @@ import { errorsAndValidationAnatomy } from "../examples/errors-and-validation-an
   source={source}
   after={{
     ...errorsExamples,
-    Anatomy: errorsAndValidationAnatomy,
     Principles: (
       <Captioned caption="A contact form after Save with nothing typed. Each message sits under its field, and focus is on the first field.">
         <Canvas of={SheetFormStories.FieldErrors} sourceState="none" />

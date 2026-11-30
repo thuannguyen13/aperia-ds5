@@ -1,6 +1,6 @@
 # Money Input
 
-A money input lets people type a dollar amount and see it written as money while they type.
+A money input lets users type a dollar amount and see it written as money while they type.
 
 ## When to use
 

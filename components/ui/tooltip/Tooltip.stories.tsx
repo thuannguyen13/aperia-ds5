@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "../button/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./tooltip"
 
 const meta: Meta<typeof TooltipContent> = {
   title: "Components/Communication/Tooltip",
@@ -23,8 +28,12 @@ const meta: Meta<typeof TooltipContent> = {
     side: {
       control: "select",
       options: ["top", "right", "bottom", "left"],
-      description: "Which side of the trigger the tooltip opens on. It flips when there is no room.",
-      table: { type: { summary: '"top" | "right" | "bottom" | "left"' }, defaultValue: { summary: '"top"' } },
+      description:
+        "Which side of the trigger the tooltip opens on. It flips when there is no room.",
+      table: {
+        type: { summary: '"top" | "right" | "bottom" | "left"' },
+        defaultValue: { summary: '"top"' },
+      },
     },
     sideOffset: {
       control: "number",
@@ -37,7 +46,7 @@ const meta: Meta<typeof TooltipContent> = {
 export default meta
 type Story = StoryObj<typeof TooltipContent>
 
-/** A short label that opens when people point at the button or focus it. */
+/** A short label that opens when users point at the button or focus it. */
 export const Default: Story = {
   render: (args) => (
     <Tooltip>
@@ -57,25 +66,33 @@ export const Sides: Story = {
     <>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">Top</Button>
+          <Button variant="outline" size="sm">
+            Top
+          </Button>
         </TooltipTrigger>
         <TooltipContent side="top">Tooltip on top</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">Right</Button>
+          <Button variant="outline" size="sm">
+            Right
+          </Button>
         </TooltipTrigger>
         <TooltipContent side="right">Tooltip on right</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">Bottom</Button>
+          <Button variant="outline" size="sm">
+            Bottom
+          </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom">Tooltip on bottom</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">Left</Button>
+          <Button variant="outline" size="sm">
+            Left
+          </Button>
         </TooltipTrigger>
         <TooltipContent side="left">Tooltip on left</TooltipContent>
       </Tooltip>

@@ -1,6 +1,6 @@
 # Spinner
 
-A spinner tells people that work they started is running, so they know to wait and do not press again.
+A spinner tells users that work they started is running, so they know to wait and do not press again.
 
 ## When to use
 
@@ -13,16 +13,16 @@ It fits a button while its action runs, such as Save Changes, and a file's row w
 
 ## When not to use
 
-- For a page or a card whose content is loading, where the shape of what is coming is known and people see where it will
+- For a page or a card whose content is loading, where the shape of what is coming is known and users see where it will
   land, use a [Skeleton](skeleton.md). [Loading](../foundations/loading.md) says why a spinner never fills an empty
   page.
-- For a task whose amount done is known and that people watch, which shows how far it has come, use a
+- For a task whose amount done is known and that users watch, which shows how far it has come, use a
   [Progress](progress.md) bar.
 
 ## Principles
 
-- A spinner sits beside the words of the work it shows, such as a button's label or a file row's Uploading.
-- In a button, the spinner sits before the label.
+- **A spinner sits beside the words of its work.** Such as a button's label or a file's Uploading, so users know what
+  is working.
 
 ## Behavior
 

@@ -1,39 +1,36 @@
 # Dialog
 
-A dialog brings a focused task into view without taking people away from the current page.
+A dialog brings a focused task into view without taking users away from the current page.
 
 ## When to use
 
 Use a dialog when all of these hold:
-- The task needs people's attention until they finish it or close it, and the page waits behind it.
-- People come back to the same place on the page when it closes.
+- The task needs users' attention until they finish it or close it, and the page waits behind it.
+- Users come back to the same place on the page when it closes.
 - The task is neither a confirmation nor a record's form, which take the components under When not to use.
 
-It fits rows people check before they save, such as an import's review. It fits a task that needs a few fields before
-it runs, such as Approve with a risk tier and its terms. It also fits a summary people read and close, such as the
-record of a change just applied, and a setup flow the first time people open the app.
+It fits rows users check before they save, such as an import's review. It fits a task that needs a few fields before
+it runs, such as Approve with a risk tier and its terms. It also fits a summary users read and close, such as the
+record of a change just applied, and a setup flow the first time users open the app.
 
 ## When not to use
 
-- For a consequence people must confirm before it happens, rather than a task they work through, use an
+- For a consequence users must confirm before it happens, rather than a task they work through, use an
   [Alert Dialog](alert-dialog.md). A new status with only a reason to write is such a confirmation, with the reason
   field in it.
 - For a form that adds or edits a record, even a short one, use a [Sheet Form](sheet-form.md). This is Aperia's
-  convention, so people find every record's form in the same place in every app. See
+  convention, so users find every record's form in the same place in every app. See
   [Forms in Sheets](../patterns/forms-in-sheets.md).
-- For a record's details that people read with the page still in view behind them, use a [Sheet](sheet.md).
-- For a few controls tied to one button, which close as soon as people click elsewhere and dim nothing, use a
+- For a record's details that users read with the page still in view behind them, use a [Sheet](sheet.md).
+- For a few controls tied to one button, which close as soon as users click elsewhere and dim nothing, use a
   [Popover](popover.md).
-- For the app-wide search, which lists results as people type and fills a phone's screen, use a
+- For the app-wide search, which lists results as users type and fills a phone's screen, use a
   [Command](command.md) dialog, as [Global Search](../patterns/global-search.md) builds it.
 
 ## Principles
 
-- Its title names the task, such as Send Back or Review Import. See [Copy](../foundations/copy.md).
-- Its footer holds Cancel, then the action at the right. A dialog that only shows something ends with Close instead.
-  See the rule on naming a dialog's exit on [Errors and Validation](../foundations/errors-and-validation.md).
-- The dialog closes when its action goes through, and a toast states the result. A dialog that runs a long task, such
-  as an import, shows the result in its content instead, and its footer then holds Close.
+- **The title names the task.** Such as Send Back or Review Import, so users know what they are doing before reading on.
+- **When the action goes through, the dialog gets out of the way.** It closes and a toast states the result. A long task, such as an import, shows its result inside and ends with Close instead.
 
 ## Behavior
 
@@ -43,7 +40,7 @@ record of a change just applied, and a setup flow the first time people open the
   while the dialog is open.
 - On a tablet or a desktop, a dialog takes the width of its size, 384, 672, or 1152 wide, and stops 16 from each edge
   of a narrower screen. On a phone, every size spans the screen less 16 on each side.
-- Its height fits its content, up to the screen's height less 24 above and below. A size sets the width only.
+- Its height fits its content, up to the screen's height less 24 above and below, at every width. A size sets the width only.
 - Its header and footer stay in view, and only the content between them scrolls.
 - A long title stays on one line and ends in "…".
 - On a phone, the footer's buttons stack, with the action on top.
@@ -62,20 +59,20 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 | State | Escape, a click outside, the ×, or Cancel |
 |---|---|
 | Nothing typed, or no unsaved input | Closes the dialog at once |
-| Something typed and not saved | Opens Discard Changes? over the dialog first |
+| Something typed and not saved | Opens Unsaved Changes over the dialog first |
 | Its action running | Does nothing. The × is hidden, and Cancel and the action are disabled. |
 
-- In Discard Changes?, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was.
+- In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was.
   Discard Changes closes both.
 - An action that goes through closes the dialog with no question, even with something typed.
 - A dialog with no × still closes on Escape and on a click outside.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Open | The title, the content, and the footer's buttons | Work through the task, or close the dialog |
-| Asking | Discard Changes? over the dialog, after a close with something typed | Continue Editing, or discard what they typed |
+| Asking | Unsaved Changes over the dialog, after a close with something typed | Continue Editing, or discard what they typed |
 | Working | No ×, the footer's buttons disabled, and a spinner beside the action's label | Wait. Nothing closes the dialog. |
 | Refused | The error just above the footer, with everything typed kept | Fix the problem and try again, or close the dialog |
 | Done | The dialog closed and a toast, or a long task's result in the dialog with Close | Go on with the page |
@@ -84,7 +81,7 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 
 - Which size fits its content.
 - Whether the dialog has a description under its title.
-- Whether what people typed counts as unsaved, so a close asks Discard Changes? first.
+- Whether what users typed counts as unsaved, so a close shows Unsaved Changes first.
 - The words of its title, description, and action. See [Copy](../foundations/copy.md).
 - Its own checks, and the error it shows when the action is refused. See
   [Errors and Validation](../foundations/errors-and-validation.md).
@@ -93,27 +90,27 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 
 ### Sizes
 
-| Size | Width | For |
+| Size | Width on a tablet or a desktop | For |
 |---|---|---|
 | `default` | 384 | A short step with a few fields, or a short message or summary, such as Send Back |
 | `lg` | 672 | A longer read or two columns, such as rows of several fields each, cards side by side, or a list to pick from |
-| `xl` | 1152 | A table people check, such as an import's rows or new prices |
+| `xl` | 1152 | A table users check, such as an import's rows or new prices |
 
 ## Choosing a size
 
 | Rule | Why |
 |---|---|
 | Use `default` for a few fields in one column, a short message, or a short summary. | One narrow column keeps the eye on the task. |
-| Use `lg` for fields or cards side by side, a list to pick from, or text people read at length. | Two columns at the default width squeeze every field. |
-| Use `xl` for a table people check. | A table's columns need the room, and the page still shows at the dialog's edges. |
+| Use `lg` for fields or cards side by side, a list to pick from, or text users read at length. | Two columns at the default width squeeze every field. |
+| Use `xl` for a table users check. | A table's columns need the room, and the page still shows at the dialog's edges. |
 | Give the dialog a width of its own only when a table needs more room than `xl`. | Every other dialog then matches the same three widths in every app. |
 
 ## Rules
 
 ### Open one dialog at a time
 
-A second dialog over the first stacks a second dimmed layer, and people lose which task they are in. Discard Changes?
-is the one exception, which the dialog opens over itself when people close it with something typed.
+A second dialog over the first stacks a second dimmed layer, and users lose which task they are in. Unsaved Changes
+is the one exception, which the dialog opens over itself when users close it with something typed.
 
 - **Do:** Close the first dialog before the next one opens, or show the next step inside the same dialog.
 - **Don't:** Open a second dialog over one that is still open, such as a confirmation over a review.
@@ -136,13 +133,14 @@ the dialog for a screen reader, and a × drawn by the app has no label.
 
 ## Composition
 
+- Write the title as [Copy](../foundations/copy.md) sets. The footer holds Cancel, then the action at the right; a dialog that only shows something ends with Close, as the Action words on Copy set.
 - `Dialog` holds `DialogTrigger` and `DialogContent`. `DialogContent` holds `DialogHeader` with `DialogTitle` and
   `DialogDescription`, then the content, then `DialogFooter`.
 - `DialogTrigger` takes `asChild` around the button that opens the dialog, so focus returns to that button when the
   dialog closes. See [Accessibility](../foundations/accessibility.md).
 - `DialogContent` takes `size`, such as `size="xl"` for a review's table. A `sm:max-w-*` class of the app's own replaces
   the size's width, for a table that needs more room than `xl`.
-- Cancel is a [`Button`](button.md) with the Outline variant inside `DialogClose`, so it asks Discard Changes? as the
+- Cancel is a [`Button`](button.md) with the Outline variant inside `DialogClose`, so it shows Unsaved Changes as the
   × does. A Cancel that sets the app's own state closes without asking. A dialog that only shows something ends with
   Close, which `DialogFooter`'s `showCloseButton` adds.
 - A dialog with fields takes `open` and `onOpenChange`, and wraps its header, fields, and footer in one `form`, whose
@@ -160,7 +158,7 @@ the dialog for a screen reader, and a × drawn by the app has no label.
   moves from review to result.
 - A table or a list of items in a dialog sits in a [`Card`](card.md).
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:3e7930d867e3 -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:98835e1a755e -->
 
 ## Usage
 
@@ -623,7 +621,7 @@ export function DialogSizes() {
 
 ### Unsaved Input
 
-Type a reason, then press Escape, click outside, or press the × or Cancel: the dialog asks Discard Changes? first. With nothing typed, it closes at once. Send Back runs for a moment and closes it without asking.
+Type a reason, then press Escape, click outside, or press the × or Cancel: the dialog shows Unsaved Changes first. With nothing typed, it closes at once. Send Back runs for a moment and closes it without asking.
 
 ```tsx
 export function DialogUnsavedInput() {
@@ -700,8 +698,8 @@ export function DialogWithoutCloseButton() {
 | --- | --- | --- | --- |
 | `open` | `boolean` |  | Whether the dialog is open, for a dialog the app opens and closes itself. |
 | `defaultOpen` | `boolean` | `false` | Whether the dialog starts open, for a dialog that keeps its own state. |
-| `onOpenChange` | `(open: boolean) => void` |  | Called when the dialog opens or closes. Not called for a close that `dirty` asks about first, until people discard, nor for one while `pending`. |
-| `dirty` | `boolean` |  | Whether something was typed. Escape, a click outside, the × and Cancel (`DialogClose`) then ask Discard Changes? before the dialog closes. An action that went through closes it by setting `open` to false, which asks nothing. |
+| `onOpenChange` | `(open: boolean) => void` |  | Called when the dialog opens or closes. Not called for a close that `dirty` asks about first, until users discard, nor for one while `pending`. |
+| `dirty` | `boolean` |  | Whether something was typed. Escape, a click outside, the × and Cancel (`DialogClose`) then show Unsaved Changes before the dialog closes. An action that went through closes it by setting `open` to false, which asks nothing. |
 | `pending` | `boolean` |  | Whether the dialog's action runs. The dialog ignores every close, hides its ×, and disables its footer's buttons. |
 
 ### DialogContent

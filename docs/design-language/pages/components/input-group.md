@@ -1,13 +1,13 @@
 # Input Group
 
-An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one edge, so people
+An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one edge, so users
 read them as one field.
 
 ## When to use
 
 Use an input group when both of these hold:
-- People type the value, on one line or on several.
-- Something goes with the value, such as a unit, an icon, a button, or a title, and either stays in view while people
+- Users type the value, on one line or on several.
+- Something goes with the value, such as a unit, an icon, a button, or a title, and either stays in view while users
   type or acts on the value.
 
 It fits a search with its icon, a rate with its %, a secret with a Show button, and a message box with a Send button.
@@ -16,19 +16,19 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 
 - For a value with nothing beside it, use an [Input](input.md) or a [Textarea](textarea.md). A name for the whole
   field, such as Commission, is the field's label above it, not an addon.
-- For a dollar amount, which adds the $ and the commas as people type, use a [Money Input](money-input.md). A $ in an
+- For a dollar amount, which adds the $ and the commas as users type, use a [Money Input](money-input.md). A $ in an
   addon only shows the sign.
 - For a search over a list, which sits on the list's toolbar and filters at once, use the
   [List Toolbar](list-toolbar.md).
-- For a value people pick from records they search, such as a prospect, use a [Combobox](combobox.md). A group holds
-  text people type.
+- For a value users pick from records they search, such as a prospect, use a [Combobox](combobox.md). A group holds
+  text users type.
 - For an action on the whole form or record, such as Save, use a [Button](button.md) in the form's footer. A button in a
   group acts only on its value.
 
 ## Principles
 
-- A prefix or a unit stays in view while people type, so no one types the $ or the % themselves.
-- An icon or a prefix sits at the start of the group, and a unit or a button that acts on the value sits at its end.
+- **A prefix or a unit stays in view.** It stays while users type, so nobody types the $ or the % themselves.
+- **What describes the value comes first, and what acts on it comes last.** An icon or a prefix sits at the start, and a unit or a button that acts on the value sits at the end.
 
 ## Behavior
 
@@ -36,9 +36,9 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 
 - A group spans its container, so the app sets a narrower width for a short value, such as a percent. The control takes
   the width the addons leave, and a longer value scrolls inside it.
-- A group with several lines of text starts as tall as its text box and grows as people type, until the text is 240 tall.
-  Past that the text scrolls inside the group, and a title above it or buttons under it stay in view.
-- The text is larger on a phone than on a desktop screen, as an input's is.
+- A group with several lines of text starts as tall as its text box and grows as users type, until the text is 240 tall
+  at every width. Past that the text scrolls inside the group, and a title above it or buttons under it stay in view.
+- The text is larger below 768 wide than on a wider screen, as an input's is.
 
 ### Interaction
 
@@ -48,19 +48,19 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
   unless the app sets it to.
 - A screen reader reads the control by its label. It announces the group and each addon as a group with no name of its
   own.
-- Tab skips a group's disabled control. It stops on a read-only control, whose text people can select but not change.
+- Tab skips a group's disabled control. It stops on a read-only control, whose text users can select but not change.
 - In a text box, Enter adds a line and leaves the form unsubmitted.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Empty | The placeholder, in muted text, between the addons | Type |
 | Focused | A ring around the whole group | Type, or Tab to a button |
 | Invalid | A red edge around the whole group, with the error under it in its field | Fix the value |
 | Disabled | The group gray, with its text dimmed | Read it. The control takes no focus. |
 
-A button that is disabled while the control is not leaves the group as it is, and people can still type.
+A button that is disabled while the control is not leaves the group as it is, and users can still type.
 
 ## The app decides
 
@@ -97,9 +97,9 @@ The rules run in order.
 | Rule | Why |
 |---|---|
 | Use `block-start` for a title above a text box, and `block-end` for its buttons. | A text box has several lines, so a title or a button beside the text would crowd it. |
-| Use `inline-end` for a button that acts on the value. | The button sits where the value ends, so people reach it after typing. |
+| Use `inline-end` for a button that acts on the value. | The button sits where the value ends, so users reach it after typing. |
 | Use `inline-end` for a unit that follows the number, such as %. | The unit reads after the figure it measures. |
-| Use `inline-start` for an icon and for a symbol that comes before the figure, such as + or $. | People read the symbol before the figure, and the icon names the group's job, such as Search. |
+| Use `inline-start` for an icon and for a symbol that comes before the figure, such as + or $. | Users read the symbol before the figure, and the icon names the group's job, such as Search. |
 
 ## Choosing a button size
 

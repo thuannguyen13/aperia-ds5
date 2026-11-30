@@ -1,12 +1,12 @@
 # Accordion
 
-An accordion keeps a list of sections short on the screen, so people open only the sections they need to read.
+An accordion keeps a list of sections short on the screen, so users open only the sections they need to read.
 
 ## When to use
 
 Use an accordion when all of these hold:
 - The page holds several sections, each a heading with content under it.
-- People need some of the sections, and the headings tell them which.
+- Users need some of the sections, and the headings tell them which.
 - The sections stack on the page, and opening one only moves the other sections down.
 
 It fits a list of questions with answers, and a playbook's situations with what to say in each. It fits detail sections in
@@ -14,7 +14,7 @@ a record's side column. It also fits a phone's page, when every section in full 
 
 ## When not to use
 
-- For one section that people hide to make room, use a [Collapsible](collapsible.md). An accordion is a list, which moves
+- For one section that users hide to make room, use a [Collapsible](collapsible.md). An accordion is a list, which moves
   focus between its headings with the arrow keys, and can keep one section open.
 - For views that replace one another in the same place, use [Tabs](tabs.md). An accordion's sections stack, and an open
   one pushes the other sections down.
@@ -22,8 +22,7 @@ a record's side column. It also fits a phone's page, when every section in full 
 
 ## Principles
 
-- Each section is a heading with a chevron at its end, and a divider separates it from the next.
-- A closed section shows only its heading, so a heading names what its section holds, such as Refund Policy.
+- **A heading names its section.** A closed section shows only its heading, so the heading says what the section holds, such as Refund Policy.
 
 ## Behavior
 
@@ -52,7 +51,7 @@ a record's side column. It also fits a phone's page, when every section in full 
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Closed | The heading, with a chevron that points down | Open it |
 | Open | The heading with a chevron that points up, and the content under it | Read it, or close it |
@@ -72,7 +71,7 @@ a record's side column. It also fits a phone's page, when every section in full 
 | Type | What opens | For |
 |---|---|---|
 | `single` | One section at a time. Pressing the open heading closes it. | A list of questions with answers, read one at a time |
-| `multiple` | Any number of sections | Sections people read together, such as a playbook's situations |
+| `multiple` | Any number of sections | Sections users read together, such as a playbook's situations |
 
 ## Choosing a type
 
@@ -80,7 +79,7 @@ The rules run in order, and the first one that fits decides.
 
 | Rule | Why |
 |---|---|
-| Use `single` for a list of questions that people scan and read one at a time. | One open section keeps the list short on the screen. |
+| Use `single` for a list of questions that users scan and read one at a time. | One open section keeps the list short on the screen. |
 | Use `multiple` for every other list. | Closing one section to read the next loses the reader's place. |
 
 ## Composition

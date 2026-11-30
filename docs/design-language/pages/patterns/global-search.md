@@ -1,11 +1,11 @@
 # Global Search
 
-Global search lets people open any record by typing part of its name, from any page.
+Global search lets users open any record by typing part of its name, from any page.
 
 ## When to use
 
 Use global search when all of these hold:
-- People know part of a record's name, and the page they are on does not hold it.
+- Users know part of a record's name, and the page they are on does not hold it.
 - Picking a result opens that record's page.
 - The search covers the whole app, so its results come from more than one list.
 
@@ -18,10 +18,9 @@ It fits finding a prospect, a contact, or an opportunity from any page.
 
 ## Principles
 
-- Global search opens as a dialog in the middle of the window, over every pane.
-- The dialog has a search field at the top and the results below, grouped under a heading for each kind of record.
-- Only the kinds with matches show.
-- Opening a result closes the dialog, and on a phone it closes the sidebar too, so the record is not covered. Closing the dialog clears what was typed.
+- **Results come grouped by kind.** Each kind of record has its own heading, and only kinds with matches show, so users scan straight to the kind they want.
+- **Opening a result gets out of the way.** Search closes as the record opens, and on a phone the sidebar closes too, so nothing covers the record.
+- **Each search starts fresh.** Closing search clears what was typed, so users never reopen it to a stale query.
 
 ## The app decides
 
@@ -35,7 +34,7 @@ It fits finding a prospect, a contact, or an opportunity from any page.
 
 ### Open search in one dialog, from anywhere
 
-The Search entry and ⌘K open the same dialog on every page. People lose their place when search is a page of its own. See [App Shell](../foundations/app-shell.md) for where the entry sits.
+The Search entry and ⌘K open the same dialog on every page. Users lose their place when search is a page of its own. See [App Shell](../foundations/app-shell.md) for where the entry sits.
 
 - **Do:** Open the one dialog from the entry and from the shortcut, such as from a record's page or a list.
 - **Don't:** Give search a page of its own, or a second dialog for the same records.
@@ -56,9 +55,10 @@ While new results load, keep the last results on screen, dimmed, until the new o
 
 ## Composition
 
+- Search opens as a dialog in the middle of the window, over every pane, with its field at the top and the results below.
 - The Search entry is `SidebarSearch`, first in the sidebar's menu, in a [`SidebarMenuItem`](../components/sidebar.md). In an app with a top bar, `TopBarSearch` takes its place in the [`TopBar`](../components/top-bar.md). Use one, never both. Each opens the app's dialog on a click and on ⌘K.
 - The dialog is a [`CommandDialog`](../components/command.md) holding a `Command`. See Command for the keyboard, the marked result, and where focus goes as the dialog opens and closes. Set the dialog's `title` and `description`, such as "Search".
-- Set `shouldFilter={false}` on `Command` when the server has already matched. Filtering again in the browser hides valid results. See [Motion](../foundations/motion.md) for rendering a list that changes while people type.
+- Set `shouldFilter={false}` on `Command` when the server has already matched. Filtering again in the browser hides valid results. See [Motion](../foundations/motion.md) for rendering a list that changes while users type.
 - Each kind is a `CommandGroup`, and each result is a `CommandItem` with the record's [`Avatar`](../components/avatar.md) and the name marked with `matchRange`.
 - When nothing matches, render `NoResults`. See [Empty States](../foundations/empty-states.md).
 - When a result opens, close the dialog, and on a phone call `setOpenMobile(false)` from `useSidebar`. A field the app controls is cleared by the app as the dialog closes.

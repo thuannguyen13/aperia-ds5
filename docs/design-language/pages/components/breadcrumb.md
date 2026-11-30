@@ -1,29 +1,24 @@
 # Breadcrumb
 
-A breadcrumb shows people where a page sits in the app and takes them back up to any level above it.
+A breadcrumb shows users where a page sits in the app and takes them back up to any level above it.
 
 ## When to use
 
 Use a breadcrumb when both of these hold:
-- The page sits under other pages, such as a record under its list, and people may need to go back up to one of them.
-- The trail follows where the page sits, not how people reached it, so it reads the same from every route. See
+- The page sits under other pages, such as a record under its list, and users may need to go back up to one of them.
+- The trail follows where the page sits, not how users reached it, so it reads the same from every route. See
   [Page Layout](../foundations/page-layout.md).
 
-It fits the pane header of every page in the shell. It also fits a screen outside a pane header that people open from
+It fits the pane header of every page in the shell. It also fits a screen outside a pane header that users open from
 a list, such as a report opened from a queue.
 
 ## When not to use
 
 - To put the breadcrumb in a page's pane header, use [`AppHeader`](app-shell.md). It builds the trail from the route
   and fills the last crumb with the page's title, so a second trail in the page repeats it.
-- For views of one page that people switch between without leaving it, use [Tabs](tabs.md). A breadcrumb lists levels
+- For views of one page that users switch between without leaving it, use [Tabs](tabs.md). A breadcrumb lists levels
   above the page, not views of it.
 - For moving between the app's sections, which are not levels above the page, use the [Sidebar](sidebar.md).
-
-## Principles
-
-- The trail starts with the page's section and ends with the page's own name, such as Prospects, then Northwind
-  Payments. See [Page Layout](../foundations/page-layout.md).
 
 ## Behavior
 
@@ -47,7 +42,7 @@ a list, such as a report opened from a queue.
 
 ### States and feedback
 
-| State | What people see | What people can do |
+| State | What users see | What users can do |
 |---|---|---|
 | Link crumb | The crumb in muted text, which takes full-contrast text on hover | Select it to go to its level |
 | Current page | The last crumb in full-contrast text, with no link | Read it. Tab skips it. |
@@ -63,13 +58,14 @@ a list, such as a report opened from a queue.
 
 ### End the trail with the current page, not a link
 
-The last crumb names the page people are on. A link to it goes nowhere, and a screen reader offers it as a place to go.
+The last crumb names the page users are on. A link to it goes nowhere, and a screen reader offers it as a place to go.
 
 - **Do:** Show the last crumb as plain text, such as a record's name.
 - **Don't:** Link the last crumb to its own page, such as to the record's page.
 
 ## Composition
 
+- The trail starts with the page's section and ends with the page's own name, such as Prospects, then Northwind Payments, as [Page Layout](../foundations/page-layout.md) sets.
 - `Breadcrumb` holds a `BreadcrumbList`. Each crumb is a `BreadcrumbItem` with a `BreadcrumbLink`, or a
   `BreadcrumbPage` for the last, and a `BreadcrumbSeparator` sits between them.
 - A link takes `asChild` around the app's router link, so a click does not reload the page.
