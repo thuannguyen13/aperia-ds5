@@ -1,5 +1,5 @@
 import { GripVerticalIcon } from "lucide-react"
-import { Button, Input, ListPager } from "aperia-ds5"
+import { Button, Input, ListPager, pagingAddress } from "aperia-ds5"
 import { DoDont } from "../blocks"
 
 const NOUN = ["merchant", "merchants"] as const
@@ -8,20 +8,28 @@ const noop = () => {}
 function Footer({
   page,
   total,
+  pageSize = 25,
   href,
 }: {
   page: number
   total: number
+  pageSize?: number
   href?: boolean
 }) {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full">
       <ListPager
         page={page}
         total={total}
+        pageSize={pageSize}
         noun={NOUN}
         onPageChange={noop}
-        href={href ? (to) => `?page=${to}` : undefined}
+        onPageSizeChange={noop}
+        href={
+          href
+            ? (to, size) => pagingAddress("", { page: to, pageSize: size })
+            : undefined
+        }
       />
     </div>
   )
@@ -63,7 +71,7 @@ export const pagingRuleExamples = {
       good={<Footer page={1} total={312} />}
       goodNote="one count, under the list"
       bad={
-        <div className="flex w-full max-w-xl flex-col gap-2">
+        <div className="flex w-full flex-col gap-2">
           <span className="text-sm text-muted-foreground">312 merchants</span>
           <Footer page={1} total={80} />
         </div>
@@ -83,10 +91,10 @@ export const pagingRuleExamples = {
   "Keep the page in the address": (
     <DoDont
       stack
-      good={<Footer page={4} total={312} href />}
-      goodNote="each page is a link, such as ?page=4"
-      bad={<Footer page={4} total={312} />}
-      badNote="each page is only in the app's memory"
+      good={<Footer page={4} total={312} pageSize={50} href />}
+      goodNote="each page is a link that carries the size, such as ?page=4&size=50"
+      bad={<Footer page={4} total={312} pageSize={50} />}
+      badNote="the page and the size are only in the app's memory"
     />
   ),
 }

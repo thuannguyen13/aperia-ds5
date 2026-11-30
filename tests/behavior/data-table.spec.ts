@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory } from "../support"
+import { test, expect, openStory, boxOf, PHONE } from "../support"
 
 // Data Table: docs/design-language/pages/components/data-table.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/data-table): Default (12 merchants; Volume stored as a number, shown as "$482,150"), Many
@@ -184,28 +184,139 @@ test.describe("Pages and sort", () => {
     await expect(root(page).getByText("1–25 of 57 merchants")).toBeVisible()
   })
 
-  test("When headings sort too, pressing a heading sorts by that column, first in the column's own direction and then in the other. A heading never returns the list to its default order", async ({
+  test("The list returns to page 1 after a new page size", async ({ page }) => {
+    await openStory(page, story("many-rows"))
+    await root(page).getByRole("link", { name: "Page 2" }).click()
+    await expect(root(page).getByText("26–50 of 57 merchants")).toBeVisible()
+    await root(page).getByRole("combobox", { name: "Rows per Page" }).click()
+    await page.getByRole("option", { name: "50" }).click()
+    await expect(root(page).locator("[aria-current=page]")).toHaveText("1")
+  })
+
+  test('Picking 50 in Rows per Page shows 50 rows on each page, and the count follows, such as "1–50 of 57 merchants"', async ({
+    page,
+  }) => {
+    await openStory(page, story("many-rows"))
+    const rows = root(page).locator("[data-slot=table-body] [data-slot=table-row]")
+    await expect(rows).toHaveCount(25)
+    await root(page).getByRole("combobox", { name: "Rows per Page" }).click()
+    await page.getByRole("option", { name: "50" }).click()
+    await expect(rows).toHaveCount(50)
+    await expect(root(page).getByText("1–50 of 57 merchants")).toBeVisible()
+    await root(page).getByRole("link", { name: "Page 2" }).click()
+    await expect(rows).toHaveCount(7)
+    await expect(root(page).getByText("51–57 of 57 merchants")).toBeVisible()
+  })
+
+  test("The box's footer, under a divider, is a List Pager: the pager sits inside the table's box, after the table", async ({
+    page,
+  }) => {
+    await openStory(page, story("many-rows"))
+    const card = root(page).locator("[data-slot=card]")
+    await expect(card).toHaveCount(1)
+    const footer = card.locator(":scope > [data-slot=card-footer]")
+    await expect(footer.locator("[data-slot=list-pager]")).toBeVisible()
+    // The footer comes after the table in the card, and is not a row of the table.
+    const order = await card.evaluate((el) => [...el.children].map((child) => child.getAttribute("data-slot")))
+    expect(order.indexOf("card-footer")).toBeGreaterThan(order.indexOf("table-container"))
+    await expect(root(page).locator("tfoot [data-slot=list-pager]")).toHaveCount(0)
+    const table = await boxOf(page, "[data-slot=card] [data-slot=table-container]")
+    const pager = await boxOf(page, "[data-slot=card] [data-slot=card-footer]")
+    expect(pager.y).toBeGreaterThanOrEqual(table.bottom - 1)
+  })
+
+  test("A list that fits one page shows its count alone in the box's footer", async ({ page }) => {
+    await openStory(page, story("default"))
+    const footer = root(page).locator("[data-slot=card] > [data-slot=card-footer]")
+    await expect(footer).toHaveText("12 merchants")
+    await expect(footer.getByRole("combobox", { name: "Rows per Page" })).toHaveCount(0)
+  })
+
+  test("The footer has the count at its left end, the pages in the middle, and Rows per Page at its right end", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1200, height: 900 })
+    await openStory(page, story("many-rows"))
+    const footer = await boxOf(page, "[data-slot=list-pager]")
+    const pages = await boxOf(page, "[data-slot=list-pager] nav")
+    const counted = await boxOf(page, "[data-slot=list-pager] p")
+    const size = await boxOf(page, "[data-slot=list-pager-size]")
+    expect(counted.x).toBeLessThanOrEqual(footer.x + 1)
+    expect(size.right).toBeGreaterThanOrEqual(footer.right - 1)
+    expect(Math.abs(pages.x + pages.width / 2 - (footer.x + footer.width / 2))).toBeLessThanOrEqual(3)
+  })
+
+  test("Headings sort by default. Pressing a heading sorts by that column, first in the column's own direction and then in the other", async ({
+    page,
+  }) => {
+    await openStory(page, story("default"))
+    const heading = root(page).getByRole("columnheader", { name: "Merchant" })
+    const button = heading.getByRole("button", { name: "Merchant", exact: true })
+    await expect(heading).toHaveAttribute("aria-sort", "none")
+    await button.click()
+    await expect(heading).toHaveAttribute("aria-sort", "ascending")
+    await button.click()
+    await expect(heading).toHaveAttribute("aria-sort", "descending")
+    // A column that starts highest first starts descending.
+    const volume = root(page).getByRole("columnheader", { name: "Volume" })
+    await volume.getByRole("button", { name: "Volume", exact: true }).click()
+    await expect(volume).toHaveAttribute("aria-sort", "descending")
+    await expect(heading).toHaveAttribute("aria-sort", "none")
+  })
+
+  test("With a Sort button, Sort sets the list's one order, a heading never returns the list to its own order, and Sort does", async ({
     page,
   }) => {
     await openStory(page, story("heading-sort"))
     const heading = root(page).getByRole("columnheader", { name: "Merchant" })
-    const button = heading.getByRole("button", {
-      name: "Merchant",
-      exact: true,
-    })
-    await expect(heading).toHaveAttribute("aria-sort", "none")
+    const button = heading.getByRole("button", { name: "Merchant", exact: true })
+    await button.click()
+    await expect((await merchantsShown(page)).first()).toHaveText("Blue Fern Florist")
+    await button.click()
+    await expect((await merchantsShown(page)).first()).toHaveText("Tidewater Books")
     await button.click()
     await expect(heading).toHaveAttribute("aria-sort", "ascending")
-    await expect((await merchantsShown(page)).first()).toHaveText(
-      "Blue Fern Florist"
-    )
+    await root(page).getByRole("button", { name: "Sort by Merchant, ascending" }).click()
+    await page.getByRole("radio", { name: "Default order" }).click()
+    await expect(heading).toHaveAttribute("aria-sort", "none")
+  })
+
+  test("With no Sort button, a third press on the heading returns the list to its own order", async ({ page }) => {
+    await openStory(page, story("plain-columns"))
+    await expect(root(page).getByRole("button", { name: /^Sort/ })).toHaveCount(0)
+    const shown = await merchantsShown(page)
+    const own = await shown.allTextContents()
+    const heading = root(page).getByRole("columnheader", { name: "Merchant" })
+    const button = heading.getByRole("button", { name: "Merchant", exact: true })
+    await button.click()
+    await expect(heading).toHaveAttribute("aria-sort", "ascending")
+    await expect(shown.first()).toHaveText("Blue Fern Florist")
     await button.click()
     await expect(heading).toHaveAttribute("aria-sort", "descending")
-    await expect((await merchantsShown(page)).first()).toHaveText(
-      "Tidewater Books"
-    )
+    await expect(shown.first()).toHaveText("Tidewater Books")
     await button.click()
-    await expect(heading).toHaveAttribute("aria-sort", "ascending")
+    await expect(heading).toHaveAttribute("aria-sort", "none")
+    await expect(shown).toHaveText(own)
+  })
+
+  test("A sort picked in Sort shows on its column's heading, with its direction", async ({ page }) => {
+    await openStory(page, story("default"))
+    await root(page).getByRole("button", { name: /^Sort/ }).click()
+    await page.getByRole("radio", { name: "Volume" }).click()
+    await page.keyboard.press("Escape")
+    const volume = root(page).getByRole("columnheader", { name: "Volume" })
+    await expect(volume).toHaveAttribute("aria-sort", "descending")
+    await expect(volume.locator("svg.lucide-arrow-down-wide-narrow")).toBeVisible()
+    await root(page).getByRole("button", { name: /^Sort by Volume/ }).click()
+    await page.getByRole("radio", { name: "Ascending" }).click()
+    await expect(volume).toHaveAttribute("aria-sort", "ascending")
+    await expect(volume.locator("svg.lucide-arrow-up-narrow-wide")).toBeVisible()
+  })
+
+  test("headingSort={false} keeps the headings plain text", async ({ page }) => {
+    await openStory(page, story("plain-headings"))
+    await expect(root(page).locator("[data-slot=table-header] [data-slot=button]")).toHaveCount(0)
+    await expect(root(page).getByRole("columnheader", { name: "Merchant" })).not.toHaveAttribute("aria-sort")
   })
 
   test("A heading and Sort show the same sort at once, and a pressed heading keeps focus", async ({
@@ -240,7 +351,12 @@ test.describe("Pages and sort", () => {
       root(page).getByRole("columnheader", { name: "Volume" })
     ).toHaveAttribute("aria-sort", "none")
     await expect(
-      root(page).getByRole("columnheader", { name: "Email" }),
+      root(page).getByRole("columnheader", { name: "Email" })
+    ).toHaveAttribute("aria-sort", "none")
+    // The checkbox column holds no value, so it cannot sort.
+    await openStory(page, story("default"))
+    await expect(
+      root(page).getByRole("columnheader").first(),
       "a heading that does not sort"
     ).not.toHaveAttribute("aria-sort")
   })
@@ -276,6 +392,13 @@ test.describe("Columns", () => {
 })
 
 test.describe("States", () => {
+  test('With no noun from the app, the count says items and the empty state reads "No Items"', async ({ page }) => {
+    await openStory(page, "tests-data-table--no-noun")
+    await expect(root(page).locator("[data-slot=list-pager] p")).toHaveText("3 items")
+    await openStory(page, "tests-data-table--no-noun", { args: { empty: true } })
+    await expect(root(page).getByText("No Items", { exact: true })).toBeVisible()
+  })
+
   test("A list with no rows at all shows only its empty state in the white box, with no toolbar, headings, or footer", async ({
     page,
   }) => {
@@ -289,15 +412,18 @@ test.describe("States", () => {
     await expect(count(page)).toHaveCount(0)
   })
 
-  test('No results: the toolbar stays, the box holds "No Results" and a line that names the search, and the footer is gone', async ({
+  test("When a search or filters match nothing, the toolbar stays, and the white box holds only No Results, with no headings or footer", async ({
     page,
   }) => {
     await openStory(page, story("no-results"))
+    await expect(root(page).locator("[data-slot=data-table-toolbar]")).toBeVisible()
     await expect(search(page)).toHaveValue("zzzzzz")
-    await expect(root(page).getByText("No Results")).toBeVisible()
-    await expect(
-      root(page).getByText("Modify your criteria and search again.")
-    ).toBeVisible()
+    const card = root(page).locator("[data-slot=card]")
+    await expect(card.getByText("No Results")).toBeVisible()
+    await expect(card.getByText("Modify your criteria and search again.")).toBeVisible()
+    await expect(card.getByRole("columnheader")).toHaveCount(0)
+    await expect(card.locator("[data-slot=table-header], [data-slot=table]")).toHaveCount(0)
+    await expect(card.locator("[data-slot=card-footer]")).toHaveCount(0)
     await expect(count(page)).toHaveCount(0)
   })
 
@@ -363,5 +489,82 @@ test.describe("Opening a record", () => {
     await expect(name).toHaveAttribute("href", /^#merchant-/)
     await name.click()
     await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#merchant-/)
+  })
+})
+
+test.describe("Sort and the headings", () => {
+  /** The names of the headings that sort: those holding a button. */
+  const sortingHeadings = (page: Page) =>
+    root(page)
+      .locator("[data-slot=table-header] th:has([data-slot=button])")
+      .evaluateAll((all) => all.map((th) => th.textContent?.trim() ?? ""))
+  const opacityOf = (page: Page, heading: string) =>
+    root(page)
+      .getByRole("columnheader", { name: heading })
+      .locator("svg[data-sort-icon]")
+      .evaluate((svg) => Number(getComputedStyle(svg).opacity))
+
+  test("Every column that can sort sorts from its heading, and the Sort button's menu lists the same columns", async ({
+    page,
+  }) => {
+    await openStory(page, story("default"))
+    const headings = await sortingHeadings(page)
+    expect(headings.length).toBeGreaterThan(2)
+    await root(page).getByRole("button", { name: /^Sort/ }).click()
+    const listed = (
+      await page.getByRole("radiogroup", { name: "Sort by" }).getByRole("radio").evaluateAll((all) =>
+        all.map((radio) => radio.closest("label")?.textContent?.trim() ?? "")
+      )
+    ).filter((name) => name !== "Default order")
+    expect([...listed].sort()).toEqual([...headings].sort())
+  })
+
+  test("With a Sort button, an unsorted heading shows its sort icon only under the pointer or with keyboard focus", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openStory(page, story("default"))
+    expect(await opacityOf(page, "Merchant")).toBe(0)
+    await root(page).getByRole("columnheader", { name: "Merchant" }).hover()
+    expect(await opacityOf(page, "Merchant")).toBe(1)
+    await page.mouse.move(0, 0)
+    expect(await opacityOf(page, "Merchant")).toBe(0)
+    await root(page).getByRole("columnheader", { name: "Email" }).getByRole("button").focus()
+    expect(await opacityOf(page, "Email")).toBe(1)
+  })
+
+  test("A sorted heading always shows the arrow of its direction", async ({ page }) => {
+    await openStory(page, story("default"))
+    const volume = root(page).getByRole("columnheader", { name: "Volume" })
+    await volume.getByRole("button").click()
+    await page.mouse.move(0, 0)
+    await page.locator("body").click({ position: { x: 1, y: 1 } })
+    await expect(volume.locator("svg[data-sort-icon=desc]")).toBeVisible()
+    expect(await opacityOf(page, "Volume")).toBe(1)
+  })
+
+  test("With no Sort button, every unsorted heading shows a muted sort icon at rest", async ({ page }) => {
+    await openStory(page, story("plain-columns"))
+    for (const heading of await sortingHeadings(page)) {
+      const icon = root(page).getByRole("columnheader", { name: heading }).locator("svg[data-sort-icon=none]")
+      expect(await icon.evaluate((svg) => Number(getComputedStyle(svg).opacity))).toBe(1)
+      await expect(icon).toHaveClass(/text-muted-foreground/)
+    }
+  })
+
+  test.describe("a touch screen", () => {
+    test.use(PHONE)
+    test("On a touch screen with a Sort button, unsorted headings show no sort icon, and a tap on a heading still sorts", async ({
+      page,
+    }) => {
+      await openStory(page, story("default"))
+      const merchant = root(page).getByRole("columnheader", { name: "Merchant" })
+      await merchant.getByRole("button").tap()
+      await expect(merchant).toHaveAttribute("aria-sort", "ascending")
+      for (const heading of await sortingHeadings(page)) {
+        if (heading === "Merchant") continue
+        expect(await opacityOf(page, heading), heading).toBe(0)
+      }
+    })
   })
 })

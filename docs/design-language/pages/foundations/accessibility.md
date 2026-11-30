@@ -60,5 +60,5 @@ Put what opens on hover in a component that also opens on a tap, such as the rea
 
 - A control that cannot be used says why in a `ReasonTooltip`. `BlockedMenuItem` and a blocked button in `RecordActions` do the same. See [Disabled With a Reason](disabled-with-a-reason.md) for when to disable and when to leave it out.
 - A tooltip or a card the app adds toggles open on a `pointerdown` with `pointerType === "touch"`.
-- A scroll table the app builds takes focus, so a keyboard can scroll it. See [Tables](../patterns/tables.md).
+- A scroll table the app builds takes focus, so a keyboard can scroll it. See [Data Table](../components/data-table.md).
 - What responds looks different at rest, because a touch screen has no hover. See the rule on showing what responds before the pointer reaches it on [Surfaces and Elevation](surfaces-and-elevation.md).

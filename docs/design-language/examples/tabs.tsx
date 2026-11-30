@@ -54,7 +54,8 @@ export const tabsExamples = {
         ),
         line: (
           <Tabs defaultValue="unread">
-            <TabsList variant="line">
+            {/* The line list pads 3px around its tabs; a preview in a table cell starts at the cell's padding. */}
+            <TabsList variant="line" className="-ml-[3px]">
               <TabsTrigger value="unread">Unread</TabsTrigger>
               <TabsTrigger value="all">All</TabsTrigger>
             </TabsList>

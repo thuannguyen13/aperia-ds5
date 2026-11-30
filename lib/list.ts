@@ -28,5 +28,8 @@ export {
 export {
   pageRows,
   pageCount,
+  readPaging,
+  pagingAddress,
   PAGE_SIZE,
+  PAGE_SIZES,
 } from "@/components/ui/list-pager/paging"

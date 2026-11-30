@@ -4,7 +4,7 @@ Reordering lets users set the order of a list's rows by hand, with a grip on eac
 
 ## When to use
 
-- Setting the order of a list's rows by hand, such as the stages of a pipeline, the items of a template, or the columns of a view.
+- Setting the order of any list by hand, such as the stages of a pipeline, the items of a template, or the columns of a view. [Data Table](../components/data-table.md) shows how the other list patterns come together in a table.
 
 ## When not to use
 

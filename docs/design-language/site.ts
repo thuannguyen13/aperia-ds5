@@ -327,12 +327,10 @@ export const COMPONENTS: Section<ComponentPage> = {
         {
           dir: "table",
           name: "Table",
-          pattern: "patterns/tables.md",
         },
         {
           dir: "data-table",
           name: "Data Table",
-          pattern: "patterns/tables.md",
         },
       ],
     },
@@ -435,7 +433,6 @@ export const PATTERNS: Section<SkillPage> = {
         { file: "patterns/filters.md" },
         { file: "patterns/sort.md" },
         { file: "patterns/paging.md" },
-        { file: "patterns/tables.md" },
         { file: "patterns/reordering.md" },
       ],
     },

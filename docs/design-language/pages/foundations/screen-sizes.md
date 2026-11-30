@@ -83,7 +83,7 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 | List toolbar | Two rows, with the list's actions first, then the search with Filter and Sort as icon buttons | [List Toolbar](../patterns/list-toolbar.md) |
 | Filters | Behind one Filter icon button beside the search, in a sheet that covers the screen | [Filters](../patterns/filters.md) |
 | Sort | An icon button that shows a dot while the list is sorted | [Sort](../patterns/sort.md) |
-| Table | Every column stays, and the table scrolls sideways inside its box | [Tables](../patterns/tables.md) |
+| Table | Every column stays, and the table scrolls sideways inside its box | [Table](../components/table.md) |
 | Pager | The pages move under the count when they do not fit beside it. Previous and Next show their arrows without words. | [Paging](../patterns/paging.md) |
 | Sheet's footer | A record's Delete takes a line of its own, above Cancel and the save button | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | The buttons stack, with the action on top. A small alert dialog keeps its two buttons side by side. | [Dialog](../components/dialog.md) |

@@ -63,7 +63,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Card } from "@/components/ui/card/card"
+import { Card, CardFooter } from "@/components/ui/card/card"
 import {
   Empty,
   EmptyContent,
@@ -209,7 +209,7 @@ const dataTableDefaultColumn = <TData extends RowData>() => ({
 type DataTableEmptyState = {
   /** The icon of what is missing. An inbox by default. */
   icon?: React.ReactNode
-  /** The title. "No [Items]" from `noun` by default, such as "No Merchants", and "No Rows" without a `noun`. */
+  /** The title. "No [Items]" from `noun` by default, such as "No Merchants", and "No Items" without a `noun`. */
   title?: React.ReactNode
   /** A line under the title, only when it says what the title cannot, such as whose records are missing. */
   description?: React.ReactNode
@@ -327,7 +327,10 @@ type DataTableToolbarProps<TData extends RowData> = {
   search?: DataTableSearch
   /** The list's filters, after the search: one Filter button, or fixed controls (`form: "simple"`). */
   filters?: DataTableFilters
-  /** What the list can sort by, each `value` a column's id: one Sort button at the right end (`SortControl`). */
+  /**
+   * What the list can sort by, each `value` a column's id: one Sort button at the right end (`SortControl`). Pass
+   * `dataTableSortFields(table)`, the same columns whose headings sort, so the two never differ.
+   */
   sort?: readonly SortOption[]
   /** The list's own buttons, such as Export or Add Merchant, at the right end with the primary last. */
   actions?: React.ReactNode
@@ -455,8 +458,9 @@ function DataTableToolbar<TData extends RowData>({
 
 /**
  * A data table: `DataTableToolbar` (the list's toolbar: search, filters, Sort and the list's actions),
- * the table, and `DataTablePagination` (the count and the pages) under it. The list sorts from Sort. Column headings
- * are plain text unless `headingSort` is set, which lets the headings `sort` names set the same sort. A list with no
+ * the table, and `DataTablePagination` (the count, the pages and Rows per Page) in the table's card footer. The column headings sort too
+ * (`headingSort`, on by default): with `sort`, the headings it names share the Sort button's one sort; with no `sort`,
+ * every column that can sort sorts from its heading and a third press returns the list's order. A list with no
  * rows at all shows its empty state alone, with no toolbar, headings or footer. Built only from the parts this module
  * exports, so a table built from them looks the same.
  */
@@ -469,26 +473,45 @@ function DataTable<TData extends RowData>({
   sort,
   actions,
   columnsMenu = false,
-  headingSort = false,
+  headingSort = true,
+  rowsPerPage = true,
   empty,
   children,
 }: {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
-  /** What a row is, one and many, for the count under the table: ["merchant", "merchants"]. */
+  /**
+   * What a row is, one and many, for the count in the table's footer and the empty state's title: ["merchant",
+   * "merchants"]. Left out, the count says "items".
+   */
   noun?: readonly [string, string]
   /** The list's search: its placeholder, and the one column it looks in, if only one. */
   search?: DataTableSearch
   /** What the list filters by, each field's `id` a column's id, and the form the filters take. */
   filters?: DataTableFilters
-  /** What the list can sort by, each `value` a column's id. */
-  sort?: readonly SortOption[]
+  /**
+   * The Sort button, whose menu lists every column that can sort, the same columns whose headings sort. `true` names
+   * each by its heading. A list of fields changes a column's label, first direction (`starts`) or place in the menu,
+   * and never leaves a column out: the columns it does not name follow in column order, and a field for a column that
+   * cannot sort is ignored. A column leaves both with `enableSorting: false`. Left out, the list has no Sort button.
+   */
+  sort?: true | readonly SortOption[]
   /** The list's own buttons, such as Export or Add Merchant, at the toolbar's right end with the primary last. */
   actions?: React.ReactNode
   /** The Columns menu in the toolbar, which shows and hides columns. Off by default. */
   columnsMenu?: boolean
-  /** Lets the column headings that `sort` names sort the table too, as one sort shared with the Sort button. Off by default. */
+  /**
+   * Lets the column headings sort the table. On by default. With `sort`, the headings it names sort the same one sort
+   * as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, so every column
+   * that can sort sorts from its heading: its own direction, then the other, then back to the list's own order.
+   * `false` keeps the headings plain text.
+   */
   headingSort?: boolean
+  /**
+   * Rows per Page at the footer's right end, which shows 25, 50, 75 or 100 rows and goes back to page 1. On by
+   * default; `false` leaves it out, for a list whose page size never changes.
+   */
+  rowsPerPage?: boolean
   /**
    * What the list shows when it has no rows at all: `title`, `description`, `icon` and `actions`, each optional. The
    * title comes from `noun` ("No Merchants") when left out.
@@ -500,6 +523,10 @@ function DataTable<TData extends RowData>({
   const table = useDataTable({ columns, data })
   // Aperia: a list with no rows has nothing to search, filter or sort, so its empty state stands alone.
   const isEmpty = isDataTableEmpty(table)
+  // Aperia: Sort and the headings are two places to set one sort, over the same columns.
+  const sortFields = sort
+    ? dataTableSortFields(table, sort === true ? [] : sort)
+    : undefined
 
   return (
     <div data-slot="data-table" className="w-full">
@@ -508,7 +535,7 @@ function DataTable<TData extends RowData>({
           table={table}
           search={search}
           filters={filters}
-          sort={sort}
+          sort={sortFields}
           actions={actions}
           columnsMenu={columnsMenu}
           noun={noun}
@@ -518,11 +545,19 @@ function DataTable<TData extends RowData>({
       )}
       <DataTableContent
         table={table}
-        sort={headingSort ? sort : undefined}
+        // With Sort, the headings of its columns keep the two-direction cycle; with none, every sortable heading sorts
+        // and a third press returns the list's order.
+        sort={headingSort ? (sortFields ?? true) : undefined}
         noun={noun}
         empty={empty}
+        footer={
+          <DataTablePagination
+            table={table}
+            noun={noun}
+            rowsPerPage={rowsPerPage}
+          />
+        }
       />
-      {!isEmpty && <DataTablePagination table={table} noun={noun} />}
     </div>
   )
 }
@@ -543,19 +578,55 @@ const cellClassOf = (column: { columnDef: { meta?: unknown } }) =>
     ?.cellClassName
 
 /**
+ * The Sort button's fields for a data table: every visible column that can sort, the same columns whose headings sort,
+ * so Sort and the headings never list different columns. `overrides` changes a column's `label`, `starts` or place:
+ * the columns it names come first in its order, the rest follow in column order, and a field for a column that cannot
+ * sort is ignored. Pass the result to both `DataTableToolbar` and `DataTableContent` as `sort`.
+ */
+function dataTableSortFields<TData extends RowData>(
+  table: DataTableInstance<TData>,
+  overrides: readonly SortOption[] = []
+): SortOption[] {
+  const sortable = table
+    .getVisibleLeafColumns()
+    .filter((column) => column.getCanSort())
+  const byId = new Map(sortable.map((column) => [column.id, column]))
+  const named = overrides.filter((field) => byId.has(field.value))
+  const namedIds = new Set(named.map((field) => field.value))
+  return [
+    ...named.map((field) => ({
+      ...field,
+      starts: field.starts ?? byId.get(field.value)!.getFirstSortDir(),
+    })),
+    ...sortable
+      .filter((column) => !namedIds.has(column.id))
+      .map((column) => ({
+        value: column.id,
+        label: columnName(column),
+        starts: column.getFirstSortDir(),
+      })),
+  ]
+}
+
+/**
  * A column heading that sorts: a ghost button with the heading's text and an arrow. It sets the table's one sort, the
- * same one Sort sets, so the Sort button names the column as soon as the heading is pressed. The first press sorts in
- * the field's own direction (`starts`), and the next press flips it. "Default order" stays in Sort's panel.
+ * same one Sort sets, so the Sort button names the column as soon as the heading is pressed, and a sort picked in Sort
+ * shows on its column's heading. The first press sorts in the field's own direction (`starts`), and the next press
+ * flips it. With `unsorts` (a table with no Sort button), a third press returns the list to its own order; otherwise
+ * "Default order" stays in Sort's panel.
  */
 function SortHeading<TData extends RowData>({
   table,
   field,
+  unsorts = false,
   children,
 }: {
   table: DataTableInstance<TData>
   field: SortOption
+  unsorts?: boolean
   children: React.ReactNode
 }) {
+  const starts = field.starts ?? "asc"
   const sorted = table.store.state.sorting[0]
   const direction =
     sorted?.id === field.value ? (sorted.desc ? "desc" : "asc") : undefined
@@ -568,22 +639,34 @@ function SortHeading<TData extends RowData>({
     <Button
       variant="ghost"
       // Pulled out by its own padding, so the heading's text stays on the column's line.
-      className="-mx-2.5"
+      className="group/sort -mx-2.5"
       onClick={() =>
-        table.setSorting([
-          {
-            id: field.value,
-            desc: direction
-              ? direction === "asc"
-              : (field.starts ?? "asc") === "desc",
-          },
-        ])
+        // Aperia: own direction, then the other, then (with no Sort button to return it) the list's own order.
+        table.setSorting(
+          unsorts && direction && direction !== starts
+            ? []
+            : [
+                {
+                  id: field.value,
+                  desc: direction ? direction === "asc" : starts === "desc",
+                },
+              ]
+        )
       }
     >
       {children}
       <Arrow
         data-icon="inline-end"
-        className={cn(!direction && "text-muted-foreground")}
+        data-sort-icon={direction ?? "none"}
+        className={cn(
+          !direction && "text-muted-foreground",
+          // Aperia: with a Sort button, the ⇅ of an unsorted heading hides at rest. A pointer shows it on hover
+          // (`group-hover` holds only where the device hovers, so never on touch) and the keyboard on focus. With no
+          // Sort button the headings are the only way to sort, so ⇅ always shows. A sorted heading shows its arrow.
+          !direction &&
+            !unsorts &&
+            "opacity-0 group-hover/heading:opacity-100 group-focus-visible/sort:opacity-100"
+        )}
       />
     </Button>
   )
@@ -594,7 +677,7 @@ function SortHeading<TData extends RowData>({
  * `noun`, an optional line, and the buttons that add records. `DataTableContent` shows it in place of the table.
  */
 function DataTableEmptyView({
-  noun = ["row", "rows"],
+  noun = ["item", "items"],
   empty,
 }: {
   noun?: readonly [string, string]
@@ -617,9 +700,10 @@ function DataTableEmptyView({
 }
 
 /**
- * The table on a surface: its heading row, its rows, and, when the search and filters leave no rows, `NoResults` with Clear Filters.
- * Headings are plain text. With `sort` (the list's sort fields), each heading whose column a field names sorts the
- * table when pressed, and every other heading stays plain. A table with no rows at all (`isDataTableEmpty`) shows its
+ * The table on a surface: its heading row and its rows. When the search and filters leave no rows, the card holds
+ * `NoResults` alone (with Clear Filters when filters are on), with no headings and no footer.
+ * Headings are plain text unless `sort` makes them sort: the list's sort fields, so each heading a field names sorts
+ * the table, or `true`, so every column that can sort does. A table with no rows at all (`isDataTableEmpty`) shows its
  * empty state instead, with no headings: `noun` names its title and `empty` sets the title, line, icon and buttons.
  */
 function DataTableContent<TData extends RowData>({
@@ -627,15 +711,26 @@ function DataTableContent<TData extends RowData>({
   sort,
   noun,
   empty,
+  footer,
   className,
 }: {
   table: DataTableInstance<TData>
-  /** The sort fields whose headings sort the table. Leave out for plain headings. */
-  sort?: readonly SortOption[]
+  /**
+   * Which headings sort the table. The list's sort fields, beside a Sort button: each heading a field names sorts the
+   * same one sort, first in the field's own direction and then in the other. `true`, for a table with no Sort button:
+   * every column that can sort sorts from its heading (its first direction is TanStack's, ascending for text), and a
+   * third press returns the list to its own order. Leave out for plain headings.
+   */
+  sort?: readonly SortOption[] | true
   /** What a row is, one and many, for the empty state's title: ["merchant", "merchants"]. */
   noun?: readonly [string, string]
   /** The empty state of a table with no rows at all, as on `DataTable`. */
   empty?: DataTableEmptyState
+  /**
+   * The card's footer, under the table: `<DataTablePagination table={table} />`, the list's count, pages and Rows per
+   * Page. Left out of a table with no rows at all.
+   */
+  footer?: React.ReactNode
   className?: string
 }) {
   if (isDataTableEmpty(table))
@@ -646,24 +741,47 @@ function DataTableContent<TData extends RowData>({
   const narrowedBy =
     searching && filtering ? "both" : filtering ? "filters" : "search"
   const sorted = table.store.state.sorting[0]
+  const clear = () => {
+    table.setGlobalFilter("")
+    table.setColumnFilters([])
+  }
+  // Aperia: when the search or filters match nothing, the card holds only No Results, with no headings over an empty
+  // table and no footer. The toolbar above the card stays, so users can change what they asked for.
+  if (rows.length === 0)
+    return (
+      <Card className={cn("gap-0 py-0", className)}>
+        <NoResults by={narrowedBy} onClear={clear} />
+      </Card>
+    )
   return (
-    // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar and pager stay on the page.
-    <Card>
+    // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar stays on the page. A list's
+    // pager is the card's footer, under its divider.
+    <Card className="gap-0 py-0">
       <Table className={className}>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => {
-                const field = sort?.find(
-                  (each) => each.value === header.column.id
-                )
+                const field: SortOption | undefined =
+                  sort === true
+                    ? header.column.getCanSort()
+                      ? {
+                          value: header.column.id,
+                          label: columnName(header.column),
+                          starts: header.column.getFirstSortDir(),
+                        }
+                      : undefined
+                    : sort?.find((each) => each.value === header.column.id)
                 const content = header.isPlaceholder ? null : (
                   <table.FlexRender header={header} />
                 )
                 return (
                   <TableHead
                     key={header.id}
-                    className={cn(alignsRight(header.column) && "text-right")}
+                    className={cn(
+                      "group/heading",
+                      alignsRight(header.column) && "text-right"
+                    )}
                     aria-sort={
                       field
                         ? sorted?.id !== field.value
@@ -675,7 +793,11 @@ function DataTableContent<TData extends RowData>({
                     }
                   >
                     {field && content ? (
-                      <SortHeading table={table} field={field}>
+                      <SortHeading
+                        table={table}
+                        field={field}
+                        unsorts={sort === true}
+                      >
                         {content}
                       </SortHeading>
                     ) : (
@@ -688,69 +810,78 @@ function DataTableContent<TData extends RowData>({
           ))}
         </TableHeader>
         <TableBody>
-          {rows.length ? (
-            rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      alignsRight(cell.column) && "text-right",
-                      cellClassOf(cell.column)
-                    )}
-                  >
-                    {cell.column.columnDef.cell === plainCell ? (
-                      plainCell(cell.getContext())
-                    ) : (
-                      <table.FlexRender cell={cell} />
-                    )}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={table.getVisibleLeafColumns().length}>
-                <NoResults
-                  by={narrowedBy}
-                  onClear={() => {
-                    table.setGlobalFilter("")
-                    table.setColumnFilters([])
-                  }}
-                />
-              </TableCell>
+          {rows.map((row) => (
+            <TableRow
+              key={row.id}
+              data-state={row.getIsSelected() && "selected"}
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(
+                    alignsRight(cell.column) && "text-right",
+                    cellClassOf(cell.column)
+                  )}
+                >
+                  {cell.column.columnDef.cell === plainCell ? (
+                    plainCell(cell.getContext())
+                  ) : (
+                    <table.FlexRender cell={cell} />
+                  )}
+                </TableCell>
+              ))}
             </TableRow>
-          )}
+          ))}
         </TableBody>
       </Table>
+      {footer}
     </Card>
   )
 }
 
-/** The table's footer: its count and pages, drawn by `ListPager` as under every list. */
+/**
+ * The table's footer: its count, its pages and Rows per Page, drawn by `ListPager` as under every list, in a
+ * `CardFooter` on the card's white, as tall as a row. Pass it to `DataTableContent` as `footer`, so it sits in the
+ * table's card under a divider. A size picked
+ * in Rows per Page sets the table's `pagination` and goes back to page 1, so a table whose app owns the paging gets it
+ * through `onPaginationChange`. With no rows to count, it renders nothing.
+ */
 function DataTablePagination<TData extends RowData>({
   table,
-  noun = ["row", "rows"],
+  noun,
+  pageSizes,
+  rowsPerPage = true,
   className,
 }: {
   table: DataTableInstance<TData>
-  /** What a row is, one and many, for the count: ["merchant", "merchants"]. */
+  /** What a row is, one and many, for the count: ["merchant", "merchants"]. Left out, the count says "items". */
   noun?: readonly [string, string]
+  /** The sizes Rows per Page offers, smallest first: 25, 50, 75 and 100 by default. */
+  pageSizes?: readonly number[]
+  /** Rows per Page at the footer's right end. On by default; `false` leaves it out. */
+  rowsPerPage?: boolean
   className?: string
 }) {
   const { pageIndex, pageSize } = table.store.state.pagination
+  const total = table.getRowCount()
+  if (total <= 0) return null
   return (
-    <ListPager
-      page={pageIndex + 1}
-      pageSize={pageSize}
-      total={table.getRowCount()}
-      noun={noun}
-      onPageChange={(page) => table.setPageIndex(page - 1)}
-      className={cn("py-4", className)}
-    />
+    // Aperia: the pager's footer keeps the card's white, not CardFooter's muted fill, and is as tall as a row (py-2
+    // around its 32px controls, as a cell's p-2), so it reads as the end of the list rather than a gray band.
+    <CardFooter className={cn("bg-card py-2", className)}>
+      <ListPager
+        page={pageIndex + 1}
+        pageSize={pageSize}
+        total={total}
+        noun={noun}
+        onPageChange={(page) => table.setPageIndex(page - 1)}
+        onPageSizeChange={(size) =>
+          table.setPagination({ pageIndex: 0, pageSize: size })
+        }
+        pageSizes={pageSizes}
+        rowsPerPage={rowsPerPage}
+      />
+    </CardFooter>
   )
 }
 
@@ -809,6 +940,7 @@ export {
   DataTableViewOptions,
   dataTableDefaultColumn,
   dataTableSearch,
+  dataTableSortFields,
   features as dataTableFeatures,
   isDataTableEmpty,
   useDataTable,

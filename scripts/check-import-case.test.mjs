@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { caseMismatches } from "./check-import-case.mjs"
+import { caseMismatches, presentFiles } from "./check-import-case.mjs"
 
 test("an import whose case differs from the tracked file is flagged", () => {
   const tracked = ["components/ui/tooltip/Tooltip.stories.tsx", "docs/tooltip.mdx"]
@@ -21,4 +21,8 @@ test("exact case, extensions, index files, query suffixes and packages pass", ()
     ].join("\n"),
   }
   assert.deepEqual(caseMismatches(files, tracked), [])
+})
+
+test("a tracked file deleted before its commit is skipped, not read", () => {
+  assert.deepEqual(presentFiles(["kept.tsx", "deleted.tsx"], (file) => file !== "deleted.tsx"), ["kept.tsx"])
 })

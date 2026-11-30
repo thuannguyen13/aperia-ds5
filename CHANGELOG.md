@@ -383,6 +383,50 @@ Migrate each table that opens records:
   </TableCell>
 ```
 
+### Added: Rows per Page
+
+The footer under a list has Rows per Page at its right end, so users can show 25, 50, 75 or 100 records on a page. The
+count stays at the left end, and the pages now sit in the middle. Picking a size goes back to page 1. Rows per Page is
+hidden on a phone and on a list that fits one page of 25.
+
+- **`ListPager`** takes `onPageSizeChange`: a hand-built list shows Rows per Page once it passes it, and until then the
+  footer has no picker. It also takes `pageSizes` (25, 50, 75 and 100 by
+  default) and `rowsPerPage` (`false` leaves it out). `href` gets the page size as its second argument, so each page's
+  address carries it.
+- **`DataTable`** and `DataTablePagination` show Rows per Page by default, with no code: a size picked there sets the
+  table's `pagination` and page 1, which a table whose app owns the paging gets through `onPaginationChange`.
+  `rowsPerPage={false}` leaves it out.
+- **Added `readPaging`, `pagingAddress` and `PAGE_SIZES`** to `aperia-ds5/list` and the root entry. `readPaging` reads
+  the page and the page size from the address (`?page=4&size=50`), and `pagingAddress` writes them back, leaving out
+  page 1 and a size of 25, as the Paging page's address rule says. The app keeps the page and the size in the address
+  with them and `ListPager`'s `href`; `DataTable` does not write the address (the List Pager page and the Data Table
+  guide show the recipe).
+- **Changed: the pager is the footer of the list's card.** `DataTable` draws its count, pages and Rows per Page as the
+  table card's `CardFooter`, under a divider, and the toolbar stays on the page above the card. `DataTableContent`
+  takes the new `footer` prop, and `DataTablePagination` renders a `CardFooter`, so a hand-built table passes
+  `footer={<DataTablePagination table={table} />}` in place of a `DataTablePagination` under the table. A list built
+  from `Card` and `Table` puts its `ListPager` in a `CardFooter` the same way. Any other card's footer holds at most a
+  line about the card.
+- The pager's card footer keeps the card's white, not a card footer's muted fill, and is as tall as a row
+  (`bg-card py-2` on the `CardFooter`).
+- **Changed: `DataTable`'s column headings sort by default** (`headingSort` is now on). A heading and the Sort button set
+  one sort, and each shows the other's change. A heading sorts in its column's own direction, then in the other. A
+  table with no `sort` has no Sort button, so every column that can sort sorts from its heading, and a third press
+  returns the list's own order. `headingSort={false}` keeps headings plain text. `DataTableContent`'s `sort` also takes
+  `true` for a table with no Sort button.
+- **Changed: Sort lists every column that can sort, the same columns whose headings sort.** `DataTable`'s `sort` now
+  only renames a column, moves it in Sort's menu, or sets its `starts`; a column it leaves out still follows in column
+  order, so a list passed as a subset now shows every sortable column. `sort={true}` shows Sort with each column named
+  by its heading. Take a column out of both with `enableSorting: false`. Added `dataTableSortFields(table, overrides?)`,
+  which a hand-built table passes to both `DataTableToolbar` and `DataTableContent`. A column whose field sets no
+  `starts` now starts in TanStack's direction for its values (descending for numbers), not always ascending.
+- **Changed: the sort icon.** With a Sort button, an unsorted heading shows ⇅ only on hover and keyboard focus, and
+  never on a touch screen, where a tap still sorts. With no Sort button, ⇅ shows at rest, muted. A sorted heading
+  always shows its arrow.
+- With no `noun`, `DataTable`'s empty state reads "No Items".
+- **`ListPager`'s `noun` is optional.** Without one the count reads "3 items" or "1–25 of 312 items", and so does
+  `DataTable`'s.
+
 ### Other changes
 
 - **Unsaved Changes.** The confirmation that `FormSheet`, `SheetForm` and a `Dialog` with `dirty` show before closing
@@ -524,7 +568,7 @@ What changed:
   app's `toastOptions` now merge with the library's, where they replaced them.
 
 - **`DataTable` with no rows at all shows its empty state alone,** in its Card, with no toolbar, headings or footer. The
-  title is "No [Items]" from `noun` ("No Rows" without one), and the new `empty` prop (`icon`, `title`, `description`,
+  title is "No [Items]" from `noun` ("No Items" without one), and the new `empty` prop (`icon`, `title`, `description`,
   `actions`) sets the rest. A search or filters that match nothing keep the toolbar and show No Results as before. This
   replaces the "No results." cell. `aperia-ds5/data-table` exports `isDataTableEmpty(table)` and the type
   `DataTableEmptyState`, and `DataTableContent` takes `noun` and `empty`. A table built from the parts leaves out the
@@ -680,8 +724,10 @@ The design docs and the agent skill were rebuilt.
   Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
 - **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a
   menu or popover holds none. The View All sheet of a record's Activity keeps the card.
-- **Five pattern pages removed as too feature-specific:** Details, History, People and Pictures, Cards and Tiles, and
-  Selecting Rows. Their general rules are now on Card (lined-up values, Add in the header, and the tile rules), Item (a
+- **Six pattern pages removed:** Details, History, People and Pictures, Cards and Tiles, and Selecting Rows, as too
+  feature-specific, and Tables, folded into Data Table (every table rule and recipe: a record opens from its name, the
+  row actions, the group row, the scroll table) and Table (the building block for a few rows read as a whole). Data
+  Table is now for every list of records, even a short one. The other five pages' general rules are now on Card (lined-up values, Add in the header, and the tile rules), Item (a
   list of things that happened), Avatar (shapes, no frame, one picture everywhere, and a group of avatars), Table (the
   checkbox column), and Data Table (the count, the actions, and clearing a selection). `RelativeTime` has no page or
   guidance.

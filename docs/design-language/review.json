@@ -66,7 +66,7 @@
     "foundations/accessibility.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record in a table opens from its name, a link, not from its row."
+      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. "
     },
     "foundations/app-shell.md": {
       "state": "reviewed",
@@ -74,14 +74,14 @@
       "note": ""
     },
     "foundations/page-layout.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A link to the removed Tables page now points to Data Table or Table. "
     },
     "foundations/screen-sizes.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A link to the removed Tables page now points to Data Table or Table. "
     },
     "foundations/color.md": {
       "state": "reviewed",
@@ -101,7 +101,7 @@
     "foundations/surfaces-and-elevation.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer."
+      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table. "
     },
     "foundations/motion.md": {
       "state": "reviewed",
@@ -144,9 +144,9 @@
       "note": ""
     },
     "foundations/empty-states.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "No Results now replaces the table with its column headings too (owner, 2026-11-30). "
     },
     "foundations/disabled-with-a-reason.md": {
       "state": "reviewed",
@@ -160,8 +160,8 @@
     },
     "components/button.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
     },
     "components/button-group.md": {
       "state": "look-again",
@@ -180,8 +180,8 @@
     },
     "components/dropdown-menu.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
     },
     "components/alert.md": {
       "state": "look-again",
@@ -236,12 +236,12 @@
     "components/card.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Examples: the names in tables are links. "
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. "
     },
     "components/item.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "The comparison with a table row is gone: rows no longer open on click. "
+      "note": "The comparison with a table row is gone: rows no longer open on click. An item list past one page has its pager in the card's footer. "
     },
     "components/dialog.md": {
       "state": "look-again",
@@ -391,12 +391,12 @@
     "components/table.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. "
+      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. A table whose headings sort is a Data Table. An empty table shows no headings. Every sortable column sorts from its heading. Now the building block for a few rows read as a whole; row and cell rules moved to Data Table. "
     },
     "components/data-table.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row. "
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -445,8 +445,8 @@
     },
     "components/list-pager.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Rows per Page added: Behavior (count left, pages centered, Rows per Page right; hidden on a phone) and Composition. The pager goes in the list card's footer; with no noun the count says items. Its card footer is white and as tall as a row. The address recipe and the phone with a shared size are stated. "
     },
     "components/sortable-list.md": {
       "state": "look-again",
@@ -510,33 +510,28 @@
     },
     "patterns/list-toolbar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. "
     },
     "patterns/filters.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. "
     },
     "patterns/sort.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. "
     },
     "patterns/paging.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
-    },
-    "patterns/tables.md": {
-      "state": "look-again",
       "date": "2026-11-30",
-      "note": "New principles: a record opens from its name, and anything users can click in a cell is in the Link color. "
+      "note": "Rows per Page: lists start at 25 and users can show 50, 75, or 100; the page size goes in the address too. The pager sits in the footer of the list's card. The address rule links List Pager's recipe. When to use covers any list and links Data Table. "
     },
     "patterns/reordering.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. "
     },
     "patterns/forms-in-sheets.md": {
       "state": "look-again",
@@ -545,8 +540,8 @@
     },
     "patterns/confirmations-and-delete.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
     },
     "patterns/files-and-images.md": {
       "state": "look-again",
@@ -560,8 +555,8 @@
     },
     "examples/titan-and-sales-portal.md": {
       "state": "unreviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "date": "2026-11-30",
+      "note": "A link to the removed Tables page now points to Data Table or Table. "
     }
   }
 }

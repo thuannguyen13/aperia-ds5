@@ -1,8 +1,11 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import * as Stories from "../../../components/ui/data-table/data-table.stories"
+import * as TableGroupRow from "../recipes/table-group-row.stories"
+import { Canvas, Captioned } from "../blocks"
 import { ComponentHome } from "../component-page"
 import { dataTableExamples } from "../examples/data-table"
 import { dataTableSelectionExamples } from "../examples/data-table-selection"
+import { tableRowRuleExamples } from "../examples/table"
 
 {/* The component's home: replaces its generated docs page (see component-page.tsx). */}
 
@@ -10,5 +13,14 @@ import { dataTableSelectionExamples } from "../examples/data-table-selection"
 
 <ComponentHome
   guide="components/data-table.md"
-  after={{ ...dataTableExamples, ...dataTableSelectionExamples }}
+  after={{
+    ...dataTableExamples,
+    ...dataTableSelectionExamples,
+    ...tableRowRuleExamples,
+    Principles: (
+      <Captioned caption="Grouped rows. Each group row names its group, with a picture before the name and a total at its end.">
+        <Canvas of={TableGroupRow.WithLeadingAndTrailing} sourceState="none" />
+      </Captioned>
+    ),
+  }}
 />

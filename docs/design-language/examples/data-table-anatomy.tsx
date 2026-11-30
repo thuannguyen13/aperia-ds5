@@ -83,14 +83,15 @@ const PARTS = [
     The list&apos;s own buttons, with the primary last.
   </AnatomyPart>,
   <AnatomyPart name="Table">
-    The white box that holds the headings and the rows.
+    The white card that holds the headings, the rows, and the footer.
   </AnatomyPart>,
   <AnatomyPart name="Column headings">
     The titles of the columns, in one row above the rows.
   </AnatomyPart>,
   <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,
   <AnatomyPart name="Footer">
-    The count of the records at the left end, and the pages at the right end.
+    The card&apos;s footer, under a divider. The count sits at the left end,
+    the pages in the middle, and Rows per Page at the right end.
   </AnatomyPart>,
 ]
 
@@ -116,11 +117,7 @@ export const dataTableAnatomy = (
       6: { selector: "[data-slot=card]", side: "left" },
       7: { selector: "thead tr", side: "left" },
       8: { selector: "tbody tr:nth-child(2)", side: "left" },
-      9: {
-        selector: "[data-slot=list-pager] p",
-        side: "bottom",
-        align: "start",
-      },
+      9: { selector: "[data-slot=card-footer]", side: "left" },
     }}
   >
     <DataTableDrawing />

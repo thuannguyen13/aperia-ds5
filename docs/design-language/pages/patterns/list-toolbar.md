@@ -6,10 +6,10 @@ A list toolbar gives users one place above a list to find records, narrow them, 
 
 Use a list toolbar when both of these hold:
 
-- The list is what the page is for, so it is a table or a board that users come to work through.
+- The list is what the page is for, so users come to work through it, whether it is a table, a board, or a list of items.
 - Users search it, narrow it, or put it in order, or add to it.
 
-It fits a page of prospects or of opportunities by stage.
+It fits a page of prospects or of opportunities by stage. [Data Table](../components/data-table.md) shows how the toolbar, Sort, and the pages come together in a table.
 
 ## When not to use
 

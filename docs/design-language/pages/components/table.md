@@ -4,19 +4,14 @@ A table lines records up in rows under shared columns, so users can scan down a 
 
 ## When to use
 
-Use a table when both of these hold:
-- Every record has the same kinds of values, so each column holds one kind, such as a stage or a volume.
-- Users compare records by scanning down a column, not by reading one record at a time.
+- Only a few rows read as a whole, with nothing to search, sort, or page, such as an order's lines.
 
-It fits the records that belong to another record, such as an opportunity's line items. It fits a short list that the
-app shows whole, such as a settings lookup or an audit log. It also fits a grid of switches, one row per event and
-one column per channel.
+It also fits a grid of switches, one row per event and one column per channel.
 
 ## When not to use
 
-- For a page's list of records that users search, filter, sort, and page through, use a [Data Table](data-table.md).
-  A table shows every row it is given, with no search, filters, Sort, or pages, which a Data Table builds from these
-  parts and adds. Build a table from the parts when the list has none of those, as in a card on a record's page.
+- For any other list of records, even a short one, use a [Data Table](data-table.md), which adds search, sort, paging,
+  and the empty state to these parts.
 - For one record's own values, which have no columns to compare, use a [Card](card.md) with its values lined up in one column.
 - For tasks or notes that share no columns, which users read one after the other, use an [Item](item.md) list in a
   card.
@@ -65,45 +60,16 @@ one column per channel.
 - Which columns the table has, in which order, and how wide each is.
 - Which cells hold text that wraps in full, such as a record's own details.
 - Whether the table has a footer with totals, and a caption that names it.
-- Whether a record opens on its own page or in a sheet. See [Tables](../patterns/tables.md) for which.
 - Which rows are selected, and what selecting them does.
 
 ## Rules
 
-### Link the record's name
+### Put the column headings right under the card header
 
-When a table lists records that open, the record's name is the link that opens it, so users see what opens the record
-and can open it in a new tab. The rest of the row stays plain text. See [Tables](../patterns/tables.md) for which
-records open on their own page and which in a sheet, and for the actions a row has.
+In a card, the first divider is the one under the headings, so the table belongs to its card.
 
-- **Do:** Show each task's name as a link in the Link color that opens the task.
-- **Don't:** Put an Open or View button on each row, or make a click anywhere on the row open the record.
-
-### Keep table rows plain
-
-Give rows no stripe or fill of their own. A fill that alternates reads as if it meant something, and the fill under the
-pointer already helps users follow a row. A group row, which heads a group of rows, has a fill of its own. See
-[Tables](../patterns/tables.md).
-
-- **Do:** Show a table's rows on one fill, divided by lines, such as a Tasks table.
-- **Don't:** Shade every other row.
-
-### Show contact details as plain text
-
-When a table lists records that open, show phone numbers, emails, and websites as plain text, so the record's name is
-the one link in its row that users scan for. They link only on a record's page. See [Copy](../foundations/copy.md) for
-how they link there.
-
-- **Do:** Show "(214) 555-0142" and "dana@northwind.com" as plain text in a Contacts table.
-- **Don't:** Underline a column of contact details in the link color.
-
-### Name a control in a cell by its row and its column
-
-Name a switch, checkbox, or select in a cell "row, column", with the group in front when rows come in groups, such as
-"Sales Rep, Prospects, Delete". A screen reader otherwise hears only "Email, switch".
-
-- **Do:** Give the switch in the Email cell of "Deal changed stage" the name "Deal changed stage, Email".
-- **Don't:** Leave the control with no name, or name it "Email" in every row.
+- **Do:** Start a table's headings right under the card's title, with the first divider under the headings.
+- **Don't:** Put a border, divider, or header line between the card's title and the headings, which makes the card look split.
 
 ## Composition
 
@@ -117,6 +83,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - Anything else users can click in a cell is a `RecordLink` too, so it has the same look. That covers a link to another
   record's page, a button that opens a dialog, and a trigger such as "+2" for a preview.
 - A selected row takes `data-state="selected"` on its `TableRow`.
+- A table whose headings sort is a [Data Table](data-table.md), or `DataTableContent` from its parts, where every column that can sort sorts from its heading by default. A `TableHead` does not sort by itself, so build no sorting heading by hand.
 - A column of numbers takes `text-right` on its `TableHead` and its `TableCell`s, and `tabular-nums` on the cells, so the
   digits line up, as the rule to line up the digits of numbers on [Money and Numbers](../foundations/money-and-numbers.md) sets.
 - A cell that holds a record's own details, an error, or help text takes `whitespace-normal`, so it wraps in full. A
@@ -125,17 +92,15 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - A cell with several names shows the first and a count, such as "Dana Whitfield +2". The count is a `RecordLink` in a
   `HoverCardTrigger` with `asChild`, and opens a [`HoverCard`](hover-card.md), which lists everyone as
   [`Item`](item.md)s, the same list a stack of avatars shows. A cell never holds the avatar stack.
-- A group row and a table that scrolls sideways under the keyboard are recipes on [Tables](../patterns/tables.md), built
-  from these parts.
-- A table with no records is an empty state in the place of the table, never a row with a message. See the empty-list
+- The rules for a table's rows and cells, such as linking the record's name, are on [Data Table](data-table.md). So
+  are the group row and the scroll table, built from these parts.
+- A table with no records, or none that match, is an empty state in the place of the table and its headings, never a row with a message. See the empty-list
   rule on [Empty States](../foundations/empty-states.md).
 - In a card, put the table straight inside. See [Card](card.md) for when a table goes in one.
 - For a list page, use `DataTable` from `aperia-ds5/data-table`, which is built from these parts. See
   [Data Table](data-table.md).
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:2ddef9f78f7b -->
-
-Guidance: [Tables](../patterns/tables.md)
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:3f56cd41ae03 -->
 
 ## Usage
 

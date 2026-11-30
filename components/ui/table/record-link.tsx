@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 // with the same look. Its text stays on one line and ends in "…" at 20rem, as a cell's plain text does (`TableCell`),
 // and a cell's `*:max-w-*` widens it the same way.
 const recordLink =
-  "inline-block max-w-80 truncate rounded-sm text-left align-top text-link underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+  "inline-block max-w-80 truncate rounded-xs pb-0.5 text-left align-top text-link underline-offset-2 outline-none hover:underline focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 
 type RecordLinkProps =
   | (React.ComponentProps<"a"> & {

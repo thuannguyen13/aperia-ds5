@@ -16,6 +16,7 @@ import { DataTable } from "./data-table"
 import {
   DataTableContent,
   DataTablePagination,
+  dataTableSortFields,
   DataTableToolbar,
   isDataTableEmpty,
   RecordLink,
@@ -248,6 +249,8 @@ function BuildYourOwnExample() {
   const selected = table.getFilteredSelectedRowModel().rows.length
   // With no rows at all, the empty state stands alone: no toolbar and no footer.
   const empty = isDataTableEmpty(table)
+  // Every column that can sort, in Sort's menu and on its heading alike.
+  const sort = dataTableSortFields(table, sortFields)
 
   return (
     <div className="w-full">
@@ -256,7 +259,7 @@ function BuildYourOwnExample() {
           table={table}
           search={{ placeholder: "Search merchants" }}
           filters={{ fields: filterFields }}
-          sort={sortFields}
+          sort={sort}
           noun={NOUN}
           actions={
             <Button variant="outline" disabled={!selected}>
@@ -266,8 +269,12 @@ function BuildYourOwnExample() {
           }
         />
       )}
-      <DataTableContent table={table} noun={NOUN} />
-      {!empty && <DataTablePagination table={table} noun={NOUN} />}
+      <DataTableContent
+        table={table}
+        sort={sort}
+        noun={NOUN}
+        footer={<DataTablePagination table={table} noun={NOUN} />}
+      />
     </div>
   )
 }
@@ -401,7 +408,10 @@ export const SearchOneColumn: Story = {
   ),
 }
 
-/** Columns with no filters or Sort, so the toolbar holds only search. */
+/**
+ * Columns with no filters or Sort button, so the toolbar holds only search. Each heading sorts: its own direction, then
+ * the other, then back to the list's order.
+ */
 export const PlainColumns: Story = {
   render: () => (
     <DataTable
@@ -417,12 +427,16 @@ export const PlainColumns: Story = {
   ),
 }
 
+/** Headings that stay plain text, for a list users sort only from the Sort button. */
+export const PlainHeadings: Story = {
+  render: () => <DataTable {...base} headingSort={false} />,
+}
+
 /** A heading and the Sort button set one sort, so each shows the other's change. */
 export const HeadingSort: Story = {
   render: () => (
     <DataTable
       {...base}
-      headingSort
       columns={[
         { accessorKey: "merchant", header: "Merchant" },
         { accessorKey: "email", header: "Email" },

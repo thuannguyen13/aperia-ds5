@@ -136,7 +136,7 @@ This holds for every panel that dims the window, the app's own included. A blur 
 
 ### What shows that a part responds
 
-See [Tables](../patterns/tables.md) for what opens a record from a table.
+See [Data Table](../components/data-table.md) for what opens a record from a table.
 
 | Part | At rest | On hover | From the keyboard |
 |---|---|---|---|

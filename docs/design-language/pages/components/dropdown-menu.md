@@ -9,7 +9,7 @@ Use a dropdown menu when all of these hold:
 - Each choice has a short label and does or sets something as soon as users pick it.
 - Users open it on purpose from a button, choose, and carry on.
 
-It fits the actions of a record or a row behind More Actions, such as Edit, Reassign, and Delete. A row with more than two actions fits it, as the row-actions rule on [Tables](../patterns/tables.md) says. It also fits the account's actions, such as Settings and Log Out, and a setting or a view picked from a button, such as the columns a table shows.
+It fits the actions of a record or a row behind More Actions, such as Edit, Reassign, and Delete. A row with more than two actions fits it, as the row-actions rule on [Data Table](data-table.md) says. It also fits the account's actions, such as Settings and Log Out, and a setting or a view picked from a button, such as the columns a table shows.
 
 ## When not to use
 
@@ -117,7 +117,7 @@ The first rule that fits decides.
 
 ### End the menu with its destructive item, after a divider
 
-A destructive item among the others sits next to actions users press often. See the row-actions rule on [Tables](../patterns/tables.md) for a row's menu.
+A destructive item among the others sits next to actions users press often. See the row-actions rule on [Data Table](data-table.md) for a row's menu.
 
 - **Do:** End a menu with its destructive item, after a divider, such as Delete after Edit and Reassign.
 - **Don't:** Put a destructive item among the others, such as Delete between Edit and Reassign.
@@ -141,7 +141,7 @@ A submenu inside a submenu is hard to hit with a pointer and hard to follow on a
 - `DropdownMenu` holds `DropdownMenuTrigger` and `DropdownMenuContent`. The content holds `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, and `DropdownMenuGroup`.
 - The trigger takes `asChild` around a `Button`. An icon-only trigger is an icon `Button` in a [`Tooltip`](tooltip.md) named More Actions. See the icon-button tooltip rule on [Button](button.md).
 - Set no width on `DropdownMenuContent`. It fits its items, so a width class from an older version, such as `w-auto` or `w-56`, is removed.
-- A row's menu is the More Actions menu that [Tables](../patterns/tables.md) sets. A record page's menu is [`RecordActions`](app-shell.md). The account's menu is `AppAccount`.
+- A row's menu is the More Actions menu that [Data Table](data-table.md) sets. A record page's menu is [`RecordActions`](app-shell.md). The account's menu is `AppAccount`.
 - An action blocked on this record stays in the menu as a `BlockedMenuItem`, which gives its reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - To keep a menu of checkbox items open while users turn on several, call `event.preventDefault()` in each item's `onSelect`, as the Columns menu of [`DataTable`](data-table.md) does.
 - A menu has no limit on its items. A long one groups them with `DropdownMenuLabel` and `DropdownMenuSeparator`.

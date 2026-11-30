@@ -1,5 +1,15 @@
 import { useState } from "react"
-import { ListPager } from "aperia-ds5"
+import {
+  Card,
+  CardFooter,
+  ListPager,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 
 // The Anatomy drawings of the pattern pages. Each part list lives in the page's Markdown; these are the live examples
@@ -7,20 +17,52 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 
 function PagerDrawing() {
   const [page, setPage] = useState(7)
+  const [pageSize, setPageSize] = useState(25)
+  // The pager in the footer of the list's card, under the last rows.
   return (
-    <ListPager
-      page={page}
-      total={312}
-      noun={["merchant", "merchants"]}
-      onPageChange={setPage}
-      className="w-[40rem] max-w-full"
-    />
+    <Card className="w-[56rem] max-w-full gap-0 py-0">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Merchant</TableHead>
+            <TableHead>Stage</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Harbor Coffee</TableCell>
+            <TableCell>Active</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Lumen Pharmacy</TableCell>
+            <TableCell>Review</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+      <CardFooter className="bg-card py-2">
+        <ListPager
+          page={page}
+          pageSize={pageSize}
+          total={312}
+          noun={["merchant", "merchants"]}
+          onPageChange={setPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size)
+            setPage(1)
+          }}
+        />
+      </CardFooter>
+    </Card>
   )
 }
 
 export const pagingAnatomy = (
   <Anatomy
     legend={[
+      <AnatomyPart name="Footer">
+        The footer of the list&apos;s card, under a divider, which holds the
+        pager.
+      </AnatomyPart>,
       <AnatomyPart name="Count">
         The records on this page and the records in all, such as 26–50 of 312
         merchants.
@@ -41,18 +83,24 @@ export const pagingAnatomy = (
       <AnatomyPart name="Next" optional>
         A button that opens the page after the one shown.
       </AnatomyPart>,
+      <AnatomyPart name="Rows per Page" optional>
+        A menu of how many records a page holds, 25 to start. It shows from
+        the tablet width up, on a list longer than one page.
+      </AnatomyPart>,
     ]}
     targets={{
-      1: { selector: "[data-slot=list-pager] > p", side: "top" },
-      2: { selector: '[aria-label="Go to previous page"]', side: "bottom" },
-      3: {
+      1: { selector: "[data-slot=card-footer]", side: "left" },
+      2: { selector: "[data-slot=list-pager] p", side: "top" },
+      3: { selector: '[aria-label="Go to previous page"]', side: "bottom" },
+      4: {
         selector:
           '[data-slot=pagination-link][aria-label^="Page "]:not([aria-current=page])',
         side: "bottom",
       },
-      4: { selector: "[aria-current=page]", side: "bottom" },
-      5: { selector: "[data-slot=pagination-ellipsis]", side: "bottom" },
-      6: { selector: '[aria-label="Go to next page"]', side: "bottom" },
+      5: { selector: "[aria-current=page]", side: "bottom" },
+      6: { selector: "[data-slot=pagination-ellipsis]", side: "bottom" },
+      7: { selector: '[aria-label="Go to next page"]', side: "bottom" },
+      8: { selector: "[data-slot=list-pager-size]", side: "top" },
     }}
   >
     <PagerDrawing />

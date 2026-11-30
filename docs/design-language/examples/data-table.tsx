@@ -4,6 +4,7 @@ import {
   DataTable,
   DataTableContent,
   DataTablePagination,
+  dataTableSortFields,
   DataTableToolbar,
   isDataTableEmpty,
   useDataTable,
@@ -59,7 +60,14 @@ const FILTERS = {
 function ToolbarPart({ part }: { part: string }) {
   const table = useDataTable({ columns: aligned, data: MERCHANTS })
   return (
-    <div className={part === "search" ? "w-64" : "w-36"}>
+    // A preview is just a preview: the right-hand group sits at the start (no ml-auto), not where the real toolbar puts it.
+    <div
+      className={
+        part === "search"
+          ? "w-64 [&_[data-slot=list-toolbar]>.ml-auto]:ml-0"
+          : "w-fit [&_[data-slot=list-toolbar]>.ml-auto]:ml-0"
+      }
+    >
       <DataTableToolbar
         table={table}
         noun={NOUN}
@@ -198,6 +206,7 @@ function InState({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const empty = isDataTableEmpty(table)
+  const sort = dataTableSortFields(table, SORT)
   return (
     <div className="w-full">
       {!empty && (
@@ -208,11 +217,12 @@ function InState({
           filters={{
             fields: [{ id: "volume", label: "Volume", type: "money" }],
           }}
-          sort={SORT}
+          sort={sort}
         />
       )}
       <DataTableContent
         table={table}
+        sort={sort}
         noun={NOUN}
         empty={{
           description: "Merchants you add or import show up here.",
@@ -223,8 +233,8 @@ function InState({
             </Button>
           ),
         }}
+        footer={<DataTablePagination table={table} noun={NOUN} />}
       />
-      {!empty && <DataTablePagination table={table} noun={NOUN} />}
     </div>
   )
 }

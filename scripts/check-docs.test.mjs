@@ -541,10 +541,12 @@ test("a removed component or pattern page, named as a page or in code, is an err
     "See [History](history.md) for the feed.",
     "Put the record's facts on the Details page.",
     "A Carousel shows the products.",
+    "See the row-actions rule on [Tables](../patterns/tables.md).",
+    "Follow the Tables page for a row's actions.",
   ])
     assert.ok(errors("removed", page(body)).length >= 1, body)
   assert.equal(
-    errors("removed", page("Sort by a column and a direction. Show a record's details and its history. Hide those facts in a tab named Details.")).length,
+    errors("removed", page("Sort by a column and a direction. Show a record's details and its history. Hide those facts in a tab named Details. Tables and boards share the toolbar.")).length,
     0
   )
 })

@@ -19,7 +19,7 @@ The pages are Markdown on the docs site. A change to a page reaches every app at
 2. Fetch only the pages the task needs. `https://aperia-ds5.vercel.app/llms-full.txt` holds every page in one file,
    for a task that spans many pages. It is large, so fetch it only when your context can hold it.
 3. Follow a page's links as you need them. Pages link to each other by relative path, which resolves against the
-   page's own URL, so `../patterns/tables.md` on `…/llms/components/table.md` is `…/llms/patterns/tables.md`.
+   page's own URL, so `../patterns/paging.md` on `…/llms/components/list-pager.md` is `…/llms/patterns/paging.md`.
 
 Get each page whole. With a shell, fetch it with `curl -sL <url>`. With only a web-fetch tool, ask the tool for the
 page's full text, word for word. Never work from a summary of a page with Rules, Behavior, or Reference, because a
@@ -148,7 +148,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | Search, filters, Sort, and actions above another list | [`ListToolbar`](https://aperia-ds5.vercel.app/llms/components/list-toolbar.md) and [`SortControl`](https://aperia-ds5.vercel.app/llms/components/sort-control.md) |
 | A list's count and pages | [`ListPager`](https://aperia-ds5.vercel.app/llms/components/list-pager.md) |
 | Any other table | [`Table`](https://aperia-ds5.vercel.app/llms/components/table.md), with the record's name in a `RecordLink` |
-| A row's actions | A More actions [`DropdownMenu`](https://aperia-ds5.vercel.app/llms/components/dropdown-menu.md) ([Tables](https://aperia-ds5.vercel.app/llms/patterns/tables.md)) |
+| A row's actions | A More actions [`DropdownMenu`](https://aperia-ds5.vercel.app/llms/components/dropdown-menu.md) ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md)) |
 | Rows users order by hand | [`SortableList`](https://aperia-ds5.vercel.app/llms/components/sortable-list.md) |
 | Adding or editing a record | [`FormSheet`](https://aperia-ds5.vercel.app/llms/components/sheet-form.md) around `SheetForm` |
 | A label with its control and messages | [`Field`](https://aperia-ds5.vercel.app/llms/components/field.md) with `FieldLabel` ([Forms in Sheets](https://aperia-ds5.vercel.app/llms/patterns/forms-in-sheets.md)) |
@@ -210,9 +210,9 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] The page scrolls sideways 390 wide ([Screen Sizes](https://aperia-ds5.vercel.app/llms/foundations/screen-sizes.md)).
 - [ ] A list has a toolbar built by hand ([List Toolbar](https://aperia-ds5.vercel.app/llms/patterns/list-toolbar.md)).
 - [ ] A row has an Open button, or an icon button for every action, against the row-actions rule on
-      [Tables](https://aperia-ds5.vercel.app/llms/patterns/tables.md).
+      [Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md).
 - [ ] A row opens on a click, a record's name is plain text, or something users can click in a cell is not in the
-      Link color ([Table](https://aperia-ds5.vercel.app/llms/components/table.md), the rule to link the record's name).
+      Link color ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md), the rule to link the record's name).
 - [ ] A list or card with nothing in it shows bare text
       ([Empty States](https://aperia-ds5.vercel.app/llms/foundations/empty-states.md)).
 - [ ] A card draws its own header, has Show and Hide buttons, or repeats the page's or panel's title

@@ -47,7 +47,7 @@ with its picture, title, facts, and actions, and their details sit in titled car
 - See [App Shell](../foundations/app-shell.md) for the frame and for where each part of a screen goes.
 - See [Page Header](../patterns/page-header.md) for the header.
 - See [List Toolbar](../patterns/list-toolbar.md), [Paging](../patterns/paging.md), and
-  [Tables](../patterns/tables.md) for the lists.
+  [Data Table](../components/data-table.md) for the lists.
 - See [Card](../components/card.md) for the figures and the cards.
 
 ## In code

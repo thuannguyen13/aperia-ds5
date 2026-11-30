@@ -2,6 +2,10 @@
 
 Filters let users narrow a list to the rows they need, by the values they set on its columns.
 
+## When to use
+
+- Narrowing any list by its values, whether it is a table, a board, or a list of items. [Data Table](../components/data-table.md) builds them into a table.
+
 ## Principles
 
 - **Clearing filters is not destructive.** It only changes what the list shows, so Clear All and each row's × stay plain buttons.

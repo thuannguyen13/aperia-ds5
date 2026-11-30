@@ -68,7 +68,7 @@ This holds for a list the app builds; `DataTable` does it by itself. With no rec
 
 ### Keep the toolbar when nothing matches
 
-A search or filters that match nothing keep the list toolbar, so users can change them. "No Results" replaces the table. Leave out the footer with the count and the pages.
+A search or filters that match nothing keep the list toolbar, so users can change them. "No Results" replaces the table, its column headings included. Leave out the footer with the count and the pages.
 
 - **Do:** Show "No Results" under the toolbar, with "Modify your criteria and search again." and Clear Filters when filters are on.
 - **Don't:** Show the empty state of a list with no records, such as "No Prospects", for a search that matches nothing.

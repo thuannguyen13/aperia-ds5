@@ -740,9 +740,16 @@ const REMOVED = [
     "a pattern page",
     "link the page that holds its general guidance now: Card, Item, Avatar, Hover Card, Table, or Data Table",
   ],
+  // Tables was folded into Data Table and Table (2026-11-30). "tables" stays a plain word.
+  [
+    /\bTables (?:pattern|page)\b|\bthe Tables\b/g,
+    undefined,
+    "the Tables pattern page",
+    "link Data Table, which holds every rule about rows and cells, or Table for the building block",
+  ],
 ]
 /** A link whose text is a removed pattern page's one-word name, which the words above cannot tell from the plain word. */
-const REMOVED_LINK_TEXT = /\[(Details|History)\]\(/g
+const REMOVED_LINK_TEXT = /\[(Details|History|Tables)\]\(/g
 
 /** Prose blocks and table cells, each with its raw and masked text, its section, and the line of an offset. */
 function unitsOf(lines, blocks) {
@@ -830,7 +837,7 @@ function checkCorrections(file, lines, blocks, ctx, add) {
         u.at(m.index),
         level("removed"),
         "removed",
-        `"[${m[1]}]" names a pattern page, which was removed from the library: ${REMOVED.at(-1)[3]}`
+        `"[${m[1]}]" names a pattern page, which was removed from the library: ${(m[1] === "Tables" ? REMOVED.at(-1) : REMOVED.at(-2))[3]}`
       )
 
     // Code in Behavior, which says what the component does in plain words.

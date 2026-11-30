@@ -177,7 +177,7 @@ Labels that do not line up make a dense row look broken.
 | Card's header | Its action at the right, such as Add | [Card](card.md) |
 | Sheet's footer | Delete apart at the start, then Cancel, then the save button | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | Cancel, then the action. On a phone, the action is on top. | [Dialog](dialog.md) |
-| Table row | At the row's end | [Tables](../patterns/tables.md) |
+| Table row | At the row's end | [Data Table](data-table.md) |
 | A toast, or a filter's row | Its actions, then the × at the rightmost edge | The rule on ending a row of buttons, above |
 
 ## Composition

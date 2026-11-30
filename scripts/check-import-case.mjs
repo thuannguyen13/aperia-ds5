@@ -3,7 +3,7 @@
 // "tooltip.stories", so a wrong case builds locally and fails on Linux (Vercel), as it did on 2026-11-29 with
 // components/ui/tooltip/Tooltip.stories.tsx imported as "tooltip.stories".
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { dirname, join, normalize } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -27,8 +27,14 @@ export function caseMismatches(files, tracked) {
   return found
 }
 
+/**
+ * The tracked files still on disk. A file deleted but not yet committed is still in `git ls-files`; reading it crashed
+ * the check (2026-11-30), and an import of it is broken whatever its case, which the typecheck reports.
+ */
+export const presentFiles = (tracked, exists = existsSync) => tracked.filter((file) => exists(file))
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean)
+  const tracked = presentFiles(execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean))
   const files = Object.fromEntries(
     tracked
       .filter((f) => SOURCE.test(f) && !f.startsWith("node_modules/"))

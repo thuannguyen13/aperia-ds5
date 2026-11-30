@@ -4,7 +4,7 @@ Sort lets users put a list in the order they need, by choosing a column and a di
 
 ## When to use
 
-- Putting a list in the order users need for reading, by a column and a direction.
+- Putting any list in the order users need for reading, by a column and a direction, such as a table, a board, or a list of items. In a table, Sort and the headings set one order, as [Data Table](../components/data-table.md) shows.
 
 ## When not to use
 
@@ -23,7 +23,7 @@ Sort lets users put a list in the order they need, by choosing a column and a di
 ## The app decides
 
 - Which columns the list sorts by.
-- Whether a table also sorts from its column headings.
+- Whether a table's column headings stay plain text. They sort by default.
 
 ## Options
 
@@ -44,11 +44,12 @@ Sort lets users put a list in the order they need, by choosing a column and a di
 
 ### Use one Sort per list
 
-Sort a list with the one shared Sort control, so users find Sort in one place. A table that also sorts from its headings keeps the
-Sort control, because a phone, a board, and a list in a card have no headings to press.
+Sort a list with the one shared Sort control, so users find Sort in one place. A table's headings sort the same one
+order over the same columns, and each shows the other's change. A list that users also read on a phone, as a board, or in a card keeps the Sort
+control, because those have no headings to press.
 
-- **Do:** Turn heading sort on for a wide grid that users re-sort often, and keep the Sort control beside it.
-- **Don't:** Sort from the headings alone, or build an app's own sort dropdown.
+- **Do:** Keep the Sort control beside the headings on a list that users also open on a phone.
+- **Don't:** Build an app's own sort dropdown, or let Sort list fewer columns than the headings sort.
 
 ### Start each column in the direction users want
 
@@ -70,6 +71,9 @@ Users rarely flip the direction when each column starts the way they most often 
   `CardAction`, before the Add button.
 - Set `starts` to `"desc"` on a column that starts highest first.
 - Sort rows with `sortRows` from `aperia-ds5/list`, with the same fields on the server.
-- Pass `headingSort` to `DataTable` to let headings sort too, or `sort` to `DataTableContent` in a table built from the
-  parts. Build no sortable `TableHead` by hand.
-- A table's column headings sort only when the table turns on `headingSort`.
+- `DataTable`'s headings sort by default, and `headingSort={false}` keeps them plain. Every column that can sort is in
+  both the headings and Sort, and `enableSorting: false` takes a column out of both. In a table built from the parts,
+  pass `dataTableSortFields(table)` to both the toolbar and `DataTableContent` as `sort`, or `true` to `DataTableContent`
+  when the table has no Sort control. Build no sortable `TableHead` by hand.
+- With the Sort control, a heading sorts in the column's own direction, then in the other, and Default order in Sort
+  returns the list's own order. With no Sort control, a third press on the heading returns it.

@@ -21,9 +21,18 @@ const BOT = (
   </MessageAvatar>
 )
 
-function Turn({ mine, children }: { mine?: boolean; children: string }) {
+function Turn({
+  mine,
+  fit,
+  children,
+}: {
+  mine?: boolean
+  /** Only as wide as the message, so a preview in a table cell sits at the start rather than at the side it shows. */
+  fit?: boolean
+  children: string
+}) {
   return (
-    <Message align={mine ? "end" : "start"} className="w-80">
+    <Message align={mine ? "end" : "start"} className={fit ? "w-fit **:data-[slot=bubble]:max-w-full" : "w-80"}>
       {!mine && BOT}
       <MessageContent>
         <Bubble variant={mine ? "default" : "muted"}>
@@ -94,8 +103,12 @@ export const messageExamples = {
   Sides: (
     <LiveOptions
       items={{
-        start: <Turn>One of the charges is pending.</Turn>,
-        end: <Turn mine>Thanks, that makes sense.</Turn>,
+        start: <Turn fit>One of the charges is pending.</Turn>,
+        end: (
+          <Turn fit mine>
+            Thanks, that makes sense.
+          </Turn>
+        ),
       }}
     />
   ),

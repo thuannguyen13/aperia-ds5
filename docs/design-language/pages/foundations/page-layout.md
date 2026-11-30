@@ -148,4 +148,4 @@ set height.
   `items-start` split.
 - See the column-width rule on [Screen Sizes](screen-sizes.md) for the other widths where a page's sections change.
 - For the layout inside a section, see the page for its content, such as [Card](../components/card.md) or
-  [Tables](../patterns/tables.md).
+  [Data Table](../components/data-table.md).

@@ -34,16 +34,20 @@ import {
   DataTableContent,
   DataTablePagination,
   DataTableToolbar,
+  dataTableSortFields,
   isDataTableEmpty,
   useDataTable,
 } from "aperia-ds5/data-table"
 
 const NOUN = ["merchant", "merchants"] as const
+// Only to change a column's label, first direction or place in Sort's menu. Every column that can sort is listed anyway.
+const SORT = [{ value: "volume", label: "Volume", starts: "desc" }] as const
 
 export function MerchantTable() {
   const table = useDataTable({ columns, data: merchants })
   const selected = table.getFilteredSelectedRowModel().rows
   const empty = isDataTableEmpty(table)
+  const sort = dataTableSortFields(table, SORT)
 
   return (
     <div className="w-full">
@@ -52,7 +56,7 @@ export function MerchantTable() {
           table={table}
           search={{ placeholder: "Search merchants" }}
           filters={{ fields: filterFields }}
-          sort={[{ value: "volume", label: "Volume", starts: "desc" }]}
+          sort={sort}
           noun={NOUN}
           actions={
             <Button variant="outline" disabled={!selected.length} onClick={() => exportRows(selected)}>
@@ -61,19 +65,45 @@ export function MerchantTable() {
           }
         />
       )}
-      <DataTableContent table={table} noun={NOUN} />
-      {!empty && <DataTablePagination table={table} noun={NOUN} />}
+      <DataTableContent
+        table={table}
+        sort={sort}
+        noun={NOUN}
+        footer={<DataTablePagination table={table} noun={NOUN} />}
+      />
     </div>
   )
 }
 ```
 
 `isDataTableEmpty(table)` is true when the table has no rows at all, with no search or filter on. `DataTableContent` then
-shows the empty state in place of the table, titled from `noun` ("No Merchants"), so leave out the toolbar and the footer
-as above. Pass `empty` to `DataTableContent` for its description and buttons, as on `DataTable`.
+shows the empty state in place of the table, titled from `noun` ("No Merchants"), with no footer, so leave out the
+toolbar as above. Pass `empty` to `DataTableContent` for its description and buttons, as on `DataTable`.
+
+The pager is the card's footer, under the table and its divider, and the toolbar stays above the card. A list that is
+not a data table takes the same shape from the plain parts:
+
+```tsx
+<Card className="gap-0 py-0">
+  <Table>…</Table>
+  <CardFooter className="bg-card py-2">
+    <ListPager page={page} total={total} noun={NOUN} onPageChange={setPage} />
+  </CardFooter>
+</Card>
+```
+
+The footer keeps the card's white (`bg-card`) rather than a card footer's muted fill, and `py-2` makes it as tall as a
+row. When the search or filters match nothing, the card holds only `NoResults` in place of the `Table` and the footer, and
+the toolbar stays above it. `DataTableContent` does this by itself.
+
+Leave out `TableFooter` for the pager: a table's own footer row is for a summary, such as a total.
 
 `columns` is the same array you would pass to `DataTable`. Each filter field's `id` and each sort option's `value` is a
-column's id. Headings are plain text, such as `header: "Merchant"`: the list sorts from Sort, not from its headings.
+column's id. Headings are text, such as `header: "Merchant"`. Sort and the headings set one sort over the same
+columns: every column that can sort (a column opts out with `enableSorting: false`). `dataTableSortFields(table)` lists
+them, so pass its result to both `DataTableToolbar` and `DataTableContent` as `sort`. On a table with no Sort button, pass
+`sort={true}` to `DataTableContent`: every column that can sort sorts from its heading, and a third press returns the
+list's order.
 
 ## Own the state
 
@@ -98,9 +128,35 @@ const table = useTable({
   onPaginationChange: setPagination,
 })
 
-<DataTableContent table={table} />
-<DataTablePagination table={table} noun={NOUN} />
+<DataTableContent table={table} footer={<DataTablePagination table={table} noun={NOUN} />} />
 ```
+
+`DataTable` does not write the address. To keep the page and the page size there, as the Paging page's address rule
+says, hold `pagination` from the address with `readPaging` and write each change with `pagingAddress`, both from
+`aperia-ds5/list`:
+
+```tsx
+import { readPaging, pagingAddress } from "aperia-ds5/list"
+
+const { page, pageSize } = readPaging(searchParams)
+const pagination = { pageIndex: page - 1, pageSize }
+
+const table = useTable({
+  features: dataTableFeatures,
+  data: rows,
+  columns,
+  manualPagination: true,
+  pageCount,
+  state: { pagination },
+  onPaginationChange: (update) => {
+    const next = typeof update === "function" ? update(pagination) : update
+    router.push(pagingAddress(searchParams, { page: next.pageIndex + 1, pageSize: next.pageSize }))
+  },
+})
+```
+
+Rows per Page in `DataTablePagination` sets `pagination` too, at page 1, so the size users pick reaches the server
+through `onPaginationChange`. Pass `rowsPerPage={false}` when the server pages at one fixed size.
 
 A table on `useTable` that filters its own rows passes `defaultColumn: dataTableDefaultColumn<Merchant>()` and
 `globalFilterFn: dataTableSearch<Merchant>()`, so the toolbar's filters apply and its search finds rows as on
@@ -114,10 +170,10 @@ A table on `useTable` that filters its own rows passes `defaultColumn: dataTable
 | `DataTable` | The ready table: the toolbar, the table, and the count and pages |
 | `useDataTable` | No UI. Returns a table with search, filter, sort, visibility, selection and paging state |
 | `DataTableToolbar` | The list's toolbar (`ListToolbar`): search, filters, Sort, and `actions`, with the Columns menu in its slot when `columnsMenu` is set |
-| `DataTableContent` | The table: the heading row, the rows, and No Results with Clear Filters when nothing matches. With no rows at all, the empty state alone, with no headings |
+| `DataTableContent` | The table in its card: the heading row, the rows, and `footer` as the card's footer. When nothing matches, No Results alone, with no headings or footer. With no rows at all, the empty state alone, with no headings or footer |
 | `isDataTableEmpty` | No UI. True when the table has no rows at all, so the toolbar and the footer can stay out |
 | `DataTableViewOptions` | The Columns menu, off by default. It shows and hides columns and nothing more: a saved view or a column order is the app's own to build |
-| `DataTablePagination` | The count and the pages (`ListPager`) |
+| `DataTablePagination` | The count, the pages and Rows per Page (`ListPager`) in a `CardFooter`, for `DataTableContent`'s `footer` |
 | `dataTableFeatures` | The TanStack feature set the parts expect, for `useTable` |
 | `dataTableDefaultColumn` | The column filter the toolbar's filters need, for `useTable` |
 | `dataTableSearch` | The search `DataTable` runs, by the text cells show and the values they store, for `useTable`'s `globalFilterFn` |

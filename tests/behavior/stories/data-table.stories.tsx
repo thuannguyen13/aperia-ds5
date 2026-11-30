@@ -92,3 +92,10 @@ export const AppOwnsTheSearch: Story = {
     )
   },
 }
+
+/** Invoices from an app that names no noun. `empty` shows the table with no rows at all. */
+export const NoNoun: Story = {
+  args: { empty: false },
+  argTypes: { empty: { control: "boolean" } },
+  render: (args) => <DataTable columns={columns} data={args.empty ? [] : INVOICES} />,
+}

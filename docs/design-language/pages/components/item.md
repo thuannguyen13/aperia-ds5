@@ -118,6 +118,7 @@ The rules run in order, and the first one that fits decides.
 - `ItemGroup` holds the items as a list, and `ItemSeparator` draws a divider between them. An item in the group is a list
   item with no `role` set.
 - An `ItemGroup` goes straight into a [`Card`](card.md), where it runs to the card's edges. See Card for its spacing.
+- When a list of items in a card runs past one page, its [`ListPager`](list-pager.md) goes in the card's `CardFooter`, as on [Paging](../patterns/paging.md).
 - An item that goes to a page is `asChild` around the app's link. An item with actions of its own takes the link on
   its title instead, because a button inside a link item also follows the link.
 - A message or a note in the description is long-form text. See the long-text rule on

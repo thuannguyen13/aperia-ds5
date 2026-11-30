@@ -23,7 +23,14 @@ function Part({ part }: { part: string }) {
   const [sort, setSort] = useState(UNSORTED)
   const wide = part === "search" || part === "children"
   return (
-    <div className={wide ? "w-64" : "w-36"}>
+    // A preview is just a preview: the right-hand group sits at the start (no ml-auto), not where the real toolbar puts it.
+    <div
+      className={
+        wide
+          ? "w-64 [&_[data-slot=list-toolbar]>.ml-auto]:ml-0"
+          : "w-fit [&_[data-slot=list-toolbar]>.ml-auto]:ml-0"
+      }
+    >
       <ListToolbar
         search={
           part === "search"

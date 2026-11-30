@@ -49,7 +49,7 @@ An action takes the destructive color when it changes saved data or throws away 
 
 ### Keep an item's Delete in its fixed place
 
-An item's own view, its page header or its sheet's footer, holds its Delete. A row's Delete follows the row-actions rule on [Tables](tables.md), and every Delete is confirmed.
+An item's own view, its page header or its sheet's footer, holds its Delete. A row's Delete follows the row-actions rule on [Data Table](../components/data-table.md), and every Delete is confirmed.
 
 - **Do:** Put a record page's Delete last of its page header's actions, and a small record's Delete at the start of its sheet's footer.
 - **Don't:** Put a Delete beside Save in a sheet's footer, or delete from a row with no confirmation.

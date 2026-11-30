@@ -29,7 +29,7 @@
   "components-lists-and-tables-data-table--many-rows": [
     "empty-table-header"
   ],
-  "components-lists-and-tables-data-table--no-results": [
+  "components-lists-and-tables-data-table--plain-headings": [
     "empty-table-header"
   ],
   "components-lists-and-tables-data-table--search-one-column": [

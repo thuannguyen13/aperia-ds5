@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ListPager } from "./list-pager"
+import { pagingAddress } from "./paging"
 
 const meta: Meta<typeof ListPager> = {
   title: "Pattern Components/ListPager",
@@ -11,7 +12,10 @@ const meta: Meta<typeof ListPager> = {
     layout: "padded",
     docs: { usage: ListPagerUsage },
   },
-  argTypes: { onPageChange: { control: false } },
+  argTypes: {
+    onPageChange: { control: false },
+    onPageSizeChange: { control: false },
+  },
 }
 
 export default meta
@@ -19,27 +23,60 @@ type Story = StoryObj<typeof ListPager>
 
 function ListPagerUsage() {
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(25)
   return (
     <ListPager
       page={page}
+      pageSize={pageSize}
       total={312}
       noun={["merchant", "merchants"]}
       onPageChange={setPage}
-      href={(to) => `?page=${to}`}
+      onPageSizeChange={(size) => {
+        setPageSize(size)
+        setPage(1)
+      }}
+      href={(to, size) => pagingAddress("", { page: to, pageSize: size })}
     />
   )
 }
 
-/** A long list on its second page. */
+/** A long list on its second page, with Rows per Page at the right. */
 export const Pages: Story = {
   render: function Render() {
     const [page, setPage] = useState(2)
+    const [pageSize, setPageSize] = useState(25)
     return (
       <ListPager
         page={page}
+        pageSize={pageSize}
         total={312}
         noun={["merchant", "merchants"]}
         onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size)
+          setPage(1)
+        }}
+      />
+    )
+  },
+}
+
+/** Users picked 50 rows, so the same list runs over fewer pages. */
+export const LargerPages: Story = {
+  render: function Render() {
+    const [page, setPage] = useState(1)
+    const [pageSize, setPageSize] = useState(50)
+    return (
+      <ListPager
+        page={page}
+        pageSize={pageSize}
+        total={312}
+        noun={["merchant", "merchants"]}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size)
+          setPage(1)
+        }}
       />
     )
   },

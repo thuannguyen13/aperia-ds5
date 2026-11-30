@@ -68,69 +68,6 @@ function Contacts({ links }: { links: boolean }) {
 
 const count = <span>3</span>
 
-const DEALS = [
-  {
-    name: "Northwind Payments",
-    stage: "Proposal",
-    overdue: 3,
-    volume: "$4,200,000",
-  },
-  {
-    name: "Blue Harbor Bank",
-    stage: "Discovery",
-    overdue: 0,
-    volume: "$1,800,000",
-  },
-  {
-    name: "Cedar Credit Union",
-    stage: "Negotiation",
-    overdue: null,
-    volume: "$650,000",
-  },
-]
-
-function Deals() {
-  return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Prospect</TableHead>
-          <TableHead>Stage</TableHead>
-          <TableHead>Overdue</TableHead>
-          <TableHead className="text-right">Volume</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {DEALS.map((d) => (
-          <TableRow key={d.name}>
-            <TableCell>
-              <NameLink>{d.name}</NameLink>
-            </TableCell>
-            <TableCell>
-              <Badge variant="outline">{d.stage}</Badge>
-            </TableCell>
-            <TableCell>
-              {d.overdue == null ? (
-                <span className="text-muted-foreground">—</span>
-              ) : d.overdue > 0 ? (
-                <span className="inline-flex items-center gap-1.5 text-destructive">
-                  <span className="size-1.5 rounded-full bg-destructive" />
-                  {d.overdue} overdue
-                </span>
-              ) : (
-                <span className="text-muted-foreground">None</span>
-              )}
-            </TableCell>
-            <TableCell className="text-right tabular-nums">
-              {d.volume}
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  )
-}
-
 function inCard(table: React.ReactNode) {
   return (
     <Wide>
@@ -227,8 +164,6 @@ function NamedSwitch({ name }: { name?: string }) {
   )
 }
 
-// The Tables page imports "Put the column headings right under the card header" and "Put a row's actions in its More
-// actions menu" from here, so they stay although this page's rules no longer include them.
 export const tableExamples = {
   Anatomy: tableAnatomy,
   // The live states sit under Behavior's states table.
@@ -244,15 +179,23 @@ export const tableExamples = {
       </div>
     </Example>
   ),
-  Principles: (
-    <Example caption="Prospects in a card, with the volume column lined up on its right edge.">
-      <div className="w-full max-w-xl">
-        <TitledCard title="Prospects" figure={count}>
-          <Deals />
-        </TitledCard>
-      </div>
-    </Example>
+  "Put the column headings right under the card header": (
+    <DoDont
+      stack
+      good={inCard(<TaskTable />)}
+      bad={inCard(
+        <>
+          <Separator />
+          <TaskTable />
+        </>
+      )}
+      badNote="a line between the title and the headings"
+    />
   ),
+}
+
+// The rules for a table's rows and cells, on the Data Table page, each keyed to its rule's heading.
+export const tableRowRuleExamples = {
   "Name a control in a cell by its row and its column": (
     <DoDont
       stack
@@ -277,7 +220,7 @@ export const tableExamples = {
       badNote="an Open button on each row"
     />
   ),
-  "Put a row's actions in its More actions menu": (
+  "Put a row's actions in its More Actions menu": (
     <DoDont
       stack
       good={inCard(
@@ -315,19 +258,6 @@ export const tableExamples = {
         />
       )}
       badNote="an icon button for every action"
-    />
-  ),
-  "Put the column headings right under the card header": (
-    <DoDont
-      stack
-      good={inCard(<TaskTable />)}
-      bad={inCard(
-        <>
-          <Separator />
-          <TaskTable />
-        </>
-      )}
-      badNote="a line between the title and the headings"
     />
   ),
   "Keep table rows plain": (

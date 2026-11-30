@@ -17,6 +17,7 @@ export {
   dataTableDefaultColumn,
   dataTableFeatures,
   dataTableSearch,
+  dataTableSortFields,
   isDataTableEmpty,
   useDataTable,
   type DataTableColumnRules,
