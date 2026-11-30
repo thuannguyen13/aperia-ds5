@@ -25,6 +25,7 @@ step() {
 
 step "lint" npm run --silent lint
 step "typecheck" npm run --silent typecheck
+step "import case" npm run --silent check:case
 step "docs check" npm run --silent check:docs
 step "docs check's own tests" npm run --silent test:docs
 step "lint rules' tests" npm run --silent test:lint

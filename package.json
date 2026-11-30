@@ -59,7 +59,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.docs.json && tsc --noEmit -p tsconfig.tests.json",
     "check:docs": "node scripts/llms-txt.mjs --check && node scripts/check-docs.mjs",
-    "test:docs": "node --test scripts/check-docs.test.mjs scripts/review.test.mjs",
+    "test:docs": "node --test scripts/check-docs.test.mjs scripts/review.test.mjs scripts/check-import-case.test.mjs",
     "test:lint": "node --test eslint-rules/rules.test.mjs eslint-config/config.test.mjs",
     "test:behavior": "playwright test --project=behavior",
     "test:a11y": "playwright test --project=a11y",
@@ -68,7 +68,8 @@
     "publish:icons": "npx figma connect publish -r components/ui/icon --skip-validation --batch-size 100",
     "cc:publish": "npx figma connect publish --skip-validation --batch-size 100",
     "cc:audit": "node scripts/audit-code-connect.mjs",
-    "hooks": "git config core.hooksPath .githooks"
+    "hooks": "git config core.hooksPath .githooks",
+    "check:case": "node scripts/check-import-case.mjs"
   },
   "peerDependencies": {
     "@tanstack/react-table": "^9.2.4",
