@@ -15,9 +15,6 @@ import {
   CommandEmpty,
   CommandInput,
   CommandList,
-  ListPager,
-  ListToolbar,
-  NoResults,
   PageHeader,
   SidebarInset,
   SidebarProvider,
@@ -27,17 +24,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  UNSORTED,
-  filterRows,
   RecordLink,
-  pageRows,
-  sortRows,
   type AppCrumbs,
   type FilterField,
-  type FilterRule,
-  type SortField,
-  Card,
 } from "aperia-ds5"
+import {
+  DataTable,
+  type ColumnDef,
+  type DataTableFeatures,
+} from "aperia-ds5/data-table"
 import { AppSidebar, type AppPageGroup } from "../recipes/app-sidebar"
 import {
   Bar,
@@ -172,78 +167,57 @@ const QUEUE_ROWS: Queue[] = [
 
 const count = (value: number) => value.toLocaleString("en-US")
 
+const QUEUE_COLUMNS: ColumnDef<DataTableFeatures, Queue>[] = [
+  {
+    accessorKey: "name",
+    header: "Detection Queue",
+    cell: ({ row }) => (
+      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+        {row.original.name}
+      </RecordLink>
+    ),
+  },
+  ...(
+    [
+      ["alerted", "Alerted Merchants"],
+      ["unworked", "Unworked"],
+      ["inProgress", "In Progress"],
+      ["worked", "Worked"],
+    ] as const
+  ).map(
+    ([key, header]): ColumnDef<DataTableFeatures, Queue> => ({
+      accessorKey: key,
+      header,
+      meta: { align: "right" },
+      cell: ({ row }) => (
+        <span className="tabular-nums">{count(row.original[key])}</span>
+      ),
+    })
+  ),
+  {
+    id: "share",
+    accessorFn: (row) => row.worked / row.alerted,
+    header: "% Worked",
+    meta: { align: "right" },
+    cell: ({ row }) => (
+      <span className="tabular-nums">
+        {percent(row.original.worked, row.original.alerted)}
+      </span>
+    ),
+  },
+]
+
+// A list with no Sort button: every heading sorts, and a third press returns the queues' own order.
 function QueuesPage() {
-  const [query, setQuery] = useState("")
-  const rows = QUEUE_ROWS.filter((row) =>
-    row.name.toLowerCase().includes(query.toLowerCase())
-  )
   return (
     <>
       <PageHeader title="Queue View" subtitle={REPORT_DATE} />
-      <ListToolbar
-        search={{
-          placeholder: "Search detection queues",
-          value: query,
-          onChange: setQuery,
-        }}
-        shown={rows.length}
-        total={QUEUE_ROWS.length}
+      <DataTable
+        columns={QUEUE_COLUMNS}
+        data={QUEUE_ROWS}
         noun={["queue", "queues"]}
+        search={{ placeholder: "Search detection queues", column: "name" }}
       />
-      {rows.length === 0 ? (
-        <NoResults className="surface" by="search" />
-      ) : (
-        <>
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Detection Queue</TableHead>
-                  <TableHead className="text-right">
-                    Alerted Merchants
-                  </TableHead>
-                  <TableHead className="text-right">Unworked</TableHead>
-                  <TableHead className="text-right">In Progress</TableHead>
-                  <TableHead className="text-right">Worked</TableHead>
-                  <TableHead className="text-right">% Worked</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rows.map((row) => (
-                  <TableRow key={row.name}>
-                    <TableCell>
-                      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
-                        {row.name}
-                      </RecordLink>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {count(row.alerted)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {count(row.unworked)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {count(row.inProgress)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {count(row.worked)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {percent(row.worked, row.alerted)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-          <ListPager
-            page={1}
-            total={rows.length}
-            noun={["queue", "queues"]}
-            onPageChange={() => {}}
-          />
-        </>
-      )}
     </>
   )
 }
@@ -406,135 +380,64 @@ const MERCHANT_FIELDS: FilterField<Merchant>[] = [
     read: (row) => row.band,
   },
   { id: "score", label: "MC Score", type: "number", read: (row) => row.score },
-  {
-    id: "alerted",
-    label: "Last Alert",
-    type: "day",
-    read: (row) => row.alerted,
-  },
 ]
 
-const MERCHANT_SORTS: SortField<Merchant>[] = [
-  { value: "name", label: "Merchant Name", read: (row) => row.name },
-  {
-    value: "score",
-    label: "MC Score",
-    read: (row) => row.score,
-    starts: "desc",
-  },
-  {
-    value: "alerted",
-    label: "Last Alert",
-    read: (row) => row.alerted,
-    starts: "desc",
-  },
-]
+// Sort lists every column that can sort, the same as the headings; these set the names and the first direction.
+const MERCHANT_SORT = [
+  { value: "name", label: "Merchant Name" },
+  { value: "score", label: "MC Score", starts: "desc" },
+] as const
 
-function MerchantsPage() {
-  const [query, setQuery] = useState("")
-  const [rules, setRules] = useState<FilterRule[]>([])
-  const [sort, setSort] = useState(UNSORTED)
-  const [page, setPage] = useState(1)
-  // A new search, filter or sort starts again at page 1.
-  const changed =
-    <T,>(set: (value: T) => void) =>
-    (value: T) => {
-      set(value)
-      setPage(1)
-    }
-  const matched = sortRows(
-    filterRows(
-      MERCHANT_ROWS.filter((row) =>
-        `${row.mid} ${row.name}`.toLowerCase().includes(query.toLowerCase())
-      ),
-      MERCHANT_FIELDS,
-      rules
+const MERCHANT_COLUMNS: ColumnDef<DataTableFeatures, Merchant>[] = [
+  {
+    accessorKey: "mid",
+    header: "MID",
+    cell: ({ row }) => <span className="tabular-nums">{row.original.mid}</span>,
+  },
+  {
+    accessorKey: "name",
+    header: "Merchant Name",
+    cell: ({ row }) => (
+      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+        {row.original.name}
+      </RecordLink>
     ),
-    MERCHANT_SORTS,
-    sort
-  )
-  const rows = pageRows(matched, page)
+  },
+  {
+    accessorKey: "mcc",
+    header: "MCC",
+    meta: { align: "right" },
+    cell: ({ row }) => <span className="tabular-nums">{row.original.mcc}</span>,
+  },
+  { accessorKey: "queue", header: "Detection Queue" },
+  {
+    accessorKey: "band",
+    header: "MC Band",
+    cell: ({ row }) => <Badge variant="secondary">{row.original.band}</Badge>,
+  },
+  {
+    accessorKey: "score",
+    header: "MC Score",
+    meta: { align: "right" },
+    cell: ({ row }) => (
+      <span className="tabular-nums">{row.original.score}</span>
+    ),
+  },
+]
+
+// A DataTable: the headings and Sort set one order over the same columns, and Rows per Page is in the card's footer.
+function MerchantsPage() {
   return (
     <>
       <PageHeader title="Merchant View" subtitle={REPORT_DATE} />
-      <ListToolbar
-        search={{
-          placeholder: "Search MID or merchant name",
-          value: query,
-          onChange: changed(setQuery),
-        }}
-        filters={{
-          fields: MERCHANT_FIELDS,
-          value: rules,
-          onChange: changed(setRules),
-        }}
-        shown={matched.length}
-        total={MERCHANT_ROWS.length}
+      <DataTable
+        columns={MERCHANT_COLUMNS}
+        data={MERCHANT_ROWS}
         noun={["merchant", "merchants"]}
-        sort={{
-          fields: MERCHANT_SORTS,
-          value: sort,
-          onChange: changed(setSort),
-        }}
+        search={{ placeholder: "Search MID or merchant name" }}
+        filters={{ fields: MERCHANT_FIELDS }}
+        sort={MERCHANT_SORT}
       />
-      {matched.length === 0 ? (
-        <NoResults
-          className="surface"
-          by={
-            query && rules.length ? "both" : rules.length ? "filters" : "search"
-          }
-          onClear={() => {
-            setQuery("")
-            setRules([])
-            setPage(1)
-          }}
-        />
-      ) : (
-        <>
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>MID</TableHead>
-                  <TableHead>Merchant Name</TableHead>
-                  <TableHead className="text-right">MCC</TableHead>
-                  <TableHead>Detection Queue</TableHead>
-                  <TableHead>MC Band</TableHead>
-                  <TableHead className="text-right">MC Score</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rows.map((row) => (
-                  <TableRow key={row.mid}>
-                    <TableCell className="tabular-nums">{row.mid}</TableCell>
-                    <TableCell>
-                      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
-                        {row.name}
-                      </RecordLink>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {row.mcc}
-                    </TableCell>
-                    <TableCell>{row.queue}</TableCell>
-                    <TableCell>
-                      <Badge variant="secondary">{row.band}</Badge>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {row.score}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
-          <ListPager
-            page={page}
-            total={matched.length}
-            noun={["merchant", "merchants"]}
-            onPageChange={setPage}
-          />
-        </>
-      )}
     </>
   )
 }

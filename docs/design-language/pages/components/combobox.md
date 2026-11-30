@@ -58,7 +58,7 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 | No match | "Nothing matches." in place of the options, in the app's words | Change the text |
 | Nothing to pick yet | "None yet." in place of the options, in the app's words | Add a record, when the list has an Add row |
 | Picked | The record's name with its picture, or a chip for each pick | Change the pick, or clear it when the field has a clear button |
-| Invalid | A red edge, with the error under the field | Pick an option |
+| Invalid | A red border, with the error under the field | Pick an option |
 | Disabled | The field dimmed, with its reason under it | Read the reason. |
 | An option that cannot be picked | The option dimmed, with its reason on hover or with the keyboard on it | Pick any other option |
 | A chip that cannot be removed | A chip with no remove button, and its reason on hover | Remove the other chips |

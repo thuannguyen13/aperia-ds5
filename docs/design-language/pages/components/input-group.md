@@ -1,6 +1,6 @@
 # Input Group
 
-An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one edge, so users
+An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one border, so users
 read them as one field.
 
 ## When to use
@@ -57,7 +57,7 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 |---|---|---|
 | Empty | The placeholder, in muted text, between the addons | Type |
 | Focused | A ring around the whole group | Type, or Tab to a button |
-| Invalid | A red edge around the whole group, with the error under it in its field | Fix the value |
+| Invalid | A red border around the whole group, with the error under it in its field | Fix the value |
 | Disabled | The group gray, with its text dimmed | Read it. The control takes no focus. |
 
 A button that is disabled while the control is not leaves the group as it is, and users can still type.
@@ -76,10 +76,10 @@ A button that is disabled while the control is not leaves the group as it is, an
 
 | Alignment | Where it sits | For |
 |---|---|---|
-| `inline-start` | Before the text, inside the edge | An icon or a prefix, such as a search icon or + |
-| `inline-end` | After the text, inside the edge | A unit or a button that acts on the value, such as % or Show |
-| `block-start` | Above the text of a text box, inside the edge | A title for the box, such as Note |
-| `block-end` | Under the text of a text box, inside the edge | Buttons for the box, such as Send |
+| `inline-start` | Before the text, inside the border | An icon or a prefix, such as a search icon or + |
+| `inline-end` | After the text, inside the border | A unit or a button that acts on the value, such as % or Show |
+| `block-start` | Above the text of a text box, inside the border | A title for the box, such as Note |
+| `block-end` | Under the text of a text box, inside the border | Buttons for the box, such as Send |
 
 ### Button sizes
 
@@ -105,14 +105,14 @@ The rules run in order.
 
 | Rule | Why |
 |---|---|
-| Use `xs` or `icon-xs` for a button in a one-line group. | A 24 button leaves room inside the group's 32, so the button never touches the edge. |
+| Use `xs` or `icon-xs` for a button in a one-line group. | A 24 button leaves room inside the group's 32, so the button never touches the border. |
 | Use `sm` or `icon-sm` for a button under a text box. | The button has a row of its own under the text, so it takes the height of a button outside a group. |
 
 ## Composition
 
 - A group is `InputGroup` holding `InputGroupInput`, or `InputGroupTextarea` for several lines, and an `InputGroupAddon`
   for each addon. An addon holds `InputGroupText` for a prefix or a unit, an icon, or an `InputGroupButton`.
-- A button in the group is an `InputGroupButton`, never a [`Button`](button.md), so it fits inside the edge. It is a
+- A button in the group is an `InputGroupButton`, never a [`Button`](button.md), so it fits inside the border. It is a
   `ghost` button, and takes `variant="outline"` or `"default"` for a Send under a text box. An icon button takes an
   `aria-label` with its action. A button that sends the form takes `type="submit"`.
 - A labeled group sits in a [`Field`](field.md), with the `FieldLabel`'s `htmlFor` set to the control's `id`. A group

@@ -1,5 +1,16 @@
 import { GripVerticalIcon } from "lucide-react"
-import { Button, Input, ListPager, pagingAddress } from "aperia-ds5"
+import {
+  Button,
+  Card,
+  CardFooter,
+  Input,
+  ListPager,
+  Table,
+  TableBody,
+  TableCell,
+  TableRow,
+  pagingAddress,
+} from "aperia-ds5"
 import { DoDont } from "../blocks"
 
 const NOUN = ["merchant", "merchants"] as const
@@ -16,22 +27,34 @@ function Footer({
   pageSize?: number
   href?: boolean
 }) {
+  // The last rows of the list's card, with the pager in its footer.
   return (
-    <div className="w-full">
-      <ListPager
-        page={page}
-        total={total}
-        pageSize={pageSize}
-        noun={NOUN}
-        onPageChange={noop}
-        onPageSizeChange={noop}
-        href={
-          href
-            ? (to, size) => pagingAddress("", { page: to, pageSize: size })
-            : undefined
-        }
-      />
-    </div>
+    <Card className="w-full gap-0 py-0">
+      <Table>
+        <TableBody>
+          {["Harbor Coffee", "Lumen Pharmacy"].map((name) => (
+            <TableRow key={name}>
+              <TableCell>{name}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <CardFooter className="bg-card py-2">
+        <ListPager
+          page={page}
+          total={total}
+          pageSize={pageSize}
+          noun={NOUN}
+          onPageChange={noop}
+          onPageSizeChange={noop}
+          href={
+            href
+              ? (to, size) => pagingAddress("", { page: to, pageSize: size })
+              : undefined
+          }
+        />
+      </CardFooter>
+    </Card>
   )
 }
 

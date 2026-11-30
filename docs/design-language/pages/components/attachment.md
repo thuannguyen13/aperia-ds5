@@ -51,7 +51,7 @@ uploaded.
 
 | State | What users see | What users can do |
 |---|---|---|
-| Waiting | The file's icon, with its name, and a dashed edge | Take the file off, or wait for it to upload |
+| Waiting | The file's icon, with its name, and a dashed border | Take the file off, or wait for it to upload |
 | Uploading | The app's spinner in place of the icon, and the line under the name | Wait. The app holds the Remove button until it ends. |
 | Processing | The app's spinner, and the line saying what is read | Wait |
 | Refused | A red picture and a red line with the reason | Read the reason, then retry or take the file off |

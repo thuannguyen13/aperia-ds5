@@ -1,5 +1,5 @@
 import { FullWidth } from "@/components/ui/app-shell/app-content"
-import { Card } from "@/components/ui/card/card"
+import { Card, CardFooter } from "@/components/ui/card/card"
 import { Skeleton } from "@/components/ui/skeleton/skeleton"
 
 /**
@@ -136,13 +136,13 @@ export function ListSkeleton({
               ))}
             </div>
           ))}
+          {/* The count in the card's footer, as ListPager draws it. */}
+          <CardFooter className="bg-card py-2">
+            <div className="flex h-8 items-center">
+              <Skeleton className="h-4 w-28" />
+            </div>
+          </CardFooter>
         </Card>
-      )}
-      {/* The count under the list, as ListPager draws it. */}
-      {!board && (
-        <div className="flex h-8 items-center">
-          <Skeleton className="h-4 w-28" />
-        </div>
       )}
     </>
   )

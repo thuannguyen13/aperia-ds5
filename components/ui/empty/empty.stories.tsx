@@ -28,7 +28,7 @@ export const Default: Story = {
         <EmptyMedia variant="icon">
           <FolderOpen />
         </EmptyMedia>
-        <EmptyTitle>No projects yet</EmptyTitle>
+        <EmptyTitle>No Projects</EmptyTitle>
         <EmptyDescription>Create a project to start tracking accounts and statements.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
@@ -54,12 +54,12 @@ export const Outline: Story = {
         <EmptyMedia variant="icon">
           <FolderOpen />
         </EmptyMedia>
-        <EmptyTitle>No files uploaded</EmptyTitle>
+        <EmptyTitle>No Files</EmptyTitle>
         <EmptyDescription>Drop statements here or browse to upload.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
-          Browse files
+          Browse Files
         </Button>
       </EmptyContent>
     </Empty>
@@ -77,11 +77,11 @@ export const AvatarMedia: Story = {
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </EmptyMedia>
-        <EmptyTitle>User offline</EmptyTitle>
+        <EmptyTitle>User Offline</EmptyTitle>
         <EmptyDescription>This user is currently offline. Leave a message and they will be notified.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave message</Button>
+        <Button size="sm">Leave Message</Button>
       </EmptyContent>
     </Empty>
   ),

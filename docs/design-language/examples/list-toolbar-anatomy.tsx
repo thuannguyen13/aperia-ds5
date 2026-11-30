@@ -9,20 +9,20 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 
 const FIELDS: FilterField[] = [
   {
-    id: "stage",
-    label: "Stage",
+    id: "status",
+    label: "Status",
     type: "enum",
-    options: ["Discovery", "Proposal", "Negotiation"].map((stage) => ({
+    options: ["Draft", "Open", "Closed"].map((stage) => ({
       value: stage,
       text: stage,
     })),
   },
-  { id: "volume", label: "Monthly Volume", type: "money" },
+  { id: "amount", label: "Amount", type: "money" },
 ]
 
 const SORTS: SortOption[] = [
   { value: "name", label: "Name" },
-  { value: "volume", label: "Monthly Volume", starts: "desc" },
+  { value: "amount", label: "Amount", starts: "desc" },
 ]
 
 function ToolbarDrawing() {
@@ -33,7 +33,7 @@ function ToolbarDrawing() {
     <div className="w-[52rem] max-w-full">
       <ListToolbar
         search={{
-          placeholder: "Search prospects",
+          placeholder: "Search items",
           value: query,
           onChange: setQuery,
         }}
@@ -47,7 +47,7 @@ function ToolbarDrawing() {
             </Button>
             <Button>
               <PlusIcon data-icon="inline-start" />
-              Add Prospect
+              Add Item
             </Button>
           </span>
         }

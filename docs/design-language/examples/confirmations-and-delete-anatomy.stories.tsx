@@ -42,9 +42,9 @@ function Confirm() {
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirm Delete Prospect</AlertDialogTitle>
+            <AlertDialogTitle>Confirm Delete Item</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes Harbor Lane Bistro and its 3 contacts.
+              This permanently deletes North Office and its 3 notes.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

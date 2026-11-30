@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
+import { NameLink } from "./shared"
 
 // The Anatomy drawings of the pattern pages. Each part list lives in the page's Markdown; these are the live examples
 // it is drawn on, with each part marked in the order of that list.
@@ -18,41 +19,43 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 function PagerDrawing() {
   const [page, setPage] = useState(7)
   const [pageSize, setPageSize] = useState(25)
-  // The pager in the footer of the list's card, under the last rows.
+  // The pager in the footer of the list's card, under the last rows. The card is drawn at the width where the footer
+  // holds one line (count, pages centered, Rows per Page), and scaled down to fit the page's column (and a phone)
   return (
-    <Card className="w-[56rem] max-w-full gap-0 py-0">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Merchant</TableHead>
-            <TableHead>Stage</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>Harbor Coffee</TableCell>
-            <TableCell>Active</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Lumen Pharmacy</TableCell>
-            <TableCell>Review</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-      <CardFooter className="bg-card py-2">
-        <ListPager
-          page={page}
-          pageSize={pageSize}
-          total={312}
-          noun={["merchant", "merchants"]}
-          onPageChange={setPage}
-          onPageSizeChange={(size) => {
-            setPageSize(size)
-            setPage(1)
-          }}
-        />
-      </CardFooter>
-    </Card>
+    <div className="[zoom:0.85] max-sm:[zoom:0.42]">
+      <Card className="w-[56rem] gap-0 py-0">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Status</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {["North Office", "South Office"].map((name) => (
+              <TableRow key={name}>
+                <TableCell>
+                  <NameLink>{name}</NameLink>
+                </TableCell>
+                <TableCell>Active</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <CardFooter className="bg-card py-2">
+          <ListPager
+            page={page}
+            pageSize={pageSize}
+            total={312}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size)
+              setPage(1)
+            }}
+          />
+        </CardFooter>
+      </Card>
+    </div>
   )
 }
 
@@ -64,8 +67,8 @@ export const pagingAnatomy = (
         pager.
       </AnatomyPart>,
       <AnatomyPart name="Count">
-        The records on this page and the records in all, such as 26–50 of 312
-        merchants.
+        The records on this page and the records in all, such as 151–175 of
+        312 items.
       </AnatomyPart>,
       <AnatomyPart name="Previous" optional>
         A button that opens the page before the one shown.

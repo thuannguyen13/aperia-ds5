@@ -47,7 +47,7 @@ export const Default: Story = {
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open menu</Button>
+        <Button variant="outline">Open Menu</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -85,7 +85,7 @@ export const WithCheckboxItems: Story = {
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">View options</Button>
+        <Button variant="outline">View Options</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>Appearance</DropdownMenuLabel>
@@ -103,7 +103,7 @@ export const WithRadioItems: Story = {
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Select theme</Button>
+        <Button variant="outline">Select Theme</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>Theme</DropdownMenuLabel>
@@ -123,17 +123,17 @@ export const WithSubmenu: Story = {
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">More options</Button>
+        <Button variant="outline">More Options</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem>New file</DropdownMenuItem>
+        <DropdownMenuItem>New File</DropdownMenuItem>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <ChevronRight />
             Share
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            <DropdownMenuItem>Copy link</DropdownMenuItem>
+            <DropdownMenuItem>Copy Link</DropdownMenuItem>
             <DropdownMenuItem>Email</DropdownMenuItem>
             <DropdownMenuItem>Slack</DropdownMenuItem>
           </DropdownMenuSubContent>

@@ -147,7 +147,7 @@ See [Data Table](../components/data-table.md) for what opens a record from a tab
 
 ### States on a card
 
-A selected row, a pressed toggle, and the current tab never take the primary color. A row's focus line sits inside the row, because the card cuts off anything outside its edge, and no state changes a row's height.
+A selected row, a pressed toggle, and the current tab never take the primary color. A row's focus line sits inside the row, because the card cuts off anything outside its border, and no state changes a row's height.
 
 | State | What it takes | Where it shows |
 |---|---|---|
@@ -156,7 +156,7 @@ A selected row, a pressed toggle, and the current tab never take the primary col
 | Selected | Muted | A selected table row, and a pressed toggle |
 | Chosen option | The primary color on the option's mark | A ticked checkbox, a picked radio, a switch that is on, and a picked choice card |
 | Current tab | The control fill and its border, or a line under the tab in line tabs | The tab whose content shows |
-| Focus on a row | Muted, lighter than Selected, with a focus line inside the row's edge | A row in a list on a card |
+| Focus on a row | Muted, lighter than Selected, with a focus line inside the row's border | A row in a list on a card |
 | Focus on a link | The focus ring around the link, and an underline | A record's name in a table row |
 
 ## Composition

@@ -11,12 +11,12 @@ import { NameLink } from "./shared"
 // The Anatomy drawing of the Data Table page: the component alone, with every part turned on. The part list is the
 // legend below; each part is marked in its order.
 
-type Merchant = { merchant: string; stage: string; volume: number }
+type Item = { name: string; status: string; amount: number }
 
-const MERCHANTS: Merchant[] = [
-  { merchant: "Harbor Coffee", stage: "Active", volume: 482150 },
-  { merchant: "Lumen Pharmacy", stage: "Review", volume: 903220 },
-  { merchant: "Orbit Electronics", stage: "Active", volume: 1208400 },
+const ITEMS: Item[] = [
+  { name: "North Office", status: "Active", amount: 482150 },
+  { name: "South Office", status: "Review", amount: 903220 },
+  { name: "West Office", status: "Active", amount: 1208400 },
 ]
 
 const money = (value: number) =>
@@ -26,19 +26,19 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value)
 
-const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
+const columns: ColumnDef<DataTableFeatures, Item>[] = [
   {
-    accessorKey: "merchant",
-    header: "Merchant",
-    cell: ({ row }) => <NameLink>{row.original.merchant}</NameLink>,
+    accessorKey: "name",
+    header: "Name",
+    cell: ({ row }) => <NameLink>{row.original.name}</NameLink>,
   },
-  { accessorKey: "stage", header: "Stage" },
+  { accessorKey: "status", header: "Status" },
   {
-    accessorKey: "volume",
-    header: "Volume",
+    accessorKey: "amount",
+    header: "Amount",
     meta: { align: "right" },
     cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.volume)}</span>
+      <span className="tabular-nums">{money(row.original.amount)}</span>
     ),
   },
 ]
@@ -48,17 +48,16 @@ function DataTableDrawing() {
     <div className="w-[42rem] max-w-full">
       <DataTable
         columns={columns}
-        data={MERCHANTS}
-        noun={["merchant", "merchants"]}
-        search={{ placeholder: "Search merchants" }}
+        data={ITEMS}
+        search={{ placeholder: "Search items" }}
         filters={{
-          fields: [{ id: "volume", label: "Volume", type: "money" }],
+          fields: [{ id: "amount", label: "Amount", type: "money" }],
         }}
-        sort={[{ value: "merchant", label: "Merchant" }]}
+        sort
         actions={
           <Button>
             <PlusIcon data-icon="inline-start" />
-            Add Merchant
+            Add Item
           </Button>
         }
       />
@@ -89,6 +88,9 @@ const PARTS = [
     The titles of the columns, in one row above the rows.
   </AnatomyPart>,
   <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,
+  <AnatomyPart name="Name">
+    The record&apos;s name, a link in the Link color that opens the record.
+  </AnatomyPart>,
   <AnatomyPart name="Footer">
     The card&apos;s footer, under a divider. The count sits at the left end,
     the pages in the middle, and Rows per Page at the right end.
@@ -117,7 +119,8 @@ export const dataTableAnatomy = (
       6: { selector: "[data-slot=card]", side: "left" },
       7: { selector: "thead tr", side: "left" },
       8: { selector: "tbody tr:nth-child(2)", side: "left" },
-      9: { selector: "[data-slot=card-footer]", side: "left" },
+      9: { selector: "tbody tr:first-child a", side: "right" },
+      10: { selector: "[data-slot=card-footer]", side: "left" },
     }}
   >
     <DataTableDrawing />

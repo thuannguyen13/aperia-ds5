@@ -15,7 +15,7 @@ import { StateTable } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Trigger">
-    The box with its edge and fill that opens the list.
+    The box with its border and fill that opens the list.
   </AnatomyPart>,
   <AnatomyPart name="Value">
     The picked option, or the prompt while none is picked.

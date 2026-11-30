@@ -33,7 +33,7 @@ export const Default: Story = {
   render: (args) => (
     <Alert {...args}>
       <Terminal />
-      <AlertTitle>Heads up!</AlertTitle>
+      <AlertTitle>New Feature</AlertTitle>
       <AlertDescription>
         You can add components and dependencies to your app using the CLI.
       </AlertDescription>
@@ -59,7 +59,7 @@ export const WithAction: Story = {
   render: () => (
     <Alert>
       <Terminal />
-      <AlertTitle>Update available</AlertTitle>
+      <AlertTitle>Update Available</AlertTitle>
       <AlertDescription>
         A new version of the application is ready to install.
       </AlertDescription>
@@ -83,7 +83,7 @@ export const TitleOnly: Story = {
 export const NoIcon: Story = {
   render: () => (
     <Alert>
-      <AlertTitle>No icon</AlertTitle>
+      <AlertTitle>No Icon</AlertTitle>
       <AlertDescription>
         An alert without a leading icon — just text.
       </AlertDescription>

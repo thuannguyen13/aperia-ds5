@@ -88,7 +88,7 @@ neither app breaks today. An app on `aperia-ds5` that used one changes as shown 
   ```
 
 - **Removed `DayRangeFields`.** Use `DatePicker` with `mode="range"`, which has the same YYYY-MM-DD values and an empty
-  string for an open end. People now pick days in a calendar, with no typed date fields. An open start ("Until …") can
+  string for an open end. Users now pick days in a calendar, with no typed date fields. An open start ("Until …") can
   no longer be picked. For that, use an "is before" filter.
 
   ```tsx
@@ -263,8 +263,8 @@ below. No app uses the removed DataTable parts.
   ```
 
 - **Removed `DataTableFilter`, `DataTableColumnHeader`, and `DataTable`'s `filterColumn` and `filterPlaceholder`.**
-  A hand-built table puts `DataTableToolbar` where `DataTableFilter` was, with `search`. A heading is plain text, and
-  `headingSort` lets the headings that `sort` names sort the table.
+  A hand-built table puts `DataTableToolbar` where `DataTableFilter` was, with `search`. A heading is its text, and it
+  sorts by default, as the entry on `headingSort` below says.
 
   ```tsx
   // before
@@ -276,7 +276,7 @@ below. No app uses the removed DataTable parts.
   ```
 
 - **Removed `SheetForm`'s `ready`.** The save button stays enabled while the save is not running, and pressing it
-  checks the form, so people see what is missing (Errors and Validation). Delete the prop, and check the draft in
+  checks the form, so users see what is missing (Errors and Validation). Delete the prop, and check the draft in
   `onSubmit` with `form.check(schema, draft)`, which returns the parsed values or null with each field's message
   shown. A save that must wait, such as for an upload (`isUploading(files)`), waits in `onSubmit`.
 
@@ -482,14 +482,10 @@ hidden on a phone and on a list that fits one page of 25.
   - No code breaks: `SidebarInset` around `AppHeader` still renders one pane beside the sidebar.
   - Docs: App Shell is now one page under Foundations, Layout, and takes Scaffold's place and its "Where each thing
     goes" table. The sidebar's parts and behavior have their own Sidebar page under Components, Navigation. The pane
-    header moved to Page Layout. Rules that moved: App Shell 2 is Sidebar 1, App Shell 3 is Page Layout 8, and
-    Scaffold 1 and 2 are App Shell 5 and 6.
+    header moved to Page Layout. The sidebar's rules moved to Sidebar, the pane header's to Page Layout, and
+    Scaffold's two rules to App Shell.
 
-- **DataTable** `headingSort`, off by default: each column heading that `sort` names sorts the table when pressed. A
-  heading and the Sort button set one sort, so pressing a heading changes what the button names, and a choice in Sort
-  moves the heading's arrow. The first press uses the field's `starts` direction and the next press flips it. For a
-  table people re-sort while they work. `DataTableContent` takes the same fields as `sort`. A column with
-  `meta: { align: "right" }` lines its heading and cells up at the right.
+- **DataTable** A column with `meta: { align: "right" }` lines its heading and cells up at the right.
 
 - **DataTable** `columnsMenu` is off by default. The Columns menu only shows and hides columns, with no saved view and
   no column order, so a list shows it only when it asks for it. A table that relied on the default passes
@@ -546,7 +542,7 @@ What changed:
   its own body.
 - **A sheet opens without scrolling a wide table sideways,** and a `Card` keeps its full height in a sheet instead of
   shrinking to it, so the sheet's body scrolls, not the card.
-- **Long text follows one rule** (Screen Sizes 2). `DialogTitle`, `CardTitle` and `SheetTitle` are one line ending in
+- **Long text follows one rule** (the long-text rule on Screen Sizes). `DialogTitle`, `CardTitle` and `SheetTitle` are one line ending in
   "…". `Badge`, `ItemTitle` and `ItemDescription` stay on one line and end in "…", and a badge or icon beside an
   `ItemTitle` keeps its gap. `DialogDescription`, `AlertDialogTitle`, `AlertDialogDescription`, `CardDescription`,
   `SheetDescription`, field labels, descriptions and errors, alerts and empty states wrap in full. A badge is 20px
@@ -708,7 +704,7 @@ The design docs and the agent skill were rebuilt.
 - **Docs corrections:** an empty list's state sits in its Card and hugs its content, `FormSection`'s line matches its
   fields, and a collapsible card's chevron sits at the right edge. Dialog
   stays centered at every size, and its Composition puts long content between the header and the footer.
-- **Confirmations 2:** red marks only a loss that cannot be undone right away, so clearing filters or removing a tag is
+- **The destructive-color rule on Confirmations and Delete:** red marks only a loss that cannot be undone right away, so clearing filters or removing a tag is
   plain. Copy has a matching note.
 - **Apply Template is destructive unless it offers Undo** (Confirmations and Delete).
 - **Every component page shows its options, Choosing rules and Do and Don't.** The Options section, which Button
@@ -720,7 +716,7 @@ The design docs and the agent skill were rebuilt.
   own status colors.
 - **Cancel is `outline` in every footer,** sheets included.
 - **A finished action uses `toast.success` and a failure `toast.error`** in the docs and examples.
-- **Show More is a recipe,** not a component (`docs/design-language/recipes/show-more.tsx`, printed in Screen Sizes 2's
+- **Show More is a recipe,** not a component (`docs/design-language/recipes/show-more.tsx`, printed in Screen Sizes'
   Composition). Long-form text shows 3 lines, then "Show More" or "Show Less" in place, only when the text is cut.
 - **Card guidance:** a group keeps its card wherever it shows (page, sheet, dialog). A form's fields get no card, and a
   menu or popover holds none. The View All sheet of a record's Activity keeps the card.
@@ -746,15 +742,19 @@ The design docs and the agent skill were rebuilt.
   and Surfaces and Layers, Elevation, and Border and Radius are now Surfaces and Elevation.
 - **Pickers and Switches in a Grid removed.** The picker rules and examples are on Combobox, whose Choosing a picker
   sends up to 10 options that are not records to `Select`. A switch in a grid is a `Switch` with its label in a
-  `Table`, and Table 4 names each control in a cell by its row and its column.
-- **Rule numbers stay.** A reworded rule keeps its number, and a removed rule's number is retired, so a citation such as
-  Page Layout 5 always means one rule. Tables 3 now owns row actions.
+  `Table`, and the rule on Data Table names each control in a cell by its row and its column.
+- **Rules have no numbers.** A page names another page's rule in words, such as the long-text rule on Screen Sizes, and
+  check-docs errors on a numbered rule and on a citation by page and number. Row actions are owned by the row-actions
+  rule on Data Table.
 - **check-docs checks the writing**: hedge words, contractions, sentences over 30 words, colons inside a sentence, the
   lead, the shared part names, and every rule citation against the page it cites.
-- **The agent skill reads the installed package.** `SKILL.md` sends agents to the pages in the app's
-  `node_modules/aperia-ds5`, so the guidance matches the installed version. It holds the order of work, a
-  need → component table that links each component's file, and a review checklist of failures, each citing its rule.
-  `node scripts/skill-pages.mjs` writes its page list from the site map and each page's lead.
+- **The agent skill reads the docs site.** `SKILL.md` sends agents to `llms.txt` and the hosted pages, and compares the
+  version `llms.txt` states with the app's. It holds the order of work, a need → component table that links each
+  component's file, and a review checklist of failures, each linking the rule it breaks. `scripts/llms-txt.mjs` writes
+  `llms.txt` from the site map and each page's lead.
+- **Preview.** The docs site shows every page in full and marks a page the owner has not reviewed Preview, with a badge
+  by its title and a line under its lead; `llms.txt` ends its entry with "Preview." The review states and notes, and
+  the Status page, show on the dev server only.
 
 ### Figma
 

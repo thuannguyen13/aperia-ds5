@@ -55,7 +55,7 @@ It fits a task's due date, an opportunity's expected close, and the day a figure
 | Picked | The day, as MM/DD/YYYY | Open the calendar, pick another day, or clear it |
 | Span with an open end | "From 11/01/2026", or "Until 11/30/2026" | Open the calendar and set the other end |
 | Open | The calendar under the field, with focus on the picked day or today | Move, pick, clear, or close |
-| Invalid | A red edge, with the error under the field | Pick a day |
+| Invalid | A red border, with the error under the field | Pick a day |
 | Disabled | The field dimmed, with its day or its format | Read it. The field takes no focus. |
 | A day that cannot be picked | The day dimmed in the calendar | Pick another day |
 

@@ -6,7 +6,7 @@ import { StateTable, forceState } from "../states"
 /** The input's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Container">
-    The box with its edge and fill that users type in.
+    The box with its border and fill that users type in.
   </AnatomyPart>,
   <AnatomyPart name="Value">
     The text users typed, or the placeholder while the box is empty.

@@ -73,7 +73,7 @@ function Item({
   ...props
 }: React.ComponentProps<"div"> & {
   // Aperia: written out so the props table can describe them.
-  /** Whether the item has no edge or fill (`default`), an edge (`outline`), or a fill (`muted`). */
+  /** Whether the item has no border or fill (`default`), a border (`outline`), or a fill (`muted`). */
   variant?: "default" | "outline" | "muted"
   /** The item's size. */
   size?: "default" | "sm" | "xs"

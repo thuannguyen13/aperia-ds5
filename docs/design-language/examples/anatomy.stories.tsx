@@ -46,8 +46,8 @@ type Story = StoryObj
 const PAGES: AppPage[] = [
   { href: "/todo", label: "To Do", icon: CalendarCheckIcon },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboardIcon },
-  { href: "/prospects", label: "Prospects", icon: Building2Icon },
-  { href: "/pipeline", label: "Pipeline", icon: SquareKanbanIcon },
+  { href: "/items", label: "Items", icon: Building2Icon },
+  { href: "/board", label: "Board", icon: SquareKanbanIcon },
   { href: "/settings", label: "Settings", icon: SettingsIcon },
 ]
 
@@ -70,7 +70,7 @@ export const AppSidebarParts: Story = {
   render: () => (
     <SidebarProvider className="h-svh min-h-0">
       <AppSidebar
-        name="Aperia Sales Portal"
+        name="Aperia App"
         groups={[
           {
             items: [
@@ -81,33 +81,33 @@ export const AppSidebarParts: Story = {
           },
           LABELED_GROUPS[1],
         ]}
-        currentPath="/prospects/101"
+        currentPath="/items/101"
         link={Link}
         account={
           <AppAccount
             user={{ name: "Dana Whitfield" }}
-            detail={<Badge variant="secondary">Sales Manager</Badge>}
+            detail={<Badge variant="secondary">Manager</Badge>}
           />
         }
       />
       <AppMain>
         <AppPane>
           <AppHeader
-            crumbs={[{ label: "Prospects", href: "/prospects" }]}
+            crumbs={[{ label: "Items", href: "/items" }]}
             link={Link}
           >
             <AppContent>
               <PageHeader
-                title="Northwind Payments"
-                subtitle="Card issuing and acquiring, Midwest region"
+                title="North Office"
+                subtitle="Item #101"
                 properties={[
                   ["Owner", "Dana Whitfield"],
-                  ["Stage", <Badge variant="outline">Proposal</Badge>],
+                  ["Status", <Badge variant="outline">Open</Badge>],
                 ]}
               />
               <TitledCard title="Details">
                 <CardContent className="pb-4 text-sm text-muted-foreground">
-                  Monthly volume of $4,200,000 across three card programs.
+                  An amount of $4,200,000 across three programs.
                 </CardContent>
               </TitledCard>
             </AppContent>

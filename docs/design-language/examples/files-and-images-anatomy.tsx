@@ -140,7 +140,7 @@ export const filesAndImagesExamples = {
           <div className="w-64">
             <FileDrop
               id="many-files"
-              label="Merchant statements"
+              label="Statements"
               multiple
               onFiles={() => {}}
             />

@@ -42,8 +42,8 @@ const meta: Meta<typeof Item> = {
   render: ({ variant, size }) => (
     <Item variant={variant} size={size} className="w-96">
       <ItemContent>
-        <ItemTitle>Statement ready</ItemTitle>
-        <ItemDescription>The May statement for account 4021 is available to review.</ItemDescription>
+        <ItemTitle>Statement Ready</ItemTitle>
+        <ItemDescription>The May Statement for account 4021 is available to review.</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button variant="outline" size="sm">
@@ -66,7 +66,7 @@ export const Variants: Story = {
       {(["default", "outline", "muted"] as const).map((variant) => (
         <Item key={variant} variant={variant}>
           <ItemContent>
-            <ItemTitle>Statement ready</ItemTitle>
+            <ItemTitle>Statement Ready</ItemTitle>
             <ItemDescription>{variant}</ItemDescription>
           </ItemContent>
         </Item>
@@ -103,7 +103,7 @@ export const WithIcon: Story = {
         <ShieldAlert />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>Security alert</ItemTitle>
+        <ItemTitle>Security Alert</ItemTitle>
         <ItemDescription>New sign-in detected from an unrecognized device.</ItemDescription>
       </ItemContent>
       <ItemActions>
@@ -142,7 +142,7 @@ export const AsLink: Story = {
           <FileText />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Billing policy</ItemTitle>
+          <ItemTitle>Billing Policy</ItemTitle>
           <ItemDescription>Read how late fees and grace periods are applied.</ItemDescription>
         </ItemContent>
         <ItemActions>
@@ -159,7 +159,7 @@ export const WithHeaderAndFooter: Story = {
     <Item variant="outline" className="w-96">
       <ItemHeader>
         <span className="text-xs text-muted-foreground">Invoice #1042</span>
-        <span className="text-xs text-muted-foreground">Due Jun 1</span>
+        <span className="text-xs text-muted-foreground">Due 06/01/2026</span>
       </ItemHeader>
       <ItemContent>
         <ItemTitle>Acme Corp</ItemTitle>
@@ -167,7 +167,7 @@ export const WithHeaderAndFooter: Story = {
       </ItemContent>
       <ItemFooter>
         <span className="font-medium">$1,250.00</span>
-        <Button size="sm">Pay now</Button>
+        <Button size="sm">Pay Now</Button>
       </ItemFooter>
     </Item>
   ),
@@ -182,8 +182,8 @@ export const Group: Story = {
           <FileText />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>April statement</ItemTitle>
-          <ItemDescription>Closed Apr 30</ItemDescription>
+          <ItemTitle>April Statement</ItemTitle>
+          <ItemDescription>Closed 04/30/2026</ItemDescription>
         </ItemContent>
       </Item>
       <ItemSeparator />
@@ -192,8 +192,8 @@ export const Group: Story = {
           <FileText />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>May statement</ItemTitle>
-          <ItemDescription>Closed May 31</ItemDescription>
+          <ItemTitle>May Statement</ItemTitle>
+          <ItemDescription>Closed 05/31/2026</ItemDescription>
         </ItemContent>
       </Item>
     </ItemGroup>

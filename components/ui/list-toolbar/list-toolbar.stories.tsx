@@ -9,7 +9,7 @@ import { sortRows, UNSORTED, type SortField } from "../sort-control/sort"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
-import { Card } from "../card/card"
+import { Card, CardFooter } from "../card/card"
 import {
   Empty,
   EmptyContent,
@@ -182,9 +182,16 @@ const SORT_FIELDS: SortField<Prospect>[] = [
 const matching = (query: string) => (row: Prospect) =>
   matches(row.name, query.trim())
 
-function ProspectTable({ rows }: { rows: Prospect[] }) {
+function ProspectTable({
+  rows,
+  footer,
+}: {
+  rows: Prospect[]
+  /** The card's footer under the rows: the list's pager. */
+  footer?: React.ReactNode
+}) {
   return (
-    <Card>
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -215,6 +222,7 @@ function ProspectTable({ rows }: { rows: Prospect[] }) {
           ))}
         </TableBody>
       </Table>
+      {footer}
     </Card>
   )
 }
@@ -403,7 +411,10 @@ export const WithSlot: Story = {
   },
 }
 
-/** Pages under the list. A new search goes back to page 1. */
+/**
+ * The count and pages in the footer of the list's card. Three to a page here, so the pages show with a few rows; an app
+ * starts at 25. A new search goes back to page 1.
+ */
 export const Paged: Story = {
   render: function Render() {
     const [query, setQuery] = useState("")
@@ -421,13 +432,19 @@ export const Paged: Story = {
             },
           }}
         />
-        <ProspectTable rows={pageRows(matched, page, 3)} />
-        <ListPager
-          page={page}
-          pageSize={3}
-          total={matched.length}
-          noun={["prospect", "prospects"]}
-          onPageChange={setPage}
+        <ProspectTable
+          rows={pageRows(matched, page, 3)}
+          footer={
+            <CardFooter className="bg-card py-2">
+              <ListPager
+                page={page}
+                pageSize={3}
+                total={matched.length}
+                noun={["prospect", "prospects"]}
+                onPageChange={setPage}
+              />
+            </CardFooter>
+          }
         />
       </div>
     )

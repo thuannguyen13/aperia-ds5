@@ -13,10 +13,10 @@ import { StateTable, forceState } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Container">
-    The one edge and fill that hold the input and its addons.
+    The one border and fill that hold the input and its addons.
   </AnatomyPart>,
   <AnatomyPart name="Addon" optional>
-    An icon, text, or a button inside the edge, at the start or the end.
+    An icon, text, or a button inside the border, at the start or the end.
   </AnatomyPart>,
   <AnatomyPart name="Input">The text users type.</AnatomyPart>,
 ]

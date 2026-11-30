@@ -14,7 +14,7 @@ import * as DataTableStories from "./data-table.stories"
 
 Use `DataTable` first. Build your own only when a screen needs one of these:
 
-- A different layout: no pagination, or the table inside a card.
+- A different layout, such as a table with no pages.
 - Actions on the selected rows, such as export or bulk edit.
 - State the app owns: server-side paging, sorting or filtering, or selection that other parts of the page read.
 
@@ -165,18 +165,61 @@ A table on `useTable` that filters its own rows passes `defaultColumn: dataTable
 
 ## Parts
 
-| Part | What it renders |
-|---|---|
-| `DataTable` | The ready table: the toolbar, the table, and the count and pages |
-| `useDataTable` | No UI. Returns a table with search, filter, sort, visibility, selection and paging state |
-| `DataTableToolbar` | The list's toolbar (`ListToolbar`): search, filters, Sort, and `actions`, with the Columns menu in its slot when `columnsMenu` is set |
-| `DataTableContent` | The table in its card: the heading row, the rows, and `footer` as the card's footer. When nothing matches, No Results alone, with no headings or footer. With no rows at all, the empty state alone, with no headings or footer |
-| `isDataTableEmpty` | No UI. True when the table has no rows at all, so the toolbar and the footer can stay out |
-| `DataTableViewOptions` | The Columns menu, off by default. It shows and hides columns and nothing more: a saved view or a column order is the app's own to build |
-| `DataTablePagination` | The count, the pages and Rows per Page (`ListPager`) in a `CardFooter`, for `DataTableContent`'s `footer` |
-| `dataTableFeatures` | The TanStack feature set the parts expect, for `useTable` |
-| `dataTableDefaultColumn` | The column filter the toolbar's filters need, for `useTable` |
-| `dataTableSearch` | The search `DataTable` runs, by the text cells show and the values they store, for `useTable`'s `globalFilterFn` |
+{/* An HTML table: this MDX has no Markdown tables, so pipes would show as text. */}
+<table>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>What it renders</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>DataTable</code></td>
+      <td>The ready table: the toolbar, the table, and the count and pages</td>
+    </tr>
+    <tr>
+      <td><code>useDataTable</code></td>
+      <td>No UI. Returns a table with search, filter, sort, visibility, selection and paging state</td>
+    </tr>
+    <tr>
+      <td><code>DataTableToolbar</code></td>
+      <td>The list's toolbar (<code>ListToolbar</code>): search, filters, Sort, and <code>actions</code>, with the Columns menu in its slot when <code>columnsMenu</code> is set</td>
+    </tr>
+    <tr>
+      <td><code>DataTableContent</code></td>
+      <td>The table in its card: the heading row, the rows, and <code>footer</code> as the card's footer. When nothing matches, No Results alone, with no headings or footer. With no rows at all, the empty state alone, with no headings or footer</td>
+    </tr>
+    <tr>
+      <td><code>isDataTableEmpty</code></td>
+      <td>No UI. True when the table has no rows at all, so the toolbar and the footer can stay out</td>
+    </tr>
+    <tr>
+      <td><code>DataTableViewOptions</code></td>
+      <td>The Columns menu, off by default. It shows and hides columns and nothing more: a saved view or a column order is the app's own to build</td>
+    </tr>
+    <tr>
+      <td><code>DataTablePagination</code></td>
+      <td>The count, the pages and Rows per Page (<code>ListPager</code>) in a <code>CardFooter</code>, for <code>DataTableContent</code>'s <code>footer</code></td>
+    </tr>
+    <tr>
+      <td><code>dataTableFeatures</code></td>
+      <td>The TanStack feature set the parts expect, for <code>useTable</code></td>
+    </tr>
+    <tr>
+      <td><code>dataTableDefaultColumn</code></td>
+      <td>The column filter the toolbar's filters need, for <code>useTable</code></td>
+    </tr>
+    <tr>
+      <td><code>dataTableSortFields</code></td>
+      <td>No UI. Every column that can sort, the same in Sort's menu and on the headings, for the toolbar's and <code>DataTableContent</code>'s <code>sort</code></td>
+    </tr>
+    <tr>
+      <td><code>dataTableSearch</code></td>
+      <td>The search <code>DataTable</code> runs, by the text cells show and the values they store, for <code>useTable</code>'s <code>globalFilterFn</code></td>
+    </tr>
+  </tbody>
+</table>
 
 Everything else from `@tanstack/react-table` is re-exported from `aperia-ds5/data-table`, so one import line covers a
 table.

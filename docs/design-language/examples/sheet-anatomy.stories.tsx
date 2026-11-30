@@ -30,7 +30,7 @@ export default meta
 type Story = StoryObj
 
 const DOCUMENTS = [
-  "Merchant agreement",
+  "Agreement",
   "Pricing schedule",
   "Risk review",
   "Underwriting notes",

@@ -146,7 +146,7 @@ export const Notice: Story = {
             </AlertDialogMedia>
             <AlertDialogTitle>Usage Limit Reached</AlertDialogTitle>
             <AlertDialogDescription>
-              Your usage resets on December 1.
+              Your usage resets on 12/01/2026.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

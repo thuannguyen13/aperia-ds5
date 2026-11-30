@@ -52,7 +52,7 @@ the radio buttons for a contact method, under one legend that names the group.
 |---|---|---|
 | Default | The label over the control | Fill in the control |
 | With help text | A muted line under the control | Read it while they fill in the control |
-| Invalid | The label and the control's edge in red, with the error under the control | Fix the value |
+| Invalid | The label and the control's border in red, with the error under the control | Fix the value |
 | Disabled | The control dimmed, with the label dimmed too | Read the value. |
 
 The field shows an error only while it has a message. An empty message leaves no line, and several different messages

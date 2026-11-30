@@ -83,8 +83,8 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 
 | Variant | What tells it apart | For |
 |---|---|---|
-| `default` | No edge, with a fill when on | Options in a toolbar |
-| `outline` | An edge on each option | A group that stands alone beside fields and buttons |
+| `default` | No border, with a fill when on | Options in a toolbar |
+| `outline` | A border on each option | A group that stands alone beside fields and buttons |
 
 ### Sizes
 
@@ -119,8 +119,8 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 
 | Rule | Why |
 |---|---|
-| Use `default` for options in a toolbar. | An edge on each option turns a toolbar into a row of boxes. |
-| Use `outline` for a group that stands alone beside fields and buttons. | The edge shows the options can be pressed when nothing around them says so. |
+| Use `default` for options in a toolbar. | A border on each option turns a toolbar into a row of boxes. |
+| Use `outline` for a group that stands alone beside fields and buttons. | The border shows the options can be pressed when nothing around them says so. |
 
 ## Choosing a size
 

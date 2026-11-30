@@ -14,7 +14,7 @@ const PARTS = [
     choose.
   </AnatomyPart>,
   <AnatomyPart name="Title">
-    The title that names the change, such as "Confirm Delete Prospect".
+    The title that names the change, such as "Confirm Delete Item".
   </AnatomyPart>,
   <AnatomyPart name="Consequence">
     One line under the title that says what will happen, such as "This

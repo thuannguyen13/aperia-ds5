@@ -189,8 +189,8 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
 />
 ```
 
-The table draws the list toolbar (search, filters, and Sort), the table, and the count and pages
-under it. Sort sets the order; `headingSort` lets the column headings set it too, off by default. For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
+The table draws the list toolbar (search, filters, and Sort), the table, and the count, pages, and
+Rows per Page in the table card's footer. Sort and the column headings set one order over the same columns; headings sort by default (`headingSort={false}` keeps them plain). For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
 
 ### Package exports
 

@@ -27,16 +27,16 @@ export default meta
 type Story = StoryObj
 
 type Row = { name: string; detail?: string; letters: string; badge?: string }
-const ADD: Row = { name: "Add Prospect", letters: "" }
+const ADD: Row = { name: "Add Item", letters: "" }
 const ROWS: Row[] = [
-  { name: "First National Bank", detail: "Omaha, NE", letters: "FN" },
+  { name: "North Office", detail: "Omaha, NE", letters: "NO" },
   {
-    name: "Harbor Freight Payments",
+    name: "South Office",
     detail: "Chicago, IL",
-    letters: "HF",
-    badge: "Customer",
+    letters: "SO",
+    badge: "Active",
   },
-  { name: "Lakeview Credit Union", detail: "Madison, WI", letters: "LC" },
+  { name: "West Office", detail: "Madison, WI", letters: "WO" },
 ]
 const ITEMS = [...ROWS, ADD]
 
@@ -48,7 +48,7 @@ function Picture({ letters }: { letters: string }) {
   )
 }
 
-/** The prospect field open, with the second prospect picked. */
+/** The item field open, with the second item picked. */
 export const Open: Story = {
   render: () => (
     <div className="flex min-h-screen items-start justify-start p-6">
@@ -58,7 +58,7 @@ export const Open: Story = {
         defaultValue={ROWS[1]}
         itemToStringLabel={(row: Row) => row.name}
       >
-        <ComboboxInput aria-label="Prospect" className="w-96" showClear>
+        <ComboboxInput aria-label="Item" className="w-96" showClear>
           <InputGroupAddon align="inline-start">
             <Picture letters={ROWS[1].letters} />
           </InputGroupAddon>

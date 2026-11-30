@@ -51,7 +51,7 @@ export const Default: Story = {
   render: (args) => (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline">Hover me</Button>
+        <Button variant="outline">Hover Me</Button>
       </TooltipTrigger>
       <TooltipContent side={args.side} sideOffset={args.sideOffset}>
         Tooltip text
@@ -105,7 +105,7 @@ export const WithCustomContent: Story = {
   render: () => (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="secondary">More info</Button>
+        <Button variant="secondary">More Info</Button>
       </TooltipTrigger>
       <TooltipContent>
         This action cannot be undone once confirmed.

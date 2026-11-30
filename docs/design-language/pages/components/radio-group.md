@@ -33,7 +33,7 @@ table picks one row of that table, such as the Primary contact.
 - A group is as wide as its container, with its options in one column. A group laid out as a row wraps to the next
   line when it runs out of width, and each option stays whole.
 - When a label wraps to several lines, the radio button stays level with the first line.
-- A click or a tap lands on a radio button from a little past its edge, on every side.
+- A click or a tap lands on a radio button from a little past its border, on every side.
 
 ### Interaction
 

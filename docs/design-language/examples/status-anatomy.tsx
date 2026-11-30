@@ -12,32 +12,32 @@ import { StatusDot } from "../recipes"
 import { NameLink } from "./shared"
 import { AppStatusColors, STATES } from "./app-status"
 
-// The Anatomy drawing of the Status pattern page: a table of prospects with a Stage column (plain badges), a Status
+// The Anatomy drawing of the Status pattern page: a table of items with a Stage column (plain badges), a Status
 // column (colored badges in the app's status pairs, stood in for by app-status.tsx), and an Import column (a dot
 // and a word), with its legend. Each part is marked in its last row, in the order of PARTS.
 
 const ROWS = [
   {
-    name: "Northwind Payments",
-    stage: "Proposal",
+    name: "North Office",
+    stage: "Open",
     state: "active",
     failed: "2 failed",
   },
   {
-    name: "Blue Harbor Bank",
-    stage: "Discovery",
+    name: "South Office",
+    stage: "Draft",
     state: "review",
     failed: "No failures",
   },
   {
-    name: "Cedar Credit Union",
-    stage: "Negotiation",
+    name: "West Office",
+    stage: "Closed",
     state: "overdue",
     failed: "5 failed",
   },
 ] as const
 
-// On a phone the drawing drops the Prospect column and shrinks, so the markers of all three parts show.
+// On a phone the drawing drops the Name column and shrinks, so the markers of all three parts show.
 function StatusDrawing() {
   return (
     <div className="w-[44rem] max-w-full overflow-clip surface max-sm:[zoom:0.8]">
@@ -45,7 +45,7 @@ function StatusDrawing() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-4 max-sm:hidden">Prospect</TableHead>
+            <TableHead className="pl-4 max-sm:hidden">Name</TableHead>
             <TableHead className="max-sm:pl-4">Stage</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="pr-4">Import</TableHead>

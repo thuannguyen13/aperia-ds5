@@ -15,7 +15,7 @@ const PARTS = [
   </AnatomyPart>,
   <AnatomyPart name="Title">
     The text in the sheet's header that names the task, such as "Add Contact" or
-    "Edit Prospect".
+    "Edit Item".
   </AnatomyPart>,
   <AnatomyPart name="Close button">
     An icon button (×) at the end of the header that closes the sheet, the same

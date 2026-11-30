@@ -94,7 +94,7 @@ The `variant` of `SidebarMenuButton`.
 | Variant | Look | For |
 |---|---|---|
 | `default` | Plain, with a fill on hover | An entry that opens a page, Search, or Notifications |
-| `outline` | An edge and no fill | An entry that stands apart from the pages, such as a button that starts something |
+| `outline` | A border and no fill | An entry that stands apart from the pages, such as a button that starts something |
 
 ### Entry sizes
 
@@ -122,7 +122,7 @@ The `size` of `SidebarMenuButton`.
 
 | Rule | Why |
 |---|---|
-| Use `default` for the entries of a menu. | The entries of a menu are alike, and an edge around one reads as a button apart from the pages. |
+| Use `default` for the entries of a menu. | The entries of a menu are alike, and a border around one reads as a button apart from the pages. |
 
 ## Choosing an entry size
 

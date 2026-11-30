@@ -35,7 +35,7 @@ reference that opens when pressed, such as a ticket number, as a link badge.
 - A screen reader reads a badge as plain text, so its word carries the state. A plain badge cannot be focused and does
   nothing when pressed or hovered.
 - A badge that is a link takes Tab like any link and opens on Enter. A badge in the link color underlines on hover,
-  and a badge with no fill or edge takes a fill.
+  and a badge with no fill or border takes a fill.
 
 ## The app decides
 
@@ -52,8 +52,8 @@ reference that opens when pressed, such as a ticket number, as a link badge.
 | `default` | Filled | A state users must notice that is not red, such as Active, with the state's color pair |
 | `secondary` | Filled, quiet | A neutral fact beside a name, such as a role or a count |
 | `destructive` | Tinted red | A red state, such as Overdue or Failed |
-| `outline` | Edge | A state with no color of its own, such as Inactive |
-| `ghost` | No fill or edge | A label that reads as part of its line, such as a record's name that opens the record |
+| `outline` | Border | A state with no color of its own, such as Inactive |
+| `ghost` | No fill or border | A label that reads as part of its line, such as a record's name that opens the record |
 | `link` | Link color | A reference that opens when pressed, such as a ticket number |
 
 ## Choosing a variant
@@ -66,7 +66,7 @@ The rules run in order, and the first one that fits decides.
 | Use `ghost` for a name in a line of text that opens its record. | A person's name in a note | It keeps the text's color, and only a link around it reacts to the pointer. |
 | Use `destructive` for every red state. | Overdue, Failed, Rejected | One red badge for every red state means the app needs no red pair. |
 | Use `default` only with the state's color pair, never bare, for a state users must notice that is not red. | Active, Closed | Bare, `default` is the primary blue, which marks action and selection, so the badge reads as a button. |
-| Use `outline` for a state with no color of its own. | Inactive, Draft | Its edge shows on a white card and on the gray page. |
+| Use `outline` for a state with no color of its own. | Inactive, Draft | Its border shows on a white card and on the gray page. |
 | Use `secondary` for a fact about a record that is not its state. | A role, a count | Its fill is quiet, so it never competes with a state. |
 
 ## Rules

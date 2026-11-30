@@ -3,6 +3,7 @@ import { DownloadIcon } from "lucide-react"
 import {
   Button,
   Card,
+  CardFooter,
   Checkbox,
   ListPager,
   ListToolbar,
@@ -85,10 +86,13 @@ function Rows({
   ticked,
   rows = MERCHANTS.slice(0, 4),
   all,
+  footer,
 }: {
   ticked: string[]
   rows?: Merchant[]
   all?: boolean | "indeterminate"
+  /** The card's footer under the rows, such as the list's pager. */
+  footer?: ReactNode
 }) {
   const header =
     all ??
@@ -98,7 +102,7 @@ function Rows({
         ? "indeterminate"
         : false)
   return (
-    <Card>
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -128,9 +132,23 @@ function Rows({
           })}
         </TableBody>
       </Table>
+      {footer}
     </Card>
   )
 }
+
+/** The list's pager in its card's footer: page 1 of 57 merchants, 4 to a page. */
+const pager = (
+  <CardFooter className="bg-card py-2">
+    <ListPager
+      page={1}
+      pageSize={4}
+      total={57}
+      noun={NOUN}
+      onPageChange={() => {}}
+    />
+  </CardFooter>
+)
 
 function Bar({ count }: { count: number }) {
   return (
@@ -177,27 +195,13 @@ export const dataTableSelectionExamples = {
       good={
         <Stack>
           <Toolbar selected={4} />
-          <Rows ticked={["m1", "m2", "m3", "m4"]} />
-          <ListPager
-            page={1}
-            pageSize={4}
-            total={57}
-            noun={NOUN}
-            onPageChange={() => {}}
-          />
+          <Rows ticked={["m1", "m2", "m3", "m4"]} footer={pager} />
         </Stack>
       }
       bad={
         <Stack>
           <Toolbar selected={57} />
-          <Rows ticked={["m1", "m2", "m3", "m4"]} />
-          <ListPager
-            page={1}
-            pageSize={4}
-            total={57}
-            noun={NOUN}
-            onPageChange={() => {}}
-          />
+          <Rows ticked={["m1", "m2", "m3", "m4"]} footer={pager} />
         </Stack>
       }
       goodNote="Select all ticks the 4 rows in view"

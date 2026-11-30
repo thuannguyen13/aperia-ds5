@@ -41,7 +41,7 @@ export const Open: Story = {
           align="start"
           onInteractOutside={(e) => e.preventDefault()}
         >
-          <DropdownMenuLabel>Prospect</DropdownMenuLabel>
+          <DropdownMenuLabel>Item</DropdownMenuLabel>
           <DropdownMenuItem>
             <PencilIcon />
             Edit

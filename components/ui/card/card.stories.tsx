@@ -55,8 +55,8 @@ export const Default: Story = {
 }
 
 const TASKS = [
-  { name: "Send the pricing proposal", due: "Nov 24, 2026" },
-  { name: "Review the signed agreement", due: "Nov 27, 2026" },
+  { name: "Send the pricing proposal", due: "11/24/2026" },
+  { name: "Review the signed agreement", due: "11/27/2026" },
 ]
 
 /** The card every Aperia page uses: a title with a count and an action on one row, and a table that runs to the edges. */
@@ -142,24 +142,21 @@ export const Collapsible: Story = {
   },
 }
 
-/** A footer under the content, here with the buttons that answer the card. */
+/** A footer under the content, with a line about the whole card. */
 export const WithFooter: Story = {
   render: () => (
     <Card className="w-80">
       <CardHeader>
-        <CardTitle>Confirm action</CardTitle>
-        <CardDescription>This action cannot be undone.</CardDescription>
+        <CardTitle>Tasks</CardTitle>
+        <CardDescription>Open tasks for this account.</CardDescription>
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground">
-          Are you sure you want to continue?
+          Send the pricing proposal by Friday.
         </p>
       </CardContent>
-      <CardFooter className="justify-end gap-2">
-        <Button variant="outline" size="sm">
-          Cancel
-        </Button>
-        <Button size="sm">Confirm</Button>
+      <CardFooter>
+        <p className="text-muted-foreground">Updated 11/24/2026</p>
       </CardFooter>
     </Card>
   ),
@@ -170,10 +167,10 @@ export const Small: Story = {
   render: () => (
     <Card size="sm" className="w-72">
       <CardHeader>
-        <CardTitle>Small card</CardTitle>
+        <CardTitle>Small Card</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-muted-foreground">Updated Nov 24, 2026</p>
+        <p className="text-muted-foreground">Updated 11/24/2026</p>
       </CardContent>
     </Card>
   ),

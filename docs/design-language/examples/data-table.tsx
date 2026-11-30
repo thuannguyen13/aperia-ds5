@@ -83,7 +83,7 @@ function ToolbarPart({ part }: { part: string }) {
   )
 }
 
-/** One heading, plain or sorting. */
+/** One heading: plain, or sorting with no Sort button, so ⇅ shows at rest. */
 function Heading({ sorts }: { sorts: boolean }) {
   const table = useDataTable({
     columns: [aligned[0]],
@@ -91,7 +91,7 @@ function Heading({ sorts }: { sorts: boolean }) {
   })
   return (
     <div className="w-56">
-      <DataTableContent table={table} sort={sorts ? SORT : undefined} />
+      <DataTableContent table={table} sort={sorts ? true : undefined} />
     </div>
   )
 }

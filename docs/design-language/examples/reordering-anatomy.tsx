@@ -13,13 +13,13 @@ import {
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 
-// Reordering's anatomy: a pipeline's stages in a reorderable table, drawn inline since nothing opens a panel.
+// Reordering's anatomy: a list's steps in a reorderable table, drawn inline since nothing opens a panel.
 
 const STAGES = [
-  { id: 1, name: "Lead", deals: 42 },
-  { id: 2, name: "Discovery", deals: 18 },
-  { id: 3, name: "Demo", deals: 11 },
-  { id: 4, name: "Proposal", deals: 7 },
+  { id: 1, name: "Step 1", items: 42 },
+  { id: 2, name: "Step 2", items: 18 },
+  { id: 3, name: "Step 3", items: 11 },
+  { id: 4, name: "Step 4", items: 7 },
 ]
 
 function Stages() {
@@ -30,8 +30,8 @@ function Stages() {
         <TableHeader>
           <TableRow>
             <TableHead className="w-10" />
-            <TableHead>Stage</TableHead>
-            <TableHead className="text-right">Deals</TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead className="text-right">Items</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -49,7 +49,7 @@ function Stages() {
                     </TableCell>
                     <TableCell>{stage.name}</TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {stage.deals}
+                      {stage.items}
                     </TableCell>
                   </TableRow>
                 )}
@@ -70,7 +70,7 @@ export const reorderingAnatomy = (
         stack of form rows. A row never leaves its list.
       </AnatomyPart>,
       <AnatomyPart name="Row">
-        One item of the list, such as a pipeline stage, with its own content and
+        One item of the list, such as a step, with its own content and
         its grip.
       </AnatomyPart>,
       <AnatomyPart name="Grip">

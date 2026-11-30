@@ -38,7 +38,7 @@ function Page() {
 const DOCUMENTS = [
   "Merchant agreement",
   "Pricing schedule",
-  "Risk review",
+  "Risk Review",
   "Underwriting notes",
   "Bank letter",
   "Processing statement",
@@ -141,10 +141,10 @@ export const OverSheet: Story = {
       <Sheet open>
         <SheetContent onOpenAutoFocus={keepFocus} className="sm:max-w-sm">
           <SheetHeader>
-            <SheetTitle>Risk review</SheetTitle>
+            <SheetTitle>Risk Review</SheetTitle>
             <SheetDescription>Opened from Documents.</SheetDescription>
           </SheetHeader>
-          <p>Reviewed on November 24, 2026.</p>
+          <p>Reviewed on 11/24/2026.</p>
           {close}
         </SheetContent>
       </Sheet>

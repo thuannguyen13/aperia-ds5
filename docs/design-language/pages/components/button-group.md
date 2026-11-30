@@ -7,7 +7,7 @@ A button group lets users reach a few closely related actions as one control, su
 Use a button group when all of these hold:
 - The buttons are parts of one job, so users read them as one control.
 - Each button still does its own thing when pressed.
-- The buttons are the same kind of action, so one fill and one edge fit them all.
+- The buttons are the same kind of action, so one fill and one border fit them all.
 
 It fits an action with a menu of its other forms, such as Export with a menu of formats, or a status button with the
 menu that changes it.
@@ -16,11 +16,11 @@ menu that changes it.
 
 - For several actions that users choose among, such as Duplicate and Archive, use a [Dropdown Menu](dropdown-menu.md)
   behind More Actions. A group shows every button at once, and a menu holds them out of sight.
-- For actions that do not belong together, use separate [Buttons](button.md) with a gap. Joined edges tell users the
+- For actions that do not belong together, use separate [Buttons](button.md) with a gap. Joined borders tell users the
   buttons are one control.
 - For options that stay on after users press them, or a choice among options, use a [Toggle Group](toggle-group.md).
   A button in a group does something and returns to rest.
-- For a field with an icon, a prefix, a unit, or a button inside its edge, use an [Input Group](input-group.md). A
+- For a field with an icon, a prefix, a unit, or a button inside its border, use an [Input Group](input-group.md). A
   button group joins separate buttons.
 
 ## Principles
@@ -32,7 +32,7 @@ menu that changes it.
 ### Layout and sizing
 
 - A group is as wide as its buttons side by side, and each button is as wide as its label. The buttons share their
-  edges, and only the first and the last have rounded outer corners.
+  borders, and only the first and the last have rounded outer corners.
 - The buttons do not wrap. A group wider than its container runs past it.
 - A vertical group stacks its buttons in a column, each as wide as the widest.
 - A group keeps its size on a phone.
@@ -78,14 +78,14 @@ menu that changes it.
 
 ### Give joined buttons one variant
 
-Joined buttons share an edge, so a different fill on one reads as a second control.
+Joined buttons share a border, so a different fill on one reads as a second control.
 
 - **Do:** Join Export and its menu button, both `outline`.
 - **Don't:** Join a Primary button to an `outline` one.
 
 ### Mark the seam between solid buttons
 
-Two joined buttons with a solid fill, `default` or `secondary`, run together into one shape. A divider between them shows where the first action ends. Buttons with an edge, `outline`, show their seam already.
+Two joined buttons with a solid fill, `default` or `secondary`, run together into one shape. A divider between them shows where the first action ends. Buttons with a border, `outline`, show their seam already.
 
 - **Do:** Put a divider between two Primary buttons, such as Export and its menu.
 - **Don't:** Join two Primary buttons with no divider.

@@ -81,7 +81,7 @@ export const listToolbarRuleExamples = {
                 <SelectValue placeholder="Saved views" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="a">My prospects</SelectItem>
+                <SelectItem value="a">My Items</SelectItem>
               </SelectContent>
             </Select>
           }

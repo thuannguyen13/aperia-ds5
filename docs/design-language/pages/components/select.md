@@ -69,7 +69,7 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 | Empty | The prompt, in muted text | Open the list and pick an option |
 | Picked | The picked option, and a check beside it in the list | Pick another option. No option takes the select back to its prompt. |
 | Open | The list under or over the select, with focus on the picked option, or on the first option that can be picked | Move, type to jump, pick, or close the list |
-| Invalid | A red edge, with the error under the select | Pick an option |
+| Invalid | A red border, with the error under the select | Pick an option |
 | Disabled | The select dimmed, with its reason under it | Reach it with Tab and read its reason. The list does not open. |
 | An option disabled | The option dimmed in the list, with its reason in a tooltip on hover over its text, a tap, or the keyboard | Pick any other option |
 

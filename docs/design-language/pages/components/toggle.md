@@ -59,8 +59,8 @@ It fits a format tool in an editor's toolbar, such as Bold, Italic, and Numbered
 
 | Variant | What tells it apart | For |
 |---|---|---|
-| `default` | No edge, with a fill when on | A tool in a toolbar of tools, such as Bold |
-| `outline` | An edge and a fill, like a field | A toggle on its own beside fields and buttons |
+| `default` | No border, with a fill when on | A tool in a toolbar of tools, such as Bold |
+| `outline` | A border and a fill, like a field | A toggle on its own beside fields and buttons |
 
 ### Sizes
 
@@ -74,8 +74,8 @@ It fits a format tool in an editor's toolbar, such as Bold, Italic, and Numbered
 
 | Rule | Why |
 |---|---|
-| Use `default` for the tools of a toolbar. | An edge on each tool turns a toolbar into a row of boxes. |
-| Use `outline` for a toggle that stands alone beside fields and buttons. | Off, a toggle with no edge reads as plain text, and the edge tells users it can be pressed. |
+| Use `default` for the tools of a toolbar. | A border on each tool turns a toolbar into a row of boxes. |
+| Use `outline` for a toggle that stands alone beside fields and buttons. | Off, a toggle with no border reads as plain text, and the border tells users it can be pressed. |
 
 ## Choosing a size
 

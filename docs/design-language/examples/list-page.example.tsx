@@ -1,25 +1,10 @@
-import { useState } from "react"
 import { PlusIcon } from "lucide-react"
+import { Badge, Button, PageHeader, type FilterField } from "aperia-ds5"
 import {
-  Badge,
-  Button,
-  ListPager,
-  ListToolbar,
-  PageHeader,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-  UNSORTED,
-  filterRows,
-  sortRows,
-  type FilterField,
-  type FilterRule,
-  type SortField,
-  Card,
-} from "aperia-ds5"
+  DataTable,
+  type ColumnDef,
+  type DataTableFeatures,
+} from "aperia-ds5/data-table"
 import { MoneyValue } from "../recipes"
 import { NameLink } from "./shared"
 
@@ -79,6 +64,7 @@ const PROSPECTS: Prospect[] = [
 const STAGES = ["Discovery", "Qualification", "Demo", "Proposal"]
 const OWNERS = ["Dana Whitfield", "Marcus Lee", "Priya Nair", "Sam Ortega"]
 
+// The toolbar's filters: each `id` is a column's id, and the table compares that column's value.
 const FIELDS: FilterField<Prospect>[] = [
   {
     id: "stage",
@@ -102,88 +88,54 @@ const FIELDS: FilterField<Prospect>[] = [
   },
 ]
 
-const SORTS: SortField<Prospect>[] = [
-  { value: "name", label: "Name", read: (row) => row.name },
+// Sort lists every column that can sort, the same as the headings; this only starts Monthly Volume at the largest.
+const SORT = [{ value: "volume", label: "Monthly Volume", starts: "desc" }] as const
+
+const COLUMNS: ColumnDef<DataTableFeatures, Prospect>[] = [
   {
-    value: "volume",
-    label: "Monthly Volume",
-    read: (row) => row.volume,
-    starts: "desc",
+    accessorKey: "name",
+    header: "Name",
+    cell: ({ row }) => <NameLink>{row.original.name}</NameLink>,
+  },
+  { accessorKey: "owner", header: "Owner" },
+  {
+    accessorKey: "stage",
+    header: "Stage",
+    cell: ({ row }) => <Badge variant="outline">{row.original.stage}</Badge>,
+  },
+  {
+    accessorKey: "volume",
+    header: "Monthly Volume",
+    meta: { align: "right" },
+    cell: ({ row }) => <MoneyValue value={row.original.volume} />,
   },
 ]
 
-function ProspectsTable({ rows }: { rows: Prospect[] }) {
-  return (
-    <Card>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Owner</TableHead>
-            <TableHead>Stage</TableHead>
-            <TableHead className="text-right">Monthly Volume</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell>
-                <NameLink>{row.name}</NameLink>
-              </TableCell>
-              <TableCell>{row.owner}</TableCell>
-              <TableCell>
-                <Badge variant="outline">{row.stage}</Badge>
-              </TableCell>
-              <TableCell className="text-right">
-                <MoneyValue value={row.volume} />
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </Card>
-  )
-}
-
-/** The Prospects page alone, for a frame that is the whole window (the desktop and phone frames). */
+/**
+ * The Prospects page alone, for a frame that is the whole window (the desktop and phone frames). The list is a
+ * `DataTable`: its headings and Sort set one order over the same columns, the pager with Rows per Page is its card's
+ * footer, and a search that matches nothing leaves the toolbar and No Results alone in the card.
+ */
 export function ProspectsPage() {
-  const [query, setQuery] = useState("")
-  const [rules, setRules] = useState<FilterRule[]>([])
-  const [sort, setSort] = useState(UNSORTED)
-  const searched = PROSPECTS.filter((row) =>
-    row.name.toLowerCase().includes(query.toLowerCase())
-  )
-  const rows = sortRows(filterRows(searched, FIELDS, rules), SORTS, sort)
   return (
     <>
       <PageHeader
         title="Prospects"
         subtitle="Companies you are working to sign."
       />
-      <ListToolbar
-        search={{
-          placeholder: "Search prospects",
-          value: query,
-          onChange: setQuery,
-        }}
-        filters={{ fields: FIELDS, value: rules, onChange: setRules }}
-        shown={rows.length}
-        total={PROSPECTS.length}
+      <DataTable
+        columns={COLUMNS}
+        data={PROSPECTS}
         noun={["prospect", "prospects"]}
-        sort={{ fields: SORTS, value: sort, onChange: setSort }}
+        search={{ placeholder: "Search prospects", column: "name" }}
+        filters={{ fields: FIELDS }}
+        sort={SORT}
         actions={
           <Button>
             <PlusIcon data-icon="inline-start" />
             Add Prospect
           </Button>
         }
-      />
-      <ProspectsTable rows={rows} />
-      <ListPager
-        page={1}
-        total={rows.length}
-        noun={["prospect", "prospects"]}
-        onPageChange={() => {}}
       />
     </>
   )

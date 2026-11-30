@@ -103,6 +103,15 @@ export default defineConfig([
     },
   },
 
+  // A list's pager is the footer of the card that holds the list (owner, 2026-11-30). ListPager's own file, stories
+  // and test stories show it alone; DataTablePagination wraps it in its CardFooter itself.
+  {
+    files: UI,
+    ignores: ["components/ui/list-pager/**", "tests/behavior/stories/list-pager.stories.tsx"],
+    plugins: { aperia },
+    rules: { "aperia/list-pager-in-card-footer": "error" },
+  },
+
   // A table row no longer opens on click (0.4.0): stories, examples and recipes link the record's name with
   // `RecordLink`. The deprecated helpers stay only for apps on 0.3.x, so nothing in the repo uses them.
   {

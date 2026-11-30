@@ -9,6 +9,7 @@ import motionReduce from "./motion-reduce.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
 import splitContainerStep from "./split-container-step.mjs"
 import toggleGroupRequired from "./toggle-group-required.mjs"
+import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -318,6 +319,31 @@ tester.run("toggle-group-required", toggleGroupRequired, {
         <ToggleGroup type="single" required={false} onValueChange={(v) => v && set(v)} />
       </>`,
       errors: [{ messageId: "guard" }, { messageId: "guard" }, { messageId: "guard" }, { messageId: "guard" }],
+    },
+  ],
+})
+
+tester.run("list-pager-in-card-footer", listPagerInCardFooter, {
+  valid: [
+    {
+      name: "the pager in the card's footer, under the table",
+      code: `const a = <Card className="gap-0 py-0"><Table /><CardFooter className="bg-card py-2"><ListPager page={1} total={57} onPageChange={go} /></CardFooter></Card>`,
+    },
+    {
+      name: "the footer passed whole to a component that puts it in its card",
+      code: `const a = <Rows footer={<CardFooter className="bg-card py-2"><ListPager page={1} total={57} onPageChange={go} /></CardFooter>} />`,
+    },
+  ],
+  invalid: [
+    {
+      name: "the pager after the card, on the page",
+      code: `const a = <><Card><Table /></Card><ListPager page={1} total={57} onPageChange={go} /></>`,
+      errors: [{ messageId: "outside" }],
+    },
+    {
+      name: "a bare pager passed to a component",
+      code: `const a = <Rows footer={<ListPager page={1} total={57} onPageChange={go} />} />`,
+      errors: [{ messageId: "outside" }],
     },
   ],
 })

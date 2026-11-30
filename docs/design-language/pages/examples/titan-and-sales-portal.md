@@ -20,8 +20,8 @@ and boxes.
 ### A list
 
 Titan's Merchant View and Sales Portal's Prospects are both a list of records. After, both use the list toolbar, with the
-search and filters on the left and Sort on the right. Their rows open the record, and the count and pages sit under the
-table.
+search and filters on the left and Sort on the right. Each record opens from its name, a link in the Link color, and
+the count, pages, and Rows per Page sit in the footer of the table's card.
 
 An app keeps a control that only it needs and that does not change the list, such as Titan's report date, outside the
 list toolbar. It sits on its own row under the page header.
@@ -39,7 +39,8 @@ with its picture, title, facts, and actions, and their details sit in titled car
 - **Before:** Sales Portal shows its count in the toolbar and its Add Prospect in the page header. On a phone, its
   amounts overflow the dashboard's tiles and the funnel's labels overlap.
 - **After:** Both apps share one sidebar, one page header, one list toolbar, and titled cards. The list's actions sit at
-  the toolbar's right end, rows open their record, and the count and pages sit under the list. On a phone, every
+  the toolbar's right end, each record opens from its name, and the count and pages sit in the footer of the list's
+  card. On a phone, every
   screen fits its width.
 
 ## Which patterns it uses

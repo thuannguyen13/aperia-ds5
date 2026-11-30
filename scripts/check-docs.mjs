@@ -673,6 +673,12 @@ const CORRECTION_LEVEL = {
   "people-user": "error",
   // Every table was fixed on 2026-11-29, so a name beside a token is an error.
   "label-token": "error",
+  // Every example was fixed on 2026-11-30, so a pager outside its card is an error.
+  "pager-footer": "error",
+  // Fixed on 2026-11-30 (Build your own's Parts), so a Markdown table in an .mdx is an error.
+  "mdx-table": "error",
+  // Swept on 2026-11-30 ("edge" for a border), so a new one is an error.
+  "edge-border": "error",
 }
 
 /** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
@@ -1113,6 +1119,47 @@ function checkPeopleWord(lines, add) {
   }
 }
 
+// ── "Border", not "edge" (2026-11-30) ──────────────────────────────────────────────────────────────────────────────────
+// The owner's vocabulary: "border" for the line around a box, "edge" only for a position (the screen's right edge, edge
+// to edge). A bare "edge" rule would flag the valid uses, so each pattern is a phrase that only a border takes: a color
+// or a style ("a red edge"), "inside its edge", "an edge" (not "an edge of the screen"), "no edge", "past its edge", "its
+// edge shows", "edge and fill", "joined edges", and a table cell that is only "Edge". "Its edge" alone stays: a sheet
+// slides in from its edge, and a popover keeps 8 from its edge.
+const EDGE_SAY = 'say "border" for the line around a box; "edge" names a position, such as the screen\'s edge'
+const EDGE_AS_BORDER = [
+  /\b(?:red|dashed|dotted|solid|thin|hairline|1px)\s+edges?\b/gi,
+  /\b(?:inside|within|outside)\s+(?:its|one|the|a|each|the\s+[\w-]+['’]s)\s+edge\b/gi,
+  /\ban?\s+edge\b(?!\s+(?:of|to)\b)/gi,
+  /\bno\s+edges?\b/gi,
+  /\b(?:past|with|without)\s+(?:its|their)\s+edges?\b|\b(?:its|their)\s+edge\s+(?:shows|keeps|tells)\b/gi,
+  /\bedges?\s+(?:and|or)\s+fill\b|\bfill\s+(?:and|or)\s+(?:one\s+)?edges?\b/gi,
+  /\bthe\s+edge\s+(?:keeps|shows|tells|around)\b/gi,
+  /\bedge\s+in\s+red\b/gi,
+  /\bjoined\s+edges?\b|\btouches\s+the\s+edge\b/gi,
+  /(?:^|\|)\s*Edge\s*(?=\||$)/g,
+]
+/** The phrases in a text where "edge" stands for a border. */
+const edgeAsBorder = (text) => {
+  const found = []
+  // "no edge or fill" is two phrases that overlap: it is one finding.
+  for (const m of EDGE_AS_BORDER.flatMap((re) => [...text.matchAll(re)]).sort((x, y) => x.index - y.index))
+    if (!found.some((f) => m.index < f.index + f[0].length)) found.push(m)
+  return found
+}
+function checkEdgeWord(lines, add) {
+  let fenced = false
+  for (const line of lines) {
+    if (/^\s*```/.test(line.text)) {
+      fenced = !fenced
+      continue
+    }
+    if (fenced || line.kind === "code") continue
+    const prose = line.text.replace(/`[^`]*`/g, "").replace(/"[^"]*"/g, "")
+    for (const m of edgeAsBorder(prose))
+      add(line.n, CORRECTION_LEVEL["edge-border"], "edge-border", `"${m[0].replace(/^[\s|]+/, "")}": ${EDGE_SAY}`)
+  }
+}
+
 // ── "Users", not "people", in the live examples (2026-11-30) ───────────────────────────────────────────────────────────
 // The same word rule as above, for the text a reader sees in an example: an anatomy legend (the text of an
 // `AnatomyPart`), a `caption`, and a `goodNote` or `badNote`. Names, props and sample data are not scanned.
@@ -1129,6 +1176,49 @@ const EXAMPLE_TEXT = [
     pick: (m) => (m[1] !== undefined ? [1, m[1]] : [3, m[3]]),
   })),
 ]
+// ── A pager outside its card (2026-11-30) ───────────────────────────────────────────────────────────────────────────
+// A list's pager is the footer of the card that holds the list. Examples kept a `<ListPager>` after `</Card>`, on the
+// gray page; the owner caught it on the Data Table selection example. ESLint's `aperia/list-pager-in-card-footer` holds
+// the .tsx files; this holds the code in a page's or an .mdx's fences. ListPager's own generated Usage and Examples, which
+// show it alone, are left out.
+const PAGER_SAY = 'Put ListPager in the list card\'s CardFooter (className="bg-card py-2"), under the rows'
+function checkPagerFences(file, text) {
+  const findings = []
+  const own = file.endsWith("components/list-pager.md")
+  const body = own ? text.replace(GENERATED, "") : text
+  for (const fence of body.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)) {
+    const code = fence[1]
+    for (const m of code.matchAll(/<ListPager\b/g)) {
+      const before = code.slice(0, m.index)
+      const open = (before.match(/<CardFooter\b/g) ?? []).length - (before.match(/<\/CardFooter>/g) ?? []).length
+      if (open > 0) continue
+      findings.push({
+        file,
+        n: body.slice(0, fence.index + fence[0].indexOf(code) + m.index).split("\n").length,
+        level: CORRECTION_LEVEL["pager-footer"],
+        check: "pager-footer",
+        message: `a ListPager outside a CardFooter: ${PAGER_SAY}`,
+      })
+    }
+  }
+  return findings
+}
+
+// ── A Markdown table in an .mdx (2026-11-30) ────────────────────────────────────────────────────────────────────────
+// Storybook's MDX here has no Markdown tables, so a pipe table renders as raw "| Part | … |" text, as it did on Data
+// Table's "Build your own" Parts. A table's separator row outside a code fence is flagged.
+const MDX_TABLE_SAY = "this MDX renders no Markdown tables, so the pipes show as text: write an HTML <table>"
+function checkMdxTables(file, text) {
+  const findings = []
+  let fenced = false
+  text.split("\n").forEach((line, at) => {
+    if (/^\s*```/.test(line)) fenced = !fenced
+    else if (!fenced && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line))
+      findings.push({ file, n: at + 1, level: CORRECTION_LEVEL["mdx-table"], check: "mdx-table", message: `a Markdown table: ${MDX_TABLE_SAY}` })
+  })
+  return findings
+}
+
 /** The findings of one example file (a path from the repo root): "people" in its legends, captions and notes. */
 function checkExampleText(file, text) {
   const findings = []
@@ -1143,6 +1233,14 @@ function checkExampleText(file, text) {
           level: CORRECTION_LEVEL["people-user"],
           check: "people-user",
           message: `"${w[0]}": ${PEOPLE_SAY}`,
+        })
+      for (const w of edgeAsBorder(maskQuoted(shown)))
+        findings.push({
+          file,
+          n: text.slice(0, start + w.index).split("\n").length,
+          level: CORRECTION_LEVEL["edge-border"],
+          check: "edge-border",
+          message: `"${w[0].trim()}": ${EDGE_SAY}`,
         })
     }
   return findings
@@ -1193,6 +1291,7 @@ function checkPage(file, text, ctx) {
   checkSizeScreens(lines, blocks, add)
   if (file === "foundations/typography.md") checkTypographyColor(lines, add)
   checkPeopleWord(lines, add)
+  checkEdgeWord(lines, add)
   checkLabelToken(lines, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
@@ -1721,6 +1820,7 @@ function checkPage(file, text, ctx) {
       }
     }
   }
+  findings.push(...checkPagerFences(file, text))
   return findings
 }
 
@@ -1781,6 +1881,7 @@ const CORRECTION_CHECKS = [
   ["size-screen", "sizes with no screen"],
   ["typography-color", "color on Typography"],
   ["people-user", '"people" for users'],
+  ["edge-border", '"edge" for a border'],
   ["label-token", "a name beside a token"],
 ]
 
@@ -1858,7 +1959,12 @@ function main() {
       const file = relative(ROOT, p)
       if (/^docs\/design-language\/pages\//.test(file)) continue
       if (/\.(tsx|mdx)$/.test(p)) findings.push(...checkExampleText(file, read(p)))
+      if (/\.mdx$/.test(p)) findings.push(...checkPagerFences(file, read(p)), ...checkMdxTables(file, read(p)))
     }
+  // The guides beside the components (such as Data Table's "Build your own") hold code fences too.
+  if (!only.length)
+    for (const p of walk(join(ROOT, "components")).filter((f) => f.endsWith(".mdx")))
+      findings.push(...checkPagerFences(relative(ROOT, p), read(p)), ...checkMdxTables(relative(ROOT, p), read(p)))
 
   // A rule stated on more than one page: the same rule heading, or sentences that share most of their words (a rule
   // copied and lightly reworded, such as "Each part of a card owns its space" and "Each part of a card brings its own
@@ -1946,4 +2052,4 @@ if (
 )
   main()
 
-export { checkPage, checkExampleText, CONVERTED }
+export { checkPage, checkExampleText, checkPagerFences, checkMdxTables, CONVERTED }

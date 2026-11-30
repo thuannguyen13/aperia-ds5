@@ -226,7 +226,7 @@ const filterFields: FilterField[] = [
     id: "status",
     label: "Status",
     type: "enum",
-    all: "All statuses",
+    all: "All Statuses",
     options: [
       { value: "active", text: "Active" },
       { value: "review", text: "Review" },
@@ -332,8 +332,8 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     sort: {
       control: false,
       description:
-        "What the list sorts by (`SortOption`, each `value` a column's id), in one Sort button.",
-      table: { type: { summary: "readonly SortOption[]" } },
+        "The Sort button. Its menu lists every column that can sort, the same as the headings; a field only renames a column, moves it, or sets its first direction (`starts`). `true` names each by its heading.",
+      table: { type: { summary: "true | readonly SortOption[]" } },
     },
     actions: { control: false },
     empty: {

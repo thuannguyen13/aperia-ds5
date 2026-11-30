@@ -23,7 +23,7 @@ It fits a name, an email address, a phone number, an acronym, a merchant ID, and
   [Combobox](combobox.md).
 - For a search over a list, which sits on the list's toolbar and filters at once, use the
   [List Toolbar](list-toolbar.md).
-- For a line of text with an icon, a unit, or a button inside its edge, use an [Input Group](input-group.md).
+- For a line of text with an icon, a unit, or a button inside its border, use an [Input Group](input-group.md).
 
 ## Behavior
 
@@ -47,7 +47,7 @@ It fits a name, an email address, a phone number, an acronym, a merchant ID, and
 | Empty | The placeholder, in muted text | Type |
 | Filled | The value | Edit it |
 | Focused | A ring around the box | Type, or tab on |
-| Invalid | A red edge, with the error under the input in its field | Fix the value |
+| Invalid | A red border, with the error under the input in its field | Fix the value |
 | Disabled | The value, dimmed | Read it. The input takes no focus. |
 
 ## The app decides
