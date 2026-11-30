@@ -19,7 +19,7 @@ It fits finding a prospect, a contact, or an opportunity from any page.
 ## Principles
 
 - **Results come grouped by kind.** Each kind of record has its own heading, and only kinds with matches show, so users scan straight to the kind they want.
-- **Opening a result gets out of the way.** Search closes as the record opens, and on a phone the sidebar closes too, so nothing covers the record.
+- **Opening a result gets out of the way.** Search closes as the record opens, and on a phone any panel over the page closes too, so nothing covers the record.
 - **Each search starts fresh.** Closing search clears what was typed, so users never reopen it to a stale query.
 
 ## The app decides

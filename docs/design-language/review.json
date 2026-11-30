@@ -486,17 +486,17 @@
     "patterns/global-search.md": {
       "state": "look-again",
       "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
     },
     "patterns/notifications.md": {
       "state": "look-again",
       "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; layout details moved to Composition; \"users\" for people. "
     },
     "patterns/page-header.md": {
       "state": "look-again",
       "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
     },
     "patterns/charts.md": {
       "state": "look-again",
@@ -531,7 +531,7 @@
     "patterns/tables.md": {
       "state": "look-again",
       "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
     },
     "patterns/reordering.md": {
       "state": "look-again",

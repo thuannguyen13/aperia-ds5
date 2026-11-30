@@ -19,7 +19,7 @@ It fits the records that are a page's subject, such as prospects, and the record
 ## Principles
 
 - **A row is the way into its record.** A click anywhere on a row opens the record, so users never hunt for a link.
-- **Groups read as one block.** A heading band names each group and carries its total, so users see each group's size before reading its rows.
+- **Groups read as one block.** A heading band names each group and, when it has one, carries its total, so users see each group's size before reading its rows.
 
 ## The app decides
 

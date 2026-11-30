@@ -21,7 +21,7 @@ It fits a new note, an assignment, a changed stage, and an overdue task.
 
 - **A notification leads to its record.** Opening one marks it read and takes users to the record that changed, so they act on a change in one step.
 - **Each notification says who changed what, and when.** A picture of the person who made the change, or a bell for a notice from the app, a sentence, and how long ago, so users can judge it at a glance.
-- **What is new stands out.** An unread notification has a dot, and the Unread tab shows the count, so users see what is new without opening each one.
+- **What is new stands out.** An unread notification has a dot until it is opened, so users see what is new without opening each one.
 
 ## The app decides
 

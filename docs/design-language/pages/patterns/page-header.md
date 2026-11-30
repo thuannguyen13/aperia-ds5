@@ -4,7 +4,7 @@ A page header tells users which page they are on and puts the page's key facts a
 
 ## Principles
 
-- **The page names itself first.** The title leads the header, with a record's picture before it and its subtitle under it, so users know at a glance where they are.
+- **The page names itself first.** The title leads the header, with a record's picture and subtitle, when it has them, around it, so users know at a glance where they are.
 - **A record's key facts sit under its title.** A row of properties, each a small label over its value, gives users the facts before they scroll.
 - **Actions end the title's line.** The page's actions come first, with its primary action last, then a record's actions, so users find them in the same place on every page.
 

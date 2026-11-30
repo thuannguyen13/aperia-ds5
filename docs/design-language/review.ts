@@ -19,6 +19,3 @@ export const reviewOf = (key: string): Review =>
 /** Whether the deployed site shows the page in full. */
 export const isPublished = (key: string) =>
   STATES[reviewOf(key).state]?.published ?? false
-
-/** Whether a key is in the list, so a page outside it (a changelog, SKILL.md) is never gated. */
-export const isListed = (key: string) => key in REVIEWS
