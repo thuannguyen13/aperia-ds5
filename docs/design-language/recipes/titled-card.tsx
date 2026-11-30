@@ -12,11 +12,12 @@ import {
 import { cn } from "@/lib/utils"
 
 /**
- * A card headed by its title, with an optional figure beside it and an action at the right, all on one 2rem
- * row so every card's first line lines up, and an optional description under it.
+ * A card headed by its title, with an optional figure beside it and an action at the right, on one row, and an
+ * optional description under it.
  *
- * Each part owns its space; the card adds no gap or vertical padding. The header is 56px (12px above and below its 2rem
- * row, the height of the pane header and a sheet header), a table follows it straight to the card's edges, and padded
+ * Each part owns its space; the card adds no gap or vertical padding. The header is as tall as its content, with 12px
+ * above and below: a title alone keeps the header short, and an action keeps the row at a button's 2rem, with no fixed
+ * height (owner, 2026-11-30). A table follows it straight to the card's edges, and padded
  * content brings its own padding (`<CardContent className="pb-4">`). So hiding a part, such as a collapsed card's
  * content, takes exactly that part's space with it, and nothing has to add space back.
  *
@@ -60,7 +61,14 @@ export function TitledCard({
         )}
       >
         {/* The figure sits beside the title. */}
-        <div className="flex min-h-8 min-w-0 flex-1 content-center items-baseline gap-x-3">
+        {/* The row is as tall as its content. With an action it keeps the 32px of a button, so the title and the
+            button share one line; with none, the header shrinks to the title. */}
+        <div
+          className={cn(
+            "flex min-w-0 flex-1 content-center items-baseline gap-x-3",
+            action !== undefined && "min-h-8"
+          )}
+        >
           <CardTitle role="heading" aria-level={2}>
             {collapsible ? (
               <button
