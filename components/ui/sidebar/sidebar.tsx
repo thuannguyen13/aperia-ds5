@@ -40,9 +40,18 @@ type SidebarContextProps = {
   setOpenMobile: (open: boolean) => void
   isMobile: boolean
   toggleSidebar: () => void
+  /** Aperia: whether a `Sidebar` is mounted, so the phone bar shows its trigger only in a shell that has one. */
+  hasSidebar: boolean
+  /** Aperia: called by `Sidebar` as it mounts; the function it returns unregisters it. */
+  registerSidebar: () => () => void
 }
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
+
+/** The sidebar's state, or null outside a `SidebarProvider`, for a shell part that also renders without a sidebar. */
+function useOptionalSidebar() {
+  return React.useContext(SidebarContext)
+}
 
 function useSidebar() {
   const context = React.useContext(SidebarContext)
@@ -112,6 +121,14 @@ function SidebarProvider({
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [toggleSidebar])
 
+  // Aperia: how many `Sidebar`s are mounted, so the shell knows whether it has one.
+  const [sidebars, setSidebars] = React.useState(0)
+  const registerSidebar = React.useCallback(() => {
+    setSidebars((count) => count + 1)
+    return () => setSidebars((count) => count - 1)
+  }, [])
+  const hasSidebar = sidebars > 0
+
   // We add a state so that we can do data-state="expanded" or "collapsed".
   // This makes it easier to style the sidebar with Tailwind classes.
   const state = open ? "expanded" : "collapsed"
@@ -125,8 +142,20 @@ function SidebarProvider({
       openMobile,
       setOpenMobile,
       toggleSidebar,
+      hasSidebar,
+      registerSidebar,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+    [
+      state,
+      open,
+      setOpen,
+      isMobile,
+      openMobile,
+      setOpenMobile,
+      toggleSidebar,
+      hasSidebar,
+      registerSidebar,
+    ]
   )
 
   return (
@@ -172,7 +201,10 @@ function Sidebar({
   /** How it collapses; "icon" leaves a rail of icons. */
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
-  const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const { isMobile, state, openMobile, setOpenMobile, registerSidebar } =
+    useSidebar()
+  // Aperia: the shell's phone bar shows its trigger only while a sidebar is mounted.
+  React.useEffect(() => registerSidebar(), [registerSidebar])
 
   if (collapsible === "none") {
     return (
@@ -200,7 +232,9 @@ function Sidebar({
             data-sidebar="sidebar"
             data-slot="sidebar"
             data-mobile="true"
-            className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+            // Aperia: the sheet's own `data-[side]:w-3/4` (FLUSH in sheet.tsx) outranks a plain width, which made the
+            // phone sidebar 3/4 of the screen (292.5 at 390); the side variants hold it to 288.
+            className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-(--sidebar-width) data-[side=right]:w-(--sidebar-width) [&>button]:hidden"
             style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -272,8 +306,8 @@ function Sidebar({
   )
 }
 
-// Aperia: on a touch screen (`pointer: coarse`), the shell's controls are touch targets of 44 and its bands 52, 4 around
-// a 44 row; a mouse or trackpad keeps 32 and 40. A tap focuses a button, and Radix opens a tooltip on focus, so the
+// Aperia: on a touch screen (`pointer: coarse`), the shell's controls are touch targets of 40, with 4 between entries
+// (`SidebarMenu`), and its bands 48, 4 around a 40 row; a mouse or trackpad keeps 32 and 40. A tap focuses a button, and Radix opens a tooltip on focus, so the
 // shell's tooltips stay hidden on touch, where the button's own name (`aria-label`) is what a screen reader reads.
 const SHELL_TIP = "pointer-coarse:hidden"
 
@@ -309,7 +343,9 @@ function SidebarTrigger({
               data-slot="sidebar-trigger"
               aria-label={label}
               className={cn(
-                "w-auto shrink-0 pointer-coarse:w-11 pointer-coarse:justify-center",
+                // Aperia: 8 in from the panel's right edge, as far as the logo's mark sits from its left (the entry's 8 of
+                // padding), so the header row is balanced. The rail centers the trigger, so it takes no margin there.
+                "mr-2 w-auto shrink-0 group-data-[collapsible=icon]:mr-0 pointer-coarse:w-10 pointer-coarse:justify-center",
                 className
               )}
               onClick={toggle}
@@ -324,8 +360,8 @@ function SidebarTrigger({
               variant={variant}
               size={size}
               aria-label={label}
-              // Aperia: a 44 touch target on a touch screen.
-              className={cn("pointer-coarse:size-11", className)}
+              // Aperia: a 40 touch target on a touch screen.
+              className={cn("pointer-coarse:size-10", className)}
               onClick={toggle}
               {...props}
             >
@@ -407,8 +443,8 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
         data-slot="sidebar-header"
         data-sidebar="header"
         className={cn(
-          // Aperia: the shell's band, 40 (52 on a touch screen, around a 44 row).
-          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease) pointer-coarse:min-h-13",
+          // Aperia: the shell's band, 40 (48 on a touch screen, around a 40 row).
+          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease) pointer-coarse:min-h-12",
           className
         )}
         {...props}
@@ -542,7 +578,12 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
     <ul
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn("flex w-full min-w-0 flex-col gap-0", className)}
+      // Aperia: entries touch with a mouse; on a touch screen 4 sits between the 40 entries, a 44 step, so a tap in the
+      // gap presses nothing.
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-0 pointer-coarse:gap-1",
+        className
+      )}
       {...props}
     />
   )
@@ -593,8 +634,9 @@ const sidebarMenuButtonVariants = cva(
           "shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
-        // Aperia: 44 on a touch screen, a touch target; the collapsed rail keeps its 32 (`size-8!`).
-        default: "h-8 text-sm pointer-coarse:h-11",
+        // Aperia: 40 on a touch screen, a touch target with 4 to the next (`SidebarMenu`'s gap); the collapsed rail keeps its 32
+        // (`size-8!`).
+        default: "h-8 text-sm pointer-coarse:h-10",
         sm: "h-7 text-xs",
         // Aperia: a picture with two lines: 52 with a text detail, as Figma's Big Icon hugs, and never under 48.
         lg: "h-auto min-h-12 text-sm group-data-[collapsible=icon]:p-0!",
@@ -710,7 +752,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        // Aperia: centered on its entry at every height (32, 44 on a touch screen, 48 or more for lg), where shadcn sets
+        // Aperia: centered on its entry at every height (32, 40 on a touch screen, 48 or more for lg), where shadcn sets
         // a top for each size.
         "pointer-events-none absolute top-1/2 right-2 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-hover/menu-button:peer-data-[active=true]/menu-button:text-sidebar-primary-foreground",
         className
@@ -844,4 +886,5 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
+  useOptionalSidebar,
 }

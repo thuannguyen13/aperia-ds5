@@ -31,8 +31,8 @@ if (type === "Badge") {
       ? avatar.executeTemplate().example
       : figma.code`{/* The app's logo or icon */}`
 
-  // The line under the name is the Detail slot, shown by Subtitle. One connected instance, such as a role Badge,
-  // prints as it is; anything else, such as an email, sits in the detail line's span.
+  // The line under the name is the Detail slot, shown by Subtitle: one line of text, such as the email or the role
+  // (no role Badge since 2026-11-30). A connected instance still prints as it is; text sits in the detail line's span.
   const detail = figma.selectedInstance.getBoolean("Subtitle")
     ? figma.properties.slot("Detail")
     : undefined

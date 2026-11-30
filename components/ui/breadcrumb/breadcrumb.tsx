@@ -2,7 +2,17 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu/dropdown-menu"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -95,9 +105,7 @@ function BreadcrumbSeparator({
       className={cn("[&>svg]:size-3.5", className)}
       {...props}
     >
-      {children ?? (
-        <ChevronRightIcon />
-      )}
+      {children ?? <ChevronRightIcon />}
     </li>
   )
 }
@@ -117,14 +125,116 @@ function BreadcrumbEllipsis({
       )}
       {...props}
     >
-      <MoreHorizontalIcon
-      />
+      <MoreHorizontalIcon />
       <span className="sr-only">More</span>
     </span>
   )
 }
 
+/**
+ * Aperia: the way back on a phone, a link to the page above with a chevron before its name. Its name stays on one line
+ * and ends in "…". It is 40 tall on a touch screen (32 with a pointer, so a narrow window keeps the 40 band), an
+ * invisible target with no fill: the label dims on hover and on press, and keyboard focus shows the controls' ring. As the row's first target it is pulled out by its padding, so
+ * the chevron sits on the content's edge. `asChild` takes the app's router link, as on `BreadcrumbLink`.
+ */
+function BreadcrumbBack({
+  asChild,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"a"> & {
+  /** Renders its child, such as the app's router link, as the back link. */
+  asChild?: boolean
+}) {
+  const Comp = asChild ? Slot.Root : "a"
+  return (
+    <Comp
+      data-slot="breadcrumb-back"
+      // A block, not a flex row, so the name, a text node inside the app's link, can end in "…".
+      className={cn(
+        "block h-8 min-w-0 truncate rounded-md px-2 leading-8 font-medium text-foreground transition-[color,opacity] outline-none first:-ml-2 hover:text-foreground/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-60 pointer-coarse:h-10 pointer-coarse:leading-10",
+        className
+      )}
+      {...props}
+    >
+      <ChevronLeftIcon
+        aria-hidden
+        className="mr-1 inline-block size-4 shrink-0 align-[-3px]"
+      />
+      {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : children}
+    </Comp>
+  )
+}
+
+/** One level above the page: its name, and its page when it has one. */
+type BreadcrumbCrumb = { label: React.ReactNode; href?: string }
+
+/**
+ * Aperia: a breadcrumb's trail at every width. From md up it shows its children, the full `BreadcrumbList`. Below md it
+ * shows the way back instead: `BreadcrumbBack` to the nearest crumb with a page and, when levels sit above that one, an
+ * ellipsis button first whose menu lists them, top first. A trail with no crumb that has a page shows its children at
+ * every width. Put it in `Breadcrumb` around the list.
+ */
+function BreadcrumbTrail({
+  crumbs = [],
+  link: Link = "a",
+  children,
+}: {
+  /** The levels above the page, top first, as the list shows them. */
+  crumbs?: readonly BreadcrumbCrumb[]
+  /** The app's router link, such as Next.js `Link`. A plain `<a>` by default. */
+  link?: React.ElementType
+  /** The full trail, a `BreadcrumbList`, shown from md up. */
+  children: React.ReactNode
+}) {
+  const at = crumbs.findLastIndex((crumb) => crumb.href)
+  if (at < 0) return children
+  const parent = crumbs[at]
+  const above = crumbs.slice(0, at)
+  return (
+    <>
+      <div
+        data-slot="breadcrumb-back-row"
+        className="flex min-w-0 items-center gap-1 md:hidden"
+      >
+        {above.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="More pages"
+              data-slot="breadcrumb-more"
+              // The icon sits on the content's edge, as the back link's chevron does when it comes first.
+              className="-ml-2 flex size-8 shrink-0 items-center justify-center rounded-md text-foreground transition-[color,opacity] outline-none hover:text-foreground/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-60 pointer-coarse:-ml-3 pointer-coarse:size-10 [&>svg]:size-4"
+            >
+              <MoreHorizontalIcon aria-hidden />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {above.map((crumb, index) =>
+                crumb.href ? (
+                  <DropdownMenuItem key={index} asChild>
+                    <Link href={crumb.href}>{crumb.label}</Link>
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem key={index} disabled>
+                    {crumb.label}
+                  </DropdownMenuItem>
+                )
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+        <BreadcrumbBack asChild>
+          <Link href={parent.href}>{parent.label}</Link>
+        </BreadcrumbBack>
+      </div>
+      <div className="contents max-md:hidden">{children}</div>
+    </>
+  )
+}
+
 export {
+  BreadcrumbBack,
+  BreadcrumbTrail,
+  type BreadcrumbCrumb,
   Breadcrumb,
   BreadcrumbList,
   BreadcrumbItem,

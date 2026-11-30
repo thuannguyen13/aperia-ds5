@@ -1,6 +1,5 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Badge } from "../badge/badge"
 import {
   BellIcon,
   Building2Icon,
@@ -73,20 +72,23 @@ function AccountMenu({
   side,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
   side: "right" | "bottom"
 }) {
   return (
-    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+    <DropdownMenuContent
+      side={side}
+      align="end"
+      sideOffset={8}
+      className="w-56"
+    >
       <DropdownMenuLabel className="flex flex-col items-start">
         <span>{name}</span>
-        {typeof detail === "string" ? (
+        {detail && (
           <span className="text-xs font-normal text-muted-foreground">
             {detail}
           </span>
-        ) : (
-          detail
         )}
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
@@ -106,7 +108,7 @@ function AccountMenu({
 
 /**
  * The account in the sidebar's footer, as an app builds it from the parts: the picture, the name over a detail (an
- * email or a role Badge) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
+ * email or role, as text) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
  */
 function SidebarAccount({
   name,
@@ -114,7 +116,7 @@ function SidebarAccount({
   items,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
 }) {
   return (
@@ -132,10 +134,10 @@ function SidebarAccount({
               </Avatar>
               <span className="grid flex-1 text-left text-sm">
                 <span className="truncate font-medium">{name}</span>
-                {typeof detail === "string" ? (
-                  <span className="truncate text-xs">{detail}</span>
-                ) : (
-                  detail
+                {detail && (
+                  <span className="truncate text-xs text-sidebar-foreground/70">
+                    {detail}
+                  </span>
                 )}
               </span>
               <ChevronsUpDownIcon className="ml-auto size-4" />
@@ -260,10 +262,7 @@ function Shell({
         </SidebarHeader>
         <SidebarContent>{children}</SidebarContent>
         <SidebarFooter>
-          <SidebarAccount
-            name="Dana Whitfield"
-            detail={<Badge variant="secondary">Sales Manager</Badge>}
-          />
+          <SidebarAccount name="Dana Whitfield" detail="Sales Manager" />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>

@@ -52,14 +52,18 @@ const ENTRY = "[data-slot=sidebar-content] [data-slot=sidebar-menu-button]"
 test.describe("Touch targets, on a touch screen", () => {
   test.use(TOUCH_TABLET)
 
-  test("On a touch screen, the header's buttons are 44 wide and tall, each entry is 44 tall, and the header's band is 52", async ({
+  test("On a touch screen, the header's buttons are 40 wide and tall, each entry is 40 tall with 4 between entries, and the header's band is 48", async ({
     page,
   }) => {
     await openStory(page, SHELL)
     expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), "the context is a touch screen").toBe(true)
-    expect(await sizeOf(page, HEADER_TRIGGER)).toEqual({ width: 44, height: 44 })
-    expect((await sizeOf(page, ENTRY)).height).toBe(44)
-    expect((await sizeOf(page, "[data-slot=sidebar-header]")).height).toBe(52)
+    expect(await sizeOf(page, HEADER_TRIGGER)).toEqual({ width: 40, height: 40 })
+    expect((await sizeOf(page, ENTRY)).height).toBe(40)
+    expect((await sizeOf(page, "[data-slot=sidebar-header]")).height).toBe(48)
+    const tops = await page
+      .locator("[data-slot=sidebar-content] [data-slot=sidebar-menu-item]")
+      .evaluateAll((items) => items.slice(0, 2).map((item) => item.getBoundingClientRect().top))
+    expect(tops[1] - tops[0], "40 entries with 4 between them").toBe(44)
   })
 
   test("On a touch screen, a tap on a header button shows no tooltip, and a screen reader still hears its name", async ({
@@ -80,15 +84,23 @@ test.describe("Touch targets, on a touch screen", () => {
 
   test.describe("a phone", () => {
     test.use(PHONE)
-    test("On a phone, the panel's header button and its entries are 44, and its header's band is 52", async ({ page }) => {
+    test("On a phone, the phone bar's button, the panel's header button and its entries are 40, and its header's band is 48", async ({ page }) => {
       await openStory(page, PHONE_SHELL)
-      expect(await sizeOf(page, "[data-slot=app-header] [data-slot=sidebar-trigger]")).toEqual({ width: 44, height: 44 })
+      expect(await sizeOf(page, "[data-phone-bar] [data-slot=sidebar-trigger]")).toEqual({ width: 40, height: 40 })
       await button(page, "Open sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
-      expect(await sizeOf(page, `[role=dialog] ${HEADER_TRIGGER}`)).toEqual({ width: 44, height: 44 })
-      expect((await sizeOf(page, `[role=dialog] ${ENTRY}`)).height).toBe(44)
-      expect((await sizeOf(page, "[role=dialog] [data-slot=sidebar-header]")).height).toBe(52)
+      expect(await sizeOf(page, `[role=dialog] ${HEADER_TRIGGER}`)).toEqual({ width: 40, height: 40 })
+      expect((await sizeOf(page, `[role=dialog] ${ENTRY}`)).height).toBe(40)
+      expect((await sizeOf(page, "[role=dialog] [data-slot=sidebar-header]")).height).toBe(48)
+    })
+
+    test("On a phone, the panel is 288 wide", async ({ page }) => {
+      await openStory(page, PHONE_SHELL)
+      await button(page, "Open sidebar").tap()
+      await expect(panel(page)).toBeVisible()
+      await settle(page)
+      expect(await panel(page).evaluate((element) => element.getBoundingClientRect().width)).toBe(288)
     })
 
     test("An entry's count sits centered on the entry, at every height", async ({ page }) => {
@@ -104,7 +116,7 @@ test.describe("Touch targets, on a touch screen", () => {
           const entry = badge.closest("[data-slot=sidebar-menu-item]")!.querySelector("[data-sidebar=menu-button]")!
           return { badge: middle(badge.getBoundingClientRect()), entry: middle(entry.getBoundingClientRect()), height: entry.getBoundingClientRect().height }
         })
-      expect(middles.height).toBe(44)
+      expect(middles.height).toBe(40)
       expect(Math.abs(middles.badge - middles.entry)).toBeLessThanOrEqual(1)
     })
   })
@@ -119,6 +131,10 @@ test.describe("Touch targets, with a mouse", () => {
     expect(await sizeOf(page, HEADER_TRIGGER)).toEqual({ width: 32, height: 32 })
     expect((await sizeOf(page, ENTRY)).height).toBe(32)
     expect((await sizeOf(page, "[data-slot=sidebar-header]")).height).toBe(40)
+    const tops = await page
+      .locator("[data-slot=sidebar-content] [data-slot=sidebar-menu-item]")
+      .evaluateAll((items) => items.slice(0, 2).map((item) => item.getBoundingClientRect().top))
+    expect(tops[1] - tops[0], "32 entries that touch").toBe(32)
   })
 
   test("With a mouse, its tooltip shows on hover", async ({ page }) => {
@@ -153,5 +169,52 @@ test.describe("The account row", () => {
     await expect(menu.getByRole("menuitem", { name: "Log Out" })).toBeVisible()
     const [rowBox, menuBox] = [await row.boundingBox(), await menu.boundingBox()]
     expect(menuBox!.x).toBeGreaterThanOrEqual(rowBox!.x + rowBox!.width)
+  })
+})
+
+// The header's row is balanced: the trigger's box sits as far in from the panel's right edge as the logo's mark sits
+// from its left (docs/design-language/pages/components/sidebar.md, Layout and sizing).
+const headerInsets = (page: Page, scope = "") =>
+  page.evaluate((scope) => {
+    const header = document.querySelector(`${scope} [data-slot=sidebar-header]`)!
+    const panel = header.closest("[data-sidebar=sidebar]")!.getBoundingClientRect()
+    const mark = header.querySelector("[data-sidebar=menu-button] span")!.getBoundingClientRect()
+    const trigger = header.querySelector("[data-slot=sidebar-trigger]")!.getBoundingClientRect()
+    return { mark: mark.left - panel.left, trigger: panel.right - trigger.right }
+  }, scope)
+
+test.describe("The header's row", () => {
+  test("The header's button sits as far in from the right edge as the logo's mark does from the left (a mouse, 1280)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await openStory(page, SHELL)
+    const { mark, trigger } = await headerInsets(page)
+    expect(Math.abs(mark - trigger)).toBeLessThanOrEqual(1)
+  })
+
+  test.describe("touch, 1280", () => {
+    test.use(TOUCH_TABLET)
+    test("The header's button sits as far in from the right edge as the logo's mark does from the left (touch, 1024)", async ({
+      page,
+    }) => {
+      await openStory(page, SHELL)
+      const { mark, trigger } = await headerInsets(page)
+      expect(Math.abs(mark - trigger)).toBeLessThanOrEqual(1)
+    })
+  })
+
+  test.describe("the phone's panel", () => {
+    test.use(PHONE)
+    test("The header's button sits as far in from the right edge as the logo's mark does from the left (the phone's panel)", async ({
+      page,
+    }) => {
+      await openStory(page, PHONE_SHELL)
+      await button(page, "Open sidebar").tap()
+      await expect(panel(page)).toBeVisible()
+      await settle(page)
+      const { mark, trigger } = await headerInsets(page, "[role=dialog]")
+      expect(Math.abs(mark - trigger)).toBeLessThanOrEqual(1)
+    })
   })
 })

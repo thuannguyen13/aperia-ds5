@@ -98,31 +98,184 @@ const sideOf = (page: Page, selector: string) =>
 test.describe("Touch targets in the bars, on a touch screen", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test("On a touch screen, the pane header's band is 52 and its sidebar button 44", async ({ page }) => {
+  test("On a touch screen, the pane header's band is 48, and the phone bar's sidebar button 40", async ({ page }) => {
     await openStory(page, PHONE_SHELL)
-    expect(await heightOf(page, "[data-slot=app-header]")).toBe(52)
-    expect(await sideOf(page, "[data-slot=app-header] [data-slot=sidebar-trigger]")).toEqual({ width: 44, height: 44 })
+    expect(await heightOf(page, "[data-slot=app-header]")).toBe(48)
+    expect(await sideOf(page, "[data-phone-bar] [data-slot=sidebar-trigger]")).toEqual({ width: 40, height: 40 })
   })
 
-  test("On a touch screen, the bar is 52 tall, 4 around a 44 row", async ({ page }) => {
+  test("On a touch screen, the bar is 48 tall, 4 around a 40 row", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 })
     await openStory(page, BESIDE)
-    expect(await heightOf(page, "[data-slot=top-bar]")).toBe(52)
+    expect(await heightOf(page, "[data-slot=top-bar]")).toBe(48)
   })
 })
 
 test.describe("Touch targets in the bars, with a mouse", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test("With a mouse or a trackpad, the pane header's band is 40 and its sidebar button 32", async ({ page }) => {
+  test("With a mouse or a trackpad, the pane header's band is 40, and the phone bar's sidebar button 32", async ({ page }) => {
     await page.setViewportSize({ width: 700, height: 800 })
     await openStory(page, PHONE_SHELL)
     expect(await heightOf(page, "[data-slot=app-header]")).toBe(40)
-    expect(await sideOf(page, "[data-slot=app-header] [data-slot=sidebar-trigger]")).toEqual({ width: 32, height: 32 })
+    expect(await sideOf(page, "[data-phone-bar] [data-slot=sidebar-trigger]")).toEqual({ width: 32, height: 32 })
   })
 
   test("With a mouse or a trackpad, it is 40", async ({ page }) => {
     await openStory(page, BESIDE)
     expect(await heightOf(page, "[data-slot=top-bar]")).toBe(40)
+  })
+})
+
+// The phone bar (docs/design-language/pages/foundations/app-shell.md and components/top-bar.md): below md, AppMain
+// shows a TopBar in the shell color above the pane, the sidebar's trigger first, then the app's `phoneBar`. The Sales
+// Portal record page (Design Language/Examples/Screens) passes the logo, Search, Notifications and the account.
+const RECORD = "design-language-examples-screens--record-page"
+const BAR = "[data-phone-bar]"
+const boxOf2 = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      return { x: box.x, y: box.y, right: box.right, bottom: box.bottom, width: box.width, height: box.height }
+    })
+
+test.describe("The phone bar", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test("Below 768 wide, a bar in the shell's color sits above the pane, 48 tall on a touch screen", async ({ page }) => {
+    await openStory(page, RECORD)
+    const bar = page.locator(BAR)
+    await expect(bar).toBeVisible()
+    expect(await heightOf(page, BAR)).toBe(48)
+    const colors = await bar.evaluate((element) => {
+      const shell = element.closest("[data-slot=app-main]")!
+      return [getComputedStyle(shell).backgroundColor, getComputedStyle(element).backgroundColor]
+    })
+    // The bar has no fill of its own: the shell's color shows through it.
+    expect(colors[1]).toBe("rgba(0, 0, 0, 0)")
+    expect(colors[0]).not.toBe("rgba(0, 0, 0, 0)")
+  })
+
+  test("The sidebar's button sits at the bar's start, 4 from the screen's edge, and opens the sidebar", async ({ page }) => {
+    await openStory(page, RECORD)
+    const trigger = page.locator(`${BAR} [data-slot=sidebar-trigger]`)
+    const box = await boxOf2(page, `${BAR} [data-slot=sidebar-trigger]`)
+    expect(Math.round(box.x)).toBe(4)
+    await trigger.tap()
+    await expect(page.getByRole("dialog", { name: "Sidebar" })).toBeVisible()
+  })
+
+  test("The bar's content sits at its left, right after the button, and its buttons at its right end", async ({ page }) => {
+    await openStory(page, RECORD)
+    const trigger = await boxOf2(page, `${BAR} [data-slot=sidebar-trigger]`)
+    const content = await boxOf2(page, `${BAR} [data-slot=top-bar-content]`)
+    const end = await boxOf2(page, `${BAR} [data-slot=top-bar-end]`)
+    expect(content.x - trigger.right, "the logo follows the button, 8 after it").toBeLessThanOrEqual(9)
+    expect(Math.round(390 - end.right)).toBe(8)
+    await expect(page.locator(`${BAR} [data-slot=top-bar-content]`)).toContainText("Aperia Sales Portal")
+  })
+
+  test("On a phone, the page runs edge to edge under the bar, with rounded top corners", async ({ page }) => {
+    await openStory(page, RECORD)
+    const pane = await boxOf2(page, "[data-slot=app-pane]")
+    const bar = await boxOf2(page, BAR)
+    expect(Math.round(pane.x)).toBe(0)
+    expect(Math.round(pane.right)).toBe(390)
+    expect(Math.round(pane.bottom)).toBe(844)
+    expect(Math.round(pane.y)).toBe(Math.round(bar.bottom))
+    const corners = await page
+      .locator("[data-slot=app-pane]")
+      .evaluate((e) => {
+        const style = getComputedStyle(e)
+        return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius, style.boxShadow]
+      })
+    expect(corners[0]).not.toBe("0px")
+    expect(corners[1]).not.toBe("0px")
+    expect(corners.slice(2, 4)).toEqual(["0px", "0px"])
+  })
+
+  test("On a phone, the trigger's icon, the breadcrumb's way back and the page's content start 16 from the screen's edge", async ({
+    page,
+  }) => {
+    await openStory(page, RECORD)
+    const icon = await boxOf2(page, `${BAR} [data-slot=sidebar-trigger] svg`)
+    const chevron = await boxOf2(page, "[data-slot=breadcrumb-back] svg")
+    const title = await boxOf2(page, "[data-slot=page-header]")
+    for (const [what, box] of [
+      ["the trigger's icon", icon],
+      ["the back link's chevron", chevron],
+      ["the page header", title],
+    ] as const)
+      expect(Math.abs(box.x - 16), what).toBeLessThanOrEqual(1)
+  })
+
+  test("The pane header shows no sidebar button, and its breadcrumb follows the phone rule on Breadcrumb", async ({
+    page,
+  }) => {
+    await openStory(page, RECORD)
+    await expect(page.locator("[data-slot=app-header] [data-slot=sidebar-trigger]")).toHaveCount(0)
+    const back = page.locator("[data-slot=breadcrumb-back]")
+    await expect(back).toBeVisible()
+    await expect(back).toHaveText("Prospects")
+    await expect(back).toHaveAttribute("href", "/prospects")
+    await expect(page.locator("[data-slot=app-header] [data-slot=breadcrumb-list]")).toBeHidden()
+  })
+
+  test("Only the pane scrolls; the bar stays in place", async ({ page }) => {
+    await openStory(page, RECORD)
+    const before = await boxOf2(page, BAR)
+    const scrolled = await page.locator("[data-slot=app-content]").evaluate((element) => {
+      element.scrollTop = 400
+      return element.scrollTop
+    })
+    expect(scrolled).toBeGreaterThan(0)
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    expect(await boxOf2(page, BAR)).toEqual(before)
+  })
+})
+
+test.describe("The phone bar, from 768 wide", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test("From 768 wide, there is no phone bar, and the pane header shows the breadcrumb", async ({ page }) => {
+    await openStory(page, RECORD)
+    await expect(page.locator(BAR)).toBeHidden()
+    await expect(page.locator("[data-slot=breadcrumb-back]")).toBeHidden()
+    await expect(page.locator("[data-slot=app-header] [data-slot=breadcrumb]")).toBeVisible()
+    const pane = await boxOf2(page, "[data-slot=app-pane]")
+    expect(Math.round(pane.y)).toBe(8)
+  })
+})
+
+// A shell with a sidebar and a top bar (App Shell's With Top Bar example): Search and Notifications in the top bar,
+// the pages in the sidebar. On a phone the top bar is the phone bar (the fallback), with the sidebar's button first.
+const WITH_TOP_BAR = "components-navigation-app-shell--with-top-bar"
+
+test.describe("A shell with a sidebar and a top bar", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  test("Search and Notifications sit in the top bar, and the sidebar holds the pages", async ({ page }) => {
+    await openStory(page, WITH_TOP_BAR)
+    const bar = page.locator("[data-slot=top-bar]").first()
+    await expect(bar.getByRole("button", { name: /^Search/ })).toBeVisible()
+    await expect(bar.getByRole("button", { name: /^Notifications/ })).toBeVisible()
+    const sidebar = page.locator("[data-slot=sidebar-content]")
+    await expect(sidebar.getByRole("button", { name: /^Search/ })).toHaveCount(0)
+    await expect(sidebar.getByText("Notifications")).toHaveCount(0)
+    await expect(sidebar.getByText("Prospects")).toBeVisible()
+  })
+})
+
+test.describe("A shell with a sidebar and a top bar, on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  test("On a phone, the top bar is the phone bar: the sidebar's button first, then Search and Notifications", async ({ page }) => {
+    await openStory(page, WITH_TOP_BAR)
+    const bar = page.locator("[data-slot=top-bar]").first()
+    await expect(bar).toBeVisible()
+    await expect(bar.locator("[data-slot=sidebar-trigger]")).toBeVisible()
+    await expect(bar.getByRole("button", { name: /^Search/ })).toBeVisible()
+    await expect(bar.getByRole("button", { name: /^Notifications/ })).toBeVisible()
+    expect(await bar.getByRole("button", { name: /^Notifications/ }).evaluate((e) => Math.round(e.getBoundingClientRect().height))).toBe(40)
   })
 })

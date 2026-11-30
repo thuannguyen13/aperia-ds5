@@ -187,7 +187,7 @@ const ACCOUNT_ITEMS = (
     Notification Settings
   </DropdownMenuItem>
 )
-const ROLE = <Badge variant="secondary">Sales Manager</Badge>
+const ROLE = "Sales Manager"
 
 function Shell({
   path,
@@ -196,7 +196,7 @@ function Shell({
   sidebar = true,
   children,
 }: {
-  /** Search in a top bar above the pane, in place of the sidebar's Search entry. */
+  /** Search and Notifications in a top bar above the pane, in place of the sidebar's entries. */
   topBar?: boolean
   /** Without a sidebar, the top bar holds the logo, Search and the account. */
   sidebar?: boolean
@@ -217,20 +217,24 @@ function Shell({
               ? []
               : [<SidebarSearch onOpen={() => setSearching(true)} />]),
             TODO,
-            // Notifications follows the user's To Do.
-            <Popover>
-              <PopoverTrigger asChild>
-                <SidebarNotifications icon={BellIcon} unread={3} />
-              </PopoverTrigger>
-              <PopoverContent
-                side="right"
-                align="start"
-                sideOffset={8}
-                className="text-sm"
-              >
-                The app's notifications panel.
-              </PopoverContent>
-            </Popover>,
+            // Notifications follows the user's To Do; with a top bar, it sits there instead.
+            ...(topBar
+              ? []
+              : [
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <SidebarNotifications icon={BellIcon} unread={3} />
+                    </PopoverTrigger>
+                    <PopoverContent
+                      side="right"
+                      align="start"
+                      sideOffset={8}
+                      className="text-sm"
+                    >
+                      The app's notifications panel.
+                    </PopoverContent>
+                  </Popover>,
+                ]),
             ...PAGES,
           ]}
           account={
@@ -281,10 +285,15 @@ function Shell({
             </TopBar>
           ) : (
             topBar && (
+              // Search and Notifications sit in the top bar, and the sidebar holds the pages. On a phone the same bar
+              // is the phone bar, with the sidebar's button first.
               <TopBar>
                 <TopBarContent>
                   <TopBarSearch onOpen={() => setSearching(true)} />
                 </TopBarContent>
+                <TopBarEnd>
+                  <TopBarNotifications unread={3} />
+                </TopBarEnd>
               </TopBar>
             )
           )
@@ -321,7 +330,9 @@ function ProspectsTable({ onOpen }: { onOpen: (name: string) => void }) {
           {PROSPECTS.map((row) => (
             <TableRow key={row.id}>
               <TableCell>
-                <RecordLink onClick={() => onOpen(row.name)}>{row.name}</RecordLink>
+                <RecordLink onClick={() => onOpen(row.name)}>
+                  {row.name}
+                </RecordLink>
               </TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
@@ -427,20 +438,23 @@ function AccountMenu({
   side,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
   side: "right" | "bottom"
 }) {
   return (
-    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+    <DropdownMenuContent
+      side={side}
+      align="end"
+      sideOffset={8}
+      className="w-56"
+    >
       <DropdownMenuLabel className="flex flex-col items-start">
         <span>{name}</span>
-        {typeof detail === "string" ? (
+        {detail && (
           <span className="text-xs font-normal text-muted-foreground">
             {detail}
           </span>
-        ) : (
-          detail
         )}
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
@@ -460,7 +474,7 @@ function AccountMenu({
 
 /**
  * The account in the sidebar's footer, as an app builds it from the parts: the picture, the name over a detail (an
- * email or a role Badge) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
+ * email or role, as text) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
  */
 function SidebarAccount({
   name,
@@ -468,7 +482,7 @@ function SidebarAccount({
   items,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
 }) {
   return (
@@ -486,10 +500,10 @@ function SidebarAccount({
               </Avatar>
               <span className="grid flex-1 text-left text-sm">
                 <span className="truncate font-medium">{name}</span>
-                {typeof detail === "string" ? (
-                  <span className="truncate text-xs">{detail}</span>
-                ) : (
-                  detail
+                {detail && (
+                  <span className="truncate text-xs text-sidebar-foreground/70">
+                    {detail}
+                  </span>
                 )}
               </span>
               <ChevronsUpDownIcon className="ml-auto size-4" />
@@ -509,7 +523,7 @@ function TopBarAccount({
   items,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
 }) {
   return (
@@ -524,6 +538,33 @@ function TopBarAccount({
       </DropdownMenuTrigger>
       <AccountMenu name={name} detail={detail} items={items} side="bottom" />
     </DropdownMenu>
+  )
+}
+
+/** Notifications in the top bar: an icon button in the sidebar's colors with the unread count, 40 on a touch screen. */
+function TopBarNotifications({ unread }: { unread: number }) {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={`Notifications, ${unread} unread`}
+          className="relative text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground pointer-coarse:size-10"
+        >
+          <BellIcon />
+          <span
+            aria-hidden
+            className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-white tabular-nums"
+          >
+            {unread}
+          </span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" sideOffset={8} className="text-sm">
+        The app's notifications panel.
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -609,7 +650,7 @@ export const SidebarAndPane: Story = {
   ),
 }
 
-/** Beside a sidebar, the top bar holds only what applies to every page, such as Search. */
+/** Beside a sidebar, the top bar holds what applies to every page, such as Search and Notifications; the sidebar holds the pages. */
 export const TopBarBesideASidebar: Story = {
   name: "Top Bar Beside a Sidebar",
   render: () => (
@@ -621,6 +662,9 @@ export const TopBarBesideASidebar: Story = {
             <TopBarContent>
               <TopBarSearch onOpen={() => {}} />
             </TopBarContent>
+            <TopBarEnd>
+              <TopBarNotifications unread={3} />
+            </TopBarEnd>
           </TopBar>
         }
       >
@@ -725,10 +769,18 @@ export const Record: Story = {
   render: () => <RecordPage />,
 }
 
-/** A sidebar with a top bar above the pane, and Search in the top bar. */
+/** A sidebar with a top bar above the pane: Search and Notifications in the top bar, and the pages in the sidebar. */
 export const WithTopBar: Story = {
   tags: ["!autodocs"],
   render: () => <ListPage topBar />,
+}
+
+/** The same shell on a phone: the top bar is the phone bar, with the sidebar's button first, then Search and Notifications. */
+export const WithTopBarPhone: Story = {
+  name: "With Top Bar (Phone)",
+  tags: ["!autodocs"],
+  render: () => <ListPage topBar />,
+  globals: { viewport: { value: "mobile1", isRotated: false } },
 }
 
 /** A top bar alone, holding the logo, Search, and the account. */

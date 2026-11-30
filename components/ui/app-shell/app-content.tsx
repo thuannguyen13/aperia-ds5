@@ -17,9 +17,10 @@ function AppContent({
   ...props
 }: React.ComponentProps<"div">) {
   return (
+    // Aperia: 20 around the page, 16 on a phone, on the line of the back link and the phone bar's trigger icon.
     <div
       data-slot="app-content"
-      className="group/content flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5"
+      className="group/content flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 max-md:p-4"
     >
       <div
         id="content"

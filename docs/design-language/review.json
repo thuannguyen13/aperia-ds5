@@ -66,12 +66,12 @@
     "foundations/accessibility.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. "
+      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. Touch target rule is now 40 with 4 between. "
     },
     "foundations/app-shell.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. "
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -81,7 +81,7 @@
     "foundations/screen-sizes.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table. "
+      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. "
     },
     "foundations/color.md": {
       "state": "reviewed",
@@ -281,22 +281,22 @@
     "components/app-shell.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. Touch: pane header 48, button 40. The phone bar, the card, and the back link on a phone. The pane header follows Breadcrumb's phone rule. "
     },
     "components/sidebar.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). "
+      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). Touch sizes now 40 with a 4 gap, band 48. The phone bar's button opens the sidebar on a phone. The account's detail is one line of text (no role Badge); the header's button inset matches the logo's. "
     },
     "components/top-bar.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the bar is 52 and Search 44. The account in the bar is built from the parts. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the bar is 52 and Search 44. The account in the bar is built from the parts. Touch: bar 48, Search 40. The bar is the phone bar below 768. "
     },
     "components/breadcrumb.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles removed: they repeated Page Layout; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles removed: they repeated Page Layout; \"users\" for people. New phone rule: the way back (BreadcrumbBack) and the ellipsis menu (BreadcrumbTrail). "
     },
     "components/pagination.md": {
       "state": "look-again",

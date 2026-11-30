@@ -23,7 +23,7 @@ import { appShellSplitExamples } from "../examples/app-shell-split"
             sourceState="none"
           />
         </Captioned>
-        <Captioned caption="A shell with a sidebar and a top bar. Search sits in the top bar, above the pane.">
+        <Captioned caption="A shell with a sidebar and a top bar. Search and Notifications sit in the top bar; the sidebar holds the pages.">
           <Canvas
             of={AppShell.WithTopBar}
             story={{ inline: false, height: "640px" }}
@@ -31,9 +31,9 @@ import { appShellSplitExamples } from "../examples/app-shell-split"
           />
         </Captioned>
         <div style={{ maxWidth: 400 }}>
-          <Captioned caption="The shell on a phone. The sidebar is hidden, and the pane header holds the button that opens it and the breadcrumb.">
+          <Captioned caption="The same shell on a phone. The phone bar holds the button that opens the sidebar, then Search and Notifications, and the pane header holds the way back.">
             <Canvas
-              of={AppShell.Phone}
+              of={AppShell.WithTopBarPhone}
               story={{ inline: false, height: "640px" }}
               sourceState="none"
             />

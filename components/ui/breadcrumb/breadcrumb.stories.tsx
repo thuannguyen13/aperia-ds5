@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
+  BreadcrumbTrail,
 } from "./breadcrumb"
 
 const meta: Meta<typeof Breadcrumb> = {
@@ -75,6 +76,37 @@ export const TwoLevels: Story = {
           <BreadcrumbPage>Settings</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
+    </Breadcrumb>
+  ),
+}
+
+/**
+ * A trail that also works on a phone: from 768 wide it shows every level; below that, the way back to Roles, with the
+ * levels above it in the ellipsis menu.
+ */
+export const OnAPhone: Story = {
+  render: () => (
+    <Breadcrumb className="text-base">
+      <BreadcrumbTrail
+        crumbs={[
+          { label: "Settings", href: "#settings" },
+          { label: "Roles", href: "#roles" },
+        ]}
+      >
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#settings">Settings</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#roles">Roles</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Admin</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </BreadcrumbTrail>
     </Breadcrumb>
   ),
 }

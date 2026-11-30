@@ -32,8 +32,8 @@ export type AccountUser = { name: string; avatar?: React.ReactNode }
 type AccountProps = {
   /** Who is signed in. */
   user: AccountUser
-  /** The line under the name, in the row and in the menu: the user's email as text, or a role `Badge`. */
-  detail?: React.ReactNode
+  /** The line under the name, in the row and in the menu: one line of text, such as the user's email or role. */
+  detail?: string
   /** `DropdownMenuItem`s between the user and the theme, such as Notification Settings. */
   items?: React.ReactNode
   /** Called when users choose Log Out. */
@@ -70,12 +70,10 @@ function AccountMenuContent({
       {/* The menu's header repeats the row's name and the detail under it, with no gap, as the row does. */}
       <DropdownMenuLabel className="flex flex-col items-start">
         <span>{user.name}</span>
-        {typeof detail === "string" ? (
+        {detail && (
           <span className="text-xs font-normal text-muted-foreground">
             {detail}
           </span>
-        ) : (
-          detail
         )}
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
@@ -140,10 +138,10 @@ export function SidebarAccount({ className, ...props }: AccountProps) {
                   and the 16px line sit 8 from the row's top and bottom. */}
               <span className="grid flex-1 text-left text-sm">
                 <span className="truncate font-medium">{props.user.name}</span>
-                {typeof props.detail === "string" ? (
-                  <span className="truncate text-xs">{props.detail}</span>
-                ) : (
-                  props.detail
+                {props.detail && (
+                  <span className="truncate text-xs text-sidebar-foreground/70">
+                    {props.detail}
+                  </span>
                 )}
               </span>
               <ChevronsUpDownIcon className="ml-auto size-4" />
@@ -165,7 +163,8 @@ export function TopBarAccount({ className, ...props }: AccountProps) {
         // The picture alone, as tall as the bar's 32px row, with the focus halo controls have. On the navy top bar the
         // halo takes the sidebar's ring, which shows on that color.
         className={cn(
-          "flex shrink-0 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 in-data-[slot=top-bar]:focus-visible:ring-2 in-data-[slot=top-bar]:focus-visible:ring-sidebar-ring",
+          // Aperia: a 40 box on a touch screen, the picture centered in it, as the shell's buttons are.
+          "flex shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 in-data-[slot=top-bar]:focus-visible:ring-2 in-data-[slot=top-bar]:focus-visible:ring-sidebar-ring pointer-coarse:size-10",
           className
         )}
       >

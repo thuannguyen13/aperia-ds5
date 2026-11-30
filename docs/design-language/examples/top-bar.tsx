@@ -1,5 +1,4 @@
 import {
-  Badge,
   SidebarProvider,
   TopBar,
   TopBarContent,
@@ -32,7 +31,7 @@ function Bar({ className }: { className?: string }) {
           <TopBarEnd>
             <TopBarAccount
               user={{ name: "Dana Whitfield" }}
-              detail={<Badge variant="secondary">Sales Manager</Badge>}
+              detail="Sales Manager"
               onSignOut={() => {}}
             />
           </TopBarEnd>

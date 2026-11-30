@@ -11,8 +11,10 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
+  BreadcrumbTrail,
 } from "@/components/ui/breadcrumb/breadcrumb"
 import { SidebarTrigger } from "@/components/ui/sidebar/sidebar"
+import { InAppMain } from "./in-app-main"
 
 /** The page links in the shell: the app's router link (Next.js `Link`), or a plain `<a>` by default. */
 export type AppLinkComponent = React.ElementType
@@ -26,13 +28,13 @@ const SetTrail = React.createContext<(trail: AppCrumbs | null) => void>(
 )
 
 /**
- * The pane header of a pane that holds a page, the same on every page: the sidebar toggle (below md, where the rail is
- * a sheet), the breadcrumb, and `end`, a slot at the bar's end for controls that belong to the whole pane (empty by
+ * The pane header of a pane that holds a page, the same on every page: the breadcrumb, and `end`, a slot at the bar's end for controls that belong to the whole pane (empty by
  * default). No page title, status, filters or page actions: each page names itself in its own `PageHeader`, whose
  * title fills the breadcrumb's last crumb. Controls that apply to every page go in the `TopBar`. `crumbs` are those
  * before the last crumb, from the route: the section on a record's page, none on the section's own page. Without
  * `crumbs` (a page outside every section) the bar shows `fallback`, such as the product name. Wrap the page content in
- * it, inside `AppPane`. Set `sidebar={false}` in a shell with no sidebar, so the bar shows no button to open one.
+ * it, inside `AppPane`. Below md the breadcrumb gives way to a back link to the nearest crumb, such as "‹ Prospects".
+ * The sidebar's trigger is in the phone bar (`AppMain`), not here.
  */
 export function AppHeader({
   crumbs,
@@ -51,7 +53,10 @@ export function AppHeader({
   link?: AppLinkComponent
   /** Controls that belong to the whole pane, at the end of the bar. A page's own actions go in `PageHeader`. */
   end?: React.ReactNode
-  /** Whether the shell has a sidebar. Without one the bar shows no button to open it. */
+  /**
+   * @deprecated The phone bar (`AppMain`) holds the sidebar's trigger and knows whether the shell has a sidebar. It still
+   * hides the trigger that a shell without `AppMain` (0.3.0's `SidebarInset`) shows here below md.
+   */
   sidebar?: boolean
   /** Merged into the bar's own classes. */
   className?: string
@@ -63,6 +68,8 @@ export function AppHeader({
   // The crumbs before the last, set by a page that sits under another record rather than under its section.
   const [trail, setTrail] = React.useState<AppCrumbs | null>(null)
   const shown = trail ?? crumbs
+  // Aperia: inside `AppMain` the phone bar holds the sidebar's trigger, so the pane header leaves it out.
+  const inShell = React.use(InAppMain)
 
   return (
     <Crumb value={crumb}>
@@ -71,38 +78,43 @@ export function AppHeader({
           data-slot="app-header"
           // The shell's 40px band, 4px above and below a 32px row (40.5px with the divider), so the breadcrumb sits on
           // the line of the sidebar's logo without a top bar, and of its first entry with one.
-          // Aperia: on a touch screen the band is 52, 4 around a 44 row, as the sidebar's header is.
+          // Aperia: on a touch screen the band is 48, 4 around a 40 row, as the sidebar's header is.
           className={cn(
-            "box-content flex min-h-8 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 pointer-coarse:min-h-11",
+            "box-content flex min-h-8 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 max-md:px-4 pointer-coarse:min-h-10",
             className
           )}
         >
-          {/* Wider than md the toggle lives in the rail's header. */}
-          {sidebar && <SidebarTrigger className="-ml-1.5 md:hidden" />}
+          {/* A shell without AppMain (0.3.0's SidebarInset) keeps the toggle here below md. */}
+          {sidebar && !inShell && (
+            <SidebarTrigger className="-ml-1.5 md:hidden" />
+          )}
           {shown ? (
-            <Breadcrumb>
-              <BreadcrumbList className="text-base font-medium tracking-tight">
-                {shown.map((item, at, all) => (
-                  <React.Fragment key={at}>
-                    {/* On a phone a long trail would cut every crumb short, so it keeps only the nearest. */}
-                    <BreadcrumbItem
-                      className={cn(at < all.length - 1 && "max-sm:hidden")}
-                    >
-                      {item.href ? (
-                        <BreadcrumbLink asChild>
-                          <Link href={item.href}>{item.label}</Link>
-                        </BreadcrumbLink>
-                      ) : (
-                        <span className="truncate">{item.label}</span>
-                      )}
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator
-                      className={cn(at < all.length - 1 && "max-sm:hidden")}
-                    />
-                  </React.Fragment>
-                ))}
-                <BreadcrumbItem ref={setCrumb} />
-              </BreadcrumbList>
+            <Breadcrumb className="text-base tracking-tight">
+              {/* Aperia: on a phone, the way back (BreadcrumbTrail); the full trail from md up. */}
+              <BreadcrumbTrail crumbs={shown} link={Link}>
+                <BreadcrumbList className="text-base font-medium tracking-tight">
+                  {shown.map((item, at, all) => (
+                    <React.Fragment key={at}>
+                      {/* On a phone a long trail would cut every crumb short, so it keeps only the nearest. */}
+                      <BreadcrumbItem
+                        className={cn(at < all.length - 1 && "max-md:hidden")}
+                      >
+                        {item.href ? (
+                          <BreadcrumbLink asChild>
+                            <Link href={item.href}>{item.label}</Link>
+                          </BreadcrumbLink>
+                        ) : (
+                          <span className="truncate">{item.label}</span>
+                        )}
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator
+                        className={cn(at < all.length - 1 && "max-md:hidden")}
+                      />
+                    </React.Fragment>
+                  ))}
+                  <BreadcrumbItem ref={setCrumb} />
+                </BreadcrumbList>
+              </BreadcrumbTrail>
             </Breadcrumb>
           ) : (
             <span className="text-base font-medium tracking-tight">

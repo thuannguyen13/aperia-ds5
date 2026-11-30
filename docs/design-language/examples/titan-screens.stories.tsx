@@ -15,7 +15,8 @@ import {
   CommandInput,
   CommandList,
   PageHeader,
-  SidebarInset,
+  AppMain,
+  AppPane,
   SidebarProvider,
   Table,
   TableBody,
@@ -50,6 +51,7 @@ import {
 import { formatDate, initials, percent } from "@/lib/format"
 import { MoneyValue, StatTile, TitledCard } from "../recipes"
 import { SidebarAccount } from "../recipes/account-menu"
+import { PhoneBarContent } from "../recipes/phone-bar"
 
 // Titan's three screens rebuilt from aperia-ds5, each in the real app shell and the whole window, for the desktop and
 // phone frames on the Examples pages. Hidden from the sidebar. Every name and number is invented demo data.
@@ -108,7 +110,7 @@ function Shell({
         account={
           <SidebarAccount
             user={{ name: "Dana Ruiz" }}
-            detail={<Badge variant="secondary">Analyst</Badge>}
+            detail="Analyst"
             onSignOut={() => {}}
           />
         }
@@ -122,11 +124,22 @@ function Shell({
           </CommandList>
         </Command>
       </CommandDialog>
-      <SidebarInset className="min-h-0 overflow-hidden">
-        <AppHeader crumbs={crumbs} link={FrameLink}>
-          <AppContent>{children}</AppContent>
-        </AppHeader>
-      </SidebarInset>
+      <AppMain
+        phoneBar={
+          <PhoneBarContent
+            name="Foresight"
+            onSearch={() => setSearching(true)}
+            user={{ name: "Dana Ruiz" }}
+            detail="Analyst"
+          />
+        }
+      >
+        <AppPane>
+          <AppHeader crumbs={crumbs} link={FrameLink}>
+            <AppContent>{children}</AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
     </SidebarProvider>
   )
 }

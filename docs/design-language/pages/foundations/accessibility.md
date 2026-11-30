@@ -49,11 +49,11 @@ A field takes a label, and an icon-only button takes an `aria-label` and a toolt
 - **Do:** Put the label Phone above the box.
 - **Don't:** Rely on a placeholder or an icon alone to name a control.
 
-### Make every touch target at least 44
+### Make every touch target at least 40, with at least 4 between targets
 
-On a touch screen, every control users press is at least 44 wide and tall, so a finger presses it without touching its neighbor. The shell's buttons and entries already grow on a touch screen, and a mouse keeps them dense. Give a control the app adds to the shell the same size on a touch screen.
+On a touch screen, every control users press is at least 40 wide and tall, with at least 4 to the next one. A tap in the gap presses nothing, so a 40 target with a 4 gap is as safe as a 44 one. The shell's buttons and entries already grow on a touch screen, and a mouse keeps them dense. Give a control the app adds to the shell the same size on a touch screen.
 
-- **Do:** Make an icon button the app puts in the pane header 44 on a touch screen.
+- **Do:** Make an icon button the app puts in the pane header 40 on a touch screen, with 4 to the button beside it.
 - **Don't:** Leave a 32 icon button on a touch screen, where a finger covers it and the button beside it.
 
 ### Show on a tap what a hover shows

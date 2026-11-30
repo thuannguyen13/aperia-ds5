@@ -5,6 +5,11 @@ import { cn } from "@/lib/utils"
 import { useSearchShortcut } from "@/hooks/use-search-shortcut"
 import { Button } from "@/components/ui/button/button"
 import { Kbd } from "@/components/ui/kbd/kbd"
+import {
+  SidebarTrigger,
+  useOptionalSidebar,
+} from "@/components/ui/sidebar/sidebar"
+import { InAppMain } from "@/components/ui/app-shell/in-app-main"
 
 /**
  * The top bar: a bar across the top of the shell, in the shell color, above Main Content. It has three parts, laid out
@@ -31,16 +36,28 @@ function TopBar({
   /** What sits at the right end of the bar, as a `TopBarEnd`. */
   end?: React.ReactNode
 }) {
+  // Aperia: in the shell, below md the bar is the phone bar, with the sidebar's trigger at its start when the shell has
+  // a sidebar. From md up the trigger stays in the sidebar's header.
+  const inShell = React.use(InAppMain)
+  const sidebar = useOptionalSidebar()
+  const trigger = inShell && sidebar?.hasSidebar && (
+    <TopBarStart className="md:hidden">
+      <SidebarTrigger className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
+    </TopBarStart>
+  )
   return (
     <header
       data-slot="top-bar"
       className={cn(
-        // Aperia: 52 on a touch screen, 4 around a 44 row, the band of the sidebar's header and the pane header.
-        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:px-2 pointer-coarse:min-h-13",
+        // Aperia: 48 on a touch screen, 4 around a 40 row, the band of the sidebar's header and the pane header.
+        // Aperia: below md, 4 at its start and 8 at its end: the 40 trigger's 16 icon then starts 16 from the screen's
+        // edge, on the line of the back link and the page's content.
+        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:pr-2 max-md:pl-1 pointer-coarse:min-h-12",
         className
       )}
       {...props}
     >
+      {trigger}
       {end === undefined ? (
         children
       ) : (
@@ -109,8 +126,8 @@ function TopBarSearch({
       variant="outline"
       onClick={onOpen}
       className={cn(
-        // Aperia: a 44 touch target on a touch screen.
-        "w-full max-w-72 justify-start font-normal text-muted-foreground pointer-coarse:h-11",
+        // Aperia: a 40 touch target on a touch screen.
+        "w-full max-w-72 justify-start font-normal text-muted-foreground pointer-coarse:h-10",
         className
       )}
     >

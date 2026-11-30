@@ -26,3 +26,4 @@ export { AppSidebar, type AppPage, type AppPageGroup } from "./app-sidebar"
 // An icon-only button with its tooltip: private to the library (ListToolbar and SortControl use it), a recipe for apps.
 export { IconButton } from "@/components/ui/icon-button/icon-button"
 export { SidebarAccount, TopBarAccount, type AccountUser } from "./account-menu"
+export { PhoneBarContent } from "./phone-bar"

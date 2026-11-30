@@ -86,7 +86,7 @@ export const AppSidebarParts: Story = {
         account={
           <SidebarAccount
             user={{ name: "Dana Whitfield" }}
-            detail={<Badge variant="secondary">Manager</Badge>}
+            detail="Manager"
           />
         }
       />

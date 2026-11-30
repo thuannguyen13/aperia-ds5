@@ -7,7 +7,6 @@ import {
   SettingsIcon,
 } from "lucide-react"
 import {
-  Badge,
   AppContent,
   AppHeader,
   SidebarNotifications,
@@ -17,7 +16,8 @@ import {
   CommandEmpty,
   CommandInput,
   CommandList,
-  SidebarInset,
+  AppMain,
+  AppPane,
   SidebarProvider,
   type AppCrumbs,
 } from "aperia-ds5"
@@ -27,6 +27,7 @@ import { RecordPageContent } from "./record-page.example"
 import { DashboardPage } from "./dashboard.example"
 import { SettingsPageContent } from "./settings-page.example"
 import { SidebarAccount } from "../recipes/account-menu"
+import { PhoneBarContent } from "../recipes/phone-bar"
 
 // The four standard screens in the real app shell, each the whole window, for the desktop and phone frames on their
 // Examples pages (`Devices` in before-after.tsx). Hidden from the sidebar.
@@ -83,7 +84,7 @@ function Shell({
         account={
           <SidebarAccount
             user={{ name: "Dana Whitfield" }}
-            detail={<Badge variant="secondary">Sales Manager</Badge>}
+            detail="Sales Manager"
             onSignOut={() => {}}
           />
         }
@@ -97,11 +98,22 @@ function Shell({
           </CommandList>
         </Command>
       </CommandDialog>
-      <SidebarInset className="min-h-0 overflow-hidden">
-        <AppHeader crumbs={crumbs} link={FrameLink}>
-          <AppContent>{children}</AppContent>
-        </AppHeader>
-      </SidebarInset>
+      <AppMain
+        phoneBar={
+          <PhoneBarContent
+            name="Aperia Sales Portal"
+            onSearch={() => setSearching(true)}
+            user={{ name: "Dana Whitfield" }}
+            detail="Sales Manager"
+          />
+        }
+      >
+        <AppPane>
+          <AppHeader crumbs={crumbs} link={FrameLink}>
+            <AppContent>{children}</AppContent>
+          </AppHeader>
+        </AppPane>
+      </AppMain>
     </SidebarProvider>
   )
 }

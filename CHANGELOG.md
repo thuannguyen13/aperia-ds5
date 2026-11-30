@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.4.1
 
 ### Added: stacked sheets
 
@@ -15,7 +15,8 @@
 ### Removed
 
 - **`AppAccount` (and `AppAccountProps`, `AppUser`):** build the account row from Sidebar parts; the Sidebar page shows
-  the recipe. In `SidebarFooter` it is a `SidebarMenuButton size="lg"` with an `Avatar`, the name over a detail and a
+  the recipe. Its line under the name is one line of text (the email or the role), with no role `Badge`, so the row is
+  always 52. In `SidebarFooter` it is a `SidebarMenuButton size="lg"` with an `Avatar`, the name over a detail and a
   `ChevronsUpDown`, as the trigger of a `DropdownMenu` that opens to the right; in `TopBarEnd`, the `Avatar` alone as
   the trigger, its menu below. The app lint config (`aperia-ds5/eslint`) flags the import with this message.
 
@@ -24,15 +25,50 @@
 - **`SidebarMenuButton size="lg"` hugs its content:** `h-auto min-h-12` in place of `h-12`, so a picture with two lines
   (the account row with a text detail) is 52 and needs no height class. A row that fits in 48 stays 48.
 - **An entry's count and action sit centered on the entry** at every height (`SidebarMenuBadge`, `SidebarMenuAction`),
-  in place of a fixed top for each size, so they stay centered on a 44 touch entry.
+  in place of a fixed top for each size, so they stay centered on a 40 touch entry.
+
+### Added: the phone bar
+
+- **Below md, `AppMain` shows a phone bar above the pane:** a `TopBar` in the shell's navy, 48 on a touch screen (40
+  with a pointer), with no border. Its start holds `SidebarTrigger` when the shell has a sidebar; `Sidebar` now tells
+  `SidebarProvider` it is mounted (`hasSidebar`), so a top-bar-only shell needs no prop. The new `AppMain` prop
+  `phoneBar` fills the rest with `TopBar` parts: `TopBarContent` at the left, right after the trigger, and `TopBarEnd`
+  at the right. Without it, the phone bar is the app's `topBar` (the trigger added at its start) or the trigger alone,
+  so a sidebar-only app gets a working bar with no change.
+- **On a phone, the page runs edge to edge under the bar, with rounded top corners:** `AppMain` has no padding below
+  md, and `AppPane` is `max-md:rounded-t-xl`, with `md:rounded-xl md:shadow-sm` from md up as before. Only the pane
+  scrolls. Inside it, `AppContent` pads the page 16 below md (`max-md:p-4`, was 20) and `AppHeader` takes
+  `max-md:px-4`, so the back link and the page start 16 from the screen's edge.
+- **`AppHeader` no longer holds the sidebar trigger** inside `AppMain`; the phone bar does. Below md, a page with
+  `crumbs` shows the breadcrumb's way back (`BreadcrumbTrail`, below), such as "‹ Prospects", and the crumbs collapse
+  below md (was sm). `AppHeader`'s `sidebar` prop is deprecated; it only still hides the trigger a shell without
+  `AppMain` (0.3.0's `SidebarInset`) shows in its pane header.
+- `TopBar` has 4 at its start and 8 at its end below md (was 8 and 8), so the 40 trigger's icon starts 16 from the
+  screen's edge, on the line of the back link and the page.
+
+### Added: the breadcrumb's way back on a phone
+
+- **`BreadcrumbBack`:** a link to the page above, a chevron before its name, one line ending in "…". It is 40 tall on
+  a touch screen (32 with a pointer), with no fill (the label dims on hover and on press) and the focus ring, and takes
+  `asChild` around the app's router link.
+- **`BreadcrumbTrail`:** goes in `Breadcrumb` around the `BreadcrumbList`, with `crumbs` (the levels above the page)
+  and `link`. From md up it shows the list; below md it shows `BreadcrumbBack` to the nearest crumb with a page and,
+  when levels sit above that one, a 40 "More pages" ellipsis button first whose menu lists them, top first. With no
+  crumb that has a page, it shows the list. `AppHeader` uses it, in place of its own back link.
+
+### Fixed
+
+- **The phone sidebar is 288 wide**, as `SIDEBAR_WIDTH_MOBILE` sets. The sheet's own `data-[side=left]:w-3/4` outranked
+  the sidebar's width, so the panel took 3/4 of the screen (292.5 at 390).
 
 ### Added: touch targets in the shell
 
-- **On a touch screen (`pointer: coarse`), the shell's controls are 44.** The sidebar's header, the pane header
-  (`AppHeader`) and `TopBar` are 52 tall, 4 around a 44 row, up from 40. `SidebarTrigger`, in the sidebar's header and
-  in the pane header, is 44 wide and tall, a `SidebarMenuButton` of the default size is 44 tall (Search and
-  Notifications too), and `TopBarSearch` is 44 tall. Icons stay 16. A mouse or a trackpad keeps 32 and 40, so a
-  laptop stays dense. The collapsed rail, a sub-entry, the `lg` size and the account row keep their sizes.
+- **On a touch screen (`pointer: coarse`), the shell's controls are 40, with 4 between entries.** The sidebar's header,
+  the pane header (`AppHeader`) and `TopBar` are 48 tall, 4 around a 40 row, up from 40. `SidebarTrigger`, in the
+  sidebar's header and in the pane header, is 40 wide and tall, a `SidebarMenuButton` of the default size is 40 tall
+  (Search and Notifications too), with 4 between entries (`SidebarMenu` takes `pointer-coarse:gap-1`; with a mouse the
+  entries still touch), and `TopBarSearch` is 40 tall. Icons stay 16. A mouse or a trackpad keeps 32 and 40, so a laptop
+  stays dense. The collapsed rail, a sub-entry, the `lg` size and the account row keep their sizes.
 - **The shell's tooltips stay hidden on a touch screen**, on `SidebarTrigger` and on a rail entry's name, where each
   button keeps its `aria-label`. Other tooltips are unchanged.
 - `AppHeader`'s bar carries `data-slot="app-header"`.

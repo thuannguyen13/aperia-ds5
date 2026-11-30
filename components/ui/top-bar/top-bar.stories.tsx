@@ -12,7 +12,6 @@ import {
   DropdownMenuTrigger,
 } from "../dropdown-menu/dropdown-menu"
 import { initials } from "@/lib/format"
-import { Badge } from "../badge/badge"
 
 import { SidebarProvider } from "../sidebar/sidebar"
 import {
@@ -31,20 +30,23 @@ function AccountMenu({
   side,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
   side: "right" | "bottom"
 }) {
   return (
-    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+    <DropdownMenuContent
+      side={side}
+      align="end"
+      sideOffset={8}
+      className="w-56"
+    >
       <DropdownMenuLabel className="flex flex-col items-start">
         <span>{name}</span>
-        {typeof detail === "string" ? (
+        {detail && (
           <span className="text-xs font-normal text-muted-foreground">
             {detail}
           </span>
-        ) : (
-          detail
         )}
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
@@ -69,7 +71,7 @@ function TopBarAccount({
   items,
 }: {
   name: string
-  detail?: React.ReactNode
+  detail?: string
   items?: React.ReactNode
 }) {
   return (
@@ -124,10 +126,7 @@ export const Default: Story = {
         <TopBarSearch onOpen={() => {}} />
       </TopBarContent>
       <TopBarEnd>
-        <TopBarAccount
-          name="Dana Whitfield"
-          detail={<Badge variant="secondary">Sales Manager</Badge>}
-        />
+        <TopBarAccount name="Dana Whitfield" detail="Sales Manager" />
       </TopBarEnd>
     </TopBar>
   ),
