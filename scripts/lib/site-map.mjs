@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { NO_GUIDANCE, SOON_LINE, SOON_NOTE, isPublished, reviewOf } from "./review.mjs"
+import { NO_GUIDANCE, NO_GUIDANCE_LINE, isPublished, previewNote, reviewOf } from "./review.mjs"
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 /** The design pages: every page of the site map, at the same path as on the docs site under /llms/. */
@@ -90,13 +90,15 @@ export const patternComponentPages = Object.entries(patternComponents).map(
 )
 
 // Each page's review state, from the review list (docs/design-language/review.json): `published` when the deployed
-// site shows it in full, `soon` when it is a component file with no guidance yet.
+// site shows it with no Preview label, `soon` when it is a component file with no guidance yet, `note` what its entry
+// in llms.txt ends with.
 for (const page of [
   ...sections.flatMap((s) => [...s.pages, ...s.groups.flatMap((g) => g.pages)]),
   ...patternComponentPages,
 ]) {
   page.published = isPublished(page.file)
   page.soon = reviewOf(page.file).state === NO_GUIDANCE
+  page.note = previewNote(page.file)
 }
 
-export { SOON_LINE, SOON_NOTE }
+export { NO_GUIDANCE_LINE }

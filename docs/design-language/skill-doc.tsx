@@ -5,24 +5,18 @@ import { TokenPill } from "./token-pill"
 import { cn } from "aperia-ds5/utils"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  Badge,
   Tabs,
   TabsList,
   TabsTrigger,
   TooltipProvider,
 } from "aperia-ds5"
-import { formatDate } from "aperia-ds5/format"
-import { EyeOffIcon, InfoIcon, PencilIcon } from "lucide-react"
 import { DoDont, LiveOptions } from "./blocks"
 import { Anatomy } from "./anatomy"
 import { COMPONENTS, componentTitle, skillTitle, storyId } from "./site"
 import { LiveColor } from "./live-color"
 import CONVERTED from "./converted-pages.json"
 import PATTERN_COMPONENTS from "./pattern-components.json"
-import { STATES, isPublished, reviewOf } from "./review"
+import { NO_GUIDANCE_LINE, PreviewBadge, PreviewLine, isPreview } from "./preview"
 
 // The skill's markdown is the source: these pages render it as it is and never copy its text.
 // Its links point at sibling files; here they open the matching page, or the file on GitHub.
@@ -33,7 +27,9 @@ const REPO =
 // Every skill page, so a link can open its Storybook page without a hand-kept list. A page's Storybook title comes from
 // the site map (site.ts) and its "# Title".
 const ROOT = "./pages/"
-export const FILES = import.meta.glob("./pages/**/*.md", {
+// The Status page (dev only, DEV_ONLY_PAGES in scripts/lib/review.mjs) is left out, so a production build holds none
+// of its text; its .mdx imports its file itself.
+export const FILES = import.meta.glob(["./pages/**/*.md", "!./pages/get-started/status.md"], {
   query: "?raw",
   import: "default",
   eager: true,
@@ -139,15 +135,24 @@ const cx = cn
 
 type El<T extends keyof React.JSX.IntrinsicElements> = React.ComponentProps<T>
 
-const H1 = ({ className, ...props }: El<"h1">) => (
-  <h1
-    className={cx(
-      "mt-2 mb-3 text-4xl leading-[1.15] font-semibold tracking-tight text-foreground",
-      className
-    )}
-    {...props}
-  />
-)
+/** What sits beside a page's title: the Preview badge on a page the review list does not publish. */
+const TitleBadge = React.createContext<ReactNode>(null)
+const H1 = ({ className, children, ...props }: El<"h1">) => {
+  const badge = React.useContext(TitleBadge)
+  return (
+    <h1
+      className={cx(
+        "mt-2 mb-3 text-4xl leading-[1.15] font-semibold tracking-tight text-foreground",
+        badge && "flex flex-wrap items-center gap-x-3 gap-y-1",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      {badge}
+    </h1>
+  )
+}
 const H2 = ({ className, ...props }: El<"h2">) => (
   <h2
     className={cx(
@@ -1058,68 +1063,23 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
   )
 }
 
+// The review banner (state and note) is for the dev server only: on a production build the condition is false, so
+// the bundler drops the module and the review list with it.
+const DevReviewBanner = import.meta.env.DEV
+  ? React.lazy(() => import("./review-banner"))
+  : null
+
 /**
- * On the dev server only: a banner at the top of a page the deployed site does not show in full, with its state and its
- * note from the review list (review.json), and on a page that changed since its review. A production build shows the
- * page's "Docs coming soon" notice instead, and no banner.
+ * On the dev server only: a banner at the top of a page the review list does not publish, or that changed since its
+ * review, with its state and note (review-banner.tsx). A production build shows none.
  */
 export function ReviewBanner({ page }: { page: string }) {
-  if (!import.meta.env.DEV) return null
-  const review = reviewOf(page)
-  const state = STATES[review.state]
-  if (!state || review.state === "no-guidance") return null
-  if (state.published && review.state !== "changed") return null
+  if (!DevReviewBanner) return null
   return (
-    <Alert className="skip-toc mb-8">
-      {state.published ? <PencilIcon /> : <EyeOffIcon />}
-      <AlertTitle className="flex flex-wrap items-center gap-2">
-        {state.published ? "Changed since review" : "Not published yet"}
-        <Badge variant="outline">{state.label}</Badge>
-        {review.date && (
-          <span className="text-sm font-normal text-muted-foreground">
-            {formatDate(review.date)}
-          </span>
-        )}
-      </AlertTitle>
-      <AlertDescription>
-        <p>
-          {state.means}
-          {review.note && ` ${review.note}`}
-        </p>
-        <p>
-          Only the local Storybook shows this banner and the full text. The
-          state is set in docs/design-language/review.json.
-        </p>
-      </AlertDescription>
-    </Alert>
+    <React.Suspense fallback={null}>
+      <DevReviewBanner page={page} />
+    </React.Suspense>
   )
-}
-
-/** The "Docs coming soon" notice of a page the deployed site does not show in full, with the page's own line. */
-function ComingSoonNotice({ line }: { line?: string }) {
-  return (
-    <Alert>
-      <InfoIcon />
-      <AlertTitle>Docs coming soon</AlertTitle>
-      {line && <AlertDescription>{line}</AlertDescription>}
-    </Alert>
-  )
-}
-
-/**
- * A Storybook page with no page file (such as a guide written in its .mdx) as a production build serves it while the
- * review list does not publish it: its title and the coming-soon line (scripts/lib/docs-gate.mjs).
- */
-export function ComingSoonPage({
-  page,
-  title,
-  line,
-}: {
-  page: string
-  title: string
-  line?: string
-}) {
-  return <SkillDoc source={`# ${title}\n\n${line ?? ""}\n`} page={page} />
 }
 
 /**
@@ -1135,7 +1095,7 @@ export function SkillDoc({
   after: given = {},
   code,
   guidance,
-  notice: givenNotice,
+  notice,
   page,
 }: {
   source: string
@@ -1150,7 +1110,7 @@ export function SkillDoc({
   code?: ReactNode
   /** The page that holds this file's guidance, shown as a labeled link beside the lead, not as part of it. */
   guidance?: { title: string; href: string }
-  /** A notice under the lead, such as "Docs coming soon" on a component with no guidance yet. */
+  /** A notice under the lead. */
   notice?: ReactNode
 }) {
   const here =
@@ -1163,21 +1123,13 @@ export function SkillDoc({
   let body = source
     .replace(/^---\n[\s\S]*?\n---\n/, "")
     .replace(GENERATED, "\n")
-  // The review list's gate (review.json). A page the deployed site does not show in full reaches a production build
-  // trimmed (scripts/lib/docs-gate.mjs): its title, its lead and its coming-soon line, with no section. It shows them,
-  // the "Docs coming soon" notice and a component's code, and none of the page's live examples. The dev server gets the
-  // full text, so the page shows in full under a banner (ReviewBanner).
+  // The review list (review.json). A page it does not publish shows in full, marked Preview: a badge by its title and
+  // a line under its lead (preview.tsx). A no-guidance component file holds its own line, which shows in that place.
   const key = page ?? (fileText(here) !== undefined ? here : undefined)
-  const gated = key !== undefined && !isPublished(key) && !/^## /m.test(body)
-  let after = given
-  let notice = givenNotice
-  if (gated) {
-    const blocks = body.trim().split(/\n\s*\n/)
-    const line = blocks.length > 1 ? blocks.pop() : undefined
-    body = `${blocks.join("\n\n")}\n`
-    notice = <ComingSoonNotice line={line} />
-    after = {}
-  }
+  const preview = key !== undefined && isPreview(key)
+  const ownLine = body.includes(`\n${NO_GUIDANCE_LINE}\n`)
+  if (ownLine) body = body.replace(`\n${NO_GUIDANCE_LINE}\n`, "\n")
+  const after = given
   const [intro, ...parts] = body.split(/\n(?=## )/)
   // A page of Foundations, Components, Patterns or Examples shows in tabs. Each section is optional, so the
   // page's folder decides, not a heading: a page with no Overview section (rules only) still gets Guidelines and Code.
@@ -1222,7 +1174,12 @@ export function SkillDoc({
         <article className="min-w-0">
           {key !== undefined && <ReviewBanner page={key} />}
           {/* The page's example opens its Overview tab, not the space above the tabs, so the lead and tabs sit together. */}
-          <Sections text={intro} after={withoutIntro} intro />
+          <TitleBadge.Provider value={preview ? <PreviewBadge /> : null}>
+            <Sections text={intro} after={withoutIntro} intro />
+          </TitleBadge.Provider>
+          {(preview || ownLine) && (
+            <PreviewLine line={ownLine ? NO_GUIDANCE_LINE : undefined} />
+          )}
           {guidance && (
             <p className="skip-toc mt-3 mb-0 text-sm text-muted-foreground">
               <span className="mr-1.5">Guidance</span>

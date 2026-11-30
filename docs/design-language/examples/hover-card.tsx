@@ -47,7 +47,7 @@ function Facts() {
 
 const PARTS = [
   <AnatomyPart name="Trigger">
-    The link or value that people point at or focus.
+    The link or value that users point at or focus.
   </AnatomyPart>,
   <AnatomyPart name="Card">
     The panel that opens beside the trigger, with its summary.

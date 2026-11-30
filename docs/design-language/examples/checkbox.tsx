@@ -4,7 +4,7 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 import { StateTable } from "../states"
 
 const PARTS = [
-  <AnatomyPart name="Box">The square that people check.</AnatomyPart>,
+  <AnatomyPart name="Box">The square that users check.</AnatomyPart>,
   <AnatomyPart name="Check mark" optional>
     The mark in a box that is on.
   </AnatomyPart>,

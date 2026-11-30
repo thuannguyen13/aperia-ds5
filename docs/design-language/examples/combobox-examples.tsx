@@ -35,7 +35,7 @@ const PEOPLE = OWNERS.slice(1)
 
 const PARTS = [
   <AnatomyPart name="Field">
-    The box people type in. It shows the picked record's name, or the prompt
+    The box users type in. It shows the picked record's name, or the prompt
     while nothing is picked.
   </AnatomyPart>,
   <AnatomyPart name="Picture" optional>
@@ -46,7 +46,7 @@ const PARTS = [
     something is picked.
   </AnatomyPart>,
   <AnatomyPart name="List">
-    The panel under the field that narrows as people type.
+    The panel under the field that narrows as users type.
   </AnatomyPart>,
   <AnatomyPart name="Option">
     One choice: the record's picture, its name, a line of detail, and a badge
@@ -310,7 +310,7 @@ export const comboboxExamples = {
           </ComboboxContent>
         </Combobox>
       }
-      goodNote="all owners is a choice people see"
+      goodNote="all owners is a choice users see"
       bad={<Picker items={PEOPLE} placeholder="Owner" aria-label="Owner" />}
       badNote="an empty field means every owner"
     />

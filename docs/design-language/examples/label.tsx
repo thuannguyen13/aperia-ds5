@@ -5,7 +5,7 @@ import { StateTable, forceState, useForcedStates } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Text">
-    The name of the control that people read.
+    The name of the control that users read.
   </AnatomyPart>,
 ]
 

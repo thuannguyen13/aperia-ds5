@@ -18,14 +18,19 @@ import {
   PAGES,
   SITE_URL,
   SKILL_MD,
-  SOON_LINE,
+  NO_GUIDANCE_LINE,
   patternComponentPages,
   sections,
 } from "./lib/site-map.mjs"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 /** A page's file on disk. "SKILL.md" stands for the skill's one file, which sits in the plugin, apart from the pages. */
-const pathOf = (file) => (file === "SKILL.md" ? SKILL_MD : join(PAGES, file))
+const pathOf = (file) =>
+  file === "SKILL.md"
+    ? SKILL_MD
+    : file.startsWith("docs/")
+      ? join(ROOT, file)
+      : join(PAGES, file)
 const DOCS = join(ROOT, "docs/design-language")
 
 const walk = (dir) =>
@@ -1101,6 +1106,41 @@ function checkPeopleWord(lines, add) {
   }
 }
 
+// ── "Users", not "people", in the live examples (2026-11-30) ───────────────────────────────────────────────────────────
+// The same word rule as above, for the text a reader sees in an example: an anatomy legend (the text of an
+// `AnatomyPart`), a `caption`, and a `goodNote` or `badNote`. Names, props and sample data are not scanned.
+const maskQuoted = (text) => text.replace(/"[^"]*"/g, (q) => " ".repeat(q.length))
+const EXAMPLE_TEXT = [
+  // An anatomy legend: the element's text. A `{identifier}` is code, and quoted app text is left alone.
+  {
+    re: /<AnatomyPart\b[^>]*>([\s\S]*?)<\/AnatomyPart>/gd,
+    pick: (m) => [1, maskQuoted(m[1].replace(/\{[\w.]+\}/g, (x) => " ".repeat(x.length)))],
+  },
+  // A string attribute: caption="…", caption={"…"}, and the notes of a Do/Don't pair.
+  ...["caption", "goodNote", "badNote"].map((name) => ({
+    re: new RegExp(`\\b${name}=(?:"([^"]*)"|\\{\\s*(["'\`])([\\s\\S]*?)\\2\\s*\\})`, "gd"),
+    pick: (m) => (m[1] !== undefined ? [1, m[1]] : [3, m[3]]),
+  })),
+]
+/** The findings of one example file (a path from the repo root): "people" in its legends, captions and notes. */
+function checkExampleText(file, text) {
+  const findings = []
+  for (const { re, pick } of EXAMPLE_TEXT)
+    for (const m of text.matchAll(re)) {
+      const [group, shown] = pick(m)
+      const start = m.indices[group][0]
+      for (const w of shown.matchAll(/\bpeople(?:'s)?\b/gi))
+        findings.push({
+          file,
+          n: text.slice(0, start + w.index).split("\n").length,
+          level: CORRECTION_LEVEL["people-user"],
+          check: "people-user",
+          message: `"${w[0]}": ${PEOPLE_SAY}`,
+        })
+    }
+  return findings
+}
+
 // ── A token with no name beside it (2026-11-29) ──────────────────────────────────────────────────────────────────────
 // The owner, on Typography's and Spacing's tables: "remove the label and keep the token, there is no point to double
 // display", and a label such as "Page column" beside `p-5` "made user think those only apply for certain place". A table
@@ -1128,19 +1168,19 @@ function checkPage(file, text, ctx) {
     .map((l) => ({ n: l.n, title: l.text.slice(3).trim() }))
 
   // A component whose state is no-guidance in the review list (docs/design-language/review.json) has no guidance: its
-  // file holds its title, its lead and the one coming-soon line, and a file with that line has that state. Both are
+  // file holds its title, its lead and the one no-guidance line, and a file with that line has that state. Both are
   // errors, so the list and the file cannot drift apart.
   const soon = ctx.soon?.has(file) ?? false
-  const hasSoonLine = lines.some((l) => l.text === SOON_LINE)
+  const hasSoonLine = lines.some((l) => l.text === NO_GUIDANCE_LINE)
   if (soon) {
     if (!hasSoonLine)
-      add(1, "error", "soon", `a no-guidance component's file holds the line "${SOON_LINE}"`)
+      add(1, "error", "soon", `a no-guidance component's file holds the line "${NO_GUIDANCE_LINE}"`)
     for (const h of lines.filter((l) => /^#{2,} /.test(l.text)))
       add(h.n, "error", "soon", `a no-guidance component's file has no guidance section: remove "${h.text}", or give the page a state other than no-guidance in review.json`)
     if (CONVERTED.has(file))
       add(1, "error", "soon", "a no-guidance component is not in converted-pages.json")
   } else if (hasSoonLine)
-    add(1, "error", "soon", 'the file holds the coming-soon line, so its entry in review.json needs the state "no-guidance"')
+    add(1, "error", "soon", 'the file holds the no-guidance line, so its entry in review.json needs the state "no-guidance"')
 
   checkOptionsTables(lines, add)
   checkSizeScreens(lines, blocks, add)
@@ -1256,7 +1296,7 @@ function checkPage(file, text, ctx) {
           l.n > title.n &&
           (!firstH2 || l.n < firstH2.n) &&
           l.kind === "prose" &&
-          l.text !== SOON_LINE
+          l.text !== NO_GUIDANCE_LINE
       )
       const sentences = sentencesOf(lead.map((l) => l.text).join(" "))
       const at = lead[0]?.n ?? title.n
@@ -1396,8 +1436,9 @@ function checkPage(file, text, ctx) {
     }
 
     // A colon may only end the block, to introduce the list or table under it. The verdict and Before / After labels
-    // are structure; any other bold label is a warning.
+    // are structure; any other bold label is a warning. The no-guidance line's "Preview:" is the label's fixed wording.
     const colons = masked
+      .replace(NO_GUIDANCE_LINE, (m) => " ".repeat(m.length))
       .replace(/\*\*(Do|Don['’]t|Before|After):\*\*/g, (m) =>
         " ".repeat(m.length)
       )
@@ -1460,10 +1501,10 @@ function checkPage(file, text, ctx) {
       previous = sentence
       const key = normalized(original)
       // A sentence that introduces a list ("Read the pages in this order:") or points at a page is meant to repeat, as
-      // the coming-soon line of every no-guidance component's file does.
+      // the no-guidance line of every no-guidance component's file does.
       if (
         key.split(" ").length >= 6 &&
-        !SOON_LINE.includes(original.trim()) &&
+        !NO_GUIDANCE_LINE.includes(original.trim()) &&
         !/^see /.test(key) &&
         !/:\s*$/.test(original) &&
         !ALTERNATIVES.includes(block.lines[0].section)
@@ -1804,6 +1845,13 @@ function main() {
   const findings = all
     .flatMap((file) => checkPage(file, texts.get(file), ctx))
     .filter((f) => pages.includes(f.file))
+  // The live examples (and the MDX that places them) are not pages, so they are read here, for a run over every page.
+  if (!only.length)
+    for (const p of walk(DOCS)) {
+      const file = relative(ROOT, p)
+      if (/^docs\/design-language\/pages\//.test(file)) continue
+      if (/\.(tsx|mdx)$/.test(p)) findings.push(...checkExampleText(file, read(p)))
+    }
 
   // A rule stated on more than one page: the same rule heading, or sentences that share most of their words (a rule
   // copied and lightly reworded, such as "Each part of a card owns its space" and "Each part of a card brings its own
@@ -1891,4 +1939,4 @@ if (
 )
   main()
 
-export { checkPage, CONVERTED }
+export { checkPage, checkExampleText, CONVERTED }

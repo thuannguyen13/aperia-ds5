@@ -18,7 +18,7 @@ const PARTS = [
   <AnatomyPart name="Addon" optional>
     An icon, text, or a button inside the edge, at the start or the end.
   </AnatomyPart>,
-  <AnatomyPart name="Input">The text people type.</AnatomyPart>,
+  <AnatomyPart name="Input">The text users type.</AnatomyPart>,
 ]
 
 const w = "w-52"

@@ -15,7 +15,7 @@ const PARTS = [
     sits on the page or in a panel.
   </AnatomyPart>,
   <AnatomyPart name="Control">
-    A part that people operate, such as a field. It sits on the page, in a card,
+    A part that users operate, such as a field. It sits on the page, in a card,
     or in a panel.
   </AnatomyPart>,
   <AnatomyPart name="Panel" optional>

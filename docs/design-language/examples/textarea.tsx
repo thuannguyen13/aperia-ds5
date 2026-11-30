@@ -4,10 +4,10 @@ import { StateTable, forceState } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Container">
-    The box with its edge and fill that people type in.
+    The box with its edge and fill that users type in.
   </AnatomyPart>,
   <AnatomyPart name="Text">
-    What people typed, or the placeholder while the box is empty.
+    What users typed, or the placeholder while the box is empty.
   </AnatomyPart>,
 ]
 

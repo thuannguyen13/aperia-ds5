@@ -337,9 +337,9 @@ export function AtAGlance() {
           }
         />
         <StatTile
-          label="Not published yet"
+          label="In Preview"
           value={ENTRIES.length - published.length}
-          hint="Docs coming soon on the deployed site"
+          hint="Marked Preview on the deployed site"
         />
         <StatTile
           label="Components in the library"

@@ -74,7 +74,7 @@ export const reorderingAnatomy = (
         its grip.
       </AnatomyPart>,
       <AnatomyPart name="Grip">
-        An icon button at the start of a row. People drag it with a pointer or
+        An icon button at the start of a row. Users drag it with a pointer or
         pick it up with the keyboard.
       </AnatomyPart>,
     ]}

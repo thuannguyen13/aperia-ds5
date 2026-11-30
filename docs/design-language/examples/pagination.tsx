@@ -119,7 +119,7 @@ export const paginationExamples = {
   "Mark the current page's link": (
     <DoDont
       good={<Row />}
-      goodNote="page 2 is marked, so people see where they are"
+      goodNote="page 2 is marked, so users see where they are"
       bad={<Row marked={false} />}
       badNote="every page number looks the same"
     />

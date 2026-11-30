@@ -1,7 +1,7 @@
 {
   "about": [
     "The review state of every docs page. docs/design-language/CLAUDE.md (The review list) says how to change an entry.",
-    "A page is published in full only when its state is reviewed or changed. Every other state shows its title, its lead, and Docs coming soon, with a component's usage, examples, and props.",
+    "A page is published with no label only when its state is reviewed or changed. Every other state shows the page in full on the deployed site, marked Preview. The states and notes show on the local Storybook only.",
     "A key is a page's file under docs/design-language/pages, or a Storybook page with no file, by its sidebar path.",
     "Each entry has its state, the day the entry last changed, and a short note."
   ],
@@ -9,34 +9,34 @@
     "reviewed": {
       "label": "Reviewed",
       "published": true,
-      "means": "The owner approved the page. The deployed site shows it in full."
+      "means": "The owner approved the page. The deployed site shows it with no label."
     },
     "changed": {
       "label": "Changed since review",
       "published": true,
-      "means": "The owner approved the page, and it changed afterwards. The deployed site shows it in full, and it waits for another look."
+      "means": "The owner approved the page, and it changed afterwards. The deployed site shows it with no label, and it waits for another look."
     },
     "look-again": {
       "label": "Look again",
       "published": false,
-      "means": "The owner's feedback is applied, and the page waits for approval. The deployed site shows Docs coming soon."
+      "means": "The owner's feedback is applied, and the page waits for approval. The deployed site shows it in full, marked Preview."
     },
     "unreviewed": {
       "label": "Not reviewed",
       "published": false,
-      "means": "The owner has not reviewed the page yet. The deployed site shows Docs coming soon."
+      "means": "The owner has not reviewed the page yet. The deployed site shows it in full, marked Preview."
     },
     "no-guidance": {
       "label": "No guidance yet",
       "published": false,
-      "means": "The page has no written guidance yet, only what comes from the code. The deployed site shows Docs coming soon."
+      "means": "The page has no written guidance yet, only what comes from the code. The deployed site shows it marked Preview."
     }
   },
   "pages": {
     "overview.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "Adds one sentence on what a page marked Preview means."
     },
     "get-started/for-designers.md": {
       "state": "reviewed",
@@ -49,9 +49,9 @@
       "note": "The app's status and chart colors go in the app's own CSS after base.css; the brand file is gone."
     },
     "get-started/status.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": "Was Code Connect Status. Now also shows the review state of every page."
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "Documentation and the glossary describe Preview in place of Docs coming soon. The page now shows on the local Storybook only."
     },
     "Get Started/What's New": {
       "state": "reviewed",

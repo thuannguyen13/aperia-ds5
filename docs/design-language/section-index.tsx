@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { cn } from "aperia-ds5/utils"
-import { Badge } from "aperia-ds5"
 import {
   COMPONENTS,
   skillTitle,
@@ -11,7 +10,7 @@ import {
 } from "./site"
 import { ReviewBanner, leadOf, titleOf } from "./skill-doc"
 import { THUMBS } from "./component-thumbs"
-import { isPublished } from "./review"
+import { PreviewBadge, PreviewLine, isPreview } from "./preview"
 
 // A section's index: its one-sentence lead, then a card for every page under the
 // group it sits in, each with the page's name and the first sentence of its lead. The cards come from the site map
@@ -22,8 +21,8 @@ type Card = {
   lead?: string
   id: string
   thumb?: ReactNode
-  /** A page the review list (review.json) does not publish: its card carries a "Docs coming soon" tag. */
-  soon?: boolean
+  /** A page the review list (review.json) does not publish: its card carries the Preview badge. */
+  preview?: boolean
 }
 
 /** The first sentence of a lead, so a card reads in one glance. */
@@ -38,7 +37,7 @@ function skillCard(file: string): Card | undefined {
     title,
     lead: firstSentence(leadOf(file)),
     id: storyId(full),
-    soon: !isPublished(file),
+    preview: isPreview(file),
   }
 }
 
@@ -66,7 +65,7 @@ function CardGrid({ cards }: { cards: Card[] }) {
           <span className="flex flex-col gap-1.5 p-4">
             <span className="flex items-center gap-2 text-base font-semibold tracking-[-0.011em] text-foreground">
               {card.title}
-              {card.soon && <Badge variant="outline">Docs coming soon</Badge>}
+              {card.preview && <PreviewBadge />}
             </span>
             <span className="text-sm leading-6 tracking-[-0.006em] text-muted-foreground">
               {card.lead}
@@ -87,12 +86,15 @@ function IndexPage({
   lead: string
   children: ReactNode
 }) {
+  const preview = isPreview(`${title}/Overview`)
   return (
     <div className="dl-page sb-unstyled mx-auto max-w-[66rem] pb-24 font-sans text-foreground antialiased">
       <ReviewBanner page={`${title}/Overview`} />
-      <h1 className="mt-2 mb-3 text-4xl leading-[1.15] font-semibold tracking-tight">
+      <h1 className="mt-2 mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-4xl leading-[1.15] font-semibold tracking-tight">
         {title}
+        {preview && <PreviewBadge />}
       </h1>
+      {preview && <PreviewLine />}
       <p className="mb-10 max-w-[50rem] text-lg leading-7 tracking-[-0.014em] text-muted-foreground">
         {lead}
       </p>
@@ -147,7 +149,7 @@ export function ComponentIndex() {
             lead: page.lead,
             id: storyId(componentTitle(group.title, page.name)),
             thumb: THUMBS[page.dir],
-            soon: !isPublished(`components/${page.dir}.md`),
+            preview: isPreview(`components/${page.dir}.md`),
           }))}
         />
       ))}

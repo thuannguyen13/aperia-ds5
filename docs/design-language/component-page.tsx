@@ -296,7 +296,7 @@ const ENTRIES =
 /**
  * A component's page source: its file, or its name and lead while it has none, and the link to the page that holds its
  * guidance (`pattern` in site.ts), which `SkillDoc` shows as a labeled link apart from the lead. A component the review
- * list does not publish reaches a production build trimmed, and `SkillDoc` shows its "Docs coming soon" notice.
+ * list does not publish shows in full, and `SkillDoc` marks it Preview.
  */
 function pageSource(dir: string, name: string) {
   const entry = ENTRIES.find((page) => page.dir === dir)

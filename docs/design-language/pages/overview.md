@@ -12,6 +12,9 @@ component library these pages describe.
 
 Read Foundations first, then Components, then Patterns, because each section builds on the one before it.
 
+A page marked Preview has guidance that may still change. It leaves Preview when the design system's owner has reviewed
+it.
+
 | Section | What it covers | Pages |
 |---|---|---|
 | Get Started | How designers and developers start | [For Designers](get-started/for-designers.md) and [For Developers](get-started/for-developers.md) |

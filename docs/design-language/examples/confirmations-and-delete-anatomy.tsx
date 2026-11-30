@@ -10,7 +10,7 @@ const DIALOG = "[data-slot=alert-dialog-content]"
 /** The page's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Dialog">
-    A small alert dialog, centered on the screen, that holds focus until people
+    A small alert dialog, centered on the screen, that holds focus until users
     choose.
   </AnatomyPart>,
   <AnatomyPart name="Title">

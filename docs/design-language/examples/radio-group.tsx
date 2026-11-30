@@ -15,7 +15,7 @@ const PARTS = [
     The question that the options answer.
   </AnatomyPart>,
   <AnatomyPart name="Radio button">
-    The circle that people pick. The picked one is filled.
+    The circle that users pick. The picked one is filled.
   </AnatomyPart>,
   <AnatomyPart name="Label">The text that names an option.</AnatomyPart>,
 ]

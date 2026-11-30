@@ -18,7 +18,7 @@ const TYPES = [
 /** The button's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Container">
-    The filled shape that people press.
+    The filled shape that users press.
   </AnatomyPart>,
   <AnatomyPart name="Label">
     The text that names the action. An icon button has none.

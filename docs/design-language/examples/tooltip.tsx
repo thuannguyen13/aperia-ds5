@@ -16,7 +16,7 @@ import { PopoverSideThumb } from "./panel-thumbs"
 
 const PARTS = [
   <AnatomyPart name="Control">
-    The button, link, or value that people point at or focus.
+    The button, link, or value that users point at or focus.
   </AnatomyPart>,
   <AnatomyPart name="Tooltip">
     The label that opens beside the control, with its text.

@@ -6,7 +6,7 @@ import { StateTable, forceState } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Container">
-    The shape that people press, with a fill when the option is on.
+    The shape that users press, with a fill when the option is on.
   </AnatomyPart>,
   <AnatomyPart name="Icon" optional>
     A symbol that names the option, such as a B for Bold.

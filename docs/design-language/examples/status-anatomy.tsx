@@ -90,7 +90,7 @@ const PARTS = [
   </AnatomyPart>,
   <AnatomyPart name="Colored badge" optional>
     A pill with the state's word in one of the app's status pairs, for a state
-    that people must notice.
+    that users must notice.
   </AnatomyPart>,
   <AnatomyPart name="Dot and word" optional>
     A small dot in the state's color, then the word, for a condition inside a

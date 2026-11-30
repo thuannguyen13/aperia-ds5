@@ -29,7 +29,7 @@ const PARTS = [
     "Email". An optional field's label ends with "(Optional)".
   </AnatomyPart>,
   <AnatomyPart name="Control">
-    The input where people enter or pick the value, such as a text field or a
+    The input where users enter or pick the value, such as a text field or a
     text area.
   </AnatomyPart>,
   <AnatomyPart name="Delete" optional>

@@ -9,15 +9,17 @@
 //   llms/<path>     every file under assets/ (when the folder exists), which SKILL.md may link, and any other
 //                   non-page file a page links to
 // The site map is docs/design-language/site.ts, read by scripts/lib/site-map.mjs.
-// A page that the review list (docs/design-language/review.json) does not publish is served trimmed: its title, its lead,
-// the coming-soon line and a component file's generated part (scripts/lib/review.mjs), and its entry in llms.txt ends
-// with "Guidance coming soon.".
+// Every page is served in full (decided 2026-11-30). A page the review list (docs/design-language/review.json) does not
+// publish is marked Preview: its Markdown carries the Preview line under its lead (scripts/lib/review.mjs), and its entry
+// in llms.txt ends with "Preview." ("Preview, usage only." for a component with no guidance). The dev-only pages (the
+// Status page) are left out. The review states and the owner's notes are never served.
 //   node scripts/llms-txt.mjs [--out <dir>]   write the files (npm run build:storybook runs it after storybook build)
 //   node scripts/llms-txt.mjs --check         fail when a page is missing, unlisted, missing from the review list, or a
-//                                             link resolves to nothing, or when the files would hold the guidance of a
-//                                             page that is not published; writes nothing
-//   node scripts/llms-txt.mjs --check-build [<dir>]   fail when a built site (default storybook-static) holds the
-//                                             guidance of a page that is not published, or the owner's local notes
+//                                             link resolves to nothing, or when the files would break the deployed
+//                                             site's contract (buildProblems in scripts/lib/review.mjs); writes nothing
+//   node scripts/llms-txt.mjs --check-build [<dir>]   fail when a built site (default storybook-static) breaks that
+//                                             contract: a Preview page without its line, a review state name or note,
+//                                             the owner's local notes, or the Status page
 // DOCS_BASE_URL sets the site's address in the links (default SITE_URL in scripts/lib/site-map.mjs), to serve a build
 // from somewhere else, such as a local server.
 import {
@@ -34,8 +36,6 @@ import {
   BASE_URL as BASE,
   PAGES,
   ROOT,
-  SKILL_MD,
-  SOON_NOTE,
   leadOf,
   patternComponentPages,
   readPage,
@@ -43,15 +43,17 @@ import {
   titleOf,
 } from "./lib/site-map.mjs"
 import {
+  DEV_ONLY_PAGES,
+  PREVIEW_NOTE,
+  USAGE_ONLY_NOTE,
+  buildProblems,
   checkReviewList,
-  findLeaks,
   isPublished,
-  runsOf,
   servedPage,
   storybookPages,
 } from "./lib/review.mjs"
 import { NOTES_FILE } from "./lib/docs-gate.mjs"
-import { CHANGELOG, removals } from "./lib/status-data.mjs"
+import { removals } from "./lib/status-data.mjs"
 
 const args = process.argv.slice(2)
 const CHECK = args.includes("--check")
@@ -61,21 +63,14 @@ const OUT = resolve(
   ROOT,
   outIndex >= 0 ? (args[outIndex + 1] ?? "") : "storybook-static"
 )
-// Texts that may share a sentence with a page that is not published: what the deployed site shows anyway.
-const ALWAYS_SHOWN = () => [readFileSync(SKILL_MD, "utf8"), readFileSync(CHANGELOG, "utf8")]
+const localNotes = () => (existsSync(NOTES_FILE) ? readFileSync(NOTES_FILE, "utf8") : "")
 
 if (CHECK_BUILD) {
   const named = args[args.indexOf("--check-build") + 1]
   checkBuild(resolve(ROOT, named && !named.startsWith("--") ? named : "storybook-static"))
 }
 
-/**
- * The proof that a built site holds no guidance of a page that is not published, in its bundles as well as under
- * llms/, and none of the owner's local notes (docs/plans/status-notes.md). Code is published on purpose: the
- * components (props, stories), the recipes (docs/design-language/recipes) and every stories file, so a sentence a page
- * shares with them, such as a recipe's comment that the page quotes, is not a finding. The live examples of the pages
- * (docs/design-language/examples, other than their stories) are not code of that kind: they are checked.
- */
+/** The proof that a built site keeps the deployed site's contract (buildProblems in scripts/lib/review.mjs). */
 function checkBuild(dir) {
   if (!existsSync(dir)) {
     console.log(`llms.txt --check-build: ${dir} does not exist; build it with npm run build:storybook`)
@@ -89,46 +84,22 @@ function checkBuild(dir) {
   const outputs = new Map(
     files(dir)
       .filter((f) => TEXT.test(f))
-      .map((f) => [relative(dir, f), readFileSync(f, "utf8")])
+      .map((f) => [relative(dir, f).split(sep).join("/"), readFileSync(f, "utf8")])
   )
-  const code = [
-    ...files(join(ROOT, "components")).filter((f) => /\.(tsx?|mdx)$/.test(f)),
-    ...files(join(ROOT, "docs/design-language/recipes")).filter((f) => /\.tsx?$/.test(f)),
-    ...files(join(ROOT, "docs")).filter((f) => f.endsWith(".stories.tsx")),
-  ].map((f) => readFileSync(f, "utf8"))
   const all = [
     ...sections.flatMap((s) => [...s.pages, ...s.groups.flatMap((g) => g.pages)]),
     ...patternComponentPages,
   ].map(({ file }) => [file, readPage(file) ?? ""])
-  const leaks = findLeaks({
-    pages: new Map(all),
-    outputs,
-    allowed: [...ALWAYS_SHOWN(), ...code],
-    escaped: true,
-  })
-  const notes = existsSync(NOTES_FILE) ? [...runsOf(readFileSync(NOTES_FILE, "utf8"))] : []
-  const noteHits = []
-  for (const [name, text] of outputs) {
-    const inOut = runsOf(text, { escaped: true })
-    const run = notes.find((r) => inOut.has(r))
-    if (run) noteHits.push(`${name} holds the owner's local notes: "${run}"`)
-  }
-  const problems = [
-    ...leaks.map(
-      ({ file, output, run }) =>
-        `${output} holds guidance of ${file}, which review.json does not publish: "${run}"`
-    ),
-    ...noteHits,
-  ]
+  const problems = buildProblems({ outputs, pages: new Map(all), notes: localNotes(), storybook: true })
   if (problems.length) {
     console.log(
       `llms.txt --check-build: ${problems.length} problem(s) in ${relative(ROOT, dir) || dir}\n${problems.map((p) => `  ${p}`).join("\n")}`
     )
     process.exit(1)
   }
-  const unpublished = all.filter(([file]) => !isPublished(file)).length
+  const preview = all.filter(([file]) => !isPublished(file) && !DEV_ONLY_PAGES.includes(file)).length
   console.log(
-    `llms.txt --check-build: ${outputs.size} built file(s) hold no guidance of the ${unpublished} page(s) that are not published${notes.length ? ", and none of the local notes" : ""}`
+    `llms.txt --check-build: ${outputs.size} built file(s) keep the contract: ${preview} Preview page(s) carry their line, no review state or note, no Status page`
   )
   process.exit(0)
 }
@@ -151,10 +122,14 @@ const index = sections.map((s) => {
     groups.push({ title: "Pattern components", pages: patternComponentPages })
   return { title: s.title, groups }
 })
-const pages = index.flatMap((s) => s.groups.flatMap((g) => g.pages))
+const listed = index.flatMap((s) => s.groups.flatMap((g) => g.pages))
+// The dev-only pages (the Status page) are in the site map for the dev server, but never served.
+const pages = listed.filter(({ file }) => !DEV_ONLY_PAGES.includes(file))
+for (const s of index)
+  for (const g of s.groups) g.pages = g.pages.filter(({ file }) => !DEV_ONLY_PAGES.includes(file))
 
 const seen = new Set()
-for (const { file } of pages) {
+for (const { file } of listed) {
   if (seen.has(file)) errors.push(`${file} is listed twice in the site map`)
   seen.add(file)
 }
@@ -206,7 +181,9 @@ for (const [file, body] of text) {
     if (resolved.startsWith("../") || !existsSync(join(PAGES, resolved))) {
       errors.push(`${file} links to ${target}, which resolves to nothing`)
     } else if (resolved.endsWith(".md")) {
-      if (!seen.has(resolved))
+      if (DEV_ONLY_PAGES.includes(resolved))
+        errors.push(`${file} links to ${target}, a page only the dev server shows: drop the link`)
+      else if (!seen.has(resolved))
         errors.push(
           `${file} links to ${target}, a page that is not in the site map`
         )
@@ -216,7 +193,7 @@ for (const [file, body] of text) {
 
 // The review list: an entry for every page, and no entry for a page that does not exist.
 errors.push(
-  ...checkReviewList({ files: pages.map((p) => p.file), storybook: storybookPages() })
+  ...checkReviewList({ files: listed.map((p) => p.file), storybook: storybookPages() })
 )
 // The Status page reads what 0.4.0 removed from CHANGELOG.md.
 const removed = removals()
@@ -225,7 +202,7 @@ if (!removed.rows.length || !removed.pages)
     'CHANGELOG.md has lost the 0.4.0 removal table ("| Removed | Use instead |") or the bullet that names the removed pattern pages, which the Status page reads'
   )
 
-// What the site serves for each page: the page in full when the review list publishes it, else trimmed.
+// What the site serves for each page: the page as it is when the review list publishes it, else marked Preview.
 const served = new Map(
   [...text].map(([file, body]) => [file, servedPage(file, body)])
 )
@@ -237,10 +214,10 @@ if (errors.length) {
   process.exit(1)
 }
 // llms.txt
-const entry = ({ file, name, published }) => {
+const entry = ({ file, name, note }) => {
   const body = text.get(file)
   const lead = leadOf(body)
-  return `- [${name ?? titleOf(body) ?? file}](${urlOf(file)})${lead ? `: ${lead}` : ""}${published ? "" : ` ${SOON_NOTE}`}`
+  return `- [${name ?? titleOf(body) ?? file}](${urlOf(file)})${lead ? `: ${lead}` : ""}${note ? ` ${note}` : ""}`
 }
 // The header, which llms-full.txt shares. SKILL.md tells agents to read the version from its `aperia-ds5 version:` line.
 const header = [
@@ -254,7 +231,7 @@ const header = [
   "",
   `Every link below is a Markdown page, and the pages link to each other by relative path. ${BASE}/llms-full.txt holds every page in one file.`,
   "",
-  `A page marked "${SOON_NOTE}" is not reviewed yet. It holds only its title, its lead and, for a component, its usage, examples and props. Use such a component as its usage and props show, follow the reviewed pages, and do not guess its rules.`,
+  `A page marked "${PREVIEW_NOTE}" has guidance that may still change. Follow it, and where two pages disagree, prefer the one that is not marked Preview. On a page marked "${USAGE_ONLY_NOTE}", use the component as its usage and props show, and invent no rules.`,
 ]
 const lines = [...header]
 for (const s of index) {
@@ -278,17 +255,17 @@ const outputs = new Map([
   ["llms-full.txt", `${full.join("\n---\n\n")}`],
   ...pages.map(({ file }) => [`llms/${file}`, served.get(file)]),
 ])
-const leaks = findLeaks({ pages: text, outputs, allowed: ALWAYS_SHOWN() })
-if (leaks.length) {
+const problems = buildProblems({ outputs, pages: text, notes: localNotes() })
+if (problems.length) {
   console.log(
-    `llms.txt: the hosted files would hold the guidance of ${leaks.length} page(s) that review.json does not publish\n${leaks.map(({ file, output, run }) => `  ${output} holds "${run}" from ${file}`).join("\n")}`
+    `llms.txt: the hosted files would break the deployed site's contract\n${problems.map((p) => `  ${p}`).join("\n")}`
   )
   process.exit(1)
 }
-const unpublished = pages.filter(({ published }) => !published).length
+const preview = pages.filter(({ published }) => !published).length
 if (CHECK) {
   console.log(
-    `llms.txt: ${pages.length} pages and ${assets.size} linked file(s) match the site map and the review list; every link resolves; ${unpublished} page(s) are not published, and the hosted files hold none of their guidance`
+    `llms.txt: ${pages.length} pages and ${assets.size} linked file(s) match the site map and the review list; every link resolves; ${preview} page(s) are marked Preview, and the hosted files hold no review state, note or dev-only page`
   )
   process.exit(0)
 }
@@ -308,5 +285,5 @@ for (const file of assets) put(file)
 writeFileSync(join(OUT, "llms.txt"), outputs.get("llms.txt"))
 writeFileSync(join(OUT, "llms-full.txt"), outputs.get("llms-full.txt"))
 console.log(
-  `llms.txt: ${pages.length} pages (${unpublished} trimmed, not published yet) and ${assets.size} linked file(s) written to ${OUT.startsWith(ROOT + sep) ? relative(ROOT, OUT) : OUT} (llms.txt, llms-full.txt, llms/)`
+  `llms.txt: ${pages.length} pages (${preview} marked Preview) and ${assets.size} linked file(s) written to ${OUT.startsWith(ROOT + sep) ? relative(ROOT, OUT) : OUT} (llms.txt, llms-full.txt, llms/)`
 )

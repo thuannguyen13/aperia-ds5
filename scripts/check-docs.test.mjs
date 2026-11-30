@@ -2,8 +2,8 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { CONVERTED, checkPage } from "./check-docs.mjs"
-import { SITE_URL, SOON_LINE } from "./lib/site-map.mjs"
+import { CONVERTED, checkExampleText, checkPage } from "./check-docs.mjs"
+import { SITE_URL, NO_GUIDANCE_LINE } from "./lib/site-map.mjs"
 
 const PAGE = "patterns/fixture.md"
 const OTHER = "patterns/other.md"
@@ -111,6 +111,9 @@ test("a colon inside a sentence is an error; list colons and labels pass", () =>
     '## Rules\n\n### Keep one scroll\n\nSee the cases:\n\n- **Do:** Scroll.\n- **Don\'t:** Nest.\n\nThe label reads "Sales Rep: Prospects" and `a:b` at 10:30.\n'
   )
   assert.equal(errors("colon", ok).length, 0)
+  // The no-guidance line is the Preview label's fixed wording; the same colon elsewhere is still an error.
+  assert.equal(errors("colon", page(`${NO_GUIDANCE_LINE}\n`)).length, 0)
+  assert.equal(errors("colon", page("Preview: this page has a colon.\n")).length, 1)
 })
 
 test("a rule has no number and appears once", () => {
@@ -336,14 +339,14 @@ test("Options comes before Choosing a …, and each choice has one section of it
   )
 })
 
-test("a no-guidance component's file holds the coming-soon line and no guidance, and only that file does", () => {
+test("a no-guidance component's file holds the no-guidance line and no guidance, and only that file does", () => {
   const SOON = "components/soon-fixture.md"
   const soonCtx = () => ({ ...ctx(), soon: new Set([SOON]) })
   const soonFound = (text, file = SOON) =>
     checkPage(file, text, soonCtx())
       .filter((f) => f.check === "soon")
       .map((f) => f.message)
-  const file = `# Fixture\n\nA fixture is a component for the tests.\n\n${SOON_LINE}\n`
+  const file = `# Fixture\n\nA fixture is a component for the tests.\n\n${NO_GUIDANCE_LINE}\n`
   assert.equal(soonFound(file).length, 0)
   // Flagged but without the line, or with a guidance section.
   assert.equal(
@@ -729,6 +732,33 @@ test('"people" for the app\'s users is flagged, with "users" as the fix', () => 
     "A peoples' word is not this check's.\n",
   ])
     assert.equal(people(page(good)).length, 0, good)
+})
+
+test('"people" in an example\'s legend, caption or note is flagged; code and sample data are not', () => {
+  const hits = (text) => checkExampleText("docs/design-language/examples/x.tsx", text)
+  for (const bad of [
+    "<AnatomyPart name=\"Box\">The square that people check.</AnatomyPart>",
+    "<AnatomyPart name=\"Box\" optional>\n  The square that\n  people check.\n</AnatomyPart>",
+    '<Captioned caption="What people see first">',
+    "<Captioned caption={\"What people see first\"}>",
+    '<DoDont goodNote="page 2 is marked, so people see where they are" />',
+    "<DoDont badNote={`Close is out of view until people scroll`} />",
+  ])
+    assert.equal(hits(bad).length, 1, bad)
+  const [f] = hits("const a = 1\n<AnatomyPart name=\"Box\">\n  People check it.\n</AnatomyPart>")
+  assert.equal(f.n, 3)
+  assert.equal(f.level, "error")
+  assert.match(f.message, /say "users"/)
+  for (const good of [
+    "const people = [{ name: \"Dana\" }]\n<PeopleStack people={people} />",
+    "const PEOPLE = OWNERS.slice(1)\n<Combobox items={PEOPLE} />",
+    '<AnatomyPart name="People" optional>A stack of pictures.</AnatomyPart>',
+    "<AnatomyPart name=\"Box\">{people}</AnatomyPart>",
+    '<AnatomyPart name="Menu">Headed "People and Teams".</AnatomyPart>',
+    '<Captioned caption="Users see it first">',
+    "const rows = [{ people: 3 }]\n// The people of a record.",
+  ])
+    assert.equal(hits(good).length, 0, good)
 })
 
 test("a lead may name a grid's base, and no other value", () => {

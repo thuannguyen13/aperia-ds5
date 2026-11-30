@@ -9,9 +9,9 @@ The counts come from the review list and from the code, so every build of the do
 
 ## Documentation
 
-Every page has a review state, which the owner sets in one list. A page that is reviewed is published in full. Any other
-page shows its title, its lead, and "Docs coming soon", and a component's page also keeps its usage, examples, and
-props, which come from tested code.
+Every page has a review state, which the owner sets in one list. The deployed site shows every page in full. A page that
+is not reviewed carries a Preview badge by its title and a line under its lead. The states and this page show only in
+the local Storybook.
 
 ## Components
 
@@ -44,13 +44,13 @@ from the release notes of 0.4.0.
 
 | Term | What it means |
 |---|---|
-| Review state | Where a page stands with the owner. Reviewed and Changed since review are published in full. Look again, Not reviewed, and No guidance yet show "Docs coming soon". |
-| Docs coming soon | What a page shows on the deployed site until the owner reviews it. It keeps the title and the lead, and on a component's page the usage, examples, and props from the code. |
+| Review state | Where a page stands with the owner. Reviewed and Changed since review show with no label. Look again, Not reviewed, and No guidance yet are marked Preview. |
+| Preview | The label on a page the owner has not reviewed yet. The deployed site shows the page in full, with a Preview badge by its title and a line under its lead. |
 | Lint | A program that reads the code before it runs and stops a known mistake, such as importing a component that was removed. `npm run lint` runs it. |
-| The docs check | A program that reads every page and stops one that breaks the page template, such as a numbered rule, or a page that is not reviewed but would be published in full. `npm run check:docs` runs it. |
+| The docs check | A program that reads every page and stops one that breaks the page template, such as a numbered rule. `npm run check:docs` runs it. |
 | Behavior test | A browser test that opens a component's stories and checks one sentence of its Behavior, such as "The list opens just under the select". `npm run test:behavior` runs them. |
 | Accessibility scan | A browser test that checks every story against the common accessibility rules, such as contrast and labels. `npm run test:a11y` runs it. |
 | Pre-push hook | The checks that run on a computer before a change goes to GitHub: lint, the type check, the docs check, and the behavior tests. A change that fails one is not sent. |
 | Code Connect | Figma's link between a Figma component and its code, so Dev Mode shows the code of a selected component. |
-| `llms.txt` | The index of every page, as plain text on the docs site, which AI coding tools read before they build a screen. It marks each page that is not reviewed with "Guidance coming soon." |
+| `llms.txt` | The index of every page, as plain text on the docs site, which AI coding tools read before they build a screen. It marks each page that is not reviewed with "Preview." |
 | The skill | The instructions that AI coding tools, such as Claude Code, follow when they build or review a screen with aperia-ds5. They send the tools to the pages on the docs site. |

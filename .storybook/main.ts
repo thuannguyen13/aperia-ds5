@@ -8,9 +8,18 @@ import path, { dirname } from "path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// A production build (`storybook build`, which Vercel deploys) leaves out the dev-only pages: the Status page, with the
+// owner's review states and notes (DEV_ONLY_MDX in scripts/lib/review.mjs, decided 2026-11-30).
+const PRODUCTION = process.argv.includes("build")
+
 const config: StorybookConfig = {
   stories: [
-    "../docs/**/*.mdx",
+    ...(PRODUCTION
+      ? [
+          "../docs/design-language/!(get-started)/**/*.mdx",
+          "../docs/design-language/get-started/!(status).mdx",
+        ]
+      : ["../docs/**/*.mdx"]),
     "../docs/**/*.stories.@(ts|tsx)",
     "../components/**/*.mdx",
     "../components/**/*.stories.@(ts|tsx)",
@@ -27,9 +36,9 @@ const config: StorybookConfig = {
     // A component home's usage, examples' code and props, read from its stories file by the script that also writes
     // the Markdown for agents (`?component-docs`, loaded by docs/design-language/component-page.tsx).
     const { componentDocsPlugin } = await import("../scripts/component-docs.mjs")
-    // The review gate (docs/design-language/review.json): a production build holds only the title, the lead and the
-    // tested code of a page that is not published; the dev server keeps every page whole for the owner's review. It
-    // also serves the Status page's data and, on the dev server only, the owner's notes.
+    // The review gate (docs/design-language/review.json): it serves the Preview label's data, keeps the review states
+    // and notes out of a production build, and serves the Status page's data and, on the dev server only, the owner's
+    // notes.
     const { docsGatePlugin } = await import("../scripts/lib/docs-gate.mjs")
     config.plugins = [
       docsGatePlugin({ gate: configType === "PRODUCTION" }),

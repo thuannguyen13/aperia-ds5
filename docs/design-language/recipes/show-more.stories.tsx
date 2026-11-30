@@ -53,7 +53,7 @@ export const FiveLines: Story = {
   args: { lines: 5 },
 }
 
-/** Line breaks people typed stay, and count toward the three lines. */
+/** Line breaks users typed stay, and count toward the three lines. */
 export const LineBreaks: Story = {
   args: {
     children:

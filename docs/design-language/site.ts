@@ -90,7 +90,7 @@ export const FOUNDATIONS: Section<SkillPage> = {
 
 export const COMPONENTS: Section<ComponentPage> = {
   title: "Components",
-  lead: "Components are the building blocks that aperia-ds5 ships, grouped by what people do with them. The components of a pattern, such as the list toolbar, are on that pattern's page.",
+  lead: "Components are the building blocks that aperia-ds5 ships, grouped by what users do with them. The components of a pattern, such as the list toolbar, are on that pattern's page.",
   groups: [
     {
       title: "Actions",

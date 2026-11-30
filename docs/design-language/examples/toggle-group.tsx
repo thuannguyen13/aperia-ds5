@@ -9,10 +9,10 @@ const PARTS = [
     The row that holds the options and reads as one control.
   </AnatomyPart>,
   <AnatomyPart name="Option">
-    One toggle, with a label or an icon, that people press.
+    One toggle, with a label or an icon, that users press.
   </AnatomyPart>,
   <AnatomyPart name="Option that is on">
-    The option people turned on, with a fill.
+    The option users turned on, with a fill.
   </AnatomyPart>,
 ]
 

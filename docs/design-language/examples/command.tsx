@@ -15,7 +15,7 @@ import { StateCards } from "../states"
 
 const PARTS = [
   <AnatomyPart name="Search field">
-    The field people type in. The list narrows as they type.
+    The field users type in. The list narrows as they type.
   </AnatomyPart>,
   <AnatomyPart name="Group heading">
     Names the kind of item in the group below it.
@@ -23,7 +23,7 @@ const PARTS = [
   <AnatomyPart name="Marked item">
     The item that Enter picks. It starts on the first item.
   </AnatomyPart>,
-  <AnatomyPart name="Item">One thing people can pick.</AnatomyPart>,
+  <AnatomyPart name="Item">One thing users can pick.</AnatomyPart>,
   <AnatomyPart name="Shortcut" optional>
     The keys that run an action without opening the list.
   </AnatomyPart>,
