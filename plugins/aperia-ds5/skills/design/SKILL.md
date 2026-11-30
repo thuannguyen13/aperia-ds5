@@ -141,7 +141,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | Search and Notifications | `SidebarSearch` and `SidebarNotifications`, or [`TopBarSearch`](https://aperia-ds5.vercel.app/llms/components/top-bar.md) in the top bar, never both |
 | The app-wide search | A [`CommandDialog`](https://aperia-ds5.vercel.app/llms/components/command.md) ([Global Search](https://aperia-ds5.vercel.app/llms/patterns/global-search.md)) |
 | Controls for every page, or the pages of an app with no sidebar | `TopBar` in `AppMain`'s `topBar` ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)) |
-| The account and its menu | `AppAccount`, with the email or a role [`Badge`](https://aperia-ds5.vercel.app/llms/components/badge.md) as its `detail` |
+| The account and its menu | The account recipe on [Sidebar](https://aperia-ds5.vercel.app/llms/components/sidebar.md): `SidebarMenuButton size="lg"` with an `Avatar` and the email or a role [`Badge`](https://aperia-ds5.vercel.app/llms/components/badge.md), in a `DropdownMenu` |
 | The pane header and the page column | `AppHeader` around `AppContent` ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md)) |
 | A page's title, facts, and actions | `PageHeader`, with `RecordActions` on a record's page ([Page Header](https://aperia-ds5.vercel.app/llms/patterns/page-header.md)) |
 | A list page's table | [`DataTable`](https://aperia-ds5.vercel.app/llms/components/data-table.md), or its parts for another layout, actions on selected rows, or server paging |

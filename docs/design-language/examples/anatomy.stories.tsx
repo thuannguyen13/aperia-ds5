@@ -9,7 +9,6 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import {
-  AppAccount,
   AppContent,
   AppHeader,
   AppMain,
@@ -30,6 +29,7 @@ import {
   type AppPage,
   type AppPageGroup,
 } from "../recipes/app-sidebar"
+import { SidebarAccount } from "../recipes/account-menu"
 
 // Compositions that lay out by the window, drawn in their own frame for an Anatomy drawing (anatomy.tsx, `story`), so
 // they show as on a desktop at every width of the docs page. Hidden from the sidebar.
@@ -84,7 +84,7 @@ export const AppSidebarParts: Story = {
         currentPath="/items/101"
         link={Link}
         account={
-          <AppAccount
+          <SidebarAccount
             user={{ name: "Dana Whitfield" }}
             detail={<Badge variant="secondary">Manager</Badge>}
           />

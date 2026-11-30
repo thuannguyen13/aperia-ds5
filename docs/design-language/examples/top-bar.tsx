@@ -1,5 +1,4 @@
 import {
-  AppAccount,
   Badge,
   SidebarProvider,
   TopBar,
@@ -9,6 +8,7 @@ import {
   TopBarStart,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
+import { TopBarAccount } from "../recipes/account-menu"
 
 // The Top Bar page's live examples. Its `.mdx` attaches them once the stories file drops its `autodocs` tag.
 
@@ -30,7 +30,7 @@ function Bar({ className }: { className?: string }) {
             <TopBarSearch onOpen={() => {}} />
           </TopBarContent>
           <TopBarEnd>
-            <AppAccount
+            <TopBarAccount
               user={{ name: "Dana Whitfield" }}
               detail={<Badge variant="secondary">Sales Manager</Badge>}
               onSignOut={() => {}}

@@ -141,7 +141,7 @@ A submenu inside a submenu is hard to hit with a pointer and hard to follow on a
 - `DropdownMenu` holds `DropdownMenuTrigger` and `DropdownMenuContent`. The content holds `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, and `DropdownMenuGroup`.
 - The trigger takes `asChild` around a `Button`. An icon-only trigger is an icon `Button` in a [`Tooltip`](tooltip.md) named More Actions. See the icon-button tooltip rule on [Button](button.md).
 - Set no width on `DropdownMenuContent`. It fits its items, so a width class from an older version, such as `w-auto` or `w-56`, is removed.
-- A row's menu is the More Actions menu that [Data Table](data-table.md) sets. A record page's menu is [`RecordActions`](app-shell.md). The account's menu is `AppAccount`.
+- A row's menu is the More Actions menu that [Data Table](data-table.md) sets. A record page's menu is [`RecordActions`](app-shell.md). The account's menu is one the app builds, as [Sidebar](sidebar.md) shows.
 - An action blocked on this record stays in the menu as a `BlockedMenuItem`, which gives its reason. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - To keep a menu of checkbox items open while users turn on several, call `event.preventDefault()` in each item's `onSelect`, as the Columns menu of [`DataTable`](data-table.md) does.
 - A menu has no limit on its items. A long one groups them with `DropdownMenuLabel` and `DropdownMenuSeparator`.

@@ -5,13 +5,14 @@ import {
   Building2Icon,
   CalendarCheckIcon,
   CheckIcon,
+  ChevronsUpDownIcon,
   LayoutDashboardIcon,
+  LogOutIcon,
   SettingsIcon,
   SquareKanbanIcon,
 } from "lucide-react"
 
 import { SidebarNotifications, SidebarSearch } from "../sidebar/sidebar-entries"
-import { AppAccount } from "./app-account"
 import { AppContent } from "./app-content"
 import { AppMain, AppPane } from "./app-main"
 import { AppHeader, PageHeader, type AppCrumbs } from "./app-header"
@@ -32,7 +33,16 @@ import {
   CommandItem,
   CommandList,
 } from "../command/command"
-import { DropdownMenuItem } from "../dropdown-menu/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../dropdown-menu/dropdown-menu"
+import { initials } from "@/lib/format"
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
 import {
   Sidebar,
@@ -171,19 +181,13 @@ function DemoSidebar({
   )
 }
 
-const ACCOUNT = (
-  <AppAccount
-    user={{ name: "Dana Whitfield" }}
-    detail={<Badge variant="secondary">Sales Manager</Badge>}
-    items={
-      <DropdownMenuItem>
-        <BellIcon />
-        Notification Settings
-      </DropdownMenuItem>
-    }
-    onSignOut={() => {}}
-  />
+const ACCOUNT_ITEMS = (
+  <DropdownMenuItem>
+    <BellIcon />
+    Notification Settings
+  </DropdownMenuItem>
 )
+const ROLE = <Badge variant="secondary">Sales Manager</Badge>
 
 function Shell({
   path,
@@ -229,7 +233,13 @@ function Shell({
             </Popover>,
             ...PAGES,
           ]}
-          account={ACCOUNT}
+          account={
+            <SidebarAccount
+              name="Dana Whitfield"
+              detail={ROLE}
+              items={ACCOUNT_ITEMS}
+            />
+          }
         />
       )}
       <CommandDialog open={searching} onOpenChange={setSearching}>
@@ -261,7 +271,13 @@ function Shell({
               <TopBarContent>
                 <TopBarSearch onOpen={() => setSearching(true)} />
               </TopBarContent>
-              <TopBarEnd>{ACCOUNT}</TopBarEnd>
+              <TopBarEnd>
+                <TopBarAccount
+                  name="Dana Whitfield"
+                  detail={ROLE}
+                  items={ACCOUNT_ITEMS}
+                />
+              </TopBarEnd>
             </TopBar>
           ) : (
             topBar && (
@@ -403,6 +419,114 @@ function Dark({ children }: { children: React.ReactNode }) {
   return children
 }
 
+/** The account's menu, which both forms open: the name over its detail, the app's items, and Log Out. */
+function AccountMenu({
+  name,
+  detail,
+  items,
+  side,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+  side: "right" | "bottom"
+}) {
+  return (
+    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+      <DropdownMenuLabel className="flex flex-col items-start">
+        <span>{name}</span>
+        {typeof detail === "string" ? (
+          <span className="text-xs font-normal text-muted-foreground">
+            {detail}
+          </span>
+        ) : (
+          detail
+        )}
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      {items && (
+        <>
+          <DropdownMenuGroup>{items}</DropdownMenuGroup>
+          <DropdownMenuSeparator />
+        </>
+      )}
+      <DropdownMenuItem>
+        <LogOutIcon />
+        Log Out
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  )
+}
+
+/**
+ * The account in the sidebar's footer, as an app builds it from the parts: the picture, the name over a detail (an
+ * email or a role Badge) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
+ */
+function SidebarAccount({
+  name,
+  detail,
+  items,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+}) {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              tooltip={name}
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar>
+                <AvatarFallback>{initials(name)}</AvatarFallback>
+              </Avatar>
+              <span className="grid flex-1 text-left text-sm">
+                <span className="truncate font-medium">{name}</span>
+                {typeof detail === "string" ? (
+                  <span className="truncate text-xs">{detail}</span>
+                ) : (
+                  detail
+                )}
+              </span>
+              <ChevronsUpDownIcon className="ml-auto size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <AccountMenu name={name} detail={detail} items={items} side="right" />
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
+
+/** The account at the top bar's end, as an app builds it: the picture alone, whose menu drops below it. */
+function TopBarAccount({
+  name,
+  detail,
+  items,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Account, ${name}`}
+        className="flex shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+      >
+        <Avatar>
+          <AvatarFallback>{initials(name)}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <AccountMenu name={name} detail={detail} items={items} side="bottom" />
+    </DropdownMenu>
+  )
+}
+
 const meta: Meta<typeof AppMain> = {
   title: "Components/Navigation/App Shell",
   component: AppMain,
@@ -412,7 +536,7 @@ const meta: Meta<typeof AppMain> = {
     docs: {
       usage: ShellUsage,
       // Their props get a table each on the component's page.
-      subcomponents: { AppHeader, PageHeader, AppAccount, RecordActions },
+      subcomponents: { AppHeader, PageHeader, RecordActions },
     },
   },
 }
@@ -526,10 +650,7 @@ export const TopBarAlone: Story = {
               <TopBarSearch onOpen={() => {}} />
             </TopBarContent>
             <TopBarEnd>
-              <AppAccount
-                user={{ name: "Dana Whitfield" }}
-                onSignOut={() => {}}
-              />
+              <TopBarAccount name="Dana Whitfield" />
             </TopBarEnd>
           </TopBar>
         }
@@ -571,20 +692,12 @@ export const PageHeaderWithActions: Story = {
   ),
 }
 
-/** The account alone, as in the end of a top bar. Its menu holds the app's own items, the theme, and Log Out. */
+/**
+ * The account alone, as at the end of a top bar, built from Avatar and DropdownMenu. Its menu holds the app's own
+ * items and Log Out.
+ */
 export const Account: Story = {
-  render: () => (
-    <AppAccount
-      user={{ name: "Dana Whitfield" }}
-      items={
-        <DropdownMenuItem>
-          <BellIcon />
-          Notification Settings
-        </DropdownMenuItem>
-      }
-      onSignOut={() => {}}
-    />
-  ),
+  render: () => <TopBarAccount name="Dana Whitfield" items={ACCOUNT_ITEMS} />,
 }
 
 /** A record's actions: Edit, one more, and Delete, which shows disabled with its reason when the record is in use. */

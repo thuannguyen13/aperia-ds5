@@ -46,7 +46,7 @@ export function AppSidebar({
   currentPath?: string
   /** The app's router link, such as Next.js `Link`. */
   link?: React.ElementType
-  /** The account at the foot, an `AppAccount`. */
+  /** The account at the foot, a `SidebarAccount` (account-menu.tsx). */
   account: React.ReactNode
 }) {
   const current = (href: string) =>

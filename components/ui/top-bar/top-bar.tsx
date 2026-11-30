@@ -35,7 +35,8 @@ function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:px-2",
+        // Aperia: 52 on a touch screen, 4 around a 44 row, the band of the sidebar's header and the pane header.
+        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:px-2 pointer-coarse:min-h-13",
         className
       )}
       {...props}
@@ -74,7 +75,7 @@ function TopBarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** The end of the bar: Notifications and the account (`AppAccount`), ending on the pane's right edge. */
+/** The end of the bar: Notifications and the app's account (the picture alone), ending on the pane's right edge. */
 function TopBarEnd({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -108,7 +109,8 @@ function TopBarSearch({
       variant="outline"
       onClick={onOpen}
       className={cn(
-        "w-full max-w-72 justify-start font-normal text-muted-foreground",
+        // Aperia: a 44 touch target on a touch screen.
+        "w-full max-w-72 justify-start font-normal text-muted-foreground pointer-coarse:h-11",
         className
       )}
     >

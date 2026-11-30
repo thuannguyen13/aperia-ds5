@@ -276,7 +276,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, b
 ```
 
 Build `app-sidebar.tsx` from the Sidebar parts: `Sidebar variant="inset" collapsible="icon"`, `SidebarHeader`,
-`SidebarContent`, and `SidebarFooter` with `AppAccount`. The Sidebar page shows the composition.
+`SidebarContent`, and `SidebarFooter` with the app's account row. The Sidebar page shows the composition and the account recipe.
 
 `AppContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections.
 A board or wide table renders `<FullWidth />` to fill the pane.

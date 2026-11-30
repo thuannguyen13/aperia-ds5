@@ -47,6 +47,8 @@ describe("aperia-ds5/eslint, removed components", () => {
 
   for (const [name, replacement] of [
     ["RelativeTime", "`ago()`"],
+    ["AppAccount", "the Sidebar page shows the recipe"],
+    ["AppUser", "the Sidebar page shows the recipe"],
     ["AspectRatio", "`aspect-*`"],
     ["Carousel", "`ScrollArea`"],
     ["CarouselApi", "`ScrollArea`"],

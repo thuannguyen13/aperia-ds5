@@ -30,6 +30,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - From 768 wide, the sidebar is 256 wide. Collapsed to the rail it is 64 wide. Each entry shows its icon alone, with its name in a tooltip, and the logo's name, the group labels, and an entry's count give way.
 - Below 768 wide, the sidebar leaves the screen, and the button in the pane header opens it as a panel over the page.
 - Entries in a group sit under its label. A sidebar with one group has no label.
+- On a touch screen, the header's buttons are 44 wide and tall, each entry is 44 tall, and the header's band is 52. With a mouse or a trackpad they are 32, 32, and 40. The rail keeps its 32 entries.
 
 ### Interaction
 
@@ -41,6 +42,7 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - Search opens the app's search on a click and on Ctrl K or ⌘K from anywhere, a field included. Notifications shows its unread count, up to "99+", and on the rail the same count moves to the icon's corner.
 - On a phone, the panel opens from the left edge with focus on its "Close sidebar" button. A click outside it, or that button, closes it. Choosing an entry leaves it open.
 - On a phone, the first Escape with focus on an entry closes that entry's tooltip, and the second closes the panel. Focus then returns to the button that opened it.
+- On a touch screen, a tap on a header button shows no tooltip, and a screen reader still hears its name. With a mouse, its tooltip shows on hover.
 - A screen reader hears the panel as a dialog named "Sidebar". It gets no mark on the entry of the current page.
 
 ### States and feedback
@@ -103,7 +105,7 @@ The `size` of `SidebarMenuButton`.
 | Size | Height | For |
 |---|---|---|
 | `sm` | 28 | A compact entry, such as a subpage |
-| `default` | 32 | An entry of a page, Search, or Notifications |
+| `default` | 32, 44 on a touch screen | An entry of a page, Search, or Notifications |
 | `lg` | 48 | A row of two lines, such as the account |
 
 ## Choosing a frame
@@ -148,7 +150,7 @@ A height, padding, border, or divider added to the header or the footer moves th
 
 ## Composition
 
-- When the app has an account, it sits at the foot of the sidebar and shows the user's name over their email or role. Its menu ends with the theme and Log Out.
+- When the app has an account, it sits at the foot of the sidebar and shows the user's name over their email or role. Its menu ends with the theme and Log Out. The app builds it from the parts, as the recipe below and the examples on this page do.
 - Notifications can follow a personal work list, such as To Do.
 - Each app writes its own sidebar in `components/layout/app-sidebar.tsx`, from the library's parts. A sidebar built from a plain panel has no rail and no phone panel, and no other Aperia app has its parts in the same places.
 - It is a `Sidebar` inside `SidebarProvider`, beside [`AppMain`](app-shell.md). Its `inset` variant gives the parts the Aperia look, and `collapsible="icon"` collapses it to the rail.
@@ -157,11 +159,14 @@ A height, padding, border, or divider added to the header or the footer moves th
 - `SidebarContent` holds one or more `SidebarGroup`s of `SidebarMenuButton` entries. An entry takes `asChild` around the app's router link, `isActive` when the route equals or sits under its path, and `tooltip` with its name for the rail.
 - An entry that opens a list of pages is a `Collapsible` around a `SidebarMenuButton` and a `SidebarMenuSub` of `SidebarMenuSubButton`s.
 - While the pages load, each entry is a `SidebarMenuSkeleton`.
-- `SidebarFooter` holds `AppAccount`, with the user's email or a role [`Badge`](badge.md) as its `detail`.
+- `SidebarFooter` holds the account, a `SidebarMenu` with one `SidebarMenuItem`, whose `SidebarMenuButton` with `size="lg"` is the trigger of a [`DropdownMenu`](dropdown-menu.md). The lg entry hugs the row, 52 with a detail, so it takes no height class.
+- The account's button holds an [`Avatar`](avatar.md), the name over the user's email or a role [`Badge`](badge.md), and a `ChevronsUpDown` icon at its end. It takes `tooltip` with the name for the rail.
+- The account's `DropdownMenuContent` opens to the right. Its `DropdownMenuLabel` repeats the name over the detail, then come the app's own items, the theme, and Log Out.
+- In a top bar, the account is the `Avatar` alone as the `DropdownMenuTrigger`, with an `aria-label` such as "Account, Dana Whitfield", and the same menu drops below it. See [Top Bar](top-bar.md).
 - `SidebarSearch` and `SidebarNotifications` are the Search and Notifications entries, each in a `SidebarMenuItem`. They open the app's own search dialog and notifications panel. `SidebarNotifications` goes inside the app's [`PopoverTrigger`](popover.md). See [Global Search](../patterns/global-search.md) and [Notifications](../patterns/notifications.md).
 - A phone's panel stays open after an entry is chosen. An app that wants it closed calls `setOpenMobile(false)` from `useSidebar`.
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:188140972d1b -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:1dc2ad66f417 -->
 
 Guidance: [App Shell](../foundations/app-shell.md)
 
@@ -179,7 +184,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarFooter,
-  AppAccount,
   SidebarRail,
   AppMain,
 } from "aperia-ds5"
@@ -205,10 +209,9 @@ import {
       <SidebarGroup>{/* A SidebarMenu of the app's pages */}</SidebarGroup>
     </SidebarContent>
     <SidebarFooter>
-      <AppAccount
-        user={{ name: "Dana Whitfield" }}
+      <SidebarAccount
+        name="Dana Whitfield"
         detail="dana.whitfield@aperia.com"
-        onSignOut={() => {}}
       />
     </SidebarFooter>
     <SidebarRail />
@@ -228,6 +231,8 @@ import {
   LayoutDashboardIcon,
   Building2Icon,
   SquareKanbanIcon,
+  ChevronsUpDownIcon,
+  LogOutIcon,
 } from "lucide-react"
 import {
   SidebarMenuItem,
@@ -240,14 +245,106 @@ import {
   SidebarTrigger,
   SidebarContent,
   SidebarFooter,
-  AppAccount,
   Badge,
   SidebarRail,
   AppMain,
   AppPane,
   AppHeader,
   AppContent,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  Avatar,
+  AvatarFallback,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuGroup,
+  DropdownMenuItem,
 } from "aperia-ds5"
+import { initials } from "aperia-ds5/format"
+
+function AccountMenu({
+  name,
+  detail,
+  items,
+  side,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+  side: "right" | "bottom"
+}) {
+  return (
+    <DropdownMenuContent
+      side={side}
+      align="end"
+      sideOffset={8}
+      className="w-56"
+    >
+      <DropdownMenuLabel className="flex flex-col items-start">
+        <span>{name}</span>
+        {typeof detail === "string" ? (
+          <span className="text-xs font-normal text-muted-foreground">
+            {detail}
+          </span>
+        ) : (
+          detail
+        )}
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      {items && (
+        <>
+          <DropdownMenuGroup>{items}</DropdownMenuGroup>
+          <DropdownMenuSeparator />
+        </>
+      )}
+      <DropdownMenuItem>
+        <LogOutIcon />
+        Log Out
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  )
+}
+
+function SidebarAccount({
+  name,
+  detail,
+  items,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+}) {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              tooltip={name}
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar>
+                <AvatarFallback>{initials(name)}</AvatarFallback>
+              </Avatar>
+              <span className="grid flex-1 text-left text-sm">
+                <span className="truncate font-medium">{name}</span>
+                {typeof detail === "string" ? (
+                  <span className="truncate text-xs">{detail}</span>
+                ) : (
+                  detail
+                )}
+              </span>
+              <ChevronsUpDownIcon className="ml-auto size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <AccountMenu name={name} detail={detail} items={items} side="right" />
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
 
 const onClick = (event: React.MouseEvent) => event.preventDefault()
 
@@ -290,10 +387,9 @@ function Shell({
         </SidebarHeader>
         <SidebarContent>{children}</SidebarContent>
         <SidebarFooter>
-          <AppAccount
-            user={{ name: "Dana Whitfield" }}
+          <SidebarAccount
+            name="Dana Whitfield"
             detail={<Badge variant="secondary">Sales Manager</Badge>}
-            onSignOut={() => {}}
           />
         </SidebarFooter>
         <SidebarRail />

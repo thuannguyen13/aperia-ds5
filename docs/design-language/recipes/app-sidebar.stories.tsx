@@ -9,7 +9,6 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import { AppSidebar, type AppPage } from "./app-sidebar"
-import { AppAccount } from "@/components/ui/app-shell/app-account"
 import { AppContent } from "@/components/ui/app-shell/app-content"
 import { AppHeader } from "@/components/ui/app-shell/app-header"
 import { AppMain, AppPane } from "@/components/ui/app-shell/app-main"
@@ -18,6 +17,7 @@ import {
   SidebarSearch,
 } from "@/components/ui/sidebar/sidebar-entries"
 import { SidebarProvider } from "@/components/ui/sidebar/sidebar"
+import { SidebarAccount } from "./account-menu"
 
 const meta: Meta<typeof AppSidebar> = {
   title: "Design Language/Recipes/AppSidebar",
@@ -73,7 +73,7 @@ export const Default: Story = {
           },
         ]}
         account={
-          <AppAccount
+          <SidebarAccount
             user={{ name: "Dana Whitfield" }}
             detail="dana.whitfield@aperia.com"
             onSignOut={() => {}}

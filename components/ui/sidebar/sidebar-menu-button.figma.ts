@@ -23,20 +23,49 @@ if (type === "Badge") {
     metadata: { nestable: true },
   }
 } else if (type === "Big Icon") {
-  const subtitle = figma.selectedInstance.getString("Subtitle Text")
+  // The picture is the Media swap: MediaAsset Type=Avatar holds an Avatar, which renders through avatar.figma.ts.
+  // MediaAsset Type=Icon (a logo or an icon) has no code part, so it prints a placement hint.
+  const avatar = figma.selectedInstance.findInstance("Avatar")
+  const media =
+    avatar.type === "INSTANCE"
+      ? avatar.executeTemplate().example
+      : figma.code`{/* The app's logo or icon */}`
+
+  // The line under the name is the Detail slot, shown by Subtitle. One connected instance, such as a role Badge,
+  // prints as it is; anything else, such as an email, sits in the detail line's span.
+  const detail = figma.selectedInstance.getBoolean("Subtitle")
+    ? figma.properties.slot("Detail")
+    : undefined
+  const parts = (detail ?? []).filter(
+    (section) => !(section.type === "CODE" && !section.code.trim())
+  )
+  const detailLine =
+    parts.length === 0
+      ? ""
+      : parts.length === 1 && parts[0].type === "INSTANCE"
+        ? figma.code`
+          ${detail}`
+        : figma.code`
+          <span className="truncate text-xs">${detail}</span>`
+
+  // Dropdown shows the chevron. Collapsed is the sidebar's state, not a prop, so both print the same code.
+  const chevron = figma.selectedInstance.getBoolean("Dropdown")
+    ? figma.code`
+        <ChevronsUpDownIcon className="ml-auto" />`
+    : ""
+
   template = {
     id: "SidebarMenuButton",
     imports: [
       'import { SidebarMenuButton } from "aperia-ds5"',
       'import { ChevronsUpDownIcon } from "lucide-react"',
     ],
-    example: figma.code`<SidebarMenuButton size="lg">
-        {/* Place the media (logo or avatar) here */}
-        <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="truncate font-medium">${figma.helpers.react.renderChildren(label)}</span>
-          <span className="truncate text-xs">${figma.helpers.react.renderChildren(subtitle)}</span>
-        </div>
-        <ChevronsUpDownIcon className="ml-auto" />
+    example: figma.code`{/* In SidebarFooter with an Avatar, this is the account row: wrap it in DropdownMenuTrigger asChild for the account menu (see the Sidebar docs). */}
+      <SidebarMenuButton size="lg" tooltip=${JSON.stringify(label)}>
+        ${media}
+        <span className="grid flex-1 text-left text-sm">
+          <span className="truncate font-medium">${figma.helpers.react.renderChildren(label)}</span>${detailLine}
+        </span>${chevron}
       </SidebarMenuButton>`,
     metadata: { nestable: true },
   }

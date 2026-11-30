@@ -1,7 +1,19 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { LogOutIcon } from "lucide-react"
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../dropdown-menu/dropdown-menu"
+import { initials } from "@/lib/format"
 import { Badge } from "../badge/badge"
 
-import { AppAccount } from "../app-shell/app-account"
 import { SidebarProvider } from "../sidebar/sidebar"
 import {
   TopBar,
@@ -10,6 +22,70 @@ import {
   TopBarSearch,
   TopBarStart,
 } from "./top-bar"
+
+/** The account's menu, which both forms open: the name over its detail, the app's items, and Log Out. */
+function AccountMenu({
+  name,
+  detail,
+  items,
+  side,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+  side: "right" | "bottom"
+}) {
+  return (
+    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+      <DropdownMenuLabel className="flex flex-col items-start">
+        <span>{name}</span>
+        {typeof detail === "string" ? (
+          <span className="text-xs font-normal text-muted-foreground">
+            {detail}
+          </span>
+        ) : (
+          detail
+        )}
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      {items && (
+        <>
+          <DropdownMenuGroup>{items}</DropdownMenuGroup>
+          <DropdownMenuSeparator />
+        </>
+      )}
+      <DropdownMenuItem>
+        <LogOutIcon />
+        Log Out
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  )
+}
+
+/** The account at the top bar's end, as an app builds it: the picture alone, whose menu drops below it. */
+function TopBarAccount({
+  name,
+  detail,
+  items,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Account, ${name}`}
+        className="flex shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+      >
+        <Avatar>
+          <AvatarFallback>{initials(name)}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <AccountMenu name={name} detail={detail} items={items} side="bottom" />
+    </DropdownMenu>
+  )
+}
 
 const meta: Meta<typeof TopBar> = {
   title: "Components/Navigation/Top Bar",
@@ -48,10 +124,9 @@ export const Default: Story = {
         <TopBarSearch onOpen={() => {}} />
       </TopBarContent>
       <TopBarEnd>
-        <AppAccount
-          user={{ name: "Dana Whitfield" }}
+        <TopBarAccount
+          name="Dana Whitfield"
           detail={<Badge variant="secondary">Sales Manager</Badge>}
-          onSignOut={() => {}}
         />
       </TopBarEnd>
     </TopBar>

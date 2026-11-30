@@ -65,18 +65,19 @@ const brand =
     ? brandText.textContent
     : "Product Name"
 
-// The footer's exposed "Account" instance (the Account set, 30602:1157) renders through its own template,
-// app-account.figma.ts, which reads the name and the role.
+// The footer's exposed "Account" layer is a SidebarMenuButton Type=Big Icon with an Avatar (the account row recipe).
+// It renders through sidebar-menu-button.figma.ts, which prints the picture, the name and the Detail slot. The layer
+// is named "Account", not "Sidebar / SidebarMenuButton", so the entries above leave it out.
 const accountInstance = instance.findInstance("Account")
 const account =
   accountInstance.type === "INSTANCE"
     ? accountInstance.executeTemplate().example
-    : figma.code`<AppAccount user={{ name: "User Name" }} onSignOut={signOut} />`
+    : figma.code`{/* The account row */}`
 
 export default {
   id: "Sidebar",
   imports: [
-    'import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarRail, SidebarTrigger, SidebarSearch, SidebarNotifications, AppAccount, AppMain } from "aperia-ds5"',
+    'import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarRail, SidebarTrigger, SidebarSearch, SidebarNotifications, AppMain } from "aperia-ds5"',
     'import { BellIcon } from "lucide-react"',
   ],
   example: figma.code`<SidebarProvider${collapsed ? " defaultOpen={false}" : ""}>
@@ -108,7 +109,11 @@ export default {
       </SidebarGroup>
     </SidebarContent>
     <SidebarFooter>
-      ${account}
+      <SidebarMenu>
+        <SidebarMenuItem>
+          ${account}
+        </SidebarMenuItem>
+      </SidebarMenu>
     </SidebarFooter>
     <SidebarRail />
   </Sidebar>

@@ -272,6 +272,11 @@ function Sidebar({
   )
 }
 
+// Aperia: on a touch screen (`pointer: coarse`), the shell's controls are touch targets of 44 and its bands 52, 4 around
+// a 44 row; a mouse or trackpad keeps 32 and 40. A tap focuses a button, and Radix opens a tooltip on focus, so the
+// shell's tooltips stay hidden on touch, where the button's own name (`aria-label`) is what a screen reader reads.
+const SHELL_TIP = "pointer-coarse:hidden"
+
 function SidebarTrigger({
   className,
   onClick,
@@ -303,7 +308,10 @@ function SidebarTrigger({
               data-sidebar="trigger"
               data-slot="sidebar-trigger"
               aria-label={label}
-              className={cn("w-auto shrink-0", className)}
+              className={cn(
+                "w-auto shrink-0 pointer-coarse:w-11 pointer-coarse:justify-center",
+                className
+              )}
               onClick={toggle}
               {...props}
             >
@@ -316,7 +324,8 @@ function SidebarTrigger({
               variant={variant}
               size={size}
               aria-label={label}
-              className={cn(className)}
+              // Aperia: a 44 touch target on a touch screen.
+              className={cn("pointer-coarse:size-11", className)}
               onClick={toggle}
               {...props}
             >
@@ -324,7 +333,7 @@ function SidebarTrigger({
             </Button>
           )}
         </TooltipTrigger>
-        <TooltipContent>{label}</TooltipContent>
+        <TooltipContent className={SHELL_TIP}>{label}</TooltipContent>
       </Tooltip>
     </BesideTrigger>
   )
@@ -398,7 +407,8 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
         data-slot="sidebar-header"
         data-sidebar="header"
         className={cn(
-          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
+          // Aperia: the shell's band, 40 (52 on a touch screen, around a 44 row).
+          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease) pointer-coarse:min-h-13",
           className
         )}
         {...props}
@@ -411,26 +421,17 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
  * Aperia: in the open inset sidebar the footer runs the sidebar's width and reaches its foot, so a button in it lines up
  * with the entries on both sides and its fill ends on the pane's bottom edge. Elsewhere it keeps 8px around it.
  */
-const InSidebarFooter = React.createContext(false)
-
-/** Whether a component renders inside a `SidebarFooter`, so one that sits in either bar, such as `AppAccount`, takes its look. */
-function useInSidebarFooter() {
-  return React.use(InSidebarFooter)
-}
-
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <InSidebarFooter value={true}>
-      <div
-        data-slot="sidebar-footer"
-        data-sidebar="footer"
-        className={cn(
-          "flex flex-col gap-2 px-[var(--sidebar-gutter,0.5rem)] pt-2 pb-[var(--sidebar-gutter,0.5rem)] transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
-          className
-        )}
-        {...props}
-      />
-    </InSidebarFooter>
+    <div
+      data-slot="sidebar-footer"
+      data-sidebar="footer"
+      className={cn(
+        "flex flex-col gap-2 px-[var(--sidebar-gutter,0.5rem)] pt-2 pb-[var(--sidebar-gutter,0.5rem)] transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -592,9 +593,11 @@ const sidebarMenuButtonVariants = cva(
           "shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
-        default: "h-8 text-sm",
+        // Aperia: 44 on a touch screen, a touch target; the collapsed rail keeps its 32 (`size-8!`).
+        default: "h-8 text-sm pointer-coarse:h-11",
         sm: "h-7 text-xs",
-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        // Aperia: a picture with two lines: 52 with a text detail, as Figma's Big Icon hugs, and never under 48.
+        lg: "h-auto min-h-12 text-sm group-data-[collapsible=icon]:p-0!",
       },
     },
     defaultVariants: {
@@ -665,6 +668,7 @@ function SidebarMenuButton({
         align="center"
         hidden={state !== "collapsed" || isMobile}
         {...tooltip}
+        className={cn(SHELL_TIP, tooltip.className)}
       />
     </Tooltip>
   )
@@ -686,7 +690,8 @@ function SidebarMenuAction({
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
       className={cn(
-        "absolute top-1.5 right-2 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-hover/menu-button:peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+        // Aperia: centered on its entry at every height, as the badge is.
+        "absolute top-1/2 right-2 flex aspect-square w-5 -translate-y-1/2 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-hover/menu-button:peer-data-[active=true]/menu-button:text-sidebar-primary-foreground after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
         showOnHover &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:opacity-0",
         className
@@ -705,7 +710,9 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute right-2 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-hover/menu-button:peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1",
+        // Aperia: centered on its entry at every height (32, 44 on a touch screen, 48 or more for lg), where shadcn sets
+        // a top for each size.
+        "pointer-events-none absolute top-1/2 right-2 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-primary-foreground peer-hover/menu-button:peer-data-[active=true]/menu-button:text-sidebar-primary-foreground",
         className
       )}
       {...props}
@@ -837,5 +844,4 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
-  useInSidebarFooter,
 }

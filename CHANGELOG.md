@@ -12,6 +12,31 @@
   not take part. An app that pushed sheets back in its own CSS (Sales Portal's `globals.css`) can drop that rule. The
   pushed sheet carries `data-stacked`.
 
+### Removed
+
+- **`AppAccount` (and `AppAccountProps`, `AppUser`):** build the account row from Sidebar parts; the Sidebar page shows
+  the recipe. In `SidebarFooter` it is a `SidebarMenuButton size="lg"` with an `Avatar`, the name over a detail and a
+  `ChevronsUpDown`, as the trigger of a `DropdownMenu` that opens to the right; in `TopBarEnd`, the `Avatar` alone as
+  the trigger, its menu below. The app lint config (`aperia-ds5/eslint`) flags the import with this message.
+
+### Changed
+
+- **`SidebarMenuButton size="lg"` hugs its content:** `h-auto min-h-12` in place of `h-12`, so a picture with two lines
+  (the account row with a text detail) is 52 and needs no height class. A row that fits in 48 stays 48.
+- **An entry's count and action sit centered on the entry** at every height (`SidebarMenuBadge`, `SidebarMenuAction`),
+  in place of a fixed top for each size, so they stay centered on a 44 touch entry.
+
+### Added: touch targets in the shell
+
+- **On a touch screen (`pointer: coarse`), the shell's controls are 44.** The sidebar's header, the pane header
+  (`AppHeader`) and `TopBar` are 52 tall, 4 around a 44 row, up from 40. `SidebarTrigger`, in the sidebar's header and
+  in the pane header, is 44 wide and tall, a `SidebarMenuButton` of the default size is 44 tall (Search and
+  Notifications too), and `TopBarSearch` is 44 tall. Icons stay 16. A mouse or a trackpad keeps 32 and 40, so a
+  laptop stays dense. The collapsed rail, a sub-entry, the `lg` size and the account row keep their sizes.
+- **The shell's tooltips stay hidden on a touch screen**, on `SidebarTrigger` and on a rail entry's name, where each
+  button keeps its `aria-label`. Other tooltips are unchanged.
+- `AppHeader`'s bar carries `data-slot="app-header"`.
+
 ## 0.4.0
 
 ### Breaking: components removed

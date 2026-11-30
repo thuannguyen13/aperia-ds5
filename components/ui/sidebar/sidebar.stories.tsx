@@ -4,9 +4,11 @@ import { Badge } from "../badge/badge"
 import {
   BellIcon,
   Building2Icon,
+  ChevronsUpDownIcon,
   CalendarCheckIcon,
   ChevronRightIcon,
   LayoutDashboardIcon,
+  LogOutIcon,
   PlusIcon,
   SettingsIcon,
   SquareKanbanIcon,
@@ -34,7 +36,17 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "./sidebar"
-import { AppAccount } from "../app-shell/app-account"
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../dropdown-menu/dropdown-menu"
+import { initials } from "@/lib/format"
 import { AppContent } from "../app-shell/app-content"
 import { AppHeader } from "../app-shell/app-header"
 import { AppMain, AppPane } from "../app-shell/app-main"
@@ -52,6 +64,89 @@ const SidebarFrame = ({ children }: { children: React.ReactNode }) => (
     {children}
   </div>
 )
+
+/** The account's menu, which both forms open: the name over its detail, the app's items, and Log Out. */
+function AccountMenu({
+  name,
+  detail,
+  items,
+  side,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+  side: "right" | "bottom"
+}) {
+  return (
+    <DropdownMenuContent side={side} align="end" sideOffset={8} className="w-56">
+      <DropdownMenuLabel className="flex flex-col items-start">
+        <span>{name}</span>
+        {typeof detail === "string" ? (
+          <span className="text-xs font-normal text-muted-foreground">
+            {detail}
+          </span>
+        ) : (
+          detail
+        )}
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      {items && (
+        <>
+          <DropdownMenuGroup>{items}</DropdownMenuGroup>
+          <DropdownMenuSeparator />
+        </>
+      )}
+      <DropdownMenuItem>
+        <LogOutIcon />
+        Log Out
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  )
+}
+
+/**
+ * The account in the sidebar's footer, as an app builds it from the parts: the picture, the name over a detail (an
+ * email or a role Badge) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
+ */
+function SidebarAccount({
+  name,
+  detail,
+  items,
+}: {
+  name: string
+  detail?: React.ReactNode
+  items?: React.ReactNode
+}) {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              tooltip={name}
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar>
+                <AvatarFallback>{initials(name)}</AvatarFallback>
+              </Avatar>
+              <span className="grid flex-1 text-left text-sm">
+                <span className="truncate font-medium">{name}</span>
+                {typeof detail === "string" ? (
+                  <span className="truncate text-xs">{detail}</span>
+                ) : (
+                  detail
+                )}
+              </span>
+              <ChevronsUpDownIcon className="ml-auto size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <AccountMenu name={name} detail={detail} items={items} side="right" />
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
 
 const meta: Meta<typeof Sidebar> = {
   title: "Components/Navigation/Sidebar",
@@ -122,10 +217,9 @@ function SidebarUsage({ children }: { children: React.ReactNode }) {
           <SidebarGroup>{/* A SidebarMenu of the app's pages */}</SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <AppAccount
-            user={{ name: "Dana Whitfield" }}
+          <SidebarAccount
+            name="Dana Whitfield"
             detail="dana.whitfield@aperia.com"
-            onSignOut={() => {}}
           />
         </SidebarFooter>
         <SidebarRail />
@@ -166,10 +260,9 @@ function Shell({
         </SidebarHeader>
         <SidebarContent>{children}</SidebarContent>
         <SidebarFooter>
-          <AppAccount
-            user={{ name: "Dana Whitfield" }}
+          <SidebarAccount
+            name="Dana Whitfield"
             detail={<Badge variant="secondary">Sales Manager</Badge>}
-            onSignOut={() => {}}
           />
         </SidebarFooter>
         <SidebarRail />

@@ -30,6 +30,7 @@ const restrictedImports = [
 // told the replacement rather than only that the import is missing.
 const REMOVED = [
   [["RelativeTime"], 'Use `ago()` from "aperia-ds5/format" in the app\'s own markup.'],
+  [["AppAccount", "AppAccountProps", "AppUser"], "Build the account row from the `Sidebar` parts (`SidebarMenuButton size=\"lg\"`, `Avatar`, `DropdownMenu`): the Sidebar page shows the recipe."],
   [["AspectRatio"], "Use Tailwind's `aspect-*` class on the picture or its box, such as `aspect-video`."],
   [
     ["Carousel", "CarouselContent", "CarouselItem", "CarouselPrevious", "CarouselNext", "useCarousel", "CarouselApi"],

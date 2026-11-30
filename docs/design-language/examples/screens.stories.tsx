@@ -8,7 +8,6 @@ import {
 } from "lucide-react"
 import {
   Badge,
-  AppAccount,
   AppContent,
   AppHeader,
   SidebarNotifications,
@@ -27,6 +26,7 @@ import { ProspectsPage } from "./list-page.example"
 import { RecordPageContent } from "./record-page.example"
 import { DashboardPage } from "./dashboard.example"
 import { SettingsPageContent } from "./settings-page.example"
+import { SidebarAccount } from "../recipes/account-menu"
 
 // The four standard screens in the real app shell, each the whole window, for the desktop and phone frames on their
 // Examples pages (`Devices` in before-after.tsx). Hidden from the sidebar.
@@ -81,7 +81,7 @@ function Shell({
         currentPath={path}
         link={FrameLink}
         account={
-          <AppAccount
+          <SidebarAccount
             user={{ name: "Dana Whitfield" }}
             detail={<Badge variant="secondary">Sales Manager</Badge>}
             onSignOut={() => {}}

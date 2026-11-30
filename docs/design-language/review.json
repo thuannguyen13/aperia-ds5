@@ -66,7 +66,7 @@
     "foundations/accessibility.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. "
+      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. "
     },
     "foundations/app-shell.md": {
       "state": "reviewed",
@@ -181,7 +181,7 @@
     "components/dropdown-menu.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. "
     },
     "components/alert.md": {
       "state": "look-again",
@@ -200,8 +200,8 @@
     },
     "components/tooltip.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles removed: the case rule lives on Copy; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles removed: the case rule lives on Copy; \"users\" for people. The shell's tooltips hide on a touch screen. "
     },
     "components/hover-card.md": {
       "state": "look-again",
@@ -280,18 +280,18 @@
     },
     "components/app-shell.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. "
     },
     "components/sidebar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). "
     },
     "components/top-bar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the bar is 52 and Search 44. The account in the bar is built from the parts. "
     },
     "components/breadcrumb.md": {
       "state": "look-again",

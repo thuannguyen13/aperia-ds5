@@ -78,3 +78,51 @@ test.describe("Overlays belong to the window", () => {
     expect(toast.x, "over the second pane, not inside the first").toBeGreaterThan(second.x)
   })
 })
+
+// Touch targets in the pane header and the top bar (docs/design-language/pages/components/app-shell.md and
+// top-bar.md, Behavior). A Chromium context with `isMobile` and `hasTouch` reports `pointer: coarse`. Heights are the
+// inner box (`clientHeight`), without the pane header's divider.
+const BESIDE = "components-navigation-app-shell--top-bar-beside-a-sidebar"
+const PHONE_SHELL = "components-navigation-app-shell--phone"
+const heightOf = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((element) => element.clientHeight)
+const sideOf = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      return { width: Math.round(box.width), height: Math.round(box.height) }
+    })
+
+test.describe("Touch targets in the bars, on a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test("On a touch screen, the pane header's band is 52 and its sidebar button 44", async ({ page }) => {
+    await openStory(page, PHONE_SHELL)
+    expect(await heightOf(page, "[data-slot=app-header]")).toBe(52)
+    expect(await sideOf(page, "[data-slot=app-header] [data-slot=sidebar-trigger]")).toEqual({ width: 44, height: 44 })
+  })
+
+  test("On a touch screen, the bar is 52 tall, 4 around a 44 row", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await openStory(page, BESIDE)
+    expect(await heightOf(page, "[data-slot=top-bar]")).toBe(52)
+  })
+})
+
+test.describe("Touch targets in the bars, with a mouse", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test("With a mouse or a trackpad, the pane header's band is 40 and its sidebar button 32", async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 800 })
+    await openStory(page, PHONE_SHELL)
+    expect(await heightOf(page, "[data-slot=app-header]")).toBe(40)
+    expect(await sideOf(page, "[data-slot=app-header] [data-slot=sidebar-trigger]")).toEqual({ width: 32, height: 32 })
+  })
+
+  test("With a mouse or a trackpad, it is 40", async ({ page }) => {
+    await openStory(page, BESIDE)
+    expect(await heightOf(page, "[data-slot=top-bar]")).toBe(40)
+  })
+})

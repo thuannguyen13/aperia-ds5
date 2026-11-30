@@ -2,7 +2,6 @@ import { useState, type ComponentProps, type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ExternalLinkIcon, ListChecksIcon, StoreIcon } from "lucide-react"
 import {
-  AppAccount,
   AppContent,
   AppHeader,
   SidebarSearch,
@@ -50,6 +49,7 @@ import {
 } from "@/components/ui/chart"
 import { formatDate, initials, percent } from "@/lib/format"
 import { MoneyValue, StatTile, TitledCard } from "../recipes"
+import { SidebarAccount } from "../recipes/account-menu"
 
 // Titan's three screens rebuilt from aperia-ds5, each in the real app shell and the whole window, for the desktop and
 // phone frames on the Examples pages. Hidden from the sidebar. Every name and number is invented demo data.
@@ -106,7 +106,7 @@ function Shell({
         currentPath={path}
         link={FrameLink}
         account={
-          <AppAccount
+          <SidebarAccount
             user={{ name: "Dana Ruiz" }}
             detail={<Badge variant="secondary">Analyst</Badge>}
             onSignOut={() => {}}
