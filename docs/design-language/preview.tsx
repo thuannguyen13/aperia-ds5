@@ -22,9 +22,14 @@ export function PreviewBadge({ className }: { className?: string }) {
   return (
     // Reset what a title passes down (its tight letter spacing, and its line height through --tw-leading), so the
     // badge keeps the Badge's own text style, the Small label on Typography (text-xs, 16px line).
+    // The docs site is the app here, and a page in Preview is a state, so the badge takes the warning pair that the
+    // examples use for an app's amber status (examples/app-status.tsx, Sales Portal's values), in Light and Dark.
     <Badge
       variant="secondary"
-      className={cn("leading-4 tracking-normal", className)}
+      className={cn(
+        "bg-[#fbeed3] leading-4 tracking-normal text-[#7a4c07] dark:bg-[#3a2c0c] dark:text-[#e8c470]",
+        className
+      )}
     >
       Preview
     </Badge>
