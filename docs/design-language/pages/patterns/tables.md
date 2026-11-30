@@ -18,7 +18,8 @@ It fits the records that are a page's subject, such as prospects, and the record
 
 ## Principles
 
-- **A row is the way into its record.** A click anywhere on a row opens the record, so users never hunt for a link.
+- **A record opens from its name.** The name is a link, so users see what opens the record and can open it in a new tab.
+- **Anything users can click in a cell is in the Link color.** Everything else is plain text, so users see at a glance what responds.
 - **Groups read as one block.** A heading band names each group and, when it has one, carries its total, so users see each group's size before reading its rows.
 
 ## The app decides
@@ -56,12 +57,13 @@ When a row has 2 actions or fewer, show them as buttons, with no menu. A button 
 
 - A list page's table is `DataTable` from `aperia-ds5/data-table`. Build one from its parts only for a different layout, actions on selected rows, or server paging. See [Data Table](../components/data-table.md).
 - Build any other table from [`Table`](../components/table.md). In a card, put it straight inside, as in [Card](../components/card.md).
+- The record's name, and anything else users can click in a cell, is a `RecordLink`, which [Table](../components/table.md) describes. A row takes no click of its own.
 - A row's menu is a [`DropdownMenu`](../components/dropdown-menu.md) that an icon button named More Actions opens, in the table's last column.
 
 ### Scroll table
 
 Build the scroll table in the app as a `div` around `Table`. The region takes keyboard focus and a name, because the
-table holds nothing to Tab to and its own scroll is out of the keyboard's reach.
+table's own scroll is out of the keyboard's reach, even when its cells hold links to Tab to.
 
 ```tsx
 <div
@@ -94,5 +96,5 @@ can be reordered.
 ```
 
 - The band keeps the `muted` fill under the pointer, so it never reads as a hovered row.
-- A row opens its record on its own page or in a sheet; see [Forms in Sheets](forms-in-sheets.md) for which. In a view with several panes, it opens in the pane beside the table, as the rule to show details in a pane on [App Shell](../foundations/app-shell.md) says.
+- A record opens from its name on its own page or in a sheet; see [Forms in Sheets](forms-in-sheets.md) for which. In a view with several panes, it opens in the pane beside the table, as the rule to show details in a pane on [App Shell](../foundations/app-shell.md) says.
 - A group's heading band holds the group's name and, at its end, a total or buttons.

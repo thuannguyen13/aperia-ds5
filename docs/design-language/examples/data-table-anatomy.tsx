@@ -6,6 +6,7 @@ import {
 } from "aperia-ds5/data-table"
 import { PlusIcon } from "lucide-react"
 import { Anatomy, AnatomyPart } from "../anatomy"
+import { NameLink } from "./shared"
 
 // The Anatomy drawing of the Data Table page: the component alone, with every part turned on. The part list is the
 // legend below; each part is marked in its order.
@@ -26,7 +27,11 @@ const money = (value: number) =>
   }).format(value)
 
 const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
-  { accessorKey: "merchant", header: "Merchant" },
+  {
+    accessorKey: "merchant",
+    header: "Merchant",
+    cell: ({ row }) => <NameLink>{row.original.merchant}</NameLink>,
+  },
   { accessorKey: "stage", header: "Stage" },
   {
     accessorKey: "volume",

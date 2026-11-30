@@ -29,7 +29,7 @@ import {
   TableRow,
   UNSORTED,
   filterRows,
-  opensOnClick,
+  RecordLink,
   pageRows,
   sortRows,
   type AppCrumbs,
@@ -210,11 +210,12 @@ function QueuesPage() {
               </TableHeader>
               <TableBody>
                 {rows.map((row) => (
-                  <TableRow
-                    key={row.name}
-                    {...opensOnClick(`Open ${row.name}`, () => {})}
-                  >
-                    <TableCell className="font-medium">{row.name}</TableCell>
+                  <TableRow key={row.name}>
+                    <TableCell>
+                      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+                        {row.name}
+                      </RecordLink>
+                    </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {count(row.alerted)}
                     </TableCell>
@@ -504,12 +505,13 @@ function MerchantsPage() {
               </TableHeader>
               <TableBody>
                 {rows.map((row) => (
-                  <TableRow
-                    key={row.mid}
-                    {...opensOnClick(`Open ${row.name}`, () => {})}
-                  >
+                  <TableRow key={row.mid}>
                     <TableCell className="tabular-nums">{row.mid}</TableCell>
-                    <TableCell className="font-medium">{row.name}</TableCell>
+                    <TableCell>
+                      <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+                        {row.name}
+                      </RecordLink>
+                    </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {row.mcc}
                     </TableCell>

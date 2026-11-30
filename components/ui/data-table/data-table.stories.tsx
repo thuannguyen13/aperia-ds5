@@ -18,6 +18,7 @@ import {
   DataTablePagination,
   DataTableToolbar,
   isDataTableEmpty,
+  RecordLink,
   useDataTable,
   type ColumnDef,
   type DataTableFeatures,
@@ -157,7 +158,16 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
     ),
     enableHiding: false,
   },
-  { accessorKey: "merchant", header: "Merchant" },
+  {
+    accessorKey: "merchant",
+    header: "Merchant",
+    // The record opens from its name, a link to its page.
+    cell: ({ row }) => (
+      <RecordLink href={`#merchant-${row.original.id}`}>
+        {row.original.merchant}
+      </RecordLink>
+    ),
+  },
   {
     accessorKey: "status",
     header: "Status",

@@ -5,6 +5,9 @@
 // the recharts primitives live under "aperia-ds5/chart".
 export * from "@tanstack/react-table"
 
+// The record's name, which opens its record, for a column's `cell`. Also in the root barrel beside Table's parts.
+export { RecordLink, type RecordLinkProps } from "../table/record-link"
+
 export {
   DataTable,
   DataTableContent,

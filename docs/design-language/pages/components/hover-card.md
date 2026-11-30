@@ -118,6 +118,8 @@ card exists, and a touch screen cannot be counted on to open it.
   link.
 - The link is the app's own link, so users can still open it in a new tab.
 - A trigger that is neither a link nor a button, such as a count in a `span`, takes `tabIndex={0}`.
+- In a table cell, the trigger is a `RecordLink`, so it is in the Link color like everything else users can click in a
+  cell. See [Table](table.md).
 - A list in the card is [`Item`](item.md) rows in an `ItemGroup`.
 - A card that the app opens itself, such as on a tap, takes `open` and `onOpenChange`.
 - A shorter wait before the card opens is `openDelay` on `HoverCard`, in milliseconds.

@@ -147,7 +147,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | A list page's table | [`DataTable`](https://aperia-ds5.vercel.app/llms/components/data-table.md), or its parts for another layout, actions on selected rows, or server paging |
 | Search, filters, Sort, and actions above another list | [`ListToolbar`](https://aperia-ds5.vercel.app/llms/components/list-toolbar.md) and [`SortControl`](https://aperia-ds5.vercel.app/llms/components/sort-control.md) |
 | A list's count and pages | [`ListPager`](https://aperia-ds5.vercel.app/llms/components/list-pager.md) |
-| Any other table | [`Table`](https://aperia-ds5.vercel.app/llms/components/table.md), with `opensOnClick` on each row that opens its record |
+| Any other table | [`Table`](https://aperia-ds5.vercel.app/llms/components/table.md), with the record's name in a `RecordLink` |
 | A row's actions | A More actions [`DropdownMenu`](https://aperia-ds5.vercel.app/llms/components/dropdown-menu.md) ([Tables](https://aperia-ds5.vercel.app/llms/patterns/tables.md)) |
 | Rows users order by hand | [`SortableList`](https://aperia-ds5.vercel.app/llms/components/sortable-list.md) |
 | Adding or editing a record | [`FormSheet`](https://aperia-ds5.vercel.app/llms/components/sheet-form.md) around `SheetForm` |
@@ -211,6 +211,8 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] A list has a toolbar built by hand ([List Toolbar](https://aperia-ds5.vercel.app/llms/patterns/list-toolbar.md)).
 - [ ] A row has an Open button, or an icon button for every action, against the row-actions rule on
       [Tables](https://aperia-ds5.vercel.app/llms/patterns/tables.md).
+- [ ] A row opens on a click, a record's name is plain text, or something users can click in a cell is not in the
+      Link color ([Table](https://aperia-ds5.vercel.app/llms/components/table.md), the rule to link the record's name).
 - [ ] A list or card with nothing in it shows bare text
       ([Empty States](https://aperia-ds5.vercel.app/llms/foundations/empty-states.md)).
 - [ ] A card draws its own header, has Show and Hide buttons, or repeats the page's or panel's title

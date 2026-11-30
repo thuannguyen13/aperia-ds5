@@ -19,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "../table/table"
+import { RecordLink } from "../table/record-link"
 
 const meta: Meta<typeof Card> = {
   title: "Components/Containment/Card",
@@ -88,7 +89,9 @@ export const Titled: Story = {
         <TableBody>
           {TASKS.map((task) => (
             <TableRow key={task.name}>
-              <TableCell>{task.name}</TableCell>
+              <TableCell>
+                <RecordLink href="#" onClick={(event) => event.preventDefault()}>{task.name}</RecordLink>
+              </TableCell>
               <TableCell>{task.due}</TableCell>
             </TableRow>
           ))}

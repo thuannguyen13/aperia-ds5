@@ -9,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table/table"
+import { RecordLink } from "@/components/ui/table/record-link"
 import { TitledCard } from "./titled-card"
 import { money } from "@/lib/format"
 
@@ -80,7 +81,9 @@ export const InTable: Story = {
           <TableBody>
             {MERCHANTS.map((m) => (
               <TableRow key={m.name}>
-                <TableCell>{m.name}</TableCell>
+                <TableCell>
+                  <RecordLink href="#" onClick={(event) => event.preventDefault()}>{m.name}</RecordLink>
+                </TableCell>
                 <TableCell className="tabular-nums">{m.mcc}</TableCell>
                 <TableCell className="text-right tabular-nums">
                   {m.chargebacks === null ? <EmptyValue /> : m.chargebacks}

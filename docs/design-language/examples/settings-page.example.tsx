@@ -2,7 +2,6 @@ import { Fragment, useState } from "react"
 import { toast } from "aperia-ds5"
 import { PlusIcon } from "lucide-react"
 import {
-  Badge,
   Button,
   Label,
   PageHeader,
@@ -23,10 +22,9 @@ import {
   TableRow,
   Toaster,
   moveItem,
-  opensOnClick,
+  RecordLink,
 } from "aperia-ds5"
 import { TableGroupRow, TitledCard } from "../recipes"
-import { cn } from "@/lib/utils"
 
 // A settings page as an example: one titled card for each set of options, each change saved where it is made. The
 // cards stand in for an app's own (its stages, its lost reasons, its roles), as on Editable Option List and Roles and
@@ -54,7 +52,7 @@ const REASONS = [
   { name: "No response", inUse: 0 },
 ]
 
-/** Stages: grouped, in an order that matters, so each row has a grip. A row opens the stage's sheet. */
+/** Stages: grouped, in an order that matters, so each row has a grip. A stage opens in a sheet from its name. */
 function StagesCard() {
   const [stages, setStages] = useState(STAGES)
   function reorder(group: Stage["group"], from: number, to: number) {
@@ -102,26 +100,19 @@ function StagesCard() {
               >
                 {rows.map((stage) => (
                   <SortableRow key={stage.id} id={stage.id}>
-                    {(row, handle) => {
-                      const opens = opensOnClick(`Open ${stage.name}`, () => {})
-                      return (
-                        <TableRow
-                          {...row}
-                          {...opens}
-                          className={cn(row.className, opens.className)}
-                        >
-                          <TableCell className="w-10 py-1 pl-2">
-                            {handle(`Reorder ${stage.name}`)}
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant="outline">{stage.name}</Badge>
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">
-                            {stage.inUse}
-                          </TableCell>
-                        </TableRow>
-                      )
-                    }}
+                    {(row, handle) => (
+                      <TableRow {...row}>
+                        <TableCell className="w-10 py-1 pl-2">
+                          {handle(`Reorder ${stage.name}`)}
+                        </TableCell>
+                        <TableCell>
+                          <RecordLink onClick={() => {}}>{stage.name}</RecordLink>
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">
+                          {stage.inUse}
+                        </TableCell>
+                      </TableRow>
+                    )}
                   </SortableRow>
                 ))}
               </SortableList>
@@ -155,11 +146,10 @@ function ReasonsCard() {
         </TableHeader>
         <TableBody>
           {REASONS.map((reason) => (
-            <TableRow
-              key={reason.name}
-              {...opensOnClick(`Open ${reason.name}`, () => {})}
-            >
-              <TableCell>{reason.name}</TableCell>
+            <TableRow key={reason.name}>
+              <TableCell>
+                <RecordLink onClick={() => {}}>{reason.name}</RecordLink>
+              </TableCell>
               <TableCell className="text-right tabular-nums">
                 {reason.inUse}
               </TableCell>

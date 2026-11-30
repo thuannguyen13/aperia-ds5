@@ -19,7 +19,7 @@ import {
 } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { StateCards, forceState } from "../states"
-import { TaskTable, TitledCard, Wide } from "./shared"
+import { NameLink, TaskTable, TitledCard, Wide } from "./shared"
 import { DetailRow, DetailSection, StatTile } from "../recipes"
 
 const add = (
@@ -55,7 +55,9 @@ function ProspectsPage({ titled }: { titled: boolean }) {
       <TableBody>
         {PROSPECTS.map(([name, stage]) => (
           <TableRow key={name}>
-            <TableCell className="font-medium">{name}</TableCell>
+            <TableCell>
+              <NameLink>{name}</NameLink>
+            </TableCell>
             <TableCell>{stage}</TableCell>
           </TableRow>
         ))}

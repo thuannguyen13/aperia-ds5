@@ -103,6 +103,33 @@ export default defineConfig([
     },
   },
 
+  // A table row no longer opens on click (0.4.0): stories, examples and recipes link the record's name with
+  // `RecordLink`. The deprecated helpers stay only for apps on 0.3.x, so nothing in the repo uses them.
+  {
+    files: UI,
+    ignores: ["components/ui/app-shell/index.ts", "components/ui/app-shell/open-record.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "aperia-ds5",
+              importNames: ["opensOnClick", "openable"],
+              message: "Deprecated: a row no longer opens on click. Put the record's name in a `RecordLink` (`href` for its page, `onClick` for a sheet).",
+            },
+          ],
+          patterns: [
+            {
+              group: ["**/open-record"],
+              message: "Deprecated: a row no longer opens on click. Put the record's name in a `RecordLink` (`href` for its page, `onClick` for a sheet).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // The docs' pictures draw the real component, except on a page with no component at all, which draws a wireframe.
   // The wireframes are listed here, once, each with its reason.
   {

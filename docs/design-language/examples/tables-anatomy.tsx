@@ -8,10 +8,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  opensOnClick,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { IconButton, TableGroupRow } from "../recipes"
+import { NameLink } from "./shared"
 import { forceState, useForcedStates } from "../states"
 
 // The Anatomy drawing of the Tables pattern page: a table of records as it sits on a list page. It shows only what the
@@ -48,10 +48,11 @@ function TableDrawing() {
           {ROWS.map((row, index) => (
             <TableRow
               key={row.name}
-              {...opensOnClick(row.name, () => {})}
               {...(index === 0 ? forceState("hover") : {})}
             >
-              <TableCell>{row.name}</TableCell>
+              <TableCell>
+                <NameLink>{row.name}</NameLink>
+              </TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>

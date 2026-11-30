@@ -8,8 +8,7 @@ import { test, expect, openStory } from "../support"
 // text than they store (Shown Text) and a table whose app owns the search (App Owns the Search).
 //
 // Not tested yet (open for porting): the toolbar, box and footer layout; a wide table scrolling sideways; plain text
-// cut at 320; the phone toolbar; page 1 after a filter; a row that opens (click, Enter, Space, one Tab stop, its
-// label); the Selected state.
+// cut at 320; the phone toolbar; page 1 after a filter; the fill under the pointer (tested on Table); the Selected state.
 
 const story = (name: string) =>
   `components-lists-and-tables-data-table--${name}`
@@ -346,5 +345,23 @@ test.describe("Clear Filters", () => {
     await page.keyboard.press("Enter")
     await expect(clear).toHaveCount(0)
     await expect(search(page)).toBeFocused()
+  })
+})
+
+test.describe("Opening a record", () => {
+  test("A record opens from its name, a link in its row, and a click elsewhere on the row does nothing.", async ({
+    page,
+  }) => {
+    // Default's Merchant column links each name to "#merchant-<id>".
+    await openStory(page, story("default"))
+    const row = root(page)
+      .locator("[data-slot=table-body] [data-slot=table-row]")
+      .filter({ hasText: "Harbor Coffee" })
+    await row.locator("td").filter({ hasText: "@" }).click()
+    expect(await page.evaluate(() => window.location.hash), "a click on the email opens nothing").toBe("")
+    const name = row.getByRole("link", { name: "Harbor Coffee" })
+    await expect(name).toHaveAttribute("href", /^#merchant-/)
+    await name.click()
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#merchant-/)
   })
 })

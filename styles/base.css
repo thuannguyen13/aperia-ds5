@@ -281,11 +281,10 @@
   body {
     @apply bg-background font-sans text-foreground;
   }
-  /* Everything clickable shows the pointer, including a row that opens its record (data-opens, opensOnClick). */
+  /* Everything clickable shows the pointer. A table row keeps the arrow (TableRow): only the link or button in it shows the hand. */
   :is(
     button,
     [role="button"],
-    [data-opens],
     [role="tab"],
     [role="checkbox"],
     [role="radio"],

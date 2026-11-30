@@ -283,7 +283,7 @@ A board or wide table renders `<FullWidth />` to fill the pane.
 `TooltipProvider` goes around the shell once: the sidebar's tooltips need it.
 
 Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<RecordActions … />}`, `properties`); its
-title fills the breadcrumb's last crumb. A table row opens its record with `<TableRow {...opensOnClick(label, open)}>`.
+title fills the breadcrumb's last crumb. A table opens a record from its name: `<TableCell><RecordLink href={…}>{name}</RecordLink></TableCell>`.
 The stories under Components/Navigation/App Shell show a list page, a record page, Dark and phone width.
 
 ## Agent skill

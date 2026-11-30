@@ -64,9 +64,9 @@
       "note": "Card index."
     },
     "foundations/accessibility.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A record in a table opens from its name, a link, not from its row."
     },
     "foundations/app-shell.md": {
       "state": "reviewed",
@@ -99,9 +99,9 @@
       "note": ""
     },
     "foundations/surfaces-and-elevation.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer."
     },
     "foundations/motion.md": {
       "state": "reviewed",
@@ -205,8 +205,8 @@
     },
     "components/hover-card.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A trigger in a table cell is in the Link color. "
     },
     "components/progress.md": {
       "state": "look-again",
@@ -235,13 +235,13 @@
     },
     "components/card.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Examples: the names in tables are links. "
     },
     "components/item.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "The comparison with a table row is gone: rows no longer open on click. "
     },
     "components/dialog.md": {
       "state": "look-again",
@@ -390,13 +390,13 @@
     },
     "components/table.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles moved to Composition: they were conventions for one kind of column; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. "
     },
     "components/data-table.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A record opens from its name (a link), not from a click on the row. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -435,13 +435,13 @@
     },
     "components/list-toolbar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Example: the names in the table are links. "
     },
     "components/sort-control.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Example: the names in the table are links. "
     },
     "components/list-pager.md": {
       "state": "look-again",
@@ -530,8 +530,8 @@
     },
     "patterns/tables.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "New principles: a record opens from its name, and anything users can click in a cell is in the Link color. "
     },
     "patterns/reordering.md": {
       "state": "look-again",

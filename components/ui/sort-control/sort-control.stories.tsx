@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "../table/table"
+import { RecordLink } from "../table/record-link"
 import { formatDate } from "@/lib/format"
 
 const meta: Meta<typeof SortControl> = {
@@ -102,7 +103,9 @@ function QueueTable({ rows }: { rows: Queue[] }) {
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
-            <TableCell>{row.name}</TableCell>
+            <TableCell>
+              <RecordLink href="#" onClick={(event) => event.preventDefault()}>{row.name}</RecordLink>
+            </TableCell>
             <TableCell className="text-right tabular-nums">
               {row.open}
             </TableCell>

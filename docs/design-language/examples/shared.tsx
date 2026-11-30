@@ -6,10 +6,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  opensOnClick,
+  RecordLink,
 } from "aperia-ds5"
 
 export { EmptyMessage, IconButton, TitledCard } from "../recipes"
+
+/**
+ * A record's name as the docs show it: a link to the record's page, as an app writes it, that stays on the docs page
+ * when clicked.
+ */
+export function NameLink({ children }: { children: ReactNode }) {
+  return (
+    <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+      {children}
+    </RecordLink>
+  )
+}
 
 export const TASKS = [
   {
@@ -46,11 +58,10 @@ export function TaskTable({
       </TableHeader>
       <TableBody>
         {TASKS.map((t) => (
-          <TableRow
-            key={t.name}
-            {...(extra ? {} : opensOnClick(t.name, () => {}))}
-          >
-            <TableCell>{t.name}</TableCell>
+          <TableRow key={t.name}>
+            <TableCell>
+              <NameLink>{t.name}</NameLink>
+            </TableCell>
             {!extra && <TableCell>{t.owner}</TableCell>}
             <TableCell>{t.due}</TableCell>
             {extra && <TableCell className="text-right">{extra(t)}</TableCell>}

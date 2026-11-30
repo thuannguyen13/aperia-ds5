@@ -14,7 +14,7 @@ import { PlusIcon } from "lucide-react"
 import { DoDont, Example, LiveOptions } from "../blocks"
 import { StateCards } from "../states"
 import { dataTableAnatomy } from "./data-table-anatomy"
-import { Wide } from "./shared"
+import { NameLink, Wide } from "./shared"
 
 type Merchant = { merchant: string; volume: number }
 
@@ -35,7 +35,11 @@ const money = (value: number) =>
 
 /** The Volume column as an app writes it: `meta.align` moves the heading with its numbers. */
 const aligned: ColumnDef<DataTableFeatures, Merchant>[] = [
-  { accessorKey: "merchant", header: "Merchant" },
+  {
+    accessorKey: "merchant",
+    header: "Merchant",
+    cell: ({ row }) => <NameLink>{row.original.merchant}</NameLink>,
+  },
   {
     accessorKey: "volume",
     header: "Volume",
@@ -116,7 +120,11 @@ const ROWS: Row[] = [
 ]
 
 const wide: ColumnDef<DataTableFeatures, Row>[] = [
-  { accessorKey: "merchant", header: "Merchant" },
+  {
+    accessorKey: "merchant",
+    header: "Merchant",
+    cell: ({ row }) => <NameLink>{row.original.merchant}</NameLink>,
+  },
   {
     accessorKey: "stage",
     header: "Stage",

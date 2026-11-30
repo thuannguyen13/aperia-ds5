@@ -16,12 +16,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  opensOnClick,
+  RecordLink,
 } from "aperia-ds5"
 import { DoDont, Example } from "../blocks"
 import { forceState, useForcedStates } from "../states"
 import { tableAnatomy } from "./table-anatomy"
-import { IconButton, TaskTable, TitledCard, Wide } from "./shared"
+import { IconButton, NameLink, TaskTable, TitledCard, Wide } from "./shared"
 
 const CONTACTS = [
   {
@@ -49,11 +49,10 @@ function Contacts({ links }: { links: boolean }) {
       </TableHeader>
       <TableBody>
         {CONTACTS.map((c) => (
-          <TableRow
-            key={c.name}
-            {...(links ? {} : opensOnClick(c.name, () => {}))}
-          >
-            <TableCell>{c.name}</TableCell>
+          <TableRow key={c.name}>
+            <TableCell>
+              <NameLink>{c.name}</NameLink>
+            </TableCell>
             <TableCell className="tabular-nums">
               {links ? <span className={link}>{c.phone}</span> : c.phone}
             </TableCell>
@@ -103,8 +102,10 @@ function Deals() {
       </TableHeader>
       <TableBody>
         {DEALS.map((d) => (
-          <TableRow key={d.name} {...opensOnClick(d.name, () => {})}>
-            <TableCell>{d.name}</TableCell>
+          <TableRow key={d.name}>
+            <TableCell>
+              <NameLink>{d.name}</NameLink>
+            </TableCell>
             <TableCell>
               <Badge variant="outline">{d.stage}</Badge>
             </TableCell>
@@ -140,14 +141,17 @@ function inCard(table: React.ReactNode) {
   )
 }
 
-/** A row in each state, named in its first cell. Hover and focus are the row's own state styles, marked with `data-force`. */
+/**
+ * A row in each state, named in its first cell, with the task's name as its link. Hover is the row's own state style,
+ * and focus the name link's, each marked with `data-force`.
+ */
 function RowStates() {
   useForcedStates()
   const rows = [
-    { state: "Resting", props: {} },
-    { state: "Under the pointer", props: forceState("hover") },
-    { state: "Focused", props: forceState("focus") },
-    { state: "Selected", props: { "data-state": "selected" } },
+    { state: "Resting", props: {}, link: {} },
+    { state: "Under the pointer", props: forceState("hover"), link: {} },
+    { state: "Name focused", props: {}, link: forceState("focus") },
+    { state: "Selected", props: { "data-state": "selected" }, link: {} },
   ]
   return (
     <Table>
@@ -160,13 +164,13 @@ function RowStates() {
       </TableHeader>
       <TableBody>
         {rows.map((row) => (
-          <TableRow
-            key={row.state}
-            {...opensOnClick(`${row.state} row`, () => {})}
-            {...row.props}
-          >
+          <TableRow key={row.state} {...row.props}>
             <TableCell className="text-muted-foreground">{row.state}</TableCell>
-            <TableCell>Send the pricing proposal</TableCell>
+            <TableCell>
+              <RecordLink href="#" onClick={(event) => event.preventDefault()} {...row.link}>
+                Send the pricing proposal
+              </RecordLink>
+            </TableCell>
             <TableCell>Dana Whitfield</TableCell>
           </TableRow>
         ))}
@@ -257,7 +261,7 @@ export const tableExamples = {
       badNote="a switch with no name"
     />
   ),
-  "Make the whole row open its record": (
+  "Link the record's name": (
     <DoDont
       stack
       good={inCard(<TaskTable />)}

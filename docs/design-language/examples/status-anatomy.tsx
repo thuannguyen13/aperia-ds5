@@ -6,10 +6,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  opensOnClick,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { StatusDot } from "../recipes"
+import { NameLink } from "./shared"
 import { AppStatusColors, STATES } from "./app-status"
 
 // The Anatomy drawing of the Status pattern page: a table of prospects with a Stage column (plain badges), a Status
@@ -53,8 +53,10 @@ function StatusDrawing() {
         </TableHeader>
         <TableBody>
           {ROWS.map((row) => (
-            <TableRow key={row.name} {...opensOnClick(row.name, () => {})}>
-              <TableCell className="pl-4 max-sm:hidden">{row.name}</TableCell>
+            <TableRow key={row.name}>
+              <TableCell className="pl-4 max-sm:hidden">
+                <NameLink>{row.name}</NameLink>
+              </TableCell>
               <TableCell className="max-sm:pl-4">
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>

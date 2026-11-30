@@ -8,11 +8,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  opensOnClick,
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { DoDont, Example } from "../blocks"
 import { TitledCard } from "../recipes"
+import { NameLink } from "./shared"
 import { AppStatusColors, STATES } from "./app-status"
 
 // A record's status: a word in a badge, in the app's own status pairs (stood in for by app-status.tsx), in one
@@ -67,11 +67,13 @@ function TaskTable({
       </TableHeader>
       <TableBody>
         {TASKS.map((task) => (
-          <TableRow key={task.name} {...opensOnClick(task.name, () => {})}>
+          <TableRow key={task.name}>
             <TableCell>
-              {inName
-                ? `${task.name} (${STATES[task.state].label})`
-                : task.name}
+              <NameLink>
+                {inName
+                  ? `${task.name} (${STATES[task.state].label})`
+                  : task.name}
+              </NameLink>
             </TableCell>
             <TableCell>{task.owner}</TableCell>
             {!inName && <TableCell>{status(task.state)}</TableCell>}

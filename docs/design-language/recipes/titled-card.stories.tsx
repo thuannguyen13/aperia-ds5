@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table/table"
-import { opensOnClick } from "@/components/ui/app-shell/open-record"
+import { RecordLink } from "@/components/ui/table/record-link"
 import { money } from "@/lib/format"
 
 const meta: Meta<typeof TitledCard> = {
@@ -91,8 +91,10 @@ function ProspectTable() {
       </TableHeader>
       <TableBody>
         {PROSPECTS.map((p) => (
-          <TableRow key={p.name} {...opensOnClick(p.name, () => {})}>
-            <TableCell>{p.name}</TableCell>
+          <TableRow key={p.name}>
+            <TableCell>
+              <RecordLink href="#" onClick={(event) => event.preventDefault()}>{p.name}</RecordLink>
+            </TableCell>
             <TableCell>{p.owner}</TableCell>
             <TableCell>{p.stage}</TableCell>
             <TableCell className="text-right tabular-nums">

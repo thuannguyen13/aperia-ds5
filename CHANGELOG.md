@@ -345,6 +345,44 @@ below. No app uses the removed DataTable parts.
   file picked past the limit is still refused, in words that fit the limit: "Up to 5 files." or "Only one file can be
   added."
 
+### Changed: a record opens from its name
+
+A table row no longer opens its record on a click. The record's name is a link in the Link color, so users see what
+opens the record and can open it in a new tab. A row keeps its fill under the pointer as a reading aid, with the
+arrow pointer. In a cell, anything users can click is in the Link color, and everything else is plain text.
+
+- **Added `RecordLink`,** from `aperia-ds5` beside the `Table` parts and from `aperia-ds5/data-table`. It renders an
+  `<a>` with `href`, the app's router link with `asChild`, or a `<button type="button">` with `onClick` for a sheet, all
+  with one look: the Link color, an underline on hover and focus, the focus ring, and text that ends in "…" past 320
+  wide. Use it as well for a link to another record, a button that opens a dialog, and a preview trigger such as "+2".
+- **Deprecated `opensOnClick` and `openable`.** They still work, for apps on 0.3.x, and a later release removes them.
+  The rows they mark keep the arrow pointer now. The app lint config (`aperia-ds5/eslint`) flags both imports with
+  what to use instead.
+- **`TableRow` keeps the arrow pointer**, even over its text, and `[data-opens]` no longer gives a row the hand.
+- `DataTable`'s `onRowOpen` and `rowLabel`, added during 0.4.0, are gone before release. Put a `RecordLink` in the
+  name column's `cell`.
+
+Migrate each table that opens records:
+
+1. Take `{...opensOnClick(label, open)}` or `{...openable(label, open)}` off the `TableRow`.
+2. Wrap the record's name in its cell in a `RecordLink`: `href` for the record's page (or `asChild` around the app's
+   router link), or `onClick={open}` for a sheet.
+3. Remove `font-medium` or any other look the name cell had to mark the row as openable.
+4. Give any other clickable cell content, such as a link to another record or a "+2" preview trigger, a `RecordLink`.
+
+```tsx
+// before
+<TableRow {...opensOnClick(`Open ${deal.name}`, () => router.push(`/deals/${deal.id}`))}>
+  <TableCell className="font-medium">{deal.name}</TableCell>
+// after
+<TableRow>
+  <TableCell>
+    <RecordLink asChild>
+      <Link href={`/deals/${deal.id}`}>{deal.name}</Link>
+    </RecordLink>
+  </TableCell>
+```
+
 ### Other changes
 
 - **Unsaved Changes.** The confirmation that `FormSheet`, `SheetForm` and a `Dialog` with `dirty` show before closing
@@ -517,9 +555,6 @@ What changed:
   still marks it, and `data-invalid={false}` keeps it plain.
 - **Option labels are touch size on a touch screen.** A row with a checkbox, radio or switch is 44px tall and its
   label fills the row. A choice card is 44px or more. A mouse sees no change.
-- **`DataTable` rows can open a record,** with `onRowOpen` and `rowLabel`, as `Table` rows do with `opensOnClick`: a
-  click, or Enter or Space on a focused row, calls `onRowOpen(row)`. A click on a control in the row stays the
-  control's.
 - **`PopoverContent` defaults to `align="start"`** (it was `center`), is never wider than the screen has room for, and
   has no padding when it holds a `Command` or an `ItemGroup`. It stays 8px from the screen's edges, which also moves a
   popover that opens near an edge. A trigger at the right end of a row passes `align="end"`.

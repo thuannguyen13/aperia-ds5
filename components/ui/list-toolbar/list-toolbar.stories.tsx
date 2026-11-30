@@ -25,6 +25,7 @@ import {
   TableHeader,
   TableRow,
 } from "../table/table"
+import { RecordLink } from "../table/record-link"
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
 import { formatDate, initials, money } from "@/lib/format"
 import { matches } from "@/lib/search"
@@ -197,7 +198,9 @@ function ProspectTable({ rows }: { rows: Prospect[] }) {
         <TableBody>
           {rows.map((row) => (
             <TableRow key={row.id}>
-              <TableCell>{row.name}</TableCell>
+              <TableCell>
+                <RecordLink href="#" onClick={(event) => event.preventDefault()}>{row.name}</RecordLink>
+              </TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>

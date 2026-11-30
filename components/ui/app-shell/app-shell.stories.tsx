@@ -16,7 +16,7 @@ import { AppContent } from "./app-content"
 import { AppMain, AppPane } from "./app-main"
 import { AppHeader, PageHeader, type AppCrumbs } from "./app-header"
 import { RecordActions } from "./record-actions"
-import { opensOnClick } from "./open-record"
+import { RecordLink } from "../table/record-link"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"
 import { TooltipProvider } from "../tooltip/tooltip"
@@ -303,12 +303,10 @@ function ProspectsTable({ onOpen }: { onOpen: (name: string) => void }) {
         </TableHeader>
         <TableBody>
           {PROSPECTS.map((row) => (
-            // The whole row opens the record: no per-row button, and the name is plain text like every other cell.
-            <TableRow
-              key={row.id}
-              {...opensOnClick(`Open ${row.name}`, () => onOpen(row.name))}
-            >
-              <TableCell className="font-medium">{row.name}</TableCell>
+            <TableRow key={row.id}>
+              <TableCell>
+                <RecordLink onClick={() => onOpen(row.name)}>{row.name}</RecordLink>
+              </TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>

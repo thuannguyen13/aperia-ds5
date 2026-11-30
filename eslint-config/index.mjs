@@ -59,6 +59,14 @@ const REMOVED = [
   ],
 ].map(([importNames, instead]) => ({ name: "aperia-ds5", importNames, message: `It was removed from aperia-ds5. ${instead}` }))
 
+// Exports that aperia-ds5 deprecated: they still work, and each message says what replaces it.
+const DEPRECATED = [
+  [
+    ["opensOnClick", "openable"],
+    "A table row no longer opens on click: a record opens from its name. Put the name in a `RecordLink` (`href` for its page, `onClick` for a sheet) and leave the row's props off.",
+  ],
+].map(([importNames, instead]) => ({ name: "aperia-ds5", importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
+
 export default [
   {
     name: "aperia-ds5/imports-and-forms",
@@ -70,7 +78,7 @@ export default [
       "no-restricted-imports": [
         "error",
         {
-          paths: [...restrictedImports, ...REMOVED],
+          paths: [...restrictedImports, ...REMOVED, ...DEPRECATED],
           patterns: [
             {
               group: ["@radix-ui/*"],

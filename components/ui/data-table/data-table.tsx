@@ -39,7 +39,6 @@ import {
 import { cn } from "@/lib/utils"
 import { formatDate, isDay, money } from "@/lib/format"
 import { matches as searchMatches } from "@/lib/search"
-import { opensOnClick } from "@/components/ui/app-shell/open-record"
 import { ListPager } from "@/components/ui/list-pager/list-pager"
 import { PAGE_SIZE } from "@/components/ui/list-pager/paging"
 import {
@@ -472,8 +471,6 @@ function DataTable<TData extends RowData>({
   columnsMenu = false,
   headingSort = false,
   empty,
-  onRowOpen,
-  rowLabel,
   children,
 }: {
   columns: ColumnDef<DataTableFeatures, TData>[]
@@ -497,13 +494,6 @@ function DataTable<TData extends RowData>({
    * title comes from `noun` ("No Merchants") when left out.
    */
   empty?: DataTableEmptyState
-  /**
-   * Opens a row's record: a click on the row, or Enter or Space on it, calls it with the row (`row.original` is the
-   * record). A click on a control in the row, such as its checkbox, a link or its More actions menu, stays the control's.
-   */
-  onRowOpen?: (row: Row<DataTableFeatures, TData>) => void
-  /** The name screen readers read for a row that opens, such as the record's name. Its cells' text when left out. */
-  rowLabel?: (row: Row<DataTableFeatures, TData>) => string
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
   children?: React.ReactNode
 }) {
@@ -531,8 +521,6 @@ function DataTable<TData extends RowData>({
         sort={headingSort ? sort : undefined}
         noun={noun}
         empty={empty}
-        onRowOpen={onRowOpen}
-        rowLabel={rowLabel}
       />
       {!isEmpty && <DataTablePagination table={table} noun={noun} />}
     </div>
@@ -639,8 +627,6 @@ function DataTableContent<TData extends RowData>({
   sort,
   noun,
   empty,
-  onRowOpen,
-  rowLabel,
   className,
 }: {
   table: DataTableInstance<TData>
@@ -650,10 +636,6 @@ function DataTableContent<TData extends RowData>({
   noun?: readonly [string, string]
   /** The empty state of a table with no rows at all, as on `DataTable`. */
   empty?: DataTableEmptyState
-  /** Opens a row's record, as on `DataTable`. */
-  onRowOpen?: (row: Row<DataTableFeatures, TData>) => void
-  /** The name screen readers read for a row that opens, as on `DataTable`. */
-  rowLabel?: (row: Row<DataTableFeatures, TData>) => string
   className?: string
 }) {
   if (isDataTableEmpty(table))
@@ -711,13 +693,6 @@ function DataTableContent<TData extends RowData>({
               <TableRow
                 key={row.id}
                 data-state={row.getIsSelected() && "selected"}
-                // Aperia: a row opens its record, as Table's rows do with `opensOnClick`: a click on it, or
-                // Enter or Space with the row focused, and one Tab stop per row. A click on a control in it stays the
-                // control's. With no `rowLabel`, the row is named by its cells.
-                {...(onRowOpen && {
-                  ...opensOnClick("", () => onRowOpen(row)),
-                  "aria-label": rowLabel?.(row),
-                })}
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell

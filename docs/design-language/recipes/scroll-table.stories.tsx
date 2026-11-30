@@ -9,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table/table"
+import { RecordLink } from "@/components/ui/table/record-link"
 import { TitledCard } from "./titled-card"
 import { formatDate, money } from "@/lib/format"
 
@@ -100,7 +101,9 @@ function MerchantTable({ onPage = false }: { onPage?: boolean }) {
       <TableBody>
         {MERCHANTS.map((m) => (
           <TableRow key={m.mid}>
-            <TableCell className={first}>{m.name}</TableCell>
+            <TableCell className={first}>
+              <RecordLink href="#" onClick={(event) => event.preventDefault()}>{m.name}</RecordLink>
+            </TableCell>
             <TableCell className="tabular-nums">{m.mid}</TableCell>
             <TableCell className="tabular-nums">{m.mcc}</TableCell>
             <TableCell>{m.city}</TableCell>

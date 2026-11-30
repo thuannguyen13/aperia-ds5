@@ -13,7 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table/table"
 import { TitledCard } from "./titled-card"
-import { opensOnClick } from "@/components/ui/app-shell/open-record"
+import { RecordLink } from "@/components/ui/table/record-link"
 import { money } from "@/lib/format"
 
 const meta: Meta<typeof TableGroupRow> = {
@@ -92,8 +92,10 @@ function Rows({
   merchants: (typeof QUEUES)[number]["merchants"]
 }) {
   return merchants.map((m) => (
-    <TableRow key={m.name} {...opensOnClick(m.name, () => {})}>
-      <TableCell>{m.name}</TableCell>
+    <TableRow key={m.name}>
+      <TableCell>
+        <RecordLink href="#" onClick={(event) => event.preventDefault()}>{m.name}</RecordLink>
+      </TableCell>
       <TableCell>{m.owner}</TableCell>
       <TableCell className="text-right tabular-nums">
         {money(m.volume)}

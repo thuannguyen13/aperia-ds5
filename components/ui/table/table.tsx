@@ -53,12 +53,15 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
+// Aperia: the fill under the pointer is a reading aid that keeps the eye on one row across the columns, not a sign that
+// the row opens (decided 2026-11-30): a record opens from its name (`RecordLink`), so the row keeps the arrow pointer,
+// even over its text, and only a link or a button in it shows the hand.
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        "cursor-default border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
         className
       )}
       {...props}

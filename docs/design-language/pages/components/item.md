@@ -25,7 +25,7 @@ short list in a hover card or a popover, and one linked record that stands alone
 ## Principles
 
 - **An item reads in one order.** Media first, then the title and description, then its actions at the end.
-- **An item that goes somewhere is a link as a whole.** Users click anywhere on it, as on a table row.
+- **An item that goes somewhere is a link as a whole.** Users click anywhere on it, so the whole item is the target.
 
 ## Behavior
 

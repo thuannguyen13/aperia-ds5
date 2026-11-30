@@ -16,6 +16,7 @@ import {
 import { money } from "@/lib/format"
 import { DoDont } from "../blocks"
 import { SelectionBar } from "../recipes"
+import { NameLink } from "./shared"
 
 // The Data Table page's Do / Don't pairs on selecting rows, keyed by each rule's heading: a list of merchants built from
 // the data table's parts, with the selection bar at the toolbar's right end in the place of the list's actions.
@@ -116,8 +117,8 @@ function Rows({
                 <TableCell>
                   <Checkbox aria-label={`Select ${row.name}`} checked={on} />
                 </TableCell>
-                <TableCell className="font-medium whitespace-normal">
-                  {row.name}
+                <TableCell className="whitespace-normal">
+                  <NameLink>{row.name}</NameLink>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
                   {money(row.volume)}

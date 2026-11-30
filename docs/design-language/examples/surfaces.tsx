@@ -16,15 +16,15 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
+  RecordLink,
   ToggleGroup,
   ToggleGroupItem,
   TooltipProvider,
-  openable,
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
 import { Captioned, DoDont, LiveOptions } from "../blocks"
 import { StateCards, forceState, useForcedStates } from "../states"
-import { TitledCard } from "./shared"
+import { NameLink, TitledCard } from "./shared"
 
 // Live examples for Surfaces and Elevation, keyed by the skill page's headings. Every fill here is a token class or a
 // component's own classes; the layers are drawn from the real Card, Input, Button, and Table.
@@ -214,7 +214,10 @@ function LightDark({ children }: { children: ReactNode }) {
 
 const ACCOUNTS = ["Northwind Payments", "Contoso Retail", "Fabrikam Foods"]
 
-/** Three table rows on a surface, the second drawn in one state by the table's own classes. */
+/**
+ * Three table rows on a surface, the second drawn in one state by the table's own classes. For `focus`, the second
+ * row's name is its record link, drawn focused by the link's own classes.
+ */
 function Rows({ state }: { state: "hover" | "selected" | "focus" }) {
   return (
     <div className="w-full overflow-hidden surface">
@@ -225,18 +228,24 @@ function Rows({ state }: { state: "hover" | "selected" | "focus" }) {
             return (
               <TableRow
                 key={name}
-                {...(shown && state === "focus"
-                  ? {
-                      ...openable(`Open ${name}`, () => {}),
-                      ...forceState("focus"),
-                    }
-                  : {})}
                 {...(shown && state === "hover" ? forceState("hover") : {})}
                 data-state={
                   shown && state === "selected" ? "selected" : undefined
                 }
               >
-                <TableCell className="px-4">{name}</TableCell>
+                <TableCell className="px-4">
+                  {shown && state === "focus" ? (
+                    <RecordLink
+                      href="#"
+                      onClick={(event) => event.preventDefault()}
+                      {...forceState("focus")}
+                    >
+                      {name}
+                    </RecordLink>
+                  ) : (
+                    name
+                  )}
+                </TableCell>
               </TableRow>
             )
           })}
@@ -303,8 +312,8 @@ function SortPanel({ sections }: { sections: boolean }) {
   )
 }
 
-/** Merchants in a table whose rows open. `marked`: each row's name is medium weight, its title, so the rows read as
- * things that open before the pointer reaches them. Unmarked: every cell is plain, and only a hover says a row opens. */
+/** Merchants in a table. `marked`: each name is its record's link in the Link color, so users see what opens the
+ * record before the pointer reaches it. Unmarked: every cell is plain, and nothing says what opens. */
 function OpeningRows({ marked }: { marked: boolean }) {
   const rows = [
     ["Harbor Coffee", "Active", "$482,150"],
@@ -323,9 +332,9 @@ function OpeningRows({ marked }: { marked: boolean }) {
         </TableHeader>
         <TableBody>
           {rows.map(([name, stage, volume]) => (
-            <TableRow key={name} {...openable(`Open ${name}`, () => {})}>
-              <TableCell className={cn("pl-4", marked && "font-medium")}>
-                {name}
+            <TableRow key={name}>
+              <TableCell className="pl-4">
+                {marked ? <NameLink>{name}</NameLink> : name}
               </TableCell>
               <TableCell>{stage}</TableCell>
               <TableCell className="pr-4 text-right tabular-nums">
@@ -623,7 +632,7 @@ export const surfacesExamples = {
       items={[
         { label: "Hover", node: <Rows state="hover" /> },
         { label: "Selected", node: <Rows state="selected" /> },
-        { label: "Focus on a row", node: <Rows state="focus" /> },
+        { label: "Focus on a link", node: <Rows state="focus" /> },
         { label: "Highlighted in a menu", node: <Menu /> },
       ]}
     />
@@ -664,8 +673,8 @@ export const surfacesExamples = {
     <DoDont
       good={<OpeningRows marked />}
       bad={<OpeningRows marked={false} />}
-      goodNote="Each row's name is medium weight, so the rows read as records that open."
-      badNote="Nothing marks the rows that open until the pointer reaches one."
+      goodNote="Each name is a link in the Link color, so users see what opens the record."
+      badNote="Every cell is plain, so nothing shows what opens the record."
     />
   ),
 }

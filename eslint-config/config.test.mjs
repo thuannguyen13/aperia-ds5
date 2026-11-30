@@ -83,6 +83,25 @@ describe("aperia-ds5/eslint, removed components", () => {
   }
 })
 
+describe("aperia-ds5/eslint, deprecated exports", () => {
+  const full = async (code) =>
+    (await eslint.lintText(code, { filePath: "app.tsx" }))[0].messages.map((m) => m.message)
+
+  for (const name of ["opensOnClick", "openable"]) {
+    it(`flags ${name} from aperia-ds5 and names RecordLink`, async () => {
+      const found = await full(`import { ${name} } from "aperia-ds5"`)
+      assert.equal(found.length, 1)
+      assert.match(found[0], new RegExp(`^'${name}' import from 'aperia-ds5' is restricted\\. It is deprecated in aperia-ds5\\.`))
+      assert.ok(found[0].includes("`RecordLink`"), found[0])
+    })
+  }
+
+  it("allows RecordLink and the Table parts", async () =>
+    assert.deepEqual(await full(`import { Table, TableRow, TableCell, RecordLink } from "aperia-ds5"`), []))
+  it("allows RecordLink from the data-table subpath", async () =>
+    assert.deepEqual(await full(`import { DataTable, RecordLink } from "aperia-ds5/data-table"`), []))
+})
+
 describe("aperia-ds5/eslint, layout and toggle group", () => {
   const ids = async (code) =>
     (await eslint.lintText(code, { filePath: "app.tsx" }))[0].messages.map((m) => m.ruleId)

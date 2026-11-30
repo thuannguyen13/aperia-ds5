@@ -108,8 +108,8 @@ A divider runs the full width of its container, and the content on each side kee
 
 A touch screen has no hover and a keyboard never points, so anything that responds looks different at rest from something that does not.
 
-- **Do:** Set the name of a row that opens in medium weight, such as a table's name column.
-- **Don't:** Leave every cell plain, so only a hover shows which rows open.
+- **Do:** Show a record's name in a table as a link in the Link color, so users see what opens the record.
+- **Don't:** Leave every cell plain, so users cannot tell what opens the record until the pointer reaches it.
 
 ### Draw a box with its layer's utility, never a border
 
@@ -136,12 +136,12 @@ This holds for every panel that dims the window, the app's own included. A blur 
 
 ### What shows that a part responds
 
-See [Tables](../patterns/tables.md) for the rows that open a record.
+See [Tables](../patterns/tables.md) for what opens a record from a table.
 
 | Part | At rest | On hover | From the keyboard |
 |---|---|---|---|
 | A button, a link, or a tab | Its fill, its border, or its blue text | Its hover state and the hand cursor | The focus line |
-| A table row that opens a record | The record's name in medium weight | The Muted fill and the hand cursor | The focus line |
+| A record's name in a table | The Link color | An underline and the hand cursor | The focus ring and an underline |
 | A row in a list on a card | A chevron at the row's end | The Muted fill and the hand cursor | The focus line |
 | Something that only shows information | Nothing | Nothing | Not focusable |
 
@@ -156,15 +156,16 @@ A selected row, a pressed toggle, and the current tab never take the primary col
 | Selected | Muted | A selected table row, and a pressed toggle |
 | Chosen option | The primary color on the option's mark | A ticked checkbox, a picked radio, a switch that is on, and a picked choice card |
 | Current tab | The control fill and its border, or a line under the tab in line tabs | The tab whose content shows |
-| Focus on a row | Muted, lighter than Selected, with a focus line inside the row's edge | A row that opens its record, and a row in a list on a card |
+| Focus on a row | Muted, lighter than Selected, with a focus line inside the row's edge | A row in a list on a card |
+| Focus on a link | The focus ring around the link, and an underline | A record's name in a table row |
 
 ## Composition
 
 - `surface` is the style [`Card`](../components/card.md) is built from. `surface` and `control` each carry their fill, border, and shadow, and `surface` carries the border radius too.
 - Give a panel of your own its layer's fill, shadow, and border radius from the Layers options.
 - Dim the window behind a panel of your own with `bg-overlay`.
-- Build a list of rows on a card from `surface`, `divide-y`, and `overflow-hidden`, which keeps the row fills inside the rounded corners. A row that opens a record takes `openable` or `opensOnClick`, which give it the focus look of a table row.
-- `base.css` gives every clickable element the hand cursor, including a row marked with `opensOnClick`, and skips a disabled one.
+- Build a list of rows on a card from `surface`, `divide-y`, and `overflow-hidden`, which keeps the row fills inside the rounded corners. A row in that list that goes somewhere is an [`Item`](../components/item.md) that is a link as a whole.
+- `base.css` gives every clickable element the hand cursor and skips a disabled one. A table row keeps the arrow, because only the links and buttons in it respond.
 - Draw a board's columns as a tint over the page, not as cards, and set its cards in the columns as they sit on the page.
 - Take a border radius from the component, such as [`Avatar`](../components/avatar.md) with `shape="square"` for a company's picture. Never square a picture with a radius class.
 - A menu or a popover holds its rows straight on its fill and never holds a card. Inside a dialog or a sheet, fields and a form's sections sit straight on the panel, and a table goes in a card, as the card rule on [Card](../components/card.md) sets.

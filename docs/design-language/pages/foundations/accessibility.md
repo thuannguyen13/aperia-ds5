@@ -30,9 +30,9 @@ This holds for a badge, a dot, a row, and a chart series. Users who cannot tell 
 
 ### Keep every action reachable by keyboard
 
-Build every control the app makes from an element the keyboard reaches, such as a button or a link. A row or a card that opens a record is a link, a button, or an `opensOnClick` row, which is one Tab stop that Enter or Space opens.
+Build every control the app makes from an element the keyboard reaches, such as a button or a link. A record in a table opens from its name, a link or a button that is one Tab stop that Enter opens. A card that opens a record is a link as a whole.
 
-- **Do:** Open a record from a table row with `opensOnClick`.
+- **Do:** Open a record from its name in a table, with `RecordLink`.
 - **Don't:** Put a click on a plain element, such as a `div` that opens a record.
 
 ### Keep the focus line

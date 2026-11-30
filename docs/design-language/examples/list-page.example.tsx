@@ -14,7 +14,6 @@ import {
   TableRow,
   UNSORTED,
   filterRows,
-  opensOnClick,
   sortRows,
   type FilterField,
   type FilterRule,
@@ -22,6 +21,7 @@ import {
   Card,
 } from "aperia-ds5"
 import { MoneyValue } from "../recipes"
+import { NameLink } from "./shared"
 
 type Prospect = {
   id: number
@@ -126,11 +126,10 @@ function ProspectsTable({ rows }: { rows: Prospect[] }) {
         </TableHeader>
         <TableBody>
           {rows.map((row) => (
-            <TableRow
-              key={row.id}
-              {...opensOnClick(`Open ${row.name}`, () => {})}
-            >
-              <TableCell className="font-medium">{row.name}</TableCell>
+            <TableRow key={row.id}>
+              <TableCell>
+                <NameLink>{row.name}</NameLink>
+              </TableCell>
               <TableCell>{row.owner}</TableCell>
               <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>

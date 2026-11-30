@@ -13,10 +13,13 @@ const CONTROLS =
  * as a button cannot hold other controls; a row with none uses `openable`. A click on another control, one that ends a
  * text selection, or one in a menu or dialog the row opened (React bubbles it through the portal) stays its own.
  * Spread it on `TableRow`; a caller with its own look merges its className with this one through `cn()`.
+ *
+ * @deprecated A row no longer opens on click (0.4.0): a record opens from its name. Put the name in a `RecordLink`
+ * (`href` for its page, `onClick` for a sheet) and leave the row's props off. Kept working for apps on 0.3.x.
  */
 export function opensOnClick(label: string, onOpen: () => void) {
   return {
-    // Gives the row the pointer (base.css), which the browser gives only a link or a button.
+    // Marks the row that opens; since 0.4.0 the row keeps the arrow pointer (TableRow).
     "data-opens": "",
     tabIndex: 0,
     "aria-label": label,
@@ -41,6 +44,10 @@ export function opensOnClick(label: string, onOpen: () => void) {
 /**
  * Props that make a row (or a card) with no controls inside open its record like a link: a button for screen readers,
  * focusable, and opened by click, Enter or Space. A props helper rather than a wrapper, since the row is `TableRow`.
+ *
+ * @deprecated A row no longer opens on click (0.4.0): a record opens from its name. Put the name in a `RecordLink`
+ * (`href` for its page, `onClick` for a sheet) and leave the row's props off. A card that goes somewhere is a link as a
+ * whole (`Item` with `asChild`). Kept working for apps on 0.3.x.
  */
 export function openable(label: string, onOpen: () => void) {
   return {
