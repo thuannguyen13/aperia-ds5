@@ -770,3 +770,114 @@ test.describe("Cell padding", () => {
     expect(Math.round(cell - card)).toBe(0)
   })
 })
+
+// A row's actions stay in view (docs/design-language/pages/components/data-table.md, Behavior and the rule "Keep a
+// row's actions in view"). Tests/Data Table's Wide Table puts eight columns and More actions in a 720 box; Table That
+// Fits gives them room.
+test.describe("The actions column", () => {
+  const WIDE = "tests-data-table--wide-table"
+  const FITS = "tests-data-table--table-that-fits"
+  const box = (page: Page) =>
+    root(page).locator("[data-slot=table-container]").first()
+  const pinned = (page: Page) =>
+    root(page).locator(
+      "[data-slot=table-body] tr:first-child [data-pinned=end]"
+    )
+  const heading = (page: Page) =>
+    root(page).locator("[data-slot=table-header] [data-pinned=end]")
+  const scrollTo = (page: Page, where: "middle" | "end") =>
+    box(page).evaluate((element, where) => {
+      const end = element.scrollWidth - element.clientWidth
+      element.scrollLeft = where === "end" ? end : Math.round(end / 2)
+      element.dispatchEvent(new Event("scroll"))
+    }, where)
+  const right = (page: Page, locator: ReturnType<Page["locator"]>) =>
+    locator.evaluate((element) =>
+      Math.round(element.getBoundingClientRect().right)
+    )
+  const divider = (page: Page) =>
+    pinned(page).evaluate(
+      (element) => getComputedStyle(element).boxShadow !== "none"
+    )
+
+  for (const [input, use] of [
+    ["a mouse", { viewport: { width: 1280, height: 800 } }],
+    ["touch", PHONE],
+  ] as const)
+    test.describe(input, () => {
+      test.use(use)
+
+      test(`When a table is wider than its box and scrolls sideways, its actions column stays at the right edge, its heading too (${input})`, async ({
+        page,
+      }) => {
+        await openStory(page, WIDE)
+        expect(
+          await box(page).evaluate((e) => e.scrollWidth > e.clientWidth),
+          "the table overflows"
+        ).toBe(true)
+        const edge = await right(page, box(page))
+        const [cellAt, headAt] = [
+          await right(page, pinned(page)),
+          await right(page, heading(page)),
+        ]
+        expect(cellAt).toBe(edge)
+        expect(headAt).toBe(edge)
+        await scrollTo(page, "middle")
+        expect(await right(page, pinned(page))).toBe(cellAt)
+        expect(await right(page, heading(page))).toBe(headAt)
+        // The pinned cell is as tall as the row's other cells, and its button sits whole inside it.
+        const sizes = await pinned(page).evaluate((cell) => {
+          const button = cell.querySelector("button")!.getBoundingClientRect()
+          const box = cell.getBoundingClientRect()
+          const first =
+            cell.parentElement!.firstElementChild!.getBoundingClientRect()
+          return {
+            same: Math.abs(box.height - first.height) < 1,
+            inside: button.top >= box.top && button.bottom <= box.bottom,
+          }
+        })
+        expect(sizes).toEqual({ same: true, inside: true })
+      })
+
+      test(`A divider on its left shows while content scrolls under it, and not when the table is scrolled to its right end or fits (${input})`, async ({
+        page,
+      }) => {
+        await openStory(page, WIDE)
+        expect(await divider(page), "at the start, content sits under it").toBe(
+          true
+        )
+        await scrollTo(page, "middle")
+        expect(await divider(page), "mid-scroll").toBe(true)
+        await scrollTo(page, "end")
+        await expect
+          .poll(() => divider(page), { message: "scrolled to the right end" })
+          .toBe(false)
+        await openStory(page, FITS)
+        expect(await divider(page), "a table that fits").toBe(false)
+      })
+    })
+
+  test.describe("with a mouse", () => {
+    test.use({ viewport: { width: 1280, height: 800 } })
+    test("The pinned cells take their row's fill, under the pointer and when selected, so nothing shows through", async ({
+      page,
+    }) => {
+      await openStory(page, WIDE)
+      const fill = () =>
+        pinned(page).evaluate(
+          (element) => getComputedStyle(element).backgroundColor
+        )
+      const rest = await fill()
+      expect(rest, "opaque at rest").not.toMatch(/rgba\(.*, 0\)$/)
+      await root(page)
+        .locator("[data-slot=table-body] tr")
+        .first()
+        .locator("td")
+        .first()
+        .hover()
+      const hovered = await fill()
+      expect(hovered, "the row's fill under the pointer").not.toBe(rest)
+      expect(hovered).not.toMatch(/rgba\(.*, 0\)$/)
+    })
+  })
+})

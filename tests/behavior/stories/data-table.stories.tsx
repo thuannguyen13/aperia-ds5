@@ -1,7 +1,9 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useTable, type ColumnDef } from "@tanstack/react-table"
+import { MoreHorizontalIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge/badge"
+import { Button } from "@/components/ui/button/button"
 import {
   DataTable,
   DataTableContent,
@@ -98,4 +100,45 @@ export const Invoices: Story = {
   args: { empty: false },
   argTypes: { empty: { control: "boolean" } },
   render: (args) => <DataTable columns={columns} data={(args as { empty?: boolean }).empty ? [] : INVOICES} />,
+}
+
+/** Invoices with eight columns of facts and a row's More actions, wider than any phone and most cards. */
+const wideColumns: ColumnDef<DataTableFeatures, Invoice>[] = [
+  ...columns,
+  ...["Customer", "Owner", "Region", "Terms"].map(
+    (header): ColumnDef<DataTableFeatures, Invoice> => ({
+      id: header.toLowerCase(),
+      header,
+      cell: ({ row }) => `${header} of ${row.original.invoice}`,
+    })
+  ),
+  {
+    id: "actions",
+    enableHiding: false,
+    enableGlobalFilter: false,
+    cell: () => (
+      <Button variant="ghost" size="icon-sm" aria-label="More actions">
+        <MoreHorizontalIcon />
+      </Button>
+    ),
+  },
+]
+
+/** A table wider than its box, `width` wide (720 by default), whose actions column is pinned to the right edge. */
+export const WideTable: Story = {
+  args: { width: 720 },
+  render: (args) => (
+    <div style={{ width: `min(${(args as { width: number }).width}px, calc(100vw - 32px))` }}>
+      <DataTable columns={wideColumns} data={INVOICES} />
+    </div>
+  ),
+}
+
+/** The same columns in a box wide enough for all of them, so nothing scrolls. */
+export const TableThatFits: Story = {
+  render: () => (
+    <div style={{ width: 2400 }}>
+      <DataTable columns={wideColumns} data={INVOICES} />
+    </div>
+  ),
 }

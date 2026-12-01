@@ -551,6 +551,16 @@ const alignsRight = (column: { columnDef: { meta?: unknown } }) =>
  * A column's own classes for its cells: `meta: { cellClassName: "*:max-w-120" }` on its definition, such as a wider
  * cap for its text (`*:max-w-none` shows the whole value).
  */
+/**
+ * Aperia: whether a column is the row's actions, pinned to the table's right edge so the actions stay in view while the
+ * table scrolls sideways: a column whose id is `actions`, or one with `meta: { pinned: "end" }`.
+ */
+const pinnedOf = (column: { id: string; columnDef: { meta?: unknown } }) =>
+  column.id === "actions" ||
+  (column.columnDef.meta as { pinned?: string } | undefined)?.pinned === "end"
+    ? ("end" as const)
+    : undefined
+
 const cellClassOf = (column: { columnDef: { meta?: unknown } }) =>
   (column.columnDef.meta as { cellClassName?: string } | undefined)
     ?.cellClassName
@@ -750,6 +760,7 @@ function DataTableContent<TData extends RowData>({
                 return (
                   <TableHead
                     key={header.id}
+                    pinned={pinnedOf(header.column)}
                     className={cn(
                       "group/heading",
                       alignsRight(header.column) && "text-right"
@@ -791,6 +802,7 @@ function DataTableContent<TData extends RowData>({
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
+                  pinned={pinnedOf(cell.column)}
                   className={cn(
                     alignsRight(cell.column) && "text-right",
                     cellClassOf(cell.column)

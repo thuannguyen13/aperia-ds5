@@ -23,7 +23,7 @@ import {
   type ColumnDef,
   type DataTableFeatures,
 } from "aperia-ds5/data-table"
-import { ArrowUpDownIcon, PlusIcon } from "lucide-react"
+import { ArrowUpDownIcon, MoreHorizontalIcon, PlusIcon } from "lucide-react"
 import { DoDont, Example, LiveOptions } from "../blocks"
 import { StateCards } from "../states"
 import { dataTableAnatomy } from "./data-table-anatomy"
@@ -36,7 +36,6 @@ const MERCHANTS: Merchant[] = [
   { merchant: "Lumen Pharmacy", volume: 903220 },
   { merchant: "Orbit Electronics", volume: 1208400 },
 ]
-
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -257,6 +256,76 @@ function AlignedHeading() {
   )
 }
 
+type Contact = { merchant: string; owner: string; email: string; phone: string }
+
+const CONTACTS: Contact[] = [
+  {
+    merchant: "Harbor Coffee",
+    owner: "Dana Whitfield",
+    email: "ops@harborcoffee.com",
+    phone: "(312) 555-0142",
+  },
+  {
+    merchant: "Lumen Pharmacy",
+    owner: "Marcus Lee",
+    email: "finance@lumenrx.com",
+    phone: "(312) 555-0187",
+  },
+]
+
+const moreActions = (
+  <Button variant="ghost" size="icon-sm" aria-label="More actions">
+    <MoreHorizontalIcon />
+  </Button>
+)
+
+const contactColumns: ColumnDef<DataTableFeatures, Contact>[] = [
+  { accessorKey: "merchant", header: "Merchant" },
+  { accessorKey: "owner", header: "Owner" },
+  { accessorKey: "email", header: "Email" },
+  { accessorKey: "phone", header: "Phone" },
+  { id: "actions", enableSorting: false, cell: () => moreActions },
+]
+
+/** The rule: the actions column, named `actions`, stays at the right edge while the facts scroll under it. */
+function PinnedActions() {
+  return (
+    <div className="w-80">
+      <DataTable columns={contactColumns} data={CONTACTS} />
+    </div>
+  )
+}
+
+/** The mistake: the actions scroll with the facts, off the right edge until users scroll to them. */
+function ScrolledActions() {
+  return (
+    <div className="w-80">
+      <Card className="gap-0 py-0">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {["Merchant", "Owner", "Email", "Phone", ""].map((name) => (
+                <TableHead key={name}>{name}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {CONTACTS.map((row) => (
+              <TableRow key={row.merchant}>
+                <TableCell>{row.merchant}</TableCell>
+                <TableCell>{row.owner}</TableCell>
+                <TableCell>{row.email}</TableCell>
+                <TableCell>{row.phone}</TableCell>
+                <TableCell>{moreActions}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
+    </div>
+  )
+}
+
 /** The mistake: the icon after the text, so "Volume" ends short of its numbers. */
 function ShortHeading() {
   return (
@@ -348,6 +417,14 @@ export const dataTableExamples = {
         false: <Heading sorts={false} />,
         true: <Heading sorts />,
       }}
+    />
+  ),
+  "Keep a row's actions in view": (
+    <DoDont
+      good={<PinnedActions />}
+      goodNote="More actions at the right edge, the facts scrolling under it"
+      bad={<ScrolledActions />}
+      badNote="More actions off the right edge, until users scroll to it"
     />
   ),
   "Line up a heading with its column's values": (

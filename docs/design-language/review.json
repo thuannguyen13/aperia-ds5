@@ -390,13 +390,13 @@
     },
     "components/table.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. A table whose headings sort is a Data Table. An empty table shows no headings. Every sortable column sorts from its heading. Now the building block for a few rows read as a whole; row and cell rules moved to Data Table. Cells have 16 at each side, so columns sit 32 apart. "
+      "date": "2026-12-01",
+      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. A table whose headings sort is a Data Table. An empty table shows no headings. Every sortable column sorts from its heading. Now the building block for a few rows read as a whole; row and cell rules moved to Data Table. Cells have 16 at each side, so columns sit 32 apart. A column pinned to the end (pinned=\"end\") stays at the right edge while the table scrolls sideways. "
     },
     "components/data-table.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction."
+      "date": "2026-12-01",
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction. A row's actions column stays at the right edge of a wide table, with a divider while content scrolls under it; new rule Keep a row's actions in view. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",

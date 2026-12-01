@@ -29,6 +29,9 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 - The toolbar sits on the page, and the table sits in a white box under it. The toolbar shows only the parts the app turns on.
 - The box's footer is a [List Pager](list-pager.md), with the count at its left end, the pages in the middle, and Rows per Page at its right end. The footer stays white and is as tall as a row.
 - A wide table scrolls sideways inside its white box, on a phone too, and the page stays still.
+- When a table is wider than its box and scrolls sideways, its actions column stays at the right edge, its heading too.
+- A divider on its left shows while content scrolls under it, and not when the table is scrolled to its right end or fits.
+- The pinned cells take their row's fill, under the pointer and when selected, so nothing shows through.
 - Plain text in a cell ends in "…" past 320px wide at every width, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, the toolbar folds to the search with Filter and Sort as icon buttons. The list's actions come first. See [List Toolbar](list-toolbar.md).
 - A list with no rows at all shows only its empty state in the white box, with no toolbar, headings, or footer.
@@ -152,6 +155,13 @@ When a row has 2 actions or fewer, show them as buttons, with no menu. A button 
 - **Do:** Put a row's less frequent actions in the menu, and bring out the one users use most, such as Mark Complete.
 - **Don't:** Line up an icon button for every action on each row, such as Edit, Reassign, and Delete.
 
+### Keep a row's actions in view
+
+A row's actions stay at the right edge of a wide table, so users can act on a row without scrolling to find its menu. Data Table pins the actions column for you.
+
+- **Do:** Name the row's actions column `actions`, so it stays at the right edge while the facts scroll under it.
+- **Don't:** Leave the actions in a column that scrolls off screen with the facts.
+
 ### Keep table rows plain
 
 Give rows no stripe or fill of their own. A fill that alternates reads as if it meant something, and the fill under the pointer already helps users follow a row. Only a group row has a fill of its own.
@@ -189,7 +199,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - A column of numbers takes `meta: { align: "right" }`, which moves the heading with its numbers. See [Money and Numbers](../foundations/money-and-numbers.md).
 - A column with no `cell` shows its value as text that ends in "…" past a set width. `meta: { cellClassName }` sets a wider cap.
 - The record's name is a `RecordLink` in its column's `cell`, imported from `aperia-ds5/data-table` beside `DataTable`, and so is anything else users can click in a cell. See [Table](table.md) for how it links or opens a sheet.
-- A row's actions are the last column, in a More actions menu. A column of checkboxes is a column of [`Checkbox`](checkbox.md) with "Select All" in its heading.
+- A row's actions are the last column, in a More actions menu. A column whose id is `actions`, or that takes `meta: { pinned: "end" }`, is pinned to the right edge. A column of checkboxes is a column of [`Checkbox`](checkbox.md) with "Select All" in its heading.
 - A column that the Columns menu leaves out, such as the checkboxes or the row's actions, takes `enableHiding: false`. A column that search skips takes `enableGlobalFilter: false`.
 - Search finds each value as it is stored, a number also as `money` writes it, and a day or a `Date` also as `formatDate` writes it, both from `aperia-ds5/format`. A column whose cells show other text, such as a label for a stored code, takes `meta: { searchText }`, a function that returns that text for a record.
 - `empty` sets the empty state's title, line, icon, and buttons, in the toolbar's order. See the empty-list rules on [Empty States](../foundations/empty-states.md).

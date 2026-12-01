@@ -30,7 +30,7 @@ It also fits a grid of switches, one row per event and one column per channel.
 - A cell that spans columns, such as a footer's total line, keeps its text whole instead of cutting it.
 - A column heading or cell that holds only a checkbox, a button, or a menu button takes the width of that control, and
   so does an empty heading. A width the app sets on the heading takes over.
-- The headings are not pinned, so they scroll away with the rows. The footer sits under the last row, and the caption
+- A column pinned to the end stays at the right edge while the table scrolls sideways, its heading too, as the rule to keep a row's actions in view on [Data Table](data-table.md) sets. The headings are not pinned to the top, so they scroll away with the rows. The footer sits under the last row, and the caption
   under the footer.
 
 ### Interaction
@@ -85,6 +85,7 @@ In a card, the first divider is the one under the headings, so the table belongs
 - Anything else users can click in a cell is a `RecordLink` too, so it has the same look. That covers a link to another
   record's page, a button that opens a dialog, and a trigger such as "+2" for a preview.
 - A selected row takes `data-state="selected"` on its `TableRow`.
+- Pin a row's actions column with `pinned="end"` on its `TableHead` and on each of its `TableCell`s.
 - A table whose headings sort is a [Data Table](data-table.md), or `DataTableContent` from its parts, where every column that can sort sorts from its heading by default. A `TableHead` does not sort by itself, so build no sorting heading by hand.
 - A column of numbers takes `text-right` on its `TableHead` and its `TableCell`s, and `tabular-nums` on the cells, so the
   digits line up, as the rule to line up the digits of numbers on [Money and Numbers](../foundations/money-and-numbers.md) sets.

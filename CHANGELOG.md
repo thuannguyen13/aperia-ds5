@@ -4,6 +4,12 @@
 
 ### New
 
+- **A table's actions column stays at the right edge.** When a table is wider than its box and scrolls sideways, the
+  row's actions column and its heading stay pinned at the right (`position: sticky`), on an opaque fill that follows
+  the row (its fill under the pointer, an open menu, selected). A divider shows on the column's left only while content
+  scrolls under it, not at the right end or when the table fits. `DataTable` pins a column whose id is `actions`, or one
+  with `meta: { pinned: "end" }`, with nothing for apps to add; on `Table`, put `pinned="end"` on the column's
+  `TableHead` and `TableCell`s.
 - **Lint (app config):** `aperia-ds5/control-in-field` (a radio or checkbox sits in a `Field` or `Label`),
   `aperia-ds5/no-size-override` (no type size, height, padding or box size in `className` on `Button`, `Toggle`,
   `ToggleGroupItem`, `Badge`, `Input`, `SelectTrigger`, `TabsTrigger`; use `size`), `aperia-ds5/button-size-in-context`

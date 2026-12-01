@@ -5,9 +5,39 @@ import * as React from "react"
 import { endWithEllipsis } from "@/lib/end-with-ellipsis"
 import { cn } from "@/lib/utils"
 
+// Aperia: a table wider than its box scrolls sideways, and a column pinned to its end (`pinned="end"`, such as a row's
+// actions) stays at the right edge. The box marks `data-scrolled-under` while content sits under that column, that is
+// while it overflows and is not scrolled to its right end, so the pinned cells show a divider on their left only then.
+// Read from the box's own scroll and size, and set on the element itself, so nothing re-renders as users scroll.
+function useScrolledUnder() {
+  const ref = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    const box = ref.current
+    if (!box) return
+    const mark = () => {
+      const under =
+        box.scrollWidth > box.clientWidth + 1 &&
+        box.scrollLeft + box.clientWidth < box.scrollWidth - 1
+      box.toggleAttribute("data-scrolled-under", under)
+    }
+    mark()
+    box.addEventListener("scroll", mark, { passive: true })
+    const resize = new ResizeObserver(mark)
+    resize.observe(box)
+    if (box.firstElementChild) resize.observe(box.firstElementChild)
+    return () => {
+      box.removeEventListener("scroll", mark)
+      resize.disconnect()
+    }
+  }, [])
+  return ref
+}
+
 function Table({ className, ...props }: React.ComponentProps<"table">) {
+  const ref = useScrolledUnder()
   return (
     <div
+      ref={ref}
       data-slot="table-container"
       className="relative w-full overflow-x-auto"
     >
@@ -78,14 +108,30 @@ const hugsControl =
 const ownsWidth = (className?: string) =>
   (className ?? "").split(/\s+/).some((token) => /^!?w-/.test(token))
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+// Aperia: a cell pinned to the table's end sits at the right edge while the table scrolls sideways (`sticky right-0`),
+// above the cells that pass under it, on an opaque fill that matches its row: the card's white, the row's fill under the
+// pointer (with a mouse) and while its menu is open, and the selected fill. A divider on its left shows only while
+// content sits under it (`data-scrolled-under` on the table's box). An inset shadow, so it takes no width.
+const pinnedEnd =
+  "sticky right-0 z-1 bg-card [[data-scrolled-under]_&]:shadow-[inset_0.5px_0_0_var(--border)] [@media(hover:hover)]:[tr:hover>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr:has([aria-expanded=true])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr[data-state=selected]>&]:bg-muted [thead_tr:hover>&]:bg-card"
+
+/** Where a column is pinned: `"end"` keeps it at the table's right edge while the table scrolls sideways. */
+type Pinned = { pinned?: "end" }
+
+function TableHead({
+  className,
+  pinned,
+  ...props
+}: React.ComponentProps<"th"> & Pinned) {
   return (
     <th
       data-slot="table-head"
+      data-pinned={pinned}
       className={cn(
         // Aperia: 16 at each side (shadcn's 8), so columns sit 32 apart and the edge cells meet a card's 16px line.
         "h-10 px-4 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
         !ownsWidth(className) && hugsControl,
+        pinned === "end" && pinnedEnd,
         className
       )}
       {...props}
@@ -133,17 +179,20 @@ const wrapsAt = (className?: string) =>
 function TableCell({
   className,
   colSpan,
+  pinned,
   children,
   ...props
-}: React.ComponentProps<"td">) {
+}: React.ComponentProps<"td"> & Pinned) {
   return (
     <td
       data-slot="table-cell"
+      data-pinned={pinned}
       colSpan={colSpan}
       className={cn(
         // Aperia: 16 at each side, 8 above and below (shadcn's 8 all round), as the heading.
         "px-4 py-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         !ownsWidth(className) && hugsControl,
+        pinned === "end" && pinnedEnd,
         className
       )}
       {...props}
