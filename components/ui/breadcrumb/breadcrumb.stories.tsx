@@ -81,7 +81,7 @@ export const TwoLevels: Story = {
 }
 
 /**
- * A trail that also works on a phone: from 768 wide it shows every level; below that, the way back to Roles, with the
+ * A trail that also works on a phone: from the medium width it shows every level; below that, the way back to Roles, with the
  * levels above it in the ellipsis menu.
  */
 export const OnAPhone: Story = {

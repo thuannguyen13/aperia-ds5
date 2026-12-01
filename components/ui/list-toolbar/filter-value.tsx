@@ -140,7 +140,7 @@ export const CHOICE_SEARCH_FROM = 8
 /**
  * Aperia: a filter's choices as option rows, so what is picked shows: boxes to tick several for an enum, radio buttons
  * for yes or no, each a `Field` with its `FieldLabel`, spaced by the group. A search sits above them only when there
- * are more than `CHOICE_SEARCH_FROM`. In a panel the list scrolls past 288; on a phone's sheet it runs on the sheet.
+ * are more than `CHOICE_SEARCH_FROM`. In a panel the list scrolls past 288px; on a phone's sheet it runs on the sheet.
  */
 function ChoiceList({
   field,

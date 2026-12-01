@@ -474,7 +474,7 @@ function AccountMenu({
 
 /**
  * The account in the sidebar's footer, as an app builds it from the parts: the picture, the name over a detail (an
- * email or role, as text) and a chevron, whose menu opens to the right. The lg entry hugs it: 52 with a detail.
+ * email or role, as text) and a chevron, whose menu opens to the right. The lg entry hugs it: 52px with a detail.
  */
 function SidebarAccount({
   name,
@@ -541,7 +541,7 @@ function TopBarAccount({
   )
 }
 
-/** Notifications in the top bar: an icon button in the sidebar's colors with the unread count, 40 on a touch screen. */
+/** Notifications in the top bar: an icon button in the sidebar's colors with the unread count, 40px on a touch screen. */
 function TopBarNotifications({ unread }: { unread: number }) {
   return (
     <Popover>

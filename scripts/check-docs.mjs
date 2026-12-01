@@ -1191,6 +1191,21 @@ function checkBareSize(lines, add) {
   }
 }
 
+/**
+ * The same check on a component file's generated part (Usage, Examples and Props, from the stories and prop JSDoc), which
+ * the page checks skip: a bare size in a prop's JSDoc or a story's description reaches the page through it, so the fix is
+ * in the component's comment. `raw` is the whole file; line numbers are the file's.
+ */
+function checkBareSizeGenerated(file, raw) {
+  const at = raw.search(GENERATED)
+  if (at < 0) return []
+  const before = raw.slice(0, at).split("\n").length - 1
+  const findings = []
+  const add = (n, level, check, message) => findings.push({ file, n: n + before, level, check, message })
+  checkBareSize(linesOf(raw.slice(at)), add)
+  return findings
+}
+
 // ── "Users", not "people", in the live examples (2026-11-30) ───────────────────────────────────────────────────────────
 // The same word rule as above, for the text a reader sees in an example: an anatomy legend (the text of an
 // `AnatomyPart`), a `caption`, and a `goodNote` or `badNote`. Names, props and sample data are not scanned.
@@ -1990,6 +2005,7 @@ function main() {
   const findings = all
     .flatMap((file) => checkPage(file, texts.get(file), ctx))
     .filter((f) => pages.includes(f.file))
+  for (const file of pages) findings.push(...checkBareSizeGenerated(file, read(pathOf(file))))
   // The live examples (and the MDX that places them) are not pages, so they are read here, for a run over every page.
   if (!only.length)
     for (const p of walk(DOCS)) {
@@ -2101,4 +2117,4 @@ if (
 )
   main()
 
-export { checkPage, checkExampleText, checkPagerFences, checkMdxTables, CONVERTED }
+export { checkPage, checkExampleText, checkPagerFences, checkMdxTables, checkBareSizeGenerated, CONVERTED }

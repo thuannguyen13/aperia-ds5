@@ -133,7 +133,7 @@ function BreadcrumbEllipsis({
 
 /**
  * Aperia: the way back on a phone, a link to the page above with a chevron before its name. Its name stays on one line
- * and ends in "…". It is 40 tall on a touch screen (32 with a pointer, so a narrow window keeps the 40 band), an
+ * and ends in "…". It is 40px tall on a touch screen (32px with a pointer, so a narrow window keeps the 40px band), an
  * invisible target with no fill, in `BreadcrumbLink`'s look (muted, darkening on hover); it dims on press, and keyboard
  * focus shows the controls' ring. As the row's first target it is pulled out by its padding, so
  * the chevron sits on the content's edge. `asChild` takes the app's router link, as on `BreadcrumbLink`.
