@@ -257,3 +257,107 @@ test.describe("The phone's filter sheet", () => {
     expect(await inView(page)).toBe(true)
   })
 })
+
+// The choices' panel on a desktop (docs/design-language/pages/patterns/filters.md, Layout): menu rows, a shadow on every
+// side, and a width that hugs its longest choice up to a menu's 20rem. Tests/List Toolbar's Choice Lists: Status has 2
+// short choices, Parameter 12 long ones, and Rule the same 12 with the cap off.
+test.describe("A filter's choices panel", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  type P = import("@playwright/test").Page
+  const openPanel = async (page: P, name: RegExp) => {
+    await openStory(page, "tests-list-toolbar--choice-lists")
+    await page.getByRole("button", { name: /^Filter/ }).click()
+    await page.getByRole("button", { name }).click()
+    const panel = page.locator("[data-slot=popover-content]").last()
+    await expect(panel.getByRole("checkbox").first()).toBeVisible()
+    // Measured once the panel has finished opening, not while it zooms in.
+    await settle(page)
+    return panel
+  }
+
+  test("Each choice is a row as tall as a menu's, 32 with a mouse, with no space between rows", async ({
+    page,
+  }) => {
+    const panel = await openPanel(page, /^Parameter:/)
+    const rows = await panel.locator("[data-slot=field]").evaluateAll((all) =>
+      all.slice(0, 3).map((row) => {
+        const box = row.getBoundingClientRect()
+        return { top: box.top, height: box.height }
+      })
+    )
+    for (const row of rows) expect(row.height).toBe(32)
+    expect(rows[1].top - rows[0].top).toBe(32)
+  })
+
+  test("The panel's shadow shows on every side: nothing around it clips it, and it keeps 8 from the screen's edge", async ({
+    page,
+  }) => {
+    const panel = await openPanel(page, /^Parameter:/)
+    const found = await panel.evaluate((element) => {
+      const clipped: string[] = []
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
+        const style = getComputedStyle(node)
+        if (style.overflow !== "visible" || style.overflowX !== "visible")
+          clipped.push(node.tagName)
+      }
+      const box = element.getBoundingClientRect()
+      return {
+        clipped,
+        shadow: getComputedStyle(element).boxShadow,
+        room: Math.min(box.left, window.innerWidth - box.right),
+      }
+    })
+    expect(found.clipped, "no ancestor clips the panel").toEqual([])
+    expect(found.shadow).toMatch(/[1-9]\d*px [1-9]\d*px/)
+    expect(found.room).toBeGreaterThanOrEqual(8)
+    // The first box sits inside the list's padding, not on the scroller's edge, so its own edge is whole.
+    const inset = await panel.evaluate((element) => {
+      const scroller = element
+        .querySelector("[role=group]")!
+        .parentElement!.getBoundingClientRect()
+      const box = element
+        .querySelector("[role=checkbox]")!
+        .getBoundingClientRect()
+      return Math.round(box.left - scroller.left)
+    })
+    expect(inset).toBeGreaterThanOrEqual(8)
+  })
+
+  test("The panel is as wide as its longest choice, up to 20rem, where a longer choice ends in an ellipsis", async ({
+    page,
+  }) => {
+    const short = await openPanel(page, /^Status:/)
+    const shortWidth = await short.evaluate(
+      (element) => element.getBoundingClientRect().width
+    )
+    expect(shortWidth, "short choices: the panel hugs them").toBeLessThan(320)
+    const long = await openPanel(page, /^Parameter:/)
+    const capped = await long.evaluate((element) => ({
+      width: Math.round(element.getBoundingClientRect().width),
+      cut: [...element.querySelectorAll("[data-slot=field-label] span")].some(
+        (span) => span.scrollWidth > span.clientWidth + 1
+      ),
+    }))
+    expect(capped).toEqual({ width: 320, cut: true })
+  })
+
+  test("With maxWidth false, the panel grows to its longest choice, never past the screen", async ({
+    page,
+  }) => {
+    const panel = await openPanel(page, /^Rule:/)
+    const grown = await panel.evaluate((element) => ({
+      width: element.getBoundingClientRect().width,
+      cut: [...element.querySelectorAll("[data-slot=field-label] span")].some(
+        (span) => span.scrollWidth > span.clientWidth + 1
+      ),
+      fits: element.getBoundingClientRect().right <= window.innerWidth,
+    }))
+    expect(grown.width).toBeGreaterThan(320)
+    expect(grown.cut).toBe(false)
+    expect(grown.fits).toBe(true)
+  })
+})

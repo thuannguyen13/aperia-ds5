@@ -173,6 +173,12 @@ function ChoiceList({
   const named = labelledBy
     ? { "aria-labelledby": labelledBy }
     : { "aria-label": field.label }
+  // Aperia: in the panel each choice is a menu row, as DropdownMenu's and Command's are: `--list-row` tall (32, 36 on
+  // touch), 6 in from the list's 4 of padding, a fill under the pointer, and no gap between rows. On the phone's sheet
+  // the rows stay the form's option rows, spaced by their group.
+  const row = sheet
+    ? undefined
+    : "min-h-(--list-row) gap-1.5 rounded-md px-1.5 pointer-coarse:min-h-(--list-row) hover:bg-accent hover:text-accent-foreground"
   // The option's words, its picture and its count, the label of its box or radio button.
   const words = (option: FilterChoice) => (
     <FieldLabel
@@ -189,9 +195,11 @@ function ChoiceList({
     </FieldLabel>
   )
   return (
-    <div className={cn("flex flex-col gap-3", !sheet && "p-3")}>
+    // Aperia: in the panel the search sits in 4 of padding over the list, as Command's input does, and the list scrolls
+    // past 10 rows in its own 4 of padding, so no row, box or focus ring meets the scroller's edge and is cut.
+    <div className={cn("flex flex-col", sheet ? "gap-3" : "min-w-0")}>
       {searchable && (
-        <InputGroup>
+        <InputGroup className={cn(!sheet && "m-1 mb-0 w-auto")}>
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -203,13 +211,39 @@ function ChoiceList({
           />
         </InputGroup>
       )}
-      <div className={cn(!sheet && "max-h-72 overflow-y-auto")}>
+      <div
+        className={cn(
+          !sheet &&
+            "max-h-[calc(var(--list-row)*10+0.5rem)] overflow-y-auto overscroll-contain p-1"
+        )}
+      >
         {shown.length === 0 ? (
-          <p className="py-1 text-sm text-muted-foreground">No Results</p>
+          <p
+            className={cn(
+              "py-1 text-sm text-muted-foreground",
+              !sheet && "px-1.5"
+            )}
+          >
+            No Results
+          </p>
         ) : many ? (
-          <FieldGroup data-slot="checkbox-group" role="group" {...named}>
+          <FieldGroup
+            data-slot="checkbox-group"
+            role="group"
+            // In the panel: no gap between rows, and not a size container (FieldGroup's `@container`), so the list can
+            // be as wide as its longest choice.
+            className={cn(
+              !sheet &&
+                "[container-type:normal] gap-0 data-[slot=checkbox-group]:gap-0 pointer-coarse:data-[slot=checkbox-group]:gap-0"
+            )}
+            {...named}
+          >
             {shown.map((option) => (
-              <Field key={option.value} orientation="horizontal">
+              <Field
+                key={option.value}
+                orientation="horizontal"
+                className={row}
+              >
                 <Checkbox
                   id={`${id}-${option.value}`}
                   checked={rule.values.includes(option.value)}
@@ -230,10 +264,15 @@ function ChoiceList({
           <RadioGroup
             value={rule.values[0] ?? ""}
             onValueChange={(value) => onChange({ ...rule, values: [value] })}
+            className={cn(!sheet && "gap-0 pointer-coarse:gap-0")}
             {...named}
           >
             {shown.map((option) => (
-              <Field key={option.value} orientation="horizontal">
+              <Field
+                key={option.value}
+                orientation="horizontal"
+                className={row}
+              >
                 <RadioGroupItem
                   id={`${id}-${option.value}`}
                   value={option.value}

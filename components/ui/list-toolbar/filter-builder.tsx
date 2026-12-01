@@ -321,7 +321,18 @@ function BuilderValue({
           />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-popover-sm p-0">
+      {/* Aperia: the list hugs its longest choice, at least 128 wide and at most a menu's 20rem (menu-fit.tsx), where a
+          longer choice ends in "…"; a field with `maxWidth: false` lets it grow, never past the screen. No padding of
+          its own: the list pads itself as a menu does. */}
+      <PopoverContent
+        align="start"
+        className={cn(
+          "w-max min-w-32 p-0",
+          field.maxWidth === false
+            ? "max-w-[calc(100vw_-_1rem)]"
+            : "max-w-[min(20rem,calc(100vw_-_1rem))]"
+        )}
+      >
         <FilterValueEditor
           field={field}
           rule={rule}

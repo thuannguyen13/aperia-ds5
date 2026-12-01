@@ -60,9 +60,26 @@ export const FiltersMatchNothing: Story = {
 
 const STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia"]
 
+// Long choices, as an app's alert parameters, past the list's cap: 12 of them, so a search shows above them.
+const PARAMETERS = [
+  "P198 · Excessive Declined Authorizations in a Rolling 24-Hour Window",
+  "P201 · Card Not Present Volume Above the Merchant's Ninety-Day Average",
+  "P207 · Refund Ratio",
+  "P212 · Chargeback Ratio Above the Network Threshold for Two Months",
+  "P215 · Duplicate Transactions",
+  "P220 · Split Sales",
+  "P224 · Round-Dollar Authorizations",
+  "P230 · Cross-Border Spike",
+  "P233 · After-Hours Sales",
+  "P241 · Manual Key Entry Share",
+  "P246 · Velocity per Card",
+  "P250 · BIN Attack Pattern",
+].map((text) => ({ value: text.slice(0, 4), text }))
+
 /**
  * Filters whose value lists are on either side of the search threshold: State has 10 choices (a search above them),
- * Status 2 (none), and Active is a yes or no. Status is on with no value, so its row reads Pick a value.
+ * Status 2 (none), and Active is a yes or no. Parameter has 12 long choices, past the list's width cap, and Rule the same with the cap off (`maxWidth: false`). Status is on with
+ * no value, so its row reads Pick a value.
  */
 export const ChoiceLists: Story = {
   render: function Render() {
@@ -70,6 +87,8 @@ export const ChoiceLists: Story = {
       { field: "state", operator: "is", values: ["Alaska"] },
       { field: "status", operator: "is", values: [] },
       { field: "active", operator: "is", values: [] },
+      { field: "parameter", operator: "is", values: [] },
+      { field: "rule", operator: "is", values: [] },
     ])
     return (
       <ListToolbar
@@ -86,6 +105,8 @@ export const ChoiceLists: Story = {
               ],
             },
             { id: "active", label: "Active", type: "boolean" },
+            { id: "parameter", label: "Parameter", type: "enum", options: PARAMETERS },
+            { id: "rule", label: "Rule", type: "enum", options: PARAMETERS, maxWidth: false },
           ],
           value: rules,
           onChange: setRules,

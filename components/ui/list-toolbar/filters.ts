@@ -50,6 +50,12 @@ export type FilterField<Row = never> = {
   options?: FilterChoice[]
   /** The dropdown's choice that narrows nothing, such as "All products"; the label when left out. */
   all?: string
+  /**
+   * The width cap of an enum's list of choices in the filter popover. The list grows to fit its longest choice, up to
+   * 20rem (a menu's cap), and a longer choice ends in "…". `false` lets it grow to its longest choice, never past the
+   * screen.
+   */
+  maxWidth?: false
   /** A row's value, for `filterRows`. A list filtered on the server leaves it out. */
   read?: (row: Row) => FilterValue
 }

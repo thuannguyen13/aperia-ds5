@@ -30,7 +30,7 @@ Advanced filters on a desktop:
 - Add Filter adds an empty row and keeps focus on Add Filter. A row with no column picked narrows nothing.
 - Column lists every column, the ones already filtered too, so one column can hold several filters, such as Annual Volume ≥ 1,000,000 and ≤ 5,000,000. A row must pass every filter that is on.
 - Picking another column in a row starts that filter over, with the column's first way to compare and no value. A filter with no value stays in its row, narrows nothing, and is not counted.
-- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens the choices as boxes to tick, with a search above them only when there are more than 8. Users tick several, and the list stays open. A row passes when it matches any picked choice.
+- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens the choices as boxes to tick, with a search above them only when there are more than 8. Users tick several, and the list stays open. The list is as wide as its longest choice, up to 320px, where a longer choice ends in "…". Each choice is a row as tall as a menu's, 32px with a mouse. A row passes when it matches any picked choice.
 - Escape closes an open list of choices. A second Escape closes the popover and returns focus to the Filter button.
 - Tab goes along each row, from Column to Operator, Value, and ×, then to the next row, then to Add Filter and Clear All.
 - The × removes its row. Clear All removes every filter and leaves one empty row. While there is nothing to clear, Clear All is dimmed, with the reason "No filters to clear."
@@ -127,6 +127,7 @@ Simple filters take only a choice, a yes or no, and a day.
 
 ## Composition
 
+- A field with `maxWidth: false` lets its list of choices grow to its longest choice, never past the screen.
 - `ListToolbar` takes the filters as `filters`, with `form` set to `"simple"` for simple filters. A list that sends its filters to the server leaves out each field's `read`.
 - A filter on a span of days is a field of the `day` type.
 - Apply the filters with `filterRows` from `aperia-ds5/list`. A filter is a column, a way to compare, and its values as text, so a list can keep its filters in the page's address.
