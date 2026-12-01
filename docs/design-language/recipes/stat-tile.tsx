@@ -10,7 +10,8 @@ const FIGURE_CHAR_EM = 0.6
  *
  * The figure is 24px, and a figure too wide for its tile, such as "$1,234,567,890" in a narrow one, shrinks to fit the
  * tile's width, down to 12px, rather than being cut or broken mid-number. Pass `value` as the formatted string or
- * number so the width can be worked out; a node is shown at 24px.
+ * number so the width can be worked out; a node is shown at 24px. A negative value, "($1,250.00)" or "-12", is in the
+ * destructive color, as Money and Numbers says.
  */
 export function StatTile({
   label,
@@ -25,6 +26,10 @@ export function StatTile({
   plain?: boolean
   children?: React.ReactNode
 }) {
+  const text =
+    typeof value === "string" || typeof value === "number" ? String(value) : ""
+  // A negative amount is written in parentheses, another negative number with a minus (Money and Numbers).
+  const negative = /^\s*(\(|-|−)/.test(text)
   const length =
     typeof value === "string" || typeof value === "number"
       ? String(value).length
@@ -40,10 +45,14 @@ export function StatTile({
         {label}
       </span>
       {/* The figure's own box is the container its size is measured against: it is as wide as the tile's content, whatever
-          the figure says. Always the body color: the label says what it counts, and status color stays on badges. */}
+          the figure says. The body color, as the label says what it counts and status color stays on badges, except a
+          negative value, which is in the destructive color (Money and Numbers). */}
       <div className="@container">
         <span
-          className="block text-2xl font-semibold wrap-anywhere tabular-nums"
+          className={cn(
+            "block text-2xl font-semibold wrap-anywhere tabular-nums",
+            negative && "text-destructive"
+          )}
           style={
             length > 0
               ? {

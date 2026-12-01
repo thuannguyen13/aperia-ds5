@@ -139,3 +139,13 @@ export const LongFigure: Story = {
     </div>
   ),
 }
+
+/** A negative amount, in parentheses and the destructive color, beside a positive one in the body color. */
+export const Negative: Story = {
+  render: () => (
+    <div className="grid w-[36rem] grid-cols-2 gap-4">
+      <StatTile label="Net Amount" value={money(-1_250.5)} />
+      <StatTile label="Gross Amount" value={money(61_480.25)} />
+    </div>
+  ),
+}
