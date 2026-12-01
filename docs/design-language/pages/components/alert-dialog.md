@@ -35,8 +35,8 @@ users from going on until they close it, such as a usage limit reached, when Clo
 ### Layout and sizing
 
 - An alert dialog opens in the middle of the window, over every pane. The window dims behind it, and the page does not scroll.
-- On a tablet or a desktop, the default size is 384 wide and the small size is 320. On a phone, both are 320.
-- Its height fits its content, and stops 24 short of the screen's top and bottom at every width, with the footer in
+- On a tablet or a desktop, the default size is 384px wide and the small size is 320px. On a phone, both are 320px.
+- Its height fits its content, and stops 24px short of the screen's top and bottom at every width, with the footer in
   view, however long the consequence. Content between the header and the footer scrolls, such as a reason field, and
   the header stays in view too.
 - When a software keyboard opens over the page, the dialog moves above it and fits there.

@@ -28,7 +28,7 @@ It fits a task's due date, an opportunity's expected close, and the day a figure
 
 - The calendar opens under the field, lined up with its start edge. It is as wide as its month, not as wide as the field, and a span shows two months side by side.
 - On a phone, a span shows one month at a time.
-- On a touch screen, the date picker looks 36 tall and takes taps on 40, and each day and arrow of its calendar is 36 wide and tall. With a mouse, it is 32.
+- On a touch screen, the date picker looks 36px tall and takes taps on 40px, and each day and arrow of its calendar is 36px wide and tall. With a mouse, it is 32px.
 - The month and year are lists in the calendar's header. The year list runs from 100 years back to 10 ahead, or only across the allowed days, when the app sets them.
 - Today is the day in Chicago, whatever the browser's time zone, so every person and every app sees the same today.
 

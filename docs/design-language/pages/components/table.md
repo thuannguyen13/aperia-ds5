@@ -21,10 +21,10 @@ It also fits a grid of switches, one row per event and one column per channel.
 ### Layout and sizing
 
 - The table spans the full width of its box, and its columns share that width by what they hold.
-- Each cell has 16 at its sides, so columns sit 32 apart. In a card, the first and last cells meet the card's edge line, 12 in a small card.
+- Each cell has 16px at its sides, so columns sit 32px apart. In a card, the first and last cells meet the card's edge line, 12px in a small card.
 - When a table is wider than its box, the box scrolls sideways, on a phone too. Every column stays, and the page does
   not scroll sideways.
-- A cell's text stays on one line. Plain text past 320 wide ends in "…", so one long name cannot push the other columns
+- A cell's text stays on one line. Plain text past 320px wide ends in "…", so one long name cannot push the other columns
   out. A badge, a button, or any other element in a cell stays whole. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - A cell that spans columns, such as a footer's total line, keeps its text whole instead of cutting it.
@@ -41,7 +41,7 @@ It also fits a grid of switches, one row per event and one column per channel.
 - A name that opens its record in a sheet is a button that looks the same as a link.
 - A click elsewhere on the row does nothing.
 - Each name is one Tab stop, and Enter on it opens the record.
-- On a touch screen, a record's name takes taps on a band 40 tall, and its row does not grow.
+- On a touch screen, a record's name takes taps on a band 40px tall, and its row does not grow.
 - A row shows a light fill under the pointer, which helps users follow it across the columns. The pointer stays an
   arrow over the row and turns to a hand only over a link or a button.
 - A menu that a row's button opens returns focus to that button when it closes.
@@ -80,7 +80,7 @@ In a card, the first divider is the one under the headings, so the table belongs
 - Build a table from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, and `TableCell`. `TableFooter` and
   `TableCaption` are the optional parts.
 - The record's name is a `RecordLink` in its cell. It takes `href` for the record's page, `asChild` around the app's
-  router link, or `onClick` for a sheet. Its text stays on one line and ends in "…" past 320 wide, as a cell's plain
+  router link, or `onClick` for a sheet. Its text stays on one line and ends in "…" past 320px wide, as a cell's plain
   text does.
 - Anything else users can click in a cell is a `RecordLink` too, so it has the same look. That covers a link to another
   record's page, a button that opens a dialog, and a trigger such as "+2" for a preview.

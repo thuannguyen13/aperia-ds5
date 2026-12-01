@@ -26,7 +26,7 @@ It fits a button while its action runs, such as Save Changes, and a file's row w
 
 ## Behavior
 
-- A spinner is 16 wide by default, as wide as a button's icon, and takes the size the app gives it.
+- A spinner is 16px wide by default, as wide as a button's icon, and takes the size the app gives it.
 - A spinner turns while it shows. It does not slow or stop when a person has asked their device for less motion.
 - A spinner cannot be focused. A screen reader finds it as a status named Loading, whatever the words beside it say.
 

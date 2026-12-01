@@ -28,7 +28,7 @@ count of notes.
 
 - A hover card opens on the side and alignment in Options, under the link and lined up with its start by default. A
   card with no room on its side opens on the opposite one.
-- A card is 288 wide, and never wider than the screen, keeping 8 from its edges. It is as tall as its summary up to the
+- A card is 288px wide, and never wider than the screen, keeping 8px from its edges. It is as tall as its summary up to the
   room on the screen, and the summary scrolls inside past it.
 
 ### Interaction

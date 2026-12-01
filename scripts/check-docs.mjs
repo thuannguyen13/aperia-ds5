@@ -364,7 +364,8 @@ const VERDICT_NAME =
   /\*\*Don['’]t:?\*\*|\bDon['’]ts?\b(?=\W|$)(?<=(?:\ba |\band |\/ |\bDo, |^)Don['’]ts?)/g
 
 /**
- * A literal length, duration, or color: `16px`, `2rem`, `250ms`, `#0058cc`. A three-digit hex needs a letter, so a
+ * A literal length, duration, or color: `16px`, `2rem`, `250ms`, `#0058cc`. A lead names none. The prose check below leaves
+ * a size in pixels alone, because the owner wants sizes written with their unit (2026-11-30: "36px", not "36"). A three-digit hex needs a letter, so a
  * record number such as "#659" is not read as a color.
  */
 const HARD_CODED =
@@ -683,6 +684,8 @@ const CORRECTION_LEVEL = {
   // Every example was matched to its heading on 2026-11-30, so a stray key or pair is an error.
   "example-key": "error",
   "dodont-rule": "error",
+  // Swept on 2026-11-30 ("36", "16 from the card"), so a new bare size is an error.
+  "bare-size": "error",
 }
 
 /** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
@@ -1021,7 +1024,7 @@ function checkOptionsTables(lines, add) {
 // bullet or paragraph of Layout and sizing (or of a Behavior with no ### headings) that gives a size names the screen
 // it holds on. A size that holds at every width says "at every width".
 /** Behavior names a screen it changes on. A phrase that says it does not change, such as "on a phone too", does not count. */
-const SCREEN_CHANGE = /\b(?:phones?|tablets?|desktops?)\b|\b(?:below|from|under)\s+\d{3,4}\s+wide\b/i
+const SCREEN_CHANGE = /\b(?:phones?|tablets?|desktops?)\b|\b(?:below|from|under)\s+\d{3,4}\s+wide\b|\bthe\s+medium\s+width\b/i
 const SCREEN_SAME =
   /\b(?:on a phone,? too|also on a phone|keeps? (?:its|their) size on a phone|the same on a phone|as it does on a (?:wide|wider|large|larger) screen)\b/gi
 const SCREEN_TOKEN = /--breakpoint-|@min-page-/
@@ -1047,10 +1050,11 @@ const SCREEN_NAMED = [
   /\b(?:wide|narrow|wider|narrower|small|smaller|large|larger)\s+(?:screens?|windows?)\b/i,
   /\b(?:screens?|windows?)\s+(?:narrower|wider)\s+than\b/i,
   /\b(?:below|from|under|above)\s+\d{3,4}\s+wide\b/i,
+  /\bthe\s+medium\s+width\b/i,
   /\b\d{3,4}\s+wide\s+and\s+(?:up|wider|over)\b/i,
 ]
 const SIZE_SCREEN_SAY =
-  "Say which screen this size holds on, such as \"On a phone\" or \"From the tablet width up\", or \"at every width\" when it does not change."
+  "Say which screen this size holds on, such as \"On a phone\", \"From the tablet width up\" or \"Below the medium width\", or \"at every width\" when it does not change."
 
 function checkSizeScreens(lines, blocks, add) {
   const behavior = lines.filter((l) => l.section === "Behavior" && l.kind !== "code")
@@ -1161,6 +1165,29 @@ function checkEdgeWord(lines, add) {
     const prose = line.text.replace(/`[^`]*`/g, "").replace(/"[^"]*"/g, "")
     for (const m of edgeAsBorder(prose))
       add(line.n, CORRECTION_LEVEL["edge-border"], "edge-border", `"${m[0].replace(/^[\s|]+/, "")}": ${EDGE_SAY}`)
+  }
+}
+
+// ── A size has a unit (2026-11-30) ───────────────────────────────────────────────────────────────────────────────────
+// The owner: write "36px", not "36". A number of 1 to 4 digits that sits before a size word ("36 tall", "16 from the
+// card", "4 apart", "40 on touch") is a size with no unit. Counts ("10 rows", "3 of 12") have no size word after them,
+// so they pass. It reads prose only: code spans, quoted text and table cells under a header that names the unit are left
+// alone, and a number written as a phrase ("two") is not read. It cannot tell a size from a count in "2 from the
+// list", so put a count in words when a sentence trips it.
+const BARE_SIZE_SAY = 'give the size a unit, such as 36px'
+const BARE_SIZE =
+  /(?<![\w.$#/-])\d{1,4}(?!\d|px|rem|em|%|\.\d)\s+(?:tall|wide|high|apart|a side|each side|every side|at each side|on touch|with a mouse|on a phone|from (?:the|its|it|every|each|a|an|that|this|them)|between|around (?:a|an|the|its|it)|flush|of padding|of space|of room|of margin)\b/g
+function checkBareSize(lines, add) {
+  let fenced = false
+  for (const line of lines) {
+    if (/^\s*```/.test(line.text)) {
+      fenced = !fenced
+      continue
+    }
+    if (fenced || line.kind === "code") continue
+    const prose = line.text.replace(/`[^`]*`/g, (m) => " ".repeat(m.length)).replace(/"[^"]*"/g, (m) => " ".repeat(m.length))
+    for (const m of prose.matchAll(BARE_SIZE))
+      add(line.n, CORRECTION_LEVEL["bare-size"], "bare-size", `"${m[0]}": ${BARE_SIZE_SAY}`)
   }
 }
 
@@ -1296,6 +1323,7 @@ function checkPage(file, text, ctx) {
   if (file === "foundations/typography.md") checkTypographyColor(lines, add)
   checkPeopleWord(lines, add)
   checkEdgeWord(lines, add)
+  checkBareSize(lines, add)
   checkLabelToken(lines, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
@@ -1635,13 +1663,15 @@ function checkPage(file, text, ctx) {
     if (!["prose", "table", "heading"].includes(line.kind)) continue
     if (line.section === "In code") continue
     const masked = maskOf(line.text)
-    for (const m of masked.matchAll(HARD_CODED))
+    for (const m of masked.matchAll(HARD_CODED)) {
+      if (/px$/i.test(m[0])) continue
       add(
         line.n,
         "warning",
         "value",
         `hard-coded "${m[0]}": name the token it stands for in backticks, such as \`p-4\` or \`--breakpoint-lg\``
       )
+    }
   }
 
   // A converted page: a few principles, a length near its target, and no class or token outside Composition, because
@@ -1886,6 +1916,7 @@ const CORRECTION_CHECKS = [
   ["typography-color", "color on Typography"],
   ["people-user", '"people" for users'],
   ["edge-border", '"edge" for a border'],
+  ["bare-size", "a size with no unit"],
   ["example-key", "an example under no heading"],
   ["dodont-rule", "a Do and Don't outside a rule"],
   ["label-token", "a name beside a token"],

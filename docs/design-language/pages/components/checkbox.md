@@ -31,8 +31,8 @@ See [Saving and Feedback](../foundations/saving-and-feedback.md).
 
 - A box sits at the start of its label, and the label's words wrap beside it. Help text sits under the label's words.
 - A label that wraps to several lines holds the box level with its first line.
-- Boxes in a list are 4 apart with a mouse. On a touch screen they sit flush, because each box's row is 36 tall, as a menu's items are.
-- The area that takes a click or a tap reaches past the box on every side. Alone in a table cell on a touch screen, it is 40 wide and tall.
+- Boxes in a list are 4px apart with a mouse. On a touch screen they sit flush, because each box's row is 36px tall, as a menu's items are.
+- The area that takes a click or a tap reaches past the box on every side. Alone in a table cell on a touch screen, it is 40px wide and tall.
 
 ### Interaction
 
@@ -94,12 +94,12 @@ something off.
 
 ### Leave the space between options to the group
 
-A list of boxes spaces its options 4 apart with a mouse, and flush on a touch screen, where each option's row is 36 tall
+A list of boxes spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall
 and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of
 the form down.
 
 - **Do:** Put the options in the group as they are, with no space added between them.
-- **Don't:** Add a gap between the options, such as 12.
+- **Don't:** Add a gap between the options, such as 12px.
 
 ## Composition
 
@@ -112,7 +112,7 @@ the form down.
   [Errors and Validation](../foundations/errors-and-validation.md) for a group that needs at least one box checked.
 - Name several related boxes with a `FieldSet` and a `FieldLegend`. See the legend rule on [Field](field.md).
 - Put a list of boxes in a `FieldGroup` with `data-slot="checkbox-group"`, which spaces the boxes, and add no `gap`
-  class to it. Choice cards in it sit 12 apart.
+  class to it. Choice cards in it sit 12px apart.
 - A box that stands for a group takes `checked="indeterminate"` while only some of its options are on.
 - A box alone takes an `aria-label` that names what it ticks, such as "Select Dana Reyes".
 - Outside a `Field`, put the box and its text inside one [`Label`](label.md), so the whole line is one target.

@@ -39,7 +39,7 @@ const preview: Preview = {
             "Overview",
             "For Designers",
             "For Developers",
-            "What's New",
+            "Changelog",
             "Status",
           ],
           "Foundations",

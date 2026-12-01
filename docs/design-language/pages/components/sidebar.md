@@ -27,13 +27,13 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 ### Layout and sizing
 
 - The sidebar runs down the left edge of the screen, beside the pane. Its header stays at the top and its footer at the foot, and only the entries between them scroll.
-- From 768 wide, the sidebar is 256 wide. Collapsed to the rail it is 64 wide. Each entry shows its icon alone, with its name in a tooltip, and the logo's name, the group labels, and an entry's count give way.
-- Below 768 wide, the sidebar leaves the screen, and the button at the start of the phone bar opens it as a panel over the page. On a phone, the panel is 288 wide.
+- From the medium width, the sidebar is 256px wide. Collapsed to the rail it is 64px wide. Each entry shows its icon alone, with its name in a tooltip, and the logo's name, the group labels, and an entry's count give way.
+- Below the medium width, the sidebar leaves the screen, and the button at the start of the phone bar opens it as a panel over the page. On a phone, the panel is 288px wide.
 - Entries in a group sit under its label. A sidebar with one group has no label.
 - The header's button sits as far in from the right edge as the logo's mark does from the left.
 - The logo in the header has no fill on hover or press, so a brand's mark sits on the sidebar's color alone. Keyboard focus still shows its ring.
-- The header's band is 48, 4 around a 40 row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12 below the header.
-- On a touch screen, the header's button is 40 wide and tall, and each entry is 40 tall with 4 between entries. With a mouse or a trackpad, both are 32. The rail keeps its 32 entries.
+- At every width, the header's band is 48px, 4px around a 40px row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12px below the header.
+- On a touch screen, the header's button is 40px wide and tall, and each entry is 40px tall with 4px between entries. With a mouse or a trackpad, both are 32px. The rail keeps its 32px entries.
 
 ### Interaction
 
@@ -107,9 +107,9 @@ The `size` of `SidebarMenuButton`.
 
 | Size | Height | For |
 |---|---|---|
-| `sm` | 28 | A compact entry, such as a subpage |
-| `default` | 32, 40 on a touch screen | An entry of a page, Search, or Notifications |
-| `lg` | 48 | A row of two lines, such as the account |
+| `sm` | 28px | A compact entry, such as a subpage |
+| `default` | 32px, 40px on a touch screen | An entry of a page, Search, or Notifications |
+| `lg` | 48px | A row of two lines, such as the account |
 
 ## Choosing a frame
 
@@ -162,7 +162,7 @@ A height, padding, border, or divider added to the header or the footer moves th
 - `SidebarContent` holds one or more `SidebarGroup`s of `SidebarMenuButton` entries. An entry takes `asChild` around the app's router link, `isActive` when the route equals or sits under its path, and `tooltip` with its name for the rail.
 - An entry that opens a list of pages is a `Collapsible` around a `SidebarMenuButton` and a `SidebarMenuSub` of `SidebarMenuSubButton`s.
 - While the pages load, each entry is a `SidebarMenuSkeleton`.
-- `SidebarFooter` holds the account, a `SidebarMenu` with one `SidebarMenuItem`, whose `SidebarMenuButton` with `size="lg"` is the trigger of a [`DropdownMenu`](dropdown-menu.md). The lg entry hugs the row, 52 with its line of detail, so it takes no height class.
+- `SidebarFooter` holds the account, a `SidebarMenu` with one `SidebarMenuItem`, whose `SidebarMenuButton` with `size="lg"` is the trigger of a [`DropdownMenu`](dropdown-menu.md). The lg entry hugs the row, 52px with its line of detail, so it takes no height class.
 - The account's button holds an [`Avatar`](avatar.md), the name over one line of text, such as the user's email or role, and a `ChevronsUpDown` icon at its end. It takes `tooltip` with the name for the rail.
 - The account's `DropdownMenuContent` opens to the right. Its `DropdownMenuLabel` repeats the name over the detail, then come the app's own items, the theme, and Log Out.
 - In a top bar, the account is the `Avatar` alone as the `DropdownMenuTrigger`, with an `aria-label` such as "Account, Dana Whitfield", and the same menu drops below it. See [Top Bar](top-bar.md).

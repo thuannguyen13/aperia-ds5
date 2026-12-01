@@ -28,7 +28,7 @@ It fits a card with no records yet, such as No Tasks, and a page for a record th
 
 - An empty state spans its container's width. In a container that has spare height, it takes all of it and centers its
   parts both ways.
-- Its icon, title, and line sit in a centered column up to 384 wide. A long word with no spaces, such as a URL, wraps
+- Its icon, title, and line sit in a centered column up to 384px wide. A long word with no spaces, such as a URL, wraps
   inside the column instead of running past it.
 - Its buttons sit side by side, centered, and drop onto a new line when they do not fit.
 - The empty state cannot be focused and announces nothing when it appears, so a screen reader hears no change when a

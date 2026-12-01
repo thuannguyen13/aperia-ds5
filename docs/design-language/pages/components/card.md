@@ -42,8 +42,8 @@ A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog.
 
 | Size | Padding and title | For |
 |---|---|---|
-| `default` | 16, with a 16 title | A card on a page, in a sheet, or in a dialog |
-| `sm` | 12, with a 14 title | A card in a narrow space, such as a board column or a side column |
+| `default` | 16px, with a 16px title | A card on a page, in a sheet, or in a dialog |
+| `sm` | 12px, with a 14px title | A card in a narrow space, such as a board column or a side column |
 
 ## Choosing a size
 
@@ -106,7 +106,7 @@ When a figure is wider than its tile, make the figure smaller, never cut or brok
 ## Composition
 
 - Build every card's header the same way, as the titled card recipe does. `CardHeader` holds the title and `CardAction`. A card's title has no count beside it. The card takes no gap or vertical padding of its own, so hiding a part takes that part's space with it.
-- A title sits 16 from the card's top, sides and whatever comes under it (12 in a small card), and an action centered on its line adds no height.
+- A title sits 16px from the card's top, sides and whatever comes under it (12px in a small card), and an action centered on its line adds no height.
 - In a collapsible header, the title button's `after:absolute after:inset-0` covers the header. The chevron is the header's last item, and an action sits above the button with `relative z-10`.
 - A card with no header holds only its table or its `CardContent`.
 - A [`Table`](table.md) goes straight inside the card, with no `CardContent`. Other content goes in `CardContent`.

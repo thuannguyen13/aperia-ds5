@@ -36,10 +36,10 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 
 - A group spans its container, so the app sets a narrower width for a short value, such as a percent. The control takes
   the width the addons leave, and a longer value scrolls inside it.
-- A group with several lines of text starts as tall as its text box and grows as users type, until the text is 240 tall
+- A group with several lines of text starts as tall as its text box and grows as users type, until the text is 240px tall
   at every width. Past that the text scrolls inside the group, and a title above it or buttons under it stay in view.
 - Its text takes an input's size, by the text-size sentence on [Input](input.md).
-- On a touch screen, the group is 36 tall and takes taps 2 past its border, 40 in all, and a button in it keeps its size and takes taps on an area at least 40 wide and tall. With a mouse, the group is 32.
+- On a touch screen, the group is 36px tall and takes taps 2px past its border, 40px in all, and a button in it keeps its size and takes taps on an area at least 40px wide and tall. With a mouse, the group is 32px.
 - On a touch screen, a tap 1px outside the field's border still lands in its input. With a mouse, a click there does not.
 
 ### Interaction
@@ -87,10 +87,10 @@ A button that is disabled while the control is not leaves the group as it is, an
 
 | Size | Height | For |
 |---|---|---|
-| `xs` | 24 · touch 24 (taps 40) | A button with a text label in a one-line group, such as Copy |
-| `icon-xs` | 24 · touch 24 (taps 40) | An icon button in a one-line group, such as Show |
-| `sm` | 32 · touch 32 (taps 40) | A button with a text label under a text box, such as Send |
-| `icon-sm` | 32 · touch 32 (taps 40) | An icon button under a text box, such as Attach |
+| `xs` | 24px · touch 24px (taps 40px) | A button with a text label in a one-line group, such as Copy |
+| `icon-xs` | 24px · touch 24px (taps 40px) | An icon button in a one-line group, such as Show |
+| `sm` | 32px · touch 32px (taps 40px) | A button with a text label under a text box, such as Send |
+| `icon-sm` | 32px · touch 32px (taps 40px) | An icon button under a text box, such as Attach |
 
 ## Choosing an alignment
 
@@ -107,7 +107,7 @@ The rules run in order.
 
 | Rule | Why |
 |---|---|
-| Use `xs` or `icon-xs` for a button in a one-line group. | A 24 button leaves room inside the group's 32 (36 on a touch screen), so the button never touches the border. |
+| Use `xs` or `icon-xs` for a button in a one-line group. | A 24px button leaves room inside the group's 32px (36px on a touch screen), so the button never touches the border. |
 | Use `sm` or `icon-sm` for a button under a text box. | The button has a row of its own under the text, so it takes the height of a button outside a group. |
 
 ## Composition

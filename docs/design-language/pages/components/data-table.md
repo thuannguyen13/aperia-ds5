@@ -29,7 +29,7 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 - The toolbar sits on the page, and the table sits in a white box under it. The toolbar shows only the parts the app turns on.
 - The box's footer is a [List Pager](list-pager.md), with the count at its left end, the pages in the middle, and Rows per Page at its right end. The footer stays white and is as tall as a row.
 - A wide table scrolls sideways inside its white box, on a phone too, and the page stays still.
-- Plain text in a cell ends in "…" past 320 wide at every width, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
+- Plain text in a cell ends in "…" past 320px wide at every width, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, the toolbar folds to the search with Filter and Sort as icon buttons. The list's actions come first. See [List Toolbar](list-toolbar.md).
 - A list with no rows at all shows only its empty state in the white box, with no toolbar, headings, or footer.
 - When a search or filters match nothing, the toolbar stays, and the white box holds only No Results, with no headings or footer.

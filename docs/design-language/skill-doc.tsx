@@ -1102,7 +1102,7 @@ export function SkillDoc({
   /** The file's path from the pages' folder, when `source` is not a file's exact text. */
   path?: string
   /**
-   * The page's key in the review list (review.json), for a page with no file of its own, such as What's New. A page
+   * The page's key in the review list (review.json), for a page with no file of its own, such as Changelog. A page
    * file is its own key.
    */
   page?: string

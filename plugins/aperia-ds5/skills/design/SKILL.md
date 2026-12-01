@@ -187,7 +187,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 
 ## Screenshot review
 
-Run the app and take a screenshot of every screen you changed, in Light, in Dark, and on a phone: 390 wide with touch
+Run the app and take a screenshot of every screen you changed, in Light, in Dark, and on a phone: 390px wide with touch
 emulated. Sizes key on the pointer, not the width, so a 390 window with a mouse still shows desktop sizes. Use
 Playwright, with `hasTouch: true` and `isMobile: true` in the phone's context, or Chrome headless
 (`--headless=new --screenshot=out.png --window-size=1440,1000 <url>`, adding
@@ -212,7 +212,7 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
       ([Card](https://aperia-ds5.vercel.app/llms/components/card.md), Behavior).
 - [ ] One action shows in two places, such as Add in the page header and the list toolbar
       ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
-- [ ] The page scrolls sideways 390 wide ([Screen Sizes](https://aperia-ds5.vercel.app/llms/foundations/screen-sizes.md)).
+- [ ] The page scrolls sideways 390px wide ([Screen Sizes](https://aperia-ds5.vercel.app/llms/foundations/screen-sizes.md)).
 - [ ] On a touch screen, a control the app built looks under 36, takes taps on less than 40, or sits less than 4 from
       the next one. Touch sizes follow the device's main pointer (`pointer: coarse`), so review with a coarse pointer
       emulated, not only a narrow window

@@ -659,12 +659,13 @@ test("a size in Layout and sizing names the screen it holds on, when Behavior sa
   )
   assert.equal(old.length, 1)
   assert.match(old[0], /"576 wide"/)
-  assert.match(old[0], /Say which screen this size holds on, such as "On a phone" or "From the tablet width up", or "at every width" when it does not change\./)
+  assert.match(old[0], /Say which screen this size holds on, such as "On a phone", "From the tablet width up" or "Below the medium width", or "at every width" when it does not change\./)
   // The same sizes with their screen, in the bullet or the paragraph.
   for (const said of [
     "- From the tablet width up, a sheet from the left or right is 576 wide. A sheet from the top or bottom is up to 85% of the screen's height.",
     "- A dialog is as tall as its content, up to the screen's height less 24, at every width.",
     "- Below 768 wide, the panel is 288 wide.",
+    "- Below the medium width, the panel is 288px wide.",
     "- On a touch screen, each heading is at least 44 tall.",
     "- A popover is 720 wide, or the window's width less 32 in a narrower window.",
   ])
@@ -734,6 +735,52 @@ test('"people" for the app\'s users is flagged, with "users" as the fix', () => 
     "A peoples' word is not this check's.\n",
   ])
     assert.equal(people(page(good)).length, 0, good)
+})
+
+test("a size in pixels in prose is not a hard-coded value; a color, rem or ms still is", () => {
+  const values = (text) => found("value", text).filter((m) => m.includes("hard-coded"))
+  for (const good of [
+    "A button is 36px tall and takes taps on 40px.\n",
+    "| Row | 32px | A table row |\n",
+    "Cells have 16px at each side.\n",
+  ])
+    assert.equal(values(page(good)).length, 0, good)
+  for (const bad of [
+    "The link color is #0058cc.\n",
+    "A card has a 2rem margin.\n",
+    "The panel opens in 250ms.\n",
+    "| Fill | #fafafa | The page |\n",
+  ])
+    assert.equal(values(page(bad)).length, 1, bad)
+  assert.match(values(page("The link color is #0058cc.\n"))[0], /^warning:hard-coded "#0058cc": name the token/)
+})
+
+test("a size with no unit is flagged, with a unit as the fix; counts and code are not", () => {
+  const sizes = (text) => found("bare-size", text)
+  for (const bad of [
+    "On a touch screen, each item is at least 36 tall.\n",
+    "A dialog is 384 wide on a tablet.\n",
+    "Options sit 4 apart with a mouse.\n",
+    "A card keeps 8 from its edges.\n",
+    "The title sits 16 from the card's top.\n",
+    "Controls look 36 on touch and take taps on a 40 area.\n",
+    "The header holds 4 between the entries.\n",
+    "| Rule | A button is 28 tall | x |\n",
+  ])
+    assert.equal(sizes(page(bad)).length >= 1, true, bad)
+  assert.match(sizes(page("Each item is 36 tall.\n"))[0], /^error:"36 tall": give the size a unit, such as 36px/)
+  for (const good of [
+    "On a touch screen, each item is at least 36px tall.\n",
+    "A dialog is 384px wide, and keeps 16px from the screen's edge.\n",
+    "Options sit 4px apart with a mouse.\n",
+    "A list shows 10 rows, then scrolls, and a page holds 25 records.\n",
+    "Page 4 of 12 has 25 items on it.\n",
+    "Set `h-9` for the 36px height.\n",
+    'Reads "36 tall" in the quoted text.\n',
+    "```tsx\n<Box className=\"w-96\" /> // 36 tall\n```\n",
+    "The bar counts from 0 to 100 and takes 4 seconds.\n",
+  ])
+    assert.equal(sizes(page(good)).length, 0, good)
 })
 
 test('"edge" for a border is flagged, with "border" as the fix; "edge" for a position is not', () => {

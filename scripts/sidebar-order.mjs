@@ -22,8 +22,8 @@ for (const line of site.split("\n")) {
   // A component's name, whether Prettier keeps its entry on one line or splits it.
   for (const c of line.matchAll(/\bname: "([^"]+)"/g)) (group ?? section).pages.push(c[1])
 }
-// Storybook pages with no page file, by the page they follow: What's New (CHANGELOG.md) after For Developers.
-const extra = { "Get Started": { "For Developers": ["What's New"] } }
+// Storybook pages with no page file, by the page they follow: Changelog (CHANGELOG.md) after For Developers.
+const extra = { "Get Started": { "For Developers": ["Changelog"] } }
 const order = []
 for (const s of sections) {
   const inner = s.title === "Get Started" ? [] : ["Overview"]

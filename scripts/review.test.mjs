@@ -52,18 +52,18 @@ const COMPONENT = `${PAGE}\n${GENERATED}`
 
 test("a page with no entry, an entry for no page, an unknown state and a bad date are errors; a full list passes", () => {
   const files = ["foundations/fixture.md", "components/fixture.md"]
-  const storybook = ["Get Started/What's New"]
+  const storybook = ["Get Started/Changelog"]
   const full = list({
     "foundations/fixture.md": entry("reviewed"),
     "components/fixture.md": entry("unreviewed"),
-    "Get Started/What's New": entry("reviewed"),
+    "Get Started/Changelog": entry("reviewed"),
   })
   assert.deepEqual(checkReviewList({ files, storybook, review: full }), [])
 
   const missing = checkReviewList({
     files,
     storybook,
-    review: list({ "foundations/fixture.md": entry("reviewed"), "Get Started/What's New": entry("reviewed") }),
+    review: list({ "foundations/fixture.md": entry("reviewed"), "Get Started/Changelog": entry("reviewed") }),
   })
   assert.equal(missing.length, 1)
   assert.match(missing[0], /components\/fixture\.md has no entry in docs\/design-language\/review\.json/)
@@ -250,4 +250,23 @@ test("every .mdx renders a page of the list, and every page of the site is in it
     assert.ok(page.key in REVIEW.pages, `${file} renders ${page.key}, which review.json does not list`)
   }
   assert.deepEqual(checkReviewList({ files, storybook: storybookPages() }), [])
+})
+
+// The Status page reads 0.4.0's removed items from CHANGELOG.md (scripts/lib/status-data.mjs). A rewrite of the notes
+// must keep the "Removed | Use instead" table and the "pattern pages removed" bullet where it finds them.
+test("the Status page finds 0.4.0's removal table and pattern pages in the changelog", async () => {
+  const { removals } = await import("./lib/status-data.mjs")
+  const real = removals()
+  assert.ok(real.rows.length >= 20, `the removal table has ${real.rows.length} rows`)
+  assert.ok(real.rows.every((row) => row.length === 2 && row[0] && row[1]))
+  assert.match(real.pages, /pattern pages removed/i)
+  // A fixture in the changelog's shape: the table and the bullet sit in 0.4.0, under Changed.
+  const fixture = [
+    "## 0.4.1\n\n### Changed\n\n| Removed | Use instead |\n| --- | --- |\n| `Wrong` | `Row` |\n",
+    "## 0.4.0\n\n### Changed\n\n| Removed | Use instead |\n| --- | --- |\n| `Old` | `New` |\n\n",
+    "- **Two pattern pages removed:** A, B,\n  and C.\n",
+    "\n## 0.3.0\n",
+  ].join("")
+  assert.deepEqual(removals(fixture).rows, [["`Old`", "`New`"]])
+  assert.equal(removals(fixture).pages, "**Two pattern pages removed:** A, B, and C.")
 })

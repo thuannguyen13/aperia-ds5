@@ -28,7 +28,7 @@ It fits a page of prospects or of opportunities by stage. [Data Table](../compon
 ### Layout and sizing
 
 - From the tablet width up, the toolbar is one row. The search and the filters sit at the left end. Sort and the list's actions sit at the right end, after any control the app adds.
-- From the tablet width up, the search is up to 256 wide. It narrows, to no less than 160, before a control drops to a second line, and a full row wraps onto further lines.
+- From the tablet width up, the search is up to 256px wide. It narrows, to no less than 160px, before a control drops to a second line, and a full row wraps onto further lines.
 - On a phone, the toolbar is two rows. The first holds the app's control and the list's actions, when the list has any, with the actions at its end. The second holds the search, which fills the row, with Filter and Sort as icon buttons beside it.
 - The toolbar shows only the parts the app gives it. A list with no filters has no Filter button, and a list with no Sort has no Sort button.
 

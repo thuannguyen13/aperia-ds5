@@ -68,15 +68,15 @@ short list in a hover card or a popover, and one linked record that stands alone
 
 | Size | Picture | For |
 |---|---|---|
-| `default` | 40 | An item with a 40 thumbnail or no picture, such as a task in a card |
-| `sm` | 32 | An item with a 32 thumbnail |
-| `xs` | 24, with smaller text and padding | An item in a hover card or a popover |
+| `default` | 40px | An item with a 40px thumbnail or no picture, such as a task in a card |
+| `sm` | 32px | An item with a 32px thumbnail |
+| `xs` | 24px, with smaller text and padding | An item in a hover card or a popover |
 
 ### Media
 
 | Variant | Holds | For |
 |---|---|---|
-| `icon` | A 16 icon | The kind of thing, such as a file or a task |
+| `icon` | A 16px icon | The kind of thing, such as a file or a task |
 | `image` | A square picture | A thumbnail of a thing, such as a document or a product |
 | `default` | Anything | A part with its own look, such as an `Avatar` or a checkbox |
 
@@ -97,7 +97,7 @@ The rules run in order, and the first one that fits decides.
 | Rule | Why |
 |---|---|
 | Use `xs` in a hover card or a popover. | Its smaller text and padding fit a small panel. |
-| Use `sm` for an item with a 32 thumbnail. | The thumbnail follows the item's size, so the picture and the text stay level. |
+| Use `sm` for an item with a 32px thumbnail. | The thumbnail follows the item's size, so the picture and the text stay level. |
 | Use `default` for every other item. | One size keeps the items of a list level. |
 
 ## Choosing a media

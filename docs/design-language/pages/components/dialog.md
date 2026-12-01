@@ -38,9 +38,9 @@ record of a change just applied, and a setup flow the first time users open the 
 
 - A dialog opens in the middle of the window, over every pane, and the window dims behind it. The page does not scroll
   while the dialog is open.
-- On a tablet or a desktop, a dialog takes the width of its size, 384, 672, or 1152 wide, and stops 16 from each edge
-  of a narrower screen. On a phone, every size spans the screen less 16 on each side.
-- Its height fits its content, up to the screen's height less 24 above and below, at every width. A size sets the width only.
+- On a tablet or a desktop, a dialog takes the width of its size, 384px, 672px, or 1152px wide, and stops 16px from each edge
+  of a narrower screen. On a phone, every size spans the screen less 16px on each side.
+- Its height fits its content, up to the screen's height less 24px above and below, at every width. A size sets the width only.
 - Its header and footer stay in view, and only the content between them scrolls.
 - When a software keyboard opens over the page, the dialog moves above it and fits there, and the field being typed in scrolls into view.
 - A long title stays on one line and ends in "…".
@@ -93,9 +93,9 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 
 | Size | Width on a tablet or a desktop | For |
 |---|---|---|
-| `default` | 384 | A short step with a few fields, or a short message or summary, such as Send Back |
-| `lg` | 672 | A longer read or two columns, such as rows of several fields each, cards side by side, or a list to pick from |
-| `xl` | 1152 | A table users check, such as an import's rows or new prices |
+| `default` | 384px | A short step with a few fields, or a short message or summary, such as Send Back |
+| `lg` | 672px | A longer read or two columns, such as rows of several fields each, cards side by side, or a list to pick from |
+| `xl` | 1152px | A table users check, such as an import's rows or new prices |
 
 ## Choosing a size
 

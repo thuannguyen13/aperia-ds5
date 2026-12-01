@@ -24,9 +24,9 @@ It fits a field and its action, such as a link to add, and a list users pick fro
 
 ### Layout and sizing
 
-- A popover opens beside its trigger, on the side and alignment in Options. The popover is 288 wide by default, and never wider than the room on the screen.
+- A popover opens beside its trigger, on the side and alignment in Options. The popover is 288px wide by default, and never wider than the room on the screen.
 - When there is no room on its side, the popover opens on the opposite side of the trigger. A software keyboard open over the page takes the room under it.
-- A popover is as tall as its content up to the room on the screen, 8 short of its edge, and scrolls inside past it.
+- A popover is as tall as its content up to the room on the screen, 8px short of its edge, and scrolls inside past it.
 - A scroll that reaches the end of the popover's content stops there, and the page behind stays where it was.
 - A list of items, or a command list, placed straight in the popover runs to its edges.
 

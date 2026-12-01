@@ -33,7 +33,7 @@ a record's side column. It also fits a phone's page, when every section in full 
 - Opening a section pushes the sections after it down. The page does not scroll by itself.
 - A section's content shows in full, and a long word with no spaces wraps inside the width. The content has no scroll of
   its own.
-- On a touch screen, each heading is at least 36 tall.
+- On a touch screen, each heading is at least 36px tall.
 
 ### Interaction
 

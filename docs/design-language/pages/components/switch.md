@@ -66,8 +66,8 @@ also fits a source that users turn on or off in a panel, and a chart's Show Grid
 
 | Size | Height | For |
 |---|---|---|
-| `default` | 18 | A setting in a form, a card, a sheet, or a toolbar |
-| `sm` | 14 | A setting in a table cell, with its Yes or No beside it |
+| `default` | 18px | A setting in a form, a card, a sheet, or a toolbar |
+| `sm` | 14px | A setting in a table cell, with its Yes or No beside it |
 
 ## Choosing a size
 

@@ -37,8 +37,8 @@ Export. It also fits an icon button for an action users know by its picture, suc
 - An icon button is square, the height of the text button of its size.
 - A button keeps its size on a narrow screen. The screen around it, such as a page header, decides what folds into
   More Actions. See [Screen Sizes](../foundations/screen-sizes.md).
-- On a touch screen, every size looks at least 36 tall, and an icon button 36 wide, and takes taps on an area 2 past its border, 40 in all. xs and icon-xs keep their 24 look and take taps on 40. With a mouse, each size keeps its height.
-- On a touch screen, a button in a table row or heading, or in an item's actions, keeps its size so the row does not grow, and takes taps on an area at least 40 wide and tall.
+- On a touch screen, every size looks at least 36px tall, and an icon button 36px wide, and takes taps on an area 2px past its border, 40px in all. xs and icon-xs keep their 24px look and take taps on 40px. With a mouse, each size keeps its height.
+- On a touch screen, a button in a table row or heading, or in an item's actions, keeps its size so the row does not grow, and takes taps on an area at least 40px wide and tall.
 
 ### Interaction
 
@@ -83,17 +83,17 @@ Export. It also fits an icon button for an action users know by its picture, suc
 
 | Size | Height | For |
 |---|---|---|
-| `xs` | 24 · touch 24 (taps 40) | A text action in a line of small text, such as Show More |
-| `sm` | 28 · touch 36 (taps 40) | A text action inside a dense row, such as a table row or an item's actions |
-| `default` | 32 · touch 36 (taps 40) | Every other text button, as tall as a field |
-| `lg` | 36 · touch 36 (taps 40) | One action alone on a screen built around it |
-| `icon-xs` | 24 · touch 24 (taps 40) | An icon button inside a field, such as a combobox's clear × |
-| `icon-sm` | 28 · touch 36 (taps 40) | An icon button on a table row or a list's item |
-| `icon` | 32 · touch 36 (taps 40) | An icon button beside text buttons or fields, such as More Actions |
-| `icon-lg` | 36 · touch 36 (taps 40) | An icon button beside an `lg` button |
+| `xs` | 24px · touch 24px (taps 40px) | A text action in a line of small text, such as Show More |
+| `sm` | 28px · touch 36px (taps 40px) | A text action inside a dense row, such as a table row or an item's actions |
+| `default` | 32px · touch 36px (taps 40px) | Every other text button, as tall as a field |
+| `lg` | 36px · touch 36px (taps 40px) | One action alone on a screen built around it |
+| `icon-xs` | 24px · touch 24px (taps 40px) | An icon button inside a field, such as a combobox's clear × |
+| `icon-sm` | 28px · touch 36px (taps 40px) | An icon button on a table row or a list's item |
+| `icon` | 32px · touch 36px (taps 40px) | An icon button beside text buttons or fields, such as More Actions |
+| `icon-lg` | 36px · touch 36px (taps 40px) | An icon button beside an `lg` button |
 
 A button inside a field, such as an input group's or a chip's, and a button in a table row, a table heading or an
-item's actions, keeps its mouse size on a touch screen and takes taps on a 40 area around it, so the field or the row
+item's actions, keeps its mouse size on a touch screen and takes taps on a 40px area around it, so the field or the row
 does not grow.
 
 ## Choosing a variant
@@ -114,8 +114,8 @@ The rules run in order, and the first one that fits decides.
 | Rule | Why |
 |---|---|
 | Use the default size, `default`, or `icon` for an icon button. | It is a field's height, and its label is the size of the text around it, so a row of buttons and fields lines up. |
-| Use `sm`, `xs`, `icon-sm` or `icon-xs` only inside a dense row, such as a table row, an item's actions or a chip, never beside 32 controls in a form, popover, dialog, sheet, card footer or toolbar. | Short rows fit more records on the screen. Beside 32 controls, a small button's smaller label looks like a mistake. On a touch screen it keeps its size and takes taps on a 40 area, so the row does not grow. |
-| Use `xs` for Show More under a note cut to three lines. | It is no taller than the text, and on a touch screen it takes taps on 40, so a finger can press it. |
+| Use `sm`, `xs`, `icon-sm` or `icon-xs` only inside a dense row, such as a table row, an item's actions or a chip, never beside 32px controls in a form, popover, dialog, sheet, card footer or toolbar. | Short rows fit more records on the screen. Beside 32px controls, a small button's smaller label looks like a mistake. On a touch screen it keeps its size and takes taps on a 40px area, so the row does not grow. |
+| Use `xs` for Show More under a note cut to three lines. | It is no taller than the text, and on a touch screen it takes taps on 40px, so a finger can press it. |
 | Use `lg` only for an action alone on a screen built around it, such as a sign-in page. | It is taller than a field, so it breaks any row it joins. |
 
 ## Rules

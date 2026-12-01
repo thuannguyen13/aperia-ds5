@@ -31,7 +31,7 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 - An option longer than the list ends in "…" on one line.
 - A field of chips grows taller as chips wrap onto new lines, and its list is as wide as the whole field.
 - On a phone, the list opens on the page under the field, at the field's width, as it does on a wide screen.
-- On a touch screen, the field and each option are at least 36 tall, and a chip's remove button takes taps on an area 40 wide and tall. With a mouse, the field and each option are 32.
+- On a touch screen, the field and each option are at least 36px tall, and a chip's remove button takes taps on an area 40px wide and tall. With a mouse, the field and each option are 32px.
 
 ### Interaction
 

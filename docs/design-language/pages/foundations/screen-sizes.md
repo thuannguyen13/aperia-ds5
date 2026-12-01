@@ -66,7 +66,7 @@ Change a page's sections at the page column's container steps, never at `md:` or
 | Sidebar | Hidden. The button at the start of the phone bar opens it as a panel from the left. | Hidden below the medium width, as on a phone. From there it shows open, or as a rail. | Open, or a rail |
 | Pane | Runs edge to edge under the phone bar, with rounded top corners. Only it scrolls. | As on a phone, below the medium width | A card beside the sidebar |
 | Pane header | The breadcrumb's way back, as the phone rule on [Breadcrumb](../components/breadcrumb.md) sets | The way back below the medium width, and the whole breadcrumb from there | The whole breadcrumb |
-| Page column | Fills the pane under the pane header, 16 in from the screen's edge, on the line of the back link | Fills the space beside the sidebar, or the whole pane while the sidebar is hidden | Centered, and stops growing at its widest |
+| Page column | Fills the pane under the pane header, 16px in from the screen's edge, on the line of the back link | Fills the space beside the sidebar, or the whole pane while the sidebar is hidden | Centered, and stops growing at its widest |
 | Sheet | Fills the screen, with square corners | Floats in from the window's edges, over a dimmed window | Floats in from the window's edges, over a dimmed window |
 | Dialog | In the middle, with a margin on each side. The app's search dialog fills the screen. | In the middle, at the width of its size | In the middle, at the width of its size |
 | Toast | Across the top of the screen, with a margin on each side | At the top right of the window | At the top right of the window |
@@ -89,7 +89,7 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 | Pager | The pages move under the count when they do not fit beside it. Previous and Next show their arrows without words. | [Paging](../patterns/paging.md) |
 | Sheet's footer | A record's Delete takes a line of its own, above Cancel and the save button | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | The buttons stack, with the action on top. A small alert dialog keeps its two buttons side by side. | [Dialog](../components/dialog.md) |
-| Text typed in a field | 16 on a touch screen and 14 with a mouse, at every width, so a phone or a tablet never zooms into the field | [Input](../components/input.md) |
+| Text typed in a field | 16px on a touch screen and 14px with a mouse, at every width, so a phone or a tablet never zooms into the field | [Input](../components/input.md) |
 
 ## Composition
 

@@ -19,7 +19,7 @@ Use a label when a control sits outside a form's `Field`, and the label's words 
 
 - Pressing a label focuses the text control it names, or toggles the checkbox, radio button, or switch it names.
 - A label wraps onto more lines when its text is longer than its box, and its text cannot be selected.
-- A label around a checkbox, a radio button, or a switch is a row 36 tall on a touch screen, so a finger lands on it.
+- A label around a checkbox, a radio button, or a switch is a row 36px tall on a touch screen, so a finger lands on it.
   A label beside the control keeps its text's height.
 - A disabled control dims its label by half, and pressing the label does nothing.
 - A screen reader hears the label's text as the control's name.

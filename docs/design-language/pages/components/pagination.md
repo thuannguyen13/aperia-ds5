@@ -24,7 +24,7 @@ It fits a set of results that has pages but no list toolbar, such as the pages o
 
 - The row of links is centered in the width of its container.
 - On a phone, Previous and Next shrink to their arrows, and the page numbers stay.
-- On a touch screen, every link looks at least 36 wide and tall and takes taps on 40, with 4 between links.
+- On a touch screen, every link looks at least 36px wide and tall and takes taps on 40px, with 4px between links.
 
 ### Interaction
 
@@ -51,14 +51,14 @@ A link takes the sizes of a [Button](button.md).
 
 | Size | Height | For |
 |---|---|---|
-| `xs` | 24 · touch 24, at least 36 wide (taps 40) | A text link beside 24 tall controls |
-| `sm` | 28 · touch 36 (taps 40) | A text link beside 28 tall controls |
-| `default` | 32 · touch 36 (taps 40) | Previous and Next, with their labels, beside fields |
-| `lg` | 36 · touch 36 (taps 40) | A text link beside 36 tall controls |
-| `icon-xs` | 24 · touch 24, 36 wide (taps 40) | A page number beside 24 tall controls |
-| `icon-sm` | 28 · touch 36 (taps 40) | A page number beside 28 tall controls |
-| `icon` | 32 · touch 36 (taps 40) | A page number beside fields |
-| `icon-lg` | 36 · touch 36 (taps 40) | A page number beside 36 tall controls |
+| `xs` | 24px · touch 24px, at least 36px wide (taps 40px) | A text link beside 24px tall controls |
+| `sm` | 28px · touch 36px (taps 40px) | A text link beside 28px tall controls |
+| `default` | 32px · touch 36px (taps 40px) | Previous and Next, with their labels, beside fields |
+| `lg` | 36px · touch 36px (taps 40px) | A text link beside 36px tall controls |
+| `icon-xs` | 24px · touch 24px, 36px wide (taps 40px) | A page number beside 24px tall controls |
+| `icon-sm` | 28px · touch 36px (taps 40px) | A page number beside 28px tall controls |
+| `icon` | 32px · touch 36px (taps 40px) | A page number beside fields |
+| `icon-lg` | 36px · touch 36px (taps 40px) | A page number beside 36px tall controls |
 
 ## Choosing a size
 

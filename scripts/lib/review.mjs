@@ -197,7 +197,7 @@ function mdxTitle(file, source) {
 
 /**
  * The list key of the page an .mdx renders: the page file it renders (`foundations/color.md`), or for a Storybook page
- * with no file, its sidebar title (`Get Started/What's New`). `kind` says which: "component", "page" or "storybook".
+ * with no file, its sidebar title (`Get Started/Changelog`). `kind` says which: "component", "page" or "storybook".
  */
 export function mdxPage(file, source) {
   const guide = source.match(/<ComponentHome\b[^>]*\bguide="([^"]+)"/)?.[1]

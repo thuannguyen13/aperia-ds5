@@ -30,7 +30,7 @@ cell. It also fits a badge or a short form that the tooltip spells out, such as 
 
 - A tooltip opens above its control. When there is no room above, it opens under it, and the other sides flip the same
   way.
-- A tooltip is as wide as its text, up to 320 wide. Longer text wraps.
+- A tooltip is as wide as its text, up to 320px wide. Longer text wraps.
 
 ### Interaction
 

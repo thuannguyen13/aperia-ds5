@@ -33,7 +33,7 @@ yet, such as an unassigned owner.
 - An empty avatar shows a dashed outline in the avatar's shape and no initials.
 - The initials scale with the avatar's size, and take the record's colors when the app gives them.
 - Avatars in a group overlap, each over the one before it, and the count at the end takes the avatars' size.
-- A badge sits on the lower right corner of the avatar as a plain dot at 24 wide and smaller. From 32 wide up, it can
+- A badge sits on the lower right corner of the avatar as a plain dot at 24px wide and smaller. From 32px wide up, it can
   hold an icon.
 - An avatar takes no focus and no click. Tab passes it.
 - A screen reader hears an avatar with a label as an image with that name. Hovering over it shows the name in the
@@ -56,12 +56,12 @@ yet, such as an unassigned owner.
 
 | Size | Height | For |
 |---|---|---|
-| `2xs` | 16 | A picture inside a chip, such as a record picked in a Combobox with several picks |
-| `xs` | 20 | A picker row, or a picture inside a field, such as the record picked in a Combobox |
-| `sm` | 24 | A picture beside a name in a table cell, a list, or a card |
-| `default` | 32 | The account in the sidebar, as tall as a field |
-| `lg` | 40 | A person who leads a block, such as a note's author or a guest's profile |
-| `xl` | 48 | The record in a page header |
+| `2xs` | 16px | A picture inside a chip, such as a record picked in a Combobox with several picks |
+| `xs` | 20px | A picker row, or a picture inside a field, such as the record picked in a Combobox |
+| `sm` | 24px | A picture beside a name in a table cell, a list, or a card |
+| `default` | 32px | The account in the sidebar, as tall as a field |
+| `lg` | 40px | A person who leads a block, such as a note's author or a guest's profile |
+| `xl` | 48px | The record in a page header |
 
 ### Shapes
 
@@ -92,8 +92,8 @@ Set the label to the record's name, such as "Dana Whitfield". A hover title alon
 
 When no size is exactly right, take the nearest one. A hand-set size leaves the initials, the corners, and the badge at the wrong scale for the picture.
 
-- **Do:** Use the 24 size for an avatar beside a name.
-- **Don't:** Make an avatar 28 wide and shrink its initials by hand to fit.
+- **Do:** Use the 24px size for an avatar beside a name.
+- **Don't:** Make an avatar 28px wide and shrink its initials by hand to fit.
 
 ### Say what a badge means in words
 

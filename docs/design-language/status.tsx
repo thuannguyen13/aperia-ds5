@@ -110,9 +110,9 @@ function skillGroups(section: Section<SkillPage>, extra: Record<string, string[]
 
 function docGroups(): DocGroup[] {
   const groups = [
-    // What's New sits after For Developers in the sidebar.
+    // Changelog sits after For Developers in the sidebar.
     ...skillGroups(GET_STARTED, {
-      "get-started/for-developers.md": ["Get Started/What's New"],
+      "get-started/for-developers.md": ["Get Started/Changelog"],
     }),
     ...skillGroups(FOUNDATIONS),
     { title: "Components", rows: [docRow("Components/Overview")] },

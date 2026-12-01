@@ -30,11 +30,11 @@ a list, such as a report opened from a queue.
   [Screen Sizes](../foundations/screen-sizes.md).
 - A cut crumb shows its full name nowhere in the trail, not even on hover.
 - On a phone, the trail shows the way back to the page above, such as ‹ Prospects.
-- The way back is 40 tall on a touch screen, and its chevron sits on the content's edge.
+- The way back is 40px tall on a touch screen, and its chevron sits on the content's edge.
 - When levels sit above the page users go back to, an ellipsis button comes first, and its menu lists them, top first.
 - A long name ends in “…” on one line.
 - A page with no level above it shows its own name, with no way back.
-- From 768 wide, the trail shows every level.
+- From the medium width, the trail shows every level.
 
 ### Interaction
 
@@ -84,7 +84,7 @@ The last crumb names the page users are on. A link to it goes nowhere, and a scr
   `BreadcrumbPage` for the last, and a `BreadcrumbSeparator` sits between them.
 - A link takes `asChild` around the app's router link, so a click does not reload the page.
 - A long trail puts a `BreadcrumbEllipsis` in an item in place of its middle crumbs.
-- `BreadcrumbTrail` goes in `Breadcrumb` around the `BreadcrumbList`, with the levels above the page as `crumbs` and the app's router link as `link`. It shows the list from 768 wide and the way back below that, `BreadcrumbBack` after the ellipsis menu when levels sit above the parent.
+- `BreadcrumbTrail` goes in `Breadcrumb` around the `BreadcrumbList`, with the levels above the page as `crumbs` and the app's router link as `link`. It shows the list from the medium width and the way back below that, `BreadcrumbBack` after the ellipsis menu when levels sit above the parent.
 - `BreadcrumbBack` takes `asChild` around the app's router link, as `BreadcrumbLink` does.
 - The pane header's breadcrumb is built by `AppHeader` from its `crumbs`, and a crumb with no `href` shows as plain
   text. The last crumb is the page's title. See [Page Layout](../foundations/page-layout.md).

@@ -49,12 +49,12 @@ A field takes a label, and an icon-only button takes an `aria-label` and a toolt
 - **Do:** Put the label Phone above the box.
 - **Don't:** Rely on a placeholder or an icon alone to name a control.
 
-### Make every touch target at least 40, with at least 4 between targets
+### Make every touch target at least 40px, with at least 4px between targets
 
-On a touch screen, controls look 36 and take taps on 40, an invisible area 2 past their border, with 4 between them so the areas never meet. A tap in the gap presses nothing, so a 40 target with a 4 gap is as safe as a 44 one. Rows in lists and menus, such as a menu's items, a radio group's options, tabs and a pager's links, are 36 and sit flush, by choice. A full-width row is a safe target on its own, and an invisible area would reach into the next row. 36 is above the 24 that WCAG 2.2 AA asks for and below Apple's 44. A button inside a field, a table row, a table heading or an item's actions keeps its mouse size and takes taps on 40, so the field or the row does not grow. Every control the library ships already does this, and a mouse keeps it dense. Give a control the app builds itself the same look and tap area on a touch screen. Touch sizes follow the device's main pointer. A phone or a tablet on its own gets them, and a tablet with a keyboard or trackpad attached keeps mouse sizes, as a laptop does.
+On a touch screen, controls look 36px and take taps on 40px, an invisible area 2px past their border, with 4px between them so the areas never meet. A tap in the gap presses nothing, so a 40px target with a 4px gap is as safe as a 44px one. Rows in lists and menus, such as a menu's items, a radio group's options, tabs and a pager's links, are 36px and sit flush, by choice. A full-width row is a safe target on its own, and an invisible area would reach into the next row. 36px is above the 24px that WCAG 2.2 AA asks for and below Apple's 44px. A button inside a field, a table row, a table heading or an item's actions keeps its mouse size and takes taps on 40px, so the field or the row does not grow. Every control the library ships already does this, and a mouse keeps it dense. Give a control the app builds itself the same look and tap area on a touch screen. Touch sizes follow the device's main pointer. A phone or a tablet on its own gets them, and a tablet with a keyboard or trackpad attached keeps mouse sizes, as a laptop does.
 
-- **Do:** Use the library's Button for an icon button the app puts in the pane header, so on a touch screen it looks 36, takes taps on 40, and sits 4 from the button beside it.
-- **Don't:** Leave a 32 icon button on a touch screen, where a finger covers it and the button beside it.
+- **Do:** Use the library's Button for an icon button the app puts in the pane header, so on a touch screen it looks 36px, takes taps on 40px, and sits 4px from the button beside it.
+- **Don't:** Leave a 32px icon button on a touch screen, where a finger covers it and the button beside it.
 
 ### Show on a tap what a hover shows
 

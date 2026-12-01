@@ -35,13 +35,13 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 ### Layout and sizing
 
 - A select is as wide as its picked option or its prompt, so its width changes with each pick, unless the app sets one.
-- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320 wide at
+- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320px wide at
   every width. An option too long for that width ends in "…" in the list and in the select. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - When there is no room below, the list opens above the select. A list taller than its room scrolls, with a scrollbar.
 - The list shows at most 10 options, and scrolls the rest.
 - On a phone, the same list opens on the page, not the device's own list.
-- On a touch screen, the select looks 36 tall and takes taps on 40, and each option in its list is at least 36 tall. With a mouse, the select keeps its size and each option is 32.
+- On a touch screen, the select looks 36px tall and takes taps on 40px, and each option in its list is at least 36px tall. With a mouse, the select keeps its size and each option is 32px.
 
 ### Interaction
 
@@ -88,8 +88,8 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 
 | Size | Height | For |
 |---|---|---|
-| `default` | 32 · touch 36 (taps 40) | A select in a form, a toolbar, or a card's header, as tall as the inputs beside it |
-| `sm` | 28 · touch 36 (taps 40) | A select on a table row, such as an import row's action |
+| `default` | 32px · touch 36px (taps 40px) | A select in a form, a toolbar, or a card's header, as tall as the inputs beside it |
+| `sm` | 28px · touch 36px (taps 40px) | A select on a table row, such as an import row's action |
 
 ### Positions
 

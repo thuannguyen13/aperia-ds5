@@ -28,7 +28,7 @@ Sort lets users put a list in the order they need, by choosing a column and a di
 - The Sort menu shows at most 10 columns at a time and is never taller than the room on the screen. Its columns scroll between Sort By and the direction, so Ascending and Descending stay in view however many columns the list has.
 - Picking a column applies it without moving the page or the menu.
 - The arrow keys move through the columns and the directions, and typing a column's first letters moves to it.
-- On a touch screen, each item is at least 36 tall. With a mouse, it is 32.
+- On a touch screen, each item is at least 36px tall. With a mouse, it is 32px.
 - A screen reader hears each column and direction as a choice, checked or not, and a disabled direction as unavailable.
 - Items with no value sort lowest, and names sort the way users read them. Capitals and accents do not split names, and "Queue 10" follows "Queue 9".
 

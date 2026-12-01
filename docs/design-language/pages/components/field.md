@@ -31,9 +31,9 @@ the radio buttons for a contact method, under one legend that names the group.
 
 - A field is as wide as its container, and its control, help text, and error each take that width.
 - A long label, help text, or error wraps inside the field, including a value with no spaces such as a URL.
-- A field whose label moves with the room puts its label beside its control once its field group is 448 wide, and
+- A field whose label moves with the room puts its label beside its control once its field group is 448px wide, and
   above it below that. Outside a field group, it keeps its label above.
-- On a touch screen, a row with a switch, a checkbox, or a radio button is at least 36 tall. Its label fills the
+- On a touch screen, a row with a switch, a checkbox, or a radio button is at least 36px tall. Its label fills the
   row, so the whole row is one tap target.
 
 ### Interaction

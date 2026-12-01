@@ -21,30 +21,14 @@ comes with the package.
 
 ## Use the agent skill
 
-The agent skill has coding agents build screens the Aperia way. It is one file, `SKILL.md`, the `aperia-ds5:design`
-skill of the `aperia-ds5` Claude Code plugin. It holds only what agents need. That is what every app shares and what
-each app decides, the order of work, which component fits each need, and a review checklist. All guidance stays on these
-pages. Agents read them live from the docs site, which serves `llms.txt`, `llms-full.txt`, and each page as Markdown
-under `/llms/`. So a page change reaches every app's agents with the next deploy.
+The `aperia-ds5:design` skill has coding agents build screens the Aperia way, reading these pages live.
 
-**Set up the app once.** In the app's root, run `npx aperia-ds5 init`, add `--dry-run` to preview it, and commit what it
-writes. It adds the `aperia` plugin marketplace and the plugin to `.claude/settings.json`. It adds a short block to
-`CLAUDE.md` and `AGENTS.md` that tells agents to use the skill on every UI change. Running it again replaces its own
-block when a new version of aperia-ds5 changes it, and changes nothing else.
+1. In the app's root, once, run `npx aperia-ds5 init` and commit what it writes.
+2. Each developer, once, runs `claude plugin install aperia-ds5@aperia --scope project`. It needs GitHub access to the aperia-ds5 repository, through `gh auth login` and `gh auth setup-git` or an SSH key.
+3. Claude Code loads the skill on UI work. Type `/aperia-ds5:design` to call it.
+4. Updates arrive on their own with each merge to `main`.
 
-**Install the plugin once per developer.** Run `claude plugin install aperia-ds5@aperia --scope project`, or accept
-Claude Code's prompt when you trust the app's folder. The plugin comes from the aperia-ds5 repository on GitHub, so it
-needs access to that repository, through `gh auth login` and `gh auth setup-git`, or an SSH key. A missing GitHub login
-is the usual reason the install fails.
-
-**Use it.** Claude Code loads the skill on any UI change, through the block in `CLAUDE.md`. To call it yourself, type
-`/aperia-ds5:design`. Codex, Cursor, and other agents read the copy of `SKILL.md` in the package, through `AGENTS.md`.
-Agents need web access to the docs site, and one that has none says so instead of guessing the rules.
-
-**Updates arrive on their own.** Each merge to `main` updates the skill and the pages, with no npm release. Claude Code
-picks up a new skill within a session and loads it at the next launch, or at once with `/reload-plugins`. The skill
-compares the version the docs describe with the app's installed aperia-ds5, and says when the app is behind. The
-README's [Agent skill](https://github.com/thuannguyen13/aperia-ds5#agent-skill) section says more.
+What `init` writes, how Codex and Cursor use it, and version checks are in the README's [Agent skill](https://github.com/thuannguyen13/aperia-ds5#agent-skill) section.
 
 ## Set up the styles
 

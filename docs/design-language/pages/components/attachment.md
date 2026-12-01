@@ -30,7 +30,7 @@ uploaded.
 - An attachment is as wide as its name and its line, and never wider than its container. A name or a line too long for
   that width ends in "…". The attachment shows the full name nowhere else. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
-- A vertical attachment is 120 wide when it holds a name.
+- A vertical attachment is 120px wide when it holds a name.
 - An image file shows its own picture in place of the icon. The picture is dimmed while the file uploads, processes, or
   is refused.
 - A row of attachments is one line that never wraps. It scrolls sideways when the files are wider than the row, with no
@@ -81,9 +81,9 @@ uploaded.
 
 | Size | Height | For |
 |---|---|---|
-| `default` | 56 | Files in a list on a form |
-| `sm` | 45 | Files in a card or a panel narrower than a form |
-| `xs` | 41 | Small chips that wrap, such as an email's attachments |
+| `default` | 56px | Files in a list on a form |
+| `sm` | 45px | Files in a card or a panel narrower than a form |
+| `xs` | 41px | Small chips that wrap, such as an email's attachments |
 
 ### Orientations
 

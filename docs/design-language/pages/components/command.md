@@ -29,10 +29,10 @@ a list of fields to add to a form, in a popover.
 
 - The list shows at most 10 items under the search field, and scrolls the rest. In a dialog on a phone, it takes the height under the field instead.
 - An item's text stays on one line and ends in "…" when it is longer than the list is wide.
-- From the tablet width up, the menu in a dialog is 576 wide. The dialog's top edge stays a third of the way down the screen, so the field does
+- From the tablet width up, the menu in a dialog is 576px wide. The dialog's top edge stays a third of the way down the screen, so the field does
   not move as the list grows and shrinks.
 - On a phone, a dialog fills the screen, and its list takes the height under the field.
-- On a touch screen, the search field is 36 tall and takes taps on 40, and each item is at least 36 tall. With a mouse, they are 32.
+- On a touch screen, the search field is 36px tall and takes taps on 40px, and each item is at least 36px tall. With a mouse, they are 32px.
 - The search field's text takes an input's size, by the text-size sentence on [Input](input.md).
 
 ### Interaction
