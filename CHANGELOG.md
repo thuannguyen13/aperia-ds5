@@ -5,6 +5,8 @@
 ### Fixed
 
 - **Table:** a pinned cell (`pinned="end"`, Data Table's actions column) fades with its row on hover; it no longer lags behind.
+- **Sidebar:** on the collapsed rail, the account row (`SidebarMenuButton size="lg"`) is the rail's 32 square with its
+  picture centered under the entries; a 40 avatar sat 4px to the right.
 
 ## 0.4.2
 

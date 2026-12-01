@@ -642,7 +642,10 @@ const sidebarMenuButtonVariants = cva(
         default: "h-8 text-sm pointer-coarse:h-10",
         sm: "h-7 text-xs",
         // Aperia: a picture with two lines: 52 with a text detail, as Figma's Big Icon hugs, and never under 48.
-        lg: "h-auto min-h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        // Aperia: on the collapsed rail it is the rail's 32 square like the entries (no `min-h-12`), with its picture
+        // centered on it alone (its text and chevron leave the layout but stay the button's name for a screen reader);
+        // a picture larger than 32, such as a 40 avatar, overflows it evenly rather than being cut.
+        lg: "h-auto min-h-12 text-sm group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:overflow-visible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:[&>:not(:first-child)]:sr-only",
       },
     },
     defaultVariants: {
@@ -698,7 +701,8 @@ function SidebarMenuButton({
         // beside it keeps its own 32 (40 on touch), and the rail keeps 32 (`size-8!`).
         inHeader &&
           size === "default" &&
-          (props as { "data-sidebar"?: string })["data-sidebar"] !== "trigger" &&
+          (props as { "data-sidebar"?: string })["data-sidebar"] !==
+            "trigger" &&
           "h-10",
         className
       )}

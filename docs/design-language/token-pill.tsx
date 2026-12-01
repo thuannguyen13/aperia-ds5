@@ -7,17 +7,6 @@ import {
 } from "react"
 import { createPortal } from "react-dom"
 import {
-  Layers2Icon,
-  MinusIcon,
-  RulerIcon,
-  MoveHorizontalIcon,
-  SplineIcon,
-  SquareRoundCornerIcon,
-  TimerIcon,
-  TypeIcon,
-  type LucideIcon,
-} from "lucide-react"
-import {
   SidebarProvider,
   Tooltip,
   TooltipContent,
@@ -25,13 +14,13 @@ import {
   TooltipTrigger,
 } from "aperia-ds5"
 
-// A token named in the docs, drawn as a small chip in the sentence: a mark of its kind and the token's name. The value
-// the browser reads shows on hover, and the chip links to the page that owns the token. Every kind of token reads the
-// same way, on every tab: the name is what a designer picks and a developer types, and a shadow or a curve has no
-// value short enough for a sentence. The chip is quiet on purpose (the size and fill of inline code, no border), so it
-// does not break the line someone is reading. A color's mark is a live swatch, because a color has to be seen. Every
-// other kind's mark is an icon. `base.css` is the one place a value lives; the docs read it from the page and never
-// repeat it.
+// A token named in the docs, drawn as a small chip in the sentence: the token's name. The value the browser reads shows
+// on hover, and the chip links to the page that owns the token. Every kind of token reads the same way, on every tab:
+// the name is what a designer picks and a developer types, and a shadow or a curve has no value short enough for a
+// sentence. The chip is quiet on purpose (the size and fill of inline code, no border), so it does not break the line
+// someone is reading. Only a color keeps a mark, its live swatch, because a color has to be seen; every other kind
+// (radius, shadow, type, size, space) is the name alone (owner, 2026-12-01). `base.css` is the one place a value lives;
+// the docs read it from the page and never repeat it.
 //
 // Tailwind writes a theme variable to the page only when a class uses it, and a breakpoint or a container query never
 // does, so `.storybook/preview.css` lists the classes that bring the named widths and breakpoints in for these pills.
@@ -101,14 +90,14 @@ export function tokenOf(name: string): Token | null {
       scope: name.startsWith("--sidebar-width") ? "sidebar" : undefined,
     }
   }
-  let m = name.match(/^rounded-(sm|md|lg|xl|2xl|full)$/)
+  let m = name.match(/^rounded-(sm|md|lg|xl|2xl|3xl|4xl|full)$/)
   if (m)
     return {
       expr: m[1] === "full" ? "9999px" : `var(--radius-${m[1]})`,
       kind: "radius",
       owner: "foundations-visual-surfaces-and-elevation",
     }
-  m = name.match(/^shadow-(sm|md|lg|xl)$/)
+  m = name.match(/^shadow-(2xs|xs|sm|md|lg|xl|2xl)$/)
   if (m)
     return {
       expr: `var(--shadow-${m[1]})`,
@@ -254,30 +243,14 @@ function useValue(token: Token) {
   }
 }
 
-/** The icon of each kind of token but a color. */
-const ICON: Record<Exclude<Kind, "color">, LucideIcon> = {
-  radius: SquareRoundCornerIcon,
-  shadow: Layers2Icon,
-  space: MoveHorizontalIcon,
-  size: RulerIcon,
-  type: TypeIcon,
-  duration: TimerIcon,
-  ease: SplineIcon,
-  width: MinusIcon,
-}
-
-/** The mark before the name: a live swatch for a color, and the icon of its kind for every other token. */
+/** The mark before the name: a live swatch for a color, and nothing for every other kind of token. */
 function Mark({ token }: { token: Token }) {
-  if (token.kind === "color")
-    return (
-      <span
-        className="size-2.5 shrink-0 rounded-full bg-card ring-[0.5px] ring-foreground/20"
-        style={{ background: token.expr }}
-      />
-    )
-  const Icon = ICON[token.kind]
+  if (token.kind !== "color") return null
   return (
-    <Icon aria-hidden className="size-3 shrink-0 text-muted-foreground/80" />
+    <span
+      className="size-2.5 shrink-0 rounded-full bg-card ring-[0.5px] ring-foreground/20"
+      style={{ background: token.expr }}
+    />
   )
 }
 

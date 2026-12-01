@@ -453,3 +453,39 @@ test.describe("The header's logo", () => {
     expect(clipped, "a parent that clips the 2px ring").toBeNull()
   })
 })
+
+// The account on the collapsed rail (owner's bug, 0.4.2): `SidebarMenuButton size="lg"` kept its 48 height and its row,
+// so a 40 picture sat 4px right of the entries. Tests/Sidebar Rail's Account starts collapsed, with a 40 or a 32 avatar.
+test.describe("The account on the rail", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  for (const avatar of ["lg", "default"])
+    test(`Collapsed to the rail, the account's picture is centered under the entries (${avatar} avatar)`, async ({
+      page,
+    }) => {
+      await openStory(page, "tests-sidebar-rail--account", { args: { avatar } })
+      const m = await page.evaluate(() => {
+        const mid = (e: Element) => {
+          const b = e.getBoundingClientRect()
+          return (b.left + b.right) / 2
+        }
+        const button = document.querySelector(
+          "[data-slot=sidebar-footer] [data-sidebar=menu-button]"
+        )!
+        return {
+          entry: mid(
+            document.querySelector(
+              "[data-slot=sidebar-content] [data-sidebar=menu-button]"
+            )!
+          ),
+          avatar: mid(
+            document.querySelector(
+              "[data-slot=sidebar-footer] [data-slot=avatar]"
+            )!
+          ),
+          height: Math.round(button.getBoundingClientRect().height),
+        }
+      })
+      expect(Math.abs(m.avatar - m.entry)).toBeLessThanOrEqual(0.5)
+      expect(m.height, "the rail's 32 square").toBe(32)
+    })
+})
