@@ -60,7 +60,10 @@ export function ReasonTooltip({
           // Focusable, so a keyboard user hears the reason too: the disabled control inside can't take focus. A control
           // that takes the focus itself keeps it.
           tabIndex={hosted ? undefined : 0}
-          className="pointer-events-auto flex min-w-0 flex-1 items-center gap-[inherit] rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          // Aperia: around a row or an item it fills the row (`flex-1`), so the whole row shows the reason. Around a
+          // single control, such as the box of a horizontal Field, it hugs the control (`flex-none`), so the label stays
+          // beside the box rather than pushed to the middle of the row.
+          className="pointer-events-auto flex min-w-0 flex-1 items-center gap-[inherit] rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 has-[>:is([data-slot=checkbox],[data-slot=switch],[data-slot=radio-group-item],[data-slot=button]):only-child]:flex-none"
         >
           {content}
         </span>

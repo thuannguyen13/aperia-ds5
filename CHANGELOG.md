@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- **ReasonTooltip:** around a single control (a Checkbox, Switch, RadioGroupItem or Button), such as the box of a
+  horizontal `Field`, its trigger hugs the control, so the label stays beside the box; it took the row's width and
+  pushed the label to the middle. Around a row or an item it still fills the row.
+- **Lint:** `aperia-ds5/control-in-field` no longer flags a Checkbox or RadioGroupItem in its `Field` when a
+  `ReasonTooltip`, `Tooltip`, `TooltipTrigger`, `HoverCard` or `HoverCardTrigger` sits between them. A control with no
+  Field around it is still flagged.
 - **Button:** the primary button darkens under the pointer as a button too, not only as a link.
 - **Filters:** a column's list of choices in the filter popover has a menu's rows (32px, 36px on touch, no space
   between them) in a menu's padding, so no box sits on the list's edge and is cut. The list is as wide as its longest

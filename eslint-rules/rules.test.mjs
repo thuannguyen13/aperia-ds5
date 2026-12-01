@@ -379,6 +379,14 @@ tester.run("control-in-field", controlInField, {
       code: `const a = <><TableCell><Checkbox aria-label="Select row" /></TableCell><TableHead><Checkbox aria-label="Select all" /></TableHead><TableCell><RadioGroupItem value="a" aria-label="Primary: Dana Lee" /></TableCell></>`,
     },
     {
+      name: "a box in its Field row, with a ReasonTooltip around the box alone",
+      code: `const a = <Field orientation="horizontal"><ReasonTooltip reason="Locked by the owner."><Checkbox id="d" disabled /></ReasonTooltip><FieldLabel htmlFor="d">D</FieldLabel></Field>`,
+    },
+    {
+      name: "a radio in its Field row, inside a tooltip's trigger",
+      code: `const a = <Field orientation="horizontal"><Tooltip><TooltipTrigger asChild><RadioGroupItem value="e" id="e" /></TooltipTrigger></Tooltip><FieldLabel htmlFor="e">E</FieldLabel></Field>`,
+    },
+    {
       name: "the select column of a DataTable: its header and cell return the box",
       code: `const c = [{ id: "select", header: ({ table }) => <Checkbox aria-label="Select all" />, cell: ({ row }) => (<Checkbox aria-label="Select row" />) }]`,
     },
@@ -387,6 +395,11 @@ tester.run("control-in-field", controlInField, {
     {
       name: "a radio beside its Label in a div",
       code: `const a = <div className="flex"><RadioGroupItem value="a" /><Label>A</Label></div>`,
+      errors: [{ messageId: "inField" }],
+    },
+    {
+      name: "a ReasonTooltip around a box with no Field around them",
+      code: `const a = <div><ReasonTooltip reason="Locked."><Checkbox id="f" /></ReasonTooltip><Label htmlFor="f">F</Label></div>`,
       errors: [{ messageId: "inField" }],
     },
     {
