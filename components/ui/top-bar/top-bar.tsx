@@ -18,7 +18,7 @@ import { InAppMain } from "@/components/ui/app-shell/in-app-main"
  * sidebar it holds the app's navigation. Beside a sidebar it holds controls that apply to every page, such as Search.
  * Pass it to `AppMain`'s `topBar`.
  *
- * The bar is the shell's 40px band, 4px above and below a 32px row, the band of the sidebar's header and the pane
+ * The bar is the shell's 48px band, 4px above and below a 40px row, the band of the sidebar's header and the pane
  * header. It has no padding at its sides, so its content starts and ends on the pane's edges. Below md, where `AppMain`
  * has no padding, it takes 8px at each side so nothing touches the screen's edge.
  *
@@ -49,10 +49,10 @@ function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        // Aperia: 48 on a touch screen, 4 around a 40 row, the band of the sidebar's header and the pane header.
+        // Aperia: 48 at every input, 4 around a 40 row, the band of the sidebar's header and the pane header.
         // Aperia: below md, 4 at its start and 8 at its end: the 40 trigger's 16 icon then starts 16 from the screen's
         // edge, on the line of the back link and the page's content.
-        "flex min-h-10 shrink-0 items-center gap-2 py-1 max-md:pr-2 max-md:pl-1 pointer-coarse:min-h-12",
+        "flex min-h-12 shrink-0 items-center gap-2 py-1 max-md:pr-2 max-md:pl-1",
         className
       )}
       {...props}
@@ -126,7 +126,7 @@ function TopBarSearch({
       variant="outline"
       onClick={onOpen}
       className={cn(
-        // Aperia: a 40 touch target on a touch screen.
+        // Aperia: 32 with a mouse, centered in the bar's 40 row like the header's trigger; a 40 touch target on touch.
         "w-full max-w-72 justify-start font-normal text-muted-foreground pointer-coarse:h-10",
         className
       )}

@@ -31,7 +31,9 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - Below 768 wide, the sidebar leaves the screen, and the button at the start of the phone bar opens it as a panel over the page. On a phone, the panel is 288 wide.
 - Entries in a group sit under its label. A sidebar with one group has no label.
 - The header's button sits as far in from the right edge as the logo's mark does from the left.
-- On a touch screen, the header's buttons are 40 wide and tall, each entry is 40 tall with 4 between entries, and the header's band is 48. With a mouse or a trackpad they are 32, 32, and 40. The rail keeps its 32 entries.
+- The logo in the header has no fill on hover or press, so a brand's mark sits on the sidebar's color alone. Keyboard focus still shows its ring.
+- The header's band is 48, 4 around a 40 row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12 below the header.
+- On a touch screen, the header's button is 40 wide and tall, and each entry is 40 tall with 4 between entries. With a mouse or a trackpad, both are 32. The rail keeps its 32 entries.
 
 ### Interaction
 

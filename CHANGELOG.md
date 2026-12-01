@@ -24,6 +24,12 @@
 - **A card's title has no count beside it** (docs and recipe). The titled card recipe loses its `figure`, and the
   examples, the Card page and its anatomy drop the count. A chart card shows its key figure in the card's
   description, under the title, as the Charts page now says.
+- **The shell's bands are 48 at every input** (was 40 with a mouse, 48 on touch): `SidebarHeader`, `TopBar` and the
+  pane header (`AppHeader`) are 4 around a 40 row, so a larger logo fits. The logo's entry in the sidebar's header is
+  that 40 row; the header's trigger, `TopBarSearch` and the sidebar's entries stay 32 with a mouse (40 on touch),
+  centered in the row. The logo row's center stays on the breadcrumb row's, and the first entry 12 under the header.
+- **The logo in the sidebar's header has no fill on hover, on press or as the current page,** so a brand's mark sits
+  on the sidebar's color alone. It is still a link with a pointer, and keyboard focus keeps its ring.
 
 ## 0.4.1
 

@@ -25,7 +25,8 @@ Use a top bar when one of these holds:
 - The bar runs across the full width of the shell, above the panes, as one row. Its start sits at the left, its end at the right edge, and its content takes the room between them.
 - Search is as wide as the room allows, up to 288. On a phone it narrows to fit, the shortcut hint goes, and the page does not scroll sideways.
 - Below 768 wide, in the shell, the bar is the phone bar. The button that opens the sidebar comes first when the shell has a sidebar, then the bar's content at its left and its end at its right.
-- On a touch screen, the bar is 48 tall, 4 around a 40 row, and Search is 40 tall. With a mouse or a trackpad, it is 40.
+- The bar is 48 tall at every width, 4 around a 40 row.
+- Search is 40 tall on a touch screen and 32 with a mouse or a trackpad, centered in the row.
 - In the bar, the account is the user's picture alone. Its menu drops below the picture and ends at the picture's right edge.
 
 ### Interaction

@@ -281,17 +281,17 @@
     "components/app-shell.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. Touch: pane header 48, button 40. The phone bar, the card, and the back link on a phone. The pane header follows Breadcrumb's phone rule. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. Touch: pane header 48, button 40. The phone bar, the card, and the back link on a phone. The pane header follows Breadcrumb's phone rule. The pane header is 48 at every input, the breadcrumb centered in its 40 row; the phone bar is 48. "
     },
     "components/sidebar.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). Touch sizes now 40 with a 4 gap, band 48. The phone bar's button opens the sidebar on a phone. The account's detail is one line of text (no role Badge); the header's button inset matches the logo's. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). Touch sizes now 40 with a 4 gap, band 48. The phone bar's button opens the sidebar on a phone. The account's detail is one line of text (no role Badge); the header's button inset matches the logo's. The header's band is 48 at every input, around the logo's 40 row; the trigger stays 32 with a mouse, centered. The logo has no fill on hover or press; focus keeps its ring. "
     },
     "components/top-bar.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the bar is 52 and Search 44. The account in the bar is built from the parts. Touch: bar 48, Search 40. The bar is the phone bar below 768. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the bar is 52 and Search 44. The account in the bar is built from the parts. Touch: bar 48, Search 40. The bar is the phone bar below 768. The bar is 48 at every input; Search 32 with a mouse, 40 on touch, centered. "
     },
     "components/breadcrumb.md": {
       "state": "look-again",

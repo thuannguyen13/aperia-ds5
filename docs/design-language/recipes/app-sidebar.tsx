@@ -57,7 +57,8 @@ export function AppSidebar({
       <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col">
         <SidebarHeader>
           <SidebarMenu>
-            {/* Beside the trigger, the logo and name fade as the rail narrows; the parts lay the row out. */}
+            {/* Beside the trigger, the logo and name fade as the rail narrows; the parts lay the row out. The logo
+                takes no fill on hover or press, and keeps the focus ring. */}
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
                 <Link href="/">

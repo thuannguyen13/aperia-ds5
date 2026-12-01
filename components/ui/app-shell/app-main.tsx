@@ -13,7 +13,7 @@ import { InAppMain } from "./in-app-main"
  * a page, or several side by side for a split view.
  *
  * It sits on the shell color with 8px around it and 8px between its parts, as the sidebar has, so the panes float on
- * the shell. The top bar and the pane header are the same 40px band as the sidebar's header (`SidebarHeader`), so the logo sits on the
+ * the shell. The top bar and the pane header are the same 48px band as the sidebar's header (`SidebarHeader`), so the logo sits on the
  * line of the top bar's controls, and the sidebar's first entry on the line of the pane header's breadcrumb. Beside the
  * sidebar it gives up its left padding, which the sidebar already has.
  *

@@ -76,11 +76,10 @@ export function AppHeader({
       <SetTrail value={setTrail}>
         <header
           data-slot="app-header"
-          // The shell's 40px band, 4px above and below a 32px row (40.5px with the divider), so the breadcrumb sits on
-          // the line of the sidebar's logo without a top bar, and of its first entry with one.
-          // Aperia: on a touch screen the band is 48, 4 around a 40 row, as the sidebar's header is.
+          // The shell's 48px band, 4px above and below a 40px row (48.5px with the divider), at every input, so the
+          // breadcrumb is centered on the line of the sidebar's logo row without a top bar.
           className={cn(
-            "box-content flex min-h-8 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 max-md:px-4 pointer-coarse:min-h-10",
+            "box-content flex min-h-10 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 max-md:px-4",
             className
           )}
         >

@@ -307,7 +307,7 @@ function Sidebar({
 }
 
 // Aperia: on a touch screen (`pointer: coarse`), the shell's controls are touch targets of 40, with 4 between entries
-// (`SidebarMenu`), and its bands 48, 4 around a 40 row; a mouse or trackpad keeps 32 and 40. A tap focuses a button, and Radix opens a tooltip on focus, so the
+// (`SidebarMenu`); a mouse or trackpad keeps 32. The bands are 48, 4 around a 40 row, at every input. A tap focuses a button, and Radix opens a tooltip on focus, so the
 // shell's tooltips stay hidden on touch, where the button's own name (`aria-label`) is what a screen reader reads.
 const SHELL_TIP = "pointer-coarse:hidden"
 
@@ -315,7 +315,7 @@ function SidebarTrigger({
   className,
   onClick,
   variant = "ghost",
-  // Aperia: 32px (`icon`), the height of the header's row, where shadcn's is 28 (`icon-sm`).
+  // Aperia: 32px (`icon`, 40 on a touch screen), centered in the header's 40 row, where shadcn's is 28 (`icon-sm`).
   size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -428,8 +428,8 @@ function SidebarInput({
 }
 
 /**
- * Aperia: the header is the shell's 40px band, 4px above and below a 32px row, the band of the top bar and the pane
- * header, so its row lines up with them in every setup. In the open inset sidebar its content runs the sidebar's width
+ * Aperia: the header is the shell's 48px band, 4px above and below a 40px row (the logo's row, so a larger logo fits),
+ * the band of the top bar and the pane header, so its row lines up with them in every setup. In the open inset sidebar its content runs the sidebar's width
  * like the entries, so a button at its end ends 8px in, on the line where every entry's end sits. On the rail, on a
  * phone and in the other variants, which have no 8px frame around them, it keeps 8px at each side.
  */
@@ -443,8 +443,8 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
         data-slot="sidebar-header"
         data-sidebar="header"
         className={cn(
-          // Aperia: the shell's band, 40 (48 on a touch screen, around a 40 row).
-          "flex min-h-10 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease) pointer-coarse:min-h-12",
+          // Aperia: the shell's band, 48 at every input, 4 around a 40 row.
+          "flex min-h-12 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
           className
         )}
         {...props}
@@ -673,6 +673,7 @@ function SidebarMenuButton({
   const Comp = asChild ? Slot.Root : "button"
   const { isMobile, state } = useSidebar()
   const besideTrigger = React.use(BesideTrigger)
+  const inHeader = React.use(InSidebarHeader)
 
   const button = (
     <Comp
@@ -686,6 +687,16 @@ function SidebarMenuButton({
         // after its logo; as the rail narrows its name is cut and fades, and collapsed it hides behind the trigger.
         besideTrigger &&
           "min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0",
+        // Aperia: the logo has no fill on hover, on press or as the current page, since some brands want nothing behind
+        // their mark; it stays a link with a pointer, and keyboard focus keeps the ring.
+        besideTrigger &&
+          "cursor-pointer hover:bg-transparent hover:text-sidebar-foreground active:bg-transparent active:text-sidebar-foreground data-open:hover:bg-transparent data-open:hover:text-sidebar-foreground data-active:bg-transparent data-active:text-sidebar-foreground data-active:hover:bg-transparent data-active:hover:text-sidebar-foreground",
+        // Aperia: in the header, the logo's entry is the 40 row at every input, so a larger logo fits; the trigger
+        // beside it keeps its own 32 (40 on touch), and the rail keeps 32 (`size-8!`).
+        inHeader &&
+          size === "default" &&
+          (props as { "data-sidebar"?: string })["data-sidebar"] !== "trigger" &&
+          "h-10",
         className
       )}
       {...props}
