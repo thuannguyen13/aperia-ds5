@@ -394,10 +394,10 @@ const MERCHANT_FIELDS: FilterField<Merchant>[] = [
   { id: "score", label: "MC Score", type: "number", read: (row) => row.score },
 ]
 
-// Sort lists every column that can sort, the same as the headings; these set the names and the first direction.
+// Sort lists every column that can sort, the same as the headings; these set the names.
 const MERCHANT_SORT = [
   { value: "name", label: "Merchant Name" },
-  { value: "score", label: "MC Score", starts: "desc" },
+  { value: "score", label: "MC Score" },
 ] as const
 
 const MERCHANT_COLUMNS: ColumnDef<DataTableFeatures, Merchant>[] = [

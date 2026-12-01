@@ -11,14 +11,40 @@ npm install aperia-ds5
 npx aperia-ds5 init
 ```
 
-`init` turns on the design skill in the app's Claude Code settings, and adds a short block to `CLAUDE.md` and
-`AGENTS.md` that points every coding agent at it. The skill has the agent read these pages before it changes a screen.
-Running `init` again replaces its block when a new version of aperia-ds5 changes it, and changes nothing else.
+`init` sets up the agent skill, which has agents read these pages before they change a screen. [Use the agent
+skill](#use-the-agent-skill) says what it writes and how the team uses it.
 
 The app installs React 19 and Tailwind CSS 4 itself. It installs `recharts` 3 when it draws charts and
 `@tanstack/react-table` 9 when it uses the data table. The library uses the app's copy of each one, because a second
 copy breaks hooks, tooltips, and axes with no error. Everything else, such as shadcn/ui, Radix UI, and Lucide icons,
 comes with the package.
+
+## Use the agent skill
+
+The agent skill has coding agents build screens the Aperia way. It is one file, `SKILL.md`, the `aperia-ds5:design`
+skill of the `aperia-ds5` Claude Code plugin. It holds only what agents need. That is what every app shares and what
+each app decides, the order of work, which component fits each need, and a review checklist. All guidance stays on these
+pages. Agents read them live from the docs site, which serves `llms.txt`, `llms-full.txt`, and each page as Markdown
+under `/llms/`. So a page change reaches every app's agents with the next deploy.
+
+**Set up the app once.** In the app's root, run `npx aperia-ds5 init`, add `--dry-run` to preview it, and commit what it
+writes. It adds the `aperia` plugin marketplace and the plugin to `.claude/settings.json`. It adds a short block to
+`CLAUDE.md` and `AGENTS.md` that tells agents to use the skill on every UI change. Running it again replaces its own
+block when a new version of aperia-ds5 changes it, and changes nothing else.
+
+**Install the plugin once per developer.** Run `claude plugin install aperia-ds5@aperia --scope project`, or accept
+Claude Code's prompt when you trust the app's folder. The plugin comes from the aperia-ds5 repository on GitHub, so it
+needs access to that repository, through `gh auth login` and `gh auth setup-git`, or an SSH key. A missing GitHub login
+is the usual reason the install fails.
+
+**Use it.** Claude Code loads the skill on any UI change, through the block in `CLAUDE.md`. To call it yourself, type
+`/aperia-ds5:design`. Codex, Cursor, and other agents read the copy of `SKILL.md` in the package, through `AGENTS.md`.
+Agents need web access to the docs site, and one that has none says so instead of guessing the rules.
+
+**Updates arrive on their own.** Each merge to `main` updates the skill and the pages, with no npm release. Claude Code
+picks up a new skill within a session and loads it at the next launch, or at once with `/reload-plugins`. The skill
+compares the version the docs describe with the app's installed aperia-ds5, and says when the app is behind. The
+README's [Agent skill](https://github.com/thuannguyen13/aperia-ds5#agent-skill) section says more.
 
 ## Set up the styles
 
@@ -50,6 +76,19 @@ add a Google Fonts link to the page's head.
 
 Load the regular, medium, semibold, and bold weights, because the components use all four. See
 [Typography](../foundations/typography.md) for where each weight goes.
+
+## Set the viewport
+
+The page's head sets the viewport, so a phone shows the app at its own width and a software keyboard shrinks the page
+instead of covering it on Android:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+```
+
+A Next.js app sets it in its root layout's `viewport` export, with `interactiveWidget: "resizes-content"`. iPad and
+iPhone Safari ignore `interactive-widget` and open the keyboard over the page. Dialogs, alert dialogs and sheets move
+above it on their own, with nothing for the app to add.
 
 ## Wire the shell
 

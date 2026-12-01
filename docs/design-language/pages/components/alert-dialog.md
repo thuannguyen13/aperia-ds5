@@ -39,6 +39,7 @@ users from going on until they close it, such as a usage limit reached, when Clo
 - Its height fits its content, and stops 24 short of the screen's top and bottom at every width, with the footer in
   view, however long the consequence. Content between the header and the footer scrolls, such as a reason field, and
   the header stays in view too.
+- When a software keyboard opens over the page, the dialog moves above it and fits there.
 - A long title or consequence wraps in full and is never cut. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - In the default size, the title and the consequence line up at the left, and the footer's buttons sit at the right.

@@ -338,7 +338,7 @@ export function NotificationsPanel() {
           >
             <TabsTrigger
               value="unread"
-              className="h-full min-w-12 flex-none gap-1 px-1 group-data-horizontal/tabs:after:bottom-[-1px]"
+              className="h-full min-w-12 flex-none gap-1 group-data-horizontal/tabs:after:bottom-[-1px]"
             >
               Unread
               {unread.length > 0 && (
@@ -347,7 +347,7 @@ export function NotificationsPanel() {
             </TabsTrigger>
             <TabsTrigger
               value="all"
-              className="h-full min-w-12 flex-none gap-1 px-1 group-data-horizontal/tabs:after:bottom-[-1px]"
+              className="h-full min-w-12 flex-none gap-1 group-data-horizontal/tabs:after:bottom-[-1px]"
             >
               All
             </TabsTrigger>
@@ -355,7 +355,6 @@ export function NotificationsPanel() {
           <div className="flex items-center gap-1">
             <Button
               variant="ghost"
-              size="sm"
               disabled={unread.length === 0}
               onClick={() =>
                 setNotes((was) => was.map((note) => ({ ...note, read: true })))

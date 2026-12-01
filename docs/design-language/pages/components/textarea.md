@@ -26,6 +26,7 @@ It fits a note, a description, a reason for a change, and instructions.
 - A long line wraps inside the box, and a value with no spaces wraps too, so the box never scrolls sideways.
 - Users can drag the box's bottom corner to make it taller, up to 240.
 - A textarea set to a number of lines starts that many lines tall, up to 240.
+- Its text takes an input's size, by the text-size sentence on [Input](input.md).
 
 ### Interaction
 

@@ -88,10 +88,10 @@ export function AppHeader({
             <SidebarTrigger className="-ml-1.5 md:hidden" />
           )}
           {shown ? (
-            <Breadcrumb className="text-base tracking-tight">
+            <Breadcrumb>
               {/* Aperia: on a phone, the way back (BreadcrumbTrail); the full trail from md up. */}
               <BreadcrumbTrail crumbs={shown} link={Link}>
-                <BreadcrumbList className="text-base font-medium tracking-tight">
+                <BreadcrumbList>
                   {shown.map((item, at, all) => (
                     <React.Fragment key={at}>
                       {/* On a phone a long trail would cut every crumb short, so it keeps only the nearest. */}
@@ -115,11 +115,16 @@ export function AppHeader({
                 </BreadcrumbList>
               </BreadcrumbTrail>
             </Breadcrumb>
-          ) : (
-            <span className="text-base font-medium tracking-tight">
-              {fallback}
-            </span>
-          )}
+          ) : fallback ? (
+            // Aperia: a bar with no crumbs shows `fallback` as the current page, in the Breadcrumb's own look.
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{fallback}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          ) : null}
           {end && (
             <div
               data-slot="app-header-end"
@@ -155,13 +160,7 @@ export function PageCrumb({
     setTrail(JSON.parse(trail))
     return () => setTrail(null)
   }, [trail, setTrail])
-  return (
-    crumb &&
-    createPortal(
-      <BreadcrumbPage className="font-medium">{title}</BreadcrumbPage>,
-      crumb
-    )
-  )
+  return crumb && createPortal(<BreadcrumbPage>{title}</BreadcrumbPage>, crumb)
 }
 
 /** A small label over its value, one of a `PageHeader`'s properties, or any row of facts in a `<dl>`. */

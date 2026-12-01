@@ -41,6 +41,7 @@ It also fits a grid of switches, one row per event and one column per channel.
 - A name that opens its record in a sheet is a button that looks the same as a link.
 - A click elsewhere on the row does nothing.
 - Each name is one Tab stop, and Enter on it opens the record.
+- On a touch screen, a record's name takes taps on a band 40 tall, and its row does not grow.
 - A row shows a light fill under the pointer, which helps users follow it across the columns. The pointer stays an
   arrow over the row and turns to a hand only over a link or a button.
 - A menu that a row's button opens returns focus to that button when it closes.

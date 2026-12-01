@@ -94,6 +94,7 @@ export const radioGroupExamples = {
     </Anatomy>
   ),
   // The live states sit under Behavior's states table.
+  /* eslint-disable aperia/control-in-field -- the states draw the radio alone, with no words, to show its look */
   "States and feedback": (
     <StateTable
       states={["Default", "Invalid", "Disabled"]}
@@ -153,6 +154,7 @@ export const radioGroupExamples = {
       ]}
     />
   ),
+  /* eslint-enable aperia/control-in-field */
   "Give an optional pick a None option": (
     <DoDont
       good={
@@ -176,6 +178,32 @@ export const radioGroupExamples = {
         </FieldSet>
       }
       badNote="no way back to nothing picked"
+    />
+  ),
+  "Leave the space between options to the group": (
+    <DoDont
+      good={
+        <FieldSet className="w-44">
+          <FieldLegend variant="label">Contact Method</FieldLegend>
+          <RadioGroup defaultValue="email">
+            <Option id="gs-email" value="email" label="Email" />
+            <Option id="gs-phone" value="phone" label="Phone" />
+            <Option id="gs-text" value="text" label="Text message" />
+          </RadioGroup>
+        </FieldSet>
+      }
+      goodNote="the group spaces its options"
+      bad={
+        <FieldSet className="w-44">
+          <FieldLegend variant="label">Contact Method</FieldLegend>
+          <RadioGroup defaultValue="email" className="gap-3">
+            <Option id="bs-email" value="email" label="Email" />
+            <Option id="bs-phone" value="phone" label="Phone" />
+            <Option id="bs-text" value="text" label="Text message" />
+          </RadioGroup>
+        </FieldSet>
+      }
+      badNote="a gap added between the options"
     />
   ),
 }

@@ -1,4 +1,4 @@
-import { test, expect, openStory } from "../support"
+import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Calendar: docs/design-language/pages/components/calendar.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/calendar): Default (one day, today picked), With Dropdown Caption (the month and year as
@@ -57,5 +57,28 @@ test.describe("Interaction", () => {
     await expect(today).toHaveAccessibleName(/selected$/)
     await today.click()
     await expect(today).not.toHaveAccessibleName(/selected$/)
+  })
+})
+
+// Touch targets.
+const TOUCH_SENTENCE = "On a touch screen, each day and arrow is 36 wide and tall, and takes taps on 40. With a mouse, each is 28."
+const DAY = "[data-day] button, button[data-day]"
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, DEFAULT)
+    expect(await isCoarse(page)).toBe(true)
+    expect(await sizeOf(page.locator(DAY))).toEqual({ width: 36, height: 36 })
+    expect(await sizeOf(page.locator(".rdp-button_next"))).toEqual({ width: 36, height: 36 })
+    expect(await tapAreaOf(page.locator(".rdp-button_next"))).toEqual({ width: 40, height: 40 })
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, DEFAULT)
+    expect(await sizeOf(page.locator(DAY))).toEqual({ width: 28, height: 28 })
   })
 })

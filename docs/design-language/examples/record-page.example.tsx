@@ -128,6 +128,7 @@ function TasksCard() {
         {TASKS.map((task) => (
           <Item key={task.title} size="sm" className="rounded-none px-4">
             <ItemMedia>
+              {/* eslint-disable-next-line aperia/control-in-field -- a task's done box in its Item row, named by the task; the row is not yet a Field (reported for the record page's next pass) */}
               <Checkbox defaultChecked={task.done} aria-label={task.title} />
             </ItemMedia>
             <ItemContent>

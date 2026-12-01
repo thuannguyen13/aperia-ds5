@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf, settle, PHONE, windowOf } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Sheet: docs/design-language/pages/components/sheet.md, Behavior. Each title is the page's sentence.
 // Stories: Components/Containment/Sheet's Default (right), From Left and From Bottom, each opened by its button.
@@ -315,3 +316,38 @@ test.describe("Stacked sheets", () => {
     })
   })
 })
+
+// A software keyboard, simulated (tests/support/keyboard.ts): what this can and cannot prove is in dialog.spec.ts.
+const SCREENS = [
+  ["a phone", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 340],
+  ["an iPad", { viewport: { width: 1024, height: 768 }, hasTouch: true }, 360],
+] as const
+
+for (const [screen, device, keyboard] of SCREENS) {
+  test.describe(`With a software keyboard on ${screen}`, () => {
+    test.use(device)
+
+    for (const side of ["side", "bottom"] as const) {
+      test(`When a software keyboard opens over the page, the sheet's bottom edge rises to the keyboard's top, and the field being typed in scrolls into view (from the ${side})`, async ({ page }) => {
+        await fakeVisualViewport(page)
+        await openStory(page, `tests-software-keyboard--${side}-sheet-with-form`)
+        await page.getByLabel("Email").focus()
+        await openKeyboard(page, keyboard)
+        await settle(page)
+        const panel = await boxInView(page, "[data-slot=sheet-content]")
+        expect(panel.top, "below the top of the screen").toBeGreaterThanOrEqual(0)
+        expect(panel.bottom, "above the keyboard").toBeLessThanOrEqual(panel.visible + 0.5)
+        expect(panel.bottom, "no further from the keyboard than its margin").toBeGreaterThanOrEqual(panel.visible - 16.5)
+        await expect(page.getByRole("button", { name: "Save" }), "the footer shows").toBeInViewport()
+        // Once the panel has eased to its new size.
+        await expect
+          .poll(async () => {
+            const field = await boxInView(page, "#email")
+            const body = await boxInView(page, "[data-slot=sheet-body]")
+            return field.top >= body.top && field.bottom <= body.bottom
+          }, { message: "the field shows in full in the panel's body" })
+          .toBe(true)
+      })
+    }
+  })
+}

@@ -29,12 +29,11 @@ export const WithInput: Story = {
   ),
 }
 
-/** A label beside a checkbox. */
+/** A label around a checkbox and its words, so the whole line is one target. */
 export const WithCheckbox: Story = {
   render: () => (
-    <div className="flex items-center gap-2">
-      <Checkbox id="agree" />
-      <Label htmlFor="agree">I agree to the terms</Label>
-    </div>
+    <Label>
+      <Checkbox />I agree to the terms
+    </Label>
   ),
 }

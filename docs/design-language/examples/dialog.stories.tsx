@@ -465,7 +465,7 @@ export const PartsAsTheyCome: Story = {
   ),
 }
 
-/** A dialog with its padding taken off, a title drawn as plain text, and a × with no name. */
+/** Don't: a dialog with its padding taken off, a title drawn as plain text, and a hand-built × with no name, which loses the dialog's spacing, its title's type and the close button's name and focus ring. */
 export const PartsDrawnByApp: Story = {
   render: () => (
     <>
@@ -481,6 +481,7 @@ export const PartsDrawnByApp: Story = {
           <DialogTitle className="sr-only">Usage</DialogTitle>
           <div className="flex h-14 items-center justify-between border-b px-4">
             <span className="text-sm font-medium">Usage</span>
+            {/* eslint-disable-next-line aperia/no-hand-built-control -- the Don't of a Do/Don't pair: the × an app drew by hand */}
             <button className="flex size-7 items-center justify-center rounded-md text-muted-foreground">
               <XIcon className="size-4" />
             </button>

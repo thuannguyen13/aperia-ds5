@@ -236,7 +236,6 @@ function DatePicker({
             <div className="flex justify-end p-2 pt-0">
               <Button
                 variant="ghost"
-                size="sm"
                 onClick={() => {
                   set(range ? { from: "", to: "" } : "")
                   setOpen(false)

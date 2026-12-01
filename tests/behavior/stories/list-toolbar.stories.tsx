@@ -57,3 +57,73 @@ export const FiltersMatchNothing: Story = {
     )
   },
 }
+
+const STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia"]
+
+/**
+ * Filters whose value lists are on either side of the search threshold: State has 10 choices (a search above them),
+ * Status 2 (none), and Active is a yes or no. Status is on with no value, so its row reads Pick a value.
+ */
+export const ChoiceLists: Story = {
+  render: function Render() {
+    const [rules, setRules] = useState<FilterRule[]>([
+      { field: "state", operator: "is", values: ["Alaska"] },
+      { field: "status", operator: "is", values: [] },
+      { field: "active", operator: "is", values: [] },
+    ])
+    return (
+      <ListToolbar
+        filters={{
+          fields: [
+            { id: "state", label: "State", type: "enum", options: STATES.map((value) => ({ value, text: value })) },
+            {
+              id: "status",
+              label: "Status",
+              type: "enum",
+              options: [
+                { value: "open", text: "Open" },
+                { value: "closed", text: "Closed" },
+              ],
+            },
+            { id: "active", label: "Active", type: "boolean" },
+          ],
+          value: rules,
+          onChange: setRules,
+        }}
+      />
+    )
+  },
+}
+
+type Merchant = { name: string; stage: string; volume: number }
+const MERCHANTS: Merchant[] = Array.from({ length: 40 }, (_, at) => ({
+  name: `Merchant ${at + 1}`,
+  stage: ["lead", "proposal", "won"][at % 3],
+  volume: (at + 1) * 10000,
+}))
+const STAGE: FilterField<Merchant> = { ...(FIELDS[0] as unknown as FilterField<Merchant>), read: (row) => row.stage }
+const VOLUME: FilterField<Merchant> = { id: "volume", label: "Annual Volume", type: "money", read: (row) => row.volume }
+
+/** Advanced filters with Stage on Proposal (13 of 40 rows), with the count of rows the list shows under the toolbar. */
+export const Counted: Story = {
+  render: function Render() {
+    const [rules, setRules] = useState<FilterRule[]>([{ field: "stage", operator: "is", values: ["proposal"] }])
+    const rows = filterRows(MERCHANTS, [STAGE, VOLUME], rules)
+    return (
+      <div className="flex flex-col gap-3">
+        <ListToolbar filters={{ fields: [STAGE, VOLUME], value: rules, onChange: setRules }} />
+        <p data-rows-shown="">{rows.length} rows</p>
+      </div>
+    )
+  },
+}
+
+/** Twelve filters on, more than the phone's sheet shows at once, so its list scrolls under the fixed footer. */
+export const LongFilterList: Story = {
+  render: function Render() {
+    const [rules, setRules] = useState<FilterRule[]>(
+      Array.from({ length: 12 }, (_, at) => ({ field: "volume", operator: "gte", values: [String((at + 1) * 1000)] }))
+    )
+    return <ListToolbar filters={{ fields: [STAGE, VOLUME], value: rules, onChange: setRules }} />
+  },
+}

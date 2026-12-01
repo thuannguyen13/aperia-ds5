@@ -361,6 +361,7 @@ function SidebarTrigger({
               size={size}
               aria-label={label}
               // Aperia: a 40 touch target on a touch screen.
+              // eslint-disable-next-line aperia/no-size-override -- the shell's 40 touch size (decided 2026-11-30), which Button has no size for
               className={cn("pointer-coarse:size-10", className)}
               onClick={toggle}
               {...props}
@@ -379,6 +380,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()
 
   return (
+    // eslint-disable-next-line aperia/no-hand-built-control -- shadcn's own rail: an invisible edge to drag or click, not a button users see
     <button
       data-sidebar="rail"
       data-slot="sidebar-rail"
@@ -421,6 +423,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
+      // eslint-disable-next-line aperia/no-size-override -- shadcn's own SidebarInput markup, kept so a refresh diffs cleanly
       className={cn("h-8 w-full bg-background shadow-none", className)}
       {...props}
     />

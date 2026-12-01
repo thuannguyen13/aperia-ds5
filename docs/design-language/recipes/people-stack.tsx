@@ -118,6 +118,7 @@ export function PeopleStack({
       closeDelay={100}
     >
       <HoverCardTrigger asChild>
+        {/* eslint-disable-next-line aperia/no-hand-built-control -- a bare trigger around the avatars: it draws only a focus ring, and a Button would add its own fill and height */}
         <button
           type="button"
           aria-label={label}

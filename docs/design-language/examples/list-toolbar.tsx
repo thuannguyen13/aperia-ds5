@@ -54,7 +54,7 @@ function Part({ part }: { part: string }) {
         actions={part === "actions" ? <Button>Add Prospect</Button> : undefined}
       >
         {part === "children" ? (
-          <Button variant="outline">Board</Button>
+          <Button variant="outline">App Control</Button>
         ) : undefined}
       </ListToolbar>
     </div>

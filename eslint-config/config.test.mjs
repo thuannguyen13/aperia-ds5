@@ -30,6 +30,12 @@ describe("aperia-ds5/eslint", () => {
     ["Input date", `const a = <Input type="date" />`],
     ["a noun on ListPager", `const a = <ListPager page={1} total={9} noun={["merchant", "merchants"]} onPageChange={go} />`],
     ["a noun on DataTable", `const a = <DataTable columns={columns} data={rows} noun={NOUN} />`],
+    ["a sort field's starts", `const SORT = [{ value: "volume", label: "Volume", starts: "desc" }]`],
+    ["a checkbox outside a Field", `const a = <div><Checkbox id="a" /><Label htmlFor="a">A</Label></div>`],
+    ["a type size on a Button", `const a = <Button className="text-xs">Is</Button>`],
+    ["a height on an Input", `const a = <Input className="h-7 w-12" />`],
+    ["a small button in a popover", `const a = <PopoverContent><Button size="sm">Apply</Button></PopoverContent>`],
+    ["a small toggle in a popover", `const a = <PopoverContent><Toggle size="sm">Bold</Toggle></PopoverContent>`],
   ]) {
     it(`flags ${name}`, async () => assert.equal((await messages(code)).length, 1))
   }
@@ -40,6 +46,11 @@ describe("aperia-ds5/eslint", () => {
     ["a date picker", `const a = <DatePicker />`],
     ["a ListPager with no noun", `const a = <ListPager page={1} total={9} onPageChange={go} />`],
     ["a noun on another component", `const a = <Pluralize noun={NOUN} />`],
+    ["a starts that is not a direction", `const range = { starts: "2026-11-01", ends: "2026-11-30" }`],
+    ["a checkbox in its Field", `const a = <Field orientation="horizontal"><Checkbox id="a" /><FieldLabel htmlFor="a">A</FieldLabel></Field>`],
+    ["a Button sized by its prop, placed by className", `const a = <Button size="sm" className="ml-auto">Is</Button>`],
+    ["a raw button, which apps may need", `const a = <button type="button">Notes</button>`],
+    ["a row's small icon button", `const a = <TableCell><Button size="icon-sm" aria-label="More" /></TableCell>`],
   ]) {
     it(`allows ${name}`, async () => assert.deepEqual(await messages(code), []))
   }
@@ -142,4 +153,18 @@ describe("aperia-ds5/eslint, layout and toggle group", () => {
       await ids(`const a = <><ToggleGroup type="single" required onValueChange={(v) => setMode(v)} /><Select onValueChange={(v) => v && set(v)} /></>`),
       []
     ))
+})
+
+describe("aperia-ds5/eslint, a control resized by className", () => {
+  it("says to use the size prop", async () => {
+    const [result] = await eslint.lintText(`const a = <Button className="h-9">Save</Button>`, { filePath: "app.tsx" })
+    assert.match(result.messages[0].message, /Use its `size` prop/)
+  })
+})
+
+describe("aperia-ds5/eslint, a sort field's starts", () => {
+  it("says what to do instead", async () => {
+    const [result] = await eslint.lintText(`const f = { value: "a", label: "A", starts: "asc" }`, { filePath: "app.tsx" })
+    assert.deepEqual(result.messages.map((m) => m.message), ["Sort always starts ascending; remove `starts`."])
+  })
 })

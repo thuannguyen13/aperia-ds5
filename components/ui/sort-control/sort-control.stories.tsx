@@ -56,13 +56,11 @@ const FIELDS: SortField<Queue>[] = [
     value: "open",
     label: "Open Alerts",
     read: (row) => row.open,
-    starts: "desc",
   },
   {
     value: "oldest",
     label: "Oldest Alert",
     read: (row) => row.oldest,
-    starts: "asc",
   },
 ]
 
@@ -128,7 +126,7 @@ export const InACard: Story = {
     })
     return (
       <Card className="w-full max-w-2xl gap-0 py-0">
-        <CardHeader className="py-3">
+        <CardHeader className="py-4">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction>
             <SortControl fields={FIELDS} value={value} onChange={setValue} />
@@ -149,7 +147,7 @@ export const WithAdd: Story = {
     })
     return (
       <Card className="w-full max-w-2xl gap-0 py-0">
-        <CardHeader className="py-3">
+        <CardHeader className="py-4">
           <CardTitle>Detection Queues</CardTitle>
           <CardAction className="flex items-center gap-2">
             <SortControl fields={FIELDS} value={value} onChange={setValue} />

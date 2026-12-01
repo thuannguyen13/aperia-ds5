@@ -40,14 +40,14 @@ export const labelExamples = {
       rows={[
         {
           cells: [
-            <div className="flex items-center gap-2">
-              <Checkbox id="l-s1" />
-              <Label htmlFor="l-s1">Email alerts</Label>
-            </div>,
-            <div className="flex items-center gap-2">
-              <Checkbox id="l-s2" disabled />
-              <Label htmlFor="l-s2">Email alerts</Label>
-            </div>,
+            <Label>
+              <Checkbox />
+              Email alerts
+            </Label>,
+            <Label>
+              <Checkbox disabled />
+              Email alerts
+            </Label>,
           ],
         },
       ]}
@@ -73,6 +73,7 @@ export const labelExamples = {
       goodNote="the whole shaded line is the tap target"
       bad={
         <div className="flex items-center gap-2">
+          {/* eslint-disable-next-line aperia/control-in-field -- the Don't: the box outside its label */}
           <Checkbox />
           <Label className="bg-muted/50 px-2 py-2">
             Email me about this task

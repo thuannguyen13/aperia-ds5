@@ -42,6 +42,10 @@ The number in a class counts 4px steps, so `gap-4` and `h-4` are 16px. Half step
 | `p-3` |
 | `p-1` |
 
+A table cell is padded on two steps, 16 a side (`px-4`) and 8 above and below (`py-2`), so rows stay dense while the
+text keeps to the card's edge. In a small card, the first and last cells of a row take 12 at the card's edge, as the
+small card's own padding does. The table sets this itself.
+
 ## Choosing a step
 
 The closer two parts belong, the smaller the step. See [Page Layout](page-layout.md) for the space between a page's sections.

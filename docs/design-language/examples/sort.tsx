@@ -8,7 +8,6 @@ const FIELDS = [
     value: "created",
     label: "Created",
     read: (row: { name: string }) => row.name,
-    starts: "desc" as const,
   },
 ]
 

@@ -44,9 +44,7 @@ const WARNING_ICON = "text-status-amber-foreground"
 
 const tryAgain = (
   <AlertAction>
-    <Button variant="outline" size="sm">
-      Try Again
-    </Button>
+    <Button variant="outline">Try Again</Button>
   </AlertAction>
 )
 
@@ -222,7 +220,7 @@ export const alertExamples = {
           <AlertTitle>Import Failed</AlertTitle>
           <AlertDescription>
             12 rows have no email.
-            <Button variant="outline" size="sm" className="mt-2 block">
+            <Button variant="outline" className="mt-2 block">
               Try Again
             </Button>
           </AlertDescription>

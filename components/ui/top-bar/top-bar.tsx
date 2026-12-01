@@ -125,6 +125,7 @@ function TopBarSearch({
     <Button
       variant="outline"
       onClick={onOpen}
+      // eslint-disable-next-line aperia/no-size-override -- the shell's 40 touch size (decided 2026-11-30), which Button has no size for
       className={cn(
         // Aperia: 32 with a mouse, centered in the bar's 40 row like the header's trigger; a 40 touch target on touch.
         "w-full max-w-72 justify-start font-normal text-muted-foreground pointer-coarse:h-10",

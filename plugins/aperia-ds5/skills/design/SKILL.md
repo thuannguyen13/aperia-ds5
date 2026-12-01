@@ -187,9 +187,11 @@ A page opens with its title and a lead, then has only the sections it has someth
 
 ## Screenshot review
 
-Run the app and take a screenshot of every screen you changed, in Light, in Dark, and 390 wide. Use Playwright or
-Chrome headless (`--headless=new --screenshot=out.png --window-size=1440,1000 <url>`, adding
-`--blink-settings=preferredColorScheme=0` for Dark). Check each screenshot against the review checklist, fix what
+Run the app and take a screenshot of every screen you changed, in Light, in Dark, and on a phone: 390 wide with touch
+emulated. Sizes key on the pointer, not the width, so a 390 window with a mouse still shows desktop sizes. Use
+Playwright, with `hasTouch: true` and `isMobile: true` in the phone's context, or Chrome headless
+(`--headless=new --screenshot=out.png --window-size=1440,1000 <url>`, adding
+`--blink-settings=preferredColorScheme=0` for Dark), which emulates no touch. Check each screenshot against the review checklist, fix what
 fails, and look again. If no browser can run, do not call the screen done: say that the review did not run, and list
 the checklist for the user.
 
@@ -211,6 +213,10 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] One action shows in two places, such as Add in the page header and the list toolbar
       ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 - [ ] The page scrolls sideways 390 wide ([Screen Sizes](https://aperia-ds5.vercel.app/llms/foundations/screen-sizes.md)).
+- [ ] On a touch screen, a control the app built looks under 36, takes taps on less than 40, or sits less than 4 from
+      the next one. Touch sizes follow the device's main pointer (`pointer: coarse`), so review with a coarse pointer
+      emulated, not only a narrow window
+      ([Accessibility](https://aperia-ds5.vercel.app/llms/foundations/accessibility.md), the touch target rule).
 - [ ] A list has a toolbar built by hand ([List Toolbar](https://aperia-ds5.vercel.app/llms/patterns/list-toolbar.md)).
 - [ ] A row has an Open button, or an icon button for every action, against the row-actions rule on
       [Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md).
@@ -248,6 +254,9 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
       ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
 - [ ] Text explains the app, has a contraction, or shows a label such as MVP
       ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
+- [ ] A control is hand-built where a library component exists, or a library component's size or type is overridden
+      with `className` instead of its `size` prop
+      ([For Developers](https://aperia-ds5.vercel.app/llms/get-started/for-developers.md), Import components).
 - [ ] App CSS sets a shared token or restyles a component
       ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md)).
 - [ ] A focus line is gone, or an action cannot be reached with the keyboard

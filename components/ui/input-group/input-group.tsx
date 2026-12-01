@@ -7,17 +7,20 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button/button"
 import { Input } from "@/components/ui/input/input"
 import { Textarea } from "@/components/ui/textarea/textarea"
+import { TOUCH_AREA } from "@/lib/touch"
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     // Aperia: the group looks disabled when its control is (`disabled`, or `aria-disabled` as on a disabled combobox's
     // field, which stays focusable), not when a button in it is: a disabled Copy button beside a field users can type
     // in leaves the group as it is.
+    // Aperia: 36 tall on a touch screen (`pointer: coarse`); the mouse keeps 32. Its input fills it and reaches 2px past
+    // its border above and below (InputGroupInput), so the field takes taps on 40.
     <div
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group relative flex h-8 w-full min-w-0 items-center rounded-lg bg-control shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] outline-none in-data-[slot=combobox-content]:focus-within:ring-[0.5px] in-data-[slot=combobox-content]:focus-within:inset-ring-0 in-data-[slot=combobox-content]:focus-within:ring-input has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:inset-ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot=input-group-control]:focus-visible]:inset-ring-ring has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:cursor-not-allowed has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:bg-foreground/4 has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:text-muted-foreground/70 has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:inset-ring-1 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:inset-ring-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:bg-control dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:text-foreground dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:opacity-50 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        "group/input-group relative flex h-8 pointer-coarse:h-9 w-full min-w-0 items-center rounded-lg bg-control shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] outline-none in-data-[slot=combobox-content]:focus-within:ring-[0.5px] in-data-[slot=combobox-content]:focus-within:inset-ring-0 in-data-[slot=combobox-content]:focus-within:ring-input has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:inset-ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot=input-group-control]:focus-visible]:inset-ring-ring has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:cursor-not-allowed has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:bg-foreground/4 has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:text-muted-foreground/70 has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:inset-ring-1 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:inset-ring-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:bg-control dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:text-foreground dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:opacity-50 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
         className
       )}
       {...props}
@@ -81,8 +84,10 @@ function InputGroupAddon({
   )
 }
 
+// Aperia: a button in the field keeps its size on a touch screen, so the field stays 36, and takes taps on a 40 area
+// around it (`TOUCH_AREA`).
 const inputGroupButtonVariants = cva(
-  "flex items-center gap-2 text-sm shadow-none",
+  cn("flex items-center gap-2 text-sm shadow-none", TOUCH_AREA),
   {
     variants: {
       size: {
@@ -137,9 +142,12 @@ function InputGroupInput({
   return (
     <Input
       data-slot="input-group-control"
+      // eslint-disable-next-line aperia/no-size-override -- the group draws the field, so the Input inside it fills the group's height
       className={cn(
         // Aperia: aria-disabled looks as disabled does, for a control that stays focusable (a disabled combobox).
-        "flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 focus-visible:inset-ring-0 disabled:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:placeholder:text-inherit aria-invalid:ring-0 aria-invalid:inset-ring-0 dark:bg-transparent dark:disabled:bg-transparent dark:disabled:opacity-100",
+        // Aperia: on a touch screen it fills the group's height and reaches 2px past its border above and below, so a tap
+        // just outside the field still lands in it.
+        "pointer-coarse:h-auto pointer-coarse:-my-0.5 pointer-coarse:self-stretch pointer-coarse:py-0.5 flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 focus-visible:inset-ring-0 disabled:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:placeholder:text-inherit aria-invalid:ring-0 aria-invalid:inset-ring-0 dark:bg-transparent dark:disabled:bg-transparent dark:disabled:opacity-100",
         className
       )}
       {...props}

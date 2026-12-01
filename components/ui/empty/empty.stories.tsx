@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { FolderOpen, Plus } from "lucide-react"
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "./empty"
+import {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+} from "./empty"
 import { Avatar, AvatarImage, AvatarFallback } from "../avatar/avatar"
 import { Button } from "../button/button"
 
@@ -29,17 +36,17 @@ export const Default: Story = {
           <FolderOpen />
         </EmptyMedia>
         <EmptyTitle>No Projects</EmptyTitle>
-        <EmptyDescription>Create a project to start tracking accounts and statements.</EmptyDescription>
+        <EmptyDescription>
+          Create a project to start tracking accounts and statements.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button size="sm">
+          <Button>
             <Plus />
             New project
           </Button>
-          <Button variant="outline" size="sm">
-            Import
-          </Button>
+          <Button variant="outline">Import</Button>
         </div>
       </EmptyContent>
     </Empty>
@@ -55,12 +62,12 @@ export const Outline: Story = {
           <FolderOpen />
         </EmptyMedia>
         <EmptyTitle>No Files</EmptyTitle>
-        <EmptyDescription>Drop statements here or browse to upload.</EmptyDescription>
+        <EmptyDescription>
+          Drop statements here or browse to upload.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm">
-          Browse Files
-        </Button>
+        <Button variant="outline">Browse Files</Button>
       </EmptyContent>
     </Empty>
   ),
@@ -78,10 +85,13 @@ export const AvatarMedia: Story = {
           </Avatar>
         </EmptyMedia>
         <EmptyTitle>User Offline</EmptyTitle>
-        <EmptyDescription>This user is currently offline. Leave a message and they will be notified.</EmptyDescription>
+        <EmptyDescription>
+          This user is currently offline. Leave a message and they will be
+          notified.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave Message</Button>
+        <Button>Leave Message</Button>
       </EmptyContent>
     </Empty>
   ),

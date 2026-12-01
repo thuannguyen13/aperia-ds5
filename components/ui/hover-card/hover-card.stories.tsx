@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "./hover-card"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { Badge } from "../badge/badge"
 
 const meta: Meta<typeof HoverCard> = {
   title: "Components/Communication/Hover Card",
@@ -58,9 +59,12 @@ export const WithDetails: Story = {
   render: () => (
     <HoverCard openDelay={200}>
       <HoverCardTrigger asChild>
-        <button className="text-sm font-medium text-link underline underline-offset-4">
+        <a
+          href="#"
+          className="text-sm font-medium text-link underline underline-offset-4"
+        >
           Issue #1042
-        </button>
+        </a>
       </HoverCardTrigger>
       <HoverCardContent side="top">
         <div className="space-y-2">
@@ -72,9 +76,7 @@ export const WithDetails: Story = {
             Affects production.
           </p>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="rounded-full bg-destructive/20 px-2 py-0.5 text-destructive">
-              High
-            </span>
+            <Badge variant="destructive">High</Badge>
             <span>Opened 2 days ago</span>
           </div>
         </div>

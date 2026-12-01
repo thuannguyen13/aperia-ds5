@@ -42,6 +42,7 @@ record of a change just applied, and a setup flow the first time users open the 
   of a narrower screen. On a phone, every size spans the screen less 16 on each side.
 - Its height fits its content, up to the screen's height less 24 above and below, at every width. A size sets the width only.
 - Its header and footer stay in view, and only the content between them scrolls.
+- When a software keyboard opens over the page, the dialog moves above it and fits there, and the field being typed in scrolls into view.
 - A long title stays on one line and ends in "…".
 - On a phone, the footer's buttons stack, with the action on top.
 

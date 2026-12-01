@@ -22,6 +22,7 @@ It fits picking separate days from one month, such as the days a schedule skips,
 - A span can show two months side by side. On a phone they stack, one above the other, so the calendar grows taller instead of wider.
 - The header shows the month and year with an arrow to each side, or the month and year as lists that jump to another one.
 - The year list runs from 100 years back to 10 ahead, unless the app sets the first and last month.
+- On a touch screen, each day and arrow is 36 wide and tall, and takes taps on 40. With a mouse, each is 28.
 
 ### Interaction
 

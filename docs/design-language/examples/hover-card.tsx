@@ -149,9 +149,7 @@ export const hoverCardExamples = {
         >
           <div className="flex flex-col gap-2">
             <Facts />
-            <Button size="sm" variant="outline">
-              Email Dana
-            </Button>
+            <Button variant="outline">Email Dana</Button>
           </div>
         </Held>
       }

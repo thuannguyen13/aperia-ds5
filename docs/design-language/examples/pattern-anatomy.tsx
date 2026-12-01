@@ -117,14 +117,15 @@ export const sortAnatomy = (
         It reads Sort in the list's own order. Once a column is chosen, it names
         the column, such as Sort: Last Alert, with an arrow for the direction.
       </AnatomyPart>,
-      <AnatomyPart name="Sort By">The panel's title.</AnatomyPart>,
+      <AnatomyPart name="Sort By">The menu's title.</AnatomyPart>,
       <AnatomyPart name="List of orders">
         Default order first, then one choice for each column the list sorts by.
-        One is chosen at a time.
+        One is checked at a time. A long list scrolls here.
       </AnatomyPart>,
-      <AnatomyPart name="Ascending and Descending" optional>
-        Two buttons that set which way the column orders the list. They show
-        once a column is chosen.
+      <AnatomyPart name="Ascending and Descending">
+        Two choices that set which way the column orders the list. They stay in
+        view at the menu's foot. In the list's own order they are disabled, with
+        why.
       </AnatomyPart>,
     ]}
     story="design-language-examples-anatomy--sort"
@@ -134,9 +135,9 @@ export const sortAnatomy = (
     height={330}
     targets={{
       1: { selector: 'button[aria-label^="Sort"]', side: "top" },
-      2: { selector: "[data-slot=popover-content] p", side: "right" },
-      3: { selector: "[data-slot=radio-group]", side: "right" },
-      4: { selector: "[data-slot=toggle-group]", side: "right" },
+      2: { selector: "[data-slot=dropdown-menu-label]", side: "right" },
+      3: { selector: '[role="group"][aria-label="Sort by"]', side: "right" },
+      4: { selector: '[role="group"][aria-label="Direction"]', side: "right" },
     }}
   />
 )

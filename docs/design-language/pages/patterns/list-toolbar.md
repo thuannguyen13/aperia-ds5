@@ -42,7 +42,7 @@ It fits a page of prospects or of opportunities by stage. [Data Table](../compon
 
 - Which parts the toolbar has, from search, filters, Sort, and actions.
 - The list's actions, such as Import and Add Prospect, and which one is primary.
-- Whether a control only this app needs sits before Sort, such as a Board / Table switch.
+- Whether the app adds a control of its own before Sort.
 - What the search names, and which columns it looks in.
 - Whether the list is a table or a board.
 
@@ -58,7 +58,7 @@ Every part is optional, and a toolbar has at least one.
 | `filters`  | One Filter button, or fixed controls with `form: "simple"` | A list whose columns users narrow. See [Filters](filters.md) |
 | `sort`     | One Sort button                                            | A list whose order users change                              |
 | `actions`  | The list's buttons at the right end, the primary last      | Add Prospect, Import, Export                                  |
-| `children` | A slot before Sort                                         | A control only this app needs, such as a Board / Table switch |
+| `children` | A slot before Sort                                         | An app's own control                                          |
 
 ## Rules
 
@@ -79,8 +79,7 @@ Put the actions that add to the list or work on it in the toolbar, beside the li
 ## Composition
 
 - `ListToolbar` is a direct child of [`AppContent`](../components/app-shell.md), after `PageHeader` and before the list.
-- The search, the filters, Sort, and the actions are its props. A control only the app needs is its `children`.
+- The search, the filters, Sort, and the actions are its props. A control only the app needs is its `children`, which sits before Sort and the actions.
 - The toolbar renders its wide row and its phone rows both, and hides one. A control passed in, such as the `children`, renders in each, so it keeps its state with the list, not in itself.
-- `shown` and `total` give the phone's filter sheet its count. See [Filters](filters.md).
 - [`ListPager`](../components/list-pager.md) goes under the list. See [Paging](paging.md).
 - The list toolbar is a section of its own, between the page header and the list. A list with no records at all shows its empty state in place of the toolbar, as [Empty States](../foundations/empty-states.md) sets.

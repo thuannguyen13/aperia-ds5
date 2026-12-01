@@ -12,6 +12,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command/command"
 import { TopBarSearch } from "@/components/ui/top-bar/top-bar"
+import { Input } from "@/components/ui/input/input"
 
 // Test-only stories for tests/behavior/command.spec.ts: states no story in components/ui/command shows.
 const meta: Meta = {
@@ -35,7 +36,7 @@ export const SearchDialog: Story = {
     const [opened, setOpened] = useState("Nothing opened")
     return (
       <div className="flex w-96 flex-col gap-2">
-        <input aria-label="Note" className="h-8 rounded-md border px-2 text-sm" />
+        <Input aria-label="Note" />
         <TopBarSearch onOpen={() => setOpen(true)} />
         <p>{opened}</p>
         <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Find a prospect.">

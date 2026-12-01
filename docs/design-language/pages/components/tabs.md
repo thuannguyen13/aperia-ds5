@@ -29,6 +29,7 @@ It fits a card's views, such as Notes and Calls in an Activity card, and a panel
 - The tabs sit in a row above their view, or in a column beside it.
 - Each tab is as wide as its label, and a label stays on one line. The row does not wrap or scroll, so a row wider than its container runs past it.
 - Only the selected tab's view is on the page. The content of the other views is not rendered.
+- On a touch screen, each tab is 36 tall, and the track grows around the tabs. With a mouse, the track is 32.
 
 ### Interaction
 

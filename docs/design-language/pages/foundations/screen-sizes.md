@@ -89,7 +89,7 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 | Pager | The pages move under the count when they do not fit beside it. Previous and Next show their arrows without words. | [Paging](../patterns/paging.md) |
 | Sheet's footer | A record's Delete takes a line of its own, above Cancel and the save button | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | The buttons stack, with the action on top. A small alert dialog keeps its two buttons side by side. | [Dialog](../components/dialog.md) |
-| Text typed in a field | Base below the medium width and SM from there, so a phone never zooms into the field | [Input](../components/input.md) |
+| Text typed in a field | 16 on a touch screen and 14 with a mouse, at every width, so a phone or a tablet never zooms into the field | [Input](../components/input.md) |
 
 ## Composition
 

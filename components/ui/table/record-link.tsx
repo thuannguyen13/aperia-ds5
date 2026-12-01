@@ -7,8 +7,12 @@ import { cn } from "@/lib/utils"
 // users see what opens the record and can open it in a new tab; a name that opens the record in a sheet is a button
 // with the same look. Its text stays on one line and ends in "…" at 20rem, as a cell's plain text does (`TableCell`),
 // and a cell's `*:max-w-*` widens it the same way.
+// Aperia: the 2px under the text keeps the underline from being clipped by `truncate`, and the same margin back keeps the
+// row as tall as a row of plain text.
+// Aperia: on a touch screen (`pointer: coarse`) the name takes taps on a 40 band, padded above and below and pulled back
+// by the same margin, so the row does not grow.
 const recordLink =
-  "inline-block max-w-80 truncate rounded-xs pb-0.5 text-left align-top text-link underline-offset-2 outline-none hover:underline focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+  "inline-block max-w-80 truncate rounded-xs -mb-0.5 pb-0.5 pointer-coarse:-my-2.5 pointer-coarse:py-2.5 text-left align-top text-link underline-offset-2 outline-none hover:underline focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 
 type RecordLinkProps =
   | (React.ComponentProps<"a"> & {

@@ -62,6 +62,7 @@ function Window({
   return (
     <div ref={box} className="min-w-0">
       {scale > 0 && (
+        // eslint-disable-next-line aperia/no-hand-built-control -- a framed screenshot that opens in a new tab, not a button
         <a
           href={src}
           target="_blank"

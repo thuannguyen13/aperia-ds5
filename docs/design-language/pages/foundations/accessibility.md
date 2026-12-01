@@ -51,9 +51,9 @@ A field takes a label, and an icon-only button takes an `aria-label` and a toolt
 
 ### Make every touch target at least 40, with at least 4 between targets
 
-On a touch screen, every control users press is at least 40 wide and tall, with at least 4 to the next one. A tap in the gap presses nothing, so a 40 target with a 4 gap is as safe as a 44 one. The shell's buttons and entries already grow on a touch screen, and a mouse keeps them dense. Give a control the app adds to the shell the same size on a touch screen.
+On a touch screen, controls look 36 and take taps on 40, an invisible area 2 past their border, with 4 between them so the areas never meet. A tap in the gap presses nothing, so a 40 target with a 4 gap is as safe as a 44 one. Rows in lists and menus, such as a menu's items, a radio group's options, tabs and a pager's links, are 36 and sit flush, by choice. A full-width row is a safe target on its own, and an invisible area would reach into the next row. 36 is above the 24 that WCAG 2.2 AA asks for and below Apple's 44. A button inside a field, a table row, a table heading or an item's actions keeps its mouse size and takes taps on 40, so the field or the row does not grow. Every control the library ships already does this, and a mouse keeps it dense. Give a control the app builds itself the same look and tap area on a touch screen. Touch sizes follow the device's main pointer. A phone or a tablet on its own gets them, and a tablet with a keyboard or trackpad attached keeps mouse sizes, as a laptop does.
 
-- **Do:** Make an icon button the app puts in the pane header 40 on a touch screen, with 4 to the button beside it.
+- **Do:** Use the library's Button for an icon button the app puts in the pane header, so on a touch screen it looks 36, takes taps on 40, and sits 4 from the button beside it.
 - **Don't:** Leave a 32 icon button on a touch screen, where a finger covers it and the button beside it.
 
 ### Show on a tap what a hover shows

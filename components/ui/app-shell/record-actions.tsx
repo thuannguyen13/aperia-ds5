@@ -186,7 +186,7 @@ function ActionButton({ action }: { action: RecordAction }) {
 }
 
 /**
- * A menu item the viewer cannot take, with why in a tooltip that opens on hover, as the keyboard lands on it, and on a
+ * A menu item the viewer cannot take, with why in a tooltip above it that opens on hover, as the keyboard lands on it, and on a
  * tap on a touch screen. It stays focusable, marked aria-disabled, and refuses its own select, so the menu stays open.
  */
 export function BlockedMenuItem({
@@ -208,7 +208,9 @@ export function BlockedMenuItem({
           {children}
         </DropdownMenuItem>
       </TooltipTrigger>
-      <TooltipContent side="left">{reason}</TooltipContent>
+      {/* Aperia: above the item rather than beside it. The menu sits at the screen's right edge, so a reason beside it
+          was cut off on a phone; above it, the tooltip shifts to fit the screen's width. */}
+      <TooltipContent side="top">{reason}</TooltipContent>
     </Tooltip>
   )
 }

@@ -30,7 +30,9 @@ It fits the actions of a record or a row behind More Actions, such as Edit, Reas
 - A menu is as wide as its widest item, at least as wide as its button and 128 wide, and at most 320 wide, at every width. A longer item ends in "…". See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, a menu moves sideways to stay inside the screen.
 - A menu taller than the room under its button scrolls inside the screen.
+- A menu shows at most 10 items, and scrolls the rest.
 - A submenu opens beside its item.
+- On a touch screen, each item is at least 36 tall. With a mouse, it is 32.
 
 ### Interaction
 

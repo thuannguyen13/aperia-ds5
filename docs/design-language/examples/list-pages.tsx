@@ -76,7 +76,7 @@ function Reorder({ order, label }: { order?: boolean; label: string }) {
             <Input
               aria-label={`Order of ${name}`}
               defaultValue={index + 1}
-              className="h-7 w-12 text-right"
+              className="w-12 text-right"
             />
           )}
         </li>

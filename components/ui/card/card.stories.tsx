@@ -63,8 +63,8 @@ const TASKS = [
 export const Titled: Story = {
   render: () => (
     <Card className="w-[28rem] max-w-full gap-0 py-0">
-      <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-        <div className="flex min-h-8 flex-wrap content-center items-baseline gap-x-3">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-4">
+        <div className="flex flex-wrap content-center items-baseline gap-x-3">
           <CardTitle role="heading" aria-level={2}>
             Tasks
           </CardTitle>
@@ -105,14 +105,14 @@ export const Collapsible: Story = {
     const contentId = React.useId()
     return (
       <Card className="w-[28rem] max-w-full gap-0 py-0">
-        <CardHeader className="relative flex items-center gap-x-3 py-3">
+        <CardHeader className="relative flex items-center gap-x-2 py-4">
           <CardTitle role="heading" aria-level={2}>
             <button
               type="button"
               aria-expanded={open}
               aria-controls={contentId}
               onClick={() => setOpen(!open)}
-              className="flex min-h-8 cursor-pointer items-center rounded-sm outline-none after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex cursor-pointer items-center rounded-sm outline-none after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               Notes
             </button>

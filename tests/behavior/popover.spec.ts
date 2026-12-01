@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf, linesOf, endsInEllipsis, PHONE } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Popover: docs/design-language/pages/components/popover.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Popover (tests/behavior/stories/popover.stories.tsx) has Tall Content (Insert Field: a title and 40
@@ -96,4 +97,50 @@ test.describe("Interaction", () => {
     await open(page, "Done Day")
     await expect(page.getByRole("dialog", { name: "Done day" })).toBeVisible()
   })
+})
+
+// A software keyboard, simulated (tests/support/keyboard.ts), over the bottom 400 of a phone's screen. The button sits a
+// little above the middle (Tests/Software Keyboard, Low On The Screen), so the room under it is covered. Floating UI
+// reads the visual viewport, which is what this proves; it cannot prove what Safari reports.
+const PHONE_SCREEN = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }
+const LOW = "tests-software-keyboard--low-on-the-screen"
+
+test.describe("With a software keyboard open", () => {
+  test.use(PHONE_SCREEN)
+
+  for (const when of ["before", "after"] as const) {
+    test(`When there is no room on its side, the popover opens on the opposite side of the trigger. A software keyboard open over the page takes the room under it (the keyboard opens ${when} it)`, async ({ page }) => {
+      await fakeVisualViewport(page)
+      await openStory(page, LOW)
+      if (when === "before") await openKeyboard(page, 400)
+      await page.getByRole("button", { name: "Add Note" }).click()
+      await expect(page.locator("[data-slot=popover-content]")).toBeVisible()
+      if (when === "after") await openKeyboard(page, 400)
+      await expect
+        .poll(async () => {
+          const box = await boxInView(page, "[data-slot=popover-content]")
+          return box.top >= 0 && box.bottom <= box.visible
+        }, { message: "inside the part of the screen above the keyboard" })
+        .toBe(true)
+    })
+  }
+})
+
+test("A scroll that reaches the end of the popover's content stops there, and the page behind stays where it was", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 600 })
+  await openStory(page, TALL)
+  // A page taller than the window, so there is something behind the popover to scroll.
+  await page.evaluate(() => document.body.append(Object.assign(document.createElement("div"), { style: "height: 3000px" })))
+  await open(page, "Insert Field")
+  await boxOf(page, "[data-slot=popover-content]") // once it has stopped opening
+  await panel(page).hover()
+  // Where the page is with the popover open (the story centers its button, which the click scrolls to).
+  const before = await page.evaluate(() => window.scrollY)
+  for (let turn = 0; turn < 6; turn++) await page.mouse.wheel(0, 800)
+  await expect
+    .poll(() => panel(page).evaluate((p) => p.scrollTop + p.clientHeight >= p.scrollHeight - 1), { message: "the popover scrolled to its end" })
+    .toBe(true)
+  await page.mouse.wheel(0, 800)
+  await page.waitForTimeout(300)
+  expect(await page.evaluate(() => window.scrollY), "the page behind").toBe(before)
 })

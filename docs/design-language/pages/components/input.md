@@ -31,7 +31,8 @@ It fits a name, an email address, a phone number, an acronym, a merchant ID, and
 
 - An input is as wide as its container, so the app sets a narrower width for a short value. A value longer than the
   box scrolls inside it, and the box never grows.
-- Its text is larger below 768 wide than on a wider screen.
+- Its text is 16 on a touch screen, so a phone or a tablet does not zoom when it takes focus, and 14 with a mouse at every width.
+- On a touch screen, an input is 36 tall. With a mouse, it is 32.
 
 ### Interaction
 

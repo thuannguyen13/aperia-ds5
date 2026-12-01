@@ -33,7 +33,7 @@ export const Default: Story = {
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium">Advanced Settings</span>
           <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="icon-sm">
+            <Button variant="ghost" size="icon">
               <ChevronDownIcon
                 className={`size-4 transition-transform ${open ? "rotate-180" : ""}`}
               />
@@ -58,7 +58,7 @@ export const DefaultOpen: Story = {
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Repository Files</span>
         <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon">
             <ChevronDownIcon className="size-4" />
             <span className="sr-only">Toggle</span>
           </Button>

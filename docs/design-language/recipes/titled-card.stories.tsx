@@ -92,7 +92,9 @@ function ProspectTable() {
         {PROSPECTS.map((p) => (
           <TableRow key={p.name}>
             <TableCell>
-              <RecordLink href="#" onClick={(event) => event.preventDefault()}>{p.name}</RecordLink>
+              <RecordLink href="#" onClick={(event) => event.preventDefault()}>
+                {p.name}
+              </RecordLink>
             </TableCell>
             <TableCell>{p.owner}</TableCell>
             <TableCell>{p.stage}</TableCell>
@@ -107,7 +109,7 @@ function ProspectTable() {
 }
 
 const addButton = (
-  <Button variant="outline" size="sm">
+  <Button variant="outline">
     <PlusIcon />
     Add
   </Button>

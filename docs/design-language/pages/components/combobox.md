@@ -27,10 +27,11 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 ### Layout and sizing
 
 - The list opens just under the field and is as wide as the field. When there is no room below, it opens above the field.
-- A list taller than about 12 options scrolls inside itself, and is never taller than the room on the screen. Inside a sheet or a dialog, it scrolls on its own and leaves the panel where it is.
+- A list shows at most 10 options and scrolls the rest, and is never taller than the room on the screen. Inside a sheet or a dialog, it scrolls on its own and leaves the panel where it is.
 - An option longer than the list ends in "…" on one line.
 - A field of chips grows taller as chips wrap onto new lines, and its list is as wide as the whole field.
 - On a phone, the list opens on the page under the field, at the field's width, as it does on a wide screen.
+- On a touch screen, the field and each option are at least 36 tall, and a chip's remove button takes taps on an area 40 wide and tall. With a mouse, the field and each option are 32.
 
 ### Interaction
 

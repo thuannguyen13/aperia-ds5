@@ -239,7 +239,7 @@ const filterFields: FilterField[] = [
 // What the list sorts by: each value is a column's id.
 const sortFields: SortOption[] = [
   { value: "merchant", label: "Merchant" },
-  { value: "volume", label: "Volume", starts: "desc" },
+  { value: "volume", label: "Volume" },
 ]
 
 
@@ -324,7 +324,7 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     sort: {
       control: false,
       description:
-        "The Sort button. Its menu lists every column that can sort, the same as the headings; a field only renames a column, moves it, or sets its first direction (`starts`). `true` names each by its heading.",
+        "The Sort button. Its menu lists every column that can sort, the same as the headings; a field only renames a column or moves it. `true` names each by its heading.",
       table: { type: { summary: "true | readonly SortOption[]" } },
     },
     actions: { control: false },
@@ -400,8 +400,8 @@ export const SearchOneColumn: Story = {
 }
 
 /**
- * Columns with no filters or Sort button, so the toolbar holds only search. Each heading sorts: its own direction, then
- * the other, then back to the list's order.
+ * Columns with no filters or Sort button, so the toolbar holds only search. Each heading sorts: ascending, then
+ * descending, then back to the list's order.
  */
 export const PlainColumns: Story = {
   render: () => (

@@ -30,7 +30,8 @@ It fits a format tool in an editor's toolbar, such as Bold, Italic, and Numbered
 ### Layout and sizing
 
 - A toggle is as wide as its label and icon. Its label stays on one line, so a long label makes it wider.
-- A toggle keeps its size on a phone.
+- A toggle keeps its size on a narrow screen.
+- On a touch screen, a toggle looks at least 36 wide and tall and takes taps on 40. With a mouse, each size keeps its height.
 
 ### Interaction
 
@@ -66,9 +67,9 @@ It fits a format tool in an editor's toolbar, such as Bold, Italic, and Numbered
 
 | Size | Height | For |
 |---|---|---|
-| `sm` | 28 | A tool in a toolbar, such as an editor's |
-| `default` | 32 | A toggle beside fields and buttons, as tall as they are |
-| `lg` | 36 | A toggle beside a `lg` button |
+| `sm` | 28 · touch 36 (taps 40) | A toggle inside a dense row, such as a table row |
+| `default` | 32 · touch 36 (taps 40) | A toggle beside fields and buttons, as tall as they are |
+| `lg` | 36 · touch 36 (taps 40) | A toggle beside a `lg` button |
 
 ## Choosing a variant
 
@@ -81,8 +82,8 @@ It fits a format tool in an editor's toolbar, such as Bold, Italic, and Numbered
 
 | Rule | Why |
 |---|---|
-| Use `sm` for the tools of a toolbar. | Short tools keep the toolbar slim. |
-| Use `default` for a toggle in a row with fields and buttons, and `lg` only beside a `lg` button. | A toggle takes the height of its row, as the one-height rule on [Button](button.md) says. |
+| Use `default` for a toggle in a toolbar or in a row with fields and buttons, and `lg` only beside a `lg` button. | A toggle takes the height of its row, as the one-height rule on [Button](button.md) says. |
+| Use `sm` only inside a dense row, such as a table row or an item's actions, never beside 32 controls. | Beside 32 controls, its smaller label looks like a mistake, as Choosing a size on [Button](button.md) says. |
 
 ## Composition
 

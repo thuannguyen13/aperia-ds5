@@ -19,18 +19,18 @@ Filters let users narrow a list to the rows they need, by the values they set on
 - Advanced filters are one Filter button after the search. Its count says how many filters are on, and only a filter with a value counts.
 - The Filter button opens a popover under it, 720 wide, or the window's width less 32 in a narrower window. The popover has a row for each filter under the headings Column, Operator, and Value, with a × at the end of each row. Add Filter sits at the bottom left, and Clear All at the bottom right.
 - On a phone, both forms sit behind one Filter icon button beside the search. The filters that are on do not show as chips. The count on the button says how many are on, and its sheet lists them and clears them.
-- The phone's sheet covers the screen, with the title Filters, Clear All, and a close button. When the app gives the counts, a line such as "4 items of 5" sits under the title.
+- The phone's sheet covers the screen, with the title Filters and a close button. A footer stays at its foot while the filters above it scroll, with Clear All at its left and Apply Filters at its right. A filter's own step has the same footer.
 
 ### Interaction
 
 Advanced filters on a desktop:
 
-- Every change applies at once, with no button to apply.
+- On a desktop, every change applies at once, with no button to apply.
 - The popover opens with focus on the first row's Column. A list with no filters opens on one empty row.
 - Add Filter adds an empty row and keeps focus on Add Filter. A row with no column picked narrows nothing.
 - Column lists every column, the ones already filtered too, so one column can hold several filters, such as Annual Volume ≥ 1,000,000 and ≤ 5,000,000. A row must pass every filter that is on.
 - Picking another column in a row starts that filter over, with the column's first way to compare and no value. A filter with no value stays in its row, narrows nothing, and is not counted.
-- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens a list with a search, where users pick several choices and the list stays open. A row passes when it matches any picked choice.
+- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens the choices as boxes to tick, with a search above them only when there are more than 8. Users tick several, and the list stays open. A row passes when it matches any picked choice.
 - Escape closes an open list of choices. A second Escape closes the popover and returns focus to the Filter button.
 - Tab goes along each row, from Column to Operator, Value, and ×, then to the next row, then to Add Filter and Clear All.
 - The × removes its row. Clear All removes every filter and leaves one empty row. While there is nothing to clear, Clear All is dimmed, with the reason "No filters to clear."
@@ -43,12 +43,14 @@ Simple filters:
 
 Filters on a phone:
 
-- Tapping Filter opens the sheet with focus on Clear All. Escape closes the sheet and returns focus to the Filter button.
+- Tapping Filter opens the sheet with focus on the first filter, or on Add Filter when none is on. Escape closes the sheet and returns focus to the Filter button.
 - Each filter that is on is a line with its column and its values. The line opens that filter on its own step, and the × at its end removes it. With none on, the sheet says "No filters applied."
 - Add Filter lists the columns. Picking one adds the filter and opens its step.
-- A step has Back to Filters, the column's name, the ways to compare as a row of buttons when the column has more than one, and the value. The way that is on stays on when pressed, and pressing another turns it.
+- A step has Back to Filters, the column's name, then Operator, a select, when the column has more than one way to compare, and Value.
 - In simple filters, each column is a line with its value, or its first choice, that opens its own step. A yes or no is a switch on its line.
-- Clear All empties every filter, and is dimmed with the same reason while there is nothing to clear.
+- On a phone, the filters apply when users press Apply Filters, which closes the sheet. Until then the list keeps its filters.
+- Closing the sheet any other way drops the changes, and the list keeps its filters.
+- Clear All empties every filter in the sheet, to apply with Apply Filters. It is dimmed with the same reason while there is nothing to clear.
 - After Back or Add Filter, focus is on the sheet itself, not on a control.
 
 Clearing from the empty list:
@@ -101,6 +103,13 @@ When a list outgrows simple filters, move every filter into advanced filters. Tw
 - **Do:** Move every filter into the Filter button when a list outgrows simple filters, such as at its fifth filter.
 - **Don't:** Put a Filter button beside simple filters on one toolbar.
 
+### Show a filter's choices as boxes to tick
+
+A filter's choices are option rows that show what is picked. A column of choices shows boxes to tick, and a yes or no shows radio buttons. Plain lines of text do not say whether a line is picked or can be picked, and a search over two or three choices only pushes them down.
+
+- **Do:** List Open and Closed as two boxes to tick, with no search above them.
+- **Don't:** List the choices as plain lines under a search field, with a check only beside the picked ones.
+
 ## Reference
 
 ### Ways to compare
@@ -110,9 +119,9 @@ When a list outgrows simple filters, move every filter into advanced filters. Tw
 | Text          | contains, does not contain, is, starts with, ends with | A field to type in                              |
 | Number        | =, ≠, >, ≥, <, ≤                                       | A field for a number                            |
 | Amount        | =, ≠, >, ≥, <, ≤                                       | A field for an amount, after a $                |
-| Choice        | is, is not                                             | A search and a list of choices, several at once |
+| Choice        | is, is not                                             | Boxes to tick, several at once, with a search above more than 8 |
 | Day           | is, is before, is after, is between                    | A date, or a From and a To with is between      |
-| Yes or no     | is                                                     | Yes or No                                       |
+| Yes or no     | is                                                     | Yes or No, as radio buttons                     |
 
 Simple filters take only a choice, a yes or no, and a day.
 
@@ -121,6 +130,6 @@ Simple filters take only a choice, a yes or no, and a day.
 - `ListToolbar` takes the filters as `filters`, with `form` set to `"simple"` for simple filters. A list that sends its filters to the server leaves out each field's `read`.
 - A filter on a span of days is a field of the `day` type.
 - Apply the filters with `filterRows` from `aperia-ds5/list`. A filter is a column, a way to compare, and its values as text, so a list can keep its filters in the page's address.
-- The phone sheet's count line takes `shown` and `total` on `ListToolbar`.
+- The phone's sheet keeps its changes to itself until Apply Filters, which sends them to `onChange` at once. The app needs nothing more for it.
 - A list with nothing left renders `NoResults`, with `by` and `onClear`. See [Empty States](../foundations/empty-states.md).
 - A column's name in the filters is its heading, in Title Case, with no icon for its type. Clear All and the × follow the destructive-color rule on [Confirmations and Delete](confirmations-and-delete.md).

@@ -45,11 +45,11 @@ export const Sizes: Story = {
 export const InButton: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <Button disabled size="sm">
+      <Button disabled>
         <Spinner data-icon="inline-start" />
         Saving
       </Button>
-      <Button variant="outline" disabled size="sm">
+      <Button variant="outline" disabled>
         <Spinner data-icon="inline-start" />
         Loading
       </Button>

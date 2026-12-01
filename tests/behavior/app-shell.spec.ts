@@ -454,3 +454,104 @@ test.describe("A shell with a sidebar and a top bar, on a phone", () => {
     ).toBe(40)
   })
 })
+
+// The pane header's breadcrumb (docs/design-language/pages/components/app-shell.md, Behavior): the Breadcrumb as it
+// ships, text-sm at normal weight, links muted and the current page in the foreground; on a phone the way back too.
+test.describe("The pane header's breadcrumb", () => {
+  const RECORD_SHELL = "components-navigation-app-shell--record"
+  const look = (page: Page, selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element)
+        return {
+          size: style.fontSize,
+          weight: style.fontWeight,
+          color: style.color,
+          tracking: style.letterSpacing,
+        }
+      })
+  const muted = (page: Page) =>
+    page.evaluate(() => {
+      const probe = document.createElement("span")
+      probe.className = "text-muted-foreground"
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+
+  test("The pane header's breadcrumb is the Breadcrumb as it ships, with no look of its own (1280)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await openStory(page, RECORD_SHELL)
+    const link = await look(
+      page,
+      "[data-slot=app-header] [data-slot=breadcrumb-link]"
+    )
+    const current = await look(
+      page,
+      "[data-slot=app-header] [data-slot=breadcrumb-page]"
+    )
+    for (const crumb of [link, current])
+      expect(crumb).toMatchObject({
+        size: "14px",
+        weight: "400",
+        tracking: "normal",
+      })
+    expect(link.color, "a link is muted").toBe(await muted(page))
+    expect(current.color, "the current page is in the foreground").not.toBe(
+      link.color
+    )
+  })
+
+  test.describe("on a phone", () => {
+    test.use({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    })
+    test("The pane header's breadcrumb is the Breadcrumb as it ships, with no look of its own (the way back, 390)", async ({
+      page,
+    }) => {
+      await openStory(page, RECORD_SHELL)
+      const back = await look(
+        page,
+        "[data-slot=app-header] [data-slot=breadcrumb-back]"
+      )
+      expect(back).toMatchObject({
+        size: "14px",
+        weight: "400",
+        tracking: "normal",
+        color: await muted(page),
+      })
+    })
+  })
+})
+
+// A blocked menu item (BlockedMenuItem), from Disabled With a Reason (foundations/disabled-with-a-reason.md, Behavior).
+// Story: Record Actions, whose Delete is blocked; below the large width the actions fold into the More actions menu,
+// which sits at the screen's right edge.
+test.describe("A blocked menu item on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test("A blocked menu item stays in its place in the menu. Its reason opens above it. Selecting the item does nothing, and the menu stays open.", async ({ page }) => {
+    await openStory(page, "components-navigation-app-shell--record-actions-menu")
+    await page.getByRole("button", { name: "More actions" }).tap()
+    const del = page.getByRole("menuitem", { name: "Delete" })
+    await expect(del).toHaveAttribute("aria-disabled", "true")
+    // Playwright holds back a tap on an aria-disabled item; users can still tap it.
+    await del.tap({ force: true })
+    const reason = page.getByRole("tooltip")
+    await expect(reason).toBeVisible()
+    await expect(page.locator("[data-slot=dropdown-menu-content]"), "the menu stays open").toBeVisible()
+    await settle(page)
+    const tip = await boxOf(page, "[data-slot=tooltip-content]")
+    const item = await del.boundingBox()
+    expect(tip.x, "inside the screen's left edge").toBeGreaterThanOrEqual(0)
+    expect(tip.right, "inside the screen's right edge").toBeLessThanOrEqual(390)
+    expect(tip.bottom, "above the item").toBeLessThanOrEqual(Math.round(item!.y) + 1)
+  })
+})

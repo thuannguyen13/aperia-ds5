@@ -1,4 +1,4 @@
-import { Checkbox, Label } from "aperia-ds5"
+import { Checkbox, Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { StateTable } from "../states"
@@ -12,6 +12,8 @@ const PARTS = [
 ]
 
 export const checkboxExamples = {
+  // The values and the states draw the box alone, with no words, to show its look.
+  /* eslint-disable aperia/control-in-field -- a drawing of the box itself, not a row users answer */
   "Checked values": (
     <LiveOptions
       items={{
@@ -30,13 +32,13 @@ export const checkboxExamples = {
       targets={{
         1: { selector: "[data-slot=checkbox]", side: "bottom" },
         2: { selector: "[data-slot=checkbox-indicator]", side: "top" },
-        3: { selector: "[data-slot=label]", side: "bottom" },
+        3: { selector: "[data-slot=field-label]", side: "bottom" },
       }}
     >
-      <div className="flex items-center gap-2">
+      <Field orientation="horizontal" className="w-fit">
         <Checkbox id="anatomy-box" defaultChecked />
-        <Label htmlFor="anatomy-box">Email me about this task</Label>
-      </div>
+        <FieldLabel htmlFor="anatomy-box">Email me about this task</FieldLabel>
+      </Field>
     </Anatomy>
   ),
   // The live states sit under Behavior's states table.
@@ -83,22 +85,49 @@ export const checkboxExamples = {
       ]}
     />
   ),
+  /* eslint-enable aperia/control-in-field */
   "Word a checkbox so that checking turns it on": (
     <DoDont
       good={
-        <div className="flex items-center gap-2">
+        <Field orientation="horizontal" className="w-fit">
           <Checkbox id="do-wording" defaultChecked />
-          <Label htmlFor="do-wording">Email me about this task</Label>
-        </div>
+          <FieldLabel htmlFor="do-wording">Email me about this task</FieldLabel>
+        </Field>
       }
       goodNote="checked means yes"
       bad={
-        <div className="flex items-center gap-2">
+        <Field orientation="horizontal" className="w-fit">
           <Checkbox id="dont-wording" />
-          <Label htmlFor="dont-wording">Do not email me about this task</Label>
-        </div>
+          <FieldLabel htmlFor="dont-wording">
+            Do not email me about this task
+          </FieldLabel>
+        </Field>
       }
       badNote="checking it turns something off"
     />
   ),
+  "Leave the space between options to the group": (
+    <DoDont
+      good={<Channels id="good" />}
+      goodNote="the list spaces its boxes"
+      bad={<Channels id="bad" className="gap-3" />}
+      badNote="a gap added between the boxes"
+    />
+  ),
+}
+
+function Channels({ id, className }: { id: string; className?: string }) {
+  return (
+    <FieldSet className="w-44">
+      <FieldLegend variant="label">Alert Channels</FieldLegend>
+      <FieldGroup data-slot="checkbox-group" className={className}>
+        {["Email", "Text message", "In-app"].map((channel, i) => (
+          <Field key={channel} orientation="horizontal">
+            <Checkbox id={`${id}-${i}`} defaultChecked={i === 0} />
+            <FieldLabel htmlFor={`${id}-${i}`}>{channel}</FieldLabel>
+          </Field>
+        ))}
+      </FieldGroup>
+    </FieldSet>
+  )
 }

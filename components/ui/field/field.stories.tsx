@@ -105,14 +105,16 @@ export const FieldSetExample: Story = {
   render: () => (
     <FieldSet className="w-80">
       <FieldLegend>Preferences</FieldLegend>
-      <Field orientation="horizontal">
-        <Checkbox id="marketing" />
-        <FieldLabel htmlFor="marketing">Marketing Emails</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
-        <Checkbox id="updates" defaultChecked />
-        <FieldLabel htmlFor="updates">Product Updates</FieldLabel>
-      </Field>
+      <FieldGroup data-slot="checkbox-group">
+        <Field orientation="horizontal">
+          <Checkbox id="marketing" />
+          <FieldLabel htmlFor="marketing">Marketing Emails</FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <Checkbox id="updates" defaultChecked />
+          <FieldLabel htmlFor="updates">Product Updates</FieldLabel>
+        </Field>
+      </FieldGroup>
     </FieldSet>
   ),
 }

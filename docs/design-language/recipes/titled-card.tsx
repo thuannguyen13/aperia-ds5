@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils"
  * A card headed by its title, with an action at the right, on one row, and an optional description under it. The title
  * has no count beside it (owner, 2026-11-30).
  *
- * Each part owns its space; the card adds no gap or vertical padding. The header is as tall as its content, with 12px
- * above and below: a title alone keeps the header short, and an action keeps the row at a button's 2rem, with no fixed
- * height (owner, 2026-11-30). A table follows it straight to the card's edges, and padded
+ * Each part owns its space; the card adds no gap or vertical padding. The header is as tall as its title, with 16px
+ * above and below, so the title sits 16 from the card on every side; an action is centered on the title's line and adds
+ * no height (owner, 2026-11-30). A table follows it straight to the card's edges, and padded
  * content brings its own padding (`<CardContent className="pb-4">`). So hiding a part, such as a collapsed card's
  * content, takes exactly that part's space with it, and nothing has to add space back.
  *
@@ -53,19 +53,13 @@ export function TitledCard({
           what is left beside the action and ends in "…" when it does not fit. */}
       <CardHeader
         className={cn(
-          "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3",
+          "flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-4",
           // The title button's `after` fills the header, so the whole row opens and closes the card.
           collapsible && "relative"
         )}
       >
-        {/* The row is as tall as its content. With an action it keeps the 32px of a button, so the title and the
-            button share one line; with none, the header shrinks to the title. */}
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 content-center items-baseline gap-x-3",
-            action !== undefined && "min-h-8"
-          )}
-        >
+        {/* The row is as tall as the title's line, with an action or without: CardAction centers a 32px button on it. */}
+        <div className="flex min-w-0 flex-1 content-center items-baseline gap-x-3">
           <CardTitle role="heading" aria-level={2}>
             {collapsible ? (
               <button
@@ -87,8 +81,8 @@ export function TitledCard({
             {description}
           </CardDescription>
         )}
-        {/* Centered on the row: a 32px button fills it, and a shorter legend would otherwise sit above the title's line.
-            ml-auto keeps it on the right when it drops under the title. */}
+        {/* Centered on the title's line, as tall as it (CardAction). ml-auto keeps it on the right when it drops under
+            the title. */}
         {action !== undefined && (
           <CardAction
             className={cn(

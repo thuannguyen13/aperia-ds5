@@ -8,6 +8,7 @@ import { listToolbarAnatomy } from "../examples/list-toolbar-anatomy"
 import { listToolbarParts } from "../examples/list-toolbar"
 import { listToolbarRuleExamples } from "../examples/list-toolbar-rules"
 import { Captioned } from "../blocks"
+import * as PhoneList from "../examples/list-toolbar-phone.stories"
 
 <Meta title="Patterns/Lists/List Toolbar" />
 
@@ -28,14 +29,11 @@ import { Captioned } from "../blocks"
         <Captioned caption="On a desktop: the search and the Filter button at the left end, and Sort at the right end.">
           <Canvas of={ListToolbar.Default} sourceState="none" />
         </Captioned>
-        <Captioned caption="With an app's own control, a Board / Table switch, before Sort.">
-          <Canvas of={ListToolbar.WithSlot} sourceState="none" />
-        </Captioned>
-        <div style={{ maxWidth: 400 }}>
+        <div style={{ maxWidth: 390 }}>
           <Captioned caption="On a phone: the search, with Filter and Sort as icon buttons. The count on Filter says how many filters are on.">
             <Canvas
-              of={ListToolbar.Phone}
-              story={{ inline: false, height: "116px" }}
+              of={PhoneList.Toolbar}
+              story={{ inline: false, height: "320px" }}
               sourceState="none"
             />
           </Captioned>

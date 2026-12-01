@@ -23,6 +23,7 @@ function BarButton({
       variant="ghost"
       size="icon"
       aria-label={label}
+      // eslint-disable-next-line aperia/no-size-override -- the shell's 40 touch size (decided 2026-11-30), which Button has no size for
       className={cn(
         "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground pointer-coarse:size-10",
         className

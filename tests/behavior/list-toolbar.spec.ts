@@ -5,41 +5,255 @@ import { test, expect, openStory, settle, PHONE } from "../support"
 // Stories (components/ui/list-toolbar, "Pattern Components/ListToolbar"): Phone (two filters on: Stage, and Annual
 // Volume at least $1,000,000).
 //
-// Not tested yet (open for porting): everything else. This spec starts with a filter's operator in the phone's filter
-// sheet, which keeps one option on through the Toggle Group's `required` (component-bugs.md A, Toggle Group), where it
-// used to drop the empty value by hand.
+// Not tested yet (open for porting): everything else. This spec covers the phone's filter step (Operator and Value),
+// the choices as boxes to tick with a search only past 8, and Clear Filters.
 
 const PHONE_STORY = "pattern-components-listtoolbar--phone"
+const PHONE_STORY_COUNTED = "tests-list-toolbar--counted"
 
 test.describe("On a phone", () => {
   test.use(PHONE)
 
-  test("A filter's operator that is on stays on when pressed, and another operator turns it", async ({ page }) => {
+  test("A step has Back to Filters, the column's name, then Operator, a select, when the column has more than one way to compare, and Value", async ({
+    page,
+  }) => {
     await openStory(page, PHONE_STORY)
     await page.getByRole("button", { name: "Filter, 2 on" }).tap()
     await page.getByRole("button", { name: /^Annual Volume/ }).tap()
-    const operator = page.getByRole("group", { name: "Annual Volume operator" })
-    const atLeast = operator.getByRole("radio", { name: "≥" })
-    await expect(atLeast).toBeChecked()
-    await atLeast.tap()
-    await settle(page)
-    await expect(atLeast).toBeChecked()
-    await operator.getByRole("radio", { name: "<", exact: true }).tap()
-    await expect(operator.getByRole("radio", { name: "<", exact: true })).toBeChecked()
-    await expect(atLeast).not.toBeChecked()
+    const step = page.getByRole("region", { name: "Annual Volume" })
+    await expect(
+      step.getByRole("button", { name: "Back to Filters" })
+    ).toBeVisible()
+    const operator = step.getByRole("combobox", { name: "Operator" })
+    await expect(operator).toHaveText("≥")
+    await operator.tap()
+    await page.getByRole("option", { name: "<", exact: true }).tap()
+    await expect(operator).toHaveText("<")
+    await expect(step.getByRole("spinbutton", { name: "Value" })).toHaveValue(
+      "1000000"
+    )
+    // A column of choices: its value is a group of boxes named Value, the picked ones ticked.
+    await step.getByRole("button", { name: "Back to Filters" }).tap()
+    await page
+      .getByRole("button", { name: /^Stage/ })
+      .first()
+      .tap()
+    const stage = page.getByRole("region", { name: "Stage" })
+    const boxes = stage
+      .getByRole("group", { name: "Value" })
+      .getByRole("checkbox")
+    await expect(boxes).toHaveCount(4)
+    await expect(
+      stage.getByRole("checkbox", { name: "Proposal" })
+    ).toBeChecked()
+    await expect(stage.getByRole("checkbox", { name: "Won" })).not.toBeChecked()
   })
 })
 
 test.describe("Clear Filters", () => {
   // Tests/List Toolbar's Filters Match Nothing: a list with a Stage filter on and no search. NoResults' Clear Filters
   // goes with the empty state, which used to drop focus to the page (component-bugs.md C).
-  test("With no search, Clear Filters moves focus to the toolbar's first control", async ({ page }) => {
+  test("With no search, Clear Filters moves focus to the toolbar's first control", async ({
+    page,
+  }) => {
     await openStory(page, "tests-list-toolbar--filters-match-nothing")
     const clear = page.getByRole("button", { name: "Clear Filters" })
     await clear.click()
     await expect(clear).toHaveCount(0)
     await expect(page.getByText("Harbor Coffee")).toBeVisible()
-    await expect(page.getByRole("combobox", { name: "Filter by Stage" })).toBeFocused()
+    await expect(
+      page.getByRole("combobox", { name: "Filter by Stage" })
+    ).toBeFocused()
   })
 })
 
+// A filter's choices (docs/design-language/pages/patterns/filters.md, Interaction and the rule "Show a filter's choices
+// as boxes to tick"). Tests/List Toolbar's Choice Lists: State has 10 choices, Status 2, and Active is a yes or no.
+test.describe("A filter's choices", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  const open = async (page: import("@playwright/test").Page, name: RegExp) => {
+    await openStory(page, "tests-list-toolbar--choice-lists")
+    await page.getByRole("button", { name: /^Filter/ }).click()
+    await page.getByRole("button", { name }).click()
+    return page.getByRole("dialog").last()
+  }
+
+  test("The button opens the choices as boxes to tick, with a search above them only when there are more than 8 (2 choices)", async ({
+    page,
+  }) => {
+    const list = await open(page, /^Status:/)
+    await expect(list.getByRole("searchbox")).toHaveCount(0)
+    await expect(list.getByRole("textbox")).toHaveCount(0)
+    const open_ = list.getByRole("checkbox", { name: "Open" })
+    await expect(open_).not.toBeChecked()
+    await list.getByText("Open", { exact: true }).click()
+    await expect(open_).toBeChecked()
+    // The list stays open, so users can tick several.
+    await list.getByText("Closed", { exact: true }).click()
+    await expect(list.getByRole("checkbox", { name: "Closed" })).toBeChecked()
+    await page.keyboard.press("Escape")
+    await expect(
+      page.getByRole("button", { name: "Status: Open, Closed" })
+    ).toBeVisible()
+  })
+
+  test("The button opens the choices as boxes to tick, with a search above them only when there are more than 8 (10 choices)", async ({
+    page,
+  }) => {
+    const list = await open(page, /^State:/)
+    const search = list.getByRole("textbox", { name: "Search State" })
+    await expect(search).toBeVisible()
+    await expect(search).toHaveAttribute("placeholder", "Search state")
+    await expect(list.getByRole("checkbox")).toHaveCount(10)
+    await expect(list.getByRole("checkbox", { name: "Alaska" })).toBeChecked()
+    await search.fill("ark")
+    await expect(list.getByRole("checkbox")).toHaveCount(1)
+    await expect(list.getByRole("checkbox", { name: "Arkansas" })).toBeVisible()
+    await search.fill("zz")
+    await expect(list.getByText("No Results")).toBeVisible()
+  })
+
+  test("A yes or no is a pair of radio buttons, Yes and No", async ({
+    page,
+  }) => {
+    const list = await open(page, /^Active:/)
+    const yes = list.getByRole("radio", { name: "Yes" })
+    await expect(list.getByRole("radio")).toHaveCount(2)
+    await list.getByText("Yes", { exact: true }).click()
+    await expect(yes).toBeChecked()
+  })
+})
+
+// The phone's filter sheet (docs/design-language/pages/patterns/filters.md, Layout and Interaction): a fixed footer
+// with Clear All at its left and Apply Filters at its right, on the list of filters and on a filter's own step. The
+// sheet works on a draft: the list changes only on Apply Filters, and closing it any other way drops the draft.
+// Tests/List Toolbar's Counted shows "N rows" under the toolbar (13 of 40 with Stage on Proposal); Long Filter List has
+// 12 filters on.
+test.describe("The phone's filter sheet", () => {
+  test.use(PHONE)
+  const LONG = "tests-list-toolbar--long-filter-list"
+  type P = import("@playwright/test").Page
+  const sheet = (page: P) => page.getByRole("dialog")
+  const footer = (page: P) => sheet(page).locator("[data-sheet-bar]")
+  const shown = (page: P) => page.locator("[data-rows-shown]")
+  const inView = (page: P) =>
+    footer(page).evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      return box.top >= 0 && box.bottom <= window.innerHeight
+    })
+  const openSheet = async (page: P, story = PHONE_STORY_COUNTED) => {
+    await openStory(page, story)
+    await page.getByRole("button", { name: /^Filter/ }).tap()
+    await settle(page)
+  }
+  // Ticks Won in the Stage step, which adds rows to the draft (13 to 26).
+  const tickWon = async (page: P) => {
+    await sheet(page)
+      .getByRole("button", { name: /^Stage/ })
+      .first()
+      .tap()
+    await sheet(page).getByText("Won", { exact: true }).tap()
+    await sheet(page).getByRole("button", { name: "Back to Filters" }).tap()
+  }
+
+  test("The sheet has a fixed footer, with Clear All at its left and Apply Filters at its right, that stays in view as the filters scroll", async ({
+    page,
+  }) => {
+    await openSheet(page, LONG)
+    const body = sheet(page).locator("[data-sheet-body]")
+    expect(
+      await body.evaluate(
+        (element) => element.scrollHeight > element.clientHeight
+      ),
+      "the list scrolls"
+    ).toBe(true)
+    await body.evaluate((element) => element.scrollTo(0, element.scrollHeight))
+    // The last filter is whole and in view, not cut off inside the card.
+    await expect(
+      sheet(page)
+        .getByRole("button", { name: "Remove Annual Volume filter" })
+        .last()
+    ).toBeInViewport({ ratio: 1 })
+    expect(await inView(page)).toBe(true)
+    const [clear, apply] = [
+      footer(page).getByRole("button", { name: "Clear All" }),
+      footer(page).getByRole("button", { name: "Apply Filters" }),
+    ]
+    expect((await clear.boundingBox())!.x).toBeLessThan(
+      (await apply.boundingBox())!.x
+    )
+    expect(
+      await sheet(page).getByRole("button", { name: "Clear All" }).count(),
+      "Clear All only in the footer"
+    ).toBe(1)
+  })
+
+  test("On a phone, the filters apply when users press Apply Filters, which closes the sheet", async ({
+    page,
+  }) => {
+    await openSheet(page)
+    await expect(shown(page)).toHaveText("13 rows")
+    await tickWon(page)
+    await expect(shown(page), "a pick changes only the draft").toHaveText(
+      "13 rows"
+    )
+    await footer(page).getByRole("button", { name: "Apply Filters" }).tap()
+    await expect(sheet(page)).toHaveCount(0)
+    await expect(shown(page)).toHaveText("26 rows")
+  })
+
+  test("Closing the sheet any other way drops the changes, and the list keeps its filters", async ({
+    page,
+  }) => {
+    await openSheet(page)
+    await tickWon(page)
+    await sheet(page).getByRole("button", { name: "Close" }).tap()
+    await expect(sheet(page)).toHaveCount(0)
+    await expect(shown(page)).toHaveText("13 rows")
+    // Opened again, the sheet starts from the list's filters, not the dropped draft.
+    await page.getByRole("button", { name: /^Filter/ }).tap()
+    await sheet(page)
+      .getByRole("button", { name: /^Stage/ })
+      .first()
+      .tap()
+    await expect(
+      sheet(page).getByRole("checkbox", { name: "Won" })
+    ).not.toBeChecked()
+  })
+
+  test("Clear All empties every filter in the sheet, to apply with Apply Filters. It is dimmed with the same reason while there is nothing to clear", async ({
+    page,
+  }) => {
+    await openSheet(page)
+    const clear = footer(page).getByRole("button", { name: "Clear All" })
+    await expect(clear).toBeEnabled()
+    await clear.tap()
+    await expect(sheet(page).getByText("No filters applied.")).toBeVisible()
+    await expect(clear).toBeDisabled()
+    await expect(shown(page)).toHaveText("13 rows")
+    await sheet(page).getByRole("button", { name: "Close" }).tap()
+    await expect(shown(page)).toHaveText("13 rows")
+    // Cleared and applied, the list shows every row.
+    await page.getByRole("button", { name: /^Filter/ }).tap()
+    await footer(page).getByRole("button", { name: "Clear All" }).tap()
+    await footer(page).getByRole("button", { name: "Apply Filters" }).tap()
+    await expect(shown(page)).toHaveText("40 rows")
+  })
+
+  test("A filter's own step has the same footer", async ({ page }) => {
+    await openSheet(page)
+    await sheet(page)
+      .getByRole("button", { name: /^Stage/ })
+      .first()
+      .tap()
+    await expect(page.getByRole("region", { name: "Stage" })).toBeVisible()
+    await settle(page)
+    await expect(
+      footer(page).getByRole("button", { name: "Clear All" })
+    ).toBeVisible()
+    await expect(
+      footer(page).getByRole("button", { name: "Apply Filters" })
+    ).toBeVisible()
+    expect(await inView(page)).toBe(true)
+  })
+})

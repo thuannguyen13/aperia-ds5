@@ -67,12 +67,12 @@ export function ShowMore({
         {children}
       </p>
       {cut && (
-        // One button whose label changes, so focus stays on it. Its 24px height is the target for a finger, and its
-        // padding, pulled back by the margin, gives the focus ring room while the label lines up with the text.
+        // One button whose label changes, so focus stays on it. Its 24px height is the target for a finger, and its own
+        // padding, pulled back by the same margin, gives the focus ring room while the label lines up with the text.
         <Button
           variant="link"
           size="xs"
-          className="-mx-1 px-1"
+          className="-mx-2"
           aria-expanded={open}
           aria-controls={id}
           onClick={(event) => {

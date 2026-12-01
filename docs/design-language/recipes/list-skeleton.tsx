@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton/skeleton"
 /**
  * A list page while it loads, in the page's own shape so nothing moves when it lands: the title, any stat tiles, the
  * toolbar's search, filters, Sort and the list's actions, then the table's header and rows at their real heights and
- * the count under them. A board shows its Board and Table switch and a column per stage instead of the table. Put it where the page would be, inside
+ * the count under them. A board shows a column per stage instead of the table. Put it where the page would be, inside
  * `AppContent`, which puts 20px between its parts as it does the page's sections.
  *
  * Every size is the page's, so pass what the page has: its title's width, how many filters, its columns' shares. A
@@ -39,7 +39,7 @@ export function ListSkeleton({
   rowHeight?: number
   /** How many stat tiles sit above the toolbar, all on one row from 768px. */
   tiles?: number
-  /** A board of stage columns instead of a table, with the board's Board and Table switch before Sort. */
+  /** A board of stage columns instead of a table. */
   board?: boolean
   fullWidth?: boolean
 }) {
@@ -63,10 +63,9 @@ export function ListSkeleton({
           ))}
         </div>
       )}
-      {/* On a phone the list's actions and the board's switch take a row of their own, first. */}
-      {(actions > 0 || board) && (
+      {/* On a phone the list's actions take a row of their own, first. */}
+      {actions > 0 && (
         <div className="flex items-center gap-2 sm:hidden">
-          {board && <Skeleton className="h-8 w-27" />}
           <div className="ml-auto flex gap-2">
             {Array.from({ length: actions }, (_, at) => (
               <Skeleton key={at} className="h-8 w-32" />
@@ -82,9 +81,8 @@ export function ListSkeleton({
         {Array.from({ length: filters }, (_, at) => (
           <Skeleton key={at} className="h-8 w-40 max-sm:hidden" />
         ))}
-        {/* The right end: the board's switch, Sort, then the list's actions. */}
+        {/* The right end: Sort, then the list's actions. */}
         <div className="ml-auto flex gap-3 max-sm:hidden">
-          {board && <Skeleton className="h-8 w-27" />}
           {sort && <Skeleton className="h-8 w-20" />}
           {actions > 0 && (
             <div className="flex gap-2">

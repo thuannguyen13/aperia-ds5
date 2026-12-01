@@ -5,11 +5,15 @@ import { RuleTester } from "eslint"
 import tseslint from "typescript-eslint"
 
 import anatomyReal from "./anatomy-real.mjs"
+import controlInField from "./control-in-field.mjs"
 import motionReduce from "./motion-reduce.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
 import splitContainerStep from "./split-container-step.mjs"
 import toggleGroupRequired from "./toggle-group-required.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
+import noHandBuiltControl from "./no-hand-built-control.mjs"
+import buttonSizeInContext from "./button-size-in-context.mjs"
+import noSizeOverride from "./no-size-override.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -345,5 +349,180 @@ tester.run("list-pager-in-card-footer", listPagerInCardFooter, {
       code: `const a = <Rows footer={<ListPager page={1} total={57} onPageChange={go} />} />`,
       errors: [{ messageId: "outside" }],
     },
+  ],
+})
+
+tester.run("control-in-field", controlInField, {
+  valid: [
+    {
+      name: "a radio in its Field row",
+      code: `const a = <Field orientation="horizontal"><RadioGroupItem value="a" id="a" /><FieldLabel htmlFor="a">A</FieldLabel></Field>`,
+    },
+    {
+      name: "a checkbox in its Field row",
+      code: `const a = <Field orientation="horizontal"><Checkbox id="b" /><FieldLabel htmlFor="b">B</FieldLabel></Field>`,
+    },
+    {
+      name: "a list of rows from a map",
+      code: `const a = <RadioGroup>{items.map((i) => <Field key={i}><RadioGroupItem value={i} /></Field>)}</RadioGroup>`,
+    },
+    {
+      name: "a box inside one Label with its words",
+      code: `const a = <Label><Checkbox /> Email me about this task</Label>`,
+    },
+    {
+      name: "a choice card: a FieldLabel around the Field",
+      code: `const a = <FieldLabel htmlFor="c"><Field orientation="horizontal"><Checkbox id="c" /><FieldContent /></Field></FieldLabel>`,
+    },
+    {
+      name: "the box that selects a table row, the Select All box in the heading, and a pick made on a row",
+      code: `const a = <><TableCell><Checkbox aria-label="Select row" /></TableCell><TableHead><Checkbox aria-label="Select all" /></TableHead><TableCell><RadioGroupItem value="a" aria-label="Primary: Dana Lee" /></TableCell></>`,
+    },
+    {
+      name: "the select column of a DataTable: its header and cell return the box",
+      code: `const c = [{ id: "select", header: ({ table }) => <Checkbox aria-label="Select all" />, cell: ({ row }) => (<Checkbox aria-label="Select row" />) }]`,
+    },
+  ],
+  invalid: [
+    {
+      name: "a radio beside its Label in a div",
+      code: `const a = <div className="flex"><RadioGroupItem value="a" /><Label>A</Label></div>`,
+      errors: [{ messageId: "inField" }],
+    },
+    {
+      name: "a checkbox beside its Label in a list item",
+      code: `const a = <li><Checkbox id="c" /><Label htmlFor="c">C</Label></li>`,
+      errors: [{ messageId: "inField" }],
+    },
+    {
+      name: "a bare box passed as a prop",
+      code: `const a = <Options items={{ on: <Checkbox aria-label="On" /> }} />`,
+      errors: [{ messageId: "inField" }],
+    },
+    {
+      name: "a column's header that wraps the box in a div",
+      code: `const c = [{ id: "select", header: () => <div><Checkbox aria-label="Select all" /></div> }]`,
+      errors: [{ messageId: "inField" }],
+    },
+    {
+      name: "an app wrapper that renders the Field is not seen (the known blind spot)",
+      code: `const a = <OptionRow label="A"><Checkbox /></OptionRow>`,
+      errors: [{ messageId: "inField" }],
+    },
+  ],
+})
+
+tester.run("no-hand-built-control", noHandBuiltControl, {
+  valid: [
+    { name: "the library's Button", code: `const a = <Button variant="outline" size="sm">Is</Button>` },
+    { name: "a button rendered by asChild with no classes of its own", code: `const a = <BubbleContent asChild><button>Reply</button></BubbleContent>` },
+    { name: "a link with a link's look", code: `const a = <a href="#" className="text-link underline underline-offset-4">Open</a>` },
+    { name: "a link with only a focus ring", code: `const a = <a href="#" className="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">Open</a>` },
+    { name: "Button asChild around a link", code: `const a = <Button asChild variant="outline"><a href="/x">Open</a></Button>` },
+    { name: "a hidden input", code: `const a = <input type="hidden" name="id" value="1" />` },
+    { name: "the library's Input", code: `const a = <Input aria-label="Note" />` },
+    {
+      name: "a card title that opens and closes its card",
+      code: `const a = <CardTitle><button type="button" aria-expanded={open} className="flex after:absolute after:inset-0">Notes</button></CardTitle>`,
+    },
+    { name: "the library's Badge", code: `const a = <Badge variant="destructive">High</Badge>` },
+    { name: "a round dot with no text", code: `const a = <span className="size-2 rounded-full bg-primary" />` },
+    { name: "a pill's classes only at a size", code: `const a = <div className="rounded-full bg-muted text-sm group-has-data-[size=xs]/g:text-[10px]" />` },
+  ],
+  invalid: [
+    {
+      name: "the filter editor's hand-built is / is not buttons",
+      code: `const a = <div><button type="button" className="h-7 rounded-md px-2 text-xs">is</button><button type="button" className="h-7 rounded-md px-2 text-xs">is not</button></div>`,
+      errors: [{ messageId: "button" }, { messageId: "button" }],
+    },
+    { name: "a bare raw button", code: `const a = <button onClick={go}>Save</button>`, errors: [{ messageId: "button" }] },
+    {
+      name: "an asChild child that styles itself",
+      code: `const a = <HoverCardTrigger asChild><button className="text-sm font-medium text-link underline">Issue</button></HoverCardTrigger>`,
+      errors: [{ messageId: "button" }],
+    },
+    { name: "a raw input", code: `const a = <input aria-label="Note" className="h-8 rounded-md border px-2 text-sm" />`, errors: [{ messageId: "field" }] },
+    { name: "a raw textarea", code: `const a = <textarea aria-label="Note" />`, errors: [{ messageId: "field" }] },
+    { name: "a raw select", code: `const a = <select aria-label="Stage"><option>A</option></select>`, errors: [{ messageId: "field" }] },
+    {
+      name: "a link drawn as a button",
+      code: `const a = <a href="/new" className="inline-flex h-8 rounded-lg bg-primary px-3 text-primary-foreground">New</a>`,
+      errors: [{ messageId: "anchor" }],
+    },
+    { name: "a div with a button's role", code: `const a = <div role="button" tabIndex={0} onClick={go}>Go</div>`, errors: [{ messageId: "role" }] },
+    { name: "a span with a checkbox's role", code: `const a = <span role="checkbox" aria-checked={on} />`, errors: [{ messageId: "role" }] },
+    {
+      name: "a count pill drawn by hand",
+      code: `const a = <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">3</span>`,
+      errors: [{ messageId: "badge" }],
+    },
+    {
+      name: "a status pill drawn by hand, classes in cn()",
+      code: `const a = <span className={cn("rounded-full bg-destructive/20 px-2 py-0.5", c)}>High</span>`,
+      errors: [{ messageId: "badge" }],
+    },
+  ],
+})
+
+tester.run("no-size-override", noSizeOverride, {
+  valid: [
+    { name: "a size prop", code: `const a = <Button size="sm">Is</Button>` },
+    { name: "layout classes", code: `const a = <Button className="ml-auto w-full justify-start self-end">Next</Button>` },
+    { name: "color classes", code: `const a = <Badge className="bg-status-green text-status-green-foreground">Paid</Badge>` },
+    { name: "a stretch, which is layout", code: `const a = <TabsTrigger className="h-full flex-none" value="a">A</TabsTrigger>` },
+    { name: "the icon's size, by a descendant selector", code: `const a = <Button className="[&_svg]:size-3">A</Button>` },
+    { name: "a text color, not a size", code: `const a = <Button className="text-muted-foreground">A</Button>` },
+    { name: "a component that does not own its size", code: `const a = <Card className="px-4 py-2 text-sm" />` },
+  ],
+  invalid: [
+    { name: "a type size on Button", code: `const a = <Button className="text-xs">Is</Button>`, errors: [{ messageId: "type" }] },
+    { name: "a pixel type size on Badge", code: `const a = <Badge className="text-[11px]">New</Badge>`, errors: [{ messageId: "type" }] },
+    { name: "a height on Input", code: `const a = <Input className="h-7 w-12" />`, errors: [{ messageId: "box" }] },
+    { name: "padding on Toggle", code: `const a = <Toggle className="px-1 py-0">B</Toggle>`, errors: [{ messageId: "box" }, { messageId: "box" }] },
+    { name: "a box size with a prefix", code: `const a = <Button size="icon" className="pointer-coarse:size-10" />`, errors: [{ messageId: "box" }] },
+    { name: "a height on SelectTrigger, in cn()", code: `const a = <SelectTrigger className={cn("h-9", c)} />`, errors: [{ messageId: "box" }] },
+    {
+      name: "type and height together on ToggleGroupItem",
+      code: `const a = <ToggleGroupItem value="is" className="h-7 text-xs">is</ToggleGroupItem>`,
+      errors: [{ messageId: "box" }, { messageId: "type" }],
+    },
+  ],
+})
+
+tester.run("button-size-in-context", buttonSizeInContext, {
+  valid: [
+    { name: "the default size in a popover", code: `const a = <PopoverContent><Field><Input /></Field><Button>Apply</Button></PopoverContent>` },
+    { name: "an icon button in a sheet's footer", code: `const a = <SheetFooter><Button size="icon" aria-label="More" /></SheetFooter>` },
+    { name: "a row's icon button in a table cell", code: `const a = <TableCell><Button size="icon-sm" aria-label="More" /></TableCell>` },
+    {
+      name: "a table in a sheet: the dense row is nearer than the sheet",
+      code: `const a = <SheetContent><Table><TableBody><TableRow><TableCell><Button size="icon-sm" aria-label="More" /></TableCell></TableRow></TableBody></Table></SheetContent>`,
+    },
+    { name: "an item's actions in a popover", code: `const a = <PopoverContent><Item><ItemActions><Button size="sm">Open</Button></ItemActions></Item></PopoverContent>` },
+    { name: "an input group's button inside a Field", code: `const a = <Field><InputGroup><InputGroupAddon><Button size="icon-xs" aria-label="Clear" /></InputGroupAddon></InputGroup></Field>` },
+    { name: "a small button with no roomy part around it", code: `const a = <p>Note text <Button variant="link" size="xs">Show More</Button></p>` },
+    { name: "a size computed at run time (not read)", code: `const a = <PopoverContent><Button size={s}>Apply</Button></PopoverContent>` },
+    { name: "a default Toggle Group in a list toolbar", code: `const a = <ListToolbar><ToggleGroup type="single" required><ToggleGroupItem value="a">A</ToggleGroupItem></ToggleGroup></ListToolbar>` },
+    { name: "a small Toggle in a table cell", code: `const a = <SheetContent><Table><TableBody><TableRow><TableCell><Toggle size="sm">On</Toggle></TableCell></TableRow></TableBody></Table></SheetContent>` },
+    { name: "Toggle has no xs: only sm is small for it", code: `const a = <PopoverContent><Toggle size="lg">Bold</Toggle></PopoverContent>` },
+  ],
+  invalid: [
+    {
+      name: "the Filter popover's sm buttons beside its fields",
+      code: `const a = <PopoverContent><Field><Select /></Field><div><Button size="sm" variant="ghost">Clear All</Button><Button size="sm">Apply</Button></div></PopoverContent>`,
+      errors: [{ messageId: "small" }, { messageId: "small" }],
+    },
+    { name: "a dialog's footer", code: `const a = <DialogFooter><Button size="sm">Save</Button></DialogFooter>`, errors: [{ messageId: "small" }] },
+    { name: "a card's footer, through a map", code: `const a = <CardFooter>{xs.map((x) => <Button key={x} size="xs">{x}</Button>)}</CardFooter>`, errors: [{ messageId: "small" }] },
+    { name: "an icon-sm in a form's Field", code: `const a = <Field><Input /><Button size="icon-sm" aria-label="Add" /></Field>`, errors: [{ messageId: "small" }] },
+    { name: "an alert's action", code: `const a = <AlertAction><Button variant="outline" size="sm">Try Again</Button></AlertAction>`, errors: [{ messageId: "small" }] },
+    {
+      name: "a small Toggle Group in a list toolbar",
+      code: `const a = <ListToolbar><ToggleGroup type="single" size="sm" required><ToggleGroupItem value="a">A</ToggleGroupItem></ToggleGroup></ListToolbar>`,
+      errors: [{ messageId: "small" }],
+    },
+    { name: "a small Toggle in a popover", code: `const a = <PopoverContent><Toggle size="sm">Bold</Toggle></PopoverContent>`, errors: [{ messageId: "small" }] },
+    { name: "a small ToggleGroupItem in a dialog's footer", code: `const a = <DialogFooter><ToggleGroupItem value="a" size="sm">A</ToggleGroupItem></DialogFooter>`, errors: [{ messageId: "small" }] },
+    { name: "a member name (Dialog.Footer style) is read too", code: `const a = <UI.SheetFooter><Button size="sm">Save</Button></UI.SheetFooter>`, errors: [{ messageId: "small" }] },
   ],
 })

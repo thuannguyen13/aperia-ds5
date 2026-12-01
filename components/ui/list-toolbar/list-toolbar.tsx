@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -9,6 +9,7 @@ import {
   SearchIcon,
   XIcon,
 } from "lucide-react"
+import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { DatePicker } from "../date-picker/date-picker"
 import {
@@ -19,14 +20,20 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "../empty/empty"
-import { Field, FieldLabel } from "../field/field"
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "../field/field"
 import { IconButton } from "../icon-button/icon-button"
+import { Item } from "../item/item"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "../input-group/input-group"
-import { Label } from "../label/label"
 import { RadioGroup, RadioGroupItem } from "../radio-group/radio-group"
 import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 import {
@@ -37,18 +44,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../select/select"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "../sheet/sheet"
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../sheet/sheet"
 import { SortControl } from "../sort-control/sort-control"
 import { Switch } from "../switch/switch"
-import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
 import { OwnBodyContext } from "@/components/ui/sheet/own-body"
-import { plural } from "@/lib/format"
+import { SheetBar } from "@/components/ui/sheet/sheet-bar"
 import { cn } from "@/lib/utils"
 import { FilterBuilder } from "./filter-builder"
 import { FilterValueEditor, withOperator } from "./filter-value"
@@ -87,8 +87,8 @@ export type ListFilters = {
 
 /**
  * A list's one toolbar: its search and filters on the left; Sort and the list's own actions (such as Import or Add
- * Prospect) on the right. `children` is a slot for a control only one app needs, such as a Board and Table switch; it
- * sits before Sort. Every list page has this one, above its table or board, as a section of the
+ * Prospect) on the right. `children` is a slot for an app's own control, which sits before Sort and the actions.
+ * Every list page has this one, above its list, as a section of the
  * page. It holds only what changes or adds to the list: what picks a list's scope, such as a report date, is the app's
  * own, outside it. The list's count is under the list, with its pages (`ListPager`).
  *
@@ -108,8 +108,6 @@ export type ListFilters = {
 export function ListToolbar({
   search,
   filters,
-  shown,
-  total,
   sort,
   actions,
   children,
@@ -126,15 +124,21 @@ export function ListToolbar({
    * starts with, numbers and amounts have = and ≥, choices have is and is not, days have is before and is between.
    */
   filters?: ListFilters
-  /** Rows the search and filters leave, for the count in the phone's filter sheet. */
+  /**
+   * Rows the search and filters leave. No longer shown: the phone's filter sheet has no count line.
+   * @deprecated Kept so apps that pass it still compile.
+   */
   shown?: number
-  /** Rows in all, for the same count ("12 items of 40"). */
+  /**
+   * Rows in all. No longer shown, as `shown`.
+   * @deprecated Kept so apps that pass it still compile.
+   */
   total?: number
   /** The list's Sort: what it sorts by, from the list's own order, and which way (`SortControl`). */
   sort?: React.ComponentProps<typeof SortControl>
   /** The list's own actions, such as Import or Add Prospect, at the right end with the primary last. */
   actions?: React.ReactNode
-  /** A slot for a control only this app needs, such as a Board and Table switch, before Sort. */
+  /** A slot for an app's own control, which sits before Sort and the actions. */
   children?: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -142,28 +146,34 @@ export function ListToolbar({
   // field's id (simple filters).
   const [step, setStep] = useState<string | null>(null)
   const fields = filters?.fields ?? []
-  const rules = filters?.value ?? []
+  // The list's filters, which the wide row changes at once.
+  const live = filters?.value ?? []
   const form = filters?.form ?? "advanced"
   const fieldOf = (rule: FilterRule) =>
     fields.find((field) => field.id === rule.field)
   // A rule on a field the list no longer offers is left alone, not shown.
-  const shownRules = rules.filter((rule) => fieldOf(rule))
-  const on = shownRules.filter(isComplete)
-  const counted = shown !== undefined && total !== undefined
+  const on = live.filter((rule) => fieldOf(rule)).filter(isComplete)
+  // Simple filters on the wide row hold one filter per column, so they change by column.
+  const changeLive = (field: string, rule: FilterRule | null) =>
+    filters?.onChange(withRule(live, field, rule))
 
-  // Simple filters hold one filter per column, so they change by column.
+  // Aperia: the phone's sheet works on a draft of the filters, taken when it opens. Apply Filters gives it to the list
+  // and closes; closing any other way drops it, and the list keeps its filters.
+  const [draft, setDraft] = useState<FilterRule[]>([])
+  const rules = draft
   const change = (field: string, rule: FilterRule | null) =>
-    filters?.onChange(withRule(rules, field, rule))
-  // The popover's filters, and the phone's for it, may hold several per column, so they change by id.
-  const rows = withIds(rules)
+    setDraft(withRule(draft, field, rule))
+  // The sheet's advanced filters may hold several per column, so they change by id. The draft has its ids already.
+  const rows = withIds(draft)
   const changeRow = (id: string | undefined, rule: FilterRule | null) =>
-    filters?.onChange(
+    setDraft(
       rule
         ? rows.map((each) => (each.id === id ? rule : each))
         : rows.filter((each) => each.id !== id)
     )
+  const shownRules = rules.filter((rule) => fieldOf(rule))
   const shownRows = rows.filter((rule) => fieldOf(rule))
-  const clearAll = () => filters?.onChange([])
+  const clearAll = () => setDraft([])
   const stepRule =
     form === "advanced" ? shownRows.find((rule) => rule.id === step) : undefined
   const stepField =
@@ -198,14 +208,14 @@ export function ListToolbar({
               <FilterDropdown
                 key={field.id}
                 field={field}
-                rule={ruleOn(rules, field.id)}
-                onChange={(rule) => change(field.id, rule)}
+                rule={ruleOn(live, field.id)}
+                onChange={(rule) => changeLive(field.id, rule)}
               />
             ))
           : filters && (
               <FilterBuilder
                 fields={fields}
-                rules={rules}
+                rules={live}
                 onRulesChange={filters.onChange}
               />
             )}
@@ -244,15 +254,20 @@ export function ListToolbar({
               size="icon"
               className="relative shrink-0"
               onClick={() => {
+                setDraft(withIds(live))
                 setStep(null)
                 setOpen(true)
               }}
             >
               <FilterIcon />
               {on.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground tabular-nums">
+                // Aperia: the library's Badge, pinned to the button's corner.
+                <Badge
+                  aria-hidden
+                  className="absolute -top-1.5 -right-1.5 tabular-nums"
+                >
                   {on.length}
-                </span>
+                </Badge>
               )}
             </IconButton>
           )}
@@ -264,40 +279,14 @@ export function ListToolbar({
         {/* Aperia: the steps below lay out their own scrolling body, so the sheet adds none. */}
         <OwnBodyContext value={true}>
           <SheetContent side="bottom" className="gap-0">
-            {/* Every change applies at once, so the header holds all the sheet needs: the count, Clear All, and close. */}
-            <SheetHeader className="flex-row items-start gap-2 pr-12">
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <SheetTitle>Filters</SheetTitle>
-                {counted && (
-                  <SheetDescription>
-                    {plural(shown, "item", "items")} of {total}
-                  </SheetDescription>
-                )}
-              </div>
-              {/* ReasonTooltip grows to fill a row; this box keeps Clear All at its own width. */}
-              <div className="shrink-0">
-                <ReasonTooltip
-                  reason={
-                    shownRules.length === 0 ? "No filters to clear." : undefined
-                  }
-                >
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    // Centered on the close button beside it.
-                    className="-mt-0.5"
-                    disabled={shownRules.length === 0}
-                    onClick={() => {
-                      clearAll()
-                      setStep(null)
-                    }}
-                  >
-                    Clear All
-                  </Button>
-                </ReasonTooltip>
-              </div>
+            {/* Aperia: the header holds the title and close; Clear All and Apply Filters sit in the fixed footer. */}
+            <SheetHeader>
+              <SheetTitle>Filters</SheetTitle>
             </SheetHeader>
-            <div className="flex min-h-0 flex-col overflow-y-auto p-4">
+            <div
+              data-sheet-body=""
+              className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4"
+            >
               {step === "add" ? (
                 <FilterStep
                   title="Add Filter"
@@ -311,7 +300,7 @@ export function ListToolbar({
                         key={field.id}
                         onClick={() => {
                           const rule = { ...newRule(field), id: ruleId() }
-                          filters?.onChange([...rows, rule])
+                          setDraft([...rows, rule])
                           setStep(rule.id)
                         }}
                       >
@@ -418,6 +407,36 @@ export function ListToolbar({
                 </>
               )}
             </div>
+            {/* Clear All empties the draft; Apply Filters gives the draft to the list and closes. */}
+            <SheetBar
+              start={
+                <ReasonTooltip
+                  reason={
+                    shownRules.length === 0 ? "No filters to clear." : undefined
+                  }
+                >
+                  <Button
+                    variant="outline"
+                    disabled={shownRules.length === 0}
+                    onClick={() => {
+                      clearAll()
+                      setStep(null)
+                    }}
+                  >
+                    Clear All
+                  </Button>
+                </ReasonTooltip>
+              }
+            >
+              <Button
+                onClick={() => {
+                  filters?.onChange(draft)
+                  setOpen(false)
+                }}
+              >
+                Apply Filters
+              </Button>
+            </SheetBar>
           </SheetContent>
         </OwnBodyContext>
       </Sheet>
@@ -565,21 +584,24 @@ function SheetDropdown({
           { value: ALL, text: field.all ?? field.label } as FilterChoice,
           ...(field.options ?? []),
         ].map((choice) => (
-          <Label
-            key={choice.value}
-            className="flex min-h-9 items-center gap-3 font-normal"
-          >
-            <RadioGroupItem value={choice.value} />
-            {choice.media}
-            <span className="min-w-0 flex-1">
-              {choice.label ?? choice.text}
-            </span>
-            {choice.count !== undefined && (
-              <span className="text-muted-foreground tabular-nums">
-                {choice.count}
+          // Aperia: an option row as Radio Group composes it, a Field with its FieldLabel, spaced by the group.
+          <Field key={choice.value} orientation="horizontal">
+            <RadioGroupItem id={`${id}-${choice.value}`} value={choice.value} />
+            <FieldLabel
+              htmlFor={`${id}-${choice.value}`}
+              className="min-w-0 gap-2 font-normal"
+            >
+              {choice.media}
+              <span className="min-w-0 truncate">
+                {choice.label ?? choice.text}
               </span>
-            )}
-          </Label>
+              {choice.count !== undefined && (
+                <span className="ml-auto text-muted-foreground tabular-nums">
+                  {choice.count}
+                </span>
+              )}
+            </FieldLabel>
+          </Field>
         ))}
       </RadioGroup>
     </div>
@@ -617,7 +639,8 @@ function FilterStep({
 /** The lines of the phone's sheet, in one card with a line between each. */
 function RowList({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-border overflow-hidden surface">
+    // Aperia: `shrink-0`, so a long list scrolls in the sheet's body rather than being cut off inside the card.
+    <div className="flex shrink-0 flex-col divide-y divide-border overflow-hidden surface">
       {children}
     </div>
   )
@@ -634,17 +657,19 @@ function StepRow({
   children: React.ReactNode
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      // Focus as a table row shows it, inside the line, since the card clips anything outside.
+    // Aperia: the library's Item as the whole line's button, square in the card. Focus shows as a table row shows it,
+    // inside the line, since the card clips the Item's own ring.
+    <Item
+      asChild
       className={cn(
-        "flex min-h-11 items-center gap-3 px-3 py-1.5 text-left text-sm outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "rounded-none text-left hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
         className
       )}
     >
-      {children}
-    </button>
+      <button type="button" onClick={onClick}>
+        {children}
+      </button>
+    </Item>
   )
 }
 
@@ -660,7 +685,10 @@ function Summary({ label, value }: { label: string; value: string }) {
   )
 }
 
-/** One filter's step on a phone: its ways to compare as a row of toggles, when it has more than one, then its value. */
+/**
+ * One filter's step on a phone. Aperia: the two parts of a filter as labeled fields, as the desktop row's headings name
+ * them: Operator, a select, when the column has more than one way to compare, then Value.
+ */
 function RuleEditor({
   field,
   rule,
@@ -670,33 +698,57 @@ function RuleEditor({
   rule: FilterRule
   onChange: (rule: FilterRule) => void
 }) {
+  const id = useId()
   const operators = OPERATORS[field.type]
+  const choices = field.type === "enum" || field.type === "boolean"
+  const value = (
+    <FilterValueEditor
+      field={field}
+      rule={rule}
+      onChange={onChange}
+      labelledBy={`${id}-value`}
+      sheet
+    />
+  )
   return (
-    <>
+    <FieldGroup>
       {operators.length > 1 && (
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          size="sm"
-          spacing={1}
-          className="flex-wrap"
-          aria-label={`${field.label} operator`}
-          // A filter always compares one way, so the operator that is on stays on when pressed.
-          required
-          value={rule.operator}
-          onValueChange={(value) =>
-            onChange(withOperator(rule, value as FilterOperator))
-          }
-        >
-          {operators.map((each) => (
-            <ToggleGroupItem key={each.value} value={each.value}>
-              {each.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+        <Field>
+          <FieldLabel htmlFor={`${id}-operator`}>Operator</FieldLabel>
+          <Select
+            value={rule.operator}
+            onValueChange={(next) =>
+              onChange(withOperator(rule, next as FilterOperator))
+            }
+          >
+            <SelectTrigger id={`${id}-operator`} className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              {operators.map((each) => (
+                <SelectItem key={each.value} value={each.value}>
+                  {each.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
       )}
-      <FilterValueEditor field={field} rule={rule} onChange={onChange} sheet />
-    </>
+      {choices ? (
+        // A list of choices is a group, named by its legend.
+        <FieldSet>
+          <FieldLegend id={`${id}-value`} variant="label">
+            Value
+          </FieldLegend>
+          {value}
+        </FieldSet>
+      ) : (
+        <Field>
+          <FieldLabel id={`${id}-value`}>Value</FieldLabel>
+          {value}
+        </Field>
+      )}
+    </FieldGroup>
   )
 }
 

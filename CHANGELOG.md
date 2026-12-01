@@ -2,8 +2,34 @@
 
 ## [Unreleased]
 
+### Added
+
+- **The app lint config flags a radio or checkbox outside its row** (`aperia-ds5/control-in-field`): a
+  `RadioGroupItem` or `Checkbox` must sit in a `Field` (or inside one `Label` or `FieldLabel` with its words), since
+  that row is what is 36 tall on a touch screen. A control alone in a `TableCell` or `TableHead`, or returned by a
+  column's `header` or `cell`, is allowed (row selection, a pick made on a row). An app component that renders the
+  Field around its child is flagged too; disable the rule on that line and give the reason.
+- **The app lint config flags a control resized or retyped with `className`** (`aperia-ds5/no-size-override`): a
+  type size (`text-xs`, `text-[13px]`…) or a height, padding or box size (`h-*`, `min-h-*`, `px-*`, `py-*`, `p-*`,
+  `size-*`, with any prefix such as `sm:` or `pointer-coarse:`) on `Button`, `Toggle`, `ToggleGroupItem`, `Badge`,
+  `Input`, `SelectTrigger` or `TabsTrigger`. Use the component's `size` prop, or leave it as shipped; `className` stays
+  for layout (margin, width, flex, position), color, and `h-full`/`size-full` to fill a box. Classes aimed at a
+  descendant (`[&_svg]:size-3`) are allowed.
+- **The app lint config flags a small button or toggle beside 32 controls** (`aperia-ds5/button-size-in-context`): a
+  `Button` at `sm`, `xs`, `icon-sm` or `icon-xs`, or a `Toggle`, `ToggleGroup` or `ToggleGroupItem` at `sm`, inside a popover, dialog, alert dialog, sheet or hover card, a card's header or
+  footer, a `Field` or `FieldGroup`, `ListToolbar`, an alert's action or an empty state. Use the default size (`icon`
+  for an icon button); the small sizes are for a dense row, and the rule allows them inside `TableCell`, `TableHead`,
+  `Item`, `ItemActions`, an input group's addon or a chip. It sees only the JSX in one file, so a button in a component
+  of its own, rendered in a popover elsewhere, is not checked.
+
 ### Removed (breaking)
 
+- **`starts` on `SortOption`, `SortField` and `dataTableSortFields`'s fields.** Every sort starts ascending, numbers
+  and dates too: picking a column in Sort from Default order sorts it ascending, switching to another column keeps the
+  direction, and the direction changes only when users pick it. A heading's first press is ascending too, then
+  descending, then the list's own order (`dataTableDefaultColumn` sets `sortDescFirst: false`, so TanStack no longer
+  starts a number column descending). TypeScript flags a leftover `starts`, and the app lint config
+  (`aperia-ds5/eslint`) flags it with "Sort always starts ascending; remove `starts`." Delete it from each field.
 - **`noun` on `ListPager`, `ListToolbar`, `DataTable`, `DataTableToolbar`, `DataTableContent` and
   `DataTablePagination`.** The count always names the rows items: "3 items", "1–25 of 220 items", and "12 items of 40"
   in the phone's filter sheet. A data table with no rows at all is titled "No Items" unless `empty.title` sets another;
@@ -13,6 +39,62 @@
 
 ### Changed
 
+- **On a phone, Sort opens as a bottom sheet, as Filter does** (below `sm`, the signal `ListToolbar`'s phone row uses):
+  "Sort By" with the columns as radio rows that scroll, the direction pinned under them as a two-way toggle, and Apply
+  Sort in the fixed footer. Picks change a draft: Apply Sort applies it and closes, and × or Escape drops it, so
+  the list keeps its sort. In the list's own order the direction is disabled, with its reason ("Pick a column to choose
+  a direction.") as a line under it. From the tablet width up, Sort stays a menu that applies each pick at once.
+- **Select has no scroll arrows.** Its list scrolls like every other menu, with a thin scrollbar, so its 10-row cap
+  shows 10 whole options. `SelectScrollUpButton` and `SelectScrollDownButton` are still exported, for an app that
+  wants them.
+- **A list shows at most 10 rows, then scrolls**: past that, typing or search finds faster than scrolling. The cap
+  follows the row through one token, `--list-row` in `base.css` (2rem, 2.25rem on a touch screen): 328 with a mouse and
+  368 on touch, with the list's padding, and never more than the room on the screen. It applies to
+  `DropdownMenuContent`, `SelectContent`, `ComboboxList` (was about 12 rows, 448 less the field) and `CommandList`
+  (was a fixed 288; Global Search's results). In `SortControl` the 10 rows are the columns, with Sort By above them
+  and the directions below. Popover and Hover Card keep only the room on the screen.
+- **Menu rows are 32 with a mouse** (was 28), matching the 32 controls: `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` and `DropdownMenuSubTrigger` are `py-1.5` (was `py-1`), so every
+  menu, including Sort and a record's More actions, matches the options of `Select`, `Combobox` and `Command`, which
+  were already 32. On a touch screen every row is still at least 36.
+- **`SortControl` is a menu** (`DropdownMenu`), no longer a panel of radio buttons and a toggle: "Sort By" with
+  Default order and the columns as `DropdownMenuRadioItem`s, then Ascending and Descending as a second group, each
+  checked when in use. It takes a menu's rows (at least 36 tall on touch), arrow keys and typeahead. A pick applies
+  at once and keeps the menu open, so the button's label changes as users pick; Escape or a click outside closes it.
+  In the list's own order, Ascending and Descending stay in place, disabled, with the reason "Pick a column to choose a
+  direction." in a tooltip (Disabled With a Reason), where they used to appear only after a column was picked, so
+  nothing moves on the first pick. With many columns the menu stops at the screen's height: Sort By stays at the top
+  and the directions at the foot, and only the columns scroll, stopping at their end instead of moving the page. The
+  props, the button's label and its name are unchanged, so apps, `ListToolbar` and `DataTableToolbar` change nothing.
+- **On a touch screen (`pointer: coarse`) controls look 36 and take taps on 40,** an invisible `::after` 2 past
+  their border (`TAP_AREA` in `lib/touch.ts`); a mouse keeps every size as it was. Button: every size looks at least
+  36 tall and the icon sizes 36 wide, taking taps on 40; xs and icon-xs keep their 24 look and take taps on 40 (8 past
+  their border); a button placed with `absolute`, `fixed` or `sticky` (a panel's ×) keeps its position. A button in a
+  table cell or heading or in an item's actions keeps its mouse size and takes taps on 40, so rows do not grow, and so
+  does a small button inside a field (`InputGroupButton`, a chip's remove button). Toggle and Select's trigger: 36,
+  taps 40. Input, Input Group, Date Picker, Combobox's field and Command's search field: 36; the input of an Input
+  Group or of Command reaches 2 past the field's border, so a tap just outside the field lands in it. Calendar: each
+  day and arrow 36. Pagination: every link at least 36 wide, 4 between links. Rows in lists and menus are 36 and flush
+  by choice: Select, Combobox and Command items, tabs (the track 42 around them). A checkbox or radio button alone in a
+  table cell takes taps on 40 by 40 (was 40 by 32). `RecordLink`: a 40 tap band with no row growth.
+  Touch sizes follow the device's main pointer, so a tablet with a keyboard or trackpad attached keeps mouse sizes, as
+  a laptop does.
+- **A text field's text size follows the input type, not the width:** `text-sm pointer-coarse:text-base` (14 with a
+  mouse at every width, 16 on touch, placeholder included) on `Input` (and `InputGroupInput`, Combobox's input and
+  `MoneyInput` through it), `Textarea`, Combobox's chips input and `CommandInput`. It was 16 below 768 wide and 14 from
+  there (`md:text-sm`), so a narrow desktop window jumped to 16 and an iPad zoomed into a 14 field; Global Search was a
+  fixed 14, so phones and iPads zoomed. Input OTP's own input is already above 16.
+- **A row with a `RecordLink` is as tall as a row of plain text** (37; it was 39 with a mouse). The link keeps the 2
+  under its text that holds the underline, and takes the same back with a margin.
+- **Option rows are 36 on a touch screen, flush** (were 44): a `Label` or a horizontal `Field` around a checkbox, a
+  radio button or a switch, as a menu's items are, since a full-width row is a safe target on its own. The choice
+  lines up with the label's first line in the 36 row. `Accordion`'s heading floor is 36 on touch (was 44; a one-line
+  heading is 42 at every input anyway). A choice card no longer pads itself on touch: its 10 around a 20 line is 40.
+  The mouse is unchanged.
+- **Options in a Radio Group or a list of checkboxes sit 4 apart with a mouse and flush on touch** (was 8 for a radio
+  group, 12 for a `checkbox-group`), where each Field row is 36. A list of checkboxes is a `FieldGroup` with
+  `data-slot="checkbox-group"`. Choice cards in either sit 12 apart with no class from the app. Remove a `gap-*` an
+  app added to these groups.
 - **One heading sort cycle, with or without a Sort button.** A heading sorts in its column's own direction, then the
   other, and a third press returns the list to its own order; with a Sort button, the button then reads "Sort" again.
   Sort's "Default order" still returns it too. `aria-sort` follows each step.
@@ -30,6 +112,68 @@
   centered in the row. The logo row's center stays on the breadcrumb row's, and the first entry 12 under the header.
 - **The logo in the sidebar's header has no fill on hover, on press or as the current page,** so a brand's mark sits
   on the sidebar's color alone. It is still a link with a pointer, and keyboard focus keeps its ring.
+- **The pane header's breadcrumb is the Breadcrumb as it ships:** `AppHeader` drops its `text-base font-medium
+  tracking-tight`, and `PageCrumb` and a `fallback` render as `BreadcrumbPage`, so the trail is text-sm, links muted and
+  the current page in the foreground at normal weight. `BreadcrumbBack` (and the ellipsis button before it) takes
+  `BreadcrumbLink`'s look: text-sm, normal weight, muted, darkening on hover; its 40 touch target, its place on the
+  content's edge and its no-fill feedback are unchanged.
+- **A card's title sits 16 from the card on every side** (12 in a small card), and 16 from what comes under it: content,
+  a table's headings, a list of items or the header's divider. `CardTitle`'s line is 24 (20 small, was `leading-snug`);
+  `CardAction` is as tall as that line and centers its button on it, so a 32 button no longer makes the header 8
+  taller, and it takes the title's row alone (no empty second row). `CardHeader` puts 8 between the title and the
+  action (`gap-x-2`) and keeps 4 above a description. A header with an action is 56 (44 small), as in Figma. The titled
+  card recipe's header is `py-4` with no `min-h-8`, and `gap-x-2`.
+- **A filter's choices are boxes to tick.** The value list of a column of choices is a group of `Checkbox` option rows
+  (`Field` and `FieldLabel`), and a yes or no is a `RadioGroup` of Yes and No, in the filter builder's value panel and
+  on the phone's filter step, so what is picked shows. The search above them appears only with more than 8 choices
+  (`CHOICE_SEARCH_FROM`), its placeholder naming the column ("Search state"). On the phone's step the operator is a
+  `Select` labeled Operator (was a row of toggle buttons), and the value sits under the label Value. The phone's simple
+  filter radios use the same `Field` rows.
+- **The filters' controls are the library's own.** The Filter count (desktop button and phone icon button) is a `Badge`;
+  the desktop Filter button's name is its words in view plus "filters on" ("Filter 2 filters on"). A filter row's
+  value in the builder is an outline `Button` (named "Stage: Proposal, Negotiation"). The phone sheet's lines are
+  `Item asChild` buttons. `ListToolbar`'s `children` slot is described as an app's own control.
+- **The phone's Filters sheet works on a draft, with a fixed footer.** Picks in the sheet, on its list and on a
+  filter's step, change a draft; **Apply Filters** (primary, at the footer's right) gives it to the list and closes, and
+  closing any other way drops it. **Clear All** (outline, at the left, dimmed with "No filters to clear.") empties the
+  draft. The header keeps only the title and close, and the "N items of M" count line is gone: `shown` and `total` are
+  deprecated and no longer read. A desktop's filters still apply at once. A long list of filters now scrolls in the
+  sheet rather than being cut off inside its card.
+- **The filter popover's Add Filter and Clear All are the default size** (32, 14px), like the controls above them; they
+  were `sm` (12px).
+
+### Fixed
+
+- **The docs' examples and stories use the library's controls as shipped**: the Hover Card story's trigger is a link
+  and its status a `Badge`, the left Sheet story's links are ghost `Button`s, the test stories' note fields are `Input`,
+  and the order field on Reordering, the Notifications panel's tabs and Show More's button keep their shipped size. A
+  repo lint rule (`aperia/no-hand-built-control`) now flags a raw `<button>`, `<input>`, `<textarea>` or `<select>`, an
+  `<a>` drawn as a button, a pill drawn as a badge, and an element given a control's `role`, in the components,
+  examples, recipes and stories.
+- **`DatePicker`'s Clear button is the default size** (was `sm`), as tall as the calendar's 32 controls, with a 14px
+  label. Buttons in the docs' popovers, dialogs, alerts, empty states and card headers are the default size too; the
+  small sizes stay in table rows, items' actions and chips.
+- **A software keyboard no longer covers a dialog or a sheet** (iPad and iPhone Safari, which open the keyboard over
+  the page). `Dialog` and `AlertDialog` center in the part of the screen above the keyboard and fit there; a `Sheet`'s
+  bottom edge rises to the keyboard's top, so a bottom sheet sits above it and a side sheet gets shorter; and the field
+  being typed in scrolls into view inside its panel. While one is open, the panels publish the visible area on
+  `<html>` as `--visible-top`, `--visible-height` and `--keyboard-inset` (`lib/visual-viewport.ts`). Popovers, menus,
+  `Select` and `Combobox` already open above their trigger when the keyboard takes the room under it, and now have
+  tests for it. Apps set `interactive-widget=resizes-content` in their viewport meta for Android Chrome (For
+  Developers, Set the viewport); nothing else changes in an app.
+- **A scroll that reaches the end of a tall popover stops there** (`PopoverContent` is `overscroll-contain`), instead
+  of scrolling the page behind and carrying the popover along with its trigger.
+- **Dropdown menu items are 36 tall on a touch screen, flush** (`pointer-coarse:min-h-9` on `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` and `DropdownMenuSubTrigger`), as Select's options are. With a
+  mouse they keep their size.
+- **A blocked menu item's reason opens above it** (`BlockedMenuItem`, such as a blocked Delete in `RecordActions`),
+  where it opened to the left and was cut off on a phone, the menu being at the screen's right edge.
+
+### Docs
+
+- **For Developers explains the agent skill.** A new section says what the `aperia-ds5:design` skill holds, how an app
+  and each developer set it up (`npx aperia-ds5 init`, then the plugin install and its GitHub access), how Claude Code
+  and other agents use it, and how it updates with each merge to `main`.
 
 ## 0.4.1
 

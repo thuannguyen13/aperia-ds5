@@ -101,11 +101,14 @@ function CommandInput({
 }) {
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! bg-control shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+      {/* Aperia: 36 tall on a touch screen, with the input filling its height and reaching 2px past its border, so the
+          field takes taps on 40; min-height outranks the pinned height. Its text is 16 on a touch screen, as Input's, so a phone or an iPad does
+          not zoom on focus. */}
+      <InputGroup className="h-8! pointer-coarse:min-h-9 rounded-lg! bg-control shadow-none! *:data-[slot=input-group-addon]:pl-2!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "w-full text-sm outline-hidden pointer-coarse:-my-0.5 pointer-coarse:self-stretch pointer-coarse:py-0.5 pointer-coarse:text-base disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...props}
@@ -122,11 +125,13 @@ function CommandList({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  // Aperia: at most 10 rows (`--list-row`, 32 with a mouse and 36 on touch) and a group's padding, where shadcn's was a
+  // fixed 288: 10 rows; past that, typing or search finds faster than scrolling. The search field stays above it.
   return (
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "no-scrollbar max-h-[calc(var(--list-row)*10+0.5rem)] scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
         className
       )}
       {...props}
@@ -200,6 +205,7 @@ function bareText(child: React.ReactNode) {
     : child
 }
 
+// Aperia: an item is 36 tall on a touch screen (`pointer: coarse`), flush, as a Select's options are.
 function CommandItem({
   className,
   children,
@@ -217,7 +223,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none pointer-coarse:min-h-9 in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}

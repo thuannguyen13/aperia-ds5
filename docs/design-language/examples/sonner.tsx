@@ -55,7 +55,7 @@ function Show({
   children?: React.ReactNode
 }) {
   return (
-    <Button variant="outline" size="sm" onClick={onClick}>
+    <Button variant="outline" onClick={onClick}>
       Show
       {children}
     </Button>

@@ -60,12 +60,15 @@ function FieldLegend({
   )
 }
 
+// Aperia: a list of checkboxes is a FieldGroup with `data-slot="checkbox-group"`. Its options are 4 apart with a mouse
+// and flush on a touch screen (`pointer: coarse`), where each Field row is 36 tall already; choice cards are 12 apart.
+// This matches RadioGroup.
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="field-group"
       className={cn(
-        "group/field-group @container/field-group flex w-full flex-col gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4",
+        "group/field-group @container/field-group flex w-full flex-col gap-5 data-[slot=checkbox-group]:gap-1 pointer-coarse:data-[slot=checkbox-group]:gap-0 data-[slot=checkbox-group]:has-[>[data-slot=field-label]]:gap-3 *:data-[slot=field-group]:gap-4",
         className
       )}
       {...props}
@@ -75,13 +78,13 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 // Aperia: a field is invalid when a control in it is (`aria-invalid`), so apps need not set `data-invalid` by hand as
 // well; `data-invalid` still marks it, and `data-invalid={false}` keeps it plain.
-// Aperia: on a touch screen, a row with a checkbox, radio or switch is 44px tall and its label fills the row's height,
+// Aperia: on a touch screen, a row with a checkbox, radio or switch is 36px tall and its label fills the row's height,
 // so the whole row is a target the size of a finger. A choice card (a FieldLabel around the field) is the target itself
 // and takes its height in FieldLabel. The mouse keeps the row as it is.
 // Aperia: a checkbox, radio or switch lines up with the first line of its label, so beside a label that wraps it stays
 // by the label's start, not halfway down it. With the mouse the row starts at the top (a checkbox or radio 1px down, to
 // sit on the line's middle). On a touch screen a label beside the choice starts half the row's spare height down
-// (`1lh` is its line), and the choice the same, so a one-line row stays centered in its 44px.
+// (`1lh` is its line), and the choice the same, so a one-line row stays centered in its 36px.
 const fieldVariants = cva(
   "group/field flex w-full gap-2 has-aria-invalid:not-data-[invalid=false]:text-destructive data-[invalid=true]:text-destructive",
   {
@@ -89,10 +92,10 @@ const fieldVariants = cva(
       orientation: {
         vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
         horizontal: [
-          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)]:min-h-11 pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch])>:is([data-slot=field-label],[data-slot=label])]:self-stretch has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)]:min-h-9 pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch])>:is([data-slot=field-label],[data-slot=label])]:self-stretch has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
           "has-[>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]]:items-start *:data-[slot=checkbox]:mt-px *:data-[slot=radio-group-item]:mt-px",
-          "pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:items-start pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:pt-[calc((--spacing(11)-1lh)/2)]",
-          "pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>:is([data-slot=checkbox],[data-slot=radio-group-item])]:mt-3.5 pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=default]]:mt-[calc((--spacing(11)-18.4px)/2)] pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=sm]]:mt-[calc((--spacing(11)-14px)/2)]",
+          "pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:items-start pointer-coarse:[&:has(>[data-slot=checkbox],>[data-slot=radio-group-item],>[data-slot=switch]):not([data-slot=field-label]>*)>:is([data-slot=field-label],[data-slot=label])]:pt-[calc((--spacing(9)-1lh)/2)]",
+          "pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>:is([data-slot=checkbox],[data-slot=radio-group-item])]:mt-2.5 pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=default]]:mt-[calc((--spacing(9)-18.4px)/2)] pointer-coarse:[&:has(>[data-slot=field-label],>[data-slot=label]):not([data-slot=field-label]>*)>[data-slot=switch][data-size=sm]]:mt-[calc((--spacing(9)-14px)/2)]",
         ].join(" "),
         responsive: [
           "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
@@ -154,8 +157,7 @@ function FieldLabel({
       className={cn(
         "group/field-label peer/field-label flex w-fit max-w-full gap-2 leading-snug wrap-anywhere group-data-[disabled=true]/field:opacity-50 has-data-checked:bg-[color-mix(in_oklab,var(--primary)_5%,var(--control))] has-data-checked:ring-[color-mix(in_oklab,var(--primary)_30%,var(--input))] has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-control has-[>[data-slot=field]]:shadow-sm has-[>[data-slot=field]]:ring-[0.5px] has-[>[data-slot=field]]:ring-input *:data-[slot=field]:p-2.5 dark:has-data-checked:bg-[color-mix(in_oklab,var(--primary)_10%,var(--control))] dark:has-data-checked:ring-[color-mix(in_oklab,var(--primary)_20%,var(--input))]",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
-        // Aperia: a choice card is 44px tall or more on a touch screen (Field's touch rows).
-        "pointer-coarse:*:data-[slot=field]:py-3",
+        // Aperia: a choice card is 40px tall or more at every input: its 10px padding around a 20px line.
         className
       )}
       {...props}

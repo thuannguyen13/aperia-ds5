@@ -64,7 +64,7 @@ export const WithAction: Story = {
         A new version of the application is ready to install.
       </AlertDescription>
       <AlertAction>
-        <Button variant="outline" size="sm">Update</Button>
+        <Button variant="outline">Update</Button>
       </AlertAction>
     </Alert>
   ),

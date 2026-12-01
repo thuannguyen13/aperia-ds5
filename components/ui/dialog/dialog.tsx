@@ -15,6 +15,8 @@ import {
 import { useCloseGuard } from "@/components/ui/dialog/close-guard"
 // Aperia: closing gives focus back to what opened the dialog, with or without a trigger.
 import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
+// Aperia: the dialog stays in the part of the screen users see, above a software keyboard.
+import { CENTERED_IN_VIEW, useVisibleArea } from "@/lib/visual-viewport"
 
 // Aperia: the dialog's `pending`, for its × and footer: undefined for a dialog that does not set it.
 const PendingContext = React.createContext<boolean | undefined>(undefined)
@@ -152,6 +154,9 @@ function DialogContent({
   // Aperia: closing gives focus back to the element that had focus when the dialog opened, such as the button or the
   // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
   const opener = useOpenerFocus()
+  // Aperia: centered in the part of the screen users see, and never taller than it, so a software keyboard that opens
+  // over the page (iPad and iPhone Safari) does not cover the dialog (visual-viewport.ts).
+  useVisibleArea()
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -159,7 +164,8 @@ function DialogContent({
         data-slot="dialog-content"
         data-size={size}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 [&:has(>[data-slot=dialog-close])_[data-slot=dialog-title]]:pr-6",
+          "fixed left-1/2 z-50 flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-sm text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 [&:has(>[data-slot=dialog-close])_[data-slot=dialog-title]]:pr-6",
+          CENTERED_IN_VIEW,
           SIZES[size],
           className
         )}

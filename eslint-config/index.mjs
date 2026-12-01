@@ -4,17 +4,27 @@
 //   import aperia from "aperia-ds5/eslint"
 //   export default [...yourConfigs, ...aperia]
 //
-// The app installs nothing more: the rules are core ESLint, and two of aperia-ds5's own (a split at the page column's
-// step, and `required` on a Toggle Group), which ship with the package from eslint-rules/. Each one catches an import or
+// The app installs nothing more: the rules are core ESLint, and five of aperia-ds5's own (a split at the page column's
+// step, `required` on a Toggle Group, a radio or checkbox in its Field row, no size or type override on a control, and
+// the default Button size outside a dense row), which ship with the package from eslint-rules/. Each one catches an import or
 // a form that bypasses what aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use in an
 // app are here.
 
+import buttonSizeInContext from "../eslint-rules/button-size-in-context.mjs"
+import controlInField from "../eslint-rules/control-in-field.mjs"
+import noSizeOverride from "../eslint-rules/no-size-override.mjs"
 import splitContainerStep from "../eslint-rules/split-container-step.mjs"
 import toggleGroupRequired from "../eslint-rules/toggle-group-required.mjs"
 
 const aperia = {
   meta: { name: "aperia-ds5" },
-  rules: { "split-container-step": splitContainerStep, "toggle-group-required": toggleGroupRequired },
+  rules: {
+    "button-size-in-context": buttonSizeInContext,
+    "control-in-field": controlInField,
+    "no-size-override": noSizeOverride,
+    "split-container-step": splitContainerStep,
+    "toggle-group-required": toggleGroupRequired,
+  },
 }
 
 const USE = (name, instead) => ({ name, message: instead })
@@ -76,6 +86,13 @@ export default [
     rules: {
       "aperia-ds5/split-container-step": "error",
       "aperia-ds5/toggle-group-required": "error",
+      "aperia-ds5/control-in-field": "error",
+      // Apps use components as shipped, adjusting them with className for layout only: a control's height, padding and
+      // type size come from its `size` prop. (The repo's no-hand-built-control stays out of apps: a raw `<button>` has
+      // valid uses there, such as a card title that opens its card.)
+      "aperia-ds5/no-size-override": "error",
+      // Buttons use the default size; sm, xs, icon-sm and icon-xs only in a dense row (Button, Choosing a size).
+      "aperia-ds5/button-size-in-context": "error",
       "no-restricted-imports": [
         "error",
         {
@@ -101,6 +118,11 @@ export default [
           selector:
             "JSXOpeningElement[name.name=/^(ListPager|ListToolbar|DataTable|DataTableToolbar|DataTableContent|DataTablePagination)$/] > JSXAttribute[name.name='noun']",
           message: "The count always says items; remove noun.",
+        },
+        // Every sort starts ascending (2026-11-30); a sort field's `starts` is gone.
+        {
+          selector: "Property[key.name='starts'][value.value=/^(asc|desc)$/]",
+          message: "Sort always starts ascending; remove `starts`.",
         },
       ],
     },

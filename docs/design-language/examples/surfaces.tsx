@@ -7,18 +7,14 @@ import {
   Field,
   FieldLabel,
   Input,
+  Item,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Label,
-  RadioGroup,
-  RadioGroupItem,
   RecordLink,
-  ToggleGroup,
-  ToggleGroupItem,
   TooltipProvider,
 } from "aperia-ds5"
 import { cn } from "@/lib/utils"
@@ -66,7 +62,7 @@ const FILTERS = [
   { label: "Created", value: "Any" },
 ]
 
-/** One filter line of a phone's filter sheet, with ListToolbar's row classes. */
+/** One filter line of a phone's filter sheet, built as ListToolbar's row is: an `Item` as the line's button. */
 function FilterLine({
   label,
   value,
@@ -77,17 +73,18 @@ function FilterLine({
   hover?: boolean
 }) {
   return (
-    <button
-      type="button"
-      {...(hover ? forceState("hover") : {})}
-      className="flex min-h-11 items-center gap-3 px-3 py-1.5 text-left text-sm outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+    <Item
+      asChild
+      className="rounded-none text-left hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     >
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="font-medium">{label}</span>
-        <span className="truncate text-muted-foreground">{value}</span>
-      </span>
-      <ChevronRightIcon className="size-4 text-muted-foreground" />
-    </button>
+      <button type="button" {...(hover ? forceState("hover") : {})}>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="font-medium">{label}</span>
+          <span className="truncate text-muted-foreground">{value}</span>
+        </span>
+        <ChevronRightIcon className="size-4 text-muted-foreground" />
+      </button>
+    </Item>
   )
 }
 
@@ -256,56 +253,36 @@ function Rows({ state }: { state: "hover" | "selected" | "focus" }) {
 }
 
 /**
- * A sort panel drawn with the popover's own classes: its column list, then Ascending and Descending as a second group.
- * Good: two sections, each with the popover's 12px padding, and a line from edge to edge. Bad: one padded box with a
- * line stopped at the padding, which reads as one more row.
+ * An Add Note popover drawn with the popover's own classes: the note, then its buttons as a second section. Good: two
+ * sections, each with the popover's 12px padding, and a line from edge to edge. Bad: one padded box with a line
+ * stopped at the padding, which reads as one more row.
  */
-function SortPanel({ sections }: { sections: boolean }) {
-  const list = (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm font-medium">Sort By</p>
-      <RadioGroup defaultValue="Name" aria-label="Sort by" className="gap-0">
-        {["Default order", "Name", "Annual Volume"].map((label) => (
-          <Label
-            key={label}
-            className="flex min-h-8 items-center gap-3 font-normal"
-          >
-            <RadioGroupItem value={label} />
-            {label}
-          </Label>
-        ))}
-      </RadioGroup>
+function NotePanel({ sections }: { sections: boolean }) {
+  const id = sections ? "note-sections" : "note-one-box"
+  const note = (
+    <Field>
+      <FieldLabel htmlFor={id}>Note</FieldLabel>
+      <Input id={id} defaultValue="Called about the fee change." />
+    </Field>
+  )
+  const actions = (
+    <div className="flex justify-end gap-2">
+      <Button variant="outline">Cancel</Button>
+      <Button>Add Note</Button>
     </div>
   )
-  const direction = (
-    <ToggleGroup
-      type="single"
-      variant="outline"
-      spacing={0}
-      value="asc"
-      aria-label="Direction"
-      className="w-full"
-    >
-      <ToggleGroupItem value="asc" className="flex-1">
-        Ascending
-      </ToggleGroupItem>
-      <ToggleGroupItem value="desc" className="flex-1">
-        Descending
-      </ToggleGroupItem>
-    </ToggleGroup>
-  )
   return (
-    <div className="w-60 rounded-lg bg-popover text-sm text-popover-foreground shadow-md ring-[0.5px] ring-border">
+    <div className="w-72 rounded-lg bg-popover text-sm text-popover-foreground shadow-md ring-[0.5px] ring-border">
       {sections ? (
         <>
-          <div className="p-3">{list}</div>
-          <div className="border-t p-3">{direction}</div>
+          <div className="p-3">{note}</div>
+          <div className="border-t p-3">{actions}</div>
         </>
       ) : (
         <div className="flex flex-col gap-3 p-3">
-          {list}
+          {note}
           <div className="border-t" />
-          {direction}
+          {actions}
         </div>
       )}
     </div>
@@ -663,8 +640,8 @@ export const surfacesExamples = {
   ),
   "Run every divider edge to edge": (
     <DoDont
-      good={<SortPanel sections />}
-      bad={<SortPanel sections={false} />}
+      good={<NotePanel sections />}
+      bad={<NotePanel sections={false} />}
       goodNote="Two sections, the divider from edge to edge."
       badNote="The divider stops at the padding and reads as one more row."
     />

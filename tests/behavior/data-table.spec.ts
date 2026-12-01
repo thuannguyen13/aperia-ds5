@@ -179,7 +179,7 @@ test.describe("Pages and sort", () => {
     await root(page).getByRole("link", { name: "Page 2" }).click()
     await expect(root(page).getByText("26–50 of 57 items")).toBeVisible()
     await root(page).getByRole("button", { name: "Sort" }).click()
-    await page.getByRole("radio", { name: "Volume" }).click()
+    await page.getByRole("menuitemradio", { name: "Volume" }).click()
     await page.keyboard.press("Escape")
     await expect(root(page).getByText("1–25 of 57 items")).toBeVisible()
   })
@@ -265,7 +265,7 @@ test.describe("Pages and sort", () => {
     ).toBeLessThanOrEqual(3)
   })
 
-  test("Headings sort by default. Pressing a heading sorts by that column, first in the column's own direction, then in the other", async ({
+  test("Headings sort by default. Pressing a heading sorts by that column, first ascending, then descending, for every column, numbers and dates too", async ({
     page,
   }) => {
     await openStory(page, story("default"))
@@ -279,10 +279,10 @@ test.describe("Pages and sort", () => {
     await expect(heading).toHaveAttribute("aria-sort", "ascending")
     await button.click()
     await expect(heading).toHaveAttribute("aria-sort", "descending")
-    // A column that starts highest first starts descending.
+    // Every column starts ascending, a number column too.
     const volume = root(page).getByRole("columnheader", { name: "Volume" })
     await volume.getByRole("button", { name: "Volume", exact: true }).click()
-    await expect(volume).toHaveAttribute("aria-sort", "descending")
+    await expect(volume).toHaveAttribute("aria-sort", "ascending")
     await expect(heading).toHaveAttribute("aria-sort", "none")
   })
 
@@ -317,7 +317,8 @@ test.describe("Pages and sort", () => {
     await root(page)
       .getByRole("button", { name: "Sort by Merchant, ascending" })
       .click()
-    await page.getByRole("radio", { name: "Default order" }).click()
+    await page.getByRole("menuitemradio", { name: "Default order" }).click()
+    await page.keyboard.press("Escape")
     await expect(heading).toHaveAttribute("aria-sort", "none")
   })
 
@@ -351,20 +352,22 @@ test.describe("Pages and sort", () => {
   }) => {
     await openStory(page, story("default"))
     await root(page).getByRole("button", { name: /^Sort/ }).click()
-    await page.getByRole("radio", { name: "Volume" }).click()
+    await page.getByRole("menuitemradio", { name: "Volume" }).click()
     await page.keyboard.press("Escape")
     const volume = root(page).getByRole("columnheader", { name: "Volume" })
-    await expect(volume).toHaveAttribute("aria-sort", "descending")
+    // A number column picked from Default order starts ascending, as every column does.
+    await expect(volume).toHaveAttribute("aria-sort", "ascending")
     await expect(
-      volume.locator("svg.lucide-arrow-down-wide-narrow")
+      volume.locator("svg.lucide-arrow-up-narrow-wide")
     ).toBeVisible()
     await root(page)
       .getByRole("button", { name: /^Sort by Volume/ })
       .click()
-    await page.getByRole("radio", { name: "Ascending" }).click()
-    await expect(volume).toHaveAttribute("aria-sort", "ascending")
+    await page.getByRole("menuitemradio", { name: "Descending" }).click()
+    await page.keyboard.press("Escape")
+    await expect(volume).toHaveAttribute("aria-sort", "descending")
     await expect(
-      volume.locator("svg.lucide-arrow-up-narrow-wide")
+      volume.locator("svg.lucide-arrow-down-wide-narrow")
     ).toBeVisible()
   })
 
@@ -395,7 +398,8 @@ test.describe("Pages and sort", () => {
     await root(page)
       .getByRole("button", { name: "Sort by Merchant, ascending" })
       .click()
-    await page.getByRole("radio", { name: "Descending" }).click()
+    await page.getByRole("menuitemradio", { name: "Descending" }).click()
+    await page.keyboard.press("Escape")
     await expect(
       root(page).getByRole("columnheader", { name: "Merchant" })
     ).toHaveAttribute("aria-sort", "descending")
@@ -595,11 +599,9 @@ test.describe("Sort and the headings", () => {
     await root(page).getByRole("button", { name: /^Sort/ }).click()
     const listed = (
       await page
-        .getByRole("radiogroup", { name: "Sort by" })
-        .getByRole("radio")
-        .evaluateAll((all) =>
-          all.map((radio) => radio.closest("label")?.textContent?.trim() ?? "")
-        )
+        .getByRole("group", { name: "Sort by" })
+        .getByRole("menuitemradio")
+        .evaluateAll((all) => all.map((item) => item.textContent?.trim() ?? ""))
     ).filter((name) => name !== "Default order")
     expect([...listed].sort()).toEqual([...headings].sort())
   })
@@ -629,7 +631,7 @@ test.describe("Sort and the headings", () => {
     await volume.getByRole("button").click()
     await page.mouse.move(0, 0)
     await page.locator("body").click({ position: { x: 1, y: 1 } })
-    await expect(volume.locator("svg[data-sort-icon=desc]")).toBeVisible()
+    await expect(volume.locator("svg[data-sort-icon=asc]")).toBeVisible()
     expect(await opacityOf(page, "Volume")).toBe(1)
   })
 

@@ -92,15 +92,22 @@ export default defineConfig([
     },
   },
 
-  // Local rules that need no type information, on every UI file: a split at the page column's step, and `required`
-  // rather than a guard on a Toggle Group. Apps get the same two through eslint-config/.
+  // Local rules that need no type information, on every UI file: a split at the page column's step, `required` rather
+  // than a guard on a Toggle Group, and a radio or checkbox in its Field row. Apps get the same three through
+  // eslint-config/.
   {
     files: UI,
     plugins: { aperia },
     rules: {
       "aperia/split-container-step": "error",
       "aperia/toggle-group-required": "error",
+      "aperia/control-in-field": "error",
     },
+  },
+  // The Components index's thumbnails are sketches of each component, not controls users answer.
+  {
+    files: ["docs/design-language/component-thumbs.tsx"],
+    rules: { "aperia/control-in-field": "off" },
   },
 
   // A list's pager is the footer of the card that holds the list (owner, 2026-11-30). ListPager's own file, stories
@@ -137,6 +144,44 @@ export default defineConfig([
         },
       ],
     },
+  },
+
+  // A control drawn by hand, or a library control resized by className (owner, 2026-11-30: the filter editor's
+  // hand-built "is / is not" buttons had the wrong label size). The scope is what draws product UI: the components,
+  // the docs' examples and recipes, and every story; the docs site's own chrome (docs/design-language/*.tsx) is not.
+  // Each file below renders the raw element as the component itself, so it is allowed by path:
+  // - input.tsx, textarea.tsx: `Input` and `Textarea` are the `<input>` and `<textarea>`;
+  // - select.tsx: shadcn's `SelectTrigger` is the `<button>` inside Radix's trigger;
+  // - record-link.tsx: `RecordLink` is the link-styled `<a>` or `<button>`.
+  // Any other raw element with a real reason disables the rule on its line and says why.
+  {
+    files: [
+      "components/**/*.tsx",
+      "docs/design-language/examples/**/*.tsx",
+      "docs/design-language/recipes/**/*.tsx",
+      "docs/**/*.stories.tsx",
+      "tests/**/*.stories.tsx",
+    ],
+    ignores: [
+      "components/ui/input/input.tsx",
+      "components/ui/textarea/textarea.tsx",
+      "components/ui/select/select.tsx",
+      "components/ui/table/record-link.tsx",
+    ],
+    plugins: { aperia },
+    rules: {
+      "aperia/no-hand-built-control": "error",
+      "aperia/no-size-override": "error",
+      // Buttons use the default size; the small ones are for a dense row (owner, 2026-11-30).
+      "aperia/button-size-in-context": "error",
+    },
+  },
+  // The App Shell story draws the top bar's Notifications button by hand: 40 on a touch screen, with a 16px count on
+  // its corner, sizes Button and Badge do not have yet. Its code shows on the App Shell page, so a line comment that
+  // apps would copy is no place for the reason. Remove this once the library ships that button.
+  {
+    files: ["components/ui/app-shell/app-shell.stories.tsx"],
+    rules: { "aperia/no-hand-built-control": "off", "aperia/no-size-override": "off" },
   },
 
   // The docs' pictures draw the real component, except on a page with no component at all, which draws a wireframe.

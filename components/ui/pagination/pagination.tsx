@@ -21,9 +21,10 @@ function PaginationContent({
   ...props
 }: React.ComponentProps<"ul">) {
   return (
+    // Aperia: 4 between the links on a touch screen (`pointer: coarse`), where each looks 36 and takes taps 2px past its edge (the touch target rule).
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5", className)}
+      className={cn("flex items-center gap-0.5 pointer-coarse:gap-1", className)}
       {...props}
     />
   )
@@ -50,7 +51,8 @@ function PaginationLink({
       asChild
       variant={isActive ? "outline" : "ghost"}
       size={size}
-      className={cn(className)}
+      // Aperia: at least 36 wide on a touch screen, the arrows too, which show no words on a phone.
+      className={cn("pointer-coarse:min-w-9", className)}
     >
       <a
         aria-current={isActive ? "page" : undefined}

@@ -60,7 +60,7 @@ export const OneLineRows: Story = {
   },
 }
 
-/** The Pipeline board: its tiles, the Board and Table switch, and a column per stage. */
+/** The Pipeline board: its tiles, and a column per stage. */
 export const Board: Story = {
   args: { title: 92, tiles: 6, board: true, fullWidth: true },
 }

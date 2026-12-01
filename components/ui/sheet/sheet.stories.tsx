@@ -84,12 +84,13 @@ export const FromLeft: Story = {
         </SheetHeader>
         <nav>
           {["Dashboard", "Prospects", "Pipeline", "Settings"].map((item) => (
-            <button
+            <Button
               key={item}
-              className="flex w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted"
+              variant="ghost"
+              className="w-full justify-start"
             >
               {item}
-            </button>
+            </Button>
           ))}
         </nav>
       </SheetContent>

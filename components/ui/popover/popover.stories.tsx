@@ -68,7 +68,7 @@ export const ShareLink: Story = {
             aria-label="Link"
             defaultValue="https://app.example.com/reports/q4"
           />
-          <Button size="sm">Copy</Button>
+          <Button>Copy</Button>
         </div>
       </PopoverContent>
     </Popover>
@@ -82,9 +82,7 @@ export const Sides: Story = {
       {(["top", "right", "bottom", "left"] as const).map((side) => (
         <Popover key={side}>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm">
-              {side}
-            </Button>
+            <Button variant="outline">{side}</Button>
           </PopoverTrigger>
           <PopoverContent side={side} className="w-48">
             <p className="text-sm">Popover on the {side}.</p>

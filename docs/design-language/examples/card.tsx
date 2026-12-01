@@ -116,11 +116,7 @@ export const cardExamples = {
         {
           label: "A collapsible card, open",
           node: (
-            <TitledCard
-              title="Tasks"
-              collapsible
-              className="w-full"
-            >
+            <TitledCard title="Tasks" collapsible className="w-full">
               {note}
             </TitledCard>
           ),
@@ -179,11 +175,7 @@ export const cardExamples = {
     <DoDont
       good={
         <Wide>
-          <TitledCard
-            title="Tasks"
-            collapsible
-            defaultOpen={false}
-          >
+          <TitledCard title="Tasks" collapsible defaultOpen={false}>
             <TaskTable />
           </TitledCard>
         </Wide>
@@ -192,11 +184,7 @@ export const cardExamples = {
         <Wide>
           <TitledCard
             title="Tasks"
-            action={
-              <Button variant="link" size="sm">
-                Show
-              </Button>
-            }
+            action={<Button variant="link">Show</Button>}
           >
             {null}
           </TitledCard>

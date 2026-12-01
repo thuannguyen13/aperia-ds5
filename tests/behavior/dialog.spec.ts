@@ -9,6 +9,7 @@ import {
   endsInEllipsis,
   PHONE,
 } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Dialog: docs/design-language/pages/components/dialog.md, Behavior. Each title is the page's sentence.
 // Stories: components/ui/dialog/dialog.stories.tsx. Sizes has three triggers (Default, Large, Extra Large); Unsaved
@@ -390,3 +391,40 @@ test('A long title stays on one line and ends in "…"', async ({ page }) => {
   expect(await linesOf(title), "lines").toBe(1)
   expect(await endsInEllipsis(title), "cut with …").toBe(true)
 })
+
+// A software keyboard, simulated (tests/support/keyboard.ts): the visual viewport shrinks from the bottom and the layout
+// viewport keeps its size, as on iPad and iPhone Safari. This proves the dialog places itself by what the visual viewport
+// reports; it cannot prove what Safari reports, or how Safari scrolls to a field on its own.
+const SCREENS = [
+  ["a phone", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 340],
+  ["an iPad", { viewport: { width: 1024, height: 768 }, hasTouch: true }, 360],
+] as const
+
+for (const [screen, device, keyboard] of SCREENS) {
+  test.describe(`With a software keyboard on ${screen}`, () => {
+    test.use(device)
+
+    test("When a software keyboard opens over the page, the dialog moves above it and fits there, and the field being typed in scrolls into view", async ({ page }) => {
+      await fakeVisualViewport(page)
+      await openStory(page, "tests-software-keyboard--dialog-with-form")
+      await page.getByLabel("Email").focus()
+      await openKeyboard(page, keyboard)
+      await settle(page)
+      const panel = await boxInView(page, "[data-slot=dialog-content]")
+      expect(panel.top, "below the top of the screen").toBeGreaterThanOrEqual(0)
+      expect(panel.bottom, "above the keyboard").toBeLessThanOrEqual(panel.visible)
+      await expect(page.getByRole("button", { name: "Save" }), "the footer shows").toBeInViewport()
+      // Once the panel has eased to its new size.
+      await expect
+        .poll(async () => {
+          const field = await boxInView(page, "#email")
+          const body = await boxInView(page, "[data-slot=dialog-body]")
+          return field.top >= body.top && field.bottom <= body.bottom
+        }, { message: "the field shows in full in the panel's body" })
+        .toBe(true)
+      await openKeyboard(page, 0)
+      await settle(page)
+      expect((await boxInView(page, "[data-slot=dialog-content]")).height, "taller again once it closes").toBeGreaterThan(panel.height)
+    })
+  })
+}

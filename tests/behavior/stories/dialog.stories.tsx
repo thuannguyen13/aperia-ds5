@@ -2,6 +2,7 @@ import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MoreHorizontalIcon } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
+import { Input } from "@/components/ui/input/input"
 import {
   Dialog,
   DialogClose,
@@ -58,7 +59,7 @@ export const OpenedFromAppState: Story = {
     const [open, setOpen] = useState(false)
     return (
       <div className="flex items-center gap-2">
-        <input aria-label="Note" className="h-8 rounded-md border px-2 text-sm" />
+        <Input aria-label="Note" />
         <Button variant="outline" onClick={() => setOpen(true)}>
           Flag
         </Button>

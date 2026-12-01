@@ -20,6 +20,7 @@ import {
   useDescribedBy,
 } from "@/components/ui/dialog/content-parts"
 import { OwnBodyContext } from "./own-body"
+import { useVisibleArea } from "@/lib/visual-viewport"
 // Aperia: closing gives focus back to what opened the sheet, with or without a trigger.
 import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
 
@@ -132,13 +133,16 @@ function SheetOverlay({
 // hand, and stops at the screen less that margin on both sides, however an app widens it with `sm:max-w-*` (or
 // `data-[side=right]:sm:max-w-*`; a plain `max-w-*` loses to the `sm:` default): the width stretches between the
 // margins, the `max-w-*` caps it, and an auto margin pushes it to its side. A top or bottom sheet keeps its own height up to its cap. Below `sm`, every sheet fills the screen.
+// Aperia: "the screen" is the part users see (visual-viewport.ts): a software keyboard that opens over the page (iPad
+// and iPhone Safari) moves a sheet's bottom edge up to the keyboard's top, so a bottom sheet rises above it and a side
+// sheet's height follows the visible area.
 const FLOATING =
-  "inset-0 ring-[0.5px] ring-border sm:rounded-xl sm:max-w-xl data-[side=left]:sm:inset-4 data-[side=left]:sm:mr-auto data-[side=right]:sm:inset-4 data-[side=right]:sm:ml-auto data-[side=top]:sm:inset-x-4 data-[side=top]:sm:top-4 data-[side=top]:sm:bottom-auto data-[side=top]:sm:max-h-[85dvh] data-[side=top]:sm:max-w-none data-[side=bottom]:sm:inset-x-4 data-[side=bottom]:sm:top-auto data-[side=bottom]:sm:bottom-4 data-[side=bottom]:sm:max-h-[85dvh] data-[side=bottom]:sm:max-w-none"
+  "inset-x-0 top-[var(--visible-top,0px)] bottom-[calc(100%_-_var(--visible-top,0px)_-_var(--visible-height,100%))] ring-[0.5px] ring-border sm:inset-x-4 sm:top-[calc(var(--visible-top,0px)_+_1rem)] sm:bottom-[calc(100%_-_var(--visible-top,0px)_-_var(--visible-height,100%)_+_1rem)] sm:rounded-xl sm:max-w-xl data-[side=left]:sm:mr-auto data-[side=right]:sm:ml-auto data-[side=top]:sm:bottom-auto data-[side=top]:sm:max-h-[calc(var(--visible-height,100dvh)_*_0.85)] data-[side=top]:sm:max-w-none data-[side=bottom]:sm:top-auto data-[side=bottom]:sm:max-h-[calc(var(--visible-height,100dvh)_*_0.85)] data-[side=bottom]:sm:max-w-none"
 
 // Aperia: shadcn's sheet, flush against the edge it slides from, for a sheet that keeps its own width there at every
 // size, such as the phone sidebar ("flush" in own-body.ts).
 const FLUSH =
-  "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[85dvh] data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm"
+  "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-[calc(100%_-_var(--visible-top,0px)_-_var(--visible-height,100%))] data-[side=bottom]:h-auto data-[side=bottom]:max-h-[calc(var(--visible-height,100dvh)_*_0.85)] data-[side=bottom]:border-t data-[side=left]:top-[var(--visible-top,0px)] data-[side=left]:bottom-[calc(100%_-_var(--visible-top,0px)_-_var(--visible-height,100%))] data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:top-[var(--visible-top,0px)] data-[side=right]:bottom-[calc(100%_-_var(--visible-top,0px)_-_var(--visible-height,100%))] data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-[var(--visible-top,0px)] data-[side=top]:h-auto data-[side=top]:max-h-[calc(var(--visible-height,100dvh)_*_0.85)] data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm"
 
 // Aperia: a form that sits under the header and holds the footer lays out its own body, as one did before the sheet
 // added a body, so it is left as it is.
@@ -200,6 +204,8 @@ function SheetContent({
   // Aperia: closing gives focus back to the element that had focus when the sheet opened, such as the button or the
   // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
   const opener = useOpenerFocus()
+  // Aperia: the sheet stays in the part of the screen users see, above a software keyboard (visual-viewport.ts).
+  useVisibleArea()
   return (
     <SheetPortal>
       <SheetOverlay />

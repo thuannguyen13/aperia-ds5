@@ -26,7 +26,6 @@ import {
   TableRow,
 } from "../table/table"
 import { RecordLink } from "../table/record-link"
-import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
 import { formatDate, initials, money } from "@/lib/format"
 import { matches } from "@/lib/search"
 
@@ -169,13 +168,11 @@ const SORT_FIELDS: SortField<Prospect>[] = [
     value: "volume",
     label: "Annual Volume",
     read: (row) => row.volume,
-    starts: "desc",
   },
   {
     value: "updated",
     label: "Last Updated",
     read: (row) => row.updated,
-    starts: "desc",
   },
 ]
 
@@ -381,10 +378,9 @@ export const WithActions: Story = {
   },
 }
 
-/** A control only this app needs, such as a Board / Table switch, in the slot before Sort. */
+/** An app's own control, here a neutral App Control button, in the slot before Sort and the actions. */
 export const WithSlot: Story = {
   render: function Render() {
-    const [layout, setLayout] = useState("board")
     const [query, setQuery] = useState("")
     return (
       <ListToolbar
@@ -394,17 +390,7 @@ export const WithSlot: Story = {
           onChange: setQuery,
         }}
       >
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          aria-label="Layout"
-          required
-          value={layout}
-          onValueChange={setLayout}
-        >
-          <ToggleGroupItem value="board">Board</ToggleGroupItem>
-          <ToggleGroupItem value="table">Table</ToggleGroupItem>
-        </ToggleGroup>
+        <Button variant="outline">App Control</Button>
       </ListToolbar>
     )
   },

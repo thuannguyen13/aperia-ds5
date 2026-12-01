@@ -7,6 +7,7 @@ import { SkillDoc } from "../skill-doc"
 import { filtersAnatomy } from "../examples/filters-anatomy"
 import { filtersExamples } from "../examples/filters"
 import { Captioned } from "../blocks"
+import * as PhoneList from "../examples/list-toolbar-phone.stories"
 
 <Meta title="Patterns/Lists/Filters" />
 
@@ -26,11 +27,11 @@ import { Captioned } from "../blocks"
         <Captioned caption="Simple filters as a switch and a date range picker.">
           <Canvas of={ListToolbar.SwitchAndDates} sourceState="none" />
         </Captioned>
-        <div style={{ maxWidth: 400 }}>
+        <div style={{ maxWidth: 390 }}>
           <Captioned caption="The toolbar on a phone, with two filters on. The filters that are on do not show as chips, and the count on Filter says how many.">
             <Canvas
-              of={ListToolbar.Phone}
-              story={{ inline: false, height: "116px" }}
+              of={PhoneList.Toolbar}
+              story={{ inline: false, height: "320px" }}
               sourceState="none"
             />
           </Captioned>

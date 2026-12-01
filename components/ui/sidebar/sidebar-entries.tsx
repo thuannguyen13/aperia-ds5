@@ -87,6 +87,7 @@ export function SidebarNotifications({
       {/* Collapsed to icons, the sidebar hides an entry's count, so the same count sits on the icon's corner, beside
           the button rather than in it, whose edge would clip it. */}
       {unread > 0 && (
+        // eslint-disable-next-line aperia/no-hand-built-control -- a 16px count on an icon's corner, a size Badge does not have
         <span
           aria-hidden
           className="pointer-events-none absolute top-0 left-4.5 hidden h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-semibold text-white tabular-nums group-data-[collapsible=icon]:flex"

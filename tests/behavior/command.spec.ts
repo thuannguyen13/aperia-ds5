@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, linesOf, endsInEllipsis } from "../support"
+import { test, expect, openStory, settle, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
+import { COMMANDS, tenRows, heightOf } from "../support/long-lists"
 
 // Command: docs/design-language/pages/components/command.md, Behavior. Each title is the page's sentence.
 // Stories: Components/Navigation/Command's Default (a menu on a page: Calendar, Dashboard, Search, Team, Settings, and
@@ -8,7 +9,7 @@ import { test, expect, openStory, settle, linesOf, endsInEllipsis } from "../sup
 // Items (a narrow menu with two items longer than it is wide). App Shell's List opens the same dialog from
 // the sidebar's Search entry.
 //
-// Not tested yet (open for porting): the list's 288 height; the dialog's width and place; the phone layout; filtering,
+// Not tested yet (open for porting): the dialog's width and place; the phone layout; filtering,
 // the mark, the arrow keys, Home and End; Tab in a dialog; a disabled item; Escape on a page; the screen reader's names.
 
 const DEFAULT = "components-navigation-command--default"
@@ -101,3 +102,49 @@ test.describe("Interaction", () => {
     await expect(status).toHaveText("")
   })
 })
+
+// Touch targets. Stories (components/ui/command): Default.
+const TOUCH_SENTENCE = "On a touch screen, the search field is 36 tall and takes taps on 40, and each item is at least 36 tall. With a mouse, they are 32."
+const COMMAND = "components-navigation-command--default"
+const FIELD = "[data-slot=command-input-wrapper] [data-slot=input-group]"
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, COMMAND)
+    expect(await isCoarse(page)).toBe(true)
+    expect((await sizeOf(page.locator(FIELD))).height).toBe(36)
+    expect((await sizeOf(page.locator("[data-slot=command-input]"))).height, "the input takes taps 2 past the field's border").toBe(40)
+    for (const item of await page.locator("[data-slot=command-item]").all()) expect((await sizeOf(item)).height).toBeGreaterThanOrEqual(36)
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, COMMAND)
+    expect((await sizeOf(page.locator(FIELD))).height).toBe(32)
+    expect((await sizeOf(page.locator("[data-slot=command-item]"))).height).toBe(32)
+  })
+})
+
+// The 10-row cap (tests/support/long-lists.ts). Story: Tests/Long Lists, Commands (24 results and 5).
+for (const [input, device] of [
+  ["with a mouse", { viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false }],
+  ["on a touch screen", { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }],
+] as const) {
+  test.describe(`Ten rows, ${input}`, () => {
+    test.use(device)
+
+    test("The list shows at most 10 items under the search field, and scrolls the rest.", async ({ page }) => {
+      await openStory(page, COMMANDS)
+      const long = await heightOf(page, "[data-count='24'] [data-slot=command-list]")
+      expect(long.height, "10 rows and the padding").toBe(tenRows(device.hasTouch))
+      expect(long.scrolls, "the rest scroll").toBe(true)
+      const short = await heightOf(page, "[data-count='5'] [data-slot=command-list]")
+      expect(short.height, "5 rows hug their content").toBeLessThan(tenRows(device.hasTouch))
+      expect(short.scrolls).toBe(false)
+      await expect(page.getByPlaceholder("Search 24"), "the search field stays above the list").toBeInViewport()
+    })
+  })
+}

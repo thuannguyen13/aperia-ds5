@@ -125,7 +125,7 @@ export const IconButton: Story = {
         <TooltipTrigger asChild>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             type="button"
             aria-label="Edit Task"
           >
@@ -137,7 +137,7 @@ export const IconButton: Story = {
       <ReasonTooltip reason="This item is in use and cannot be deleted.">
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="icon"
           type="button"
           aria-label="Delete Task"
           disabled

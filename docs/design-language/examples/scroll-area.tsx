@@ -61,10 +61,8 @@ function Panel({ wrapAll }: { wrapAll: boolean }) {
     <>
       <Separator />
       <div className="flex justify-end gap-2 p-3">
-        <Button variant="outline" size="sm">
-          Close
-        </Button>
-        <Button size="sm">Enable</Button>
+        <Button variant="outline">Close</Button>
+        <Button>Enable</Button>
       </div>
     </>
   )

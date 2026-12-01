@@ -162,10 +162,6 @@
   "design-language-examples-anatomy--app-sidebar-parts": [
     "label-content-name-mismatch"
   ],
-  "design-language-examples-anatomy--sort": [
-    "aria-dialog-name",
-    "label-content-name-mismatch"
-  ],
   "design-language-examples-anatomy-calendar--month": [
     "label-content-name-mismatch"
   ],
@@ -174,16 +170,11 @@
     "label-content-name-mismatch"
   ],
   "design-language-examples-anatomy-filters--filters": [
-    "aria-dialog-name",
-    "label-content-name-mismatch"
+    "aria-dialog-name"
   ],
   "design-language-examples-anatomy-notifications--notifications": [
     "aria-dialog-name",
     "aria-required-children"
-  ],
-  "design-language-examples-filters-sheet--open": [
-    "aria-dialog-name",
-    "label-content-name-mismatch"
   ],
   "design-language-examples-overlays--sheet-nested-scroll": [
     "scrollable-region-focusable"
@@ -232,15 +223,6 @@
     "label-content-name-mismatch"
   ],
   "design-language-recipes-peoplestack--products": [
-    "label-content-name-mismatch"
-  ],
-  "pattern-components-listtoolbar--default": [
-    "label-content-name-mismatch"
-  ],
-  "pattern-components-listtoolbar--phone": [
-    "label-content-name-mismatch"
-  ],
-  "pattern-components-listtoolbar--same-column-twice": [
     "label-content-name-mismatch"
   ],
   "pattern-components-sortablelist--in-a-table": [

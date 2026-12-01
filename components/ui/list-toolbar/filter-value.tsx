@@ -1,13 +1,10 @@
 "use client"
 
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "../command/command"
+import { useId, useState } from "react"
+import { SearchIcon } from "lucide-react"
+import { Checkbox } from "../checkbox/checkbox"
+import { Field, FieldGroup, FieldLabel } from "../field/field"
+import { RadioGroup, RadioGroupItem } from "../radio-group/radio-group"
 import { DatePicker } from "../date-picker/date-picker"
 import { Input } from "../input/input"
 import {
@@ -17,7 +14,12 @@ import {
   InputGroupText,
 } from "../input-group/input-group"
 import { cn } from "@/lib/utils"
-import type { FilterField, FilterOperator, FilterRule } from "./filters"
+import type {
+  FilterChoice,
+  FilterField,
+  FilterOperator,
+  FilterRule,
+} from "./filters"
 
 /** The rule with another operator, its values reshaped when it moves to or from a span of days. */
 export function withOperator(
@@ -35,9 +37,9 @@ export function withOperator(
 }
 
 /**
- * Where a filter's value is picked, by its type: a list of choices (several for an enum, searchable), a text
- * or number field, an amount, a day, or a span of days. Every change applies at once; `onDone` closes what holds it,
- * after a single pick or Enter.
+ * Where a filter's value is picked, by its type: a list of choices (boxes to tick several for an enum, radio buttons
+ * for yes or no, with a search above more than 8), a text or number field, an amount, a day, or a span of days. Every
+ * change applies at once; `onDone` closes what holds it, after Enter in a field.
  */
 export function FilterValueEditor({
   field,
@@ -46,6 +48,7 @@ export function FilterValueEditor({
   onDone,
   autoFocus = false,
   sheet = false,
+  labelledBy,
 }: {
   field: FilterField
   rule: FilterRule
@@ -55,76 +58,33 @@ export function FilterValueEditor({
   autoFocus?: boolean
   /** On a phone's sheet rather than in a panel: the whole width, and a list on the sheet's own fill. */
   sheet?: boolean
+  /** The id of a visible label, such as the phone step's "Value", which names the value instead of the column. */
+  labelledBy?: string
 }) {
+  const named = labelledBy
+    ? { "aria-labelledby": labelledBy }
+    : { "aria-label": field.label }
   const set = (values: string[]) => onChange({ ...rule, values })
   const enter = (event: React.KeyboardEvent) => {
     if (event.key === "Enter") onDone?.()
   }
 
-  if (field.type === "enum" || field.type === "boolean") {
-    const many = field.type === "enum"
-    const options =
-      field.type === "boolean"
-        ? [
-            { value: "true", text: "Yes" },
-            { value: "false", text: "No" },
-          ]
-        : (field.options ?? [])
+  if (field.type === "enum" || field.type === "boolean")
     return (
-      <Command
-        // Yes and No have no search to focus, so the list itself takes focus and the arrow keys. The first choice is
-        // lit only while the list has focus, so it never reads as picked.
-        tabIndex={many ? undefined : 0}
-        className={cn(
-          "outline-none [&:not(:focus-within)_[cmdk-item][data-selected=true]]:bg-transparent",
-          // On the sheet the list sits on the sheet's fill and on its name's line: the search loses its inset, and each
-          // choice's padding (the group's 4px and the row's 8px) goes back as a margin, so its highlight reaches past
-          // the text.
-          sheet &&
-            "overflow-visible bg-transparent p-0 [&_[cmdk-group]]:-mx-3 [&_[data-slot=command-input-wrapper]]:p-0"
-        )}
-      >
-        {many && <CommandInput placeholder={`Search ${field.label}`} />}
-        <CommandList>
-          <CommandEmpty>No Results</CommandEmpty>
-          <CommandGroup>
-            {options.map((option) => {
-              const picked = rule.values.includes(option.value)
-              return (
-                <CommandItem
-                  key={option.value}
-                  value={option.text}
-                  data-checked={picked}
-                  onSelect={() => {
-                    if (!many) {
-                      set([option.value])
-                      onDone?.()
-                    } else
-                      set(
-                        picked
-                          ? rule.values.filter((each) => each !== option.value)
-                          : [...rule.values, option.value]
-                      )
-                  }}
-                >
-                  {"media" in option && option.media}
-                  {("label" in option && option.label) || option.text}
-                  {/* The check shows it; a screen reader hears it. */}
-                  {picked && <span className="sr-only">, picked</span>}
-                </CommandItem>
-              )
-            })}
-          </CommandGroup>
-        </CommandList>
-      </Command>
+      <ChoiceList
+        field={field}
+        rule={rule}
+        onChange={onChange}
+        labelledBy={labelledBy}
+        sheet={sheet}
+      />
     )
-  }
 
   if (field.type === "day") {
     return rule.operator === "between" ? (
       <DatePicker
         mode="range"
-        aria-label={field.label}
+        {...named}
         className={sheet ? "w-full" : "w-56"}
         autoFocus={autoFocus}
         value={{ from: rule.values[0] ?? "", to: rule.values[1] ?? "" }}
@@ -132,7 +92,7 @@ export function FilterValueEditor({
       />
     ) : (
       <DatePicker
-        aria-label={field.label}
+        {...named}
         className={sheet ? "w-full" : "w-40"}
         autoFocus={autoFocus}
         value={rule.values[0] ?? ""}
@@ -150,7 +110,7 @@ export function FilterValueEditor({
         <InputGroupInput
           type="number"
           inputMode="decimal"
-          aria-label={field.label}
+          {...named}
           autoFocus={autoFocus}
           value={rule.values[0] ?? ""}
           onChange={(event) => set([event.target.value])}
@@ -164,12 +124,126 @@ export function FilterValueEditor({
     <Input
       type={field.type === "number" ? "number" : "text"}
       inputMode={field.type === "number" ? "decimal" : undefined}
-      aria-label={field.label}
+      {...named}
       className={sheet ? "w-full" : "w-56"}
       autoFocus={autoFocus}
       value={rule.values[0] ?? ""}
       onChange={(event) => set([event.target.value])}
       onKeyDown={enter}
     />
+  )
+}
+
+/** Above this many choices, a list of choices gets a search; a shorter list is read at a glance. */
+export const CHOICE_SEARCH_FROM = 8
+
+/**
+ * Aperia: a filter's choices as option rows, so what is picked shows: boxes to tick several for an enum, radio buttons
+ * for yes or no, each a `Field` with its `FieldLabel`, spaced by the group. A search sits above them only when there
+ * are more than `CHOICE_SEARCH_FROM`. In a panel the list scrolls past 288; on a phone's sheet it runs on the sheet.
+ */
+function ChoiceList({
+  field,
+  rule,
+  onChange,
+  labelledBy,
+  sheet,
+}: {
+  field: FilterField
+  rule: FilterRule
+  onChange: (rule: FilterRule) => void
+  labelledBy?: string
+  sheet: boolean
+}) {
+  const id = useId()
+  const [query, setQuery] = useState("")
+  const many = field.type === "enum"
+  const options: FilterChoice[] =
+    field.type === "boolean"
+      ? [
+          { value: "true", text: "Yes" },
+          { value: "false", text: "No" },
+        ]
+      : [...(field.options ?? [])]
+  const searchable = options.length > CHOICE_SEARCH_FROM
+  const term = query.trim().toLowerCase()
+  const shown = term
+    ? options.filter((option) => option.text.toLowerCase().includes(term))
+    : options
+  const named = labelledBy
+    ? { "aria-labelledby": labelledBy }
+    : { "aria-label": field.label }
+  // The option's words, its picture and its count, the label of its box or radio button.
+  const words = (option: FilterChoice) => (
+    <FieldLabel
+      htmlFor={`${id}-${option.value}`}
+      className="min-w-0 gap-2 font-normal"
+    >
+      {option.media}
+      <span className="min-w-0 truncate">{option.label ?? option.text}</span>
+      {option.count !== undefined && (
+        <span className="ml-auto text-muted-foreground tabular-nums">
+          {option.count}
+        </span>
+      )}
+    </FieldLabel>
+  )
+  return (
+    <div className={cn("flex flex-col gap-3", !sheet && "p-3")}>
+      {searchable && (
+        <InputGroup>
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupInput
+            placeholder={`Search ${field.label.toLowerCase()}`}
+            aria-label={`Search ${field.label}`}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </InputGroup>
+      )}
+      <div className={cn(!sheet && "max-h-72 overflow-y-auto")}>
+        {shown.length === 0 ? (
+          <p className="py-1 text-sm text-muted-foreground">No Results</p>
+        ) : many ? (
+          <FieldGroup data-slot="checkbox-group" role="group" {...named}>
+            {shown.map((option) => (
+              <Field key={option.value} orientation="horizontal">
+                <Checkbox
+                  id={`${id}-${option.value}`}
+                  checked={rule.values.includes(option.value)}
+                  onCheckedChange={(checked) =>
+                    onChange({
+                      ...rule,
+                      values: checked
+                        ? [...rule.values, option.value]
+                        : rule.values.filter((each) => each !== option.value),
+                    })
+                  }
+                />
+                {words(option)}
+              </Field>
+            ))}
+          </FieldGroup>
+        ) : (
+          <RadioGroup
+            value={rule.values[0] ?? ""}
+            onValueChange={(value) => onChange({ ...rule, values: [value] })}
+            {...named}
+          >
+            {shown.map((option) => (
+              <Field key={option.value} orientation="horizontal">
+                <RadioGroupItem
+                  id={`${id}-${option.value}`}
+                  value={option.value}
+                />
+                {words(option)}
+              </Field>
+            ))}
+          </RadioGroup>
+        )}
+      </div>
+    </div>
   )
 }

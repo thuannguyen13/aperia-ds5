@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/return-focus/return-focus"
 // Aperia: the header and footer stay in view and what sits between them scrolls.
 import { contentParts, PanelBody } from "@/components/ui/dialog/content-parts"
+import { CENTERED_IN_VIEW, useVisibleArea } from "@/lib/visual-viewport"
 
 // Aperia: while an action's Promise runs, and the line shown when it rejects, shared by the dialog's parts.
 type Working = {
@@ -175,6 +176,8 @@ function AlertDialogContent({
   // and footer stay in view, and what sits between them scrolls (content-parts.tsx).
   // Aperia: the size's width comes before the app's className, without the `data-size` selector, so an app's own
   // `sm:max-w-*` replaces it through cn(), as a Dialog's does. The selector outranked any class the app passed.
+  // Aperia: centered in the part of the screen users see, above a software keyboard, as a Dialog is (visual-viewport.ts).
+  useVisibleArea()
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -182,7 +185,8 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-3rem)] w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          "group/alert-dialog-content fixed left-1/2 z-50 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg ring-[0.5px] ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97",
+          CENTERED_IN_VIEW,
           SIZES[size],
           className
         )}

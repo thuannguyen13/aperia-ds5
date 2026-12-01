@@ -1,5 +1,7 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, focused, PHONE } from "../support"
+import { test, expect, openStory, settle, boxOf, focused, PHONE, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
+import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
 // Select: docs/design-language/pages/components/select.md, Behavior, and the keyboard fix in
 // .team/select-keyboard/DONE.md. Each title is the page's sentence.
@@ -332,3 +334,101 @@ test.describe("A select that cannot be changed", () => {
     expect(await formData()).toEqual(["state=ca"])
   })
 })
+
+// A software keyboard, simulated (tests/support/keyboard.ts), over the bottom 400 of a phone's screen. The button sits a
+// little above the middle (Tests/Software Keyboard, Low On The Screen), so the room under it is covered. Floating UI
+// reads the visual viewport, which is what this proves; it cannot prove what Safari reports.
+const PHONE_SCREEN = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }
+const LOW = "tests-software-keyboard--low-on-the-screen"
+
+test.describe("With a software keyboard open", () => {
+  test.use(PHONE_SCREEN)
+
+  for (const when of ["before", "after"] as const) {
+    test(`When there is no room below, the list opens above the select (the keyboard opens ${when} it)`, async ({ page }) => {
+      await fakeVisualViewport(page)
+      await openStory(page, LOW)
+      if (when === "before") await openKeyboard(page, 400)
+      await page.getByRole("combobox", { name: "Region" }).click()
+      await expect(page.locator("[data-slot=select-content]")).toBeVisible()
+      if (when === "after") await openKeyboard(page, 400)
+      await expect
+        .poll(async () => {
+          const box = await boxInView(page, "[data-slot=select-content]")
+          return box.top >= 0 && box.bottom <= box.visible
+        }, { message: "inside the part of the screen above the keyboard" })
+        .toBe(true)
+    })
+  }
+})
+
+// Touch targets. Stories (components/ui/select): Default and Small Trigger.
+const TOUCH_SENTENCE = "On a touch screen, the select looks 36 tall and takes taps on 40, and each option in its list is at least 36 tall. With a mouse, the select keeps its size and each option is 32."
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, "components-selection-select--small-trigger")
+    expect(await isCoarse(page)).toBe(true)
+    expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height, "a small select").toBe(36)
+    expect((await tapAreaOf(page.locator("[data-slot=select-trigger]"))).height).toBe(40)
+    await openStory(page, "components-selection-select--default")
+    expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(36)
+    await page.locator("[data-slot=select-trigger]").tap()
+    const options = page.getByRole("option")
+    await expect(options.first()).toBeVisible()
+    for (const option of await options.all()) expect((await sizeOf(option)).height).toBeGreaterThanOrEqual(36)
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, "components-selection-select--small-trigger")
+    expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(28)
+    await openStory(page, "components-selection-select--default")
+    expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(32)
+    await page.locator("[data-slot=select-trigger]").click()
+    const options = page.getByRole("option")
+    await expect(options.first()).toBeVisible()
+    for (const option of await options.all()) expect((await sizeOf(option)).height, "an option").toBe(32)
+  })
+})
+
+// The 10-row cap (tests/support/long-lists.ts). Stories: Tests/Long Lists.
+const TEN_ROWS = "The list shows at most 10 options, and scrolls the rest."
+
+for (const [input, device] of [
+  ["with a mouse", { viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false }],
+  ["on a touch screen", { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }],
+] as const) {
+  test.describe(`Ten rows, ${input}`, () => {
+    test.use(device)
+
+    test(TEN_ROWS, async ({ page }) => {
+      const coarse = device.hasTouch
+      await openStory(page, LONG_LISTS)
+      await page.getByRole("combobox", { name: "Long Select" }).click()
+      await expect(page.locator("[data-slot=select-content]").first()).toBeVisible()
+      const long = await heightOf(page, "[data-slot=select-content]", "[data-slot=select-content] [data-radix-select-viewport]")
+      expect(long.height, "10 rows and the padding").toBe(tenRows(coarse))
+      expect(long.scrolls, "the rest scroll").toBe(true)
+      // 10 whole options show, with no scroll arrow taking part of one.
+      const whole = await page.evaluate(() => {
+        const view = document.querySelector("[data-slot=select-content] [data-radix-select-viewport]")!.getBoundingClientRect()
+        return [...document.querySelectorAll("[data-slot=select-item]")].filter((item) => {
+          const box = item.getBoundingClientRect()
+          return box.top >= view.top - 0.5 && box.bottom <= view.bottom + 0.5
+        }).length
+      })
+      expect(whole, "whole options in view").toBe(10)
+      await page.keyboard.press("Escape")
+      await expect(page.locator("[data-slot=select-content]")).toHaveCount(0)
+      await page.getByRole("combobox", { name: "Short Select" }).click()
+      await expect(page.locator("[data-slot=select-content]").first()).toBeVisible()
+      const short = await heightOf(page, "[data-slot=select-content]", "[data-slot=select-content] [data-radix-select-viewport]")
+      expect(short.height, "5 rows hug their content").toBeLessThan(tenRows(coarse))
+      expect(short.scrolls).toBe(false)
+    })
+  })
+}

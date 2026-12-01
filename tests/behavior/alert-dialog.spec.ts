@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, PHONE } from "../support"
+import { test, expect, openStory, boxOf, settle, PHONE } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Alert Dialog: docs/design-language/pages/components/alert-dialog.md, Behavior. Each title is the page's sentence.
 // Stories: Components/Containment/Alert Dialog's Default (Open Alert Dialog) and Small Size (Small Dialog). Tests/Alert
@@ -129,3 +130,27 @@ test.describe("Layout and sizing", () => {
     })
   })
 })
+
+// A software keyboard, simulated (tests/support/keyboard.ts): what this can and cannot prove is in dialog.spec.ts.
+const SCREENS = [
+  ["a phone", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 340],
+  ["an iPad", { viewport: { width: 1024, height: 768 }, hasTouch: true }, 360],
+] as const
+
+for (const [screen, device, keyboard] of SCREENS) {
+  test.describe(`With a software keyboard on ${screen}`, () => {
+    test.use(device)
+
+    test("When a software keyboard opens over the page, the dialog moves above it and fits there", async ({ page }) => {
+      await fakeVisualViewport(page)
+      await openStory(page, "tests-software-keyboard--alert-dialog-with-field")
+      await page.getByLabel("Account name").focus()
+      await openKeyboard(page, keyboard)
+      await settle(page)
+      const panel = await boxInView(page, "[data-slot=alert-dialog-content]")
+      expect(panel.top, "below the top of the screen").toBeGreaterThanOrEqual(0)
+      expect(panel.bottom, "above the keyboard").toBeLessThanOrEqual(panel.visible)
+      await expect(page.getByLabel("Account name")).toBeInViewport()
+    })
+  })
+}

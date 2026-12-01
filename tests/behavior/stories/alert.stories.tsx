@@ -53,9 +53,7 @@ export const LongTitleWithAction: Story = {
         </AlertTitle>
         <AlertDescription>It takes about five minutes.</AlertDescription>
         <AlertAction>
-          <Button variant="outline" size="sm">
-            Install Update
-          </Button>
+          <Button variant="outline">Install Update</Button>
         </AlertAction>
       </Alert>
       <Alert data-testid="no-icon">
@@ -63,9 +61,7 @@ export const LongTitleWithAction: Story = {
           A new version of the application is ready to install on every device
         </AlertTitle>
         <AlertAction>
-          <Button variant="outline" size="sm">
-            Install Update
-          </Button>
+          <Button variant="outline">Install Update</Button>
         </AlertAction>
       </Alert>
     </div>
@@ -84,9 +80,7 @@ export const DestructiveWithAction: Story = {
             The import could not finish. Try again.
           </AlertDescription>
           <AlertAction>
-            <Button variant="outline" size="sm">
-              Try Again
-            </Button>
+            <Button variant="outline">Try Again</Button>
           </AlertAction>
         </Alert>
       ))}

@@ -18,7 +18,10 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const FIELDS = Array.from({ length: 40 }, (_, index) => `Merge Field ${index + 1}`)
+const FIELDS = Array.from(
+  { length: 40 },
+  (_, index) => `Merge Field ${index + 1}`
+)
 
 /** A popover whose content, a title and 40 buttons, is taller than the screen. */
 export const TallContent: Story = {
@@ -30,10 +33,12 @@ export const TallContent: Story = {
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Insert Field</PopoverTitle>
-          <PopoverDescription>Pick a field to add to the email.</PopoverDescription>
+          <PopoverDescription>
+            Pick a field to add to the email.
+          </PopoverDescription>
         </PopoverHeader>
         {FIELDS.map((name) => (
-          <Button key={name} variant="ghost" size="sm" className="justify-start">
+          <Button key={name} variant="ghost" className="justify-start">
             {name}
           </Button>
         ))}
@@ -55,7 +60,7 @@ export const WithTitle: Story = {
             <PopoverTitle>Plan Usage</PopoverTitle>
             <PopoverDescription>12 of 20 seats are taken.</PopoverDescription>
           </PopoverHeader>
-          <Button size="sm">Add Seats</Button>
+          <Button>Add Seats</Button>
         </PopoverContent>
       </Popover>
       <Popover>
@@ -64,7 +69,9 @@ export const WithTitle: Story = {
         </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
-            <PopoverTitle>Usage of Northwind Payments and Harbor Lane Bistro This Quarter</PopoverTitle>
+            <PopoverTitle>
+              Usage of Northwind Payments and Harbor Lane Bistro This Quarter
+            </PopoverTitle>
             <PopoverDescription>12 of 20 seats are taken.</PopoverDescription>
           </PopoverHeader>
         </PopoverContent>
@@ -74,7 +81,7 @@ export const WithTitle: Story = {
           <Button variant="outline">Done Day</Button>
         </PopoverTrigger>
         <PopoverContent aria-label="Done day">
-          <Button size="sm">Today</Button>
+          <Button>Today</Button>
         </PopoverContent>
       </Popover>
     </div>

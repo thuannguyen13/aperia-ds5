@@ -107,7 +107,7 @@ export const Disabled: Story = {
 /** A choice card for each option that needs a title and a line of explanation. The whole card is the target. */
 export const AsChoiceCards: Story = {
   render: () => (
-    <RadioGroup defaultValue="standard" className="w-96 gap-3">
+    <RadioGroup defaultValue="standard" className="w-96">
       {[
         ["standard", "Standard", "Reviewed within two business days."],
         ["priority", "Priority", "Reviewed the same day."],

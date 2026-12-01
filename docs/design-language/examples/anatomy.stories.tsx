@@ -126,13 +126,11 @@ const QUEUE_SORTS: SortField<Queue>[] = [
     value: "open",
     label: "Open Alerts",
     read: (row) => row.open,
-    starts: "desc",
   },
   {
     value: "alerted",
     label: "Last Alert",
     read: (row) => row.alerted,
-    starts: "desc",
   },
 ]
 
@@ -141,7 +139,7 @@ function SortedList() {
     by: "alerted",
     direction: "desc",
   })
-  // The drawing shows the panel, so it opens once on load. It is the real panel.
+  // The drawing shows the menu, so it opens once on load. It is the real menu.
   const root = useRef<HTMLDivElement>(null)
   const opened = useRef(false)
   useEffect(() => {
@@ -154,8 +152,14 @@ function SortedList() {
       ) ?? []),
     ]
       .find((button) => button.getBoundingClientRect().width > 0)
-      ?.click()
-    // The open panel takes the keyboard focus into this frame. Hand it back to the docs page around the frame.
+      // A menu button opens on the press itself, as a pointer's down does, not on a click.
+      ?.dispatchEvent(
+        new PointerEvent("pointerdown", { bubbles: true, button: 0 })
+      )
+    // A drawing, so the toolbar behind the open menu is inert: the menu hides the rest of the frame from a screen reader
+    // while it is open, as every menu does, and nothing hidden may stay reachable.
+    root.current?.setAttribute("inert", "")
+    // The open menu takes the keyboard focus into this frame. Hand it back to the docs page around the frame.
     const release = setTimeout(() => {
       if (document.activeElement instanceof HTMLElement)
         document.activeElement.blur()
@@ -172,7 +176,7 @@ function SortedList() {
   )
 }
 
-/** Sort in a list's toolbar with its panel open, sorted by Last Alert, newest first. */
+/** Sort in a list's toolbar with its menu open, sorted by Last Alert, newest first. */
 export const Sort: Story = {
   render: () => <SortedList />,
 }

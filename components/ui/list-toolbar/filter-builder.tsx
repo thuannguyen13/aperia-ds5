@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { ChevronDownIcon, FilterIcon, PlusIcon, XIcon } from "lucide-react"
+import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { IconButton } from "../icon-button/icon-button"
 import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
@@ -72,16 +73,16 @@ export function FilterBuilder({
       }}
     >
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          aria-label={on > 0 ? `Filter, ${on} on` : undefined}
-        >
+        <Button variant="outline">
           <FilterIcon data-icon="inline-start" />
-          Filter
+          {/* Aperia: the name is the words in view, then what the count means, "Filter 2 filters on", so a voice user
+              can say what they see. The space keeps "Filter" and the count apart in the name. */}
+          Filter{" "}
           {on > 0 && (
-            <span className="ml-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground tabular-nums">
-              {on}
-            </span>
+            <>
+              <Badge className="tabular-nums">{on}</Badge>
+              <span className="sr-only"> filters on</span>
+            </>
           )}
         </Button>
       </PopoverTrigger>
@@ -143,11 +144,11 @@ export function FilterBuilder({
           ))}
         </div>
         <div className="flex items-center gap-2 border-t px-3 py-2">
+          {/* Aperia: the default size, 32 with 14px text, as the controls above it. */}
           <Button
             variant="ghost"
-            size="sm"
-            // The label starts on the rows' left edge: the button's 6px padding goes back as a margin.
-            className="-ml-1.5"
+            // The label starts on the rows' left edge: the button's 8px padding goes back as a margin.
+            className="-ml-2"
             onClick={addDraft}
           >
             <PlusIcon data-icon="inline-start" />
@@ -163,7 +164,6 @@ export function FilterBuilder({
                   ends on the popover's right content line, under the rows' ×. */}
               <Button
                 variant="ghost"
-                size="sm"
                 className="-mr-2.5"
                 disabled={shown.length === 0}
                 onClick={() => {
@@ -302,14 +302,24 @@ function BuilderValue({
   const values = describeValues(field, rule)
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        className="flex h-8 w-full items-center justify-between gap-1.5 rounded-lg control py-2 pr-2 pl-2.5 text-left text-sm outline-none focus-visible:ring-3 focus-visible:inset-ring-1 focus-visible:ring-ring/50 focus-visible:inset-ring-ring"
-        aria-label={`${field.label}: ${values || "no value"}`}
-      >
-        <span className={cn("truncate", !values && "text-muted-foreground")}>
-          {values || "Pick a value"}
-        </span>
-        <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
+      {/* Aperia: the library's outline Button, as wide as its column, at the weight of the selects beside it. Its name
+          is the column, then the words in view, such as "Stage: Proposal, Negotiation". */}
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          className="w-full justify-between font-normal"
+        >
+          <span className="min-w-0 truncate">
+            <span className="sr-only">{field.label}: </span>
+            <span className={cn(!values && "text-muted-foreground")}>
+              {values || "Pick a value"}
+            </span>
+          </span>
+          <ChevronDownIcon
+            data-icon="inline-end"
+            className="text-muted-foreground"
+          />
+        </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-popover-sm p-0">
         <FilterValueEditor

@@ -22,7 +22,7 @@ const FIELDS: FilterField[] = [
 
 const SORTS: SortOption[] = [
   { value: "name", label: "Name" },
-  { value: "amount", label: "Amount", starts: "desc" },
+  { value: "amount", label: "Amount" },
 ]
 
 function ToolbarDrawing() {

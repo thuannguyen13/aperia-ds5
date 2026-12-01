@@ -1,5 +1,15 @@
 import { useState } from "react"
-import { ListToolbar } from "aperia-ds5"
+import { CheckIcon, SearchIcon } from "lucide-react"
+import {
+  Checkbox,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  ListToolbar,
+} from "aperia-ds5"
 import type { FilterField, FilterRule } from "aperia-ds5"
 import { DoDont, LiveOptions } from "../blocks"
 
@@ -44,6 +54,15 @@ function Filters({
   )
 }
 
+/** A filter's list of choices as its panel shows it, in the popover's box. */
+function ChoicePanel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex w-64 flex-col gap-3 rounded-lg bg-popover p-3 text-sm text-popover-foreground shadow-md ring-[0.5px] ring-border">
+      {children}
+    </div>
+  )
+}
+
 export const filtersExamples = {
   Forms: (
     <LiveOptions
@@ -71,6 +90,53 @@ export const filtersExamples = {
         </div>
       }
       badNote="a select on the row and a Filter button beside it"
+    />
+  ),
+  "Show a filter's choices as boxes to tick": (
+    <DoDont
+      good={
+        <ChoicePanel>
+          <FieldGroup
+            data-slot="checkbox-group"
+            role="group"
+            aria-label="Status"
+          >
+            {["Open", "Closed"].map((choice) => (
+              <Field key={choice} orientation="horizontal">
+                <Checkbox
+                  id={`do-${choice}`}
+                  defaultChecked={choice === "Closed"}
+                />
+                <FieldLabel htmlFor={`do-${choice}`} className="font-normal">
+                  {choice}
+                </FieldLabel>
+              </Field>
+            ))}
+          </FieldGroup>
+        </ChoicePanel>
+      }
+      goodNote="two boxes to tick, with no search"
+      bad={
+        <ChoicePanel>
+          <InputGroup>
+            <InputGroupAddon>
+              <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupInput
+              placeholder="Search Status"
+              aria-label="Search Status"
+            />
+          </InputGroup>
+          <div className="flex flex-col">
+            <span className="py-1.5">Open</span>
+            <span className="flex items-center justify-between py-1.5">
+              Closed
+              <CheckIcon className="size-4" />
+            </span>
+          </div>
+        </ChoicePanel>
+      }
+      badNote="plain lines under a search, with a check only on the picked one"
     />
   ),
 }

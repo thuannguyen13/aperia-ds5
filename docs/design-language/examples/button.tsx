@@ -162,7 +162,7 @@ export const buttonExamples = {
       }
       goodNote="hover it"
       bad={
-        <Button variant="ghost" size="icon-sm" aria-label="Edit Task">
+        <Button variant="ghost" size="icon" aria-label="Edit Task">
           <PencilIcon />
         </Button>
       }

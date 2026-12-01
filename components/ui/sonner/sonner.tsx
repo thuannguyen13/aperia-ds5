@@ -167,6 +167,7 @@ function toastNotification({
     const text = `${plural(notificationsMore, "more new notification", "more new notifications")}.`
     return sonnerToast(
       onMore ? (
+        // eslint-disable-next-line aperia/no-hand-built-control -- the toast's whole text opens it: the toast is the control, and a Button would draw a button inside the toast
         <button
           type="button"
           className="text-left"
@@ -190,6 +191,7 @@ function toastNotification({
     notificationsShown.delete(id)
   }
   return sonnerToast(
+    // eslint-disable-next-line aperia/no-hand-built-control -- the toast's whole text opens it: the toast is the control, and a Button would draw a button inside the toast
     <button
       type="button"
       aria-label={label}

@@ -67,7 +67,7 @@ export const Checked: Story = {
 /** A disabled box, unchecked and checked. */
 export const Disabled: Story = {
   render: () => (
-    <div className="flex flex-col gap-3">
+    <FieldGroup data-slot="checkbox-group">
       <Field orientation="horizontal" className="w-fit" data-disabled="true">
         <Checkbox id="off" disabled />
         <FieldLabel htmlFor="off">Unchecked</FieldLabel>
@@ -76,7 +76,7 @@ export const Disabled: Story = {
         <Checkbox id="on" disabled defaultChecked />
         <FieldLabel htmlFor="on">Checked</FieldLabel>
       </Field>
-    </div>
+    </FieldGroup>
   ),
 }
 
@@ -98,7 +98,7 @@ export const WithDescription: Story = {
 /** A choice card for each option that needs a title and a line of explanation. The whole card is the target. */
 export const AsChoiceCards: Story = {
   render: () => (
-    <FieldGroup className="w-96 gap-3">
+    <FieldGroup data-slot="checkbox-group" className="w-96">
       {[
         ["in-app", "In-app alerts", "Shown in the notification panel."],
         ["email", "Email alerts", "Sent to the address on your account."],

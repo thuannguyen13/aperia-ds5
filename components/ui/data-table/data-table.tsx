@@ -202,6 +202,9 @@ const plainCell = ({ renderValue }: { renderValue: () => unknown }) =>
 const dataTableDefaultColumn = <TData extends RowData>() => ({
   filterFn: filterFn_dataTable<TData>(),
   cell: plainCell,
+  // Aperia: every column sorts ascending first, numbers too, where TanStack starts a number descending (decided
+  // 2026-11-30): one direction rule for the headings and Sort.
+  sortDescFirst: false,
 })
 
 /**
@@ -334,7 +337,7 @@ type DataTableToolbarProps<TData extends RowData> = {
    * save a view or reorder columns, which an app builds for itself when a list needs them.
    */
   columnsMenu?: boolean
-  /** More controls for the toolbar's slot, before the Columns menu and Sort, such as a Board and Table switch. */
+  /** More controls for the toolbar's slot, before the Columns menu and Sort, for an app's own control. */
   children?: React.ReactNode
   className?: string
 }
@@ -423,8 +426,6 @@ function DataTableToolbar<TData extends RowData>({
             onChange: setRules,
           }
         }
-        shown={table.getFilteredRowModel().rows.length}
-        total={table.getCoreRowModel().rows.length}
         sort={
           sort && {
             fields: sort,
@@ -451,7 +452,7 @@ function DataTableToolbar<TData extends RowData>({
  * A data table: `DataTableToolbar` (the list's toolbar: search, filters, Sort and the list's actions),
  * the table, and `DataTablePagination` (the count, the pages and Rows per Page) in the table's card footer. The column headings sort too
  * (`headingSort`, on by default), the same columns `sort` lists, sharing the Sort button's one sort; with no `sort`,
- * every column that can sort sorts from its heading. A heading's own direction, then the other, then the list's own
+ * every column that can sort sorts from its heading. A heading sorts ascending, then descending, then the list's own
  * order, with or without a Sort button. A list with no
  * rows at all shows its empty state alone, with no toolbar, headings or footer. Built only from the parts this module
  * exports, so a table built from them looks the same.
@@ -477,7 +478,7 @@ function DataTable<TData extends RowData>({
   filters?: DataTableFilters
   /**
    * The Sort button, whose menu lists every column that can sort, the same columns whose headings sort. `true` names
-   * each by its heading. A list of fields changes a column's label, first direction (`starts`) or place in the menu,
+   * each by its heading. A list of fields changes a column's label or place in the menu,
    * and never leaves a column out: the columns it does not name follow in column order, and a field for a column that
    * cannot sort is ignored. A column leaves both with `enableSorting: false`. Left out, the list has no Sort button.
    */
@@ -489,8 +490,8 @@ function DataTable<TData extends RowData>({
   /**
    * Lets the column headings sort the table. On by default. With `sort`, the headings it names sort the same one sort
    * as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, and every column
-   * that can sort sorts from its heading. A heading sorts in its own direction, then the other, then back to the list's
-   * own order. `false` keeps the headings plain text.
+   * that can sort sorts from its heading. A heading sorts ascending, then descending, then back to the list's own
+   * order. `false` keeps the headings plain text.
    */
   headingSort?: boolean
   /**
@@ -556,7 +557,7 @@ const cellClassOf = (column: { columnDef: { meta?: unknown } }) =>
 
 /**
  * The Sort button's fields for a data table: every visible column that can sort, the same columns whose headings sort,
- * so Sort and the headings never list different columns. `overrides` changes a column's `label`, `starts` or place:
+ * so Sort and the headings never list different columns. `overrides` changes a column's `label` or place:
  * the columns it names come first in its order, the rest follow in column order, and a field for a column that cannot
  * sort is ignored. Pass the result to both `DataTableToolbar` and `DataTableContent` as `sort`.
  */
@@ -571,25 +572,18 @@ function dataTableSortFields<TData extends RowData>(
   const named = overrides.filter((field) => byId.has(field.value))
   const namedIds = new Set(named.map((field) => field.value))
   return [
-    ...named.map((field) => ({
-      ...field,
-      starts: field.starts ?? byId.get(field.value)!.getFirstSortDir(),
-    })),
+    ...named.map((field) => ({ value: field.value, label: field.label })),
     ...sortable
       .filter((column) => !namedIds.has(column.id))
-      .map((column) => ({
-        value: column.id,
-        label: columnName(column),
-        starts: column.getFirstSortDir(),
-      })),
+      .map((column) => ({ value: column.id, label: columnName(column) })),
   ]
 }
 
 /**
  * A column heading that sorts: a ghost button with the heading's text and an arrow. It sets the table's one sort, the
  * same one Sort sets, so the Sort button names the column as soon as the heading is pressed, and a sort picked in Sort
- * shows on its column's heading. The first press sorts in the field's own direction (`starts`), the next press flips
- * it, and a third returns the list to its own order, which also sets the Sort button back to "Sort". `alone` (a table
+ * shows on its column's heading. The first press sorts ascending, the next descending, and a third returns the list to
+ * its own order, which also sets the Sort button back to "Sort". `alone` (a table
  * with no Sort button) only changes the icon: ⇅ shows at rest.
  */
 function SortHeading<TData extends RowData>({
@@ -607,7 +601,6 @@ function SortHeading<TData extends RowData>({
   alone?: boolean
   children: React.ReactNode
 }) {
-  const starts = field.starts ?? "asc"
   const sorted = table.store.state.sorting[0]
   const direction =
     sorted?.id === field.value ? (sorted.desc ? "desc" : "asc") : undefined
@@ -637,16 +630,12 @@ function SortHeading<TData extends RowData>({
       // Pulled out by its own padding on the text's side, so the heading's text stays on the column's line.
       className={cn("group/sort", end ? "-mr-2.5" : "-ml-2.5")}
       onClick={() =>
-        // Aperia: one cycle, with or without a Sort button: own direction, then the other, then the list's own order.
+        // Aperia: one cycle, with or without a Sort button, the same for every column (decided 2026-11-30): ascending,
+        // then descending, then the list's own order.
         table.setSorting(
-          direction && direction !== starts
+          direction === "desc"
             ? []
-            : [
-                {
-                  id: field.value,
-                  desc: direction ? direction === "asc" : starts === "desc",
-                },
-              ]
+            : [{ id: field.value, desc: direction === "asc" }]
         )
       }
     >
@@ -705,9 +694,8 @@ function DataTableContent<TData extends RowData>({
   table: DataTableInstance<TData>
   /**
    * Which headings sort the table. The list's sort fields, beside a Sort button: each heading a field names sorts the
-   * same one sort. `true`, for a table with no Sort button: every column that can sort sorts from its heading (its first
-   * direction is TanStack's, ascending for text). Either way a heading sorts in its own direction, then the other, then
-   * returns the list to its own order. Leave out for plain headings.
+   * same one sort. `true`, for a table with no Sort button: every column that can sort sorts from its heading. Either
+   * way a heading sorts ascending, then descending, then returns the list to its own order. Leave out for plain headings.
    */
   sort?: readonly SortOption[] | true
   /** The empty state of a table with no rows at all, as on `DataTable`. */
@@ -753,7 +741,6 @@ function DataTableContent<TData extends RowData>({
                       ? {
                           value: header.column.id,
                           label: columnName(header.column),
-                          starts: header.column.getFirstSortDir(),
                         }
                       : undefined
                     : sort?.find((each) => each.value === header.column.id)

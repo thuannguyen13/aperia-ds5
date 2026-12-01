@@ -12,7 +12,7 @@ Disabled controls follow one pattern across the interface, so users always learn
 
 - A disabled button, switch, row, or chip opens its reason in a tooltip. The tooltip opens on hover, on keyboard focus, and on a tap.
 - On a touch screen, a tap opens a reason and it stays open until a tap elsewhere closes it, because a finger cannot hover.
-- A blocked menu item stays in its place in the menu. Its reason opens beside it. Selecting the item does nothing, and the menu stays open.
+- A blocked menu item stays in its place in the menu. Its reason opens above it. Selecting the item does nothing, and the menu stays open.
 
 ## The app decides
 
@@ -39,7 +39,7 @@ A value users may not see follows the rule on hiding an amount with its shape on
 | Rule | Why |
 |---|---|
 | Show the reason in a tooltip over a disabled button, a row of a list, a chip, or a switch. | The control stays in its place, and hover, keyboard focus, or a tap opens the reason. |
-| Show the reason in a tooltip beside a blocked item in a menu, such as Delete in a record's More actions menu. | The item keeps its place in the menu, and the menu stays open when users point at it. |
+| Show the reason in a tooltip above a blocked item in a menu, such as Delete in a record's More actions menu. | The item keeps its place in the menu, and the menu stays open when users point at it. |
 | Show the reason in a line under a disabled field, in place of its usual description. | Users read the reason with the field, and the placeholder keeps saying what goes in it. |
 
 ## Rules
@@ -101,7 +101,7 @@ Open it in a read-only sheet, with its fields disabled and Close in place of the
 - A disabled button is a `disabled` [`Button`](../components/button.md) inside a `ReasonTooltip`, never inside a plain tooltip. `ReasonTooltip` makes it reachable, as the rule on keeping a blocked control reachable asks.
 - [`RecordActions`](../components/app-shell.md) blocks Delete with `deleteBlocked`, or an action with `blocked`, which is its reason. It leaves out Edit without `onEdit`, Delete without `onDelete`, and any `false` item in `actions`.
 - `IN_USE_DELETE` holds the deleted phrase, which `deleteBlocked` uses. Write the changed and removed phrases as they are above.
-- `BlockedMenuItem` is a blocked item in any `DropdownMenu`. Its `reason` opens beside it, and it refuses its own select.
+- `BlockedMenuItem` is a blocked item in any `DropdownMenu`. Its `reason` opens above it, and it refuses its own select.
 - A field's line is a `FieldDescription` under the control, with its `id` in the control's `aria-describedby`. `MoneyField`, `FileDrop`, and `FilePicker` take `reason` themselves.
 - Leave an Add row out of a `Combobox`, and the action out of an `Empty`, for a role that can never add.
 - A read-only sheet is `SheetForm` with `readOnly`. Closing it never shows Unsaved Changes.

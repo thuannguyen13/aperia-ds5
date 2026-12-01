@@ -89,7 +89,7 @@ const FIELDS: FilterField<Prospect>[] = [
 ]
 
 // Sort lists every column that can sort, the same as the headings; this only starts Monthly Volume at the largest.
-const SORT = [{ value: "volume", label: "Monthly Volume", starts: "desc" }] as const
+const SORT = [{ value: "volume", label: "Monthly Volume" }] as const
 
 const COLUMNS: ColumnDef<DataTableFeatures, Prospect>[] = [
   {

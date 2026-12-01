@@ -39,8 +39,8 @@ import {
   useDataTable,
 } from "aperia-ds5/data-table"
 
-// Only to change a column's label, first direction or place in Sort's menu. Every column that can sort is listed anyway.
-const SORT = [{ value: "volume", label: "Volume", starts: "desc" }] as const
+// Only to change a column's label or place in Sort's menu. Every column that can sort is listed anyway.
+const SORT = [{ value: "volume", label: "Volume" }] as const
 
 export function MerchantTable() {
   const table = useDataTable({ columns, data: merchants })

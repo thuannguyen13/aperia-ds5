@@ -44,9 +44,9 @@
       "note": ""
     },
     "get-started/for-developers.md": {
-      "state": "reviewed",
+      "state": "changed",
       "date": "2026-11-30",
-      "note": ""
+      "note": "New section Set the viewport: the viewport meta with interactive-widget for Android, and why iPad needs nothing. New section Use the agent skill: what the skill is, setup, use, and updates."
     },
     "get-started/status.md": {
       "state": "changed",
@@ -66,7 +66,7 @@
     "foundations/accessibility.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. Touch target rule is now 40 with 4 between. "
+      "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. Touch target rule is now 40 with 4 between. Every control the library ships now grows to 40 on touch; flush rows are 44; small buttons in a field take taps on a 40 area. Buttons in a field, a table row or heading, or an item's actions keep their size and take taps on a 40 area. Flush full-width rows are 40, as menu items. Touch spec is now look 36, tap 40 (rows 36, flush). Touch sizes follow the main pointer; a tablet with a keyboard or trackpad keeps mouse sizes."
     },
     "foundations/app-shell.md": {
       "state": "changed",
@@ -81,7 +81,7 @@
     "foundations/screen-sizes.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. "
+      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. Typed text row: 16 on touch, 14 with a mouse, at every width."
     },
     "foundations/color.md": {
       "state": "reviewed",
@@ -94,9 +94,9 @@
       "note": ""
     },
     "foundations/spacing-and-sizes.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A table cell's padding (16 a side, 8 above and below, 12 at a small card's edge) is stated under Padding."
     },
     "foundations/surfaces-and-elevation.md": {
       "state": "changed",
@@ -149,9 +149,9 @@
       "note": "No Results now replaces the table with its column headings too (owner, 2026-11-30). DataTable's title is No Items. "
     },
     "foundations/disabled-with-a-reason.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-11-30",
+      "note": "A blocked menu item's reason opens above it, so it fits a phone."
     },
     "Components/Overview": {
       "state": "reviewed",
@@ -161,7 +161,7 @@
     "components/button.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table."
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/button-group.md": {
       "state": "look-again",
@@ -170,8 +170,8 @@
     },
     "components/toggle.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen a toggle is at least 40 wide and tall; size table has a touch column. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/toggle-group.md": {
       "state": "look-again",
@@ -181,7 +181,7 @@
     "components/dropdown-menu.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. Items 36 tall on a touch screen. Items 32 with a mouse. At most 10 items, then scrolls."
     },
     "components/alert.md": {
       "state": "look-again",
@@ -236,7 +236,7 @@
     "components/card.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). "
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. "
     },
     "components/item.md": {
       "state": "look-again",
@@ -245,28 +245,28 @@
     },
     "components/dialog.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Unsaved Changes wording follows the UI Style Guide; Rewritten after review, with its sizes and the guard against losing changes."
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Unsaved Changes wording follows the UI Style Guide; Rewritten after review, with its sizes and the guard against losing changes. A software keyboard no longer covers the dialog."
     },
     "components/alert-dialog.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A software keyboard no longer covers the dialog."
     },
     "components/sheet.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard."
     },
     "components/popover.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A software keyboard takes the room under the trigger. A scroll that reaches the popover's end stops there."
     },
     "components/accordion.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Headings are 40 on touch (were 44). Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/collapsible.md": {
       "state": "look-again",
@@ -275,13 +275,13 @@
     },
     "components/tabs.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/app-shell.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. Touch: pane header 48, button 40. The phone bar, the card, and the back link on a phone. The pane header follows Breadcrumb's phone rule. The pane header is 48 at every input, the breadcrumb centered in its 40 row; the phone bar is 48. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the pane header is 52 and its button 44. AppAccount removed. Touch: pane header 48, button 40. The phone bar, the card, and the back link on a phone. The pane header follows Breadcrumb's phone rule. The pane header is 48 at every input, the breadcrumb centered in its 40 row; the phone bar is 48. The pane header's breadcrumb is the Breadcrumb as it ships. "
     },
     "components/sidebar.md": {
       "state": "look-again",
@@ -296,27 +296,27 @@
     "components/breadcrumb.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles removed: they repeated Page Layout; \"users\" for people. New phone rule: the way back (BreadcrumbBack) and the ellipsis menu (BreadcrumbTrail). "
+      "note": "Principles removed: they repeated Page Layout; \"users\" for people. New phone rule: the way back (BreadcrumbBack) and the ellipsis menu (BreadcrumbTrail). The way back looks like a crumb's link (muted, normal weight). "
     },
     "components/pagination.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen every link is at least 40, with 4 between; size table has a touch column. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/command.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles removed: they repeated Global Search and Empty States; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles removed: they repeated Global Search and Empty States; \"users\" for people. On a touch screen the search field and each item are 40 tall. The search field's text links Input's text-size sentence. Touch spec is now look 36, tap 40 (rows 36, flush). At most 10 items under the field (was 288)."
     },
     "components/checkbox.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. A list of boxes is a checkbox-group FieldGroup, 4 apart with a mouse, flush on touch; new rule: leave the space between options to the group. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/radio-group.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Options are 4 apart with a mouse, flush on touch (44 rows); new rule: leave the space between options to the group. Choice cards 12 apart by default. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/switch.md": {
       "state": "look-again",
@@ -325,13 +325,13 @@
     },
     "components/select.md": {
       "state": "changed",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards."
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards. On a touch screen the select and its options are 40 tall; size table has a touch column. Touch spec is now look 36, tap 40 (rows 36, flush). Options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls. No scroll arrows: 10 whole options, then a scrollbar."
     },
     "components/combobox.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen the field and options are 40 tall; a chip's remove button takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Field and options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls (was about 12)."
     },
     "components/slider.md": {
       "state": "no-guidance",
@@ -340,23 +340,23 @@
     },
     "components/calendar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each day and arrow is 40. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/date-picker.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the field is 40 tall and each day 40. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/input.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen an input is 40 tall. Text is 16 on touch and 14 with a mouse at every width (was 16 below 768). Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/input-group.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the group is 40 tall and its buttons take taps on a 40 area; button size table has a touch column. Its text links Input's text-size sentence. Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/input-otp.md": {
       "state": "no-guidance",
@@ -365,18 +365,18 @@
     },
     "components/textarea.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Its text links Input's text-size sentence."
     },
     "components/field.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Option rows are 40 on touch (were 44). Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/label.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles removed: they repeated Field and Copy; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles removed: they repeated Field and Copy; \"users\" for people. Option rows are 40 on touch (were 44). Touch spec is now look 36, tap 40 (rows 36, flush)."
     },
     "components/avatar.md": {
       "state": "look-again",
@@ -396,7 +396,7 @@
     "components/data-table.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. "
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction."
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -516,12 +516,12 @@
     "patterns/filters.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. The sheet's count says items. "
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. The sheet's count says items. A filter's choices are boxes to tick (radio buttons for yes or no), with a search only above 8; the phone step has Operator (a select) and Value; new rule Show a filter's choices as boxes to tick. "
     },
     "patterns/sort.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. "
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. Sort is now a menu: picks keep it open; Ascending and Descending stay in place, disabled with a reason, in the list's own order; the columns scroll between Sort By and the direction. Items 32 with a mouse. At most 10 columns at a time. Every sort starts ascending; switching columns keeps the direction; the starts rule and prop are gone. On a phone, Sort is a bottom sheet with a draft and Apply Sort."
     },
     "patterns/paging.md": {
       "state": "look-again",

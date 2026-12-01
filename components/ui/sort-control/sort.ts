@@ -7,13 +7,12 @@ export type SortDirection = "asc" | "desc"
 export type SortValue = number | string | Date | null | undefined
 
 /**
- * A field the list can sort by, as the Sort control lists it. `starts` is the direction picking it begins with, such as
- * highest first for an amount or newest first for a date; A to Z when left out.
+ * A field the list can sort by, as the Sort control lists it. Every field starts ascending (decided 2026-11-30): picking
+ * a field from the list's own order sorts it ascending, and switching fields keeps the direction users had.
  */
 export type SortOption = {
   value: string
   label: string
-  starts?: SortDirection
 }
 
 /** A field with how to read it: `read` gives a row's value, and an empty one (null, undefined or "") sorts lowest. */

@@ -17,6 +17,7 @@
 - Below 768 wide, a bar in the shell's color sits above the pane, 48 tall. The sidebar's button sits at the bar's start, 4 from the screen's edge, and opens the sidebar. The bar's content sits at its left, right after the button, and its buttons at its right end.
 - On a phone, the page runs edge to edge under the bar, with rounded top corners. Only the pane scrolls; the bar stays in place.
 - On a phone, the trigger's icon, the breadcrumb's way back and the page's content start 16 from the screen's edge.
+- The pane header's breadcrumb is the [Breadcrumb](breadcrumb.md) as it ships, with no look of its own.
 - The pane header shows no sidebar button, and its breadcrumb follows the phone rule on [Breadcrumb](breadcrumb.md).
 - From 768 wide, there is no phone bar, and the pane header shows the breadcrumb.
 - The pane header is 48 tall at every width, with its breadcrumb centered in the 40 row inside it.

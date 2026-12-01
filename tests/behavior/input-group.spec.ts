@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory } from "../support"
+import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Input Group: docs/design-language/pages/components/input-group.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Input Group Disabled (a group whose input is disabled, one whose input works beside a disabled
@@ -54,5 +54,63 @@ test.describe("States and feedback", () => {
     expect(await strength(page, "#off-group")).toBe(0.5)
     expect(await strength(page, "#off-prefix"), "the addon is not dimmed a second time").toBe(0.5)
     expect(await strength(page, "#button-off-group"), "a disabled button alone leaves the group").toBe(1)
+  })
+})
+
+// Touch targets. Stories: Tests/Touch Targets' Field Buttons (a field with Copy, an icon-xs Clear and Send inside it).
+const FIELD_BUTTONS = "tests-touch-targets--field-buttons"
+const TOUCH_SENTENCE =
+  "On a touch screen, the group is 36 tall and takes taps 2 past its border, 40 in all, and a button in it keeps its size and takes taps on an area at least 40 wide and tall. With a mouse, the group is 32."
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, FIELD_BUTTONS)
+    expect(await isCoarse(page)).toBe(true)
+    expect((await sizeOf(page.locator("[data-slot=input-group]"))).height).toBe(36)
+    expect((await sizeOf(page.locator("[data-slot=input-group-control]"))).height, "its input takes taps on 40").toBe(40)
+    for (const size of ["xs", "icon-xs"]) {
+      expect((await sizeOf(page.locator(`[data-test="${size}"]`))).height, `${size} keeps its size`).toBe(24)
+      const area = await tapAreaOf(page.locator(`[data-test="${size}"]`))
+      expect(area.height, `${size} takes taps 40 tall`).toBeGreaterThanOrEqual(40)
+      expect(area.width, `${size} takes taps 40 wide`).toBeGreaterThanOrEqual(40)
+    }
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, FIELD_BUTTONS)
+    expect((await sizeOf(page.locator("[data-slot=input-group]"))).height).toBe(32)
+    expect(await tapAreaOf(page.locator('[data-test="icon-xs"]'))).toEqual({ width: 24, height: 24 })
+  })
+})
+
+// A tap just outside the field's border, 1px above it.
+const TAP_OUTSIDE = "On a touch screen, a tap 1px outside the field's border still lands in its input. With a mouse, a click there does not."
+async function justAbove(page: import("@playwright/test").Page) {
+  const group = (await page.locator("[data-slot=input-group]").boundingBox())!
+  const input = (await page.locator("[data-slot=input-group-control]").boundingBox())!
+  return { x: input.x + input.width / 2, y: group.y - 1 }
+}
+
+test.describe("Interaction, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TAP_OUTSIDE, async ({ page }) => {
+    await openStory(page, FIELD_BUTTONS)
+    const { x, y } = await justAbove(page)
+    await page.touchscreen.tap(x, y)
+    await expect(page.locator("[data-slot=input-group-control]")).toBeFocused()
+  })
+})
+
+test.describe("Interaction, with a mouse", () => {
+  test.use(MOUSE)
+  test(TAP_OUTSIDE, async ({ page }) => {
+    await openStory(page, FIELD_BUTTONS)
+    const { x, y } = await justAbove(page)
+    await page.mouse.click(x, y)
+    await expect(page.locator("[data-slot=input-group-control]")).not.toBeFocused()
   })
 })

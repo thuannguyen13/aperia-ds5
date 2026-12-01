@@ -147,7 +147,7 @@ test.describe("Layout and sizing", () => {
     test.use(PHONE)
 
     for (const id of ["check-long", "radio-long", "switch-long", "check-short", "switch-short"]) {
-      test(`A choice lines up with its label's first line, and the row is at least 44 tall with the label filling it (${id})`, async ({ page }) => {
+      test(`A choice lines up with its label's first line, and the row is at least 36 tall with the label filling it (${id})`, async ({ page }) => {
         await openStory(page, LONG)
         const m = await middles(page, id)
         expect(Math.abs(m.control - m.line)).toBeLessThanOrEqual(1.5)
@@ -156,12 +156,12 @@ test.describe("Layout and sizing", () => {
           const own = l.getBoundingClientRect()
           return { row: Math.round(field.height), label: Math.round(own.height) }
         })
-        expect(row.row).toBeGreaterThanOrEqual(44)
+        expect(row.row).toBeGreaterThanOrEqual(36)
         expect(row.label, "the label fills the row, one tap target").toBe(row.row)
       })
     }
 
-    test("A choice beside a one-line label is centered in its 44 row", async ({ page }) => {
+    test("A choice beside a one-line label is centered in its 36 row", async ({ page }) => {
       await openStory(page, LONG)
       const control = await boxOf(page, "#check-short")
       const row = await label(page, "check-short").evaluate((l) => {

@@ -180,6 +180,16 @@
   --panel-out: 150ms;
   --rail-duration: 250ms;
   --rail-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* A row in a menu or a list of options: 32 with a mouse, 36 on a touch screen. A list shows 10 of them before it
+     scrolls, so its cap follows the row. */
+  --list-row: 2rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --list-row: 2.25rem;
+  }
 }
 
 .dark {

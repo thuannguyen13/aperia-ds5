@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf } from "../support"
+import { test, expect, openStory, settle, boxOf, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Date Picker: docs/design-language/pages/components/date-picker.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/date-picker): Default (Due Date, 11/25/2026), Empty, Date Range (11/01 to 11/30/2026),
@@ -264,5 +264,32 @@ test.describe("Interaction", () => {
     await settle(page)
     await expect(calendar(page)).toHaveCount(0)
     await expect(fieldOf(page)).not.toBeFocused()
+  })
+})
+
+// Touch targets.
+const TOUCH_SENTENCE =
+  "On a touch screen, the date picker looks 36 tall and takes taps on 40, and each day and arrow of its calendar is 36 wide and tall. With a mouse, it is 32."
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, DEFAULT)
+    expect(await isCoarse(page)).toBe(true)
+    const trigger = page.locator("[data-slot=date-picker]")
+    expect((await sizeOf(trigger)).height).toBe(36)
+    expect((await tapAreaOf(trigger)).height).toBe(40)
+    await trigger.tap()
+    const day = page.locator("[data-slot=calendar] [data-day] button, [data-slot=calendar] button[data-day]").first()
+    await expect(day).toBeVisible()
+    expect(await sizeOf(day)).toEqual({ width: 36, height: 36 })
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, DEFAULT)
+    expect((await sizeOf(page.locator("[data-slot=date-picker]"))).height).toBe(32)
   })
 })

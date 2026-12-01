@@ -54,7 +54,9 @@ function Calendar({
       className={cn(
         // Aperia: no fill of its own (shadcn: bg-background, transparent in a card or popover). `--background` is the
         // gray page here and cards, popovers and controls are white, so the calendar shows what it sits on.
-        "group/calendar p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)]",
+        // Aperia: each day and arrow looks 36 on a touch screen (`pointer: coarse`), 28 with a mouse; an arrow takes
+        // taps 2px past its edge, as every Button. Days sit flush, a grid of rows.
+        "group/calendar p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] pointer-coarse:[--cell-size:--spacing(9)]",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className

@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/field/field-control"
 import { ReasonHost } from "@/components/ui/reason-tooltip/reason-host"
 import { endWithEllipsis } from "@/lib/end-with-ellipsis"
+import { TOUCH_AREA } from "@/lib/touch"
 import { mergeProps } from "@base-ui/react/merge-props"
 
 const Combobox = ComboboxPrimitive.Root
@@ -250,11 +251,12 @@ function ComboboxContent({
 
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
-    // Aperia: about 12 rows before it scrolls (shadcn's about 8).
+    // Aperia: at most 10 rows (`--list-row`, 32 with a mouse and 36 on touch) and the list's padding, and never more than
+    // the room on the screen: 10 rows; past that, typing or search finds faster than scrolling.
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(112)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
+        "no-scrollbar max-h-[min(calc(var(--list-row)*10+0.5rem),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
         className
       )}
       {...props}
@@ -355,11 +357,11 @@ function ComboboxItem({
   ...props
 }: ComboboxPrimitive.Item.Props) {
   return (
-    // Aperia: as tall as SelectItem (gap-1.5 py-1.5 pl-2), so both dropdowns have one row.
+    // Aperia: as tall as SelectItem (gap-1.5 py-1.5 pl-2), so both dropdowns have one row: 36 on a touch screen.
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1.5 pr-8 pl-2 text-sm outline-hidden select-none pointer-coarse:min-h-9 data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -444,7 +446,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "group/combobox-chips flex min-h-8 flex-wrap items-center gap-1 rounded-lg bg-control px-2.5 py-1 text-sm shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] focus-within:ring-3 focus-within:inset-ring-1 focus-within:ring-ring/50 focus-within:inset-ring-ring has-aria-invalid:ring-3 has-aria-invalid:inset-ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:inset-ring-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
+        "group/combobox-chips flex min-h-8 pointer-coarse:min-h-9 flex-wrap items-center gap-1 rounded-lg bg-control px-2.5 py-1 text-sm shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] focus-within:ring-3 focus-within:inset-ring-1 focus-within:ring-ring/50 focus-within:inset-ring-ring has-aria-invalid:ring-3 has-aria-invalid:inset-ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:inset-ring-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -475,7 +477,8 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
+          // Aperia: on a touch screen the chip keeps its size and its remove button takes taps on a 40 area around it.
+          className={cn("-ml-1 opacity-50 hover:opacity-100", TOUCH_AREA)}
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none" />
@@ -494,7 +497,7 @@ function ComboboxChipsInput({
   const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
   return (
     // Aperia: the placeholder is muted, as in every field; after a chip the input takes no width until focused, so it
-    // does not wrap to a line of its own at the end of a full row.
+    // does not wrap to a line of its own at the end of a full row. Its text is 16 on a touch screen, as Input's.
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
       onKeyDown={(event) => {
@@ -502,7 +505,7 @@ function ComboboxChipsInput({
         keepPickOnEscape(event)
       }}
       className={cn(
-        "min-w-16 flex-1 outline-none group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 placeholder:text-muted-foreground group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
+        "min-w-16 flex-1 text-sm outline-none pointer-coarse:text-base group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 placeholder:text-muted-foreground group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
         className
       )}
       {...props}

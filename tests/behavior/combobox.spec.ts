@@ -1,5 +1,7 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, linesOf, endsInEllipsis } from "../support"
+import { test, expect, openStory, settle, boxOf, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
+import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
 // Combobox: docs/design-language/pages/components/combobox.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/combobox): Default (State, nothing picked), With Clear (Texas picked, a clear button),
@@ -418,3 +420,95 @@ test.describe("Interaction", () => {
     expect(label, "the label dims with it").toBe("0.5")
   })
 })
+
+// A software keyboard, simulated (tests/support/keyboard.ts), over the bottom 400 of a phone's screen. The button sits a
+// little above the middle (Tests/Software Keyboard, Low On The Screen), so the room under it is covered. Floating UI
+// reads the visual viewport, which is what this proves; it cannot prove what Safari reports.
+const PHONE_SCREEN = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }
+const LOW = "tests-software-keyboard--low-on-the-screen"
+
+test.describe("With a software keyboard open", () => {
+  test.use(PHONE_SCREEN)
+
+  for (const when of ["before", "after"] as const) {
+    test(`The list opens just under the field and is as wide as the field. When there is no room below, it opens above the field (the keyboard opens ${when} it)`, async ({ page }) => {
+      await fakeVisualViewport(page)
+      await openStory(page, LOW)
+      if (when === "before") await openKeyboard(page, 400)
+      await page.getByRole("combobox", { name: "State" }).click()
+      await expect(page.locator("[data-slot=combobox-content]")).toBeVisible()
+      if (when === "after") await openKeyboard(page, 400)
+      await expect
+        .poll(async () => {
+          const box = await boxInView(page, "[data-slot=combobox-content]")
+          return box.top >= 0 && box.bottom <= box.visible
+        }, { message: "inside the part of the screen above the keyboard" })
+        .toBe(true)
+    })
+  }
+})
+
+// Touch targets. Stories (components/ui/combobox): Default and Multiple.
+const TOUCH_SENTENCE =
+  "On a touch screen, the field and each option are at least 36 tall, and a chip's remove button takes taps on an area 40 wide and tall. With a mouse, the field and each option are 32."
+
+test.describe("Layout and sizing, on a touch screen", () => {
+  test.use(TOUCH)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, "components-selection-combobox--multiple")
+    expect(await isCoarse(page)).toBe(true)
+    expect((await sizeOf(page.locator("[data-slot=combobox-chips]"))).height).toBe(36)
+    expect(await tapAreaOf(page.locator("[data-slot=combobox-chip-remove]"))).toEqual({ width: 40, height: 40 })
+    await openStory(page, "components-selection-combobox--default")
+    const field = page.locator("[data-slot=input-group]").first()
+    expect((await sizeOf(field)).height).toBe(36)
+    await page.getByRole("combobox").first().tap()
+    const options = page.getByRole("option")
+    await expect(options.first()).toBeVisible()
+    expect((await sizeOf(options.first())).height).toBeGreaterThanOrEqual(36)
+  })
+})
+
+test.describe("Layout and sizing, with a mouse", () => {
+  test.use(MOUSE)
+  test(TOUCH_SENTENCE, async ({ page }) => {
+    await openStory(page, "components-selection-combobox--multiple")
+    expect((await sizeOf(page.locator("[data-slot=combobox-chips]"))).height).toBe(32)
+    expect(await tapAreaOf(page.locator("[data-slot=combobox-chip-remove]"))).toEqual({ width: 24, height: 24 })
+    await openStory(page, "components-selection-combobox--default")
+    expect((await sizeOf(page.locator("[data-slot=input-group]"))).height, "the field").toBe(32)
+    await page.getByRole("combobox").first().click()
+    const options = page.getByRole("option")
+    await expect(options.first()).toBeVisible()
+    for (const option of await options.all()) expect((await sizeOf(option)).height, "an option").toBe(32)
+  })
+})
+
+// The 10-row cap (tests/support/long-lists.ts). Stories: Tests/Long Lists.
+const TEN_ROWS = "A list shows at most 10 options and scrolls the rest, and is never taller than the room on the screen."
+
+for (const [input, device] of [
+  ["with a mouse", { viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false }],
+  ["on a touch screen", { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }],
+] as const) {
+  test.describe(`Ten rows, ${input}`, () => {
+    test.use(device)
+
+    test(TEN_ROWS, async ({ page }) => {
+      const coarse = device.hasTouch
+      await openStory(page, LONG_LISTS)
+      await page.getByRole("combobox", { name: "Long Combobox" }).click()
+      await expect(page.locator("[data-slot=combobox-list]").first()).toBeVisible()
+      const long = await heightOf(page, "[data-slot=combobox-list]", "[data-slot=combobox-list]")
+      expect(long.height, "10 rows and the padding").toBe(tenRows(coarse))
+      expect(long.scrolls, "the rest scroll").toBe(true)
+      await page.keyboard.press("Escape")
+      await expect(page.locator("[data-slot=combobox-list]")).toHaveCount(0)
+      await page.getByRole("combobox", { name: "Short Combobox" }).click()
+      await expect(page.locator("[data-slot=combobox-list]").first()).toBeVisible()
+      const short = await heightOf(page, "[data-slot=combobox-list]", "[data-slot=combobox-list]")
+      expect(short.height, "5 rows hug their content").toBeLessThan(tenRows(coarse))
+      expect(short.scrolls).toBe(false)
+    })
+  })
+}

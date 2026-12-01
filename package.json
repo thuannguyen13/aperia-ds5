@@ -13,6 +13,10 @@
     "plugins/aperia-ds5/skills/design/SKILL.md",
     "bin",
     "eslint-config",
+    "eslint-rules/button-size-in-context.mjs",
+    "eslint-rules/control-in-field.mjs",
+    "eslint-rules/no-hand-built-control.mjs",
+    "eslint-rules/no-size-override.mjs",
     "eslint-rules/split-container-step.mjs",
     "eslint-rules/toggle-group-required.mjs"
   ],

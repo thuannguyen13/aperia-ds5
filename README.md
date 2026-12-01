@@ -161,7 +161,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-### 4. Import components
+### 4. Set the viewport
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+```
+
+In Next.js: `export const viewport = { width: "device-width", initialScale: 1, interactiveWidget: "resizes-content" }`
+in the root layout. `interactive-widget` makes Android Chrome shrink the page when the software keyboard opens; iPad and
+iPhone Safari ignore it and open the keyboard over the page, and the library's dialogs and sheets move above it on
+their own (`lib/visual-viewport.ts`).
+
+### 5. Import components
 
 ```tsx
 import { Button, Badge, Card, Input } from "aperia-ds5"

@@ -90,7 +90,7 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 
 | Size | Height | For |
 |---|---|---|
-| `sm` | 28 | A group in a toolbar |
+| `sm` | 28 | A group inside a dense row, such as a table row |
 | `default` | 32 | A group beside fields and buttons |
 | `lg` | 36 | A group beside a `lg` button |
 
@@ -126,8 +126,8 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 
 | Rule | Why |
 |---|---|
-| Use `sm` for a group in a toolbar. | Short options keep the toolbar slim. |
-| Use `default` for a group in a row with fields and buttons, and `lg` only beside a `lg` button. | A group takes the height of its row, as the one-height rule on [Button](button.md) says. |
+| Use `default` for a group in a toolbar or in a row with fields and buttons, and `lg` only beside a `lg` button. | A group takes the height of its row, as the one-height rule on [Button](button.md) says. |
+| Use `sm` only inside a dense row, such as a table row, never beside 32 controls. | Beside 32 controls, its smaller labels look like a mistake, as Choosing a size on [Button](button.md) says. |
 
 ## Choosing a spacing
 

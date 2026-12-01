@@ -82,6 +82,7 @@ export function FileDrop({
         <span className="text-sm text-muted-foreground">
           or click to browse
         </span>
+        {/* eslint-disable-next-line aperia/no-hand-built-control -- the browser's file chooser under the drop area, hidden; the area is what users see */}
         <input
           id={id}
           type="file"

@@ -41,7 +41,7 @@ function Menu({
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline">
           {label}
           <ChevronDownIcon data-icon="inline-end" />
         </Button>

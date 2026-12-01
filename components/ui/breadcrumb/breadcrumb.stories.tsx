@@ -86,7 +86,7 @@ export const TwoLevels: Story = {
  */
 export const OnAPhone: Story = {
   render: () => (
-    <Breadcrumb className="text-base">
+    <Breadcrumb>
       <BreadcrumbTrail
         crumbs={[
           { label: "Settings", href: "#settings" },
