@@ -6,11 +6,11 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 /** The badge's parts, numbered like the drawing's markers. */
 const PARTS = [
   <AnatomyPart name="Container">The pill that holds the label.</AnatomyPart>,
-  <AnatomyPart name="Label">
-    The word or two that names the state or the fact.
-  </AnatomyPart>,
   <AnatomyPart name="Icon" optional>
     A symbol before the label, such as a check.
+  </AnatomyPart>,
+  <AnatomyPart name="Label">
+    The word or two that names the state or the fact.
   </AnatomyPart>,
 ]
 
@@ -43,10 +43,10 @@ export const badgeExamples = {
     <Anatomy
       zoom={3}
       legend={PARTS}
-      targets={{ 2: { selector: "[data-slot=badge] > span", side: "top" } }}
+      targets={{ 3: { selector: "[data-slot=badge] > span", side: "top" } }}
     >
       <Badge data-anatomy="1" variant="secondary">
-        <CheckIcon data-anatomy="3" data-icon="inline-start" />
+        <CheckIcon data-anatomy="2" data-icon="inline-start" />
         Approved
       </Badge>
     </Anatomy>

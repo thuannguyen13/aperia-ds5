@@ -109,6 +109,7 @@ When a figure is wider than its tile, make the figure smaller, never cut or brok
 - A title sits 16px from the card's top, sides and whatever comes under it (12px in a small card), and an action centered on its line adds no height.
 - In a collapsible header, the title button's `after:absolute after:inset-0` covers the header. The chevron is the header's last item, and an action sits above the button with `relative z-10`.
 - A card with no header holds only its table or its `CardContent`.
+- A list that shares the page with other sections takes a title in its card, with no divider under it. See [Data Table](data-table.md).
 - A [`Table`](table.md) goes straight inside the card, with no `CardContent`. Other content goes in `CardContent`.
 - [`DataTable`](data-table.md) draws the box around its table itself, so a list page's table takes no `Card` around it.
 - When a card holds a list that runs past one page, put its pager in the card's footer, as Data Table does. That footer keeps the card's `card` fill rather than the muted one, and is as tall as a row, so it reads as the end of the list. Any other card uses its footer only for a line about the card.

@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.4.2
 
 ### New
 
@@ -10,6 +10,14 @@
   scrolls under it, not at the right end or when the table fits. `DataTable` pins a column whose id is `actions`, or one
   with `meta: { pinned: "end" }`, with nothing for apps to add; on `Table`, put `pinned="end"` on the column's
   `TableHead` and `TableCell`s.
+  A heading now hugs only an icon button (or a checkbox, or nothing), not a sorting heading's button with words, so
+  sortable columns keep their room and the actions column is as narrow as its button (it had grown past 100).
+  A column with `pinned="end"` always hugs what it holds (`w-px` unless the app sets a width), so the row's
+  actions sit at its end and a data column takes the table's spare width.
+  The divider runs alongside the body rows only, from the line under the headings down; the pinned heading stays
+  opaque with no divider.
+- **`DataTableContent` takes `card={false}`** to leave out its own card, so its headings, rows and footer sit in a card
+  the app draws, such as a titled card with the toolbar under its title, with no box in a box.
 - **Lint (app config):** `aperia-ds5/control-in-field` (a radio or checkbox sits in a `Field` or `Label`),
   `aperia-ds5/no-size-override` (no type size, height, padding or box size in `className` on `Button`, `Toggle`,
   `ToggleGroupItem`, `Badge`, `Input`, `SelectTrigger`, `TabsTrigger`; use `size`), `aperia-ds5/button-size-in-context`
@@ -50,6 +58,8 @@
 - **Shell:** `SidebarHeader`, `TopBar` and `AppHeader` are 48px at every input (were 40px with a mouse). The sidebar's logo
   has no hover or press fill, and the breadcrumb is the shipped `Breadcrumb` in `text-sm`.
 - **`DatePicker`:** the Clear button is the default size (was `sm`).
+- **Docs:** [Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md) gains the rule "Leave out the divider under a list's
+  title". A list that shares the page with other sections takes a card title, built with `DataTableContent card={false}`.
 - **Docs:** For Developers explains the agent skill: what `aperia-ds5:design` holds, the setup, and how it updates.
 
 ### Fixed

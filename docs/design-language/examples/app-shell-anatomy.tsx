@@ -302,7 +302,14 @@ function ShellSchematic() {
 }
 
 export const appShellAnatomy = (
-  <Anatomy legend={PARTS} names={NAMES} every className="px-6 sm:pr-20">
+  <Anatomy
+    readingOrder={false}
+    readingOrderReason="The zones are numbered from the outer shell in, not by where each starts on screen."
+    legend={PARTS}
+    names={NAMES}
+    every
+    className="px-6 sm:pr-20"
+  >
     <ShellSchematic />
   </Anatomy>
 )

@@ -4,6 +4,8 @@ import {
   Button,
   Card,
   CardContent,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Table,
   TableBody,
@@ -102,6 +104,63 @@ function Heading({ sorts }: { sorts: boolean }) {
     <div className="w-56">
       <DataTableContent table={table} sort={sorts ? true : undefined} />
     </div>
+  )
+}
+
+type Alerted = { name: string; status: string; amount: number }
+
+const ALERTED: Alerted[] = [
+  { name: "Item A", status: "Open", amount: 12400 },
+  { name: "Item B", status: "Open", amount: 8250 },
+  { name: "Item C", status: "Closed", amount: 31000 },
+]
+
+const alertedColumns: ColumnDef<DataTableFeatures, Alerted>[] = [
+  {
+    accessorKey: "name",
+    header: "Name",
+    cell: ({ row }) => <NameLink>{row.original.name}</NameLink>,
+  },
+  { accessorKey: "status", header: "Status" },
+  {
+    accessorKey: "amount",
+    header: "Amount",
+    meta: { align: "right" },
+    cell: ({ row }) => (
+      <span className="tabular-nums">{money(row.original.amount)}</span>
+    ),
+  },
+]
+
+/**
+ * A list in a titled card, from the real parts: the title in a `CardHeader`, the toolbar, then `DataTableContent` with
+ * `card={false}` so the table sits in the app's card with no box in a box. The Do has no divider under the title, so the
+ * title, the toolbar and the headings follow each other 16px apart; the Don't draws one.
+ */
+function TitledList({ divided }: { divided?: boolean }) {
+  const table = useDataTable({ columns: alertedColumns, data: ALERTED })
+  return (
+    <Wide>
+      <Card className="w-full max-w-2xl gap-0 py-0">
+        <CardHeader className={divided ? "border-b py-4" : "py-4"}>
+          <CardTitle>Alerted Items</CardTitle>
+        </CardHeader>
+        <DataTableToolbar
+          table={table}
+          className="px-4 pt-0 pb-4"
+          search={{ placeholder: "Search items" }}
+          filters={{
+            fields: [{ id: "amount", label: "Amount", type: "money" }],
+          }}
+          sort={dataTableSortFields(table)}
+        />
+        <DataTableContent
+          table={table}
+          card={false}
+          footer={<DataTablePagination table={table} />}
+        />
+      </Card>
+    </Wide>
   )
 }
 
@@ -433,6 +492,15 @@ export const dataTableExamples = {
       goodNote="the icon before Volume, which ends over the numbers' edge"
       bad={<ShortHeading />}
       badNote="the icon after Volume, which ends short of the numbers"
+    />
+  ),
+  "Leave out the divider under a list's title": (
+    <DoDont
+      stack
+      good={<TitledList />}
+      goodNote="the title, the toolbar and the headings follow each other, with no divider under the title"
+      bad={<TitledList divided />}
+      badNote="a divider under the title, so the card looks split in two"
     />
   ),
   "Put the data table straight on the page": (

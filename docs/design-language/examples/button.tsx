@@ -20,11 +20,11 @@ const PARTS = [
   <AnatomyPart name="Container">
     The filled shape that users press.
   </AnatomyPart>,
-  <AnatomyPart name="Label">
-    The text that names the action. An icon button has none.
-  </AnatomyPart>,
   <AnatomyPart name="Icon" optional>
     A symbol before the label, such as a plus.
+  </AnatomyPart>,
+  <AnatomyPart name="Label">
+    The text that names the action. An icon button has none.
   </AnatomyPart>,
 ]
 
@@ -87,8 +87,8 @@ export const buttonExamples = {
   Anatomy: (
     <Anatomy zoom={2} legend={PARTS}>
       <Button data-anatomy="1" data-anatomy-side="bottom">
-        <PlusIcon data-anatomy="3" data-icon="inline-start" />
-        <span data-anatomy="2">Add Task</span>
+        <PlusIcon data-anatomy="2" data-icon="inline-start" />
+        <span data-anatomy="3">Add Task</span>
       </Button>
     </Anatomy>
   ),

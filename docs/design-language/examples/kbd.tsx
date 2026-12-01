@@ -3,17 +3,17 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont } from "../blocks"
 
 const PARTS = [
-  <AnatomyPart name="Key">The name of one key, such as ⌘ or K.</AnatomyPart>,
   <AnatomyPart name="Group" optional>
     The keys pressed together, side by side.
   </AnatomyPart>,
+  <AnatomyPart name="Key">The name of one key, such as ⌘ or K.</AnatomyPart>,
 ]
 
 export const kbdExamples = {
   Anatomy: (
     <Anatomy zoom={2.5} legend={PARTS}>
-      <KbdGroup data-anatomy="2" data-anatomy-side="bottom">
-        <Kbd data-anatomy="1" data-anatomy-side="top">
+      <KbdGroup data-anatomy="1" data-anatomy-side="bottom">
+        <Kbd data-anatomy="2" data-anatomy-side="top">
           ⌘
         </Kbd>
         <Kbd>K</Kbd>

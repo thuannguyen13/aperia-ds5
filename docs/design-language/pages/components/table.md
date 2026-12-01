@@ -28,8 +28,8 @@ It also fits a grid of switches, one row per event and one column per channel.
   out. A badge, a button, or any other element in a cell stays whole. See the long-text rule on
   [Screen Sizes](../foundations/screen-sizes.md).
 - A cell that spans columns, such as a footer's total line, keeps its text whole instead of cutting it.
-- A column heading or cell that holds only a checkbox, a button, or a menu button takes the width of that control, and
-  so does an empty heading. A width the app sets on the heading takes over.
+- A cell that holds only a checkbox, a button, or a menu button takes the width of that control. So does a heading that
+  holds only a checkbox or an icon button, or nothing. A width the app sets on the heading takes over.
 - A column pinned to the end stays at the right edge while the table scrolls sideways, its heading too, as the rule to keep a row's actions in view on [Data Table](data-table.md) sets. The headings are not pinned to the top, so they scroll away with the rows. The footer sits under the last row, and the caption
   under the footer.
 

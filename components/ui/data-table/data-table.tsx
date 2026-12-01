@@ -670,9 +670,16 @@ function SortHeading<TData extends RowData>({
  * The empty state of a list with no rows at all, in the box the table sits in: an icon, the title "No Items", an
  * optional line, and the buttons that add records. `DataTableContent` shows it in place of the table.
  */
-function DataTableEmptyView({ empty }: { empty?: DataTableEmptyState }) {
+function DataTableEmptyView({
+  empty,
+  card = true,
+}: {
+  empty?: DataTableEmptyState
+  card?: boolean
+}) {
+  const Box = card ? Card : React.Fragment
   return (
-    <Card>
+    <Box>
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">{empty?.icon ?? <InboxIcon />}</EmptyMedia>
@@ -683,7 +690,7 @@ function DataTableEmptyView({ empty }: { empty?: DataTableEmptyState }) {
         </EmptyHeader>
         {empty?.actions && <EmptyContent>{empty.actions}</EmptyContent>}
       </Empty>
-    </Card>
+    </Box>
   )
 }
 
@@ -699,6 +706,7 @@ function DataTableContent<TData extends RowData>({
   sort,
   empty,
   footer,
+  card = true,
   className,
 }: {
   table: DataTableInstance<TData>
@@ -715,9 +723,15 @@ function DataTableContent<TData extends RowData>({
    * Page. Left out of a table with no rows at all.
    */
   footer?: React.ReactNode
+  /**
+   * Aperia: `false` leaves out the content's own card, for a table that sits in a card the app draws, such as a titled
+   * card with a toolbar under its title. The headings, rows and footer are the same.
+   */
+  card?: boolean
   className?: string
 }) {
-  if (isDataTableEmpty(table)) return <DataTableEmptyView empty={empty} />
+  if (isDataTableEmpty(table))
+    return <DataTableEmptyView empty={empty} card={card} />
 
   const rows = table.getRowModel().rows
   const { filtering, searching } = narrowing(table)
@@ -730,16 +744,20 @@ function DataTableContent<TData extends RowData>({
   }
   // Aperia: when the search or filters match nothing, the card holds only No Results, with no headings over an empty
   // table and no footer. The toolbar above the card stays, so users can change what they asked for.
-  if (rows.length === 0)
-    return (
-      <Card className={cn("gap-0 py-0", className)}>
-        <NoResults by={narrowedBy} onClear={clear} />
-      </Card>
+  // A card of its own, or the app's card (`card={false}`), which draws the box around these parts.
+  // A plain function, not a component, so the table is not mounted anew on each render.
+  const box = (children: React.ReactNode, boxClassName?: string) =>
+    card ? (
+      <Card className={cn("gap-0 py-0", boxClassName)}>{children}</Card>
+    ) : (
+      <>{children}</>
     )
-  return (
-    // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar stays on the page. A list's
-    // pager is the card's footer, under its divider.
-    <Card className="gap-0 py-0">
+  if (rows.length === 0)
+    return box(<NoResults by={narrowedBy} onClear={clear} />, className)
+  // Aperia: the table, and the empty state, sit in a headerless Card (white) while the toolbar stays on the page. A list's
+  // pager is the card's footer, under its divider.
+  return box(
+    <>
       <Table className={className}>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -820,7 +838,7 @@ function DataTableContent<TData extends RowData>({
         </TableBody>
       </Table>
       {footer}
-    </Card>
+    </>
   )
 }
 

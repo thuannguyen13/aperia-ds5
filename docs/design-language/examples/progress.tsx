@@ -44,6 +44,8 @@ function Labelled({
 export const progressExamples = {
   Anatomy: (
     <Anatomy
+      readingOrder={false}
+      readingOrderReason="The indicator sits inside the track and grows with the value, so the parts are numbered as they nest."
       zoom={1}
       legend={PARTS}
       targets={{

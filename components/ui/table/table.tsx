@@ -112,11 +112,23 @@ const ownsWidth = (className?: string) =>
 // above the cells that pass under it, on an opaque fill that matches its row: the card's white, the row's fill under the
 // pointer (with a mouse) and while its menu is open, and the selected fill. A divider on its left shows only while
 // content sits under it (`data-scrolled-under` on the table's box). An inset shadow, so it takes no width.
+// Aperia: the divider runs alongside the body rows only, from the line under the headings down (a ┬ where they meet);
+// the pinned heading stays opaque with no divider.
+const pinnedDivider =
+  "[[data-scrolled-under]_&]:shadow-[inset_0.5px_0_0_var(--border)]"
 const pinnedEnd =
-  "sticky right-0 z-1 bg-card [[data-scrolled-under]_&]:shadow-[inset_0.5px_0_0_var(--border)] [@media(hover:hover)]:[tr:hover>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr:has([aria-expanded=true])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr[data-state=selected]>&]:bg-muted [thead_tr:hover>&]:bg-card"
+  "sticky right-0 z-1 bg-card [@media(hover:hover)]:[tr:hover>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr:has([aria-expanded=true])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr[data-state=selected]>&]:bg-muted [thead_tr:hover>&]:bg-card"
 
 /** Where a column is pinned: `"end"` keeps it at the table's right edge while the table scrolls sideways. */
 type Pinned = { pinned?: "end" }
+
+// Aperia: a heading hugs an icon button only (the More actions column's), not a button with words: a sorting heading's
+// button would otherwise make every sortable column 1px wide, and the table, filling its box, then spreads the room
+// over all columns, the actions column too.
+const hugsControlHead = hugsControl.replace(
+  "has-[>[data-slot=button]:only-child]:w-px",
+  "has-[>[data-slot=button][data-size^=icon]:only-child]:w-px"
+)
 
 function TableHead({
   className,
@@ -130,8 +142,10 @@ function TableHead({
       className={cn(
         // Aperia: 16 at each side (shadcn's 8), so columns sit 32 apart and the edge cells meet a card's 16px line.
         "h-10 px-4 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
-        !ownsWidth(className) && hugsControl,
-        pinned === "end" && pinnedEnd,
+        !ownsWidth(className) && hugsControlHead,
+        // Aperia: a pinned column hugs what it holds (`w-px`), so the row's actions sit at its end and a data column
+        // takes the table's spare width, unless the app sets the column's width.
+        pinned === "end" && cn(pinnedEnd, !ownsWidth(className) && "w-px"),
         className
       )}
       {...props}
@@ -192,7 +206,10 @@ function TableCell({
         // Aperia: 16 at each side, 8 above and below (shadcn's 8 all round), as the heading.
         "px-4 py-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         !ownsWidth(className) && hugsControl,
-        pinned === "end" && pinnedEnd,
+        // Aperia: a pinned column hugs what it holds (`w-px`), so the row's actions sit at its end and a data column
+        // takes the table's spare width, unless the app sets the column's width.
+        pinned === "end" &&
+          cn(pinnedEnd, pinnedDivider, !ownsWidth(className) && "w-px"),
         className
       )}
       {...props}

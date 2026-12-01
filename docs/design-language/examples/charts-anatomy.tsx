@@ -116,6 +116,8 @@ const PARTS = [
 
 export const chartsAnatomy = (
   <Anatomy
+    readingOrder={false}
+    readingOrderReason="The parts are layers drawn over one another, numbered from the plot out."
     legend={PARTS}
     targets={{
       1: { selector: "[data-slot=card-header]", side: "left" },

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { misordered } from "./reading-order"
 import type { ReactNode } from "react"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import { TooltipProvider } from "aperia-ds5"
@@ -30,6 +31,8 @@ type Mark = {
   ay: number
   /** The marker's width: its diameter, or a pill's width when it carries the part's name. */
   w: number
+  /** A badge on its part (narrow frames), drawn at `w` with no leader line. */
+  on?: boolean
 }
 
 /** The marker's diameter (size-5) and the space between the part's outer edge and the marker. */
@@ -38,6 +41,21 @@ const GAP = 12
 const SIDES: AnatomySide[] = ["top", "bottom", "left", "right"]
 /** The frame width from which a marker carries its part's name: narrower, the legend under the drawing names the parts. */
 const NAMED_FROM = 560
+/**
+ * Aperia: the frame width below which the markers sit on their parts, with no leader lines: in a narrow frame the
+ * drawing is scaled down and the room around it is too small for a marker beside each part, so lines would cross it.
+ */
+const ON_PARTS_BELOW = 640
+/** The badge's diameter on a part, smaller than an outside marker, so the part under it stays readable. */
+const ON_PART_SIZE = 16
+/**
+ * Aperia: a drawing scaled below half its size takes smaller badges, in step with it, down to 12, so a badge stays
+ * about the size of the parts it marks.
+ */
+const onPartSize = (scale: number) =>
+  scale < 0.5
+    ? Math.max(12, Math.round((ON_PART_SIZE * scale) / 0.5))
+    : ON_PART_SIZE
 
 const overlaps = (a: Box, b: Box, room = 0) =>
   a.left < b.right + room &&
@@ -72,21 +90,37 @@ function Marker({
   n,
   name,
   width,
+  on = false,
   className,
   style,
 }: {
   n: number
   name?: string
   width?: number
+  /** A badge on its part: `width` is its diameter, and its figures scale with it. */
+  on?: boolean
   className?: string
   style?: React.CSSProperties
 }) {
   return (
     <span
       aria-hidden
-      style={name ? { ...style, width } : style}
+      style={
+        name
+          ? { ...style, width }
+          : on && width
+            ? {
+                ...style,
+                width,
+                height: width,
+                fontSize: Math.max(8, Math.round(width * 0.625)),
+              }
+            : style
+      }
       className={cn(
         "flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] leading-none font-semibold whitespace-nowrap text-background tabular-nums ring-2 ring-background",
+        // Aperia: a badge on its part, in a narrow frame: 16 with 10px figures.
+        on && "ring-1",
         className
       )}
     >
@@ -96,6 +130,65 @@ function Marker({
 }
 
 /** Places each part's marker beyond the outermost part that holds it, on the first side where it covers nothing. */
+/**
+ * Aperia: each number as a badge on its part, in reading order: on its top-left corner, or where that is taken by an
+ * earlier badge, its center, then its other corners. No leader line, so nothing crosses the drawing.
+ */
+function placeOnParts(
+  parts: { n: number; box: Box }[],
+  frame: Box,
+  size: number
+): Mark[] {
+  const r = size / 2
+  const taken: Box[] = []
+  const marks: Mark[] = []
+  for (const { n, box } of [...parts].sort((a, b) => a.n - b.n)) {
+    // Centered on the part's top-left corner, so it sits half outside the part; where an earlier badge is there, down
+    // its left edge outside it, then along its top edge, then its bottom edge. Never over the part's middle.
+    const step = size + 2
+    const across = Math.max(0, Math.floor((box.right - box.left) / step))
+    const down = Math.max(0, Math.floor((box.bottom - box.top) / step))
+    const spots = [
+      [box.left, box.top],
+      // Above the part's top edge, going right: a part that starts at the same corner as the one around it, such as a
+      // toolbar's search, keeps its badge off its own text.
+      ...Array.from({ length: across + 1 }, (_, i) => [
+        box.left + (i + 1) * step,
+        box.top - r,
+      ]),
+      // Outside the part's left edge, going down: a part inside another that starts at the same corner, such as a
+      // toolbar's search, keeps its badge off its own text.
+      ...Array.from({ length: down + 1 }, (_, i) => [
+        box.left - r,
+        box.top + i * step,
+      ]),
+      ...Array.from({ length: across + 1 }, (_, i) => [
+        box.left + i * step,
+        box.top,
+      ]),
+      ...Array.from({ length: across + 1 }, (_, i) => [
+        box.left + i * step,
+        box.bottom,
+      ]),
+    ].map(([x, y]) => [
+      Math.min(Math.max(x, frame.left + r + 2), frame.right - r - 2),
+      Math.min(Math.max(y, frame.top + r + 2), frame.bottom - r - 2),
+    ])
+    const circle = ([x, y]: number[]) => ({
+      left: x - r,
+      top: y - r,
+      right: x + r,
+      bottom: y + r,
+    })
+    const [x, y] =
+      spots.find((spot) => !taken.some((t) => overlaps(t, circle(spot), 2))) ??
+      spots[0]
+    taken.push(circle([x, y]))
+    marks.push({ n, x, y, ax: x, ay: y, w: size, on: true })
+  }
+  return marks
+}
+
 function place(
   parts: {
     n: number
@@ -264,6 +357,14 @@ export function AnatomyPart({
  * shared-rules form (converted-pages.json) has no Anatomy in its Markdown, so its drawing carries its own `legend`,
  * written with `AnatomyPart`.
  */
+/**
+ * Whether the drawing's numbers are checked against reading order (reading-order.ts). A drawing whose parts are layers
+ * or move with their data, so strict reading order would read worse, turns it off and says why in `readingOrderReason`.
+ */
+type AnatomyOrder =
+  | { readingOrder?: true; readingOrderReason?: never }
+  | { readingOrder: false; readingOrderReason: string }
+
 export function Anatomy({
   children,
   targets = {},
@@ -272,14 +373,18 @@ export function Anatomy({
   zoom,
   story,
   width = 960,
+  phoneWidth,
+  phoneHeight,
   height = 560,
   title,
   panel = false,
   raised = false,
   every = false,
   names,
+  readingOrder = true,
+  readingOrderReason,
   className,
-}: {
+}: AnatomyOrder & {
   children?: ReactNode
   targets?: Record<number, AnatomyTarget>
   legend?: ReactNode[]
@@ -287,6 +392,13 @@ export function Anatomy({
   zoom?: number
   story?: string
   width?: number
+  /**
+   * The framed story's width in a narrow frame (a phone), where the story lays itself out narrower so it scales down
+   * less, such as a table with fewer columns. Left out, the story keeps `width` at every size.
+   */
+  phoneWidth?: number
+  /** The framed story's height at `phoneWidth`, which a narrower layout often needs taller. */
+  phoneHeight?: number
   height?: number
   /** The framed story's name, for a screen reader. */
   title?: string
@@ -311,6 +423,14 @@ export function Anatomy({
   const iframe = React.useRef<HTMLIFrameElement>(null)
   const [marks, setMarks] = React.useState<Mark[]>([])
   const [scale, setScale] = React.useState(1)
+  // The framed story's width: `width`, or `phoneWidth` in a frame too narrow for markers beside the parts.
+  const [drawWidth, setDrawWidth] = React.useState(width)
+  const drawHeight =
+    phoneWidth && drawWidth === phoneWidth ? (phoneHeight ?? height) : height
+  const scaleRef = React.useRef(scale)
+  scaleRef.current = scale
+  const readingOrderRef = React.useRef(readingOrder)
+  readingOrderRef.current = readingOrder
   const [loaded, setLoaded] = React.useState(0)
   // Read on every measure, so the observers need not restart when a prop object is new.
   const targetsRef = React.useRef(targets)
@@ -334,7 +454,7 @@ export function Anatomy({
       const doc = iframe.current?.contentDocument
       if (!iframe.current || !doc?.body) return
       const outer = iframe.current.getBoundingClientRect()
-      const s = outer.width / width
+      const s = outer.width / drawWidth
       root = doc.body
       toLocal = (r) => ({
         left: outer.left - origin.left + r.left * s,
@@ -378,14 +498,34 @@ export function Anatomy({
         })
       }
     }
-    const next = place(parts, {
+    // The numbers must run in reading order. A drawing out of order says so on its frame, for the page check and the
+    // reviewer, and in the console while developing.
+    const wrong = readingOrderRef.current
+      ? misordered(parts.map(({ n, box }) => ({ n, ...box })))
+      : []
+    if (frame.current) {
+      if (wrong.length)
+        frame.current.setAttribute("data-anatomy-misordered", wrong.join(","))
+      else frame.current.removeAttribute("data-anatomy-misordered")
+    }
+    if (wrong.length && process.env.NODE_ENV !== "production")
+      console.warn(
+        `Anatomy: part${wrong.length > 1 ? "s" : ""} ${wrong.join(", ")} read after the next number; number the parts top to bottom, then left to right.`
+      )
+    const bounds = {
       left: 0,
       top: 0,
       right: origin.width,
       bottom: origin.height,
-    }).map((m) => ({
+    }
+    const next = (
+      origin.width < ON_PARTS_BELOW
+        ? placeOnParts(parts, bounds, onPartSize(scaleRef.current))
+        : place(parts, bounds)
+    ).map((m) => ({
       n: m.n,
       w: m.w,
+      on: m.on,
       x: Math.round(m.x),
       y: Math.round(m.y),
       ax: Math.round(m.ax),
@@ -394,7 +534,7 @@ export function Anatomy({
     setMarks((was) =>
       JSON.stringify(was) === JSON.stringify(next) ? was : next
     )
-  }, [story, width, count, every])
+  }, [story, drawWidth, count, every])
 
   // Measure after layout, and again whenever anything could move a part: a resize, a change inside the example, a
   // transition ending, the fonts arriving, or the theme changing.
@@ -413,7 +553,9 @@ export function Anatomy({
           f.clientWidth -
           parseFloat(style.paddingLeft) -
           parseFloat(style.paddingRight)
-        setScale(Math.min(1, room / width))
+        const w = phoneWidth && room < ON_PARTS_BELOW ? phoneWidth : width
+        setDrawWidth(w)
+        setScale(Math.min(1, room / w))
       }
       schedule()
     })
@@ -468,7 +610,7 @@ export function Anatomy({
       doc?.removeEventListener("transitionend", schedule, true)
       window.removeEventListener("resize", schedule)
     }
-  }, [measure, story, width, loaded])
+  }, [measure, story, width, phoneWidth, loaded])
 
   const r = SIZE / 2
   return (
@@ -477,6 +619,10 @@ export function Anatomy({
         <figure className="my-4">
           <div
             ref={frame}
+            // The stated reason a drawing is not checked against reading order, kept on the frame for a reviewer.
+            data-anatomy-unordered={
+              readingOrder ? undefined : readingOrderReason
+            }
             className={cn(
               "relative flex min-h-32 items-center justify-center overflow-hidden rounded-xl bg-background p-10 text-sm text-foreground ring-[0.5px] ring-border",
               raised && "bg-card",
@@ -491,7 +637,10 @@ export function Anatomy({
                   "pointer-events-none relative shrink-0 overflow-hidden select-none",
                   !panel && "rounded-lg ring-[0.5px] ring-border"
                 )}
-                style={{ width: width * scale, height: height * scale }}
+                style={{
+                  width: drawWidth * scale,
+                  height: drawHeight * scale,
+                }}
               >
                 <iframe
                   ref={iframe}
@@ -502,8 +651,8 @@ export function Anatomy({
                   inert
                   className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
                   style={{
-                    width,
-                    height,
+                    width: drawWidth,
+                    height: drawHeight,
                     transform: `scale(${scale})`,
                   }}
                 />
@@ -518,11 +667,17 @@ export function Anatomy({
                 {children}
               </div>
             )}
-            <div aria-hidden className="pointer-events-none absolute inset-0">
+            {/* Above the drawing's own layers, such as a table's pinned cells (z-1), so no leader line is covered. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-10"
+            >
               <svg className="absolute inset-0 size-full overflow-visible">
                 {marks.map((m, i) => {
                   const dx = m.x - m.ax
                   const dy = m.y - m.ay
+                  // A badge on its part has no leader line.
+                  if (!dx && !dy) return null
                   const length = Math.hypot(dx, dy) || 1
                   // The leader ends on the marker's edge: its radius, or half a pill's width along a horizontal run.
                   const reach = Math.abs(dx) > Math.abs(dy) ? m.w / 2 : r
@@ -549,8 +704,12 @@ export function Anatomy({
                   n={m.n}
                   name={m.w > SIZE ? names?.[m.n - 1] : undefined}
                   width={m.w}
+                  on={m.on}
                   className="absolute"
-                  style={{ left: m.x - m.w / 2, top: m.y - r }}
+                  style={{
+                    left: m.x - m.w / 2,
+                    top: m.y - (m.on ? m.w / 2 : r),
+                  }}
                 />
               ))}
             </div>

@@ -10,6 +10,8 @@ const ROW = `${POPOVER} [role=group] ~ [role=group]`
 
 export const filtersAnatomy = (
   <Anatomy
+    readingOrder={false}
+    readingOrderReason="The parts are numbered along one filter row, then the popover's footer."
     legend={[
       <AnatomyPart name="Filter button">
         The button in the toolbar that opens the popover.

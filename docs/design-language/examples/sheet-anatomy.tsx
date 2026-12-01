@@ -14,11 +14,11 @@ const PARTS = [
     A short heading in the header that names what the sheet shows, such as
     Documents.
   </AnatomyPart>,
-  <AnatomyPart name="Description" optional>
-    A line under the title that adds context, such as the record it belongs to.
-  </AnatomyPart>,
   <AnatomyPart name="Close button">
     A × at the top right of the header that closes the sheet.
+  </AnatomyPart>,
+  <AnatomyPart name="Description" optional>
+    A line under the title that adds context, such as the record it belongs to.
   </AnatomyPart>,
   <AnatomyPart name="Body">
     What sits between the header and the footer. It is the part that scrolls.
@@ -40,8 +40,8 @@ export const sheetAnatomy = (
     targets={{
       1: { selector: SHEET, side: "left", align: "start" },
       2: { selector: `${SHEET} [data-slot=sheet-title]`, side: "top" },
-      3: { selector: `${SHEET} [data-slot=sheet-description]`, side: "right" },
-      4: { selector: `${SHEET} > [data-slot=sheet-close]`, side: "right" },
+      4: { selector: `${SHEET} [data-slot=sheet-description]`, side: "right" },
+      3: { selector: `${SHEET} > [data-slot=sheet-close]`, side: "right" },
       5: { selector: `${SHEET} [data-slot=sheet-body]`, side: "left" },
       6: { selector: `${SHEET} [data-slot=sheet-footer]`, side: "bottom" },
     }}

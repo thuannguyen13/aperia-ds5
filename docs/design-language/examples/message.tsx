@@ -64,7 +64,12 @@ const MESSAGE_PARTS = [
 
 export const messageExamples = {
   Anatomy: (
-    <Anatomy zoom={1.5} legend={MESSAGE_PARTS}>
+    <Anatomy
+      readingOrder={false}
+      readingOrderReason="The picture sits beside the name and the text, and is numbered with the parts it stands for."
+      zoom={1.5}
+      legend={MESSAGE_PARTS}
+    >
       <Message className="w-96" data-anatomy="1" data-anatomy-side="left">
         <MessageAvatar data-anatomy="2">
           <Avatar>

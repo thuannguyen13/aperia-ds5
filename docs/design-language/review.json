@@ -160,8 +160,8 @@
     },
     "components/button.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-01",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. "
     },
     "components/button-group.md": {
       "state": "look-again",
@@ -190,8 +190,8 @@
     },
     "components/badge.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principle in the decision-then-consequence form; default is never bare, always with its state color pair."
+      "date": "2026-12-01",
+      "note": "Principle in the decision-then-consequence form; default is never bare, always with its state color pair. Anatomy numbered in reading order: Icon before Label. "
     },
     "components/sonner.md": {
       "state": "look-again",
@@ -230,8 +230,8 @@
     },
     "components/kbd.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-12-01",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Anatomy numbered in reading order: Group before Key. "
     },
     "components/card.md": {
       "state": "look-again",
@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard."
+      "date": "2026-12-01",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. "
     },
     "components/popover.md": {
       "state": "look-again",
@@ -396,7 +396,7 @@
     "components/data-table.md": {
       "state": "look-again",
       "date": "2026-12-01",
-      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction. A row's actions column stays at the right edge of a wide table, with a divider while content scrolls under it; new rule Keep a row's actions in view. "
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction. A row's actions column stays at the right edge of a wide table, with a divider while content scrolls under it; new rule Keep a row's actions in view. Anatomy is one drawing in reading order, with the footer's Count, Pages and Rows per Page; it scrolls sideways on a phone. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -495,8 +495,8 @@
     },
     "patterns/page-header.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
+      "date": "2026-12-01",
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. "
     },
     "patterns/charts.md": {
       "state": "look-again",

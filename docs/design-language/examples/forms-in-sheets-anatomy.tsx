@@ -48,6 +48,8 @@ const PARTS = [
 
 export const formsInSheetsAnatomy = (
   <Anatomy
+    readingOrder={false}
+    readingOrderReason="A section is named before the fields inside it."
     legend={PARTS}
     story="design-language-examples-anatomy-forms-in-sheets--forms-in-sheets"
     title="The sheet that edits a contact, open"

@@ -1,70 +1,11 @@
-import { Button } from "aperia-ds5"
-import {
-  DataTable,
-  type ColumnDef,
-  type DataTableFeatures,
-} from "aperia-ds5/data-table"
-import { PlusIcon } from "lucide-react"
 import { Anatomy, AnatomyPart } from "../anatomy"
-import { NameLink } from "./shared"
 
-// The Anatomy drawing of the Data Table page: the component alone, with every part turned on. The part list is the
-// legend below; each part is marked in its order.
+// The Anatomy drawing of the Data Table page: the component alone, with every part turned on and enough rows to page,
+// so its footer shows the count, the pages and Rows per Page. It is drawn in its own frame
+// (data-table-anatomy.stories.tsx) at a desktop's width and scaled to fit. The part list is the legend below, in
+// reading order.
 
-type Item = { name: string; status: string; amount: number }
-
-const ITEMS: Item[] = [
-  { name: "North Office", status: "Active", amount: 482150 },
-  { name: "South Office", status: "Review", amount: 903220 },
-  { name: "West Office", status: "Active", amount: 1208400 },
-]
-
-const money = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value)
-
-const columns: ColumnDef<DataTableFeatures, Item>[] = [
-  {
-    accessorKey: "name",
-    header: "Name",
-    cell: ({ row }) => <NameLink>{row.original.name}</NameLink>,
-  },
-  { accessorKey: "status", header: "Status" },
-  {
-    accessorKey: "amount",
-    header: "Amount",
-    meta: { align: "right" },
-    cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.amount)}</span>
-    ),
-  },
-]
-
-function DataTableDrawing() {
-  return (
-    <div className="w-[42rem] max-w-full">
-      <DataTable
-        columns={columns}
-        data={ITEMS}
-        search={{ placeholder: "Search items" }}
-        filters={{
-          fields: [{ id: "amount", label: "Amount", type: "money" }],
-        }}
-        sort
-        actions={
-          <Button>
-            <PlusIcon data-icon="inline-start" />
-            Add Item
-          </Button>
-        }
-      />
-    </div>
-  )
-}
-
+// The parts in reading order: top to bottom, then left to right within a line.
 const PARTS = [
   <AnatomyPart name="Toolbar">
     The row above the table that holds the list&apos;s tools.
@@ -82,28 +23,47 @@ const PARTS = [
     The list&apos;s own buttons, with the primary last.
   </AnatomyPart>,
   <AnatomyPart name="Table">
-    The white card that holds the headings, the rows, and the footer.
+    The white card that holds the headings, the rows, and the footer under a
+    divider.
   </AnatomyPart>,
   <AnatomyPart name="Column headings">
     The titles of the columns, in one row above the rows.
   </AnatomyPart>,
-  <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,
   <AnatomyPart name="Name">
     The record&apos;s name, a link in the Link color that opens the record.
   </AnatomyPart>,
-  <AnatomyPart name="Footer">
-    The card&apos;s footer, under a divider. The count sits at the left end,
-    the pages in the middle, and Rows per Page at the right end.
+  <AnatomyPart name="Row actions" optional>
+    A row&apos;s More actions menu at the row&apos;s end, pinned to the right
+    edge when the table scrolls.
+  </AnatomyPart>,
+  <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,
+  <AnatomyPart name="Count">
+    The footer&apos;s left end: the items on this page and in all, such as
+    &quot;1–4 of 12 items&quot;.
+  </AnatomyPart>,
+  <AnatomyPart name="Pages">
+    The pages, with Previous and Next, in the middle of the footer.
+  </AnatomyPart>,
+  <AnatomyPart name="Rows per Page">
+    How many rows a page holds, at the footer&apos;s right end. It shows from
+    the tablet width up.
   </AnatomyPart>,
 ]
 
 const TOOLBAR = "[data-slot=data-table-toolbar]"
+const PAGER = "[data-slot=list-pager]"
 
-// The toolbar is drawn twice, one for a wide screen and one for a phone, and only one shows: each part has a selector
-// for both, and the first one that shows is the part.
+// The frame is a desktop's width, so the toolbar shows its wide row.
 export const dataTableAnatomy = (
   <Anatomy
     legend={PARTS}
+    story="design-language-examples-anatomy-data-table--data-table"
+    title="A data table with its toolbar, rows and pages"
+    width={1024}
+    phoneWidth={848}
+    phoneHeight={460}
+    height={400}
+    panel
     targets={{
       1: { selector: TOOLBAR, side: "left" },
       2: { selector: `${TOOLBAR} [data-slot=input-group]`, side: "top" },
@@ -118,11 +78,15 @@ export const dataTableAnatomy = (
       },
       6: { selector: "[data-slot=card]", side: "left" },
       7: { selector: "thead tr", side: "left" },
-      8: { selector: "tbody tr:nth-child(2)", side: "left" },
-      9: { selector: "tbody tr:first-child a", side: "right" },
-      10: { selector: "[data-slot=card-footer]", side: "left" },
+      8: { selector: "tbody tr:first-child a", side: "left" },
+      9: {
+        selector: "tbody tr:first-child [data-pinned=end] button",
+        side: "right",
+      },
+      10: { selector: "tbody tr:nth-child(3)", side: "right" },
+      11: { selector: `${PAGER} p`, side: "left" },
+      12: { selector: `${PAGER} [aria-label=Pages]`, side: "bottom" },
+      13: { selector: "[data-slot=list-pager-size]", side: "right" },
     }}
-  >
-    <DataTableDrawing />
-  </Anatomy>
+  />
 )

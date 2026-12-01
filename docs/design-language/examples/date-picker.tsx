@@ -98,6 +98,8 @@ export const datePickerExamples = {
   ),
   Anatomy: (
     <Anatomy
+      readingOrder={false}
+      readingOrderReason="Today and the picked day sit where their dates fall in the month, so their places change with the data."
       story="design-language-examples-anatomy-date-picker--open"
       title="A Due Date field, open"
       width={420}

@@ -1,6 +1,6 @@
 {
   "name": "aperia-ds5",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Aperia React component library (shadcn/ui, Tailwind v4). Coding agents: run `npx aperia-ds5 init` in the app, then read plugins/aperia-ds5/skills/design/SKILL.md before writing UI.",
   "type": "module",
   "bin": {
@@ -63,7 +63,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.docs.json && tsc --noEmit -p tsconfig.tests.json",
     "check:docs": "node scripts/llms-txt.mjs --check && node scripts/check-docs.mjs",
-    "test:docs": "node --test scripts/check-docs.test.mjs scripts/example-keys.test.mjs scripts/review.test.mjs scripts/check-import-case.test.mjs",
+    "test:docs": "node --test scripts/check-docs.test.mjs scripts/example-keys.test.mjs scripts/review.test.mjs scripts/check-import-case.test.mjs scripts/reading-order.test.mjs",
     "test:lint": "node --test eslint-rules/rules.test.mjs eslint-config/config.test.mjs",
     "test:behavior": "playwright test --project=behavior",
     "test:a11y": "playwright test --project=a11y",

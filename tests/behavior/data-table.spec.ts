@@ -848,6 +848,13 @@ test.describe("The actions column", () => {
         )
         await scrollTo(page, "middle")
         expect(await divider(page), "mid-scroll").toBe(true)
+        // The divider runs along the body rows only: the pinned heading has none.
+        expect(
+          await heading(page).evaluate(
+            (element) => getComputedStyle(element).boxShadow
+          ),
+          "the pinned heading has no divider"
+        ).toBe("none")
         await scrollTo(page, "end")
         await expect
           .poll(() => divider(page), { message: "scrolled to the right end" })
@@ -879,5 +886,36 @@ test.describe("The actions column", () => {
       expect(hovered, "the row's fill under the pointer").not.toBe(rest)
       expect(hovered).not.toMatch(/rgba\(.*, 0\)$/)
     })
+  })
+})
+
+// A heading hugs an icon button only, not a sorting heading's button with words (table.tsx, hugsControlHead): when the
+// sortable headings hugged too, the table spread its room over every column, and the actions column grew past 100.
+test.describe("The actions column's width", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  test("A cell that holds only a checkbox, a button, or a menu button takes the width of that control. So does a heading that holds only a checkbox or an icon button, or nothing", async ({
+    page,
+  }) => {
+    await openStory(page, story("default"))
+    const widths = await root(page)
+      .locator("[data-slot=table-header] th")
+      .evaluateAll((all) =>
+        all.map((th) => Math.round(th.getBoundingClientRect().width))
+      )
+    // The last column holds More actions: 28 wide plus 16 at each side.
+    expect(widths.at(-1)).toBeLessThanOrEqual(64)
+    // The row's actions sit at its end: the button's right edge is the card's less the cell's 16.
+    const gap = await root(page).evaluate((element) => {
+      const card = element
+        .querySelector("[data-slot=card]")!
+        .getBoundingClientRect()
+      const button = element
+        .querySelector(
+          "[data-slot=table-body] tr:first-child [data-pinned=end] button"
+        )!
+        .getBoundingClientRect()
+      return Math.round(card.right - button.right)
+    })
+    expect(gap).toBe(16)
   })
 })

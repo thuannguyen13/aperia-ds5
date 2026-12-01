@@ -1,13 +1,18 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useTable, type ColumnDef } from "@tanstack/react-table"
+import * as React from "react"
 import { MoreHorizontalIcon } from "lucide-react"
+import { Card, CardHeader, CardTitle } from "@/components/ui/card/card"
 import { Badge } from "@/components/ui/badge/badge"
 import { Button } from "@/components/ui/button/button"
 import {
   DataTable,
   DataTableContent,
+  DataTablePagination,
   DataTableToolbar,
+  dataTableSortFields,
+  useDataTable,
   dataTableFeatures,
   type DataTableFeatures,
 } from "@/components/ui/data-table/data-table"
@@ -141,4 +146,67 @@ export const TableThatFits: Story = {
       <DataTable columns={wideColumns} data={INVOICES} />
     </div>
   ),
+}
+
+// For the owner to compare (2026-12-01), not docs yet: a titled card that holds a list, with no divider under its
+// title. The title, then the toolbar 16 under it, then the headings 16 under that; the only line is under the headings.
+// The parts sit in the app's Card through `DataTableContent card={false}`, so there is no box in a box.
+
+/** (a) Tasks: the title and a table, with no toolbar. */
+export const TitledTasks: Story = {
+  render: function Render() {
+    const table = useDataTable({ columns, data: INVOICES })
+    return (
+      <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+        <Card className="gap-0 py-0">
+          <CardHeader className="py-4">
+            <CardTitle role="heading" aria-level={2}>
+              Tasks
+            </CardTitle>
+          </CardHeader>
+          <DataTableContent table={table} card={false} />
+        </Card>
+      </div>
+    )
+  },
+}
+
+const ALERTED: Invoice[] = Array.from({ length: 12 }, (_, at) => ({
+  id: `a${at}`,
+  invoice: `INV-${2001 + at}`,
+  status: (["review", "paid", "void"] as const)[at % 3],
+  due: `2026-11-${String(10 + at).padStart(2, "0")}`,
+  amount: 1250 + at * 811.5,
+}))
+
+/** (b) Alerted Items: the title, a toolbar, a wide table with its actions pinned, and a footer with pages. */
+export const TitledAlertedItems: Story = {
+  render: function Render() {
+    const table = useDataTable({ columns: wideColumns, data: ALERTED })
+    React.useEffect(() => table.setPageSize(5), [table])
+    return (
+      <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+        <Card className="gap-0 py-0">
+          <CardHeader className="py-4">
+            <CardTitle role="heading" aria-level={2}>
+              Alerted Items
+            </CardTitle>
+          </CardHeader>
+          {/* The toolbar 16 under the title (the header's padding), and 16 above the headings. */}
+          <DataTableToolbar
+            table={table}
+            className="px-4 pt-0 pb-4"
+            search={{ placeholder: "Search alerted items" }}
+            filters={{ fields: [{ id: "amount", label: "Amount", type: "money" }] }}
+            sort={dataTableSortFields(table)}
+          />
+          <DataTableContent
+            table={table}
+            card={false}
+            footer={<DataTablePagination table={table} pageSizes={[5, 10, 25]} />}
+          />
+        </Card>
+      </div>
+    )
+  },
 }

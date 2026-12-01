@@ -61,14 +61,16 @@ function PagerDrawing() {
 
 export const pagingAnatomy = (
   <Anatomy
+    readingOrder={false}
+    readingOrderReason="The pager's parts are numbered as the footer reads, count first, then the pages left to right."
     legend={[
       <AnatomyPart name="Footer">
         The footer of the list&apos;s card, under a divider, which holds the
         pager.
       </AnatomyPart>,
       <AnatomyPart name="Count">
-        The records on this page and the records in all, such as 151–175 of
-        312 items.
+        The records on this page and the records in all, such as 151–175 of 312
+        items.
       </AnatomyPart>,
       <AnatomyPart name="Previous" optional>
         A button that opens the page before the one shown.
@@ -87,8 +89,8 @@ export const pagingAnatomy = (
         A button that opens the page after the one shown.
       </AnatomyPart>,
       <AnatomyPart name="Rows per Page" optional>
-        A menu of how many records a page holds, 25 to start. It shows from
-        the tablet width up, on a list longer than one page.
+        A menu of how many records a page holds, 25 to start. It shows from the
+        tablet width up, on a list longer than one page.
       </AnatomyPart>,
     ]}
     targets={{

@@ -58,6 +58,8 @@ function Focusable() {
 export const tooltipExamples = {
   Anatomy: (
     <Anatomy
+      readingOrder={false}
+      readingOrderReason="The control comes first because users reach it first; the tooltip shows above it only after."
       story="design-language-examples-tooltip-anatomy--open"
       title="An icon button with its tooltip, open"
       width={240}

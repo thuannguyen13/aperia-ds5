@@ -124,6 +124,13 @@ When a list page holds a data table, put it under the page header in the page co
 - **Do:** Put the data table under the page header, such as Merchants.
 - **Don't:** Wrap the data table in a [Card](card.md).
 
+### Leave out the divider under a list's title
+
+A card that holds a list runs from its title to the toolbar and the column headings, 16px apart. The only line is the one under the headings, so the card reads as one piece.
+
+- **Do:** Put the toolbar and the headings straight under the title, with no divider between them.
+- **Don't:** Draw a divider under the title, which makes the card look split in two.
+
 ### Select the rows on the page shown
 
 Nothing then happens to a record that users have not seen.
@@ -192,9 +199,11 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 
 ## Composition
 
+- A list that is the page's main content has no card title, and its toolbar sits on the page above the table's card. A list that shares the page with other sections takes a title in its card, built with `DataTableContent card={false}`.
 - Import `DataTable` from `aperia-ds5/data-table`, which also re-exports TanStack Table. Its `columns` are TanStack column definitions.
 - Each filter field's `id` and each sort option's `value` is a column's id. `sort` shows the Sort button. Its fields only rename or reorder columns, since every column that can sort is listed.
 - A column leaves both Sort and its heading with `enableSorting: false`.
+- A list in a titled card is a `Card` with a `CardHeader` for the title, then `DataTableToolbar` with `className="px-4 pt-0 pb-4"`, then `DataTableContent` with `card={false}` and `DataTablePagination` as its `footer`.
 - The count always names the records items, such as "3 items". The empty state's title is "No Items" unless `empty` sets another.
 - A column of numbers takes `meta: { align: "right" }`, which moves the heading with its numbers. See [Money and Numbers](../foundations/money-and-numbers.md).
 - A column with no `cell` shows its value as text that ends in "…" past a set width. `meta: { cellClassName }` sets a wider cap.

@@ -30,15 +30,15 @@ const PARTS = [
     An image at the start of the title's line, on a record's page.
   </AnatomyPart>,
   <AnatomyPart name="Title">The page's name, as a heading.</AnatomyPart>,
-  <AnatomyPart name="Subtitle" optional>
-    One line of muted text under the title, such as "Opportunity #659".
-  </AnatomyPart>,
   <AnatomyPart name="Actions" optional>
     The buttons at the end of the title's line, such as Send Proposal.
   </AnatomyPart>,
   <AnatomyPart name="Record actions" optional>
     The buttons and the More actions (…) menu that follow the actions, such as
     Edit and Delete.
+  </AnatomyPart>,
+  <AnatomyPart name="Subtitle" optional>
+    One line of muted text under the title, such as "Opportunity #659".
   </AnatomyPart>,
   <AnatomyPart name="Properties" optional>
     A row of facts under the title, each a small label over its value.
@@ -58,9 +58,9 @@ export const pageHeaderAnatomy = (
         side: "top",
         align: "start",
       },
-      3: { selector: "[data-slot=page-header] h1 + div", side: "bottom" },
-      4: { selector: `${LINE} > :nth-child(3)`, side: "top" },
-      5: { selector: `${LINE} > :nth-child(4)`, side: "top" },
+      5: { selector: "[data-slot=page-header] h1 + div", side: "bottom" },
+      3: { selector: `${LINE} > :nth-child(3)`, side: "top" },
+      4: { selector: `${LINE} > :nth-child(4)`, side: "top" },
       6: {
         selector: "[data-slot=page-header] dl",
         side: "bottom",
