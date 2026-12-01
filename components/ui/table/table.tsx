@@ -116,8 +116,10 @@ const ownsWidth = (className?: string) =>
 // the pinned heading stays opaque with no divider.
 const pinnedDivider =
   "[[data-scrolled-under]_&]:shadow-[inset_0.5px_0_0_var(--border)]"
+// Aperia: the pinned cell fades with its row (`transition-colors`, as TableRow), so its hover fill never lags behind
+// the rest of the row.
 const pinnedEnd =
-  "sticky right-0 z-1 bg-card [@media(hover:hover)]:[tr:hover>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr:has([aria-expanded=true])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr[data-state=selected]>&]:bg-muted [thead_tr:hover>&]:bg-card"
+  "sticky right-0 z-1 bg-card transition-colors [@media(hover:hover)]:[tr:hover>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr:has([aria-expanded=true])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))] [tr[data-state=selected]>&]:bg-muted [thead_tr:hover>&]:bg-card"
 
 /** Where a column is pinned: `"end"` keeps it at the table's right edge while the table scrolls sideways. */
 type Pinned = { pinned?: "end" }

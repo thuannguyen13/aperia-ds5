@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **Table:** a pinned cell (`pinned="end"`, Data Table's actions column) fades with its row on hover; it no longer lags behind.
+
 ## 0.4.2
 
 ### New

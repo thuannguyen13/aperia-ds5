@@ -886,6 +886,17 @@ test.describe("The actions column", () => {
       expect(hovered, "the row's fill under the pointer").not.toBe(rest)
       expect(hovered).not.toMatch(/rgba\(.*, 0\)$/)
     })
+
+    test("A pinned cell fades with its row, so its hover fill never lags behind the rest of the row", async ({ page }) => {
+      await openStory(page, WIDE)
+      const timing = (selector: "row" | "cell") =>
+        pinned(page).evaluate((element, which) => {
+          const target = which === "row" ? element.closest("tr")! : element
+          const style = getComputedStyle(target)
+          return `${style.transitionProperty} ${style.transitionDuration} ${style.transitionTimingFunction}`
+        }, selector)
+      expect(await timing("cell")).toBe(await timing("row"))
+    })
   })
 })
 
