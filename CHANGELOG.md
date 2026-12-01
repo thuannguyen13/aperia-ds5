@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **Button:** the primary button darkens under the pointer as a button too, not only as a link.
 - **Filters:** a column's list of choices in the filter popover has a menu's rows (32px, 36px on touch, no space
   between them) in a menu's padding, so no box sits on the list's edge and is cut. The list is as wide as its longest
   choice, up to 320px, where a longer choice ends in "…"; `maxWidth: false` on the field lets it grow, never past the

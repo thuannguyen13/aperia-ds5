@@ -97,3 +97,30 @@ test.describe("Layout and sizing, a button placed by its own position", () => {
     expect((await tapAreaOf(close)).height).toBe(40)
   })
 })
+
+// Every variant answers the pointer: the primary one darkens as a button too, not only as a link (button.tsx). shadcn
+// nova gave it a hover fill only when rendered as `<a>`.
+test.describe("Hover, with a mouse", () => {
+  test.use(MOUSE)
+  test("Every variant changes its fill or its text under the pointer, the primary one too", async ({ page }) => {
+    await openStory(page, "components-actions-button--variants")
+    const buttons = page.locator("[data-slot=button]")
+    const count = await buttons.count()
+    expect(count).toBeGreaterThan(4)
+    for (let at = 0; at < count; at++) {
+      const button = buttons.nth(at)
+      const look = () =>
+        button.evaluate((element) => {
+          const style = getComputedStyle(element)
+          return `${style.backgroundColor} ${style.color} ${style.textDecorationLine}`
+        })
+      await page.mouse.move(0, 0)
+      await page.waitForTimeout(200)
+      const rest = await look()
+      await button.hover()
+      await page.waitForTimeout(200)
+      const variant = await button.getAttribute("data-variant")
+      expect(await look(), `${variant} changes under the pointer`).not.toBe(rest)
+    }
+  })
+})

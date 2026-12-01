@@ -26,7 +26,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        // Aperia: the primary button darkens under the pointer as a button too, not only as a link (shadcn nova's
+        // `[a]:hover`), so it answers the pointer like every other variant.
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90 aria-expanded:bg-primary/90",
         outline:
           "bg-control shadow-sm ring-[0.5px] ring-input hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground aria-pressed:bg-muted",
         secondary:
