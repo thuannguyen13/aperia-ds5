@@ -180,7 +180,7 @@ export function PageProperty({
 }
 
 /**
- * Every page's header, in one layout: `media` (a 48px picture), the title, which is also the pane header's last crumb, and
+ * Every page's header, in one layout: `media` (a picture scaled to fit 48px), the title, which is also the pane header's last crumb, and
  * a one-line `subtitle` under it; `actions` (secondary buttons, then the primary) and `menu` (such as `RecordActions`)
  * at the end of the title's line; then `properties`, label over value. Filters, tiles, toolbars and tabs are content,
  * not header. The title's line is at least a button's height, so a page without actions lines up with one that has
@@ -200,7 +200,7 @@ export function PageHeader({
   title: string
   /** The crumbs before the title, for a record that sits under another one; see `PageCrumb`. */
   parents?: AppCrumbs
-  /** A picture before the title, such as an `Avatar`. */
+  /** A picture before the title, such as an `Avatar` or a logo, scaled to fit a 48px box. */
   media?: React.ReactNode
   /** One line under the title. */
   subtitle?: React.ReactNode
@@ -222,7 +222,16 @@ export function PageHeader({
       <PageCrumb title={title} parents={parents} />
       {/* Buttons 8px apart, the actions' and the menu's alike; the media keeps 14px to the title. */}
       <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-4">
-        {media && <div className="mr-1.5 flex shrink-0">{media}</div>}
+        {/* Aperia: the media sits in a fixed 48px box and scales to fit it (`*:size-full!`, an image or SVG kept whole
+            by `object-contain`), so an avatar, a logo or a wide mark all start the title at the same place. */}
+        {media && (
+          <div
+            data-slot="page-header-media"
+            className="mr-1.5 flex size-12 shrink-0 items-center justify-center *:size-full! *:object-contain"
+          >
+            {media}
+          </div>
+        )}
         <div className="flex min-w-0 flex-1 basis-0 flex-col">
           {/* A 36px line, the row's own height: the title starts at the same place with a subtitle or without. */}
           {/* Aperia: one line that ends in "…", like every other title (the long-text rule on Screen Sizes); a record's details show its

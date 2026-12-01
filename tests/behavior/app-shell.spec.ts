@@ -555,3 +555,31 @@ test.describe("A blocked menu item on a phone", () => {
     expect(tip.bottom, "above the item").toBeLessThanOrEqual(Math.round(item!.y) + 1)
   })
 })
+
+// The page header's media sits in a fixed 48px box and scales to fit it (app-header.tsx), so a title never shifts with
+// the size of its picture.
+test.describe("The page header's media", () => {
+  test("Every media fits the same 48px box, so each title starts at the same place", async ({ page }) => {
+    await openStory(page, "tests-page-header-media--mixed")
+    const boxes = await page
+      .locator("[data-slot=page-header-media]")
+      .evaluateAll((all) =>
+        all.map((box) => {
+          const outer = box.getBoundingClientRect()
+          const inner = box.firstElementChild!.getBoundingClientRect()
+          return { w: outer.width, h: outer.height, innerW: inner.width, innerH: inner.height }
+        })
+      )
+    expect(boxes).toHaveLength(3)
+    for (const box of boxes) {
+      expect(box.w).toBe(48)
+      expect(box.h).toBe(48)
+      expect(box.innerW, "the media fills the box, not more").toBeLessThanOrEqual(48)
+      expect(box.innerH).toBeLessThanOrEqual(48)
+    }
+    const titles = await page
+      .locator("[data-slot=page-header] h1")
+      .evaluateAll((all) => all.map((h) => Math.round(h.getBoundingClientRect().left)))
+    expect(new Set(titles).size, `title starts: ${titles}`).toBe(1)
+  })
+})
