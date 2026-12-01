@@ -303,7 +303,7 @@ that imports a removed component gets a lint error from `aperia-ds5/eslint` nami
   short one; the other pages' general rules moved to Card, Item, Avatar, Table and Data Table.
 - **Docs:** Red marks only a loss that cannot be undone right away; Cancel is `outline` in every footer; a red status uses
   `<Badge variant="destructive">`.
-- **Docs:** The agent skill reads the hosted docs (`llms.txt`); an unreviewed page is marked Preview.
+- **Docs:** The agent skill reads the hosted docs (`llms.txt`); a page the owner has not reviewed yet is marked Preview.
 - **Figma:** The 14 sample sidebars are removed; replace a placed one with `Sidebar` (Swap library finds no match). New `Account`
   component for its footer, and `Avatar` `Size=2xs` (16px).
 - **Figma:** `2. Theme` colors no longer show in pickers; pick from `3. Mode` or `1. TailwindCSS`.
