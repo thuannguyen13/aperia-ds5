@@ -10,7 +10,7 @@ import { test, expect, openStory, PHONE, windowOf, boxOf } from "../support"
 const story = (name: string) => `pattern-components-listpager--${name}`
 const root = (page: Page) => page.locator("#storybook-root")
 const picker = (page: Page) => root(page).getByRole("combobox", { name: "Rows per Page" })
-const count = (page: Page) => root(page).getByText(/merchants?$/)
+const count = (page: Page) => root(page).getByText(/\bitems?$/)
 
 test.describe("Layout and sizing", () => {
   test.use(windowOf(1200))
@@ -66,7 +66,7 @@ test.describe("Layout and sizing", () => {
     await openStory(page, story("pages"))
     await expect(picker(page)).toBeVisible()
     await openStory(page, "tests-list-pager--fits-one-page")
-    await expect(count(page)).toHaveText("20 merchants")
+    await expect(count(page)).toHaveText("20 items")
     await expect(picker(page)).toHaveCount(0)
     await expect(root(page).getByRole("navigation", { name: "Pages" })).toHaveCount(0)
   })
@@ -75,7 +75,7 @@ test.describe("Layout and sizing", () => {
     page,
   }) => {
     await openStory(page, "tests-list-pager--fits-one-page", { args: { pageSize: 50 } })
-    await expect(count(page)).toHaveText("20 merchants")
+    await expect(count(page)).toHaveText("20 items")
     await expect(picker(page)).toHaveText("50")
     await picker(page).click()
     await page.getByRole("option", { name: "25" }).click()
@@ -83,14 +83,14 @@ test.describe("Layout and sizing", () => {
   })
 })
 
-test('The count names the records with the list\'s noun, such as "26–50 of 312 merchants". With no noun from the app, it says items, such as "1–25 of 312 items"', async ({
+test('The count always names the records items, such as "26–50 of 312 items" or "3 items"', async ({
   page,
 }) => {
   await openStory(page, story("pages"))
-  await expect(count(page)).toHaveText("26–50 of 312 merchants")
-  await openStory(page, "tests-list-pager--no-noun")
+  await expect(count(page)).toHaveText("26–50 of 312 items")
+  await openStory(page, "tests-list-pager--count")
   await expect(root(page).getByText("1–25 of 312 items")).toBeVisible()
-  await openStory(page, "tests-list-pager--no-noun", { args: { total: 3 } })
+  await openStory(page, "tests-list-pager--count", { args: { total: 3 } })
   await expect(root(page).getByText(/^3 items$/)).toBeVisible()
 })
 
@@ -110,10 +110,10 @@ test.describe("Interaction", () => {
 
   test("Picking a size returns the list to page 1 at that size, and the count follows", async ({ page }) => {
     await openStory(page, story("pages"))
-    await expect(count(page)).toHaveText("26–50 of 312 merchants")
+    await expect(count(page)).toHaveText("26–50 of 312 items")
     await picker(page).click()
     await page.getByRole("option", { name: "50" }).click()
-    await expect(count(page)).toHaveText("1–50 of 312 merchants")
+    await expect(count(page)).toHaveText("1–50 of 312 items")
     await expect(root(page).locator("[aria-current=page]")).toHaveText("1")
     await expect(root(page).getByRole("link", { name: "Page 7" })).toBeVisible()
     await expect(root(page).getByRole("link", { name: "Page 13" })).toHaveCount(0)
@@ -135,7 +135,7 @@ test.describe("Keep the page in the address (Paging)", () => {
     await page.getByRole("option", { name: "50" }).click()
     await expect(rows(page)).toHaveCount(50)
     await expect(rows(page).first()).toHaveText("Merchant 1")
-    await expect(count(page)).toHaveText("1–50 of 312 merchants")
+    await expect(count(page)).toHaveText("1–50 of 312 items")
     expect(params(page).get("size")).toBe("50")
     expect(params(page).get("page")).toBeNull()
     // Each page's link carries the size too.
@@ -149,9 +149,9 @@ test.describe("Keep the page in the address (Paging)", () => {
     await picker(page).click()
     await page.getByRole("option", { name: "50" }).click()
     await root(page).getByRole("link", { name: "Page 2" }).click()
-    await expect(count(page)).toHaveText("51–100 of 312 merchants")
+    await expect(count(page)).toHaveText("51–100 of 312 items")
     await page.reload()
-    await expect(count(page)).toHaveText("51–100 of 312 merchants")
+    await expect(count(page)).toHaveText("51–100 of 312 items")
     await expect(rows(page)).toHaveCount(50)
     await expect(picker(page)).toHaveText("50")
   })

@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils"
 import { DoDont, LiveOptions } from "../blocks"
 import { ScrollTable } from "../recipes"
-import { TASKS, TaskTable, TitledCard } from "./shared"
+import { TaskTable, TitledCard } from "./shared"
 
 // The live Options and Do / Don't pairs of Foundations › Page Layout, keyed by each Options heading and each rule's
 // heading. The splits and columns are drawn small, with each section as a titled block and its rows as gray lines, on
@@ -214,7 +214,7 @@ const ACTIVITY = [
 function WideTableCard() {
   return (
     <div className="w-full max-w-80">
-      <TitledCard title="Tasks" figure={TASKS.length}>
+      <TitledCard title="Tasks">
         <ScrollTable label="Tasks">
           <TaskTable />
         </ScrollTable>

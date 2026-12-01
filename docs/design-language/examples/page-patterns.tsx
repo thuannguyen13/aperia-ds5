@@ -5,10 +5,10 @@ import { DoDont } from "../blocks"
 
 // Live Do / Don't pairs for the Patterns pages on the app's frame, pages and lists, keyed by each page's rule heading.
 
-/** A frame the size of a small list page. */
+/** A frame the size of a small list page. It cuts the page off at the bottom, and pads its sides by a card's shadow. */
 function PageFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-72 w-full max-w-2xl flex-col gap-5 overflow-hidden">
+    <div className="flex h-72 w-full max-w-2xl flex-col gap-5 overflow-hidden px-1">
       {children}
     </div>
   )

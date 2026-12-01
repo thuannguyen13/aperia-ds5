@@ -242,7 +242,6 @@ const sortFields: SortOption[] = [
   { value: "volume", label: "Volume", starts: "desc" },
 ]
 
-const NOUN = ["merchant", "merchants"] as const
 
 function BuildYourOwnExample() {
   const table = useDataTable({ columns, data: merchants })
@@ -260,7 +259,6 @@ function BuildYourOwnExample() {
           search={{ placeholder: "Search merchants" }}
           filters={{ fields: filterFields }}
           sort={sort}
-          noun={NOUN}
           actions={
             <Button variant="outline" disabled={!selected}>
               <Download data-icon="inline-start" />
@@ -272,8 +270,7 @@ function BuildYourOwnExample() {
       <DataTableContent
         table={table}
         sort={sort}
-        noun={NOUN}
-        footer={<DataTablePagination table={table} noun={NOUN} />}
+        footer={<DataTablePagination table={table} />}
       />
     </div>
   )
@@ -284,7 +281,6 @@ function DataTableUsage() {
     <DataTable
       columns={columns}
       data={merchants}
-      noun={NOUN}
       search={{ placeholder: "Search merchants" }}
       filters={{ fields: filterFields }}
       sort={sortFields}
@@ -315,10 +311,6 @@ const meta: Meta<typeof DataTable<Merchant>> = {
       control: false,
       description: "The rows, one object for each row.",
     },
-    noun: {
-      control: false,
-      table: { type: { summary: "readonly [string, string]" } },
-    },
     search: {
       control: false,
       description:
@@ -339,7 +331,7 @@ const meta: Meta<typeof DataTable<Merchant>> = {
     empty: {
       control: false,
       description:
-        'What the list shows with no rows at all: `title`, `description`, `icon` and `actions`, each optional. The title is "No [Items]" from `noun` when left out.',
+        'What the list shows with no rows at all: `title`, `description`, `icon` and `actions`, each optional. The title is "No Items" when left out.',
     },
     columnsMenu: { control: "boolean" },
     headingSort: { control: "boolean" },
@@ -354,7 +346,6 @@ type Story = StoryObj<typeof meta>
 const base = {
   columns,
   data: merchants,
-  noun: NOUN,
   search: { placeholder: "Search merchants" },
   filters: { fields: filterFields },
   sort: sortFields,
@@ -421,7 +412,6 @@ export const PlainColumns: Story = {
         { accessorKey: "volume", header: "Volume" },
       ]}
       data={merchants}
-      noun={NOUN}
       search={{ placeholder: "Search merchants" }}
     />
   ),
@@ -464,7 +454,7 @@ export const WithColumnsMenu: Story = {
   render: () => <DataTable {...base} columnsMenu />,
 }
 
-/** A list with no rows at all shows its empty state alone, with no toolbar or headings. The title comes from `noun`. */
+/** A list with no rows at all shows its empty state alone, with no toolbar or headings. The title is "No Items". */
 export const Empty: Story = {
   render: () => <DataTable {...base} data={[]} />,
 }

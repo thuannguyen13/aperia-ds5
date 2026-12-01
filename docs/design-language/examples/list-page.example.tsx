@@ -126,7 +126,6 @@ export function ProspectsPage() {
       <DataTable
         columns={COLUMNS}
         data={PROSPECTS}
-        noun={["prospect", "prospects"]}
         search={{ placeholder: "Search prospects", column: "name" }}
         filters={{ fields: FIELDS }}
         sort={SORT}

@@ -51,7 +51,6 @@ function OpenSheet() {
         filters={{ fields: FIELDS, value: rules, onChange: setRules }}
         shown={3}
         total={12}
-        noun={["prospect", "prospects"]}
       />
     </div>
   )

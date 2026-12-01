@@ -23,7 +23,7 @@ import {
 } from "../select/select"
 import { PAGE_SIZE, PAGE_SIZES, pageCount } from "./paging"
 
-/** The count's noun when the app names none: "3 items", "1–25 of 312 items". */
+/** Aperia: the count always names its rows "items": "3 items", "1–25 of 312 items". */
 const ITEMS = ["item", "items"] as const
 
 const n = (value: number) => value.toLocaleString("en-US")
@@ -54,7 +54,6 @@ export function pageSlots(at: number, pages: number): (number | "gap")[] {
 export function ListPager({
   page,
   total,
-  noun = ITEMS,
   pageSize = PAGE_SIZE,
   onPageChange,
   onPageSizeChange,
@@ -67,11 +66,6 @@ export function ListPager({
   page: number
   /** Rows the search and filters leave. */
   total: number
-  /**
-   * What a row is, one and many, such as ["merchant", "merchants"], so the count reads "26–50 of 312 merchants". Left
-   * out, the count says "items".
-   */
-  noun?: readonly [string, string]
   /** Rows on a page: 25 by default, or the size users picked in Rows per Page. */
   pageSize?: number
   /** Gets the page a link moves to, to set `page`. */
@@ -138,8 +132,8 @@ export function ListPager({
           aria-live="polite"
         >
           {pages === 1
-            ? plural(total, ...noun)
-            : `${n(first)}–${n(last)} of ${plural(total, ...noun)}`}
+            ? plural(total, ...ITEMS)
+            : `${n(first)}–${n(last)} of ${plural(total, ...ITEMS)}`}
         </p>
         {pages > 1 && (
           <Pagination

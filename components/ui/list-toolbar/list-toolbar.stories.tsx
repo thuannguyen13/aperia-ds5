@@ -350,7 +350,6 @@ export const SwitchAndDates: Story = {
           }}
           shown={rows.length}
           total={PROSPECTS.length}
-          noun={["prospect", "prospects"]}
         />
         <ProspectTable rows={rows} />
       </div>
@@ -440,7 +439,6 @@ export const Paged: Story = {
                 page={page}
                 pageSize={3}
                 total={matched.length}
-                noun={["prospect", "prospects"]}
                 onPageChange={setPage}
               />
             </CardFooter>

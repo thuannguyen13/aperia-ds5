@@ -60,7 +60,7 @@ function ChartDrawing() {
   useKeepTooltipOpen()
   return (
     <div className="w-[36rem] max-w-full">
-      <TitledCard title="Opportunities by Month" figure="94 created">
+      <TitledCard title="Opportunities by Month" description="94 created">
         <div className="px-4 pb-4">
           <ChartContainer config={CONFIG} className="h-64 w-full">
             <BarChart data={MONTHS} margin={CHART_MARGIN}>

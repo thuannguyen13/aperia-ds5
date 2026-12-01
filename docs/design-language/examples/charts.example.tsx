@@ -76,11 +76,12 @@ function ChartCard({
   children,
 }: {
   title: string
+  /** The chart's key figure, as text in the card's description under its title. */
   figure?: ReactNode
   children: ReactNode
 }) {
   return (
-    <TitledCard title={title} figure={figure}>
+    <TitledCard title={title} description={figure}>
       <CardContent className="pb-4">{children}</CardContent>
     </TitledCard>
   )

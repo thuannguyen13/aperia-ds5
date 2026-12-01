@@ -93,7 +93,7 @@ export const InATable: Story = {
                 <SortableRow key={stage.id} id={stage.id}>
                   {(row, handle) => (
                     <TableRow {...row}>
-                      <TableCell className="py-1 pl-2">
+                      <TableCell className="py-1">
                         {handle(`Reorder ${stage.name}`)}
                       </TableCell>
                       <TableCell>{stage.name}</TableCell>

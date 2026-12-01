@@ -79,7 +79,6 @@ const MERCHANTS: Merchant[] = [
   },
 ]
 
-const NOUN = ["merchant", "merchants"] as const
 
 /** A few rows of the list, with the ticked ones in the Selected state. `all` overrides Select all's look. */
 function Rows({
@@ -144,7 +143,6 @@ const pager = (
       page={1}
       pageSize={4}
       total={57}
-      noun={NOUN}
       onPageChange={() => {}}
     />
   </CardFooter>

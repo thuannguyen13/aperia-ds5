@@ -75,5 +75,5 @@ Users rarely flip the direction when each column starts the way they most often 
   both the headings and Sort, and `enableSorting: false` takes a column out of both. In a table built from the parts,
   pass `dataTableSortFields(table)` to both the toolbar and `DataTableContent` as `sort`, or `true` to `DataTableContent`
   when the table has no Sort control. Build no sortable `TableHead` by hand.
-- With the Sort control, a heading sorts in the column's own direction, then in the other, and Default order in Sort
-  returns the list's own order. With no Sort control, a third press on the heading returns it.
+- A heading's sort cycle, the same with or without the Sort control, is on [Data Table](../components/data-table.md).
+  Default order in Sort returns the list's own order too.

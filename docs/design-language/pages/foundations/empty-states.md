@@ -84,7 +84,7 @@ Say that nothing is there and stop. A hint at permissions sends users after acce
 
 - Build an empty card, list, or page from the [`Empty`](../components/empty.md) parts. They are `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, and `EmptyContent`. An empty list's empty state sits in its own `Card` and hugs its content. A dead end is `Empty` alone on the page. Neither takes a class.
 - An empty list renders the empty state in place of both [`ListToolbar`](../patterns/list-toolbar.md) and the table, with the list's adding buttons in `EmptyContent`.
-- [`DataTable`](../components/data-table.md) does this itself. With no rows at all it shows the empty state alone, titled "No [Items]" from its `noun`. Its `empty` prop adds the line and the buttons that add records.
+- [`DataTable`](../components/data-table.md) does this itself. With no rows at all it shows the empty state alone, titled "No Items". Its `empty` prop adds the line and the buttons that add records.
 - A table built from the `DataTable` parts leaves out the toolbar and the footer when `isDataTableEmpty(table)` is true.
 - `NoResults` is the empty state of a list that matches nothing. Its `by` is `"search"`, `"filters"`, or `"both"`, and `onClear` adds Clear Filters.
 - Build the empty value and the "No [field]" text in the app as muted spans.

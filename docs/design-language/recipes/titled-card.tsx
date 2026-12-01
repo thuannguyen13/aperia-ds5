@@ -12,8 +12,8 @@ import {
 import { cn } from "@/lib/utils"
 
 /**
- * A card headed by its title, with an optional figure beside it and an action at the right, on one row, and an
- * optional description under it.
+ * A card headed by its title, with an action at the right, on one row, and an optional description under it. The title
+ * has no count beside it (owner, 2026-11-30).
  *
  * Each part owns its space; the card adds no gap or vertical padding. The header is as tall as its content, with 12px
  * above and below: a title alone keeps the header short, and an action keeps the row at a button's 2rem, with no fixed
@@ -22,13 +22,12 @@ import { cn } from "@/lib/utils"
  * content, takes exactly that part's space with it, and nothing has to add space back.
  *
  * `collapsible` makes the title a disclosure: the title is the button that shows and hides the content, never "Show" or
- * "Hide" text buttons, and its click area is the whole header row. The chevron sits at the header's right edge, after the
- * count and any action, so the title keeps every card's x. `defaultOpen` (true by default) sets where it starts.
+ * "Hide" text buttons, and its click area is the whole header row. The chevron sits at the header's right edge, after
+ * any action, so the title keeps every card's x. `defaultOpen` (true by default) sets where it starts.
  */
 export function TitledCard({
   id,
   title,
-  figure,
   description,
   action,
   collapsible = false,
@@ -39,7 +38,6 @@ export function TitledCard({
   /** An anchor, so a link elsewhere can open the page at this card. */
   id?: string
   title: React.ReactNode
-  figure?: React.ReactNode
   description?: React.ReactNode
   action?: React.ReactNode
   collapsible?: boolean
@@ -52,7 +50,7 @@ export function TitledCard({
   return (
     <Card id={id} className={cn("gap-0 py-0", className)}>
       {/* A flex row rather than the design system's grid, so the description can take a line of its own. The title takes
-          what is left beside the figure and the action and ends in "…" when it does not fit. */}
+          what is left beside the action and ends in "…" when it does not fit. */}
       <CardHeader
         className={cn(
           "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3",
@@ -60,7 +58,6 @@ export function TitledCard({
           collapsible && "relative"
         )}
       >
-        {/* The figure sits beside the title. */}
         {/* The row is as tall as its content. With an action it keeps the 32px of a button, so the title and the
             button share one line; with none, the header shrinks to the title. */}
         <div
@@ -84,11 +81,6 @@ export function TitledCard({
               title
             )}
           </CardTitle>
-          {figure !== undefined && (
-            <p className="shrink-0 text-sm text-muted-foreground tabular-nums">
-              {figure}
-            </p>
-          )}
         </div>
         {description !== undefined && (
           <CardDescription className="order-last basis-full">
@@ -108,7 +100,7 @@ export function TitledCard({
             {action}
           </CardAction>
         )}
-        {/* The last thing on the row, after the count and the action. The title button covers it, so it takes no click. */}
+        {/* The last thing on the row, after the action. The title button covers it, so it takes no click. */}
         {collapsible && (
           <ChevronDownIcon
             aria-hidden

@@ -117,7 +117,6 @@ function TasksCard() {
   return (
     <TitledCard
       title="Tasks"
-      figure="1 of 2"
       action={
         <Button variant="outline">
           <PlusIcon data-icon="inline-start" />
@@ -175,7 +174,7 @@ function NotesCard() {
 
 function ContactsCard() {
   return (
-    <TitledCard title="Contacts" figure="2">
+    <TitledCard title="Contacts">
       <ItemGroup className="pb-2">
         {[
           { name: "Alicia Moreno", role: "CFO" },

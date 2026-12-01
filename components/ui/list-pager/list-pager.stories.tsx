@@ -29,7 +29,6 @@ function ListPagerUsage() {
       page={page}
       pageSize={pageSize}
       total={312}
-      noun={["merchant", "merchants"]}
       onPageChange={setPage}
       onPageSizeChange={(size) => {
         setPageSize(size)
@@ -50,7 +49,6 @@ export const Pages: Story = {
         page={page}
         pageSize={pageSize}
         total={312}
-        noun={["merchant", "merchants"]}
         onPageChange={setPage}
         onPageSizeChange={(size) => {
           setPageSize(size)
@@ -71,7 +69,6 @@ export const LargerPages: Story = {
         page={page}
         pageSize={pageSize}
         total={312}
-        noun={["merchant", "merchants"]}
         onPageChange={setPage}
         onPageSizeChange={(size) => {
           setPageSize(size)
@@ -90,7 +87,6 @@ export const MiddlePage: Story = {
       <ListPager
         page={page}
         total={312}
-        noun={["merchant", "merchants"]}
         onPageChange={setPage}
       />
     )
@@ -105,7 +101,6 @@ export const FirstPage: Story = {
       <ListPager
         page={page}
         total={312}
-        noun={["merchant", "merchants"]}
         onPageChange={setPage}
       />
     )
@@ -114,5 +109,5 @@ export const FirstPage: Story = {
 
 /** A list that fits one page shows its count alone. */
 export const OnePage: Story = {
-  args: { page: 1, total: 6, noun: ["merchant", "merchants"] },
+  args: { page: 1, total: 6 },
 }

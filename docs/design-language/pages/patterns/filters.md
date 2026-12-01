@@ -19,7 +19,7 @@ Filters let users narrow a list to the rows they need, by the values they set on
 - Advanced filters are one Filter button after the search. Its count says how many filters are on, and only a filter with a value counts.
 - The Filter button opens a popover under it, 720 wide, or the window's width less 32 in a narrower window. The popover has a row for each filter under the headings Column, Operator, and Value, with a × at the end of each row. Add Filter sits at the bottom left, and Clear All at the bottom right.
 - On a phone, both forms sit behind one Filter icon button beside the search. The filters that are on do not show as chips. The count on the button says how many are on, and its sheet lists them and clears them.
-- The phone's sheet covers the screen, with the title Filters, Clear All, and a close button. When the app gives the counts, a line such as "4 prospects of 5" sits under the title.
+- The phone's sheet covers the screen, with the title Filters, Clear All, and a close button. When the app gives the counts, a line such as "4 items of 5" sits under the title.
 
 ### Interaction
 
@@ -121,6 +121,6 @@ Simple filters take only a choice, a yes or no, and a day.
 - `ListToolbar` takes the filters as `filters`, with `form` set to `"simple"` for simple filters. A list that sends its filters to the server leaves out each field's `read`.
 - A filter on a span of days is a field of the `day` type.
 - Apply the filters with `filterRows` from `aperia-ds5/list`. A filter is a column, a way to compare, and its values as text, so a list can keep its filters in the page's address.
-- The phone sheet's count line takes `shown`, `total`, and `noun` on `ListToolbar`.
+- The phone sheet's count line takes `shown` and `total` on `ListToolbar`.
 - A list with nothing left renders `NoResults`, with `by` and `onClear`. See [Empty States](../foundations/empty-states.md).
 - A column's name in the filters is its heading, in Title Case, with no icon for its type. Clear All and the × follow the destructive-color rule on [Confirmations and Delete](confirmations-and-delete.md).

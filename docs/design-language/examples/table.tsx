@@ -66,12 +66,11 @@ function Contacts({ links }: { links: boolean }) {
   )
 }
 
-const count = <span>3</span>
 
 function inCard(table: React.ReactNode) {
   return (
     <Wide>
-      <TitledCard title="Tasks" figure={count}>
+      <TitledCard title="Tasks">
         {table}
       </TitledCard>
     </Wide>
@@ -266,7 +265,7 @@ export const tableRowRuleExamples = {
       good={inCard(<TaskTable />)}
       bad={
         <Wide>
-          <TitledCard title="Tasks" figure={count}>
+          <TitledCard title="Tasks">
             <div className="[&_tbody_tr:nth-child(odd)]:bg-muted">
               <TaskTable />
             </div>

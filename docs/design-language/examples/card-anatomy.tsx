@@ -4,19 +4,15 @@ import { Anatomy, AnatomyPart } from "../anatomy"
 import { TitledCard } from "../recipes"
 import { TaskTable } from "./shared"
 
-// The Anatomy drawing of the Card page: the titled card recipe with a count, an action, a table, and a footer. The
+// The Anatomy drawing of the Card page: the titled card recipe with an action, a table, and a footer. The
 // page is in the shared-rules form (converted-pages.json), so the drawing carries its own legend, numbered like its
 // markers.
 
 const PARTS = [
   <AnatomyPart name="Header">
-    The top row. It holds the title, and the count and the action when the card
-    has them.
+    The top row. It holds the title, and the action when the card has one.
   </AnatomyPart>,
   <AnatomyPart name="Title">The card's name, such as Tasks.</AnatomyPart>,
-  <AnatomyPart name="Count" optional>
-    A small number beside the title, such as the 3 tasks.
-  </AnatomyPart>,
   <AnatomyPart name="Action" optional>
     A button at the right end of the header, such as Add Task.
   </AnatomyPart>,
@@ -34,7 +30,6 @@ function TasksCard() {
     <div className="w-[40rem] max-w-full">
       <TitledCard
         title="Tasks"
-        figure="3"
         action={
           <Button variant="outline">
             <PlusIcon />
@@ -56,10 +51,9 @@ export const cardAnatomy = (
     targets={{
       1: { selector: "[data-slot=card-header]", side: "left" },
       2: { selector: "[data-slot=card-title]", side: "top" },
-      3: { selector: "[data-slot=card-header] p", side: "top" },
-      4: { selector: "[data-slot=card-action]", side: "top" },
-      5: { selector: "[data-slot=table-container]", side: "left" },
-      6: { selector: "[data-slot=card-footer]", side: "left" },
+      3: { selector: "[data-slot=card-action]", side: "top" },
+      4: { selector: "[data-slot=table-container]", side: "left" },
+      5: { selector: "[data-slot=card-footer]", side: "left" },
     }}
     legend={PARTS}
   >

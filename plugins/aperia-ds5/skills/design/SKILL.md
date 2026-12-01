@@ -181,6 +181,9 @@ A page opens with its title and a lead, then has only the sections it has someth
 3. **Build each recipe once** in the app and reuse it. aperia-ds5 ships no recipes.
 4. **Never rebuild a library pattern**, such as a card header, an empty state, a list toolbar, Sort, a pager, a form
    sheet, a confirmation, a picker, a money field, or "3d ago".
+5. **Do not clip a wrapper that holds surfaces,** so their borders and shadows show. In code, put no `overflow-hidden` on
+   a wrapper around cards or tables, and pad a wrapper that must scroll by the shadow's reach, such as `p-1`. In Figma,
+   turn off Clip content on such frames. A surface that clips its own content, such as a table inside its card, is fine.
 
 ## Screenshot review
 

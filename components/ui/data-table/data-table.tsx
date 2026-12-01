@@ -156,7 +156,9 @@ function dataTableSearch<TData extends RowData>(): FilterFn<
   const filter: FilterFn<DataTableFeatures, TData> = (row, columnId, value) => {
     const query = String(value ?? "").trim()
     if (!query) return true
-    return searchTextsOf(row, columnId).some((text) => searchMatches(text, query))
+    return searchTextsOf(row, columnId).some((text) =>
+      searchMatches(text, query)
+    )
   }
   filter.autoRemove = (value) => value === undefined || value === ""
   return filter
@@ -209,20 +211,13 @@ const dataTableDefaultColumn = <TData extends RowData>() => ({
 type DataTableEmptyState = {
   /** The icon of what is missing. An inbox by default. */
   icon?: React.ReactNode
-  /** The title. "No [Items]" from `noun` by default, such as "No Merchants", and "No Items" without a `noun`. */
+  /** The title. "No Items" by default. */
   title?: React.ReactNode
   /** A line under the title, only when it says what the title cannot, such as whose records are missing. */
   description?: React.ReactNode
   /** The buttons that add records, side by side in the toolbar's order, such as Import and Add Merchant. */
   actions?: React.ReactNode
 }
-
-// "open orders" -> "Open Orders": the case of an empty state's title.
-const titleCase = (text: string) =>
-  text.replace(
-    /(^|\s)(\S)/g,
-    (_, space: string, letter: string) => space + letter.toUpperCase()
-  )
 
 /** Whether the toolbar's filters (rules) or a search (the global filter, or a plain value on one column) are on. */
 function narrowing<TData extends RowData>(table: DataTableInstance<TData>) {
@@ -339,8 +334,6 @@ type DataTableToolbarProps<TData extends RowData> = {
    * save a view or reorder columns, which an app builds for itself when a list needs them.
    */
   columnsMenu?: boolean
-  /** What a row is, one and many, for the count in the phone's filter sheet: ["merchant", "merchants"]. */
-  noun?: readonly [string, string]
   /** More controls for the toolbar's slot, before the Columns menu and Sort, such as a Board and Table switch. */
   children?: React.ReactNode
   className?: string
@@ -359,7 +352,6 @@ function DataTableToolbar<TData extends RowData>({
   sort,
   actions,
   columnsMenu = false,
-  noun,
   children,
   className,
 }: DataTableToolbarProps<TData>) {
@@ -433,7 +425,6 @@ function DataTableToolbar<TData extends RowData>({
         }
         shown={table.getFilteredRowModel().rows.length}
         total={table.getCoreRowModel().rows.length}
-        noun={noun}
         sort={
           sort && {
             fields: sort,
@@ -459,15 +450,15 @@ function DataTableToolbar<TData extends RowData>({
 /**
  * A data table: `DataTableToolbar` (the list's toolbar: search, filters, Sort and the list's actions),
  * the table, and `DataTablePagination` (the count, the pages and Rows per Page) in the table's card footer. The column headings sort too
- * (`headingSort`, on by default): with `sort`, the headings it names share the Sort button's one sort; with no `sort`,
- * every column that can sort sorts from its heading and a third press returns the list's order. A list with no
+ * (`headingSort`, on by default), the same columns `sort` lists, sharing the Sort button's one sort; with no `sort`,
+ * every column that can sort sorts from its heading. A heading's own direction, then the other, then the list's own
+ * order, with or without a Sort button. A list with no
  * rows at all shows its empty state alone, with no toolbar, headings or footer. Built only from the parts this module
  * exports, so a table built from them looks the same.
  */
 function DataTable<TData extends RowData>({
   columns,
   data,
-  noun,
   search,
   filters,
   sort,
@@ -480,11 +471,6 @@ function DataTable<TData extends RowData>({
 }: {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
-  /**
-   * What a row is, one and many, for the count in the table's footer and the empty state's title: ["merchant",
-   * "merchants"]. Left out, the count says "items".
-   */
-  noun?: readonly [string, string]
   /** The list's search: its placeholder, and the one column it looks in, if only one. */
   search?: DataTableSearch
   /** What the list filters by, each field's `id` a column's id, and the form the filters take. */
@@ -502,9 +488,9 @@ function DataTable<TData extends RowData>({
   columnsMenu?: boolean
   /**
    * Lets the column headings sort the table. On by default. With `sort`, the headings it names sort the same one sort
-   * as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, so every column
-   * that can sort sorts from its heading: its own direction, then the other, then back to the list's own order.
-   * `false` keeps the headings plain text.
+   * as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, and every column
+   * that can sort sorts from its heading. A heading sorts in its own direction, then the other, then back to the list's
+   * own order. `false` keeps the headings plain text.
    */
   headingSort?: boolean
   /**
@@ -514,7 +500,7 @@ function DataTable<TData extends RowData>({
   rowsPerPage?: boolean
   /**
    * What the list shows when it has no rows at all: `title`, `description`, `icon` and `actions`, each optional. The
-   * title comes from `noun` ("No Merchants") when left out.
+   * title is "No Items" when left out.
    */
   empty?: DataTableEmptyState
   /** More controls for the toolbar's slot, before the Columns menu and Sort. */
@@ -538,25 +524,16 @@ function DataTable<TData extends RowData>({
           sort={sortFields}
           actions={actions}
           columnsMenu={columnsMenu}
-          noun={noun}
         >
           {children}
         </DataTableToolbar>
       )}
       <DataTableContent
         table={table}
-        // With Sort, the headings of its columns keep the two-direction cycle; with none, every sortable heading sorts
-        // and a third press returns the list's order.
+        // With Sort, its columns' headings sort; with none, every sortable heading does. The cycle is the same.
         sort={headingSort ? (sortFields ?? true) : undefined}
-        noun={noun}
         empty={empty}
-        footer={
-          <DataTablePagination
-            table={table}
-            noun={noun}
-            rowsPerPage={rowsPerPage}
-          />
-        }
+        footer={<DataTablePagination table={table} rowsPerPage={rowsPerPage} />}
       />
     </div>
   )
@@ -611,19 +588,23 @@ function dataTableSortFields<TData extends RowData>(
 /**
  * A column heading that sorts: a ghost button with the heading's text and an arrow. It sets the table's one sort, the
  * same one Sort sets, so the Sort button names the column as soon as the heading is pressed, and a sort picked in Sort
- * shows on its column's heading. The first press sorts in the field's own direction (`starts`), and the next press
- * flips it. With `unsorts` (a table with no Sort button), a third press returns the list to its own order; otherwise
- * "Default order" stays in Sort's panel.
+ * shows on its column's heading. The first press sorts in the field's own direction (`starts`), the next press flips
+ * it, and a third returns the list to its own order, which also sets the Sort button back to "Sort". `alone` (a table
+ * with no Sort button) only changes the icon: ⇅ shows at rest.
  */
 function SortHeading<TData extends RowData>({
   table,
   field,
-  unsorts = false,
+  alone = false,
+  end = false,
   children,
 }: {
   table: DataTableInstance<TData>
   field: SortOption
-  unsorts?: boolean
+  /** Whether the column lines up at the right, as numbers do: the icon then goes before the text. */
+  end?: boolean
+  /** Whether the table has no Sort button, so the headings are the only way to sort. */
+  alone?: boolean
   children: React.ReactNode
 }) {
   const starts = field.starts ?? "asc"
@@ -635,15 +616,30 @@ function SortHeading<TData extends RowData>({
     : direction === "asc"
       ? ArrowUpNarrowWideIcon
       : ArrowDownWideNarrowIcon
+  const icon = (
+    <Arrow
+      data-icon={end ? "inline-start" : "inline-end"}
+      data-sort-icon={direction ?? "none"}
+      className={cn(
+        !direction && "text-muted-foreground",
+        // Aperia: with a Sort button, the ⇅ of an unsorted heading hides at rest. A pointer shows it on hover
+        // (`group-hover` holds only where the device hovers, so never on touch) and the keyboard on focus. With no
+        // Sort button the headings are the only way to sort, so ⇅ always shows. A sorted heading shows its arrow.
+        !direction &&
+          !alone &&
+          "opacity-0 group-hover/heading:opacity-100 group-focus-visible/sort:opacity-100"
+      )}
+    />
+  )
   return (
     <Button
       variant="ghost"
-      // Pulled out by its own padding, so the heading's text stays on the column's line.
-      className="group/sort -mx-2.5"
+      // Pulled out by its own padding on the text's side, so the heading's text stays on the column's line.
+      className={cn("group/sort", end ? "-mr-2.5" : "-ml-2.5")}
       onClick={() =>
-        // Aperia: own direction, then the other, then (with no Sort button to return it) the list's own order.
+        // Aperia: one cycle, with or without a Sort button: own direction, then the other, then the list's own order.
         table.setSorting(
-          unsorts && direction && direction !== starts
+          direction && direction !== starts
             ? []
             : [
                 {
@@ -654,41 +650,34 @@ function SortHeading<TData extends RowData>({
         )
       }
     >
-      {children}
-      <Arrow
-        data-icon="inline-end"
-        data-sort-icon={direction ?? "none"}
-        className={cn(
-          !direction && "text-muted-foreground",
-          // Aperia: with a Sort button, the ⇅ of an unsorted heading hides at rest. A pointer shows it on hover
-          // (`group-hover` holds only where the device hovers, so never on touch) and the keyboard on focus. With no
-          // Sort button the headings are the only way to sort, so ⇅ always shows. A sorted heading shows its arrow.
-          !direction &&
-            !unsorts &&
-            "opacity-0 group-hover/heading:opacity-100 group-focus-visible/sort:opacity-100"
-        )}
-      />
+      {/* Aperia: in a column that lines up at the right, the icon goes before the text, so the text ends on the
+          values' right edge; elsewhere it follows the text. Hidden by opacity, so the text never moves. */}
+      {end ? (
+        <>
+          {icon}
+          {children}
+        </>
+      ) : (
+        <>
+          {children}
+          {icon}
+        </>
+      )}
     </Button>
   )
 }
 
 /**
- * The empty state of a list with no rows at all, in the box the table sits in: an icon, the title "No [Items]" from
- * `noun`, an optional line, and the buttons that add records. `DataTableContent` shows it in place of the table.
+ * The empty state of a list with no rows at all, in the box the table sits in: an icon, the title "No Items", an
+ * optional line, and the buttons that add records. `DataTableContent` shows it in place of the table.
  */
-function DataTableEmptyView({
-  noun = ["item", "items"],
-  empty,
-}: {
-  noun?: readonly [string, string]
-  empty?: DataTableEmptyState
-}) {
+function DataTableEmptyView({ empty }: { empty?: DataTableEmptyState }) {
   return (
     <Card>
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">{empty?.icon ?? <InboxIcon />}</EmptyMedia>
-          <EmptyTitle>{empty?.title ?? `No ${titleCase(noun[1])}`}</EmptyTitle>
+          <EmptyTitle>{empty?.title ?? "No Items"}</EmptyTitle>
           {empty?.description && (
             <EmptyDescription>{empty.description}</EmptyDescription>
           )}
@@ -704,12 +693,11 @@ function DataTableEmptyView({
  * `NoResults` alone (with Clear Filters when filters are on), with no headings and no footer.
  * Headings are plain text unless `sort` makes them sort: the list's sort fields, so each heading a field names sorts
  * the table, or `true`, so every column that can sort does. A table with no rows at all (`isDataTableEmpty`) shows its
- * empty state instead, with no headings: `noun` names its title and `empty` sets the title, line, icon and buttons.
+ * empty state instead, with no headings, titled "No Items" unless `empty` sets the title, line, icon and buttons.
  */
 function DataTableContent<TData extends RowData>({
   table,
   sort,
-  noun,
   empty,
   footer,
   className,
@@ -717,13 +705,11 @@ function DataTableContent<TData extends RowData>({
   table: DataTableInstance<TData>
   /**
    * Which headings sort the table. The list's sort fields, beside a Sort button: each heading a field names sorts the
-   * same one sort, first in the field's own direction and then in the other. `true`, for a table with no Sort button:
-   * every column that can sort sorts from its heading (its first direction is TanStack's, ascending for text), and a
-   * third press returns the list to its own order. Leave out for plain headings.
+   * same one sort. `true`, for a table with no Sort button: every column that can sort sorts from its heading (its first
+   * direction is TanStack's, ascending for text). Either way a heading sorts in its own direction, then the other, then
+   * returns the list to its own order. Leave out for plain headings.
    */
   sort?: readonly SortOption[] | true
-  /** What a row is, one and many, for the empty state's title: ["merchant", "merchants"]. */
-  noun?: readonly [string, string]
   /** The empty state of a table with no rows at all, as on `DataTable`. */
   empty?: DataTableEmptyState
   /**
@@ -733,8 +719,7 @@ function DataTableContent<TData extends RowData>({
   footer?: React.ReactNode
   className?: string
 }) {
-  if (isDataTableEmpty(table))
-    return <DataTableEmptyView noun={noun} empty={empty} />
+  if (isDataTableEmpty(table)) return <DataTableEmptyView empty={empty} />
 
   const rows = table.getRowModel().rows
   const { filtering, searching } = narrowing(table)
@@ -796,7 +781,8 @@ function DataTableContent<TData extends RowData>({
                       <SortHeading
                         table={table}
                         field={field}
-                        unsorts={sort === true}
+                        alone={sort === true}
+                        end={alignsRight(header.column)}
                       >
                         {content}
                       </SortHeading>
@@ -848,14 +834,11 @@ function DataTableContent<TData extends RowData>({
  */
 function DataTablePagination<TData extends RowData>({
   table,
-  noun,
   pageSizes,
   rowsPerPage = true,
   className,
 }: {
   table: DataTableInstance<TData>
-  /** What a row is, one and many, for the count: ["merchant", "merchants"]. Left out, the count says "items". */
-  noun?: readonly [string, string]
   /** The sizes Rows per Page offers, smallest first: 25, 50, 75 and 100 by default. */
   pageSizes?: readonly number[]
   /** Rows per Page at the footer's right end. On by default; `false` leaves it out. */
@@ -873,7 +856,6 @@ function DataTablePagination<TData extends RowData>({
         page={pageIndex + 1}
         pageSize={pageSize}
         total={total}
-        noun={noun}
         onPageChange={(page) => table.setPageIndex(page - 1)}
         onPageSizeChange={(size) =>
           table.setPagination({ pageIndex: 0, pageSize: size })

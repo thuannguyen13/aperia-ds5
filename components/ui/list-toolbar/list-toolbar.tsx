@@ -110,7 +110,6 @@ export function ListToolbar({
   filters,
   shown,
   total,
-  noun,
   sort,
   actions,
   children,
@@ -129,10 +128,8 @@ export function ListToolbar({
   filters?: ListFilters
   /** Rows the search and filters leave, for the count in the phone's filter sheet. */
   shown?: number
-  /** Rows in all, for the same count ("12 prospects of 40"). */
+  /** Rows in all, for the same count ("12 items of 40"). */
   total?: number
-  /** What a row is, one and many, for the sheet's count: ["prospect", "prospects"]. */
-  noun?: readonly [string, string]
   /** The list's Sort: what it sorts by, from the list's own order, and which way (`SortControl`). */
   sort?: React.ComponentProps<typeof SortControl>
   /** The list's own actions, such as Import or Add Prospect, at the right end with the primary last. */
@@ -273,7 +270,7 @@ export function ListToolbar({
                 <SheetTitle>Filters</SheetTitle>
                 {counted && (
                   <SheetDescription>
-                    {noun ? plural(shown, ...noun) : shown} of {total}
+                    {plural(shown, "item", "items")} of {total}
                   </SheetDescription>
                 )}
               </div>

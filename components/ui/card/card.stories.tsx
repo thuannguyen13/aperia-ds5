@@ -59,7 +59,7 @@ const TASKS = [
   { name: "Review the signed agreement", due: "11/27/2026" },
 ]
 
-/** The card every Aperia page uses: a title with a count and an action on one row, and a table that runs to the edges. */
+/** The card every Aperia page uses: a title and an action on one row, and a table that runs to the edges. */
 export const Titled: Story = {
   render: () => (
     <Card className="w-[28rem] max-w-full gap-0 py-0">
@@ -68,9 +68,6 @@ export const Titled: Story = {
           <CardTitle role="heading" aria-level={2}>
             Tasks
           </CardTitle>
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {TASKS.length}
-          </p>
         </div>
         <CardAction className="ml-auto flex items-center gap-2 self-center">
           <Button variant="outline">
@@ -120,7 +117,6 @@ export const Collapsible: Story = {
               Notes
             </button>
           </CardTitle>
-          <p className="text-sm text-muted-foreground tabular-nums">1</p>
           {/* Last on the row. The title button covers it, so it takes no click. */}
           <ChevronDownIcon
             aria-hidden

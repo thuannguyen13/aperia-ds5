@@ -137,7 +137,7 @@ export const Default: Story = {
 /** In a card, the card is the surface and the region needs no class. */
 export const InTitledCard: Story = {
   render: (args) => (
-    <TitledCard title="Merchants" figure={MERCHANTS.length}>
+    <TitledCard title="Merchants">
       <ScrollTable {...args}>
         <MerchantTable />
       </ScrollTable>

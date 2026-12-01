@@ -1,5 +1,30 @@
 # Changelog
 
+## [Unreleased]
+
+### Removed (breaking)
+
+- **`noun` on `ListPager`, `ListToolbar`, `DataTable`, `DataTableToolbar`, `DataTableContent` and
+  `DataTablePagination`.** The count always names the rows items: "3 items", "1–25 of 220 items", and "12 items of 40"
+  in the phone's filter sheet. A data table with no rows at all is titled "No Items" unless `empty.title` sets another;
+  `empty`'s title, line, icon and actions are unchanged. TypeScript flags a leftover `noun`, and the app lint config
+  (`aperia-ds5/eslint`) flags it with "The count always says items; remove noun." Delete the prop and any `NOUN`
+  constant.
+
+### Changed
+
+- **One heading sort cycle, with or without a Sort button.** A heading sorts in its column's own direction, then the
+  other, and a third press returns the list to its own order; with a Sort button, the button then reads "Sort" again.
+  Sort's "Default order" still returns it too. `aria-sort` follows each step.
+- **Table cells have 16 at each side** (`TableHead` `px-4`, `TableCell` `px-4 py-2`; was 8), so columns sit 32 apart.
+  Row heights are unchanged. A card no longer pads a table's first and last cells itself; a small card (`size="sm"`)
+  pulls them in to its 12.
+- **In a right-aligned column, the sort icon sits before the heading's text,** so the text ends on the values' right
+  edge, at rest, on hover and when sorted. A left-aligned column keeps the icon after its text.
+- **A card's title has no count beside it** (docs and recipe). The titled card recipe loses its `figure`, and the
+  examples, the Card page and its anatomy drop the count. A chart card shows its key figure in the card's
+  description, under the title, as the Charts page now says.
+
 ## 0.4.1
 
 ### Added: stacked sheets

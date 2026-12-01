@@ -68,7 +68,7 @@ const MERCHANTS = [
 export const InTable: Story = {
   render: () => (
     <div className="w-[36rem] max-w-[calc(100vw-2rem)]">
-      <TitledCard title="Merchants" figure="3">
+      <TitledCard title="Merchants">
         <Table>
           <TableHeader>
             <TableRow>

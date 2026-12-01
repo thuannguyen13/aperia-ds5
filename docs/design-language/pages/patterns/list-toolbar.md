@@ -81,6 +81,6 @@ Put the actions that add to the list or work on it in the toolbar, beside the li
 - `ListToolbar` is a direct child of [`AppContent`](../components/app-shell.md), after `PageHeader` and before the list.
 - The search, the filters, Sort, and the actions are its props. A control only the app needs is its `children`.
 - The toolbar renders its wide row and its phone rows both, and hides one. A control passed in, such as the `children`, renders in each, so it keeps its state with the list, not in itself.
-- `shown`, `total`, and `noun` give the phone's filter sheet its count. See [Filters](filters.md).
+- `shown` and `total` give the phone's filter sheet its count. See [Filters](filters.md).
 - [`ListPager`](../components/list-pager.md) goes under the list. See [Paging](paging.md).
 - The list toolbar is a section of its own, between the page header and the list. A list with no records at all shows its empty state in place of the toolbar, as [Empty States](../foundations/empty-states.md) sets.

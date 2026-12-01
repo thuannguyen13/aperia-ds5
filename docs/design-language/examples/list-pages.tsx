@@ -13,7 +13,6 @@ import {
 } from "aperia-ds5"
 import { DoDont } from "../blocks"
 
-const NOUN = ["merchant", "merchants"] as const
 const noop = () => {}
 
 function Footer({
@@ -44,7 +43,6 @@ function Footer({
           page={page}
           total={total}
           pageSize={pageSize}
-          noun={NOUN}
           onPageChange={noop}
           onPageSizeChange={noop}
           href={

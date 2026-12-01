@@ -70,7 +70,6 @@ function StagesCard() {
   return (
     <TitledCard
       title="Stages"
-      figure={stages.length}
       action={
         <Button variant="outline">
           <PlusIcon data-icon="inline-start" />
@@ -81,7 +80,7 @@ function StagesCard() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-10 pl-2" />
+            <TableHead className="w-10" />
             <TableHead>Name</TableHead>
             <TableHead className="text-right">In Use</TableHead>
           </TableRow>
@@ -102,7 +101,7 @@ function StagesCard() {
                   <SortableRow key={stage.id} id={stage.id}>
                     {(row, handle) => (
                       <TableRow {...row}>
-                        <TableCell className="w-10 py-1 pl-2">
+                        <TableCell className="w-10 py-1">
                           {handle(`Reorder ${stage.name}`)}
                         </TableCell>
                         <TableCell>
@@ -129,7 +128,6 @@ function ReasonsCard() {
   return (
     <TitledCard
       title="Lost Reasons"
-      figure={REASONS.length}
       action={
         <Button variant="outline">
           <PlusIcon data-icon="inline-start" />

@@ -38,7 +38,6 @@ export const InTheAddress: Story = {
           page={paging.page}
           pageSize={paging.pageSize}
           total={MERCHANTS.length}
-          noun={["merchant", "merchants"]}
           onPageChange={(page) => go({ ...paging, page })}
           onPageSizeChange={(pageSize) => go({ page: 1, pageSize })}
           href={(page, pageSize) => pagingAddress(window.location.search, { page, pageSize })}
@@ -59,7 +58,6 @@ export const FitsOnePage: Story = {
         page={1}
         pageSize={pageSize}
         total={20}
-        noun={["merchant", "merchants"]}
         onPageChange={() => {}}
         onPageSizeChange={setPageSize}
       />
@@ -67,8 +65,8 @@ export const FitsOnePage: Story = {
   },
 }
 
-/** 312 records on page 1, from an app that names no noun. `total` sets how many. */
-export const NoNoun: Story = {
+/** 312 records on page 1. `total` sets how many. */
+export const Count: Story = {
   args: { total: 312 },
   argTypes: { total: { control: "number" } },
   render: (args) => <ListPager page={1} total={Number((args as { total?: number }).total)} onPageChange={() => {}} />,

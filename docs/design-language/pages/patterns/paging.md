@@ -23,7 +23,7 @@ Paging shows how many records a list holds and splits a long list into pages, in
 
 A second count, in the toolbar or the page header, can disagree with the footer after a filter.
 
-- **Do:** Write the count with the list's noun, such as "1–25 of 312 merchants".
+- **Do:** Keep the one count under the list, such as "1–25 of 312 items".
 - **Don't:** Show a second count in the toolbar or the page header.
 
 ### Start again at page 1
@@ -48,5 +48,5 @@ same size. Leave the page out of the address for page 1, and the size for 25 rec
   `total`, `onPageSizeChange` for Rows per Page, and `href` so each page has its address.
 - Cut a page of rows with `pageRows` from `aperia-ds5/list`, after `filterRows` and `sortRows`.
 - `DataTable` puts the same pager in its table's card.
-- The card's footer sits under the rows, past a divider, on the card's white and as tall as a row. The count, such as "26–50 of 312 merchants", is at its left end,
+- The card's footer sits under the rows, past a divider, on the card's white and as tall as a row. The count, such as "26–50 of 312 items", is at its left end,
   the pages are in the middle, and Rows per Page is at its right end. Rows per Page is hidden on a phone and on a list that fits one page.

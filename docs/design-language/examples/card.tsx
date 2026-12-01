@@ -28,7 +28,6 @@ const add = (
     Add
   </Button>
 )
-const count = <span>3</span>
 
 const note = (
   <CardContent className="pb-4 text-muted-foreground">
@@ -119,7 +118,6 @@ export const cardExamples = {
           node: (
             <TitledCard
               title="Tasks"
-              figure={count}
               collapsible
               className="w-full"
             >
@@ -132,7 +130,6 @@ export const cardExamples = {
           node: (
             <TitledCard
               title="Tasks"
-              figure={count}
               collapsible
               defaultOpen={false}
               className="w-full"
@@ -145,7 +142,7 @@ export const cardExamples = {
           label: "A collapsible card, with keyboard focus on its title",
           node: (
             <div {...forceState("focus")} className="w-full">
-              <TitledCard title="Tasks" figure={count} collapsible>
+              <TitledCard title="Tasks" collapsible>
                 {note}
               </TitledCard>
             </div>
@@ -159,7 +156,7 @@ export const cardExamples = {
       stack
       good={
         <Wide>
-          <TitledCard title="Tasks" figure={count} action={add}>
+          <TitledCard title="Tasks" action={add}>
             <TaskTable />
           </TitledCard>
         </Wide>
@@ -184,7 +181,6 @@ export const cardExamples = {
         <Wide>
           <TitledCard
             title="Tasks"
-            figure={count}
             collapsible
             defaultOpen={false}
           >
@@ -196,7 +192,6 @@ export const cardExamples = {
         <Wide>
           <TitledCard
             title="Tasks"
-            figure={count}
             action={
               <Button variant="link" size="sm">
                 Show

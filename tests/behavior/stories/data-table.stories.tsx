@@ -64,7 +64,7 @@ const columns: ColumnDef<DataTableFeatures, Invoice>[] = [
  */
 export const ShownText: Story = {
   render: () => (
-    <DataTable columns={columns} data={INVOICES} noun={["invoice", "invoices"]} search={{ placeholder: "Search invoices" }} />
+    <DataTable columns={columns} data={INVOICES} search={{ placeholder: "Search invoices" }} />
   ),
 }
 
@@ -86,15 +86,15 @@ export const AppOwnsTheSearch: Story = {
     return (
       <div className="w-full">
         <DataTableToolbar table={table} search={{ placeholder: "Search invoices" }} />
-        <DataTableContent table={table} noun={["invoice", "invoices"]} />
+        <DataTableContent table={table} />
         <p id="sent">{JSON.stringify(globalFilter)}</p>
       </div>
     )
   },
 }
 
-/** Invoices from an app that names no noun. `empty` shows the table with no rows at all. */
-export const NoNoun: Story = {
+/** Invoices. `empty` shows the table with no rows at all. */
+export const Invoices: Story = {
   args: { empty: false },
   argTypes: { empty: { control: "boolean" } },
   render: (args) => <DataTable columns={columns} data={(args as { empty?: boolean }).empty ? [] : INVOICES} />,

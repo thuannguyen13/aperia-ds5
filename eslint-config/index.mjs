@@ -96,6 +96,12 @@ export default [
           message:
             'Use `DatePicker` from "aperia-ds5" (single day or range, YYYY-MM-DD values). A native date input looks different in every browser.',
         },
+        // The count always says "items" (2026-11-30); the prop is gone from these components.
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^(ListPager|ListToolbar|DataTable|DataTableToolbar|DataTableContent|DataTablePagination)$/] > JSXAttribute[name.name='noun']",
+          message: "The count always says items; remove noun.",
+        },
       ],
     },
   },

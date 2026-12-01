@@ -28,6 +28,8 @@ describe("aperia-ds5/eslint", () => {
     ["@radix-ui", `import * as D from "@radix-ui/react-dialog"`],
     ["native date input", `const a = <input type="date" />`],
     ["Input date", `const a = <Input type="date" />`],
+    ["a noun on ListPager", `const a = <ListPager page={1} total={9} noun={["merchant", "merchants"]} onPageChange={go} />`],
+    ["a noun on DataTable", `const a = <DataTable columns={columns} data={rows} noun={NOUN} />`],
   ]) {
     it(`flags ${name}`, async () => assert.equal((await messages(code)).length, 1))
   }
@@ -36,9 +38,18 @@ describe("aperia-ds5/eslint", () => {
     ["the chart subpath", `import { BarChart } from "aperia-ds5/chart"`],
     ["a text input", `const a = <Input type="text" />`],
     ["a date picker", `const a = <DatePicker />`],
+    ["a ListPager with no noun", `const a = <ListPager page={1} total={9} onPageChange={go} />`],
+    ["a noun on another component", `const a = <Pluralize noun={NOUN} />`],
   ]) {
     it(`allows ${name}`, async () => assert.deepEqual(await messages(code), []))
   }
+})
+
+describe("aperia-ds5/eslint, the count's noun", () => {
+  it("says what to do instead", async () => {
+    const [result] = await eslint.lintText(`const a = <DataTable columns={c} data={d} noun={NOUN} />`, { filePath: "app.tsx" })
+    assert.deepEqual(result.messages.map((m) => m.message), ["The count always says items; remove noun."])
+  })
 })
 
 describe("aperia-ds5/eslint, removed components", () => {

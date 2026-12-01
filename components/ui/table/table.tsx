@@ -83,7 +83,8 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        // Aperia: 16 at each side (shadcn's 8), so columns sit 32 apart and the edge cells meet a card's 16px line.
+        "h-10 px-4 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
         !ownsWidth(className) && hugsControl,
         className
       )}
@@ -140,7 +141,8 @@ function TableCell({
       data-slot="table-cell"
       colSpan={colSpan}
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        // Aperia: 16 at each side, 8 above and below (shadcn's 8 all round), as the heading.
+        "px-4 py-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         !ownsWidth(className) && hugsControl,
         className
       )}

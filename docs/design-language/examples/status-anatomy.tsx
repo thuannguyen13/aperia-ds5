@@ -54,10 +54,10 @@ function StatusDrawing() {
         <TableBody>
           {ROWS.map((row) => (
             <TableRow key={row.name}>
-              <TableCell className="pl-4 max-sm:hidden">
+              <TableCell className="max-sm:hidden">
                 <NameLink>{row.name}</NameLink>
               </TableCell>
-              <TableCell className="max-sm:pl-4">
+              <TableCell>
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell>
@@ -68,7 +68,7 @@ function StatusDrawing() {
                   {STATES[row.state].label}
                 </Badge>
               </TableCell>
-              <TableCell className="pr-4">
+              <TableCell>
                 {row.failed === "No failures" ? (
                   row.failed
                 ) : (

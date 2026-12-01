@@ -76,7 +76,7 @@
     "foundations/page-layout.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table. "
+      "note": "A link to the removed Tables page now points to Data Table or Table."
     },
     "foundations/screen-sizes.md": {
       "state": "changed",
@@ -101,7 +101,7 @@
     "foundations/surfaces-and-elevation.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table. "
+      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table."
     },
     "foundations/motion.md": {
       "state": "reviewed",
@@ -146,7 +146,7 @@
     "foundations/empty-states.md": {
       "state": "changed",
       "date": "2026-11-30",
-      "note": "No Results now replaces the table with its column headings too (owner, 2026-11-30). "
+      "note": "No Results now replaces the table with its column headings too (owner, 2026-11-30). DataTable's title is No Items. "
     },
     "foundations/disabled-with-a-reason.md": {
       "state": "reviewed",
@@ -161,7 +161,7 @@
     "components/button.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table."
     },
     "components/button-group.md": {
       "state": "look-again",
@@ -236,7 +236,7 @@
     "components/card.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. "
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). "
     },
     "components/item.md": {
       "state": "look-again",
@@ -391,12 +391,12 @@
     "components/table.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. A table whose headings sort is a Data Table. An empty table shows no headings. Every sortable column sorts from its heading. Now the building block for a few rows read as a whole; row and cell rules moved to Data Table. "
+      "note": "A record opens from its name (a link), not from a click on the row; the hover fill is a reading aid. A table whose headings sort is a Data Table. An empty table shows no headings. Every sortable column sorts from its heading. Now the building block for a few rows read as a whole; row and cell rules moved to Data Table. Cells have 16 at each side, so columns sit 32 apart. "
     },
     "components/data-table.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. "
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. "
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
@@ -446,7 +446,7 @@
     "components/list-pager.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Rows per Page added: Behavior (count left, pages centered, Rows per Page right; hidden on a phone) and Composition. The pager goes in the list card's footer; with no noun the count says items. Its card footer is white and as tall as a row. The address recipe and the phone with a shared size are stated. "
+      "note": "Rows per Page added: Behavior (count left, pages centered, Rows per Page right; hidden on a phone) and Composition. The pager goes in the list card's footer; with no noun the count says items. Its card footer is white and as tall as a row. The address recipe and the phone with a shared size are stated. The count always says items (no noun). "
     },
     "components/sortable-list.md": {
       "state": "look-again",
@@ -500,8 +500,8 @@
     },
     "patterns/charts.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. "
+      "date": "2026-11-30",
+      "note": "Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. The key figure goes in the card's description, not beside the title. "
     },
     "patterns/status.md": {
       "state": "look-again",
@@ -511,22 +511,22 @@
     "patterns/list-toolbar.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. "
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. "
     },
     "patterns/filters.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. "
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. The sheet's count says items. "
     },
     "patterns/sort.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. "
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. "
     },
     "patterns/paging.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Rows per Page: lists start at 25 and users can show 50, 75, or 100; the page size goes in the address too. The pager sits in the footer of the list's card. The address rule links List Pager's recipe. When to use covers any list and links Data Table. "
+      "note": "Rows per Page: lists start at 25 and users can show 50, 75, or 100; the page size goes in the address too. The pager sits in the footer of the list's card. The address rule links List Pager's recipe. When to use covers any list and links Data Table. The count always says items. "
     },
     "patterns/reordering.md": {
       "state": "look-again",
@@ -541,7 +541,7 @@
     "patterns/confirmations-and-delete.md": {
       "state": "look-again",
       "date": "2026-11-30",
-      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. "
+      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A link to the removed Tables page now points to Data Table or Table."
     },
     "patterns/files-and-images.md": {
       "state": "look-again",
@@ -556,7 +556,7 @@
     "examples/titan-and-sales-portal.md": {
       "state": "unreviewed",
       "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table. "
+      "note": "A link to the removed Tables page now points to Data Table or Table."
     }
   }
 }

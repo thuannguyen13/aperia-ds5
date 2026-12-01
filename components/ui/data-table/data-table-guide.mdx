@@ -39,7 +39,6 @@ import {
   useDataTable,
 } from "aperia-ds5/data-table"
 
-const NOUN = ["merchant", "merchants"] as const
 // Only to change a column's label, first direction or place in Sort's menu. Every column that can sort is listed anyway.
 const SORT = [{ value: "volume", label: "Volume", starts: "desc" }] as const
 
@@ -57,7 +56,6 @@ export function MerchantTable() {
           search={{ placeholder: "Search merchants" }}
           filters={{ fields: filterFields }}
           sort={sort}
-          noun={NOUN}
           actions={
             <Button variant="outline" disabled={!selected.length} onClick={() => exportRows(selected)}>
               Export {selected.length || ""}
@@ -68,8 +66,7 @@ export function MerchantTable() {
       <DataTableContent
         table={table}
         sort={sort}
-        noun={NOUN}
-        footer={<DataTablePagination table={table} noun={NOUN} />}
+        footer={<DataTablePagination table={table} />}
       />
     </div>
   )
@@ -77,7 +74,7 @@ export function MerchantTable() {
 ```
 
 `isDataTableEmpty(table)` is true when the table has no rows at all, with no search or filter on. `DataTableContent` then
-shows the empty state in place of the table, titled from `noun` ("No Merchants"), with no footer, so leave out the
+shows the empty state in place of the table, titled "No Items", with no footer, so leave out the
 toolbar as above. Pass `empty` to `DataTableContent` for its description and buttons, as on `DataTable`.
 
 The pager is the card's footer, under the table and its divider, and the toolbar stays above the card. A list that is
@@ -87,7 +84,7 @@ not a data table takes the same shape from the plain parts:
 <Card className="gap-0 py-0">
   <Table>…</Table>
   <CardFooter className="bg-card py-2">
-    <ListPager page={page} total={total} noun={NOUN} onPageChange={setPage} />
+    <ListPager page={page} total={total} onPageChange={setPage} />
   </CardFooter>
 </Card>
 ```
@@ -128,7 +125,7 @@ const table = useTable({
   onPaginationChange: setPagination,
 })
 
-<DataTableContent table={table} footer={<DataTablePagination table={table} noun={NOUN} />} />
+<DataTableContent table={table} footer={<DataTablePagination table={table} />} />
 ```
 
 `DataTable` does not write the address. To keep the page and the page size there, as the Paging page's address rule

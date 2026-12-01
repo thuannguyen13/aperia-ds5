@@ -233,7 +233,7 @@ function Rows({ state }: { state: "hover" | "selected" | "focus" }) {
                   shown && state === "selected" ? "selected" : undefined
                 }
               >
-                <TableCell className="px-4">
+                <TableCell>
                   {shown && state === "focus" ? (
                     <RecordLink
                       href="#"
@@ -333,11 +333,11 @@ function OpeningRows({ marked }: { marked: boolean }) {
         <TableBody>
           {rows.map(([name, stage, volume]) => (
             <TableRow key={name}>
-              <TableCell className="pl-4">
+              <TableCell>
                 {marked ? <NameLink>{name}</NameLink> : name}
               </TableCell>
               <TableCell>{stage}</TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">
+              <TableCell className="text-right tabular-nums">
                 {volume}
               </TableCell>
             </TableRow>

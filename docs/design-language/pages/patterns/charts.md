@@ -77,9 +77,9 @@ Every chart draws its axes and its dashed grid from the chart parts, so every ch
 
 ### Give the key figures as text
 
-A chart's key figure shows as text as well as in the tooltip, so keyboard, screen reader, and phone users read it too. A total goes in the card header's figure, and the page's headline numbers go in tiles above the charts.
+A chart's key figure shows as text as well as in the tooltip, so keyboard, screen reader, and phone users read it too. A total goes in the card's description under its title, and the page's headline numbers go in tiles above the charts.
 
-- **Do:** Put the total beside the title, such as "94 created".
+- **Do:** Put the total under the title, such as "94 created".
 - **Don't:** Show a number only in the tooltip.
 
 ## Composition
@@ -97,7 +97,7 @@ const config = {
   won: { label: "Won", color: "var(--chart-2)" },
 }
 
-<AppCard title="Opportunities by Month" figure="142">
+<AppCard title="Opportunities by Month" description="142 created">
   <CardContent className="pb-4">
     <ChartContainer config={config} className="h-64 w-full">
       <BarChart data={months} margin={CHART_MARGIN}>

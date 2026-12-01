@@ -44,7 +44,6 @@ const meta: Meta<typeof TitledCard> = {
   },
   argTypes: {
     title: { control: "text" },
-    figure: { control: "text" },
     description: { control: "text" },
     collapsible: { control: "boolean" },
     defaultOpen: { control: "boolean" },
@@ -123,9 +122,8 @@ export const Default: Story = {
   ),
 }
 
-/** A count beside the title and Add at the right, on the same 2rem row. */
-export const WithFigureAndAction: Story = {
-  args: { figure: "3" },
+/** The title and Add at the right, on the same 2rem row. */
+export const WithAction: Story = {
   render: (args) => (
     <TitledCard {...args} action={addButton}>
       <ProspectTable />
@@ -157,7 +155,6 @@ export const WithPaddedContent: Story = {
 export const WithDescription: Story = {
   args: {
     title: "Review Queue",
-    figure: "3",
     description: "Merchants waiting on an underwriting decision.",
   },
   render: (args) => (
@@ -167,9 +164,9 @@ export const WithDescription: Story = {
   ),
 }
 
-/** The title is the button, and the chevron sits at the right edge after the count and the action. Collapsed, the content takes its space with it. */
+/** The title is the button, and the chevron sits at the right edge after the action. Collapsed, the content takes its space with it. */
 export const Collapsible: Story = {
-  args: { collapsible: true, figure: "3" },
+  args: { collapsible: true },
   render: (args) => (
     <TitledCard {...args} action={addButton}>
       <ProspectTable />
@@ -178,7 +175,7 @@ export const Collapsible: Story = {
 }
 
 export const CollapsedByDefault: Story = {
-  args: { collapsible: true, defaultOpen: false, figure: "3" },
+  args: { collapsible: true, defaultOpen: false },
   render: (args) => (
     <TitledCard {...args}>
       <ProspectTable />
@@ -205,12 +202,12 @@ export const Empty: Story = {
 export const SideBySide: Story = {
   render: () => (
     <div className="grid gap-4 sm:grid-cols-2">
-      <TitledCard title="Open Tasks" figure="2" action={addButton}>
+      <TitledCard title="Open Tasks" action={addButton}>
         <CardContent className="pb-4 text-sm">
           Send the pricing proposal to Northwind Payments.
         </CardContent>
       </TitledCard>
-      <TitledCard title="Merchants" figure="12">
+      <TitledCard title="Merchants">
         <CardContent className="pb-4 text-sm">
           12 merchants boarded this quarter.
         </CardContent>

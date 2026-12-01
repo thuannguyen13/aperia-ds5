@@ -21,6 +21,7 @@ It also fits a grid of switches, one row per event and one column per channel.
 ### Layout and sizing
 
 - The table spans the full width of its box, and its columns share that width by what they hold.
+- Each cell has 16 at its sides, so columns sit 32 apart. In a card, the first and last cells meet the card's edge line, 12 in a small card.
 - When a table is wider than its box, the box scrolls sideways, on a phone too. Every column stays, and the page does
   not scroll sideways.
 - A cell's text stays on one line. Plain text past 320 wide ends in "…", so one long name cannot push the other columns

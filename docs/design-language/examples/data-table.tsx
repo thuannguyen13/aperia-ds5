@@ -1,5 +1,17 @@
 import * as React from "react"
-import { Badge, Button, Card, CardContent, Checkbox } from "aperia-ds5"
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "aperia-ds5"
 import {
   DataTable,
   DataTableContent,
@@ -11,7 +23,7 @@ import {
   type ColumnDef,
   type DataTableFeatures,
 } from "aperia-ds5/data-table"
-import { PlusIcon } from "lucide-react"
+import { ArrowUpDownIcon, PlusIcon } from "lucide-react"
 import { DoDont, Example, LiveOptions } from "../blocks"
 import { StateCards } from "../states"
 import { dataTableAnatomy } from "./data-table-anatomy"
@@ -25,7 +37,6 @@ const MERCHANTS: Merchant[] = [
   { merchant: "Orbit Electronics", volume: 1208400 },
 ]
 
-const NOUN = ["merchant", "merchants"] as const
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -70,7 +81,6 @@ function ToolbarPart({ part }: { part: string }) {
     >
       <DataTableToolbar
         table={table}
-        noun={NOUN}
         search={
           part === "search" ? { placeholder: "Search merchants" } : undefined
         }
@@ -99,7 +109,7 @@ function Heading({ sorts }: { sorts: boolean }) {
 function Table3() {
   return (
     <div className="w-full max-w-xl">
-      <DataTable columns={aligned} data={MERCHANTS} noun={NOUN} />
+      <DataTable columns={aligned} data={MERCHANTS} />
     </div>
   )
 }
@@ -212,7 +222,6 @@ function InState({
       {!empty && (
         <DataTableToolbar
           table={table}
-          noun={NOUN}
           search={{ placeholder: "Search merchants" }}
           filters={{
             fields: [{ id: "volume", label: "Volume", type: "money" }],
@@ -223,7 +232,6 @@ function InState({
       <DataTableContent
         table={table}
         sort={sort}
-        noun={NOUN}
         empty={{
           description: "Merchants you add or import show up here.",
           actions: (
@@ -233,8 +241,56 @@ function InState({
             </Button>
           ),
         }}
-        footer={<DataTablePagination table={table} noun={NOUN} />}
+        footer={<DataTablePagination table={table} />}
       />
+    </div>
+  )
+}
+
+/** The Volume heading as the data table draws it: the sort icon before the text, which ends on the numbers' edge. */
+function AlignedHeading() {
+  const table = useDataTable({ columns: aligned, data: MERCHANTS })
+  return (
+    <div className="w-80">
+      <DataTableContent table={table} sort={true} />
+    </div>
+  )
+}
+
+/** The mistake: the icon after the text, so "Volume" ends short of its numbers. */
+function ShortHeading() {
+  return (
+    <div className="w-80">
+      <Card className="gap-0 py-0">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Merchant</TableHead>
+              <TableHead className="text-right">
+                <Button variant="ghost" className="-ml-2.5">
+                  Volume
+                  <ArrowUpDownIcon
+                    data-icon="inline-end"
+                    className="text-muted-foreground"
+                  />
+                </Button>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {MERCHANTS.map((row) => (
+              <TableRow key={row.merchant}>
+                <TableCell>
+                  <NameLink>{row.merchant}</NameLink>
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {money(row.volume)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
     </div>
   )
 }
@@ -244,7 +300,7 @@ export const dataTableExamples = {
   "Layout and sizing": (
     <Example caption="A long name ends in an ellipsis, the badge stays whole, and a table wider than its box scrolls sideways inside it.">
       <div className="w-full max-w-md">
-        <DataTable columns={wide} data={ROWS} noun={NOUN} />
+        <DataTable columns={wide} data={ROWS} />
       </div>
     </Example>
   ),
@@ -294,6 +350,14 @@ export const dataTableExamples = {
       }}
     />
   ),
+  "Line up a heading with its column's values": (
+    <DoDont
+      good={<AlignedHeading />}
+      goodNote="the icon before Volume, which ends over the numbers' edge"
+      bad={<ShortHeading />}
+      badNote="the icon after Volume, which ends short of the numbers"
+    />
+  ),
   "Put the data table straight on the page": (
     <DoDont
       stack
@@ -303,7 +367,7 @@ export const dataTableExamples = {
         <Wide>
           <Card className="w-full max-w-xl">
             <CardContent>
-              <DataTable columns={aligned} data={MERCHANTS} noun={NOUN} />
+              <DataTable columns={aligned} data={MERCHANTS} />
             </CardContent>
           </Card>
         </Wide>

@@ -40,11 +40,11 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 - Search finds a row by the text its cells show and by the values they store. A Volume shown as "$482,150" is found by "$482", "482,150", or "482150".
 - Search ignores accents, punctuation, and the spaces around the text, as list search does. The spaces between words count.
 - The list returns to page 1 after a new search, filter, sort, or page size.
-- Picking 50 in Rows per Page shows 50 rows on each page, and the count follows, such as "1–50 of 57 merchants".
-- Headings sort by default. Pressing a heading sorts by that column, first in the column's own direction and then in the other.
+- Picking 50 in Rows per Page shows 50 rows on each page, and the count follows, such as "1–50 of 57 items".
+- Headings sort by default. Pressing a heading sorts by that column, first in the column's own direction, then in the other.
+- A third press returns the list to its own order, with or without a Sort button, and the Sort button reads Sort.
+- A heading lines up with its column's values. In a right-aligned column, its sort icon sits before the text, so the text ends on the values' right edge at rest, on hover, and when sorted.
 - Every column that can sort sorts from its heading, and the Sort button's menu lists the same columns.
-- With a Sort button, Sort sets the list's one order, a heading never returns the list to its own order, and Sort does.
-- With no Sort button, a third press on the heading returns the list to its own order.
 - With a Sort button, an unsorted heading shows its sort icon only under the pointer or with keyboard focus.
 - On a touch screen with a Sort button, unsorted headings show no sort icon, and a tap on a heading still sorts.
 - With no Sort button, every unsorted heading shows a muted sort icon at rest.
@@ -61,7 +61,7 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 | Rows | The toolbar, then the rows in a white box, with the count, the pages, and Rows per Page in its footer | Search, filter, sort, move between pages, pick how many rows a page shows, and open a record from its name |
 | Narrowed | Only the rows that the search and filters leave, with the count of those | Change or clear the search and filters |
 | No results | The toolbar stays. The box holds only "No Results" and its line, with no headings and no footer | Change the search or filters. With filters on, press Clear Filters |
-| No rows at all | The empty state alone, with an icon, the title "No Merchants" from the noun, the app's line, and its buttons that add records | Add records with those buttons |
+| No rows at all | The empty state alone, with an icon, the title "No Items" unless the app sets one, the app's line, and its buttons that add records | Add records with those buttons |
 | Selected | A stronger fill on each row that the app's checkbox column selects | Act on the rows, as the app builds it |
 
 ## The app decides
@@ -166,6 +166,13 @@ Show phone numbers, emails, and websites as plain text, so the record's name is 
 - **Do:** Show "(214) 555-0142" and "dana@northwind.com" as plain text in a Contacts table.
 - **Don't:** Underline a column of contact details in the link color.
 
+### Line up a heading with its column's values
+
+A heading that ends short of its numbers reads as a column apart from them. In a right-aligned column, such as an amount, end the heading on the values' right edge, with the sort icon on the heading's left. In a left-aligned column, start the heading on the values' left edge, with the icon on its right.
+
+- **Do:** Show the icon left of "Volume", so its last letter sits over the numbers' edge.
+- **Don't:** Put the icon after "Volume", so the heading ends short of the numbers.
+
 ### Name a control in a cell by its row and its column
 
 Name a switch, checkbox, or select in a cell "row, column", with the group in front when rows come in groups, such as "Sales Rep, Prospects, Delete". A screen reader otherwise hears only "Email, switch".
@@ -178,7 +185,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - Import `DataTable` from `aperia-ds5/data-table`, which also re-exports TanStack Table. Its `columns` are TanStack column definitions.
 - Each filter field's `id` and each sort option's `value` is a column's id. `sort` shows the Sort button. Its fields only rename, reorder, or set the first direction of columns, since every column that can sort is listed.
 - A column leaves both Sort and its heading with `enableSorting: false`.
-- `noun` names the records, as `["merchant", "merchants"]`. The count under the table and the title of the empty state read it, so "3 merchants" and "No Merchants" do not say "rows".
+- The count always names the records items, such as "3 items". The empty state's title is "No Items" unless `empty` sets another.
 - A column of numbers takes `meta: { align: "right" }`, which moves the heading with its numbers. See [Money and Numbers](../foundations/money-and-numbers.md).
 - A column with no `cell` shows its value as text that ends in "…" past a set width. `meta: { cellClassName }` sets a wider cap.
 - The record's name is a `RecordLink` in its column's `cell`, imported from `aperia-ds5/data-table` beside `DataTable`, and so is anything else users can click in a cell. See [Table](table.md) for how it links or opens a sheet.
@@ -229,7 +236,7 @@ because the table's own scroll is out of the keyboard's reach, even when its cel
 </div>
 ```
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:6424cd53950b -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:f26487687c1b -->
 
 ## Usage
 
@@ -241,7 +248,6 @@ import { DataTable } from "aperia-ds5/data-table"
 <DataTable
   columns={columns}
   data={merchants}
-  noun={NOUN}
   search={{ placeholder: "Search merchants" }}
   filters={{ fields: filterFields }}
   sort={sortFields}
@@ -475,12 +481,9 @@ const sortFields: SortOption[] = [
   { value: "volume", label: "Volume", starts: "desc" },
 ]
 
-const NOUN = ["merchant", "merchants"] as const
-
 const base = {
   columns,
   data: merchants,
-  noun: NOUN,
   search: { placeholder: "Search merchants" },
   filters: { fields: filterFields },
   sort: sortFields,
@@ -598,7 +601,6 @@ export function DataTablePlainColumns() {
         { accessorKey: "volume", header: "Volume" },
       ]}
       data={merchants}
-      noun={NOUN}
       search={{ placeholder: "Search merchants" }}
     />
   )
@@ -665,7 +667,7 @@ export function DataTableWithColumnsMenu() {
 
 ### Empty
 
-A list with no rows at all shows its empty state alone, with no toolbar or headings. The title comes from `noun`.
+A list with no rows at all shows its empty state alone, with no toolbar or headings. The title is "No Items".
 
 ```tsx
 import { DataTable } from "aperia-ds5/data-table"
@@ -753,7 +755,6 @@ function BuildYourOwnExample() {
           search={{ placeholder: "Search merchants" }}
           filters={{ fields: filterFields }}
           sort={sort}
-          noun={NOUN}
           actions={
             <Button variant="outline" disabled={!selected}>
               <Download data-icon="inline-start" />
@@ -765,8 +766,7 @@ function BuildYourOwnExample() {
       <DataTableContent
         table={table}
         sort={sort}
-        noun={NOUN}
-        footer={<DataTablePagination table={table} noun={NOUN} />}
+        footer={<DataTablePagination table={table} />}
       />
     </div>
   )
@@ -783,13 +783,12 @@ export function DataTableHandBuilt() {
 | --- | --- | --- | --- |
 | `columns` (required) | `ColumnDef<DataTableFeatures, TData>[]` |  | TanStack column definitions: which fields show, how cells render, and which columns hide. |
 | `data` (required) | `TData[]` |  | The rows, one object for each row. |
-| `noun` | `readonly [string, string]` |  | What a row is, one and many, for the count in the table's footer and the empty state's title: ["merchant", "merchants"]. Left out, the count says "items". |
 | `search` | `{ placeholder: string; column?: string }` |  | The list's search: `placeholder`, and `column` to look in one column only. Left out, no search. |
 | `filters` | `{ fields: readonly FilterField[]; form?: ListFilters["form"] }` |  | What the list filters by (`FilterField`, each `id` a column's id) and `form`: `advanced` or `simple`. |
 | `sort` | `true \| readonly SortOption[]` |  | The Sort button. Its menu lists every column that can sort, the same as the headings; a field only renames a column, moves it, or sets its first direction (`starts`). `true` names each by its heading. |
 | `actions` | `React.ReactNode` |  | The list's own buttons, such as Export or Add Merchant, at the toolbar's right end with the primary last. |
 | `columnsMenu` | `boolean` | `false` | The Columns menu in the toolbar, which shows and hides columns. Off by default. |
-| `headingSort` | `boolean` | `true` | Lets the column headings sort the table. On by default. With `sort`, the headings it names sort the same one sort as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, so every column that can sort sorts from its heading: its own direction, then the other, then back to the list's own order. `false` keeps the headings plain text. |
+| `headingSort` | `boolean` | `true` | Lets the column headings sort the table. On by default. With `sort`, the headings it names sort the same one sort as the Sort button, and each shows the other's change. With no `sort` there is no Sort button, and every column that can sort sorts from its heading. A heading sorts in its own direction, then the other, then back to the list's own order. `false` keeps the headings plain text. |
 | `rowsPerPage` | `boolean` | `true` | Rows per Page at the footer's right end, which shows 25, 50, 75 or 100 rows and goes back to page 1. On by default; `false` leaves it out, for a list whose page size never changes. |
-| `empty` | `{ icon?: React.ReactNode; title?: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode }` |  | What the list shows with no rows at all: `title`, `description`, `icon` and `actions`, each optional. The title is "No [Items]" from `noun` when left out. |
+| `empty` | `{ icon?: React.ReactNode; title?: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode }` |  | What the list shows with no rows at all: `title`, `description`, `icon` and `actions`, each optional. The title is "No Items" when left out. |
 | `children` | `React.ReactNode` |  | More controls for the toolbar's slot, before the Columns menu and Sort. |

@@ -107,7 +107,7 @@ function Rows({
 /** Merchants grouped by queue, in one table inside a TitledCard. */
 export const Default: Story = {
   render: ({ colSpan, className }) => (
-    <TitledCard title="Merchants by Queue" figure="5">
+    <TitledCard title="Merchants by Queue">
       <Table>
         <Head />
         <TableBody>
@@ -141,7 +141,7 @@ const PROSPECTS = [
 /** A logo before the name and the group's total at the end. */
 export const WithLeadingAndTrailing: Story = {
   render: ({ colSpan, className }) => (
-    <TitledCard title="Merchants by Prospect" figure="4">
+    <TitledCard title="Merchants by Prospect">
       <Table>
         <Head />
         <TableBody>
@@ -177,7 +177,7 @@ export const WithLeadingAndTrailing: Story = {
 /** Buttons that act on the group sit at its end. */
 export const WithButtons: Story = {
   render: ({ colSpan, className }) => (
-    <TitledCard title="Merchants by Queue" figure="5">
+    <TitledCard title="Merchants by Queue">
       <Table>
         <Head />
         <TableBody>

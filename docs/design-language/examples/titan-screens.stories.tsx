@@ -228,7 +228,6 @@ function QueuesPage() {
       <DataTable
         columns={QUEUE_COLUMNS}
         data={QUEUE_ROWS}
-        noun={["queue", "queues"]}
         search={{ placeholder: "Search detection queues", column: "name" }}
       />
     </>
@@ -446,7 +445,6 @@ function MerchantsPage() {
       <DataTable
         columns={MERCHANT_COLUMNS}
         data={MERCHANT_ROWS}
-        noun={["merchant", "merchants"]}
         search={{ placeholder: "Search MID or merchant name" }}
         filters={{ fields: MERCHANT_FIELDS }}
         sort={MERCHANT_SORT}
@@ -524,7 +522,7 @@ const TRANSACTIONS = [
 
 function AlertStatusCard() {
   return (
-    <TitledCard title="Alert Status" figure={ALERTS.length}>
+    <TitledCard title="Alert Status">
       <Table>
         <TableHeader>
           <TableRow>
