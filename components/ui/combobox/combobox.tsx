@@ -442,11 +442,13 @@ function ComboboxChips({
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
   ComboboxPrimitive.Chips.Props) {
+  // Aperia: a disabled field (its chips' input aria-disabled) takes Input's disabled look, so it reads as disabled beside
+  // the other fields of a read-only form.
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "group/combobox-chips flex min-h-8 pointer-coarse:min-h-9 flex-wrap items-center gap-1 rounded-lg bg-control px-2.5 py-1 text-sm shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] focus-within:ring-3 focus-within:inset-ring-1 focus-within:ring-ring/50 focus-within:inset-ring-ring has-aria-invalid:ring-3 has-aria-invalid:inset-ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:inset-ring-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
+        "group/combobox-chips flex min-h-8 pointer-coarse:min-h-9 flex-wrap items-center gap-1 rounded-lg bg-control px-2.5 py-1 text-sm shadow-sm ring-[0.5px] ring-input transition-[color,background-color,box-shadow] has-[[data-slot=combobox-chip-input][aria-disabled=true]]:cursor-not-allowed has-[[data-slot=combobox-chip-input][aria-disabled=true]]:bg-foreground/4 has-[[data-slot=combobox-chip-input][aria-disabled=true]]:text-muted-foreground/70 dark:has-[[data-slot=combobox-chip-input][aria-disabled=true]]:bg-control dark:has-[[data-slot=combobox-chip-input][aria-disabled=true]]:text-foreground dark:has-[[data-slot=combobox-chip-input][aria-disabled=true]]:opacity-50 focus-within:ring-3 focus-within:inset-ring-1 focus-within:ring-ring/50 focus-within:inset-ring-ring has-aria-invalid:ring-3 has-aria-invalid:inset-ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:inset-ring-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -488,28 +490,64 @@ function ComboboxChip({
   )
 }
 
+// Aperia: the chips' input, rendered by Base UI. In a Field, its help text and error describe it, and a disabled one
+// dims the field's label, whether `disabled` is set here or on `Combobox`.
+function ChipsInputElement(props: React.ComponentProps<"input">) {
+  const describedBy = useFieldControl(props["aria-describedby"], props["aria-disabled"] === true)
+  // eslint-disable-next-line aperia/no-hand-built-control -- the bare input inside ComboboxChips, which draws the field around it
+  return <input {...props} aria-describedby={describedBy} />
+}
+
 function ComboboxChipsInput({
   className,
   onKeyDown,
+  onMouseDown,
+  onPointerDown,
+  onClick,
   ...props
 }: ComboboxPrimitive.Input.Props) {
-  // Aperia: in a Field, its help text and error describe the chips' input, and a disabled one dims the field's label.
-  const describedBy = useFieldControl(props["aria-describedby"], props.disabled)
+  // Aperia: a disabled chips field stays in the Tab order, marked aria-disabled and read-only, as ComboboxInput does, so
+  // a keyboard and a screen reader reach it and hear its reason. A click and the keys that open the list do nothing.
+  const off = (event: React.SyntheticEvent<HTMLElement>) =>
+    event.currentTarget.getAttribute("aria-disabled") === "true"
   return (
     // Aperia: the placeholder is muted, as in every field; after a chip the input takes no width until focused, so it
     // does not wrap to a line of its own at the end of a full row. Its text is 16 on a touch screen, as Input's.
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
+      render={(inputProps, state) => (
+        <ChipsInputElement
+          {...inputProps}
+          disabled={false}
+          readOnly={state.readOnly || state.disabled}
+          aria-disabled={state.disabled || undefined}
+        />
+      )}
       onKeyDown={(event) => {
         onKeyDown?.(event)
+        if (off(event)) {
+          if (!isStillKey(event.key)) event.preventBaseUIHandler()
+          return
+        }
         keepPickOnEscape(event)
       }}
+      onMouseDown={(event) => {
+        onMouseDown?.(event)
+        if (off(event)) event.preventBaseUIHandler()
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        if (off(event)) event.preventBaseUIHandler()
+      }}
+      onClick={(event) => {
+        onClick?.(event)
+        if (off(event)) event.preventBaseUIHandler()
+      }}
       className={cn(
-        "min-w-16 flex-1 text-sm outline-none pointer-coarse:text-base group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 placeholder:text-muted-foreground group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
+        "min-w-16 flex-1 text-sm outline-none pointer-coarse:text-base group-has-data-[slot=combobox-chip]/combobox-chips:min-w-0 placeholder:text-muted-foreground aria-disabled:cursor-not-allowed aria-disabled:placeholder:text-inherit group-has-data-[slot=combobox-chip]/combobox-chips:focus:min-w-24",
         className
       )}
       {...props}
-      aria-describedby={describedBy}
     />
   )
 }

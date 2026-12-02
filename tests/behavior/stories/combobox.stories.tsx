@@ -5,8 +5,13 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
 } from "@/components/ui/combobox/combobox"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog/dialog"
@@ -189,4 +194,52 @@ export const DisabledBetweenFields: Story = {
       </Field>
     </div>
   ),
+}
+
+/** A disabled chips combobox with two picks and its reason under it, between two fields, as in a read-only form. */
+export const DisabledChipsBetweenFields: Story = {
+  render: function Render() {
+    const anchor = useComboboxAnchor()
+    return (
+      <div className="flex w-80 flex-col gap-4">
+        <Field>
+          <FieldLabel htmlFor="before">Before</FieldLabel>
+          <Input id="before" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="issues">Issues</FieldLabel>
+          <Combobox multiple items={STATES} defaultValue={["Alaska", "Texas"]} disabled>
+            <ComboboxChips ref={anchor}>
+              <ComboboxValue>
+                {(values: string[]) => (
+                  <>
+                    {values.map((value) => (
+                      <ComboboxChip key={value} showRemove={false}>
+                        {value}
+                      </ComboboxChip>
+                    ))}
+                    <ComboboxChipsInput id="issues" />
+                  </>
+                )}
+              </ComboboxValue>
+            </ComboboxChips>
+            <ComboboxContent anchor={anchor}>
+              <ComboboxList>
+                {(item: string) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <FieldDescription>Closed cases cannot change.</FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="after">After</FieldLabel>
+          <Input id="after" />
+        </Field>
+      </div>
+    )
+  },
 }

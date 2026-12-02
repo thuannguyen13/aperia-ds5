@@ -393,6 +393,23 @@ test.describe("Interaction", () => {
     await page.keyboard.press("Tab")
     await expect(page.locator("#contact"), "the component's own story too").toBeFocused()
     await expect(page.locator("#contact")).toHaveAccessibleDescription("Pick a prospect first.")
+
+    // A chips field too, disabled on Combobox (reported by Titan, 2026-12-02: it was left out of the Tab order).
+    await openStory(page, "tests-combobox--disabled-chips-between-fields")
+    const issues = page.locator("#issues")
+    await page.locator("#before").focus()
+    await page.keyboard.press("Tab")
+    await expect(issues, "a chips field").toBeFocused()
+    await expect(issues).toHaveAttribute("aria-disabled", "true")
+    await expect(issues).toHaveAccessibleDescription("Closed cases cannot change.")
+    for (const key of ["ArrowDown", "Enter", "Backspace"]) await page.keyboard.press(key)
+    await page.keyboard.type("Ar")
+    await page.locator("[data-slot=combobox-chips]").click({ force: true })
+    await settle(page)
+    await expect(list(page), "it does not open").toHaveCount(0)
+    await expect(page.locator("[data-slot=combobox-chip]"), "and keeps its picks").toHaveCount(2)
+    await page.keyboard.press("Tab")
+    await expect(page.locator("#after")).toBeFocused()
   })
 
   test("A disabled combobox does not open, by a click, the Down or Up arrow, Enter, or typing, and its pick does not change", async ({ page }) => {
@@ -418,6 +435,13 @@ test.describe("Interaction", () => {
     expect(off).toContain("not-allowed")
     const label = await page.locator('label[for="state"]').evaluate((l) => getComputedStyle(l).opacity)
     expect(label, "the label dims with it").toBe("0.5")
+
+    // A chips field takes the same look (reported by Titan, 2026-12-02: it kept the white fill of an enabled field).
+    await openStory(page, "tests-combobox--disabled-chips-between-fields")
+    const chips = await look("[data-slot=combobox-chips]")
+    expect(chips, "a chips field looks like the disabled combobox above").toBe(off)
+    const chipsLabel = await page.locator('label[for="issues"]').evaluate((l) => getComputedStyle(l).opacity)
+    expect(chipsLabel, "its label dims too").toBe("0.5")
   })
 })
 

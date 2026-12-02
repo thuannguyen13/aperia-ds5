@@ -15,6 +15,7 @@
 - **Filters:** a column's list of choices in the filter popover has a menu's rows (32px, 36px on touch, no space between them) in a menu's padding, so no box sits on the list's edge and is cut. The list is as wide as its longest choice, up to 320px, where a longer choice ends in "…"; `maxWidth: false` on the field lets it grow, never past the screen.
 - **Page Header:** `media` sits in a fixed 48px box and scales to fit it, so the title starts at the same place with any picture or logo.
 - **Table:** a pinned cell (`pinned="end"`, Data Table's actions column) fades with its row on hover; it no longer lags behind.
+- **Combobox:** a disabled chips field (`<Combobox multiple disabled>`) looks disabled, as `Input` and `Select` do, and dims its label; it kept the white fill, so its chips looked editable. It also stays in the Tab order, as a single combobox does, so a keyboard reaches it and hears its reason.
 - **Sidebar:** on the collapsed rail, the account row (`SidebarMenuButton size="lg"`) is the rail's 32 square with its picture centered under the entries; a 40 avatar sat 4px to the right.
 
 ## 0.4.2
