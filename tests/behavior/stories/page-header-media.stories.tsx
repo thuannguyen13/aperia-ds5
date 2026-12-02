@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
 import { PageHeader } from "@/components/ui/app-shell/app-header"
+import { Button } from "@/components/ui/button/button"
+import { ReasonTooltip } from "@/components/ui/reason-tooltip/reason-tooltip"
 
 // Test-only stories for tests/behavior/app-shell.spec.ts: page headers whose media differ in size and shape (a small
 // avatar, a large one, a wide logo), so the test can check each title starts at the same place.
@@ -46,4 +48,41 @@ export const Mixed: Story = {
       />
     </div>
   ),
+}
+
+/**
+ * The same page header in a narrow pane (`#narrow`, 448 wide) and a wide one (`#wide`), on a desktop screen. Its Edit
+ * Case cannot be used, and gives its reason in a ReasonTooltip.
+ */
+export const NarrowPane: Story = {
+  render: () => {
+    const header = (
+      <PageHeader
+        title="Foreign Card Dispute"
+        actions={
+          <>
+            <Button variant="outline">Open in VisionWeb</Button>
+            <ReasonTooltip reason="Closed cases cannot change.">
+              <Button disabled>Edit Case</Button>
+            </ReasonTooltip>
+          </>
+        }
+        properties={[
+          ["Status", "Open"],
+          ["Priority", "High"],
+          ["Owner", "Dana Reyes"],
+        ]}
+      />
+    )
+    return (
+      <div className="flex gap-6 p-6">
+        <div id="narrow" className="w-[28rem] shrink-0">
+          {header}
+        </div>
+        <div id="wide" className="w-[56rem] shrink-0">
+          {header}
+        </div>
+      </div>
+    )
+  },
 }

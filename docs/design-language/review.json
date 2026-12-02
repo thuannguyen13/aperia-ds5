@@ -496,7 +496,7 @@
     "patterns/page-header.md": {
       "state": "look-again",
       "date": "2026-12-02",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. "
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone."
     },
     "patterns/charts.md": {
       "state": "look-again",

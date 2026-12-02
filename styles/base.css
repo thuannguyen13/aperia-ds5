@@ -247,6 +247,9 @@
 /* ─── Named widths ──────────────────────────────────────────────────────────
    Container sizes, so each works as a container query (`@min-page-md:`) and
    as a width (`w-popover-sm`, `max-w-popover-lg`).
+   - page-sm, 640px: a page header narrower than this puts its actions on a
+     row under the title and its properties in two columns, by its own width,
+     so it wraps in a narrow pane as on a phone.
    - page-md, 768px: a page's sections change here, by the page column's
      width; stat tiles go from two to a row to one row.
    - page-lg, 960px: a side column, or cards side by side, start here.
@@ -254,6 +257,7 @@
      Ascending and Descending halves fit their labels at this width.
    - popover-lg, 384px: a wide panel, such as Notifications. */
 @theme {
+  --container-page-sm: 40rem;
   --container-page-md: 48rem;
   --container-page-lg: 60rem;
   --container-popover-sm: 16rem;

@@ -13,7 +13,7 @@ A page header tells users which page they are on and puts the page's key facts a
 ### Layout and sizing
 
 - The title stays on one line and ends in "…" when it is too long. It takes the width the picture and the buttons leave. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
-- On a phone, the page's actions leave the title's line and share the width of a row under it, with the primary action first. The record's More Actions button stays on the title's line, and the properties sit in two columns.
+- Below 640px wide, as on a phone, the page's actions leave the title's line and share a row under it, with the primary action first. The record's More Actions button stays on the title's line, and the properties sit in two columns.
 - From the desktop width up, a record shows up to three actions as buttons. With four or more, the first two stay buttons and the other actions go into More Actions.
 - Below the desktop width, which includes a tablet and a phone, every record action goes into More Actions.
 

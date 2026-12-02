@@ -18,6 +18,7 @@
 - **Table:** a pinned cell (`pinned="end"`, Data Table's actions column) fades with its row on hover; it no longer lags behind.
 - **Combobox:** a disabled chips field (`<Combobox multiple disabled>`) looks disabled, as `Input` and `Select` do, and dims its label; it kept the white fill, so its chips looked editable. It also stays in the Tab order, as a single combobox does, so a keyboard reaches it and hears its reason.
 - **Select:** a list under a select wider than 320px opens at the select's width from its first frame; it drew 320px wide, then grew and slid sideways while it opened (full-width selects in a sheet, every select on a phone).
+- **Page Header:** wraps by its own width, not the screen's: in a pane narrower than 640px, such as a details pane beside a page, its actions move to a row under the title and its properties to two columns, as on a phone. The title was cut short beside the actions. In that row, a button in a `ReasonTooltip` takes its share like the others; it kept its own width.
 - **Sidebar:** on the collapsed rail, the account row (`SidebarMenuButton size="lg"`) is the rail's 32 square with its picture centered under the entries; a 40 avatar sat 4px to the right.
 
 ## 0.4.2

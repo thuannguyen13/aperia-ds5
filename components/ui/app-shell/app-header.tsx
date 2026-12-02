@@ -217,7 +217,9 @@ export function PageHeader({
   return (
     <header
       data-slot="page-header"
-      className={cn("flex shrink-0 flex-col gap-4", className)}
+      // Aperia: it wraps by its own width (a `page-header` container), not the screen's, so in a narrow pane its actions
+      // leave the title's line as on a phone and the title is not cut short beside them.
+      className={cn("@container/page-header flex shrink-0 flex-col gap-4", className)}
     >
       <PageCrumb title={title} parents={parents} />
       {/* Buttons 8px apart, the actions' and the menu's alike; the media keeps 14px to the title. */}
@@ -243,15 +245,17 @@ export function PageHeader({
             <div className="text-sm text-muted-foreground">{subtitle}</div>
           )}
         </div>
+        {/* Aperia: in a row of their own the buttons share it evenly, a button in a ReasonTooltip too: its wrapper takes
+            the share (over the wrapper's own hug, hence `!`) and the button fills the wrapper. */}
         {actions && (
-          <div className="flex shrink-0 gap-2 max-sm:order-last max-sm:basis-full max-sm:flex-row-reverse max-sm:*:flex-1">
+          <div className="flex shrink-0 gap-2 @max-page-sm/page-header:order-last @max-page-sm/page-header:basis-full @max-page-sm/page-header:flex-row-reverse @max-page-sm/page-header:*:flex-1! @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1">
             {actions}
           </div>
         )}
         {menu && <div className="flex shrink-0">{menu}</div>}
       </div>
       {shown.length > 0 && (
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:flex sm:flex-wrap sm:gap-x-9">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm @min-page-sm/page-header:flex @min-page-sm/page-header:flex-wrap @min-page-sm/page-header:gap-x-9">
           {shown.map(([label, value]) => (
             <PageProperty key={label} label={label}>
               {value}
