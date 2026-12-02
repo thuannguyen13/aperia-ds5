@@ -62,7 +62,7 @@ Values live only in `styles/base.css`; rules live on exactly one page; this file
 
 ## Branches, releases and decisions
 
-- Work toward a release happens on `feat/vX.Y.Z`, named for that release (now `feat/v0.4.3`). Every release is tagged `vX.Y.Z`; a fix to a released version branches from its tag. Push only when the owner asks.
+- Work toward a release happens on `feat/vX.Y.Z`, named for that release (now `feat/v0.5.0`; 0.4.3 was folded into it, 2026-12-02). Every release is tagged `vX.Y.Z`; a fix to a released version branches from its tag. Push only when the owner asks.
 - An owner decision lands in the same change as its dated entry in [`docs/decisions.md`](docs/decisions.md) and, when apps see it, a line under Unreleased in `CHANGELOG.md`.
 - Scratch and build output is never edited by hand and is left out of any repo-wide find-and-replace: `.team/`, `test-results/`, `storybook-static/`, `dist/`, `.claude/worktrees/` and `.git/`.
 
