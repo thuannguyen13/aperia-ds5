@@ -16,6 +16,7 @@
 - **Page Header:** `media` sits in a fixed 48px box and scales to fit it, so the title starts at the same place with any picture or logo.
 - **Table:** a pinned cell (`pinned="end"`, Data Table's actions column) fades with its row on hover; it no longer lags behind.
 - **Combobox:** a disabled chips field (`<Combobox multiple disabled>`) looks disabled, as `Input` and `Select` do, and dims its label; it kept the white fill, so its chips looked editable. It also stays in the Tab order, as a single combobox does, so a keyboard reaches it and hears its reason.
+- **Select:** a list under a select wider than 320px opens at the select's width from its first frame; it drew 320px wide, then grew and slid sideways while it opened (full-width selects in a sheet, every select on a phone).
 - **Sidebar:** on the collapsed rail, the account row (`SidebarMenuButton size="lg"`) is the rail's 32 square with its picture centered under the entries; a 40 avatar sat 4px to the right.
 
 ## 0.4.2

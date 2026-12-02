@@ -136,3 +136,21 @@ export const AtTheBottom: Story = {
     </div>
   ),
 }
+
+/** A select wider than 20rem, as a full-width field in a sheet, set in from the left so a list that opens off center shows. */
+export const WideField: Story = {
+  render: () => (
+    <div className="pl-40">
+      <Select defaultValue="resolved">
+        <SelectTrigger aria-label="Outcome" className="w-[34rem]">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {option("resolved", "Resolved")}
+          {option("refunded", "Refunded")}
+          {option("escalated", "Escalated")}
+        </SelectContent>
+      </Select>
+    </div>
+  ),
+}

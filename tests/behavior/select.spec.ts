@@ -39,6 +39,30 @@ test.describe("Layout and sizing", () => {
     expect(content.y).toBeGreaterThanOrEqual(trigger.bottom)
     expect(content.y - trigger.bottom).toBeLessThanOrEqual(8)
     expect(content.width).toBeGreaterThanOrEqual(trigger.width)
+
+    // Under a select wider than 20rem, at its full width from the first frame (reported by Titan, 2026-12-02: the list
+    // drew 20rem wide, then grew to the select's width and slid sideways). Only the open animation's zoom moves it,
+    // about its center, so its layout width and its center are checked each frame.
+    await openStory(page, "tests-select--wide-field")
+    const wide = await boxOf(page, "[data-slot=select-trigger]")
+    const frames = await page.evaluate(async () => {
+      document.querySelector<HTMLElement>("[data-slot=select-trigger]")!.click()
+      const seen: { width: number; center: number }[] = []
+      for (let i = 0; i < 20; i++) {
+        await new Promise((done) => requestAnimationFrame(done))
+        const content = document.querySelector<HTMLElement>("[data-slot=select-content]")
+        if (!content?.offsetWidth) continue
+        const box = content.getBoundingClientRect()
+        seen.push({ width: content.offsetWidth, center: Math.round(box.left + box.width / 2) })
+      }
+      return seen
+    })
+    expect(frames.length).toBeGreaterThan(0)
+    for (const frame of frames) {
+      const at = JSON.stringify(frames)
+      expect(frame.width, `every frame is as wide as the select: ${at}`).toBeGreaterThanOrEqual(wide.width - 1)
+      expect(Math.abs(frame.center - (wide.x + wide.width / 2)), `and does not slide sideways: ${at}`).toBeLessThanOrEqual(2)
+    }
   })
 
   test("When there is no room below, the list opens above the select", async ({ page }) => {

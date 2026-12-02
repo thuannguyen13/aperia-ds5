@@ -136,6 +136,8 @@ function SelectContent({
   // A trigger wider than that keeps the list as wide as itself.
   // Aperia: the list and its viewport are never wider than the screen less Radix's margins, even under a trigger that
   // is, so the list stays on screen.
+  // Aperia: no transition, only the open and close animation: `duration-100` alone animates every property, so the
+  // list's width grew from its first frame to the trigger's width and a wide list slid in from the side.
   // Aperia: at most 10 rows (`--list-row`, 32 with a mouse and 36 on touch) and the list's padding, and never more than
   // the room on the screen: 10 rows; past that, typing or search finds faster than scrolling.
   return (
@@ -144,7 +146,7 @@ function SelectContent({
         data-slot="select-content"
         data-align-trigger={position === "item-aligned"}
         className={cn(
-          "relative z-50 max-h-[min(var(--radix-select-content-available-height),calc(var(--list-row)*10+0.5rem))] max-w-[min(20rem,calc(100vw_-_1.25rem))] min-w-[max(9rem,min(var(--radix-select-trigger-width,100%),calc(100vw_-_1.25rem)))] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-[0.5px] ring-border duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "relative z-50 max-h-[min(var(--radix-select-content-available-height),calc(var(--list-row)*10+0.5rem))] max-w-[min(20rem,calc(100vw_-_1.25rem))] min-w-[max(9rem,min(var(--radix-select-trigger-width,100%),calc(100vw_-_1.25rem)))] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-[0.5px] ring-border transition-none duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           className
