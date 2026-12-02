@@ -102,6 +102,8 @@ export default defineConfig([
       "aperia/split-container-step": "error",
       "aperia/toggle-group-required": "error",
       "aperia/control-in-field": "error",
+      // A control's name in Title Case, as the Copy page sets it.
+      "aperia/name-title-case": "error",
     },
   },
   // The Components index's thumbnails are sketches of each component, not controls users answer.

@@ -14,6 +14,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { sentenceCaseWord } from "../eslint-rules/name-title-case.mjs"
 import { checkAllMdx } from "./lib/example-keys.mjs"
 import {
   PAGES,
@@ -686,6 +687,47 @@ const CORRECTION_LEVEL = {
   "dodont-rule": "error",
   // Swept on 2026-11-30 ("36", "16 from the card"), so a new bare size is an error.
   "bare-size": "error",
+  // New on 2026-12-01: 78 of 198 rule headings were over 7 words, so it stays a warning until the owner rewrites them.
+  "rule-heading": "warning",
+  // Swept on 2026-12-02 ("More actions", "Open sidebar"), so a new name in sentence case in a code sample is an error.
+  "name-title-case": "error",
+}
+
+/**
+ * The verbs a rule heading may open with. A heading is an instruction, "Keep one scroll", so its first word is a verb.
+ * English cannot tell a verb from a noun by its spelling ("Label", "Line", "Space" are both), so this list decides: a
+ * heading that opens with a verb not yet here is flagged too, and the fix is to add the verb. "Never" and "Do not"
+ * may come before the verb.
+ */
+const RULE_VERBS = new Set(
+  `add align allow ask avoid build cap center change check choose clear close collapse color combine confirm count cut
+  dim disable discard draw emphasize end explain fill fit focus follow format give group head hide hold include indent
+  keep label lay leave let limit line link load make mark match measure merge move name nest offer open order pair pick
+  place prefer prevent put remove reserve return round run save say scroll select separate set show shrink sort space
+  split stack start state stay swap take tell truncate turn type undo use validate wait warn word wrap write`.split(/\s+/)
+)
+/** Words a rule heading may run to before it is flagged: the standard is 6, and one more is left for judgment. */
+const RULE_HEADING_WORDS = 7
+const RULE_HEADING_SAY =
+  "write a short imperative, 6 words or fewer, that starts with a verb, such as \"Keep one scroll\", and move the condition into the text"
+
+/** What is wrong with a rule's heading text, or undefined when it is a short imperative. */
+function ruleHeadingProblem(heading) {
+  const words = heading
+    .replace(/`[^`]*`/g, "code")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[.:!?]+$/, "")
+    .trim()
+    .split(/\s+/)
+  const lead = words[0]?.toLowerCase().replace(/[^a-z]/g, "")
+  const rest = words.map((w) => w.toLowerCase().replace(/[^a-z]/g, ""))
+  const verb =
+    lead === "never" || lead === "always" ? rest[1] : lead === "do" && rest[1] === "not" ? rest[2] : lead
+  const problems = []
+  if (words.length > RULE_HEADING_WORDS) problems.push(`${words.length} words`)
+  if (!RULE_VERBS.has(verb))
+    problems.push(`opens with "${words[0]}", not a verb (if it is one, add it to RULE_VERBS in scripts/check-docs.mjs)`)
+  return problems.length ? problems.join(" and ") : undefined
 }
 
 /** A lead whose main clause says what the subject is, "A file drop is a zone …", rather than what it does for people. */
@@ -865,6 +907,9 @@ function checkCorrections(file, lines, blocks, ctx, add) {
 
     if (u.section === "Rules" && !u.cell) {
       if (u.heading && u.raw.startsWith("### ")) {
+        const problem = ruleHeadingProblem(u.raw.slice(4).trim())
+        if (problem)
+          add(u.first, level("rule-heading"), "rule-heading", `rule "${u.raw.slice(4).trim()}": ${problem}. ${RULE_HEADING_SAY}`)
         const m = u.raw.match(/`[^`]*`/) ?? u.raw.slice(4).match(CODE_WORDS)
         if (m)
           add(
@@ -1297,6 +1342,23 @@ function checkExampleText(file, text) {
 // display", and a label such as "Page column" beside `p-5` "made user think those only apply for certain place". A table
 // row that starts with a bold name and then a code span, "| **Step 4.** `gap-4` |", is flagged.
 const LABEL_TOKEN_SAY = "show the token alone in the first column; say where it is used in a Choosing table or a rule"
+// ── A control's name in Title Case (2026-12-02) ──────────────────────────────────────────────────────────────────────
+// The owner: tooltips and names follow the Copy page, which sets Title Case for labels, buttons and a tooltip that names
+// an action. ESLint's aperia/name-title-case checks the code; this checks the code samples on the pages, which ESLint
+// does not read. The same word test, so the two cannot disagree.
+const NAME_TITLE_CASE_SAY =
+  'write a control\'s name in Title Case, such as "More Actions", as the Copy page sets for labels, buttons and a tooltip that names an action'
+function checkNameTitleCase(lines, add) {
+  for (const line of lines) {
+    if (line.kind !== "code") continue
+    for (const m of line.text.matchAll(/(?:aria-label|tooltip)=\{?"([^"]+)"|\blabel: "([^"]+)"/g)) {
+      const text = m[1] ?? m[2]
+      if (sentenceCaseWord(text))
+        add(line.n, CORRECTION_LEVEL["name-title-case"], "name-title-case", `"${text}": ${NAME_TITLE_CASE_SAY}`)
+    }
+  }
+}
+
 function checkLabelToken(lines, add) {
   for (const line of lines) {
     if (line.kind !== "table") continue
@@ -1340,6 +1402,7 @@ function checkPage(file, text, ctx) {
   checkEdgeWord(lines, add)
   checkBareSize(lines, add)
   checkLabelToken(lines, add)
+  checkNameTitleCase(lines, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
   // has only its title and lead above the marker.
@@ -1935,6 +1998,8 @@ const CORRECTION_CHECKS = [
   ["example-key", "an example under no heading"],
   ["dodont-rule", "a Do and Don't outside a rule"],
   ["label-token", "a name beside a token"],
+  ["rule-heading", "long or verbless rule headings"],
+  ["name-title-case", "a name in sentence case"],
 ]
 
 function main() {

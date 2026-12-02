@@ -14,6 +14,7 @@ import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
 import noSizeOverride from "./no-size-override.mjs"
+import nameTitleCase from "./name-title-case.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -537,5 +538,31 @@ tester.run("button-size-in-context", buttonSizeInContext, {
     { name: "a small Toggle in a popover", code: `const a = <PopoverContent><Toggle size="sm">Bold</Toggle></PopoverContent>`, errors: [{ messageId: "small" }] },
     { name: "a small ToggleGroupItem in a dialog's footer", code: `const a = <DialogFooter><ToggleGroupItem value="a" size="sm">A</ToggleGroupItem></DialogFooter>`, errors: [{ messageId: "small" }] },
     { name: "a member name (Dialog.Footer style) is read too", code: `const a = <UI.SheetFooter><Button size="sm">Save</Button></UI.SheetFooter>`, errors: [{ messageId: "small" }] },
+  ],
+})
+
+tester.run("name-title-case", nameTitleCase, {
+  valid: [
+    { name: "an aria-label in Title Case", code: `const a = <Button aria-label="More Actions" />` },
+    { name: "articles, conjunctions and prepositions stay lower case", code: `const a = <Button aria-label="Go to Next Page" />` },
+    { name: "a one-word name", code: `const a = <Button aria-label="Delete" />` },
+    { name: "a reason is a sentence", code: `const a = <ReasonTooltip tooltip="This item is in use and cannot be deleted." />` },
+    { name: "a tooltip that names an action", code: `const a = <TooltipContent>More Actions</TooltipContent>` },
+    { name: "a phrase that opens in lower case on purpose", code: `const ops = [{ value: "not", label: "is not" }]` },
+    { name: "a description with a comma", code: `const a = <Checkbox aria-label="Checked, disabled" />` },
+    { name: "a name built at run time", code: "const a = <Button aria-label={`More actions for ${name}`} />" },
+    { name: "a word with a capital inside", code: `const a = <Button aria-label="Open iPad View" />` },
+    { name: "a label with no value beside it is not a menu choice", code: `const series = { label: "Won deals" }` },
+  ],
+  invalid: [
+    { name: "an aria-label in sentence case", code: `const a = <Button aria-label="More actions" />`, errors: [{ messageId: "sentenceCase" }] },
+    { name: "a tooltip prop", code: `const a = <SidebarMenuButton tooltip="Open settings" />`, errors: [{ messageId: "sentenceCase" }] },
+    { name: "text in TooltipContent", code: `const a = <TooltipContent>More actions</TooltipContent>`, errors: [{ messageId: "sentenceCase" }] },
+    {
+      name: "both sides of a label held in a variable",
+      code: `const label = open ? "Close sidebar" : "Open sidebar"`,
+      errors: [{ messageId: "sentenceCase" }, { messageId: "sentenceCase" }],
+    },
+    { name: "a menu choice", code: `const choices = [{ value: "", label: "Default order" }]`, errors: [{ messageId: "sentenceCase" }] },
   ],
 })

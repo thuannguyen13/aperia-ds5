@@ -947,3 +947,41 @@ test("a Markdown table in an .mdx is an error; an HTML table, or a pipe table in
   assert.equal(checkMdxTables("x.mdx", "<table>\n  <tr><td>A</td></tr>\n</table>\n").length, 0)
   assert.equal(checkMdxTables("x.mdx", "```md\n| a | b |\n|---|---|\n```\n").length, 0)
 })
+
+test("a rule heading over 7 words or not opening with a verb is a warning; a short imperative passes", () => {
+  const head = (h) => found("rule-heading", page(`## Rules\n\n### ${h}\n\nText.\n`))
+  // Fails: long, a condition in the heading, a noun or a preposition first.
+  assert.deepEqual(
+    head("Show the pager in the card's footer when the list runs past one page").map((m) => m.split(":")[0]),
+    ["warning"]
+  )
+  assert.equal(head("On a phone, stack the buttons").length, 1)
+  assert.equal(head("The pager sits in the footer").length, 1)
+  assert.match(head("When a list is long, page it")[0], /not a verb/)
+  assert.match(head("Keep the toolbar, the headings, and the pager in one card")[0], /11 words/)
+  // Passes: a short imperative, with "Never" or "Do not" before the verb, a link or code counted as one word.
+  assert.deepEqual(head("Keep one scroll"), [])
+  assert.deepEqual(head("Never cut an error message"), [])
+  assert.deepEqual(head("Do not dim the sidebar"), [])
+  assert.deepEqual(head("Put the pager in the card's footer"), [])
+  // Only headings under Rules: a Behavior or Options heading is not a rule.
+  assert.deepEqual(found("rule-heading", page("## Options\n\n### Sizes of the buttons on every screen in the app\n\nText.\n")), [])
+})
+
+test("a control's name in a code sample is in Title Case", () => {
+  const names = (text) => found("name-title-case", text)
+  for (const bad of [
+    '```tsx\n<Button aria-label="More actions" />\n```\n',
+    '```tsx\n<SidebarMenuButton tooltip="Open settings" />\n```\n',
+    '```tsx\nconst sort = [{ value: "", label: "Default order" }]\n```\n',
+  ])
+    assert.equal(names(page(bad)).length, 1, bad)
+  assert.match(names(page('```tsx\n<Button aria-label="More actions" />\n```\n'))[0], /^error:.*Title Case, such as "More Actions"/)
+  for (const good of [
+    '```tsx\n<Button aria-label="More Actions" />\n```\n',
+    '```tsx\n<Button aria-label="Go to Next Page" />\n```\n',
+    '```tsx\n<ReasonTooltip tooltip="This item is in use and cannot be deleted." />\n```\n',
+    'Prose that quotes aria-label="More actions" is not a code sample.\n',
+  ])
+    assert.equal(names(page(good)).length, 0, good)
+})

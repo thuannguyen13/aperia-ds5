@@ -41,3 +41,6 @@ skills-lock.json
 
 # agent working files
 /.team/
+
+# the lead's plans and the owner's notes, never committed
+/docs/plans/

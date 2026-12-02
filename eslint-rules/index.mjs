@@ -6,6 +6,7 @@ import buttonSizeInContext from "./button-size-in-context.mjs"
 import controlInField from "./control-in-field.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import motionReduce from "./motion-reduce.mjs"
+import nameTitleCase from "./name-title-case.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import noSizeOverride from "./no-size-override.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
@@ -20,6 +21,7 @@ export default {
     "control-in-field": controlInField,
     "list-pager-in-card-footer": listPagerInCardFooter,
     "motion-reduce": motionReduce,
+    "name-title-case": nameTitleCase,
     "no-hand-built-control": noHandBuiltControl,
     "no-size-override": noSizeOverride,
     "prop-not-forwarded": propNotForwarded,
