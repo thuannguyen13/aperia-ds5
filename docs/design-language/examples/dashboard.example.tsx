@@ -148,7 +148,7 @@ export function DashboardPage() {
           value={range}
           onValueChange={(value) => setRange(value as Range)}
         >
-          <SelectTrigger aria-label="Date range" className="w-40">
+          <SelectTrigger aria-label="Date Range" className="w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent position="popper">
@@ -162,7 +162,7 @@ export function DashboardPage() {
         {range === "custom" && (
           <DatePicker
             mode="range"
-            aria-label="Custom range"
+            aria-label="Custom Range"
             value={{ from, to }}
             onChange={({ from: nextFrom, to: nextTo }) => {
               setFrom(nextFrom)

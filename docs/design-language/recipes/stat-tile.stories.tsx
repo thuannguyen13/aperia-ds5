@@ -64,7 +64,7 @@ export const WithBar: Story = {
   },
   render: (args) => (
     <StatTile {...args}>
-      <Progress value={68} className="mt-2" aria-label="Quota attained" />
+      <Progress value={68} className="mt-2" aria-label="Quota Attained" />
     </StatTile>
   ),
 }
@@ -86,7 +86,7 @@ export const Row: Story = {
         value="68%"
         hint={`${money(2_040_000)} of ${money(3_000_000)}`}
       >
-        <Progress value={68} className="mt-2" aria-label="Quota attained" />
+        <Progress value={68} className="mt-2" aria-label="Quota Attained" />
       </StatTile>
       <StatTile
         label="Average Deal"
@@ -140,12 +140,15 @@ export const LongFigure: Story = {
   ),
 }
 
-/** A negative amount, in parentheses and the destructive color, beside a positive one in the body color. */
+/**
+ * A negative amount in parentheses, in the body color, beside the same amount with `markNegative`, for an app that marks
+ * negatives in the destructive color.
+ */
 export const Negative: Story = {
   render: () => (
     <div className="grid w-[36rem] grid-cols-2 gap-4">
       <StatTile label="Net Amount" value={money(-1_250.5)} />
-      <StatTile label="Gross Amount" value={money(61_480.25)} />
+      <StatTile label="Net Amount" value={money(-1_250.5)} markNegative />
     </div>
   ),
 }

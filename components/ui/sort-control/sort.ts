@@ -23,7 +23,7 @@ export type SortField<Row> = SortOption & {
 /** The field sorted by, empty for the list's own order, and which way. */
 export type SortState = { by: string; direction: SortDirection }
 
-/** The list's own order: what a list starts with and what "Default order" picks. */
+/** The list's own order: what a list starts with and what "Default Order" picks. */
 export const UNSORTED: SortState = { by: "", direction: "desc" }
 
 const isEmpty = (value: SortValue): value is null | undefined | "" =>

@@ -224,7 +224,7 @@ const wide: ColumnDef<DataTableFeatures, Row>[] = [
 const selectable: ColumnDef<DataTableFeatures, Row>[] = [
   {
     id: "select",
-    header: () => <Checkbox aria-label="Select all" />,
+    header: () => <Checkbox aria-label="Select All" />,
     cell: ({ row }) => (
       <Checkbox
         aria-label={`Select ${row.original.merchant}`}
@@ -333,7 +333,7 @@ const CONTACTS: Contact[] = [
 ]
 
 const moreActions = (
-  <Button variant="ghost" size="icon-sm" aria-label="More actions">
+  <Button variant="ghost" size="icon-sm" aria-label="More Actions">
     <MoreHorizontalIcon />
   </Button>
 )
@@ -481,9 +481,9 @@ export const dataTableExamples = {
   "Keep a row's actions in view": (
     <DoDont
       good={<PinnedActions />}
-      goodNote="More actions at the right edge, the facts scrolling under it"
+      goodNote="More Actions at the right edge, the facts scrolling under it"
       bad={<ScrolledActions />}
-      badNote="More actions off the right edge, until users scroll to it"
+      badNote="More Actions off the right edge, until users scroll to it"
     />
   ),
   "Line up a heading with its column's values": (

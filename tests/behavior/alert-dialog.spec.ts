@@ -144,13 +144,13 @@ for (const [screen, device, keyboard] of SCREENS) {
     test("When a software keyboard opens over the page, the dialog moves above it and fits there", async ({ page }) => {
       await fakeVisualViewport(page)
       await openStory(page, "tests-software-keyboard--alert-dialog-with-field")
-      await page.getByLabel("Account name").focus()
+      await page.getByLabel("Account Name").focus()
       await openKeyboard(page, keyboard)
       await settle(page)
       const panel = await boxInView(page, "[data-slot=alert-dialog-content]")
       expect(panel.top, "below the top of the screen").toBeGreaterThanOrEqual(0)
       expect(panel.bottom, "above the keyboard").toBeLessThanOrEqual(panel.visible)
-      await expect(page.getByLabel("Account name")).toBeInViewport()
+      await expect(page.getByLabel("Account Name")).toBeInViewport()
     })
   })
 }

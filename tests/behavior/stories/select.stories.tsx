@@ -77,7 +77,7 @@ export const FirstOptionBlocked: Story = {
   render: () => (
     <div className="flex gap-2">
       <Select>
-        <SelectTrigger id="nothing-picked" aria-label="Nothing picked" className="w-60">
+        <SelectTrigger id="nothing-picked" aria-label="Nothing Picked" className="w-60">
           <SelectValue placeholder="Nothing picked" />
         </SelectTrigger>
         <SelectContent>
@@ -87,7 +87,7 @@ export const FirstOptionBlocked: Story = {
         </SelectContent>
       </Select>
       <Select defaultValue="a">
-        <SelectTrigger id="alpha-picked" aria-label="Alpha picked" className="w-60">
+        <SelectTrigger id="alpha-picked" aria-label="Alpha Picked" className="w-60">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

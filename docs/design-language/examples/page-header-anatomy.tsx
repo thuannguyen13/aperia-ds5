@@ -34,7 +34,7 @@ const PARTS = [
     The buttons at the end of the title's line, such as Send Proposal.
   </AnatomyPart>,
   <AnatomyPart name="Record actions" optional>
-    The buttons and the More actions (…) menu that follow the actions, such as
+    The buttons and the More Actions (…) menu that follow the actions, such as
     Edit and Delete.
   </AnatomyPart>,
   <AnatomyPart name="Subtitle" optional>

@@ -16,7 +16,7 @@ export function NoneText({ children }: { children: string }) {
  */
 export function HiddenValue({
   text = HIDDEN_MONEY,
-  label = "Amount hidden",
+  label = "Amount Hidden",
 }: {
   text?: string
   label?: string

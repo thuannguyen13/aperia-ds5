@@ -144,7 +144,7 @@ export const sizesExamples = {
       good={
         <div className="flex items-center gap-2">
           <Input
-            aria-label="Search merchants"
+            aria-label="Search Merchants"
             placeholder="Search merchants"
             className="w-44"
           />
@@ -154,7 +154,7 @@ export const sizesExamples = {
       bad={
         <div className="flex items-center gap-2">
           <Input
-            aria-label="Search merchants"
+            aria-label="Search Merchants"
             placeholder="Search merchants"
             className="w-44"
           />

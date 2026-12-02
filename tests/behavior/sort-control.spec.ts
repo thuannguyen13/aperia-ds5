@@ -42,7 +42,7 @@ test.describe("Interaction", () => {
     await expect(menu(page), "a click outside closes it").toBeHidden()
   })
 
-  test("Picking a column from Default order sorts it ascending, for every column, numbers and dates too. Switching to another column keeps the direction, which changes only when users pick one", async ({ page }) => {
+  test("Picking a column from Default Order sorts it ascending, for every column, numbers and dates too. Switching to another column keeps the direction, which changes only when users pick one", async ({ page }) => {
     await openStory(page, DEFAULT)
     await trigger(page).click()
     // Open Alerts is a number, and still starts ascending.
@@ -53,9 +53,9 @@ test.describe("Interaction", () => {
     await expect(trigger(page), "switching keeps descending").toHaveAttribute("aria-label", "Sort by Oldest Alert, descending")
     await item(page, "Name").click()
     await expect(trigger(page)).toHaveAttribute("aria-label", "Sort by Name, descending")
-    await item(page, "Default order").click()
+    await item(page, "Default Order").click()
     await item(page, "Open Alerts").click()
-    await expect(trigger(page), "from Default order, ascending again").toHaveAttribute("aria-label", "Sort by Open Alerts, ascending")
+    await expect(trigger(page), "from Default Order, ascending again").toHaveAttribute("aria-label", "Sort by Open Alerts, ascending")
   })
 
   test("The direction that is on stays on when picked again", async ({ page }) => {
@@ -93,7 +93,7 @@ test.describe("Interaction", () => {
     await trigger(page).focus()
     await page.keyboard.press("Enter")
     // Opened from the keyboard, the menu focuses its first item. Each step waits for Radix's focus, as a person would.
-    await expect(item(page, "Default order")).toBeFocused()
+    await expect(item(page, "Default Order")).toBeFocused()
     await page.keyboard.press("ArrowDown")
     await expect(item(page, "Name")).toBeFocused()
     await page.keyboard.type("Old")
@@ -116,7 +116,7 @@ test.describe("Interaction", () => {
     await expect(item(page, "Name")).toHaveAttribute("aria-checked", "false")
     await expect(page.getByRole("group", { name: "Direction" }).getByRole("menuitemradio")).toHaveCount(2)
     await expect(item(page, "Descending")).toHaveAttribute("aria-checked", "true")
-    await item(page, "Default order").click()
+    await item(page, "Default Order").click()
     await expect(item(page, "Descending")).toHaveAttribute("aria-disabled", "true")
   })
 })
@@ -169,14 +169,14 @@ for (const [screen, device] of SCREENS) {
       await expect(item(page, "Column 24")).toBeFocused()
       await expect(item(page, "Column 24")).toBeInViewport({ ratio: 1 })
       await page.keyboard.press("Home")
-      await expect(item(page, "Default order")).toBeInViewport({ ratio: 1 })
+      await expect(item(page, "Default Order")).toBeInViewport({ ratio: 1 })
     })
 
     test("Picking a column applies it without moving the page or the menu", async ({ page }) => {
       await openMany(page)
       const before = await page.evaluate(() => window.scrollY)
       const box = await boxOf(page, "[data-slot=dropdown-menu-content]")
-      for (const name of ["Column 3", "Column 12", "Default order", "Column 20", "Descending"]) {
+      for (const name of ["Column 3", "Column 12", "Default Order", "Column 20", "Descending"]) {
         // Scroll the columns, not the page, to the item, as a finger would.
         await item(page, name).evaluate((element) => {
           const list = element.closest("[data-slot=sort-control-columns]")
@@ -255,7 +255,7 @@ test.describe("Many columns on a phone", () => {
     await expect(page.getByRole("button", { name: "Sort", exact: true }).first(), "× drops the draft").toBeVisible()
     // Opening again starts from the list's sort, not the dropped draft.
     await page.getByRole("button", { name: "Sort", exact: true }).first().tap()
-    await expect(radio(page, "Default order")).toBeChecked()
+    await expect(radio(page, "Default Order")).toBeChecked()
     await radio(page, "Column 3").tap()
     await radio(page, "Descending").tap()
     await radio(page, "Column 20").tap()

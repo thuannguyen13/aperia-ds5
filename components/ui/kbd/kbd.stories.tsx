@@ -59,7 +59,7 @@ export const InTooltip: Story = {
           <Button variant="outline">Save</Button>
         </TooltipTrigger>
         <TooltipContent>
-          Save changes{" "}
+          Save Changes{" "}
           <KbdGroup>
             <Kbd>Ctrl</Kbd>
             <Kbd>S</Kbd>

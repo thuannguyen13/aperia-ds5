@@ -150,13 +150,13 @@ export const THUMBS: Record<string, ReactNode> = {
   ),
   "toggle-group": (
     <ToggleGroup type="single" defaultValue="center">
-      <ToggleGroupItem value="left" aria-label="Align left">
+      <ToggleGroupItem value="left" aria-label="Align Left">
         <AlignLeftIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Align center">
+      <ToggleGroupItem value="center" aria-label="Align Center">
         <AlignCenterIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="Align right">
+      <ToggleGroupItem value="right" aria-label="Align Right">
         <AlignRightIcon />
       </ToggleGroupItem>
     </ToggleGroup>
@@ -439,7 +439,7 @@ export const THUMBS: Record<string, ReactNode> = {
   ),
   switch: (
     <div className="flex items-center gap-2">
-      <Switch checked aria-label="Assigned to me" />
+      <Switch checked aria-label="Assigned to Me" />
       <span className="text-sm">Assigned to me</span>
     </div>
   ),

@@ -147,14 +147,14 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="Select All"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label="Select Row"
       />
     ),
     enableHiding: false,
@@ -203,7 +203,7 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
     cell: ({ row }) => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="More actions">
+          <Button variant="ghost" size="icon-sm" aria-label="More Actions">
             <MoreHorizontal />
           </Button>
         </DropdownMenuTrigger>

@@ -107,7 +107,7 @@ export const Invoices: Story = {
   render: (args) => <DataTable columns={columns} data={(args as { empty?: boolean }).empty ? [] : INVOICES} />,
 }
 
-/** Invoices with eight columns of facts and a row's More actions, wider than any phone and most cards. */
+/** Invoices with eight columns of facts and a row's More Actions, wider than any phone and most cards. */
 const wideColumns: ColumnDef<DataTableFeatures, Invoice>[] = [
   ...columns,
   ...["Customer", "Owner", "Region", "Terms"].map(
@@ -122,7 +122,7 @@ const wideColumns: ColumnDef<DataTableFeatures, Invoice>[] = [
     enableHiding: false,
     enableGlobalFilter: false,
     cell: () => (
-      <Button variant="ghost" size="icon-sm" aria-label="More actions">
+      <Button variant="ghost" size="icon-sm" aria-label="More Actions">
         <MoreHorizontalIcon />
       </Button>
     ),

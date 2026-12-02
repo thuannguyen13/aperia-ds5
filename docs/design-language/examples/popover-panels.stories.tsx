@@ -38,7 +38,7 @@ function DoneDay({ side }: { side?: "top" | "bottom" }) {
         side={side}
         onOpenAutoFocus={keepFocus}
         onInteractOutside={(event) => event.preventDefault()}
-        aria-label="Done day"
+        aria-label="Done Day"
       >
         <PopoverHeader>
           <PopoverTitle>Done Day</PopoverTitle>

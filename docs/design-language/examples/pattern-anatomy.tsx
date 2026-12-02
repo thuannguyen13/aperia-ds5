@@ -96,7 +96,7 @@ export const pagingAnatomy = (
     targets={{
       1: { selector: "[data-slot=card-footer]", side: "left" },
       2: { selector: "[data-slot=list-pager] p", side: "top" },
-      3: { selector: '[aria-label="Go to previous page"]', side: "bottom" },
+      3: { selector: '[aria-label="Go to Previous Page"]', side: "bottom" },
       4: {
         selector:
           '[data-slot=pagination-link][aria-label^="Page "]:not([aria-current=page])',
@@ -104,7 +104,7 @@ export const pagingAnatomy = (
       },
       5: { selector: "[aria-current=page]", side: "bottom" },
       6: { selector: "[data-slot=pagination-ellipsis]", side: "bottom" },
-      7: { selector: '[aria-label="Go to next page"]', side: "bottom" },
+      7: { selector: '[aria-label="Go to Next Page"]', side: "bottom" },
       8: { selector: "[data-slot=list-pager-size]", side: "top" },
     }}
   >
@@ -121,7 +121,7 @@ export const sortAnatomy = (
       </AnatomyPart>,
       <AnatomyPart name="Sort By">The menu's title.</AnatomyPart>,
       <AnatomyPart name="List of orders">
-        Default order first, then one choice for each column the list sorts by.
+        Default Order first, then one choice for each column the list sorts by.
         One is checked at a time. A long list scrolls here.
       </AnatomyPart>,
       <AnatomyPart name="Ascending and Descending">

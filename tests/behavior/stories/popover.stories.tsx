@@ -80,7 +80,7 @@ export const WithTitle: Story = {
         <PopoverTrigger asChild>
           <Button variant="outline">Done Day</Button>
         </PopoverTrigger>
-        <PopoverContent aria-label="Done day">
+        <PopoverContent aria-label="Done Day">
           <Button>Today</Button>
         </PopoverContent>
       </Popover>

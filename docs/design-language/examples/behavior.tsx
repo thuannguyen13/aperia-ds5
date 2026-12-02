@@ -332,13 +332,13 @@ export const roleLimitExamples = {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="More actions"
+                aria-label="More Actions"
               >
                 <EllipsisIcon />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
-          <TooltipContent>More actions</TooltipContent>
+          <TooltipContent>More Actions</TooltipContent>
         </Tooltip>
         <DropdownMenuContent align="end" className="w-auto">
           <DropdownMenuItem>

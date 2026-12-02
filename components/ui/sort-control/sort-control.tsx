@@ -107,7 +107,7 @@ function BlockedDirection({
  * headings sort the same one order.
  *
  * The button reads "Sort" in the list's own order, and "Sort: <field>" with an arrow for the direction once sorted. The
- * menu lists "Default order" and each field under Sort By, then Ascending and Descending. Picking a field from the list's
+ * menu lists "Default Order" and each field under Sort By, then Ascending and Descending. Picking a field from the list's
  * own order starts ascending, and switching fields keeps the direction; every pick applies at once and keeps the menu open. In the list's own order the
  * directions stay in place, disabled with their reason. With many fields, the menu stops at the screen's height and
  * the fields scroll between Sort By and the directions, which stay in view. `iconOnly` draws the button as an icon with
@@ -217,7 +217,7 @@ export function SortControl({
                 onValueChange={(next) => setDraft(picked(draft, next))}
               >
                 {[
-                  { value: UNSORTED_VALUE, label: "Default order" },
+                  { value: UNSORTED_VALUE, label: "Default Order" },
                   ...fields,
                 ].map((field) => (
                   // An option row as Radio Group composes it, as Filter's sheet does.
@@ -311,7 +311,7 @@ export function SortControl({
             value={value.by || UNSORTED_VALUE}
             onValueChange={pick}
           >
-            {[{ value: UNSORTED_VALUE, label: "Default order" }, ...fields].map(
+            {[{ value: UNSORTED_VALUE, label: "Default Order" }, ...fields].map(
               (field) => (
                 <DropdownMenuRadioItem
                   key={field.value}

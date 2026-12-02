@@ -99,7 +99,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
-// Aperia: a heading or cell whose only child is a checkbox (row selection), a button or a menu trigger (the More actions
+// Aperia: a heading or cell whose only child is a checkbox (row selection), a button or a menu trigger (the More Actions
 // menu) shrinks to it (`w-px` on a nowrap cell takes the column's content width), and so does an empty heading (the
 // column's width comes from its cells), so that column needs no width class. An app's own unprefixed `w-*` wins: the
 // hug is left off then, because two width classes on one element do not resolve by order.
@@ -124,7 +124,7 @@ const pinnedEnd =
 /** Where a column is pinned: `"end"` keeps it at the table's right edge while the table scrolls sideways. */
 type Pinned = { pinned?: "end" }
 
-// Aperia: a heading hugs an icon button only (the More actions column's), not a button with words: a sorting heading's
+// Aperia: a heading hugs an icon button only (the More Actions column's), not a button with words: a sorting heading's
 // button would otherwise make every sortable column 1px wide, and the table, filling its box, then spreads the room
 // over all columns, the actions column too.
 const hugsControlHead = hugsControl.replace(

@@ -104,7 +104,7 @@ export const AlertDialogWithField: Story = {
           <AlertDialogTitle>Close Account?</AlertDialogTitle>
           <AlertDialogDescription>Type the account name to close it.</AlertDialogDescription>
         </AlertDialogHeader>
-        <Input aria-label="Account name" />
+        <Input aria-label="Account Name" />
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive">Close Account</AlertDialogAction>

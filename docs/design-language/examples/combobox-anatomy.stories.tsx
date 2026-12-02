@@ -132,7 +132,7 @@ export const NoAddRow: Story = {
       <OpenList
         items={PROSPECTS}
         placeholder="Pick a parent company"
-        aria-label="Parent company"
+        aria-label="Parent Company"
       />
     </Frame>
   ),
@@ -146,7 +146,7 @@ export const WithAddRow: Story = {
         items={PROSPECTS}
         add
         placeholder="Pick a parent company"
-        aria-label="Parent company"
+        aria-label="Parent Company"
       />
     </Frame>
   ),

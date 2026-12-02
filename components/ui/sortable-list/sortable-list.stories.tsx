@@ -176,7 +176,7 @@ export const OnAForm: Story = {
                         <TrashIcon />
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Remove item {index + 1}</TooltipContent>
+                    <TooltipContent>Remove Item {index + 1}</TooltipContent>
                   </Tooltip>
                 </div>
               )}

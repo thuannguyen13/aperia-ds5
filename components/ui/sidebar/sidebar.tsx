@@ -322,8 +322,8 @@ function SidebarTrigger({
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
   // Aperia: named for what a click does next, on a phone by the sheet's state, with the name in a tooltip too.
   const label = (isMobile ? openMobile : open)
-    ? "Close sidebar"
-    : "Open sidebar"
+    ? "Close Sidebar"
+    : "Open Sidebar"
   // Aperia: in the sidebar's header it is an entry like its neighbours, which rides the rail's edge as the rail
   // narrows; anywhere else, such as the pane header, it is a ghost icon button.
   const inHeader = React.use(InSidebarHeader)

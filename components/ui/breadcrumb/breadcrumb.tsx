@@ -201,7 +201,7 @@ function BreadcrumbTrail({
         {above.length > 0 && (
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="More pages"
+              aria-label="More Pages"
               data-slot="breadcrumb-more"
               // The icon sits on the content's edge, as the back link's chevron does when it comes first.
               className="-ml-2 flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[color,opacity] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-60 pointer-coarse:-ml-3 pointer-coarse:size-10 [&>svg]:size-4"

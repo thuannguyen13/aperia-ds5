@@ -44,7 +44,7 @@ const columns: ColumnDef<DataTableFeatures, Item>[] = [
     header: () => <span className="sr-only">Actions</span>,
     enableSorting: false,
     cell: () => (
-      <Button variant="ghost" size="icon-sm" aria-label="More actions">
+      <Button variant="ghost" size="icon-sm" aria-label="More Actions">
         <MoreHorizontalIcon />
       </Button>
     ),

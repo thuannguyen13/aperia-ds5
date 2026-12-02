@@ -35,7 +35,7 @@ export const Disabled: Story = {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup id="button-off-group">
-        <InputGroupInput id="button-off" aria-label="With a disabled button" defaultValue="1,200" />
+        <InputGroupInput id="button-off" aria-label="With a Disabled Button" defaultValue="1,200" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="Copy" disabled>
             <CopyIcon />

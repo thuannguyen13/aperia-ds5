@@ -87,7 +87,7 @@ export const inputGroupExamples = {
               defaultValue="secret-key"
             />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label="Show key">
+              <InputGroupButton size="icon-xs" aria-label="Show Key">
                 <EyeIcon />
               </InputGroupButton>
             </InputGroupAddon>
@@ -107,7 +107,7 @@ export const inputGroupExamples = {
           <InputGroup className={w}>
             <InputGroupTextarea aria-label="Message" rows={2} />
             <InputGroupAddon align="block-end">
-              <InputGroupButton size="icon-sm" aria-label="Attach file">
+              <InputGroupButton size="icon-sm" aria-label="Attach File">
                 <PaperclipIcon />
               </InputGroupButton>
               <InputGroupButton

@@ -133,7 +133,7 @@ function Compare({
             variant="outline"
             size="sm"
             spacing={0}
-            aria-label="Screen width"
+            aria-label="Screen Width"
             required
             value={device}
             onValueChange={(next) => setDevice(next as Device)}

@@ -14,10 +14,10 @@ export const switchExamples = {
   Sizes: (
     <LiveOptions
       items={{
-        default: <Switch aria-label="Email alerts" defaultChecked />,
+        default: <Switch aria-label="Email Alerts" defaultChecked />,
         sm: (
           <span className="flex items-center gap-1.5 text-sm">
-            <Switch size="sm" aria-label="Email alerts" defaultChecked />
+            <Switch size="sm" aria-label="Email Alerts" defaultChecked />
             Yes
           </span>
         ),
@@ -33,7 +33,7 @@ export const switchExamples = {
         2: { selector: "[data-slot=switch-thumb]", side: "top" },
       }}
     >
-      <Switch aria-label="Email alerts" defaultChecked />
+      <Switch aria-label="Email Alerts" defaultChecked />
     </Anatomy>
   ),
   // The live states sit under Behavior's states table.

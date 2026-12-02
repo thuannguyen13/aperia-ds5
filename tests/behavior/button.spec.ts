@@ -73,7 +73,7 @@ test.describe("Layout and sizing, in a row", () => {
     test(ROW_SENTENCE, async ({ page }) => {
       await openStory(page, TABLE)
       expect(await isCoarse(page)).toBe(true)
-      const more = page.getByRole("button", { name: "More actions" }).first()
+      const more = page.getByRole("button", { name: "More Actions" }).first()
       expect(await sizeOf(more), "the row's action keeps its 28").toEqual({ width: 28, height: 28 })
       expect(await tapAreaOf(more)).toEqual({ width: 40, height: 40 })
       const sort = page.locator("[data-slot=table-head] [data-slot=button]").first()

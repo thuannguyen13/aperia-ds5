@@ -41,7 +41,7 @@ export const Buttons: Story = {
       </div>
       <div className="flex items-center gap-2">
         {ICON_SIZES.map((size) => (
-          <Button key={size} size={size} variant="outline" aria-label="More actions" data-test={size}>
+          <Button key={size} size={size} variant="outline" aria-label="More Actions" data-test={size}>
             <MoreHorizontalIcon />
           </Button>
         ))}
@@ -80,7 +80,7 @@ export const RowActions: Story = {
               <Button variant="ghost" size="icon-sm" aria-label="Edit" data-test="edit">
                 <PencilIcon />
               </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="More actions" data-test="more">
+              <Button variant="ghost" size="icon-sm" aria-label="More Actions" data-test="more">
                 <MoreHorizontalIcon />
               </Button>
             </div>
@@ -98,7 +98,7 @@ export const RowActions: Story = {
 /** A pick made on a row: the radio button alone in its cell, named by its row. */
 export const RowPick: Story = {
   render: () => (
-    <RadioGroup defaultValue="dana" aria-label="Primary contact">
+    <RadioGroup defaultValue="dana" aria-label="Primary Contact">
       <Table>
         <TableBody>
           {["Dana Lee", "Sam Ortega"].map((name) => (
@@ -152,7 +152,7 @@ const OPTIONS = ["Email", "Phone", "Text message"]
 export const OptionLists: Story = {
   render: () => (
     <div className="flex gap-16">
-      <RadioGroup defaultValue="Email" aria-label="Contact method" className="w-48">
+      <RadioGroup defaultValue="Email" aria-label="Contact Method" className="w-48">
         {OPTIONS.map((option) => (
           <Field key={option} orientation="horizontal">
             <RadioGroupItem value={option} id={`radio-${option}`} />

@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect, openStory, settle, PHONE } from "../support"
 
 // Sidebar: docs/design-language/pages/components/sidebar.md, Behavior. Each title is the page's sentence.
-// Stories (components/ui/app-shell): Phone (the app shell on a phone, its sidebar closed behind "Open sidebar").
+// Stories (components/ui/app-shell): Phone (the app shell on a phone, its sidebar closed behind "Open Sidebar").
 //
 // Not tested yet (open for porting): every other Behavior sentence. This spec starts with the phone panel giving focus
 // back to the button that opened it (component-bugs.md C), which the Sheet's fix for a sheet opened from the app's own
@@ -19,7 +19,7 @@ test.describe("Interaction, on a phone", () => {
   test.use(PHONE)
 
   const WAYS = {
-    "its Close sidebar button": (page: Page) => page.keyboard.press("Enter"),
+    "its Close Sidebar button": (page: Page) => page.keyboard.press("Enter"),
     "a tap outside": (page: Page) => page.mouse.click(380, 420),
   }
 
@@ -28,17 +28,17 @@ test.describe("Interaction, on a phone", () => {
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
-      await button(page, "Open sidebar").focus()
+      await button(page, "Open Sidebar").focus()
       await page.keyboard.press("Enter")
       await expect(panel(page)).toBeVisible()
       await settle(page)
       await expect(
-        button(page, "Close sidebar"),
-        "the panel opens with focus on its Close sidebar button"
+        button(page, "Close Sidebar"),
+        "the panel opens with focus on its Close Sidebar button"
       ).toBeFocused()
       await close(page)
       await expect(panel(page)).toHaveCount(0)
-      await expect(button(page, "Open sidebar")).toBeFocused()
+      await expect(button(page, "Open Sidebar")).toBeFocused()
     })
   }
 })
@@ -92,11 +92,11 @@ test.describe("Touch targets, on a touch screen", () => {
   }) => {
     await openStory(page, SHELL)
     const trigger = page.locator(HEADER_TRIGGER)
-    await expect(trigger).toHaveAccessibleName("Close sidebar")
+    await expect(trigger).toHaveAccessibleName("Close Sidebar")
     await trigger.tap()
     await settle(page)
     await expect(page.locator(HEADER_TRIGGER)).toHaveAccessibleName(
-      "Open sidebar"
+      "Open Sidebar"
     )
     await expect(page.getByRole("tooltip")).toHaveCount(0)
     // Focus on the button, as a keyboard on a tablet gives it, shows none either.
@@ -114,7 +114,7 @@ test.describe("Touch targets, on a touch screen", () => {
       expect(
         await sizeOf(page, "[data-phone-bar] [data-slot=sidebar-trigger]")
       ).toEqual({ width: 40, height: 40 })
-      await button(page, "Open sidebar").tap()
+      await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
       expect(await sizeOf(page, `[role=dialog] ${HEADER_TRIGGER}`)).toEqual({
@@ -129,7 +129,7 @@ test.describe("Touch targets, on a touch screen", () => {
 
     test("On a phone, the panel is 288 wide", async ({ page }) => {
       await openStory(page, PHONE_SHELL)
-      await button(page, "Open sidebar").tap()
+      await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
       expect(
@@ -143,7 +143,7 @@ test.describe("Touch targets, on a touch screen", () => {
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
-      await button(page, "Open sidebar").tap()
+      await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
       const middles = await page
@@ -191,7 +191,7 @@ test.describe("Touch targets, with a mouse", () => {
     await openStory(page, SHELL)
     await page.locator(HEADER_TRIGGER).hover()
     await expect(
-      page.getByRole("tooltip", { name: "Close sidebar" })
+      page.getByRole("tooltip", { name: "Close Sidebar" })
     ).toBeVisible()
   })
 })
@@ -288,7 +288,7 @@ test.describe("The header's row", () => {
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
-      await button(page, "Open sidebar").tap()
+      await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
       const { mark, trigger } = await headerInsets(page, "[role=dialog]")
@@ -381,7 +381,7 @@ test.describe("The header's band", () => {
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
-      await button(page, "Open sidebar").tap()
+      await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
       await check(page, "[role=dialog]", false)

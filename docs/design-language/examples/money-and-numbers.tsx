@@ -67,7 +67,7 @@ export const moneyAndNumbersExamples = {
           </span>
         ),
         "Another negative number": (
-          <span className="text-sm text-destructive tabular-nums">-12</span>
+          <span className="text-sm tabular-nums">-12</span>
         ),
       }}
     />
@@ -134,7 +134,7 @@ export const moneyAndNumbersExamples = {
       bad={
         <span className="text-sm">
           Balance:{" "}
-          <span className="text-destructive tabular-nums">-$125.50</span>
+          <span className="tabular-nums">-$125.50</span>
         </span>
       }
     />

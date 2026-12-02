@@ -42,8 +42,8 @@ export type RecordAction = {
 /**
  * A record page's actions, the same on every record page, for `PageHeader`'s `menu`: Edit first, then the record's
  * other actions, then, set apart in red, what ends its work and Delete. Three actions or fewer are header buttons. With
- * four or more, the first two stay buttons and the rest, Delete included, go into a More actions menu (…). Below 1024px
- * every action goes into the More actions menu. Without `onDelete` there is no Delete. With `deleteBlocked`, Delete
+ * four or more, the first two stay buttons and the rest, Delete included, go into a More Actions menu (…). Below 1024px
+ * every action goes into the More Actions menu. Without `onDelete` there is no Delete. With `deleteBlocked`, Delete
  * shows disabled and says why on hover (`IN_USE_DELETE`, or the reason given), so a refused delete is never offered.
  */
 export function RecordActions({
@@ -105,7 +105,7 @@ export function RecordActions({
   )
 }
 
-/** One More actions (…) button whose menu holds `actions`, the red ones set apart from those before them. */
+/** One More Actions (…) button whose menu holds `actions`, the red ones set apart from those before them. */
 function MoreActions({ actions }: { actions: RecordAction[] }) {
   const apart = actions.findIndex((action) => action.destructive)
   return (
@@ -117,13 +117,13 @@ function MoreActions({ actions }: { actions: RecordAction[] }) {
               type="button"
               variant="outline"
               size="icon"
-              aria-label="More actions"
+              aria-label="More Actions"
             >
               <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>More actions</TooltipContent>
+        <TooltipContent>More Actions</TooltipContent>
       </Tooltip>
       {/* The menu is sized to its trigger, 128px at least, which wrapped a longer item. */}
       <DropdownMenuContent align="end" className="w-auto">

@@ -312,12 +312,12 @@ test.describe("Pages and sort", () => {
     await expect(
       root(page).getByRole("button", { name: "Sort", exact: true })
     ).toBeVisible()
-    // Sort's Default order returns it too.
+    // Sort's Default Order returns it too.
     await button.click()
     await root(page)
       .getByRole("button", { name: "Sort by Merchant, ascending" })
       .click()
-    await page.getByRole("menuitemradio", { name: "Default order" }).click()
+    await page.getByRole("menuitemradio", { name: "Default Order" }).click()
     await page.keyboard.press("Escape")
     await expect(heading).toHaveAttribute("aria-sort", "none")
   })
@@ -355,7 +355,7 @@ test.describe("Pages and sort", () => {
     await page.getByRole("menuitemradio", { name: "Volume" }).click()
     await page.keyboard.press("Escape")
     const volume = root(page).getByRole("columnheader", { name: "Volume" })
-    // A number column picked from Default order starts ascending, as every column does.
+    // A number column picked from Default Order starts ascending, as every column does.
     await expect(volume).toHaveAttribute("aria-sort", "ascending")
     await expect(
       volume.locator("svg.lucide-arrow-up-narrow-wide")
@@ -602,7 +602,7 @@ test.describe("Sort and the headings", () => {
         .getByRole("group", { name: "Sort by" })
         .getByRole("menuitemradio")
         .evaluateAll((all) => all.map((item) => item.textContent?.trim() ?? ""))
-    ).filter((name) => name !== "Default order")
+    ).filter((name) => name !== "Default Order")
     expect([...listed].sort()).toEqual([...headings].sort())
   })
 
@@ -772,7 +772,7 @@ test.describe("Cell padding", () => {
 })
 
 // A row's actions stay in view (docs/design-language/pages/components/data-table.md, Behavior and the rule "Keep a
-// row's actions in view"). Tests/Data Table's Wide Table puts eight columns and More actions in a 720 box; Table That
+// row's actions in view"). Tests/Data Table's Wide Table puts eight columns and More Actions in a 720 box; Table That
 // Fits gives them room.
 test.describe("The actions column", () => {
   const WIDE = "tests-data-table--wide-table"
@@ -913,7 +913,7 @@ test.describe("The actions column's width", () => {
       .evaluateAll((all) =>
         all.map((th) => Math.round(th.getBoundingClientRect().width))
       )
-    // The last column holds More actions: 28 wide plus 16 at each side.
+    // The last column holds More Actions: 28 wide plus 16 at each side.
     expect(widths.at(-1)).toBeLessThanOrEqual(64)
     // The row's actions sit at its end: the button's right edge is the card's less the cell's 16.
     const gap = await root(page).evaluate((element) => {

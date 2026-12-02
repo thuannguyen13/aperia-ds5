@@ -58,14 +58,14 @@ function Split({
               <Button
                 variant={mixed ? "outline" : variant}
                 size="icon"
-                aria-label="Choose a format"
+                aria-label="Choose a Format"
                 disabled={disabled}
               >
                 <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
-          <TooltipContent>Choose a format</TooltipContent>
+          <TooltipContent>Choose a Format</TooltipContent>
         </Tooltip>
         <DropdownMenuContent align="end">
           <DropdownMenuItem>CSV</DropdownMenuItem>
@@ -87,7 +87,7 @@ export const buttonGroupExamples = {
         3: { selector: "[data-slot=button-group-separator]", side: "top" },
       }}
     >
-      <ButtonGroup aria-label="Copy and paste">
+      <ButtonGroup aria-label="Copy and Paste">
         <Button variant="outline">Copy</Button>
         <ButtonGroupSeparator />
         <Button variant="outline">Paste</Button>
@@ -111,7 +111,7 @@ export const buttonGroupExamples = {
         horizontal: (
           <ButtonGroup aria-label="Export">
             <Button variant="outline">Export</Button>
-            <Button variant="outline" size="icon" aria-label="Choose a format">
+            <Button variant="outline" size="icon" aria-label="Choose a Format">
               <ChevronDownIcon />
             </Button>
           </ButtonGroup>

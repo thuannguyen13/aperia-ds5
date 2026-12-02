@@ -54,7 +54,7 @@ export const Default: Story = {
         <Button variant="outline">Hover Me</Button>
       </TooltipTrigger>
       <TooltipContent side={args.side} sideOffset={args.sideOffset}>
-        Tooltip text
+        Tooltip Text
       </TooltipContent>
     </Tooltip>
   ),
@@ -68,25 +68,25 @@ export const Sides: Story = {
         <TooltipTrigger asChild>
           <Button variant="outline">Top</Button>
         </TooltipTrigger>
-        <TooltipContent side="top">Tooltip on top</TooltipContent>
+        <TooltipContent side="top">Tooltip on Top</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">Right</Button>
         </TooltipTrigger>
-        <TooltipContent side="right">Tooltip on right</TooltipContent>
+        <TooltipContent side="right">Tooltip on Right</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">Bottom</Button>
         </TooltipTrigger>
-        <TooltipContent side="bottom">Tooltip on bottom</TooltipContent>
+        <TooltipContent side="bottom">Tooltip on Bottom</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">Left</Button>
         </TooltipTrigger>
-        <TooltipContent side="left">Tooltip on left</TooltipContent>
+        <TooltipContent side="left">Tooltip on Left</TooltipContent>
       </Tooltip>
     </>
   ),

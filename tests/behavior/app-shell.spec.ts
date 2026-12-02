@@ -532,14 +532,14 @@ test.describe("The pane header's breadcrumb", () => {
 })
 
 // A blocked menu item (BlockedMenuItem), from Disabled With a Reason (foundations/disabled-with-a-reason.md, Behavior).
-// Story: Record Actions, whose Delete is blocked; below the large width the actions fold into the More actions menu,
+// Story: Record Actions, whose Delete is blocked; below the large width the actions fold into the More Actions menu,
 // which sits at the screen's right edge.
 test.describe("A blocked menu item on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
   test("A blocked menu item stays in its place in the menu. Its reason opens above it. Selecting the item does nothing, and the menu stays open.", async ({ page }) => {
     await openStory(page, "components-navigation-app-shell--record-actions-menu")
-    await page.getByRole("button", { name: "More actions" }).tap()
+    await page.getByRole("button", { name: "More Actions" }).tap()
     const del = page.getByRole("menuitem", { name: "Delete" })
     await expect(del).toHaveAttribute("aria-disabled", "true")
     // Playwright holds back a tap on an aria-disabled item; users can still tap it.

@@ -18,12 +18,12 @@ type Story = StoryObj
 export const Heights: Story = {
   render: () => (
     <div className="flex w-[56rem] items-start gap-4">
-      <Textarea id="none" aria-label="No rows" />
-      <Textarea id="six" aria-label="Six rows" rows={6} />
-      <Textarea id="twenty" aria-label="Twenty rows" rows={20} />
-      <Textarea id="own" aria-label="Own height" rows={6} className="min-h-32" />
+      <Textarea id="none" aria-label="No Rows" />
+      <Textarea id="six" aria-label="Six Rows" rows={6} />
+      <Textarea id="twenty" aria-label="Twenty Rows" rows={20} />
+      <Textarea id="own" aria-label="Own Height" rows={6} className="min-h-32" />
       <InputGroup>
-        <InputGroupTextarea id="group" aria-label="In a group" rows={6} />
+        <InputGroupTextarea id="group" aria-label="In a Group" rows={6} />
       </InputGroup>
     </div>
   ),

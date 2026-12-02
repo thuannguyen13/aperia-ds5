@@ -95,7 +95,7 @@ test.describe("Interaction", () => {
   test("A popover with no title is named by its aria-label", async ({ page }) => {
     await openStory(page, TITLED)
     await open(page, "Done Day")
-    await expect(page.getByRole("dialog", { name: "Done day" })).toBeVisible()
+    await expect(page.getByRole("dialog", { name: "Done Day" })).toBeVisible()
   })
 })
 

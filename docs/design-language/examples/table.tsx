@@ -229,7 +229,7 @@ export const tableRowRuleExamples = {
               <IconButton label={`Mark ${t.name} complete`}>
                 <CheckIcon />
               </IconButton>
-              <IconButton label={`More actions for ${t.name}`}>
+              <IconButton label={`More Actions for ${t.name}`}>
                 <MoreHorizontalIcon />
               </IconButton>
             </span>

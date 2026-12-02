@@ -43,7 +43,7 @@ const add = (
   </Button>
 )
 const more = (
-  <Button variant="ghost" size="icon" aria-label="More actions">
+  <Button variant="ghost" size="icon" aria-label="More Actions">
     <MoreHorizontalIcon />
   </Button>
 )

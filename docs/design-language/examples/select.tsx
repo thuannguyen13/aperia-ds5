@@ -84,7 +84,7 @@ function DateRange({
 }) {
   return (
     <Select defaultValue={value}>
-      <SelectTrigger aria-label="Date range" className={className}>
+      <SelectTrigger aria-label="Date Range" className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

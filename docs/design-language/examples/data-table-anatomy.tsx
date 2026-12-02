@@ -33,7 +33,7 @@ const PARTS = [
     The record&apos;s name, a link in the Link color that opens the record.
   </AnatomyPart>,
   <AnatomyPart name="Row actions" optional>
-    A row&apos;s More actions menu at the row&apos;s end, pinned to the right
+    A row&apos;s More Actions menu at the row&apos;s end, pinned to the right
     edge when the table scrolls.
   </AnatomyPart>,
   <AnatomyPart name="Row">One record, shown as a line of values.</AnatomyPart>,

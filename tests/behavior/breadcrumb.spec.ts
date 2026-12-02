@@ -7,7 +7,7 @@ import { test, expect, openStory, settle, PHONE } from "../support"
 
 const story = (name: string) => `tests-breadcrumb--${name}`
 const back = (page: Page) => page.locator("[data-slot=breadcrumb-back]")
-const more = (page: Page) => page.getByRole("button", { name: "More pages" })
+const more = (page: Page) => page.getByRole("button", { name: "More Pages" })
 const boxOf = (page: Page, selector: string) =>
   page
     .locator(selector)

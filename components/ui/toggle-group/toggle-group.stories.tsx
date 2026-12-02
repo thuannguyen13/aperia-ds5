@@ -67,16 +67,16 @@ type Story = StoryObj<typeof ToggleGroup>
 export const Default: Story = {
   render: () => (
     <ToggleGroup type="single" defaultValue="center">
-      <ToggleGroupItem value="left" aria-label="Align left">
+      <ToggleGroupItem value="left" aria-label="Align Left">
         <AlignLeftIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Align center">
+      <ToggleGroupItem value="center" aria-label="Align Center">
         <AlignCenterIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="Align right">
+      <ToggleGroupItem value="right" aria-label="Align Right">
         <AlignRightIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="justify" aria-label="Align justify">
+      <ToggleGroupItem value="justify" aria-label="Align Justify">
         <AlignJustifyIcon />
       </ToggleGroupItem>
     </ToggleGroup>
