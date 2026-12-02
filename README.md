@@ -208,7 +208,23 @@ export default [
 ]
 ```
 
-Put it after the app's configs. If the app sets its own `no-restricted-imports` or `no-restricted-syntax`, repeat the app's entries in a later block, because a flat config replaces a rule's options rather than merging them. A type-only import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
+Put it after the app's configs. A flat config replaces a rule's options in every block that sets the rule rather than merging them, so an app that sets its own `no-restricted-imports` or `no-restricted-syntax` turns off aperia-ds5's for those files. Spread aperia-ds5's options into the app's own:
+
+```js
+import aperia, { ds5Imports, ds5Syntax } from "aperia-ds5/eslint"
+
+export default [
+  ...aperia,
+  {
+    files: ["src/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": ["error", ...ds5Syntax, /* the app's own */],
+      "no-restricted-imports": ["error", { ...ds5Imports, paths: [...ds5Imports.paths, /* the app's own */] }],
+    },
+  },
+]
+```
+ A type-only import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
 
 ---
 

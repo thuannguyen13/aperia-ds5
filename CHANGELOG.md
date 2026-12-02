@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### New
+
+- **Lint (app config):** `aperia-ds5/eslint` exports `ds5Syntax` and `ds5Imports`, the options of its `no-restricted-syntax` and `no-restricted-imports`. An app that sets either rule itself replaced aperia-ds5's options for those files, so `DatePicker` and the removed-prop checks went silent; spread these into the app's own (README, Lint rules for apps).
+
 ### Changed
 
 - **Names in Title Case**, as the Copy page sets: "More Actions" (`RecordActions`), "Open Sidebar" and "Close Sidebar" (`SidebarTrigger`), "Default Order" (`SortControl`), "More Pages" (`Breadcrumb`, `Pagination`), "Go to Previous Page" and "Go to Next Page" (`Pagination`). A test or a query that finds these by name needs the new case.

@@ -78,6 +78,39 @@ const DEPRECATED = [
   ],
 ].map(([importNames, instead]) => ({ name: "aperia-ds5", importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
 
+// The options of `no-restricted-imports` and `no-restricted-syntax`, for an app that sets its own: ESLint's flat config
+// replaces a rule's options in each block that sets the rule rather than merging them, so an app's own block would
+// silently drop these. Spread them into it, such as `"no-restricted-syntax": ["error", ...ds5Syntax, ...theApp's]`.
+export const ds5Imports = {
+  paths: [...restrictedImports, ...REMOVED, ...DEPRECATED],
+  patterns: [
+    {
+      group: ["@radix-ui/*"],
+      message: "Use the aperia-ds5 component (`Dialog`, `Popover`, `Tabs`...). A direct Radix part has none of the library's look or fixes.",
+    },
+  ],
+}
+
+export const ds5Syntax = [
+  {
+    selector:
+      "JSXOpeningElement[name.name=/^(input|Input)$/] > JSXAttribute[name.name='type'][value.value='date']",
+    message:
+      'Use `DatePicker` from "aperia-ds5" (single day or range, YYYY-MM-DD values). A native date input looks different in every browser.',
+  },
+  // The count always says "items" (2026-11-30); the prop is gone from these components.
+  {
+    selector:
+      "JSXOpeningElement[name.name=/^(ListPager|ListToolbar|DataTable|DataTableToolbar|DataTableContent|DataTablePagination)$/] > JSXAttribute[name.name='noun']",
+    message: "The count always says items; remove noun.",
+  },
+  // Every sort starts ascending (2026-11-30); a sort field's `starts` is gone.
+  {
+    selector: "Property[key.name='starts'][value.value=/^(asc|desc)$/]",
+    message: "Sort always starts ascending; remove `starts`.",
+  },
+]
+
 export default [
   {
     name: "aperia-ds5/imports-and-forms",
@@ -93,38 +126,8 @@ export default [
       "aperia-ds5/no-size-override": "error",
       // Buttons use the default size; sm, xs, icon-sm and icon-xs only in a dense row (Button, Choosing a size).
       "aperia-ds5/button-size-in-context": "error",
-      "no-restricted-imports": [
-        "error",
-        {
-          paths: [...restrictedImports, ...REMOVED, ...DEPRECATED],
-          patterns: [
-            {
-              group: ["@radix-ui/*"],
-              message: "Use the aperia-ds5 component (`Dialog`, `Popover`, `Tabs`...). A direct Radix part has none of the library's look or fixes.",
-            },
-          ],
-        },
-      ],
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector:
-            "JSXOpeningElement[name.name=/^(input|Input)$/] > JSXAttribute[name.name='type'][value.value='date']",
-          message:
-            'Use `DatePicker` from "aperia-ds5" (single day or range, YYYY-MM-DD values). A native date input looks different in every browser.',
-        },
-        // The count always says "items" (2026-11-30); the prop is gone from these components.
-        {
-          selector:
-            "JSXOpeningElement[name.name=/^(ListPager|ListToolbar|DataTable|DataTableToolbar|DataTableContent|DataTablePagination)$/] > JSXAttribute[name.name='noun']",
-          message: "The count always says items; remove noun.",
-        },
-        // Every sort starts ascending (2026-11-30); a sort field's `starts` is gone.
-        {
-          selector: "Property[key.name='starts'][value.value=/^(asc|desc)$/]",
-          message: "Sort always starts ascending; remove `starts`.",
-        },
-      ],
+      "no-restricted-imports": ["error", ds5Imports],
+      "no-restricted-syntax": ["error", ...ds5Syntax],
     },
   },
 ]

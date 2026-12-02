@@ -4,7 +4,7 @@ import assert from "node:assert/strict"
 import { ESLint } from "eslint"
 import tseslint from "typescript-eslint"
 
-import aperia from "./index.mjs"
+import aperia, { ds5Imports, ds5Syntax } from "./index.mjs"
 
 const eslint = new ESLint({
   overrideConfigFile: true,
@@ -168,5 +168,38 @@ describe("aperia-ds5/eslint, a sort field's starts", () => {
   it("says what to do instead", async () => {
     const [result] = await eslint.lintText(`const f = { value: "a", label: "A", starts: "asc" }`, { filePath: "app.tsx" })
     assert.deepEqual(result.messages.map((m) => m.message), ["Sort always starts ascending; remove `starts`."])
+  })
+})
+
+// Reported by Titan, 2026-12-02: an app's own no-restricted-syntax block replaced the preset's options for its files,
+// so DatePicker and the removed props went unchecked. Spreading the exported options keeps them.
+describe("an app that sets its own restricted rules", () => {
+  const own = { selector: "CallExpression[callee.name='alert']", message: "Use a toast." }
+  const lint = async (rules) => {
+    const app = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: [
+        { files: ["**/*.tsx"], languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } } },
+        ...aperia,
+        { files: ["**/*.tsx"], rules },
+      ],
+    })
+    const [result] = await app.lintText(`import { toast } from "sonner"\nconst a = <input type="date" />\nalert("x")`, { filePath: "app.tsx" })
+    return result.messages.map((m) => m.ruleId)
+  }
+
+  it("loses the preset's checks when it sets the rules alone", async () => {
+    const found = await lint({ "no-restricted-syntax": ["error", own], "no-restricted-imports": ["error", "lodash"] })
+    assert.equal(found.filter((r) => r === "no-restricted-syntax").length, 1, "only the app's own")
+    assert.ok(!found.includes("no-restricted-imports"), "sonner is no longer flagged")
+  })
+
+  it("keeps them when it spreads ds5Syntax and ds5Imports", async () => {
+    const found = await lint({
+      "no-restricted-syntax": ["error", ...ds5Syntax, own],
+      "no-restricted-imports": ["error", { ...ds5Imports, paths: [...ds5Imports.paths, "lodash"] }],
+    })
+    assert.equal(found.filter((r) => r === "no-restricted-syntax").length, 2, "the date input and the app's alert")
+    assert.ok(found.includes("no-restricted-imports"), "sonner is flagged")
   })
 })
