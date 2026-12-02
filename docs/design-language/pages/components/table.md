@@ -10,11 +10,9 @@ It also fits a grid of switches, one row per event and one column per channel.
 
 ## When not to use
 
-- For any other list of records, even a short one, use a [Data Table](data-table.md), which adds search, sort, paging,
-  and the empty state to these parts.
+- For any other list of records, even a short one, use a [Data Table](data-table.md), which adds search, sort, paging, and the empty state to these parts.
 - For one record's own values, which have no columns to compare, use a [Card](card.md) with its values lined up in one column.
-- For tasks or notes that share no columns, which users read one after the other, use an [Item](item.md) list in a
-  card.
+- For tasks or notes that share no columns, which users read one after the other, use an [Item](item.md) list in a card.
 
 ## Behavior
 
@@ -22,31 +20,23 @@ It also fits a grid of switches, one row per event and one column per channel.
 
 - The table spans the full width of its box, and its columns share that width by what they hold.
 - Each cell has 16px at its sides, so columns sit 32px apart. In a card, the first and last cells meet the card's edge line, 12px in a small card.
-- When a table is wider than its box, the box scrolls sideways, on a phone too. Every column stays, and the page does
-  not scroll sideways.
-- A cell's text stays on one line. Plain text past 320px wide ends in "…", so one long name cannot push the other columns
-  out. A badge, a button, or any other element in a cell stays whole. See the long-text rule on
-  [Screen Sizes](../foundations/screen-sizes.md).
+- When a table is wider than its box, the box scrolls sideways, on a phone too. Every column stays, and the page does not scroll sideways.
+- A cell's text stays on one line. Plain text past 320px wide ends in "…", so one long name cannot push the other columns out. A badge, a button, or any other element in a cell stays whole. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - A cell that spans columns, such as a footer's total line, keeps its text whole instead of cutting it.
-- A cell that holds only a checkbox, a button, or a menu button takes the width of that control. So does a heading that
-  holds only a checkbox or an icon button, or nothing. A width the app sets on the heading takes over.
-- A column pinned to the end stays at the right edge while the table scrolls sideways, its heading too, as the rule to keep a row's actions in view on [Data Table](data-table.md) sets. The headings are not pinned to the top, so they scroll away with the rows. The footer sits under the last row, and the caption
-  under the footer.
+- A cell that holds only a checkbox, a button, or a menu button takes the width of that control. So does a heading that holds only a checkbox or an icon button, or nothing. A width the app sets on the heading takes over.
+- A column pinned to the end stays at the right edge while the table scrolls sideways, its heading too, as the rule to keep a row's actions in view on [Data Table](data-table.md) sets. The headings are not pinned to the top, so they scroll away with the rows. The footer sits under the last row, and the caption under the footer.
 
 ### Interaction
 
-- A table does nothing by itself. Only the links and controls the app puts in its cells take focus or respond to a
-  click.
+- A table does nothing by itself. Only the links and controls the app puts in its cells take focus or respond to a click.
 - A record opens from its name, which links to the record's page, so users can also open it in a new tab.
 - A name that opens its record in a sheet is a button that looks the same as a link.
 - A click elsewhere on the row does nothing.
 - Each name is one Tab stop, and Enter on it opens the record.
 - On a touch screen, a record's name takes taps on a band 40px tall, and its row does not grow.
-- A row shows a light fill under the pointer, which helps users follow it across the columns. The pointer stays an
-  arrow over the row and turns to a hand only over a link or a button.
+- A row shows a light fill under the pointer, which helps users follow it across the columns. The pointer stays an arrow over the row and turns to a hand only over a link or a button.
 - A menu that a row's button opens returns focus to that button when it closes.
-- A screen reader hears a table with its caption as the table's name and each heading as a column heading. It reads
-  each link and button in a cell by its own text.
+- A screen reader hears a table with its caption as the table's name and each heading as a column heading. It reads each link and button in a cell by its own text.
 
 ### States and feedback
 
@@ -77,31 +67,19 @@ In a card, the first divider is the one under the headings, so the table belongs
 
 - A record's ID shows alone in its column, such as "659". Its own page shows the full name, such as "Opportunity #659".
 - A selectable table starts each row with a checkbox. Select all sits in the column headings and shows a dash while only some rows are selected.
-- Build a table from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, and `TableCell`. `TableFooter` and
-  `TableCaption` are the optional parts.
-- The record's name is a `RecordLink` in its cell. It takes `href` for the record's page, `asChild` around the app's
-  router link, or `onClick` for a sheet. Its text stays on one line and ends in "…" past 320px wide, as a cell's plain
-  text does.
-- Anything else users can click in a cell is a `RecordLink` too, so it has the same look. That covers a link to another
-  record's page, a button that opens a dialog, and a trigger such as "+2" for a preview.
+- Build a table from `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, and `TableCell`. `TableFooter` and `TableCaption` are the optional parts.
+- The record's name is a `RecordLink` in its cell. It takes `href` for the record's page, `asChild` around the app's router link, or `onClick` for a sheet. Its text stays on one line and ends in "…" past 320px wide, as a cell's plain text does.
+- Anything else users can click in a cell is a `RecordLink` too, so it has the same look. That covers a link to another record's page, a button that opens a dialog, and a trigger such as "+2" for a preview.
 - A selected row takes `data-state="selected"` on its `TableRow`.
 - Pin a row's actions column with `pinned="end"` on its `TableHead` and on each of its `TableCell`s.
 - A table whose headings sort is a [Data Table](data-table.md), or `DataTableContent` from its parts, where every column that can sort sorts from its heading by default. A `TableHead` does not sort by itself, so build no sorting heading by hand.
-- A column of numbers takes `text-right` on its `TableHead` and its `TableCell`s, and `tabular-nums` on the cells, so the
-  digits line up, as the rule to line up the digits of numbers on [Money and Numbers](../foundations/money-and-numbers.md) sets.
-- A cell that holds a record's own details, an error, or help text takes `whitespace-normal`, so it wraps in full. A
-  column that holds longer plain text takes `*:max-w-*` on its cells. A column with a set width takes `w-*` on its
-  `TableHead`.
-- A cell with several names shows the first and a count, such as "Dana Whitfield +2". The count is a `RecordLink` in a
-  `HoverCardTrigger` with `asChild`, and opens a [`HoverCard`](hover-card.md), which lists everyone as
-  [`Item`](item.md)s, the same list a stack of avatars shows. A cell never holds the avatar stack.
-- The rules for a table's rows and cells, such as linking the record's name, are on [Data Table](data-table.md). So
-  are the group row and the scroll table, built from these parts.
-- A table with no records, or none that match, is an empty state in the place of the table and its headings, never a row with a message. See the empty-list
-  rule on [Empty States](../foundations/empty-states.md).
+- A column of numbers takes `text-right` on its `TableHead` and its `TableCell`s, and `tabular-nums` on the cells, so the digits line up, as the rule to line up the digits of numbers on [Money and Numbers](../foundations/money-and-numbers.md) sets.
+- A cell that holds a record's own details, an error, or help text takes `whitespace-normal`, so it wraps in full. A column that holds longer plain text takes `*:max-w-*` on its cells. A column with a set width takes `w-*` on its `TableHead`.
+- A cell with several names shows the first and a count, such as "Dana Whitfield +2". The count is a `RecordLink` in a `HoverCardTrigger` with `asChild`, and opens a [`HoverCard`](hover-card.md), which lists everyone as [`Item`](item.md)s, the same list a stack of avatars shows. A cell never holds the avatar stack.
+- The rules for a table's rows and cells, such as linking the record's name, are on [Data Table](data-table.md). So are the group row and the scroll table, built from these parts.
+- A table with no records, or none that match, is an empty state in the place of the table and its headings, never a row with a message. See the empty-list rule on [Empty States](../foundations/empty-states.md).
 - In a card, put the table straight inside. See [Card](card.md) for when a table goes in one.
-- For a list page, use `DataTable` from `aperia-ds5/data-table`, which is built from these parts. See
-  [Data Table](data-table.md).
+- For a list page, use `DataTable` from `aperia-ds5/data-table`, which is built from these parts. See [Data Table](data-table.md).
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:3f56cd41ae03 -->
 

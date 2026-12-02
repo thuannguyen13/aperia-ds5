@@ -9,23 +9,15 @@ Use a dialog when all of these hold:
 - Users come back to the same place on the page when it closes.
 - The task is neither a confirmation nor a record's form, which take the components under When not to use.
 
-It fits rows users check before they save, such as an import's review. It fits a task that needs a few fields before
-it runs, such as Approve with a risk tier and its terms. It also fits a summary users read and close, such as the
-record of a change just applied, and a setup flow the first time users open the app.
+It fits rows users check before they save, such as an import's review. It fits a task that needs a few fields before it runs, such as Approve with a risk tier and its terms. It also fits a summary users read and close, such as the record of a change just applied, and a setup flow the first time users open the app.
 
 ## When not to use
 
-- For a consequence users must confirm before it happens, rather than a task they work through, use an
-  [Alert Dialog](alert-dialog.md). A new status with only a reason to write is such a confirmation, with the reason
-  field in it.
-- For a form that adds or edits a record, even a short one, use a [Sheet Form](sheet-form.md). This is Aperia's
-  convention, so users find every record's form in the same place in every app. See
-  [Forms in Sheets](../patterns/forms-in-sheets.md).
+- For a consequence users must confirm before it happens, rather than a task they work through, use an [Alert Dialog](alert-dialog.md). A new status with only a reason to write is such a confirmation, with the reason field in it.
+- For a form that adds or edits a record, even a short one, use a [Sheet Form](sheet-form.md). This is Aperia's convention, so users find every record's form in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 - For a record's details that users read with the page still in view behind them, use a [Sheet](sheet.md).
-- For a few controls tied to one button, which close as soon as users click elsewhere and dim nothing, use a
-  [Popover](popover.md).
-- For the app-wide search, which lists results as users type and fills a phone's screen, use a
-  [Command](command.md) dialog, as [Global Search](../patterns/global-search.md) builds it.
+- For a few controls tied to one button, which close as soon as users click elsewhere and dim nothing, use a [Popover](popover.md).
+- For the app-wide search, which lists results as users type and fills a phone's screen, use a [Command](command.md) dialog, as [Global Search](../patterns/global-search.md) builds it.
 
 ## Principles
 
@@ -36,10 +28,8 @@ record of a change just applied, and a setup flow the first time users open the 
 
 ### Layout and sizing
 
-- A dialog opens in the middle of the window, over every pane, and the window dims behind it. The page does not scroll
-  while the dialog is open.
-- On a tablet or a desktop, a dialog takes the width of its size, 384px, 672px, or 1152px wide, and stops 16px from each edge
-  of a narrower screen. On a phone, every size spans the screen less 16px on each side.
+- A dialog opens in the middle of the window, over every pane, and the window dims behind it. The page does not scroll while the dialog is open.
+- On a tablet or a desktop, a dialog takes the width of its size, 384px, 672px, or 1152px wide, and stops 16px from each edge of a narrower screen. On a phone, every size spans the screen less 16px on each side.
 - Its height fits its content, up to the screen's height less 24px above and below, at every width. A size sets the width only.
 - Its header and footer stay in view, and only the content between them scrolls.
 - When a software keyboard opens over the page, the dialog moves above it and fits there, and the field being typed in scrolls into view.
@@ -48,12 +38,10 @@ record of a change just applied, and a setup flow the first time users open the 
 
 ### Interaction
 
-- Opening moves focus to the first control in the dialog. When the content scrolls and holds no control, Tab reaches
-  the content, so the arrow keys scroll it.
+- Opening moves focus to the first control in the dialog. When the content scrolls and holds no control, Tab reaches the content, so the arrow keys scroll it.
 - Tab and Shift+Tab move between the dialog's controls and never leave the dialog while it is open.
 - A screen reader hears the dialog's title as its name, and its description when it has one.
-- Closing gives focus back to the button that opened the dialog, through its trigger or from the app's own state. A
-  dialog opened from a menu item gives it back to the menu's button.
+- Closing gives focus back to the button that opened the dialog, through its trigger or from the app's own state. A dialog opened from a menu item gives it back to the menu's button.
 
 Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its state.
 
@@ -63,8 +51,7 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 | Something typed and not saved | Opens Unsaved Changes over the dialog first |
 | Its action running | Does nothing. The × is hidden, and Cancel and the action are disabled. |
 
-- In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was.
-  Discard Changes closes both.
+- In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was. Discard Changes closes both.
 - An action that goes through closes the dialog with no question, even with something typed.
 - A dialog with no × still closes on Escape and on a click outside.
 
@@ -84,8 +71,7 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 - Whether the dialog has a description under its title.
 - Whether what users typed counts as unsaved, so a close shows Unsaved Changes first.
 - The words of its title, description, and action. See [Copy](../foundations/copy.md).
-- Its own checks, and the error it shows when the action is refused. See
-  [Errors and Validation](../foundations/errors-and-validation.md).
+- Its own checks, and the error it shows when the action is refused. See [Errors and Validation](../foundations/errors-and-validation.md).
 
 ## Options
 
@@ -110,24 +96,21 @@ Escape, a click outside, the ×, and Cancel close a dialog in three ways, by its
 
 ### Open one dialog at a time
 
-A second dialog over the first stacks a second dimmed layer, and users lose which task they are in. Unsaved Changes
-is the one exception, which the dialog opens over itself when users close it with something typed.
+A second dialog over the first stacks a second dimmed layer, and users lose which task they are in. Unsaved Changes is the one exception, which the dialog opens over itself when users close it with something typed.
 
 - **Do:** Close the first dialog before the next one opens, or show the next step inside the same dialog.
 - **Don't:** Open a second dialog over one that is still open, such as a confirmation over a review.
 
 ### Let the dialog scroll its own content
 
-Put a long list or a table right under the header, with no box around it that scrolls. A box that scrolls on its own
-adds a second scrollbar and catches the mouse wheel.
+Put a long list or a table right under the header, with no box around it that scrolls. A box that scrolls on its own adds a second scrollbar and catches the mouse wheel.
 
 - **Do:** Let a long list or table scroll as part of the dialog's content, such as an import's rows.
 - **Don't:** Put a list or table in a box of a fixed height that scrolls inside the dialog.
 
 ### Change only a dialog's size
 
-Leave its padding, header, footer, and its margin on a phone as they come. A title drawn as plain text does not name
-the dialog for a screen reader, and a × drawn by the app has no label.
+Leave its padding, header, footer, and its margin on a phone as they come. A title drawn as plain text does not name the dialog for a screen reader, and a × drawn by the app has no label.
 
 - **Do:** Pick the size that fits the content, and change nothing else.
 - **Don't:** Draw a dialog's title or × yourself, or stretch the dialog to fill a phone.
@@ -135,28 +118,17 @@ the dialog for a screen reader, and a × drawn by the app has no label.
 ## Composition
 
 - Write the title as [Copy](../foundations/copy.md) sets. The footer holds Cancel, then the action at the right; a dialog that only shows something ends with Close, as the Action words on Copy set.
-- `Dialog` holds `DialogTrigger` and `DialogContent`. `DialogContent` holds `DialogHeader` with `DialogTitle` and
-  `DialogDescription`, then the content, then `DialogFooter`.
-- `DialogTrigger` takes `asChild` around the button that opens the dialog, so focus returns to that button when the
-  dialog closes. See [Accessibility](../foundations/accessibility.md).
-- `DialogContent` takes `size`, such as `size="xl"` for a review's table. A `sm:max-w-*` class of the app's own replaces
-  the size's width, for a table that needs more room than `xl`.
-- Cancel is a [`Button`](button.md) with the Outline variant inside `DialogClose`, so it shows Unsaved Changes as the
-  × does. A Cancel that sets the app's own state closes without asking. A dialog that only shows something ends with
-  Close, which `DialogFooter`'s `showCloseButton` adds.
-- A dialog with fields takes `open` and `onOpenChange`, and wraps its header, fields, and footer in one `form`, whose
-  `submit` button is the action. The header and the footer still stay in view.
-- `Dialog` takes `dirty` while what was typed differs from where the form started, and `pending` while the action runs.
-  The app closes the dialog itself, by setting `open` to false, when the action goes through.
-- `pending` hides the × and disables the footer's buttons. The app wraps its fields in a disabled `FieldSet` and puts a
-  [`Spinner`](spinner.md) in the action's button.
+- `Dialog` holds `DialogTrigger` and `DialogContent`. `DialogContent` holds `DialogHeader` with `DialogTitle` and `DialogDescription`, then the content, then `DialogFooter`.
+- `DialogTrigger` takes `asChild` around the button that opens the dialog, so focus returns to that button when the dialog closes. See [Accessibility](../foundations/accessibility.md).
+- `DialogContent` takes `size`, such as `size="xl"` for a review's table. A `sm:max-w-*` class of the app's own replaces the size's width, for a table that needs more room than `xl`.
+- Cancel is a [`Button`](button.md) with the Outline variant inside `DialogClose`, so it shows Unsaved Changes as the × does. A Cancel that sets the app's own state closes without asking. A dialog that only shows something ends with Close, which `DialogFooter`'s `showCloseButton` adds.
+- A dialog with fields takes `open` and `onOpenChange`, and wraps its header, fields, and footer in one `form`, whose `submit` button is the action. The header and the footer still stay in view.
+- `Dialog` takes `dirty` while what was typed differs from where the form started, and `pending` while the action runs. The app closes the dialog itself, by setting `open` to false, when the action goes through.
+- `pending` hides the × and disables the footer's buttons. The app wraps its fields in a disabled `FieldSet` and puts a [`Spinner`](spinner.md) in the action's button.
 - A [`FieldError`](field.md) just above `DialogFooter` holds a refusal that belongs to no one field.
-- `DialogDescription` is one or two lines. A dialog with nothing to say under its title leaves `DialogDescription`
-  out, and needs no hidden one. Long content goes between `DialogHeader` and `DialogFooter`, where it scrolls.
-- `showCloseButton={false}` on `DialogContent` hides the × for a prompt whose footer names the way out, such as Not
-  Now.
-- A dialog for a long task, such as an import, is one `DialogContent` whose content and footer change as the task
-  moves from review to result.
+- `DialogDescription` is one or two lines. A dialog with nothing to say under its title leaves `DialogDescription` out, and needs no hidden one. Long content goes between `DialogHeader` and `DialogFooter`, where it scrolls.
+- `showCloseButton={false}` on `DialogContent` hides the × for a prompt whose footer names the way out, such as Not Now.
+- A dialog for a long task, such as an import, is one `DialogContent` whose content and footer change as the task moves from review to result.
 - A table or a list of items in a dialog sits in a [`Card`](card.md).
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:98835e1a755e -->

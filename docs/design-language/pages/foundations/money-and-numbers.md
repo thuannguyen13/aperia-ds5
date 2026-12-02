@@ -16,6 +16,10 @@ Amounts, counts, and percentages follow Aperia's UI Style Guide, so users read a
 - The field passes the plain number to the app, without the $ and the commas.
 - A field for a hidden amount is disabled and empty, shows XX,XXX after the $, tells a screen reader that the amount is hidden, and gives the reason under it.
 
+## The app decides
+
+- Whether a negative figure is also in the destructive color, such as a loss on a summary tile. The parentheses or the minus mark it as negative either way.
+
 ## Options
 
 ### Money fields
@@ -64,10 +68,10 @@ Right-align numbers in a table, and set numbers in a table or a tile in tabular 
 
 ### Write a negative amount in parentheses
 
-Add the destructive color too. The parentheses alone mark the amount as negative, so it still reads that way without the color, and it needs no minus sign.
+The parentheses mark the amount as negative on their own, so it reads that way in any color, and it needs no minus sign.
 
-- **Do:** Write ($125.50) in the destructive color.
-- **Don't:** Write -$125.50, or show the destructive color on an amount with no parentheses.
+- **Do:** Write ($125.50).
+- **Don't:** Write -$125.50.
 
 ## Reference
 
@@ -82,7 +86,7 @@ Each kind of figure has one format.
 | Hidden amount | The shape of a figure, for an amount the viewer may not see |
 | Percentage | A whole number and %, with no space, such as 42%, or a missing value, never 0%, when there is nothing to divide by |
 | Count | A number and its noun, singular for one |
-| Another negative number | In the destructive color, with a minus, such as -12. A negative amount of money is in parentheses instead, as the rule above says. |
+| Another negative number | With a minus, such as -12. A negative amount of money is in parentheses instead, as the rule above says. |
 
 ## Composition
 
@@ -90,13 +94,13 @@ Each kind of figure has one format.
 - Format with `aperia-ds5/format`.
 - `money(value)` shows cents only when the amount has them. Pass `{ cents: true }` or `{ cents: false }` to force one form.
 - `percent(part, whole)` is null when there is nothing to divide by, and `plural(count, one, many)` writes a count's noun.
-- Build the money value in the app from a span, `money`, and `cn`. Put the cell that holds it in a right-aligned column of a [`Table`](../components/table.md).
+- Build the money value in the app from a span and `money`. Put the cell that holds it in a right-aligned column of a [`Table`](../components/table.md). An app that marks negatives in red adds `text-destructive` to the span when the value is below zero.
 
 ```tsx
 {value === null || value === undefined ? (
   <span className="text-muted-foreground">—</span>
 ) : (
-  <span className={cn("tabular-nums", value < 0 && "text-destructive")}>
+  <span className="tabular-nums">
     {money(value)}
   </span>
 )}
@@ -105,7 +109,7 @@ Each kind of figure has one format.
 - Build the hidden value from a span and `HIDDEN_MONEY`. The `role="img"` and its label make a screen reader say that the amount is hidden, not read the letters.
 
 ```tsx
-<span role="img" aria-label="Amount hidden" className="text-muted-foreground">
+<span role="img" aria-label="Amount Hidden" className="text-muted-foreground">
   {HIDDEN_MONEY}
 </span>
 ```

@@ -30,23 +30,20 @@ A keyboard user and a pointer user then reorder the same way, and the rows stay 
 
 ### Let a row's place set its order
 
-A row's place in the list is its order, so what users see is what is saved. A typed number can clash or skip, and the
-order falls out of sync with the rows.
+A row's place in the list is its order, so what users see is what is saved. A typed number can clash or skip, and the order falls out of sync with the rows.
 
 - **Don't:** Add an Order or Position number field that users type into.
 
 ### Say "Move" only for moving
 
-Name the grip "Reorder" and the row's name, so a screen reader says what the grip does. Reserve "Move" for an action that
-puts an item in another list or place.
+Name the grip "Reorder" and the row's name, so a screen reader says what the grip does. Reserve "Move" for an action that puts an item in another list or place.
 
 - **Do:** Name the grip "Reorder Demo".
 - **Don't:** Use "Move" for changing a state. See [Copy](../foundations/copy.md) for Move and Change.
 
 ## Composition
 
-- `SortableList` holds `SortableRow`s. It takes `ids`, `name` for what a screen reader calls each row, and
-  `onMove(from, to)`. Apply a move with `moveItem`.
+- `SortableList` holds `SortableRow`s. It takes `ids`, `name` for what a screen reader calls each row, and `onMove(from, to)`. Apply a move with `moveItem`.
 - Spread `row` on the row element and place `handle(label)`, such as `handle("Reorder Demo")`, inside it.
 - In a table, put the list in its own `TableBody`.
 - A list of options in settings saves its new order at once, and the list shows the change, so no toast follows. On a form, the order saves with the form. See [Saving and Feedback](../foundations/saving-and-feedback.md).

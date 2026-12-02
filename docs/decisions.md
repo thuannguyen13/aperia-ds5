@@ -1,0 +1,74 @@
+# Decisions
+
+The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 9 of [`design-language/page-template.md`](design-language/page-template.md).
+
+## Library scope
+
+- **2026-11-30** The account is a recipe, not a component: `AppAccount` removed; apps build it from `SidebarMenuButton size="lg"` or an `Avatar` in `TopBarEnd`, opening one `DropdownMenu` (`docs/design-language/recipes/account-menu.tsx`). Why: plain parts cover it. A role `Badge` in its detail line was dropped the same day, so the row is always 52px.
+- **2026-11-29** Nine components no Aperia app used were removed: Aspect Ratio, Carousel, Context Menu, Direction, Drawer, Menubar, Navigation Menu, Native Select and Resizable. Button Group, Pagination, Slider, Input OTP and Calendar stay. Why: the library ships only what apps use. The CHANGELOG (0.4.0, Removed) and `eslint-config/index.mjs` name each replacement.
+- **2026-11-29** `RelativeTime` removed, with no page or guidance; apps write a relative time with `ago()`. Why: the library ships only what every app needs.
+- **2026-11-26** The library ships no ready-made sidebar; each app builds its own from the parts (`docs/design-language/recipes/app-sidebar.tsx`). Why: the parts carry the look, and apps differ in their entries.
+- **2026-11-25** The library keeps fewer components, with shadcn as the reference: added or kept only when many apps need it and it is Aperia-specific or hard to get right. What shadcn covers ships as a docs example or recipe. Shipped through npm only; the chat components stay. Consequences: `DatePicker` replaced `DayRangeFields`; `AlertDialog` took over `ConfirmDialog` (async action, error line, focus return); `FieldNote` is internal; the picker family (`EntityPicker`, `PickField`, `DraftField`, `AddOption`) was removed for `Combobox`, `Field` with `Select`, and `Combobox` with an Add row that opens `SheetForm`.
+- **2026-11-24** A pattern component has no card in the Components index; its stories are "Pattern Components/<Name>", tagged `!dev`, shown on its pattern page's Code tab. Why: its guidance is the pattern page.
+- **2026-11-23** The patterns every Aperia app has ship in the library, under `components/ui/<name>/`, from the root barrel. Why: one structure for every app.
+
+## Exports
+
+- **0.4.0** The root barrel exports no chart parts; every chart import, `ChartContainer` and `ChartConfig` included, comes from `aperia-ds5/chart`. Why: recharts' `Label` and `Tooltip` collide with DS5's.
+
+## Lists and data table
+
+- **2026-11-30** Headings sort by default (`headingSort` on), reversing the 2026-11-25 default of off. Why: users expect a table to sort from its headings.
+- **2026-11-30** One sort cycle: a heading goes ascending, descending, then the list's own order, for every column, with or without a Sort button. No per-column first direction (`starts` removed, `sortDescFirst: false`). Why: one predictable cycle.
+- **2026-11-30** Sort and the headings list the same columns, every one that can sort; `sort` only renames or reorders, never a subset. Why: two places that set one sort must agree.
+- **2026-11-30** The count always says items: `ListPager`, `ListToolbar` and the data table parts take no `noun`, and the app lint config flags a leftover one. Why: one wording in every list.
+- **2026-11-30** A card whose content is a list holds its pager in its footer; any other card's footer holds at most a line about the card. Why: the pager belongs to the list it pages.
+- **2026-11-30** The Tables pattern page was folded into Data Table and Table. Data Table holds all table guidance and is for every list of records, even a short one; Table is for a few rows read as a whole.
+- **2026-11-28** A `DataTable` with no rows at all shows only its empty state in its card; `isDataTableEmpty` lets hand-built tables do the same. Why: headings and a pager over nothing say nothing.
+- **2026-11-27** The table sits in a headerless `Card`, the toolbar on the page above it. Why: a group of items sits in a card.
+- **2026-11-26** Row actions sit in the row's More actions menu, with up to 2 frequent ones beside it; a row with 2 or fewer shows them directly; a destructive action is always confirmed. Owned by the row-actions rule on Data Table.
+- **2026-11-25** The Columns menu is off by default. Why: it only shows and hides columns.
+- **2026-11-24** `DataTable` is the list pattern packaged: its toolbar is `ListToolbar` driven by the table's state, its footer `ListPager`.
+
+## Shell
+
+- **2026-12-01** Figma's shell binds to the Tailwind variables only; touch sizes live in the `Mobile=True` variants. A `6. Shell` Pointer/Touch collection was tried and removed the same day.
+- **2026-11-30** Every band (sidebar header, top bar, pane header, phone bar) is 48px, 4px around a 40px row, reversing the 40px band of 2026-11-25. Why: a larger logo fits.
+- **2026-11-30** On a touch screen the shell's controls are 40px with 4px between entries (option A, after 44px read too spaced); icons stay 16px and the shell's tooltips hide (`pointer-coarse:`, `SHELL_TIP` in `sidebar.tsx`).
+- **2026-11-30** Below the medium width, `AppMain` shows a phone bar above the pane, and the page runs edge to edge under it with rounded top corners only (option C: `AppPane` `max-md:rounded-t-xl`, the trigger shown when `hasSidebar` in `SidebarProvider`). Why: it uses a small screen fully.
+- **2026-11-26** `SidebarTrigger` is 32px (shadcn's is 28), carries the "Open Sidebar" / "Close Sidebar" label (Title Case since 2026-12-02), and takes an entry's look in `SidebarHeader`. The account's detail is one line of text, such as the email or the role.
+- **2026-11-25** The shell has five zones: App Shell, Sidebar, Top Bar, Main Content and Pane. The zoning stops at the pane; a page is the one pane layout defined so far. The bar with the breadcrumb, called "top bar" before, is the pane header (`AppHeader`). In code: the app's own `Sidebar`, `TopBar`, `AppMain`, `AppPane`; `SidebarInset` still works as one pane for apps on 0.3.0.
+- **2026-11-25** Each shell subject has one docs page: App Shell for the zones, Sidebar for its parts, Page Layout for the inside of a pane that holds a page.
+- **2026-11-25** The sidebar and the top bar are building blocks built the same way; shadcn's `SidebarHeader`, `SidebarContent` and `SidebarFooter` carry the Aperia look in the open `inset` sidebar.
+
+## Panels
+
+- **2026-11-30** A sheet with another open over it is pushed back: from `sm` up a left or right one moves 16px from its side and scales to 0.98 (`data-stacked`, from a module store in `sheet.tsx` that orders the open sheets across portals). Top and bottom sheets and the phone sidebar (`FLUSH`) stay.
+
+## Design language and tokens
+
+- **2026-12-02** A control's name, such as an `aria-label`, a tooltip that names an action, or a menu choice, is in Title Case: "More Actions", "Open Sidebar", "Default Order". Where a decision and the Copy page differ, the Copy page wins. Why: one copy convention for every app. ESLint `aperia/name-title-case` checks the code and `check-docs` the pages' code samples.
+- **2026-12-02** Whether a negative figure is red is the app's choice. ds5 sets the format (parentheses for money, a minus for any other number) and offers the destructive color; recipes take `markNegative`. Reverses the stat tile's red default (49bc936). Why: the library gives tools and standards, not an app's business rules.
+- **2026-11-23** No brand token: the sidebar navy is `--sidebar` itself. Why: simplicity.
+- **2026-11-19** The primary `#0058cc` is shared in both modes, with white text on it in Dark. Final.
+- **2026-11-19** Sales Portal's shipped styling is the source of the 0.3.0 look; Titan is left out. Values follow Sales Portal except `primary`.
+- **2026-11-19** Status colors, access-level colors and the amber warning alert stay in the apps, which color `Badge` and `Alert` through `className`. Why: colors are per project.
+- **2026-11-19** Every `outline` variant sits on the `control` fill. Why: it would fade into the page.
+- **2026-11-19** Figma has no props the code lacks.
+
+## Docs and the agent skill
+
+- **2026-11-30** The deployed docs show every page in full and mark a page the owner has not reviewed Preview; the review states, notes and the Status page show only on the dev server.
+- **2026-11-29** The owner reviews every page.
+- **2026-11-29** `SKILL.md` is the skill's only file; the pages moved out of the plugin to `docs/design-language/pages/`, and agents read them from the docs site. Why: a page change reaches every app with the deploy.
+- **2026-11-29** The pattern pages Details, History, People and Pictures, Cards and Tiles, and Selecting Rows were removed as too feature-specific; their general guidance is on Card, Item, Avatar, Hover Card, Table and Data Table, and their recipes stay as code for the Example screens.
+- **2026-11-29** A page with a component draws the real component in its Anatomy and examples; a wireframe only on Page Layout, App Shell and Screen Sizes.
+- **2026-11-28** Rules have no numbers; another page names a rule in words.
+- **2026-11-28** Behavior added, under up to three headings: Layout and sizing, Interaction, States and feedback.
+- **2026-11-28** A lead states the subject's purpose and its value to users, and rules out no valid use.
+- **2026-11-26** Each component has one file, `pages/components/<dir>.md`, with guidance above the marker and generated Usage, Examples and Props below. Page-template.md is the only standard.
+- **2026-11-26** A lead only describes; alternatives go in When not to use, fit in When to use. `## Reference` holds lookup tables after Rules, as binding as rules.
+- **2026-11-26** Styles joined Foundations.
+- **2026-11-25** Docs and skill structure: each kind of content has one home and one reader. Principles and rules on the pages (agents and people); order of work, checklists and the need → component table in `SKILL.md` (agents); usage, examples and props generated from code; anatomy, live states and token values in Storybook only (people). Rollout done 2026-11-26.
+- **2026-11-24** The docs' goal: one source of truth that helps people design and code an Aperia app with the same spirit, principles and consistency. Quality and fast lookup before quantity.
+- **2026-11-24** The pages sit in five sections, the same in `pages/` and the Storybook sidebar. A whole page, such as a list page, is an Example, not a pattern.

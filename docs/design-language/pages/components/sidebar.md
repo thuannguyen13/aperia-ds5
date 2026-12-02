@@ -37,13 +37,13 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 
 ### Interaction
 
-- The button in the sidebar's header collapses and expands it, and keeps focus. Its name changes between "Close sidebar" and "Open sidebar". Ctrl B, or ⌘B on a Mac, does the same from anywhere on the page, and on a phone it opens and closes the panel.
+- The button in the sidebar's header collapses and expands it, and keeps focus. Its name changes between "Close Sidebar" and "Open Sidebar". Ctrl B, or ⌘B on a Mac, does the same from anywhere on the page, and on a phone it opens and closes the panel.
 - A click on the sidebar's right edge also collapses and expands it. The edge is out of the Tab order, so the header's button is the keyboard's way.
 - The sidebar stores whether it is open for a week, and does not read the choice back. A page that reloads starts open unless the app reads it.
 - Tab visits the logo, the header's button, each entry in order, and then the account. A rail has the same stops, and an entry shows its name in a tooltip on hover and on keyboard focus.
 - An entry that opens a list of pages opens and closes on a click or Enter, and a screen reader hears whether it is open. Tab then moves into the list. A rail hides the list.
 - Search opens the app's search on a click and on Ctrl K or ⌘K from anywhere, a field included. Notifications shows its unread count, up to "99+", and on the rail the same count moves to the icon's corner.
-- On a phone, the panel opens from the left edge with focus on its "Close sidebar" button. A click outside it, or that button, closes it. Choosing an entry leaves it open.
+- On a phone, the panel opens from the left edge with focus on its "Close Sidebar" button. A click outside it, or that button, closes it. Choosing an entry leaves it open.
 - On a phone, the first Escape with focus on an entry closes that entry's tooltip, and the second closes the panel. Focus then returns to the button that opened it.
 - On a touch screen, a tap on a header button shows no tooltip, and a screen reader still hears its name. With a mouse, its tooltip shows on hover.
 - A screen reader hears the panel as a dialog named "Sidebar". It gets no mark on the entry of the current page.

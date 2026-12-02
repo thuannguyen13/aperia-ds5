@@ -8,21 +8,16 @@ Use a spinner when both of these hold:
 - Work is running, and there is no amount to report, such as a save that ends when the server answers.
 - The wait sits in one place on a screen that is already drawn, so no content is on its way.
 
-It fits a button while its action runs, such as Save Changes, and a file's row while it uploads.
-[Saving and Feedback](../foundations/saving-and-feedback.md) sets how a working button behaves.
+It fits a button while its action runs, such as Save Changes, and a file's row while it uploads. [Saving and Feedback](../foundations/saving-and-feedback.md) sets how a working button behaves.
 
 ## When not to use
 
-- For a page or a card whose content is loading, where the shape of what is coming is known and users see where it will
-  land, use a [Skeleton](skeleton.md). [Loading](../foundations/loading.md) says why a spinner never fills an empty
-  page.
-- For a task whose amount done is known and that users watch, which shows how far it has come, use a
-  [Progress](progress.md) bar.
+- For a page or a card whose content is loading, where the shape of what is coming is known and users see where it will land, use a [Skeleton](skeleton.md). [Loading](../foundations/loading.md) says why a spinner never fills an empty page.
+- For a task whose amount done is known and that users watch, which shows how far it has come, use a [Progress](progress.md) bar.
 
 ## Principles
 
-- **A spinner sits beside the words of its work.** Such as a button's label or a file's Uploading, so users know what
-  is working.
+- **A spinner sits beside the words of its work.** Such as a button's label or a file's Uploading, so users know what is working.
 
 ## Behavior
 
@@ -36,10 +31,8 @@ It fits a button while its action runs, such as Save Changes, and a file's row w
 
 ## Composition
 
-- A working button is a disabled [`Button`](button.md) with `aria-busy`, holding a `Spinner` with
-  `data-icon="inline-start"` before its label.
-- A confirmation that saves gets its spinner from [`AlertDialog`](alert-dialog.md), a form's save button from
-  `SheetForm`, and a file's row from [`Attachment`](attachment.md).
+- A working button is a disabled [`Button`](button.md) with `aria-busy`, holding a `Spinner` with `data-icon="inline-start"` before its label.
+- A confirmation that saves gets its spinner from [`AlertDialog`](alert-dialog.md), a form's save button from `SheetForm`, and a file's row from [`Attachment`](attachment.md).
 - A spinner takes its size from `className`, such as `size-6`.
 - An app uses `Spinner`, not its own turning icon, because `Spinner` carries the status and its name.
 

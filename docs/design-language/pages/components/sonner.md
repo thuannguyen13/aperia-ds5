@@ -9,41 +9,31 @@ Use a toast when all of these hold:
 - The screen does not already show it.
 - Users do not need to answer it before they go on.
 
-It fits a result after a sheet saves and closes, such as "Note added.", with Undo when the change can be reversed. It also
-fits a new notification, and an error that nothing on screen holds, such as a background job that failed.
+It fits a result after a sheet saves and closes, such as "Note added.", with Undo when the change can be reversed. It also fits a new notification, and an error that nothing on screen holds, such as a background job that failed.
 
 ## When not to use
 
-- For a message that stays on the page while a situation lasts, such as a closed record or a service that is down, use
-  an [Alert](alert.md). A toast closes on its own, except an error, and sits in a corner outside the page's content.
-- For an error that a field, a form, a grid, or a dialog can hold, show it there. A toast over a form that is still
-  open is easy to miss. See [Errors and Validation](../foundations/errors-and-validation.md).
-- For a decision users must make before they go on, use an [Alert Dialog](alert-dialog.md). A toast blocks nothing
-  and asks for nothing, except Undo.
+- For a message that stays on the page while a situation lasts, such as a closed record or a service that is down, use an [Alert](alert.md). A toast closes on its own, except an error, and sits in a corner outside the page's content.
+- For an error that a field, a form, a grid, or a dialog can hold, show it there. A toast over a form that is still open is easy to miss. See [Errors and Validation](../foundations/errors-and-validation.md).
+- For a decision users must make before they go on, use an [Alert Dialog](alert-dialog.md). A toast blocks nothing and asks for nothing, except Undo.
 - For a record's state, such as Overdue, use a [Badge](badge.md), which stays beside the record.
-- For a change the screen already shows, such as a flipped switch or a moved row, show no toast. See
-  [Saving and Feedback](../foundations/saving-and-feedback.md).
+- For a change the screen already shows, such as a flipped switch or a moved row, show no toast. See [Saving and Feedback](../foundations/saving-and-feedback.md).
 
 ## Behavior
 
 ### Layout and sizing
 
-- The stack of toasts sits at the top right of the window. On a narrow screen, it spans the top of the screen, with a
-  margin at each side.
-- Three toasts show at most, the newest in front. Past three new notifications, one toast counts the
-  extra ones, such as "2 more new notifications."
-- A toast's text takes the free width and wraps, so a long message makes the toast taller. Its actions and its × end
-  at the right edge, with the × last.
+- The stack of toasts sits at the top right of the window. On a narrow screen, it spans the top of the screen, with a margin at each side.
+- Three toasts show at most, the newest in front. Past three new notifications, one toast counts the extra ones, such as "2 more new notifications."
+- A toast's text takes the free width and wraps, so a long message makes the toast taller. Its actions and its × end at the right edge, with the × last.
 
 ### Interaction
 
 - A toast appears without taking focus. A screen reader hears it through a polite live region named Notifications.
-- A success, info, warning, or plain toast closes about 4 seconds after it appears. Hovering over the stack holds it
-  open, and it closes a few seconds after the pointer leaves.
+- A success, info, warning, or plain toast closes about 4 seconds after it appears. Hovering over the stack holds it open, and it closes a few seconds after the pointer leaves.
 - A toast that is an error stays until it is closed, and has a ×. Any toast set to stay has a × too.
 - Alt and T move focus to the stack. Tab then reaches each toast, its ×, and its actions, in that order.
-- Pressing the ×, or an action, closes the toast. Pressing a notification toast opens its record and closes the toast.
-  Pressing the count of the extra ones runs the app's action for it, such as opening the Notifications panel.
+- Pressing the ×, or an action, closes the toast. Pressing a notification toast opens its record and closes the toast. Pressing the count of the extra ones runs the app's action for it, such as opening the Notifications panel.
 
 ## The app decides
 
@@ -78,16 +68,11 @@ The rules run in order, and the first one that fits decides.
 
 ## Composition
 
-- A toast with an action is `toast.success("Changed to Demo.", { action: { label: "Undo", onClick } })`. An error that
-  offers its fix is `toast.error("Report export failed.", { action: { label: "Try Again", onClick } })`.
+- A toast with an action is `toast.success("Changed to Demo.", { action: { label: "Undo", onClick } })`. An error that offers its fix is `toast.error("Report export failed.", { action: { label: "Try Again", onClick } })`.
 - A toast that must be read before it goes takes `duration: Infinity`, and the library adds its ×.
-- A new notification is `toastNotification({ media, message, onOpen, onMore })`, with `media` such as an
-  [`Avatar`](avatar.md) and `label` when `message` is not plain text.
-- Import `toast` and `toastNotification` from `aperia-ds5`, never from `sonner`. The library's `toast` keeps an error
-  until it is closed and gives it a ×, and a second copy of Sonner does not reach the app's `Toaster`.
-- Mount `<Toaster />` once at the app's root, with no `position`, `closeButton`, or `toastOptions` classes. It already
-  sits at the top right, keeps three toasts, and ends each row with the ×. A class that fights those can move the × off
-  the row's end.
+- A new notification is `toastNotification({ media, message, onOpen, onMore })`, with `media` such as an [`Avatar`](avatar.md) and `label` when `message` is not plain text.
+- Import `toast` and `toastNotification` from `aperia-ds5`, never from `sonner`. The library's `toast` keeps an error until it is closed and gives it a ×, and a second copy of Sonner does not reach the app's `Toaster`.
+- Mount `<Toaster />` once at the app's root, with no `position`, `closeButton`, or `toastOptions` classes. It already sits at the top right, keeps three toasts, and ends each row with the ×. A class that fights those can move the × off the row's end.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:b7ba1bee5880 -->
 

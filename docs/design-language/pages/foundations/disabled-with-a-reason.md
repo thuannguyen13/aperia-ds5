@@ -39,7 +39,7 @@ A value users may not see follows the rule on hiding an amount with its shape on
 | Rule | Why |
 |---|---|
 | Show the reason in a tooltip over a disabled button, a row of a list, a chip, or a switch. | The control stays in its place, and hover, keyboard focus, or a tap opens the reason. |
-| Show the reason in a tooltip above a blocked item in a menu, such as Delete in a record's More actions menu. | The item keeps its place in the menu, and the menu stays open when users point at it. |
+| Show the reason in a tooltip above a blocked item in a menu, such as Delete in a record's More Actions menu. | The item keeps its place in the menu, and the menu stays open when users point at it. |
 | Show the reason in a line under a disabled field, in place of its usual description. | Users read the reason with the field, and the placeholder keeps saying what goes in it. |
 
 ## Rules

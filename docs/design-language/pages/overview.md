@@ -1,19 +1,16 @@
 # Overview
 
-Aperia's design language is the shared set of foundations, components, patterns, and examples that every Aperia app is
-built from.
+Aperia's design language is the shared set of foundations, components, patterns, and examples that every Aperia app is built from.
 
 ## Who it is for
 
-These pages are for anyone who works on an Aperia app. Every Aperia app builds its screens with aperia-ds5, the
-component library these pages describe.
+These pages are for anyone who works on an Aperia app. Every Aperia app builds its screens with aperia-ds5, the component library these pages describe.
 
 ## How to read the pages
 
 Read Foundations first, then Components, then Patterns, because each section builds on the one before it.
 
-A page marked Preview has guidance that may still change. It leaves Preview when the design system's owner has reviewed
-it.
+A page marked Preview has guidance that may still change. It leaves Preview when the design system's owner has reviewed it.
 
 | Section | What it covers | Pages |
 |---|---|---|
@@ -23,11 +20,8 @@ it.
 | Patterns | How components combine into the parts of a screen, grouped as Navigation, Content, Lists, and Editing | Such as [Global Search](patterns/global-search.md), [Filters](patterns/filters.md), and [Forms in Sheets](patterns/forms-in-sheets.md) |
 | Examples | Screens of two Aperia apps before and after aperia-ds5 | [Titan and Sales Portal](examples/titan-and-sales-portal.md) |
 
-A pattern's own component, such as the list toolbar, is not in the Components index. Its examples and props are on its
-pattern's Code tab.
+A pattern's own component, such as the list toolbar, is not in the Components index. Its examples and props are on its pattern's Code tab.
 
 ## Proposing a change
 
-Raise a change as an issue in the [aperia-ds5 repository](https://github.com/thuannguyen13/aperia-ds5/issues), the
-shared library, not in one app, so every app gets the fix. A good request names the page and the rule, gives a Do and
-a Don't, and states any exception with its condition.
+Raise a change as an issue in the [aperia-ds5 repository](https://github.com/thuannguyen13/aperia-ds5/issues), the shared library, not in one app, so every app gets the fix. A good request names the page and the rule, gives a Do and a Don't, and states any exception with its condition.

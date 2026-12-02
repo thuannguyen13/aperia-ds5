@@ -53,42 +53,23 @@ npm run dev                      # start Storybook at http://localhost:6006
 
 ### Tests
 
-The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page
-says it does in its `## Behavior` section (`docs/design-language/pages/components/<component>.md`). Each test's
-title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real
-stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the
-sidebar, the docs pages and the generated docs. A known bug that is not fixed yet has a test of the correct behavior
-marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes
-red when the bug is fixed and the marker stays. `npm run test:known-bugs` lists them.
+The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page says it does in its `## Behavior` section (`docs/design-language/pages/components/<component>.md`). Each test's title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the sidebar, the docs pages and the generated docs. A known bug that is not fixed yet has a test of the correct behavior marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes red when the bug is fixed and the marker stays. `npm run test:known-bugs` lists them.
 
-Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers
-there, which it uses as it is (a dev server on 6008 works, but its hot reload can fail a test that is running);
-`STORYBOOK_PORT=<port>` picks another port. The whole behavior suite takes about 40 seconds.
+Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers there, which it uses as it is (a dev server on 6008 works, but its hot reload can fail a test that is running); `STORYBOOK_PORT=<port>` picks another port. The whole behavior suite takes about 40 seconds.
 
-The accessibility scan (`npm run test:a11y`, about 80 seconds) runs axe on every story. `tests/a11y/baseline.json`
-lists, per story, the rules it breaks today, so the scan fails only on a new violation. After a fix,
-`UPDATE_A11Y_BASELINE=1 npm run test:a11y` rewrites the baseline.
+The accessibility scan (`npm run test:a11y`, about 80 seconds) runs axe on every story. `tests/a11y/baseline.json` lists, per story, the rules it breaks today, so the scan fails only on a new violation. After a fix, `UPDATE_A11Y_BASELINE=1 npm run test:a11y` rewrites the baseline.
 
 ### Pre-push hook
 
-Before each push, `.githooks/pre-push` runs `lint`, `typecheck`, `check:docs`, `test:docs`, `test:lint` and
-`test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install`
-turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this
-checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set
-`core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so;
-`git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
+Before each push, `.githooks/pre-push` runs `lint`, `typecheck`, `check:docs`, `test:docs`, `test:lint` and `test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install` turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set `core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
 
 ### Adding a new component
 
 1. Scaffold with the `shadcn` CLI
-2. Move into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it (`export * from "./<name>"`) so shadcn's
-   `@/components/ui/<name>` imports resolve
+2. Move into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it (`export * from "./<name>"`) so shadcn's `@/components/ui/<name>` imports resolve
 3. Re-export from `components/ui/index.ts`
-4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `docs/design-language/site.ts`; paste the order
-   from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
-5. Run `node scripts/component-docs.mjs`, which writes its skill file,
-   `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run
-   `npm run check:docs`
+4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `docs/design-language/site.ts`; paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
+5. Run `node scripts/component-docs.mjs`, which writes its skill file, `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run `npm run check:docs`
 6. Run `npm run build:lib`
 7. Optionally add a `<name>.figma.ts` Code Connect template beside it
 
@@ -167,10 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
 ```
 
-In Next.js: `export const viewport = { width: "device-width", initialScale: 1, interactiveWidget: "resizes-content" }`
-in the root layout. `interactive-widget` makes Android Chrome shrink the page when the software keyboard opens; iPad and
-iPhone Safari ignore it and open the keyboard over the page, and the library's dialogs and sheets move above it on
-their own (`lib/visual-viewport.ts`).
+In Next.js: `export const viewport = { width: "device-width", initialScale: 1, interactiveWidget: "resizes-content" }` in the root layout. `interactive-widget` makes Android Chrome shrink the page when the software keyboard opens; iPad and iPhone Safari ignore it and open the keyboard over the page, and the library's dialogs and sheets move above it on their own (`lib/visual-viewport.ts`).
 
 ### 5. Import components
 
@@ -200,8 +178,7 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
 />
 ```
 
-The table draws the list toolbar (search, filters, and Sort), the table, and the count, pages, and
-Rows per Page in the table card's footer. Sort and the column headings set one order over the same columns; headings sort by default (`headingSort={false}` keeps them plain). For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
+The table draws the list toolbar (search, filters, and Sort), the table, and the count, pages, and Rows per Page in the table card's footer. Sort and the column headings set one order over the same columns; headings sort by default (`headingSort={false}` keeps them plain). For a different layout or server-side paging, build from the same parts: see the DataTable "Build your own" page in Storybook.
 
 ### Package exports
 
@@ -219,10 +196,7 @@ Rows per Page in the table card's footer. Sort and the column headings set one o
 
 ### Lint rules for apps
 
-`aperia-ds5/eslint` is an ESLint flat config (ESLint 9 or later) that catches the drift from the library: importing
-`sonner`, `recharts`, `@tanstack/react-table` or `radix-ui` (and `@radix-ui/*`) directly instead of from `aperia-ds5`, and
-a native `<input type="date">` where `DatePicker` exists. Each message names the import to use. It uses only core
-ESLint rules, so nothing else needs installing.
+`aperia-ds5/eslint` is an ESLint flat config (ESLint 9 or later) that catches the drift from the library: importing `sonner`, `recharts`, `@tanstack/react-table` or `radix-ui` (and `@radix-ui/*`) directly instead of from `aperia-ds5`, and a native `<input type="date">` where `DatePicker` exists. Each message names the import to use. It uses only core ESLint rules, so nothing else needs installing.
 
 ```js
 // eslint.config.mjs
@@ -234,17 +208,13 @@ export default [
 ]
 ```
 
-Put it after the app's configs. If the app sets its own `no-restricted-imports` or `no-restricted-syntax`, repeat the
-app's entries in a later block, because a flat config replaces a rule's options rather than merging them. A type-only
-import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
+Put it after the app's configs. If the app sets its own `no-restricted-imports` or `no-restricted-syntax`, repeat the app's entries in a later block, because a flat config replaces a rule's options rather than merging them. A type-only import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
 
 ---
 
 ## Theming
 
-`base.css` carries the shared Aperia look (Sales Portal's styling since 0.3.0): the tokens, the 0.5px edges, shadows,
-overlay and motion, and the blue primary `#0058cc` in both modes. The components already use it, so an app adds nothing
-for the shared look.
+`base.css` carries the shared Aperia look (Sales Portal's styling since 0.3.0): the tokens, the 0.5px edges, shadows, overlay and motion, and the blue primary `#0058cc` in both modes. The components already use it, so an app adds nothing for the shared look.
 
 An app sets only its own **status and chart colors**, in its own CSS imported after the library:
 
@@ -255,17 +225,13 @@ An app sets only its own **status and chart colors**, in its own CSS imported af
 @import "./app.css";
 ```
 
-What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the
-design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". Don't override shared
-tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
+What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". Don't override shared tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
 
-For your own markup, `surface` (card fill, edge, shadow, `rounded-xl`) and `control` (control fill, edge, shadow) give
-the same box as the components.
+For your own markup, `surface` (card fill, edge, shadow, `rounded-xl`) and `control` (control fill, edge, shadow) give the same box as the components.
 
 ## App shell
 
-Every Aperia app uses the same shell: a sidebar, a top bar or both, and a pane that holds the page. Wire them once in the app's layout (Next.js shown; any
-router works through `link`):
+Every Aperia app uses the same shell: a sidebar, a top bar or both, and a pane that holds the page. Wire them once in the app's layout (Next.js shown; any router works through `link`):
 
 ```tsx
 import Link from "next/link"
@@ -286,30 +252,17 @@ import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, b
 </TooltipProvider>
 ```
 
-Build `app-sidebar.tsx` from the Sidebar parts: `Sidebar variant="inset" collapsible="icon"`, `SidebarHeader`,
-`SidebarContent`, and `SidebarFooter` with the app's account row. The Sidebar page shows the composition and the account recipe.
+Build `app-sidebar.tsx` from the Sidebar parts: `Sidebar variant="inset" collapsible="icon"`, `SidebarHeader`, `SidebarContent`, and `SidebarFooter` with the app's account row. The Sidebar page shows the composition and the account recipe.
 
-`AppContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections.
-A board or wide table renders `<FullWidth />` to fill the pane.
-`TooltipProvider` goes around the shell once: the sidebar's tooltips need it.
+`AppContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections. A board or wide table renders `<FullWidth />` to fill the pane. `TooltipProvider` goes around the shell once: the sidebar's tooltips need it.
 
-Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<RecordActions … />}`, `properties`); its
-title fills the breadcrumb's last crumb. A table opens a record from its name: `<TableCell><RecordLink href={…}>{name}</RecordLink></TableCell>`.
-The stories under Components/Navigation/App Shell show a list page, a record page, Dark and phone width.
+Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<RecordActions … />}`, `properties`); its title fills the breadcrumb's last crumb. A table opens a record from its name: `<TableCell><RecordLink href={…}>{name}</RecordLink></TableCell>`. The stories under Components/Navigation/App Shell show a list page, a record page, Dark and phone width.
 
 ## Agent skill
 
-`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`,
-holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and
-the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the
-Storybook build also writes
-[`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe),
-`llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version
-with the app's installed aperia-ds5 and says when the app is behind.
+`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the Storybook build also writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version with the app's installed aperia-ds5 and says when the app is behind.
 
-The skill is the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace
-(`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). The npm package ships `SKILL.md` and the plugin
-manifest, and no page, for Codex, Cursor and other agents.
+The skill is the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). The npm package ships `SKILL.md` and the plugin manifest, and no page, for Codex, Cursor and other agents.
 
 **In an app**, run this once in its root and commit what it writes:
 
@@ -317,31 +270,21 @@ manifest, and no page, for Codex, Cursor and other agents.
 npx aperia-ds5 init          # --dry-run to see the changes first
 ```
 
-It adds what is missing and replaces a block it wrote before when the block has changed (the 0.3.0 block too), so
-running it again changes nothing:
+It adds what is missing and replaces a block it wrote before when the block has changed (the 0.3.0 block too), so running it again changes nothing:
 
 - `.claude/settings.json`: the `aperia` marketplace (this repo's `main`, auto-updated) and `aperia-ds5@aperia` enabled.
-- `CLAUDE.md`: a block between `<!-- aperia-ds5:start … -->` and `<!-- aperia-ds5:end -->`: use the
-  `aperia-ds5:design` skill on every UI change, or read the npm copy of `SKILL.md` if the plugin isn't loaded.
+- `CLAUDE.md`: a block between `<!-- aperia-ds5:start … -->` and `<!-- aperia-ds5:end -->`: use the `aperia-ds5:design` skill on every UI change, or read the npm copy of `SKILL.md` if the plugin isn't loaded.
 - `AGENTS.md`: the same block for Codex, Cursor and other agents, pointing at the npm copy of `SKILL.md`.
-- It removes the rc.1 link `.claude/skills/aperia-app-design`, which would load the skill twice, and says if no
-  stylesheet imports `aperia-ds5/base.css` yet.
+- It removes the rc.1 link `.claude/skills/aperia-app-design`, which would load the skill twice, and says if no stylesheet imports `aperia-ds5/base.css` yet.
 
-Each teammate then installs the plugin once (needs GitHub access to this repo, through `gh auth login` and
-`gh auth setup-git` or an SSH key), or accepts Claude Code's prompt when they trust the folder:
+Each teammate then installs the plugin once (needs GitHub access to this repo, through `gh auth login` and `gh auth setup-git` or an SSH key), or accepts Claude Code's prompt when they trust the folder:
 
 ```bash
 claude plugin install aperia-ds5@aperia --scope project
 ```
 
-Agents also find the setup on their own: the package description, the top of this README and the top of the type
-definitions tell them to run `init` and read the skill.
+Agents also find the setup on their own: the package description, the top of this README and the top of the type definitions tell them to run `init` and read the skill.
 
-**Updating:** merge to `main`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy. The
-plugin has no `version`, so each commit is a new `SKILL.md`; apps with `autoUpdate` pick it up within a session and
-load it at the next launch (or `/reload-plugins`). No npm release is needed for either. The npm copy of `SKILL.md`
-updates with the app's aperia-ds5, but it only says how to read the live pages. Keep `package.json`'s `version` on
-`main` at the release the pages describe, since `llms.txt` states it.
+**Updating:** merge to `main`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy. The plugin has no `version`, so each commit is a new `SKILL.md`; apps with `autoUpdate` pick it up within a session and load it at the next launch (or `/reload-plugins`). No npm release is needed for either. The npm copy of `SKILL.md` updates with the app's aperia-ds5, but it only says how to read the live pages. Keep `package.json`'s `version` on `main` at the release the pages describe, since `llms.txt` states it.
 
-**No web access:** agents need to reach `aperia-ds5.vercel.app`. An agent that cannot says so instead of guessing the
-rules, and still has the installed types.
+**No web access:** agents need to reach `aperia-ds5.vercel.app`. An agent that cannot says so instead of guessing the rules, and still has the installed types.

@@ -13,14 +13,14 @@ A page header tells users which page they are on and puts the page's key facts a
 ### Layout and sizing
 
 - The title stays on one line and ends in "…" when it is too long. It takes the width the picture and the buttons leave. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
-- On a phone, the page's actions leave the title's line and share the width of a row under it, with the primary action first. The record's More actions button stays on the title's line, and the properties sit in two columns.
-- From the desktop width up, a record shows up to three actions as buttons. With four or more, the first two stay buttons and the other actions go into More actions.
-- Below the desktop width, which includes a tablet and a phone, every record action goes into More actions.
+- On a phone, the page's actions leave the title's line and share the width of a row under it, with the primary action first. The record's More Actions button stays on the title's line, and the properties sit in two columns.
+- From the desktop width up, a record shows up to three actions as buttons. With four or more, the first two stay buttons and the other actions go into More Actions.
+- Below the desktop width, which includes a tablet and a phone, every record action goes into More Actions.
 
 ### Interaction
 
-- The More actions menu lists Edit first, then the record's other actions. A divider sets apart the actions that end the record's work, then Delete last.
-- Escape closes the menu and puts focus back on More actions.
+- The More Actions menu lists Edit first, then the record's other actions. A divider sets apart the actions that end the record's work, then Delete last.
+- Escape closes the menu and puts focus back on More Actions.
 - A blocked action keeps its place, as a button or in the menu, and gives its reason. Choosing a blocked item does nothing, and the menu stays open. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - A screen reader hears the title as the page's heading.
 

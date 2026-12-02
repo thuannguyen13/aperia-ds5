@@ -8,44 +8,32 @@ Use an attachment when both of these hold:
 - The thing is a file with a name users read, which belongs to a record, a message, or a form.
 - Users need its type, its size, or its upload state in view, or need to open it from where it is listed.
 
-It fits the files on a form, such as a request's deliverables in a sheet, and the files of an email. It also fits a file
-sent with a chat message. [Files and Images](../patterns/files-and-images.md) says how files are picked, dropped, and
-uploaded.
+It fits the files on a form, such as a request's deliverables in a sheet, and the files of an email. It also fits a file sent with a chat message. [Files and Images](../patterns/files-and-images.md) says how files are picked, dropped, and uploaded.
 
 ## When not to use
 
-- For picking files on a form, which also uploads them, lists them, and refuses the wrong ones, use a
-  [File Picker](file-picker.md). It builds attachments for the app.
+- For picking files on a form, which also uploads them, lists them, and refuses the wrong ones, use a [File Picker](file-picker.md). It builds attachments for the app.
 - For a zone that takes dropped files and reads them itself, such as an import, use a [File Drop](file-drop.md).
-- For documents users compare by several details, such as owner, type, and date, use a [Table](table.md). An
-  attachment holds a name and one line.
-- For the picture of a record, such as a company's logo, use an [Avatar](avatar.md). An attachment is a file, not a
-  record's identity.
+- For documents users compare by several details, such as owner, type, and date, use a [Table](table.md). An attachment holds a name and one line.
+- For the picture of a record, such as a company's logo, use an [Avatar](avatar.md). An attachment is a file, not a record's identity.
 - For a status such as Active, use a [Badge](badge.md).
 
 ## Behavior
 
 ### Layout and sizing
 
-- An attachment is as wide as its name and its line, and never wider than its container. A name or a line too long for
-  that width ends in "…". The attachment shows the full name nowhere else. See the long-text rule on
-  [Screen Sizes](../foundations/screen-sizes.md).
+- An attachment is as wide as its name and its line, and never wider than its container. A name or a line too long for that width ends in "…". The attachment shows the full name nowhere else. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - A vertical attachment is 120px wide when it holds a name.
-- An image file shows its own picture in place of the icon. The picture is dimmed while the file uploads, processes, or
-  is refused.
-- A row of attachments is one line that never wraps. It scrolls sideways when the files are wider than the row, with no
-  scrollbar showing.
+- An image file shows its own picture in place of the icon. The picture is dimmed while the file uploads, processes, or is refused.
+- A row of attachments is one line that never wraps. It scrolls sideways when the files are wider than the row, with no scrollbar showing.
 
 ### Interaction
 
-- An attachment that opens its file is one target over the whole attachment. A click anywhere on it opens the file,
-  except on its action buttons, which take their own clicks.
+- An attachment that opens its file is one target over the whole attachment. A click anywhere on it opens the file, except on its action buttons, which take their own clicks.
 - Tab reaches the open target first, then each action button. The focus ring goes around the whole attachment.
 - An attachment with no open target takes no focus and no click.
-- A row that scrolls takes focus with Tab, and the arrow keys scroll it. A sideways wheel or a trackpad swipe scrolls
-  it. A mouse wheel that only turns up and down does not.
-- A screen reader hears the name and the line as plain text. The attachment does not announce a change of state. A
-  spinner in its picture reads "Loading".
+- A row that scrolls takes focus with Tab, and the arrow keys scroll it. A sideways wheel or a trackpad swipe scrolls it. A mouse wheel that only turns up and down does not.
+- A screen reader hears the name and the line as plain text. The attachment does not announce a change of state. A spinner in its picture reads "Loading".
 
 ### States and feedback
 

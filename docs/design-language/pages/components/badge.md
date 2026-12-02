@@ -9,19 +9,15 @@ Use a badge when all of these hold:
 - The thing it describes is already on screen, and the badge sits beside it.
 - Users read the label. Nothing happens when they press it, except on a badge that is a link.
 
-It fits a record's state in a table or a page header, a person's role beside their name, and a count. It also fits a
-reference that opens when pressed, such as a ticket number, as a link badge.
+It fits a record's state in a table or a page header, a person's role beside their name, and a count. It also fits a reference that opens when pressed, such as a ticket number, as a link badge.
 
 ## When not to use
 
-- For something users press to do, such as Retry or Change Status, use a [Button](button.md). A badge shows
-  information and does nothing when pressed. A status that users can change has a small button beside its badge.
-- For a message that explains or asks for something, such as why a record is closed, use an [Alert](alert.md). A badge
-  holds a word or two.
+- For something users press to do, such as Retry or Change Status, use a [Button](button.md). A badge shows information and does nothing when pressed. A status that users can change has a small button beside its badge.
+- For a message that explains or asks for something, such as why a record is closed, use an [Alert](alert.md). A badge holds a word or two.
 - For a count on a sidebar entry, such as unread items, use the `SidebarMenuBadge` of the [Sidebar](sidebar.md).
 - For a dot on an avatar's corner, such as online, use the `AvatarBadge` of an [Avatar](avatar.md).
-- For a condition inside a line of text or a dense cell, such as "2 failed", use a dot and a word. See
-  [Status](../patterns/status.md).
+- For a condition inside a line of text or a dense cell, such as "2 failed", use a dot and a word. See [Status](../patterns/status.md).
 
 ## Principles
 
@@ -30,12 +26,9 @@ reference that opens when pressed, such as a ticket number, as a link badge.
 ## Behavior
 
 - A badge is one line. Its text never wraps.
-- Beside text in a row, a badge keeps its whole label and the text beside it is cut first. Alone in a container
-  narrower than its label, the label ends in "…", and nothing else shows the full text.
-- A screen reader reads a badge as plain text, so its word carries the state. A plain badge cannot be focused and does
-  nothing when pressed or hovered.
-- A badge that is a link takes Tab like any link and opens on Enter. A badge in the link color underlines on hover,
-  and a badge with no fill or border takes a fill.
+- Beside text in a row, a badge keeps its whole label and the text beside it is cut first. Alone in a container narrower than its label, the label ends in "…", and nothing else shows the full text.
+- A screen reader reads a badge as plain text, so its word carries the state. A plain badge cannot be focused and does nothing when pressed or hovered.
+- A badge that is a link takes Tab like any link and opens on Enter. A badge in the link color underlines on hover, and a badge with no fill or border takes a fill.
 
 ## The app decides
 
@@ -73,19 +66,15 @@ The rules run in order, and the first one that fits decides.
 
 ### Keep a badge to a word or two
 
-A badge never wraps, so a longer label is cut to "…" and its meaning is lost. Put a longer message in text or an
-[Alert](alert.md).
+A badge never wraps, so a longer label is cut to "…" and its meaning is lost. Put a longer message in text or an [Alert](alert.md).
 
 - **Do:** Name the state in a word or two, such as Needs Review.
 - **Don't:** Write a sentence in a badge, such as the reason a proposal is waiting.
 
 ## Composition
 
-- A red state is `destructive`, with no color class. Any other colored badge is `Badge` with the app's pair through
-  `className`, never a raw palette color such as `bg-amber-100`, rendered from one map of states. See
-  [Status](../patterns/status.md).
-- The link of a badge that opens something goes inside it through `asChild`, which keeps the link's own menu and new-tab
-  behavior. The badge's own hover is the only hover it needs.
+- A red state is `destructive`, with no color class. Any other colored badge is `Badge` with the app's pair through `className`, never a raw palette color such as `bg-amber-100`, rendered from one map of states. See [Status](../patterns/status.md).
+- The link of a badge that opens something goes inside it through `asChild`, which keeps the link's own menu and new-tab behavior. The badge's own hover is the only hover it needs.
 - An icon comes first and takes `data-icon="inline-start"`. See [Icons](../foundations/icons.md).
 - A badge with only an icon takes `role="img"` and an `aria-label` with the state's word.
 - A badge takes no `truncate`, `w-fit`, or width class, because it already ends in "…" and cuts to its container.

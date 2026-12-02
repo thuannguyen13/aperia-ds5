@@ -8,22 +8,15 @@ Use a checkbox when both of these hold:
 - Each option stands on its own. Marking one changes no other, so users can mark none, some, or all of them.
 - The marks are kept until something later uses them, such as a form's Save or an action on the ticked rows of a table.
 
-It fits an option on a form, such as Remind Me, and several options picked from a list, such as the channels for an
-alert. It also fits a statement users agree to, such as a consent, and the tick on each row of a table that selects the
-row. A tick that marks a task done saves as it is ticked, because the tick is the task's own state and not a setting.
-See [Saving and Feedback](../foundations/saving-and-feedback.md).
+It fits an option on a form, such as Remind Me, and several options picked from a list, such as the channels for an alert. It also fits a statement users agree to, such as a consent, and the tick on each row of a table that selects the row. A tick that marks a task done saves as it is ticked, because the tick is the task's own state and not a setting. See [Saving and Feedback](../foundations/saving-and-feedback.md).
 
 ## When not to use
 
-- For a setting that takes effect as it flips, with no Save, use a [Switch](switch.md). A form in an Aperia app saves
-  with its button, so a switch in a form would show a change as made before it is saved.
-- For one option from a few that users compare, use a [Radio Group](radio-group.md). Picking a radio button clears the
-  others, and marking a checkbox clears nothing.
-- For one value from a list that stays closed until users open it, use a [Select](select.md). A select holds one
-  value, where a checkbox holds a yes or no for each option.
+- For a setting that takes effect as it flips, with no Save, use a [Switch](switch.md). A form in an Aperia app saves with its button, so a switch in a form would show a change as made before it is saved.
+- For one option from a few that users compare, use a [Radio Group](radio-group.md). Picking a radio button clears the others, and marking a checkbox clears nothing.
+- For one value from a list that stays closed until users open it, use a [Select](select.md). A select holds one value, where a checkbox holds a yes or no for each option.
 - For several records from a list too long to show, which users find by typing, use a [Combobox](combobox.md).
-- For a tool that stays on in a toolbar and applies at once, such as Bold, use a [Toggle](toggle.md). A toggle is a
-  button, and a checkbox is a box beside its words.
+- For a tool that stays on in a toolbar and applies at once, such as Bold, use a [Toggle](toggle.md). A toggle is a button, and a checkbox is a box beside its words.
 
 ## Behavior
 
@@ -40,8 +33,7 @@ See [Saving and Feedback](../foundations/saving-and-feedback.md).
 - A click on help text beside the label does nothing.
 - Tab moves to each box in turn and skips a disabled one.
 - A box in the mixed state turns checked on a click. The app then sets the options that the box stands for.
-- A screen reader hears a checkbox with its label and whether it is checked, unchecked, or mixed. A screen reader reads
-  the box's help text and error with it.
+- A screen reader hears a checkbox with its label and whether it is checked, unchecked, or mixed. A screen reader reads the box's help text and error with it.
 
 ### States and feedback
 
@@ -86,17 +78,14 @@ The rules run in order.
 
 ### Word a checkbox so that checking turns it on
 
-Write the label as what happens when the box is checked. Users hesitate over a box that must be checked to turn
-something off.
+Write the label as what happens when the box is checked. Users hesitate over a box that must be checked to turn something off.
 
 - **Do:** Name the thing that turns on when the box is checked, such as "Email me about this task".
 - **Don't:** Name the thing that stays off when the box is checked, such as "Do not email me about this task".
 
 ### Leave the space between options to the group
 
-A list of boxes spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall
-and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of
-the form down.
+A list of boxes spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of the form down.
 
 - **Do:** Put the options in the group as they are, with no space added between them.
 - **Don't:** Add a gap between the options, such as 12px.
@@ -104,15 +93,11 @@ the form down.
 ## Composition
 
 - A field that a checked box reveals sits under the box, indented to the start of its label, as the indent rule on [Forms in Sheets](../patterns/forms-in-sheets.md) sets.
-- A box in a form is `Checkbox` in a [`Field`](field.md) with `orientation="horizontal"`, beside a `FieldLabel` whose
-  `htmlFor` is the box's `id`.
-- Put the label and any help text in a `FieldContent`, so the help text sits under the label. Add no margin to the
-  box.
-- A box in a `Field` is described by the field's help text and error, with no `aria-describedby` from the app. See
-  [Errors and Validation](../foundations/errors-and-validation.md) for a group that needs at least one box checked.
+- A box in a form is `Checkbox` in a [`Field`](field.md) with `orientation="horizontal"`, beside a `FieldLabel` whose `htmlFor` is the box's `id`.
+- Put the label and any help text in a `FieldContent`, so the help text sits under the label. Add no margin to the box.
+- A box in a `Field` is described by the field's help text and error, with no `aria-describedby` from the app. See [Errors and Validation](../foundations/errors-and-validation.md) for a group that needs at least one box checked.
 - Name several related boxes with a `FieldSet` and a `FieldLegend`. See the legend rule on [Field](field.md).
-- Put a list of boxes in a `FieldGroup` with `data-slot="checkbox-group"`, which spaces the boxes, and add no `gap`
-  class to it. Choice cards in it sit 12px apart.
+- Put a list of boxes in a `FieldGroup` with `data-slot="checkbox-group"`, which spaces the boxes, and add no `gap` class to it. Choice cards in it sit 12px apart.
 - A box that stands for a group takes `checked="indeterminate"` while only some of its options are on.
 - A box alone takes an `aria-label` that names what it ticks, such as "Select Dana Reyes".
 - Outside a `Field`, put the box and its text inside one [`Label`](label.md), so the whole line is one target.

@@ -8,16 +8,12 @@ Use a field when both of these hold:
 - A control takes a value or a choice that users set, in a form, a sheet, or a dialog.
 - Users need its name from the screen, with a place under it for a line of help or an error.
 
-It fits each input, select, textarea, switch, and checkbox of a form. It also fits a group of related choices, such as
-the radio buttons for a contact method, under one legend that names the group.
+It fits each input, select, textarea, switch, and checkbox of a form. It also fits a group of related choices, such as the radio buttons for a contact method, under one legend that names the group.
 
 ## When not to use
 
-- For a control that the screen around it names, with no help text or error, such as a toolbar's search box, use the
-  control alone with an `aria-label`. See the rule to name every control on
-  [Accessibility](../foundations/accessibility.md).
-- For a checkbox or a radio button outside a form, such as a choice in a popover, use a [Label](label.md), which
-  makes the line one tap target.
+- For a control that the screen around it names, with no help text or error, such as a toolbar's search box, use the control alone with an `aria-label`. See the rule to name every control on [Accessibility](../foundations/accessibility.md).
+- For a checkbox or a radio button outside a form, such as a choice in a popover, use a [Label](label.md), which makes the line one tap target.
 
 ## Principles
 
@@ -31,20 +27,15 @@ the radio buttons for a contact method, under one legend that names the group.
 
 - A field is as wide as its container, and its control, help text, and error each take that width.
 - A long label, help text, or error wraps inside the field, including a value with no spaces such as a URL.
-- A field whose label moves with the room puts its label beside its control once its field group is 448px wide, and
-  above it below that. Outside a field group, it keeps its label above.
-- On a touch screen, a row with a switch, a checkbox, or a radio button is at least 36px tall. Its label fills the
-  row, so the whole row is one tap target.
+- A field whose label moves with the room puts its label beside its control once its field group is 448px wide, and above it below that. Outside a field group, it keeps its label above.
+- On a touch screen, a row with a switch, a checkbox, or a radio button is at least 36px tall. Its label fills the row, so the whole row is one tap target.
 
 ### Interaction
 
 - Selecting a field's label focuses its control, or toggles a checkbox or a switch.
-- Tab moves from control to control. A label, help text, and error take no focus. Tab skips a disabled control, except
-  a disabled select or combobox, which Tab still reaches.
-- A screen reader reads the label as the control's name and says "invalid" for a control with an error. It reads the
-  help text and the error with the control, help text first, and reads the error as soon as it appears.
-- A screen reader hears a field as a group. A group of choices in a field set takes the legend as the group's name,
-  such as "Contact Method".
+- Tab moves from control to control. A label, help text, and error take no focus. Tab skips a disabled control, except a disabled select or combobox, which Tab still reaches.
+- A screen reader reads the label as the control's name and says "invalid" for a control with an error. It reads the help text and the error with the control, help text first, and reads the error as soon as it appears.
+- A screen reader hears a field as a group. A group of choices in a field set takes the legend as the group's name, such as "Contact Method".
 
 ### States and feedback
 
@@ -55,16 +46,14 @@ the radio buttons for a contact method, under one legend that names the group.
 | Invalid | The label and the control's border in red, with the error under the control | Fix the value |
 | Disabled | The control dimmed, with the label dimmed too | Read the value. |
 
-The field shows an error only while it has a message. An empty message leaves no line, and several different messages
-show as a list, with a repeated message shown once.
+The field shows an error only while it has a message. An empty message leaves no line, and several different messages show as a list, with a repeated message shown once.
 
 ## The app decides
 
 - The words of a field's label, its help text, and its error.
 - Whether a field is optional, which its label says with "(Optional)".
 - Whether a field has help text, such as a format or a limit, or needs none.
-- Whether a label shows, or only a screen reader reads it, such as on a row of line items whose column headings name
-  each control.
+- Whether a label shows, or only a screen reader reads it, such as on a row of line items whose column headings name each control.
 - Which fields sit together in a titled section of a form.
 
 ## Options
@@ -105,8 +94,7 @@ The rules run in order.
 
 ### Name a group of choices with a legend
 
-Put radio buttons or checkboxes that answer one question in a field set with a legend. A screen reader reads the
-legend before each choice.
+Put radio buttons or checkboxes that answer one question in a field set with a legend. A screen reader reads the legend before each choice.
 
 - **Do:** Put Contact Method as the legend over its radio buttons, such as Email and Phone.
 - **Don't:** Put a line of text over the choices, so a screen reader hears only Email and Phone.
@@ -114,27 +102,17 @@ legend before each choice.
 ## Composition
 
 - Space a form's fields as [Spacing and Sizes](../foundations/spacing-and-sizes.md) sets.
-- A field is `Field` around `FieldLabel`, the control, `FieldDescription`, and `FieldError`. Set the label's `htmlFor`
-  to the control's `id`, or selecting the label does nothing.
-- A switch, a checkbox, or a radio button with help text takes a `FieldContent` that holds the `FieldLabel` and the
-  `FieldDescription`, placed before the control in a `horizontal` field.
-- Put the fields of a form in a `FieldGroup`, and add no margin to a field. A `responsive` field needs a `FieldGroup`
-  around it. See [Spacing and Sizes](../foundations/spacing-and-sizes.md).
-- A group of choices is a `FieldSet` with a `FieldLegend`. A `FieldSeparator` divides a group of fields, with words
-  such as Or when it has children.
-- Mark a field in error with `aria-invalid` on the control. The field turns its label red from it, so `data-invalid` is
-  needed only for a field whose control cannot take `aria-invalid`. Put the `FieldError` under the control, with the
-  message as its children, or with a form library's errors as `errors`. See
-  [Errors and Validation](../foundations/errors-and-validation.md).
-- A control in a `Field`, such as an `Input` or a `Select`, is described by the field's `FieldDescription` and
-  `FieldError`, help text first, with no `aria-describedby` from the app. One the control sets itself comes first.
-- A disabled field takes `disabled` on the control, which dims the field's label too. Its reason is the
-  `FieldDescription`. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- A field is `Field` around `FieldLabel`, the control, `FieldDescription`, and `FieldError`. Set the label's `htmlFor` to the control's `id`, or selecting the label does nothing.
+- A switch, a checkbox, or a radio button with help text takes a `FieldContent` that holds the `FieldLabel` and the `FieldDescription`, placed before the control in a `horizontal` field.
+- Put the fields of a form in a `FieldGroup`, and add no margin to a field. A `responsive` field needs a `FieldGroup` around it. See [Spacing and Sizes](../foundations/spacing-and-sizes.md).
+- A group of choices is a `FieldSet` with a `FieldLegend`. A `FieldSeparator` divides a group of fields, with words such as Or when it has children.
+- Mark a field in error with `aria-invalid` on the control. The field turns its label red from it, so `data-invalid` is needed only for a field whose control cannot take `aria-invalid`. Put the `FieldError` under the control, with the message as its children, or with a form library's errors as `errors`. See [Errors and Validation](../foundations/errors-and-validation.md).
+- A control in a `Field`, such as an `Input` or a `Select`, is described by the field's `FieldDescription` and `FieldError`, help text first, with no `aria-describedby` from the app. One the control sets itself comes first.
+- A disabled field takes `disabled` on the control, which dims the field's label too. Its reason is the `FieldDescription`. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - A label that only a screen reader reads takes `sr-only`.
 - Write the label, the optional mark, and the help text as [Copy](../foundations/copy.md) says.
 - A choice card is a `FieldLabel` that wraps a `Field` holding a radio button, a checkbox, or a switch with its text.
-- A form section is a `FieldSet` with a `FieldLegend` and a `FieldGroup`. See
-  [Forms in Sheets](../patterns/forms-in-sheets.md).
+- A form section is a `FieldSet` with a `FieldLegend` and a `FieldGroup`. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:e0b758508927 -->
 

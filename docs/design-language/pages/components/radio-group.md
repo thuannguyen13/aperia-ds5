@@ -9,45 +9,33 @@ Use a radio group when all of these hold:
 - The options are short labels, or labels with a line of explanation, that users compare while they choose.
 - The screen has room to show every option at once.
 
-It fits a reason chosen from a handful, such as why a deal was lost, and the scope of a rule, such as every product or
-specific ones. It also fits one choice in a filter sheet, such as a contact method. A column of radio buttons in a
-table picks one row of that table, such as the Primary contact.
+It fits a reason chosen from a handful, such as why a deal was lost, and the scope of a rule, such as every product or specific ones. It also fits one choice in a filter sheet, such as a contact method. A column of radio buttons in a table picks one row of that table, such as the Primary contact.
 
 ## When not to use
 
-- For a list that stays closed until users open it, which saves room, use a [Select](select.md). A radio group shows
-  every option, so users compare them without opening anything.
+- For a list that stays closed until users open it, which saves room, use a [Select](select.md). A radio group shows every option, so users compare them without opening anything.
 - For a list too long to show, or for records users find by typing, use a [Combobox](combobox.md).
-- For options that users mark in any number, use a [Checkbox](checkbox.md). Picking a radio button clears the
-  others, and marking a checkbox clears nothing.
-- For one yes or no, use a Checkbox when the answer is saved with a form, or a [Switch](switch.md) when it takes effect
-  as it flips. A yes or no is one state and not a choice among options.
-- For a choice that changes how the page shows its content as soon as it is made, such as Board or Table, use a
-  [Toggle Group](toggle-group.md). A toggle group sits in a toolbar and applies at once, and a radio group waits for
-  the form's Save.
+- For options that users mark in any number, use a [Checkbox](checkbox.md). Picking a radio button clears the others, and marking a checkbox clears nothing.
+- For one yes or no, use a Checkbox when the answer is saved with a form, or a [Switch](switch.md) when it takes effect as it flips. A yes or no is one state and not a choice among options.
+- For a choice that changes how the page shows its content as soon as it is made, such as Board or Table, use a [Toggle Group](toggle-group.md). A toggle group sits in a toolbar and applies at once, and a radio group waits for the form's Save.
 
 ## Behavior
 
 ### Layout and sizing
 
-- A group is as wide as its container, with its options in one column. A group laid out as a row wraps to the next
-  line when it runs out of width, and each option stays whole.
+- A group is as wide as its container, with its options in one column. A group laid out as a row wraps to the next line when it runs out of width, and each option stays whole.
 - When a label wraps to several lines, the radio button stays level with the first line.
 - Options in a column are 4px apart with a mouse. On a touch screen they sit flush, because each option's row is 36px tall, as a menu's items are.
 - A click or a tap lands on a radio button from a little past its border, on every side. Alone in a table cell on a touch screen, that area is 40px wide and tall.
 
 ### Interaction
 
-- A click on a radio button or on its label picks it. A click on the picked option leaves it picked, so users cannot
-  clear a pick.
-- Tab moves into the group once. Focus lands on the picked option, or on the first option when none is picked, and
-  the next Tab leaves the group.
-- The arrow keys move focus to the next or previous option and pick it at once, from the last option around to the
-  first. A column takes all four arrow keys, and a row takes the left and right keys.
+- A click on a radio button or on its label picks it. A click on the picked option leaves it picked, so users cannot clear a pick.
+- Tab moves into the group once. Focus lands on the picked option, or on the first option when none is picked, and the next Tab leaves the group.
+- The arrow keys move focus to the next or previous option and pick it at once, from the last option around to the first. A column takes all four arrow keys, and a row takes the left and right keys.
 - Space picks the option that has focus.
 - The arrow keys skip an option that cannot be picked, and a click on it does nothing.
-- A screen reader hears a radio group, and hears each option as a radio button, checked or not. It hears the group's
-  name only when the group has one.
+- A screen reader hears a radio group, and hears each option as a radio button, checked or not. It hears the group's name only when the group has one.
 
 ### States and feedback
 
@@ -91,17 +79,14 @@ The rules run in order.
 
 ### Give an optional pick a None option
 
-Put an option for none in the list. A picked radio button cannot be cleared, so a group with no way back to
-nothing picked leaves users stuck with a choice they did not mean to make.
+Put an option for none in the list. A picked radio button cannot be cleared, so a group with no way back to nothing picked leaves users stuck with a choice they did not mean to make.
 
 - **Do:** Add an option that names the empty choice, such as None among a contact method's options.
 - **Don't:** Leave an optional group with no option for nothing, so a pick made by mistake stays.
 
 ### Leave the space between options to the group
 
-The group spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall
-and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of
-the form down.
+The group spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of the form down.
 
 - **Do:** Put the options in the group as they are, with no space added between them.
 - **Don't:** Add a gap between the options, such as 12px.
@@ -109,20 +94,14 @@ the form down.
 ## Composition
 
 - A column of radio buttons in a table has a heading that names the pick, such as Primary, and each row holds one radio button.
-- A group is `RadioGroup` holding a [`Field`](field.md) with `orientation="horizontal"` for each option, which holds a
-  `RadioGroupItem` and a `FieldLabel` whose `htmlFor` is the item's `id`.
-- Put each label and its help text in a `FieldContent`, so the help text sits under the label. Add no margin to the
-  radio button.
-- Put the group in a `FieldSet` with a `FieldLegend`, which names the group for a screen reader. See the legend rule on
-  Field. A group with no legend takes an `aria-label` on `RadioGroup`.
+- A group is `RadioGroup` holding a [`Field`](field.md) with `orientation="horizontal"` for each option, which holds a `RadioGroupItem` and a `FieldLabel` whose `htmlFor` is the item's `id`.
+- Put each label and its help text in a `FieldContent`, so the help text sits under the label. Add no margin to the radio button.
+- Put the group in a `FieldSet` with a `FieldLegend`, which names the group for a screen reader. See the legend rule on Field. A group with no legend takes an `aria-label` on `RadioGroup`.
 - Give each `RadioGroupItem` a `value` that is a string, such as an id.
 - Set a row with `orientation="horizontal"` on `RadioGroup`. Add no `flex` or `gap` classes to it.
-- A radio button alone takes an `aria-label` that names its row and the pick, such as "Primary: Dana Lee". See
-  [Accessibility](../foundations/accessibility.md).
-- Outside a `Field`, put each radio button and its words inside one [`Label`](label.md), so the whole line is one
-  target.
-- A choice card holds the radio button and its text in a `Field`, inside a `FieldLabel`. Choice cards in a group sit 12px
-  apart, with no class from the app.
+- A radio button alone takes an `aria-label` that names its row and the pick, such as "Primary: Dana Lee". See [Accessibility](../foundations/accessibility.md).
+- Outside a `Field`, put each radio button and its words inside one [`Label`](label.md), so the whole line is one target.
+- A choice card holds the radio button and its text in a `Field`, inside a `FieldLabel`. Choice cards in a group sit 12px apart, with no class from the app.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:fa7947c4bae9 -->
 

@@ -1,47 +1,35 @@
 # Hover Card
 
-A hover card shows a read-only summary of what users point at, such as a person's link or a count, so they learn more
-without leaving the page.
+A hover card shows a read-only summary of what users point at, such as a person's link or a count, so they learn more without leaving the page.
 
 ## When to use
 
 Use a hover card when all of these hold:
 - Users point at one link or value, and the summary describes that one thing.
-- Everything in the summary is also on the record's page or elsewhere on the screen, so users who never see the card
-  lose only a convenience.
+- Everything in the summary is also on the record's page or elsewhere on the screen, so users who never see the card lose only a convenience.
 - The summary is read-only and fits in a few lines or rows.
 
-It fits a person or a company in a table cell, everyone behind a stack of pictures, and the latest notes behind a
-count of notes.
+It fits a person or a company in a table cell, everyone behind a stack of pictures, and the latest notes behind a count of notes.
 
 ## When not to use
 
-- For a name or one short detail about a control, use a [Tooltip](tooltip.md). A hover card is a summary of several
-  lines or rows about a record.
-- For a button, a link, or a field that users need to finish a task, use a [Popover](popover.md). A popover opens when
-  users press its button, so a touch screen shows it and the keyboard reaches what is in it.
+- For a name or one short detail about a control, use a [Tooltip](tooltip.md). A hover card is a summary of several lines or rows about a record.
+- For a button, a link, or a field that users need to finish a task, use a [Popover](popover.md). A popover opens when users press its button, so a touch screen shows it and the keyboard reaches what is in it.
 - For a record's own content, use the record's page, which the link opens.
 
 ## Behavior
 
 ### Layout and sizing
 
-- A hover card opens on the side and alignment in Options, under the link and lined up with its start by default. A
-  card with no room on its side opens on the opposite one.
-- A card is 288px wide, and never wider than the screen, keeping 8px from its edges. It is as tall as its summary up to the
-  room on the screen, and the summary scrolls inside past it.
+- A hover card opens on the side and alignment in Options, under the link and lined up with its start by default. A card with no room on its side opens on the opposite one.
+- A card is 288px wide, and never wider than the screen, keeping 8px from its edges. It is as tall as its summary up to the room on the screen, and the summary scrolls inside past it.
 
 ### Interaction
 
-- A card opens after users point at its trigger for 700 milliseconds, and after the keyboard has stayed on the trigger
-  for the same time. The app can set a shorter wait.
-- A card closes shortly after the pointer leaves, and the pointer can move from the trigger onto the card without
-  closing it. Pressing the trigger, pressing Escape, and pressing Tab each close the card.
-- Focus stays on the trigger while the card is open and never moves into it, so the keyboard reaches nothing in the
-  card.
-- A touch screen has no pointing to open a card. In Chrome, a tap on a link or a button focuses it, and the card then opens
-  after its wait and stays until users tap elsewhere. Other touch browsers can differ, so users cannot count on the
-  card.
+- A card opens after users point at its trigger for 700 milliseconds, and after the keyboard has stayed on the trigger for the same time. The app can set a shorter wait.
+- A card closes shortly after the pointer leaves, and the pointer can move from the trigger onto the card without closing it. Pressing the trigger, pressing Escape, and pressing Tab each close the card.
+- Focus stays on the trigger while the card is open and never moves into it, so the keyboard reaches nothing in the card.
+- A touch screen has no pointing to open a card. In Chrome, a tap on a link or a button focuses it, and the card then opens after its wait and stays until users tap elsewhere. Other touch browsers can differ, so users cannot count on the card.
 - A screen reader is not told that the trigger has a card. The card has no role, and the trigger names it nowhere.
 
 ## The app decides
@@ -91,8 +79,7 @@ The rules run in order.
 
 ### Put a hover card on a link or a button
 
-Users on a keyboard open a card by focusing its trigger. Tab skips a value that is plain text, so its card never opens
-for them.
+Users on a keyboard open a card by focusing its trigger. Tab skips a value that is plain text, so its card never opens for them.
 
 - **Do:** Put the card on a link or a button, such as a person's name that opens their page.
 - **Don't:** Put the card on plain text that Tab skips, such as a count of notes.
@@ -106,20 +93,17 @@ The pointer can move onto the card, but focus never enters it, so the keyboard c
 
 ### Put nothing in a hover card that only it shows
 
-Everything in a hover card is also on the record's page or elsewhere on the screen. A screen reader is not told the
-card exists, and a touch screen cannot be counted on to open it.
+Everything in a hover card is also on the record's page or elsewhere on the screen. A screen reader is not told the card exists, and a touch screen cannot be counted on to open it.
 
 - **Do:** Show a person's name, role, and company, which the person's page also shows.
 - **Don't:** Show a direct line that the person's page leaves out.
 
 ## Composition
 
-- `HoverCard` holds `HoverCardTrigger` and `HoverCardContent`. `HoverCardTrigger` takes `asChild` around the record's
-  link.
+- `HoverCard` holds `HoverCardTrigger` and `HoverCardContent`. `HoverCardTrigger` takes `asChild` around the record's link.
 - The link is the app's own link, so users can still open it in a new tab.
 - A trigger that is neither a link nor a button, such as a count in a `span`, takes `tabIndex={0}`.
-- In a table cell, the trigger is a `RecordLink`, so it is in the Link color like everything else users can click in a
-  cell. See [Table](table.md).
+- In a table cell, the trigger is a `RecordLink`, so it is in the Link color like everything else users can click in a cell. See [Table](table.md).
 - A list in the card is [`Item`](item.md) rows in an `ItemGroup`.
 - A card that the app opens itself, such as on a tap, takes `open` and `onOpenChange`.
 - A shorter wait before the card opens is `openDelay` on `HoverCard`, in milliseconds.

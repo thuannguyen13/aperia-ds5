@@ -12,8 +12,7 @@ It fits a question to an assistant and its reply, and a chat between teammates. 
 
 ## When not to use
 
-- For a note on a record, which users read apart from any conversation, use an [Item](item.md) in a card on the
-  record's page.
+- For a note on a record, which users read apart from any conversation, use an [Item](item.md) in a card on the record's page.
 - For a day or an event between turns, such as "Today" or "Nanci joined", use a [Marker](marker.md).
 - For a short notice that the app sends about something users did, use a [Toast](sonner.md).
 
@@ -27,21 +26,16 @@ It fits a question to an assistant and its reply, and a chat between teammates. 
 
 ### Layout and sizing
 
-- A message fills the width of its column. Its bubble takes up to 80% of the space beside the picture, so a long message
-  leaves room at the other side's edge.
-- A message at the end sits against the column's end edge, with its file and time. A message at the start sits against
-  the start edge, with its picture.
+- A message fills the width of its column. Its bubble takes up to 80% of the space beside the picture, so a long message leaves room at the other side's edge.
+- A message at the end sits against the column's end edge, with its file and time. A message at the start sits against the start edge, with its picture.
 - The picture sits beside the bubble's last line. A time under the bubble does not pull it down.
-- Long text wraps inside the bubble, and a word too long for the bubble breaks. A message never grows wider than its
-  column.
+- Long text wraps inside the bubble, and a word too long for the bubble breaks. A message never grows wider than its column.
 - Messages in a group stack in a column in the order they are given.
 
 ### Interaction
 
-- A message takes no focus and no click. What the app puts in it, such as a link in the text or a file's open target,
-  takes its own.
-- A screen reader reads each message as plain text, in the order of its name, its file, its text, and its time. It
-  skips the picture. Nothing tells it which side sent a message, apart from a name above the bubble.
+- A message takes no focus and no click. What the app puts in it, such as a link in the text or a file's open target, takes its own.
+- A screen reader reads each message as plain text, in the order of its name, its file, its text, and its time. It skips the picture. Nothing tells it which side sent a message, apart from a name above the bubble.
 
 ## The app decides
 

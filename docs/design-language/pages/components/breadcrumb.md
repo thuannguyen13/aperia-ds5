@@ -6,18 +6,14 @@ A breadcrumb shows users where a page sits in the app and takes them back up to 
 
 Use a breadcrumb when both of these hold:
 - The page sits under other pages, such as a record under its list, and users may need to go back up to one of them.
-- The trail follows where the page sits, not how users reached it, so it reads the same from every route. See
-  [Page Layout](../foundations/page-layout.md).
+- The trail follows where the page sits, not how users reached it, so it reads the same from every route. See [Page Layout](../foundations/page-layout.md).
 
-It fits the pane header of every page in the shell. It also fits a screen outside a pane header that users open from
-a list, such as a report opened from a queue.
+It fits the pane header of every page in the shell. It also fits a screen outside a pane header that users open from a list, such as a report opened from a queue.
 
 ## When not to use
 
-- To put the breadcrumb in a page's pane header, use [`AppHeader`](app-shell.md). It builds the trail from the route
-  and fills the last crumb with the page's title, so a second trail in the page repeats it.
-- For views of one page that users switch between without leaving it, use [Tabs](tabs.md). A breadcrumb lists levels
-  above the page, not views of it.
+- To put the breadcrumb in a page's pane header, use [`AppHeader`](app-shell.md). It builds the trail from the route and fills the last crumb with the page's title, so a second trail in the page repeats it.
+- For views of one page that users switch between without leaving it, use [Tabs](tabs.md). A breadcrumb lists levels above the page, not views of it.
 - For moving between the app's sections, which are not levels above the page, use the [Sidebar](sidebar.md).
 
 ## Behavior
@@ -25,9 +21,7 @@ a list, such as a report opened from a queue.
 ### Layout and sizing
 
 - The trail stays on one line and never wraps.
-- When the crumbs are wider than their room, the longer crumbs give up room first, share it equally, and end in "…".
-  A short crumb stays whole until the room is too small even for it. See the long-text rule on
-  [Screen Sizes](../foundations/screen-sizes.md).
+- When the crumbs are wider than their room, the longer crumbs give up room first, share it equally, and end in "…". A short crumb stays whole until the room is too small even for it. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - A cut crumb shows its full name nowhere in the trail, not even on hover.
 - On a phone, the trail shows the way back to the page above, such as ‹ Prospects.
 - The way back is 40px tall on a touch screen, and its chevron sits on the content's edge.
@@ -39,13 +33,10 @@ a list, such as a report opened from a queue.
 ### Interaction
 
 - A click or Enter on a crumb opens that level's page.
-- Tab moves through the link crumbs in order and then leaves the trail. The last crumb, the current page, takes no
-  focus.
-- A screen reader hears a navigation named "breadcrumb" that holds a list of the crumbs. It hears the last crumb as
-  the current page, and as a link that is unavailable. It skips the chevrons.
+- Tab moves through the link crumbs in order and then leaves the trail. The last crumb, the current page, takes no focus.
+- A screen reader hears a navigation named "breadcrumb" that holds a list of the crumbs. It hears the last crumb as the current page, and as a link that is unavailable. It skips the chevrons.
 - The way back has no fill and looks like a crumb's link. Its label darkens on hover and dims on press, and keyboard focus shows the focus ring.
-- In the full trail, the ellipsis is a mark only. It takes no click and no focus, and a screen reader skips it, so it gives no way to
-  reach the levels it stands for.
+- In the full trail, the ellipsis is a mark only. It takes no click and no focus, and a screen reader skips it, so it gives no way to reach the levels it stands for.
 
 ### States and feedback
 
@@ -80,14 +71,12 @@ The last crumb names the page users are on. A link to it goes nowhere, and a scr
 ## Composition
 
 - The trail starts with the page's section and ends with the page's own name, such as Prospects, then Northwind Payments, as [Page Layout](../foundations/page-layout.md) sets.
-- `Breadcrumb` holds a `BreadcrumbList`. Each crumb is a `BreadcrumbItem` with a `BreadcrumbLink`, or a
-  `BreadcrumbPage` for the last, and a `BreadcrumbSeparator` sits between them.
+- `Breadcrumb` holds a `BreadcrumbList`. Each crumb is a `BreadcrumbItem` with a `BreadcrumbLink`, or a `BreadcrumbPage` for the last, and a `BreadcrumbSeparator` sits between them.
 - A link takes `asChild` around the app's router link, so a click does not reload the page.
 - A long trail puts a `BreadcrumbEllipsis` in an item in place of its middle crumbs.
 - `BreadcrumbTrail` goes in `Breadcrumb` around the `BreadcrumbList`, with the levels above the page as `crumbs` and the app's router link as `link`. It shows the list from the medium width and the way back below that, `BreadcrumbBack` after the ellipsis menu when levels sit above the parent.
 - `BreadcrumbBack` takes `asChild` around the app's router link, as `BreadcrumbLink` does.
-- The pane header's breadcrumb is built by `AppHeader` from its `crumbs`, and a crumb with no `href` shows as plain
-  text. The last crumb is the page's title. See [Page Layout](../foundations/page-layout.md).
+- The pane header's breadcrumb is built by `AppHeader` from its `crumbs`, and a crumb with no `href` shows as plain text. The last crumb is the page's title. See [Page Layout](../foundations/page-layout.md).
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:0e63a5533fee -->
 

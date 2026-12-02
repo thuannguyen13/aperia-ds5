@@ -9,17 +9,13 @@ Use an item when all of these hold:
 - Users read the things one after the other and act on one at a time.
 - Each thing is a summary, and its full record opens elsewhere, in a sheet or on a page.
 
-It fits tasks, contacts, files, and activity in a card on a record's page, and a notification in a panel. It also fits a
-short list in a hover card or a popover, and one linked record that stands alone in a sheet.
+It fits tasks, contacts, files, and activity in a card on a record's page, and a notification in a panel. It also fits a short list in a hover card or a popover, and one linked record that stands alone in a sheet.
 
 ## When not to use
 
-- For records that have the same kinds of values, which users compare by scanning down a column, use a
-  [Table](table.md). An item has no columns.
-- For a titled box that holds a group of things, use a [Card](card.md). The items sit inside the card, and the card
-  has the header, the count, and the footer.
-- For choices that do something when picked, use a [Dropdown Menu](dropdown-menu.md). A menu closes once users pick, and
-  an item stays on the page.
+- For records that have the same kinds of values, which users compare by scanning down a column, use a [Table](table.md). An item has no columns.
+- For a titled box that holds a group of things, use a [Card](card.md). The items sit inside the card, and the card has the header, the count, and the footer.
+- For choices that do something when picked, use a [Dropdown Menu](dropdown-menu.md). A menu closes once users pick, and an item stays on the page.
 - For one record's own values, which are labels with values, use a [Card](card.md) with its values lined up in one column.
 
 ## Principles
@@ -31,19 +27,15 @@ short list in a hover card or a popover, and one linked record that stands alone
 
 ### Layout and sizing
 
-- An item is as wide as its container, on a phone too. Its media sits at the start and its actions at the end, and the
-  title and description take the width between them.
-- A title or description that is too long for its line ends in "…". It does not push the actions off the row or change
-  the item's height. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
+- An item is as wide as its container, on a phone too. Its media sits at the start and its actions at the end, and the title and description take the width between them.
+- A title or description that is too long for its line ends in "…". It does not push the actions off the row or change the item's height. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - A header or a footer is a row across the item's full width, above or below the media and text.
-- In a group, items with no border or fill sit flush, one under the next. Items with a border or a fill have a gap between
-  them. A divider can sit between flush items.
+- In a group, items with no border or fill sit flush, one under the next. Items with a border or a fill have a gap between them. A divider can sit between flush items.
 
 ### Interaction
 
 - An item is not a control. It takes no focus and does nothing when pressed, and its buttons are Tab stops of their own.
-- An item that is a link takes a click anywhere on it and is one Tab stop, which Enter follows. The pointer over it
-  fills it.
+- An item that is a link takes a click anywhere on it and is one Tab stop, which Enter follows. The pointer over it fills it.
 - A button inside a link item runs its own action and also follows the link.
 - A screen reader hears a group as a list and each item in it as a list item. It hears a link item as a link.
 
@@ -113,16 +105,12 @@ The rules run in order, and the first one that fits decides.
 - A group of items sits in a Card, on a page, in a sheet, or in a dialog, as the card rule on [Card](card.md) sets. A hover card or a popover is already a panel, so its items sit in it with no card around them.
 - A person in an item shows an avatar, not a square thumbnail, as the rule on circles and squares on [Avatar](avatar.md) sets.
 - A list of things that happened, such as a record's activity, runs newest first, and each item says what happened, then when and by whom.
-- `Item` holds `ItemMedia`, `ItemContent` with `ItemTitle` and `ItemDescription`, and `ItemActions`. `ItemHeader` and
-  `ItemFooter` add a row above or below the text.
-- `ItemGroup` holds the items as a list, and `ItemSeparator` draws a divider between them. An item in the group is a list
-  item with no `role` set.
+- `Item` holds `ItemMedia`, `ItemContent` with `ItemTitle` and `ItemDescription`, and `ItemActions`. `ItemHeader` and `ItemFooter` add a row above or below the text.
+- `ItemGroup` holds the items as a list, and `ItemSeparator` draws a divider between them. An item in the group is a list item with no `role` set.
 - An `ItemGroup` goes straight into a [`Card`](card.md), where it runs to the card's edges. See Card for its spacing.
 - When a list of items in a card runs past one page, its [`ListPager`](list-pager.md) goes in the card's `CardFooter`, as on [Paging](../patterns/paging.md).
-- An item that goes to a page is `asChild` around the app's link. An item with actions of its own takes the link on
-  its title instead, because a button inside a link item also follows the link.
-- A message or a note in the description is long-form text. See the long-text rule on
-  [Screen Sizes](../foundations/screen-sizes.md).
+- An item that goes to a page is `asChild` around the app's link. An item with actions of its own takes the link on its title instead, because a button inside a link item also follows the link.
+- A message or a note in the description is long-form text. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - An action is an icon [`Button`](button.md) in `ItemActions`.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:036863bfcc52 -->

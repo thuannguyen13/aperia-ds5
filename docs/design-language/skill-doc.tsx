@@ -1033,7 +1033,7 @@ function OnThisPage({ panel }: { panel: React.RefObject<HTMLElement | null> }) {
   }, [headings])
   if (headings.length < 2) return null
   return (
-    <nav aria-label="On this page" className="text-sm">
+    <nav aria-label="On This Page" className="text-sm">
       <p className="mb-3 text-xs font-medium text-muted-foreground">
         On this page
       </p>

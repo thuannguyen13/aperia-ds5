@@ -16,6 +16,7 @@ Color follows shared roles, so fills, text, borders, and dims stay consistent ac
 - Its status colors, one pair for each state, on badges and alerts. See [Status](../patterns/status.md).
 - Its chart colors, the six roles for a chart's series. Check them against the status colors, so a series never reads as a state. See [Charts](../patterns/charts.md).
 - Its avatar colors, a short set of fill and text pairs, each with its own Dark pair. See the rule on one picture for a record everywhere, on [Avatar](../components/avatar.md).
+- Whether a negative figure is also in the destructive color. See [Money and Numbers](money-and-numbers.md).
 - Its logo and product name.
 
 ## Options
@@ -62,7 +63,7 @@ See [Surfaces and Elevation](surfaces-and-elevation.md) for the fill each part s
 | Use Link, never Primary, for text that goes somewhere. | Primary marks action and selection, not text, and in Dark it is too dark to read as text. |
 | Use Ring, never Primary, for a focus line the app draws. | Focus is not an action or a selection, and in Dark Ring is a lighter blue, so the line shows on every fill. |
 | Use Input for the border of a control, and Border for the border of a card, a table, or a panel and for a divider. | A control's stronger border shows users where to type. |
-| Use Destructive only for an error and for an action that loses data, as the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines it. | Those are the only things red marks, so it still stops users. |
+| Use Destructive only for an error, an action that loses data, and a negative figure the app marks in red. [Confirmations and Delete](../patterns/confirmations-and-delete.md) defines an action that loses data. | Those are the only things red marks, so it still stops users. |
 | Use the sidebar's roles for anything inside the sidebar, such as the logo's tile. | The sidebar is navy in Light, so the page's grays and blue disappear on it. |
 
 ## Rules

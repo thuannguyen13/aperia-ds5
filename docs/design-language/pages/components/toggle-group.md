@@ -9,20 +9,15 @@ Use a toggle group when all of these hold:
 - Pressing an option changes what the screen shows or how content is formatted, and it applies at once.
 - Either one option applies at a time, or any number can be on.
 
-It fits a switch between layouts of the same content, such as Board, Timeline, and Table above a pipeline, or Chart and
-Grid in a score card. With several options on, it fits the formats of a text, such as Bold and Italic.
+It fits a switch between layouts of the same content, such as Board, Timeline, and Table above a pipeline, or Chart and Grid in a score card. With several options on, it fits the formats of a text, such as Bold and Italic.
 
 ## When not to use
 
-- For different views of one thing, such as a record's Notes and Calls, which each hold their own content, use
-  [Tabs](tabs.md). A toggle group shows the same data in another layout.
-- For a choice that is saved with a form's Save, use a [Radio Group](radio-group.md). A toggle group applies as it is
-  pressed.
+- For different views of one thing, such as a record's Notes and Calls, which each hold their own content, use [Tabs](tabs.md). A toggle group shows the same data in another layout.
+- For a choice that is saved with a form's Save, use a [Radio Group](radio-group.md). A toggle group applies as it is pressed.
 - For one option that goes on and off by itself, use a [Toggle](toggle.md).
-- For options that do not fit in one row, or that users find by typing, use a [Select](select.md) or a
-  [Combobox](combobox.md).
-- For actions that do something once, such as Export and Print, use a [Button Group](button-group.md) or separate
-  [Buttons](button.md). An option in a toggle group stays pressed.
+- For options that do not fit in one row, or that users find by typing, use a [Select](select.md) or a [Combobox](combobox.md).
+- For actions that do something once, such as Export and Print, use a [Button Group](button-group.md) or separate [Buttons](button.md). An option in a toggle group stays pressed.
 
 ## Principles
 
@@ -32,25 +27,20 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 
 ### Layout and sizing
 
-- A group is as wide as its options side by side, and each option is as wide as its label, so the group's width
-  follows its labels.
+- A group is as wide as its options side by side, and each option is as wide as its label, so the group's width follows its labels.
 - The options do not wrap. A group wider than its container runs past it.
 - A vertical group stacks its options in a column, each as wide as the column.
 - A group keeps its size on a phone.
 
 ### Interaction
 
-- A group takes one Tab stop. Focus lands on the option that is on, or on the first option when none is on, and the
-  next Tab leaves the group.
-- The arrow keys move focus to the next or the previous option without pressing it, and go on to the other end at
-  either end. Home and End go to the first and the last option.
+- A group takes one Tab stop. Focus lands on the option that is on, or on the first option when none is on, and the next Tab leaves the group.
+- The arrow keys move focus to the next or the previous option without pressing it, and go on to the other end at either end. Home and End go to the first and the last option.
 - A click, or Enter or Space on the focused option, presses it.
-- In a group of one choice, pressing an option turns the one that was on off. Pressing the option that is on turns it
-  off too, which leaves no option on.
+- In a group of one choice, pressing an option turns the one that was on off. Pressing the option that is on turns it off too, which leaves no option on.
 - A group of one choice that keeps one option on leaves that option on when it is pressed.
 - In a group of several, pressing an option turns that option on or off and leaves the others as they are.
-- A screen reader hears a group of one choice as a group of radio buttons, each selected or not. It hears a group of
-  several as a group of buttons, each pressed or not.
+- A screen reader hears a group of one choice as a group of radio buttons, each selected or not. It hears a group of several as a group of buttons, each pressed or not.
 
 ### States and feedback
 
@@ -66,8 +56,7 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 - Which options the group holds, and their order.
 - Whether an option shows an icon, a label, or both.
 - Which option starts on.
-- Whether a group of one choice keeps one option on. A switch between layouts keeps one, because the screen shows
-  nothing with none on.
+- Whether a group of one choice keeps one option on. A switch between layouts keeps one, because the screen shows nothing with none on.
 - What each option changes on the screen, and whether the choice is remembered for the next visit.
 
 ## Options
@@ -139,16 +128,13 @@ Grid in a score card. With several options on, it fits the formats of a text, su
 ## Composition
 
 - A switch between a list's layouts goes in the [List Toolbar](list-toolbar.md). Write each option's label as [Copy](../foundations/copy.md) sets.
-- A group is a `ToggleGroup` of `ToggleGroupItem`s, each with a `value`. Set `variant`, `size`, and `spacing` on the
-  group, not on each option.
+- A group is a `ToggleGroup` of `ToggleGroupItem`s, each with a `value`. Set `variant`, `size`, and `spacing` on the group, not on each option.
 - A group takes an `aria-label` that names what it switches, such as "Layout".
-- A group of one choice that keeps one option on, such as a switch between layouts, takes `required`. Pressing the
-  option that is on then sends no change.
-- An icon option sits in a [`Tooltip`](tooltip.md) and takes an `aria-label` with the same text, as the icon button rule
-  on Button says.
+- A group of one choice that keeps one option on, such as a switch between layouts, takes `required`. Pressing the option that is on then sends no change.
+- An icon option sits in a [`Tooltip`](tooltip.md) and takes an `aria-label` with the same text, as the icon button rule on Button says.
 - A switch between layouts of a list is a child of the [`ListToolbar`](list-toolbar.md).
 
-<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:967e75627a3b -->
+<!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:29c5d00a3000 -->
 
 ## Usage
 
@@ -158,16 +144,16 @@ import { ToggleGroup, ToggleGroupItem } from "aperia-ds5"
 
 ```tsx
 <ToggleGroup type="single" defaultValue="center">
-  <ToggleGroupItem value="left" aria-label="Align left">
+  <ToggleGroupItem value="left" aria-label="Align Left">
     <AlignLeftIcon />
   </ToggleGroupItem>
-  <ToggleGroupItem value="center" aria-label="Align center">
+  <ToggleGroupItem value="center" aria-label="Align Center">
     <AlignCenterIcon />
   </ToggleGroupItem>
-  <ToggleGroupItem value="right" aria-label="Align right">
+  <ToggleGroupItem value="right" aria-label="Align Right">
     <AlignRightIcon />
   </ToggleGroupItem>
-  <ToggleGroupItem value="justify" aria-label="Align justify">
+  <ToggleGroupItem value="justify" aria-label="Align Justify">
     <AlignJustifyIcon />
   </ToggleGroupItem>
 </ToggleGroup>
@@ -191,16 +177,16 @@ import { ToggleGroup, ToggleGroupItem } from "aperia-ds5"
 export function ToggleGroupDemo() {
   return (
     <ToggleGroup type="single" defaultValue="center">
-      <ToggleGroupItem value="left" aria-label="Align left">
+      <ToggleGroupItem value="left" aria-label="Align Left">
         <AlignLeftIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Align center">
+      <ToggleGroupItem value="center" aria-label="Align Center">
         <AlignCenterIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="Align right">
+      <ToggleGroupItem value="right" aria-label="Align Right">
         <AlignRightIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem value="justify" aria-label="Align justify">
+      <ToggleGroupItem value="justify" aria-label="Align Justify">
         <AlignJustifyIcon />
       </ToggleGroupItem>
     </ToggleGroup>

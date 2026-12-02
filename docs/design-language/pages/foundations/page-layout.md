@@ -61,74 +61,62 @@ The rules run in order, and the first one that fits decides.
 
 ### Start every page with its page header
 
-A page that opens with anything else leaves users unsure which page they are on. See the rule on naming the page
-once, on [Page Header](../patterns/page-header.md), for the one case where a page may skip it.
+A page that opens with anything else leaves users unsure which page they are on. See the rule on naming the page once, on [Page Header](../patterns/page-header.md), for the one case where a page may skip it.
 
 - **Do:** Put the page header above every other section, even on a page that fills the pane, such as a board.
 - **Don't:** Leave a page without a title.
 
 ### Space a page's sections evenly
 
-Place each section straight in the page column, with no margin of its own and no box around two sections. The page
-column then puts the same space between every pair, the step on [Spacing and Sizes](spacing-and-sizes.md). Two sections
-in one box touch, and a section with no space under it reads as part of the next one.
+Place each section straight in the page column, with no margin of its own and no box around two sections. The page column then puts the same space between every pair, the step on [Spacing and Sizes](spacing-and-sizes.md). Two sections in one box touch, and a section with no space under it reads as part of the next one.
 
 - **Do:** Give each part of a page its own section, such as the page header, a row of tiles, and a card.
 - **Don't:** Wrap a page's title and its search box in one box, so they touch.
 
 ### Put the page's own work in the main column
 
-Put the work's context in the side column, such as related records and contacts. Users then read the work first and
-find the context beside it.
+Put the work's context in the side column, such as related records and contacts. Users then read the work first and find the context beside it.
 
 - **Do:** Keep every part of the page's own work in the main column, such as a record's details and its tasks.
 - **Don't:** Add a side column for sections that are the page's own work.
 
 ### Keep one scroll
 
-When a list on a page has more than 10 items, show its latest 10, then View All, which opens every item in a sheet. A
-section that scrolls up and down on its own catches the mouse wheel, and the page stops moving.
+When a list on a page has more than 10 items, show its latest 10, then View All, which opens every item in a sheet. A section that scrolls up and down on its own catches the mouse wheel, and the page stops moving.
 
 - **Do:** Let content wider than its section scroll sideways inside the section, such as a wide table in a card.
 - **Don't:** Give a section a fixed height that makes its content scroll on its own.
 
 ### Keep a page's own content out of the pane header
 
-Put everything that belongs to one page in its sections, such as its title in the page header and its filters in the
-list toolbar. The pane header then shows only where users are, the same way on every page.
+Put everything that belongs to one page in its sections, such as its title in the page header and its filters in the list toolbar. The pane header then shows only where users are, the same way on every page.
 
 - **Do:** Show "Prospects / Northwind Payments" in the pane header.
 - **Don't:** Put a record's status chip or an Add button in the pane header.
 
 ### Stack a split's sections in its columns
 
-In a 9/3 or a 3/6/3, each column holds its own sections, one under another, and each section is as tall as its
-content. A section that runs across the page under the columns leaves an empty gap under the shorter column.
+In a 9/3 or a 3/6/3, each column holds its own sections, one under another, and each section is as tall as its content. A section that runs across the page under the columns leaves an empty gap under the shorter column.
 
 - **Do:** End each column where its last section ends, even when the columns end at different heights.
 - **Don't:** Stretch a section in the shorter column down to the height of the longer one.
 
 ### Pair sections that keep one height
 
-Both parts of a 6/6 take the taller one's height, so the section under them starts on one line. Pair sections whose
-content has a set height, such as two charts. A section that grows with its content leaves blank space beside one of a
-set height.
+Both parts of a 6/6 take the taller one's height, so the section under them starts on one line. Pair sections whose content has a set height, such as two charts. A section that grows with its content leaves blank space beside one of a set height.
 
 - **Do:** Pair two sections of one kind and one height, such as two charts by month.
 - **Don't:** Pair a section that grows, such as a list of tasks, with one of a set height, such as a chart.
 
 ## Composition
 
-- [`AppHeader`](../components/app-shell.md) is the pane header, and `AppContent` inside it is the page column. Each
-  section of a page is a direct child of `AppContent`, with no margin of its own.
+- [`AppHeader`](../components/app-shell.md) is the pane header, and `AppContent` inside it is the page column. Each section of a page is a direct child of `AppContent`, with no margin of its own.
 - `PageHeader` is the first section, and its title fills the last crumb of the breadcrumb.
 - The breadcrumb starts with the page's section and ends with the page's title. A section's own page shows its title alone, and a page outside every section shows the product name. See [App Shell](app-shell.md) for the zones around the pane.
 - A record that belongs to another record shows the parent record's page in its breadcrumb, wherever users came from.
 - A record page puts its tiles before its cards, and a list page puts its toolbar before its table or board.
 - `AppContent` centers the page column and caps its width. `FullWidth` anywhere in a page gives the page the whole pane.
-- Build a split from Tailwind's grid classes on `grid-cols-12`, with its parts side by side from `@min-page-lg:`, the
-  page column's container step on `AppContent`. A split follows the page column's width, not the window's, so it
-  still stacks correctly when the sidebar is open or a pane sits beside it, as the column-width rule on [Screen Sizes](screen-sizes.md) asks.
+- Build a split from Tailwind's grid classes on `grid-cols-12`, with its parts side by side from `@min-page-lg:`, the page column's container step on `AppContent`. A split follows the page column's width, not the window's, so it still stacks correctly when the sidebar is open or a pane sits beside it, as the column-width rule on [Screen Sizes](screen-sizes.md) asks.
 - A split is a direct child of `AppContent`, so the query measures the page column and no container inside it.
 - A split of columns is `items-start`, so each column ends where its sections end. A 6/6 keeps the grid's own stretch.
 
@@ -144,8 +132,6 @@ set height.
 <div className="grid grid-cols-[minmax(0,1fr)] gap-4 @min-page-lg:grid-cols-2">{/* two sections */}</div>
 ```
 
-- Two sections that grow, such as two lists, sit side by side only at the foot of a page or a column, as an
-  `items-start` split.
+- Two sections that grow, such as two lists, sit side by side only at the foot of a page or a column, as an `items-start` split.
 - See the column-width rule on [Screen Sizes](screen-sizes.md) for the other widths where a page's sections change.
-- For the layout inside a section, see the page for its content, such as [Card](../components/card.md) or
-  [Data Table](../components/data-table.md).
+- For the layout inside a section, see the page for its content, such as [Card](../components/card.md) or [Data Table](../components/data-table.md).

@@ -1,29 +1,22 @@
 # Input Group
 
-An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one border, so users
-read them as one field.
+An input group keeps what goes with a typed value, such as a unit, an icon, or a button, inside one border, so users read them as one field.
 
 ## When to use
 
 Use an input group when both of these hold:
 - Users type the value, on one line or on several.
-- Something goes with the value, such as a unit, an icon, a button, or a title, and either stays in view while users
-  type or acts on the value.
+- Something goes with the value, such as a unit, an icon, a button, or a title, and either stays in view while users type or acts on the value.
 
 It fits a search with its icon, a rate with its %, a secret with a Show button, and a message box with a Send button.
 
 ## When not to use
 
-- For a value with nothing beside it, use an [Input](input.md) or a [Textarea](textarea.md). A name for the whole
-  field, such as Commission, is the field's label above it, not an addon.
-- For a dollar amount, which adds the $ and the commas as users type, use a [Money Input](money-input.md). A $ in an
-  addon only shows the sign.
-- For a search over a list, which sits on the list's toolbar and filters at once, use the
-  [List Toolbar](list-toolbar.md).
-- For a value users pick from records they search, such as a prospect, use a [Combobox](combobox.md). A group holds
-  text users type.
-- For an action on the whole form or record, such as Save, use a [Button](button.md) in the form's footer. A button in a
-  group acts only on its value.
+- For a value with nothing beside it, use an [Input](input.md) or a [Textarea](textarea.md). A name for the whole field, such as Commission, is the field's label above it, not an addon.
+- For a dollar amount, which adds the $ and the commas as users type, use a [Money Input](money-input.md). A $ in an addon only shows the sign.
+- For a search over a list, which sits on the list's toolbar and filters at once, use the [List Toolbar](list-toolbar.md).
+- For a value users pick from records they search, such as a prospect, use a [Combobox](combobox.md). A group holds text users type.
+- For an action on the whole form or record, such as Save, use a [Button](button.md) in the form's footer. A button in a group acts only on its value.
 
 ## Principles
 
@@ -34,22 +27,17 @@ It fits a search with its icon, a rate with its %, a secret with a Show button, 
 
 ### Layout and sizing
 
-- A group spans its container, so the app sets a narrower width for a short value, such as a percent. The control takes
-  the width the addons leave, and a longer value scrolls inside it.
-- A group with several lines of text starts as tall as its text box and grows as users type, until the text is 240px tall
-  at every width. Past that the text scrolls inside the group, and a title above it or buttons under it stay in view.
+- A group spans its container, so the app sets a narrower width for a short value, such as a percent. The control takes the width the addons leave, and a longer value scrolls inside it.
+- A group with several lines of text starts as tall as its text box and grows as users type, until the text is 240px tall at every width. Past that the text scrolls inside the group, and a title above it or buttons under it stay in view.
 - Its text takes an input's size, by the text-size sentence on [Input](input.md).
 - On a touch screen, the group is 36px tall and takes taps 2px past its border, 40px in all, and a button in it keeps its size and takes taps on an area at least 40px wide and tall. With a mouse, the group is 32px.
 - On a touch screen, a tap 1px outside the field's border still lands in its input. With a mouse, a click there does not.
 
 ### Interaction
 
-- A click on an addon's icon or text puts the cursor in the control. A click on a button in an addon runs the button and
-  leaves the cursor where it was.
-- Tab moves from the control to a button after it, and on from there. A button in a group does not submit its form
-  unless the app sets it to.
-- A screen reader reads the control by its label. It announces the group and each addon as a group with no name of its
-  own.
+- A click on an addon's icon or text puts the cursor in the control. A click on a button in an addon runs the button and leaves the cursor where it was.
+- Tab moves from the control to a button after it, and on from there. A button in a group does not submit its form unless the app sets it to.
+- A screen reader reads the control by its label. It announces the group and each addon as a group with no name of its own.
 - Tab skips a group's disabled control. It stops on a read-only control, whose text users can select but not change.
 - In a text box, Enter adds a line and leaves the form unsubmitted.
 
@@ -112,17 +100,11 @@ The rules run in order.
 
 ## Composition
 
-- A group is `InputGroup` holding `InputGroupInput`, or `InputGroupTextarea` for several lines, and an `InputGroupAddon`
-  for each addon. An addon holds `InputGroupText` for a prefix or a unit, an icon, or an `InputGroupButton`.
-- A button in the group is an `InputGroupButton`, never a [`Button`](button.md), so it fits inside the border. It is a
-  `ghost` button, and takes `variant="outline"` or `"default"` for a Send under a text box. An icon button takes an
-  `aria-label` with its action. A button that sends the form takes `type="submit"`.
-- A labeled group sits in a [`Field`](field.md), with the `FieldLabel`'s `htmlFor` set to the control's `id`. A group
-  with no label in view takes an `aria-label` on its control. See [Accessibility](../foundations/accessibility.md).
-- An error is `aria-invalid` on the control, which reddens the whole group, with a `FieldError` under it. See
-  [Errors and Validation](../foundations/errors-and-validation.md) for when the form shows it.
-- A figure takes `inputMode` and stays text, as the rule on [Input](input.md) says, with `tabular-nums` where it is a
-  count.
+- A group is `InputGroup` holding `InputGroupInput`, or `InputGroupTextarea` for several lines, and an `InputGroupAddon` for each addon. An addon holds `InputGroupText` for a prefix or a unit, an icon, or an `InputGroupButton`.
+- A button in the group is an `InputGroupButton`, never a [`Button`](button.md), so it fits inside the border. It is a `ghost` button, and takes `variant="outline"` or `"default"` for a Send under a text box. An icon button takes an `aria-label` with its action. A button that sends the form takes `type="submit"`.
+- A labeled group sits in a [`Field`](field.md), with the `FieldLabel`'s `htmlFor` set to the control's `id`. A group with no label in view takes an `aria-label` on its control. See [Accessibility](../foundations/accessibility.md).
+- An error is `aria-invalid` on the control, which reddens the whole group, with a `FieldError` under it. See [Errors and Validation](../foundations/errors-and-validation.md) for when the form shows it.
+- A figure takes `inputMode` and stays text, as the rule on [Input](input.md) says, with `tabular-nums` where it is a count.
 - A group takes its width as a class, such as `w-24`.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:6f379fe8d1c7 -->

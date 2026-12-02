@@ -8,18 +8,13 @@ Use an avatar when both of these hold:
 - The thing is a record with an identity of its own, such as a person, a company, a product, or a team.
 - Users find the record faster by its picture than by reading its name, or the name is not in view.
 
-It fits beside a name in a table cell, a list, a picker row, or a card, such as an owner or a contact. It also fits the
-record in a page header, the account in the sidebar, and a stack of pictures. An empty avatar fits a record that has no one
-yet, such as an unassigned owner.
+It fits beside a name in a table cell, a list, a picker row, or a card, such as an owner or a contact. It also fits the record in a page header, the account in the sidebar, and a stack of pictures. An empty avatar fits a record that has no one yet, such as an unassigned owner.
 
 ## When not to use
 
-- For a symbol of an action, a file type, or a thing without an identity of its own, such as a plus or a document, use an
-  [icon](../foundations/icons.md).
-- For a status or a count shown as text, such as Active or 3, use a [Badge](badge.md). An avatar's own badge is a dot on
-  its corner that marks one state of that person, such as online.
-- For the picture of a file, such as a scanned page, use the image of an [Attachment](attachment.md). An avatar is a
-  record's identity, not a file's preview.
+- For a symbol of an action, a file type, or a thing without an identity of its own, such as a plus or a document, use an [icon](../foundations/icons.md).
+- For a status or a count shown as text, such as Active or 3, use a [Badge](badge.md). An avatar's own badge is a dot on its corner that marks one state of that person, such as online.
+- For the picture of a file, such as a scanned page, use the image of an [Attachment](attachment.md). An avatar is a record's identity, not a file's preview.
 
 ## Principles
 
@@ -27,17 +22,14 @@ yet, such as an unassigned owner.
 
 ## Behavior
 
-- While a picture loads, the avatar shows the initials, and the picture fades in over them once it has loaded. The
-  initials then hide behind the picture.
+- While a picture loads, the avatar shows the initials, and the picture fades in over them once it has loaded. The initials then hide behind the picture.
 - A picture that fails to load, or no picture, leaves the initials showing.
 - An empty avatar shows a dashed outline in the avatar's shape and no initials.
 - The initials scale with the avatar's size, and take the record's colors when the app gives them.
 - Avatars in a group overlap, each over the one before it, and the count at the end takes the avatars' size.
-- A badge sits on the lower right corner of the avatar as a plain dot at 24px wide and smaller. From 32px wide up, it can
-  hold an icon.
+- A badge sits on the lower right corner of the avatar as a plain dot at 24px wide and smaller. From 32px wide up, it can hold an icon.
 - An avatar takes no focus and no click. Tab passes it.
-- A screen reader hears an avatar with a label as an image with that name. Hovering over it shows the name in the
-  browser's own tooltip.
+- A screen reader hears an avatar with a label as an image with that name. Hovering over it shows the name in the browser's own tooltip.
 - A screen reader skips an avatar with no label, because the name beside it says who it is.
 - A badge is silent to a screen reader, with or without a label.
 - A group of avatars with no labels reaches a screen reader as its count alone, such as "+3".

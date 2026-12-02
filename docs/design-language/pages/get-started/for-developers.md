@@ -11,13 +11,9 @@ npm install aperia-ds5
 npx aperia-ds5 init
 ```
 
-`init` sets up the agent skill, which has agents read these pages before they change a screen. [Use the agent
-skill](#use-the-agent-skill) says what it writes and how the team uses it.
+`init` sets up the agent skill, which has agents read these pages before they change a screen. [Use the agent skill](#use-the-agent-skill) says what it writes and how the team uses it.
 
-The app installs React 19 and Tailwind CSS 4 itself. It installs `recharts` 3 when it draws charts and
-`@tanstack/react-table` 9 when it uses the data table. The library uses the app's copy of each one, because a second
-copy breaks hooks, tooltips, and axes with no error. Everything else, such as shadcn/ui, Radix UI, and Lucide icons,
-comes with the package.
+The app installs React 19 and Tailwind CSS 4 itself. It installs `recharts` 3 when it draws charts and `@tanstack/react-table` 9 when it uses the data table. The library uses the app's copy of each one, because a second copy breaks hooks, tooltips, and axes with no error. Everything else, such as shadcn/ui, Radix UI, and Lucide icons, comes with the package.
 
 ## Use the agent skill
 
@@ -32,8 +28,7 @@ What `init` writes, how Codex and Cursor use it, and version checks are in the R
 
 ## Set up the styles
 
-The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's
-classes. The `@source` path is relative to the stylesheet. The app's own CSS comes last.
+The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's classes. The `@source` path is relative to the stylesheet. The app's own CSS comes last.
 
 ```css
 @import "tailwindcss";
@@ -54,30 +49,23 @@ import { ThemeProvider } from "aperia-ds5/theme-provider"
 
 ## Load the font
 
-The library sets Inter as the font, with the device's own font as the fallback, but it does not download Inter. Inter is shared by every Aperia app; change it only with the design system team. The app
-loads Inter once, at its root, with the font loader it already uses. A Next.js app can use `next/font`, and any app can
-add a Google Fonts link to the page's head.
+The library sets Inter as the font, with the device's own font as the fallback, but it does not download Inter. Inter is shared by every Aperia app; change it only with the design system team. The app loads Inter once, at its root, with the font loader it already uses. A Next.js app can use `next/font`, and any app can add a Google Fonts link to the page's head.
 
-Load the regular, medium, semibold, and bold weights, because the components use all four. See
-[Typography](../foundations/typography.md) for where each weight goes.
+Load the regular, medium, semibold, and bold weights, because the components use all four. See [Typography](../foundations/typography.md) for where each weight goes.
 
 ## Set the viewport
 
-The page's head sets the viewport, so a phone shows the app at its own width and a software keyboard shrinks the page
-instead of covering it on Android:
+The page's head sets the viewport, so a phone shows the app at its own width and a software keyboard shrinks the page instead of covering it on Android:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
 ```
 
-A Next.js app sets it in its root layout's `viewport` export, with `interactiveWidget: "resizes-content"`. iPad and
-iPhone Safari ignore `interactive-widget` and open the keyboard over the page. Dialogs, alert dialogs and sheets move
-above it on their own, with nothing for the app to add.
+A Next.js app sets it in its root layout's `viewport` export, with `interactiveWidget: "resizes-content"`. iPad and iPhone Safari ignore `interactive-widget` and open the keyboard over the page. Dialogs, alert dialogs and sheets move above it on their own, with nothing for the app to add.
 
 ## Wire the shell
 
-The shell goes in the app's root layout, once ([App Shell](../foundations/app-shell.md)). The sidebar is the app's
-own `components/layout/app-sidebar.tsx`, built from the Sidebar parts as [Sidebar](../components/sidebar.md) shows.
+The shell goes in the app's root layout, once ([App Shell](../foundations/app-shell.md)). The sidebar is the app's own `components/layout/app-sidebar.tsx`, built from the Sidebar parts as [Sidebar](../components/sidebar.md) shows.
 
 ```tsx
 import Link from "next/link"
@@ -99,8 +87,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar"
 </TooltipProvider>
 ```
 
-Each page then starts with `PageHeader`. See App Shell for a shell with a top bar, and
-[Page Layout](../foundations/page-layout.md) for the parts of a page.
+Each page then starts with `PageHeader`. See App Shell for a shell with a top bar, and [Page Layout](../foundations/page-layout.md) for the parts of a page.
 
 ## Import components
 
@@ -116,11 +103,8 @@ Components come from the package's root. Charts, the data table, and the helpers
 | `aperia-ds5/utils` | `cn()`, which joins class names |
 | `aperia-ds5/theme-provider` | `ThemeProvider` |
 
-An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps a component
-in its own copy or restyles it in the app's CSS, so every app gets the library's fixes.
+An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps a component in its own copy or restyles it in the app's CSS, so every app gets the library's fixes.
 
 ## Where to read
 
-Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page
-has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches
-every app at once, with no new version of aperia-ds5.
+Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5.

@@ -9,20 +9,15 @@ Use a button when all of these hold:
 - Users press it once to start the action, and the screen shows the result. It does not stay on or off afterward.
 - It names its action in a label, or in a picture users know, such as a pencil for Edit.
 
-It fits the actions of a page header, a list toolbar, a card, a sheet's footer, and a dialog, such as Save, Add Task, or
-Export. It also fits an icon button for an action users know by its picture, such as Edit or More Actions.
+It fits the actions of a page header, a list toolbar, a card, a sheet's footer, and a dialog, such as Save, Add Task, or Export. It also fits an icon button for an action users know by its picture, such as Edit or More Actions.
 
 ## When not to use
 
-- For a state that users read and do not press, such as Active or Overdue, use a [Badge](badge.md). A state drawn as a
-  button gets pressed by users who expect something to happen.
-- For a setting that stays on or off after users press it, such as Bold, use a [Toggle](toggle.md). A button returns
-  to rest after a press.
+- For a state that users read and do not press, such as Active or Overdue, use a [Badge](badge.md). A state drawn as a button gets pressed by users who expect something to happen.
+- For a setting that stays on or off after users press it, such as Bold, use a [Toggle](toggle.md). A button returns to rest after a press.
 - For a setting that saves as it flips, such as a notification, use a [Switch](switch.md).
-- For the less frequent actions of a record or a row, such as Duplicate and Archive, which users choose among, use a
-  [Dropdown Menu](dropdown-menu.md) behind More Actions. A button starts one action, and a menu holds several.
-- For two actions joined into one control, such as Export with a menu of formats, use a
-  [Button Group](button-group.md).
+- For the less frequent actions of a record or a row, such as Duplicate and Archive, which users choose among, use a [Dropdown Menu](dropdown-menu.md) behind More Actions. A button starts one action, and a menu holds several.
+- For two actions joined into one control, such as Export with a menu of formats, use a [Button Group](button-group.md).
 
 ## Principles
 
@@ -35,8 +30,7 @@ Export. It also fits an icon button for an action users know by its picture, suc
 
 - A button is as wide as its label and icon, and its label stays on one line, so a long label makes the button wider.
 - An icon button is square, the height of the text button of its size.
-- A button keeps its size on a narrow screen. The screen around it, such as a page header, decides what folds into
-  More Actions. See [Screen Sizes](../foundations/screen-sizes.md).
+- A button keeps its size on a narrow screen. The screen around it, such as a page header, decides what folds into More Actions. See [Screen Sizes](../foundations/screen-sizes.md).
 - On a touch screen, every size looks at least 36px tall, and an icon button 36px wide, and takes taps on an area 2px past its border, 40px in all. xs and icon-xs keep their 24px look and take taps on 40px. With a mouse, each size keeps its height.
 - On a touch screen, a button in a table row or heading, or in an item's actions, keeps its size so the row does not grow, and takes taps on an area at least 40px wide and tall.
 
@@ -44,9 +38,7 @@ Export. It also fits an icon button for an action users know by its picture, suc
 
 - A click, or Enter or Space while the button has focus, presses it. Tab moves focus onto it.
 - A disabled button takes no click and no focus, so Tab skips it.
-- A button disabled for a reason cannot take focus, so the tooltip around it does. Hover or focus on the tooltip opens
-  the reason, Escape closes it, and pressing the button does nothing. See
-  [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- A button disabled for a reason cannot take focus, so the tooltip around it does. Hover or focus on the tooltip opens the reason, Escape closes it, and pressing the button does nothing. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - An icon button inside a tooltip opens the tooltip on hover and on keyboard focus.
 
 ### States and feedback
@@ -63,8 +55,7 @@ Export. It also fits an icon button for an action users know by its picture, suc
 - Which actions each area has, and which one is its Primary.
 - Whether a button shows an icon before its label.
 - Which icon an icon button shows. See [Icons](../foundations/icons.md).
-- Whether a button that starts a long task shows a spinner while it waits. See
-  [Saving and Feedback](../foundations/saving-and-feedback.md).
+- Whether a button that starts a long task shows a spinner while it waits. See [Saving and Feedback](../foundations/saving-and-feedback.md).
 
 ## Options
 
@@ -92,9 +83,7 @@ Export. It also fits an icon button for an action users know by its picture, suc
 | `icon` | 32px · touch 36px (taps 40px) | An icon button beside text buttons or fields, such as More Actions |
 | `icon-lg` | 36px · touch 36px (taps 40px) | An icon button beside an `lg` button |
 
-A button inside a field, such as an input group's or a chip's, and a button in a table row, a table heading or an
-item's actions, keeps its mouse size on a touch screen and takes taps on a 40px area around it, so the field or the row
-does not grow.
+A button inside a field, such as an input group's or a chip's, and a button in a table row, a table heading or an item's actions, keeps its mouse size on a touch screen and takes taps on a 40px area around it, so the field or the row does not grow.
 
 ## Choosing a variant
 
@@ -122,43 +111,35 @@ The rules run in order, and the first one that fits decides.
 
 ### Give every icon button a tooltip
 
-The tooltip names the action for users who cannot tell what the icon means. Give the button an `aria-label` with the
-same text, so a screen reader reads its name.
+The tooltip names the action for users who cannot tell what the icon means. Give the button an `aria-label` with the same text, so a screen reader reads its name.
 
 - **Do:** Give an icon button a tooltip that names the action, such as "Edit Task".
 - **Don't:** Rely on an `aria-label` alone, which gives sighted users no name.
 
 ### Use one primary button per area
 
-An area is a page header, a card, a sheet, or a dialog. A list toolbar belongs to its page header's area, so a list
-page has one Primary, the toolbar's Add. An area with no main action has no Primary, and its actions are Outline, such
-as a card whose only action is Add.
+An area is a page header, a card, a sheet, or a dialog. A list toolbar belongs to its page header's area, so a list page has one Primary, the toolbar's Add. An area with no main action has no Primary, and its actions are Outline, such as a card whose only action is Add.
 
 - **Do:** Give an area one Primary and make its other actions Outline, such as Cancel beside Save.
 - **Don't:** Put two Primary buttons side by side, such as Save and Save and Add Another.
 
 ### End a row of buttons with its primary action
 
-Put Cancel just before it. A dismiss or remove ×, such as a toast's or a filter row's, is the one thing after it, at the
-rightmost edge. A sheet's Delete sits apart at the start of the footer. See the rule on Delete's fixed place on
-[Confirmations and Delete](../patterns/confirmations-and-delete.md).
+Put Cancel just before it. A dismiss or remove ×, such as a toast's or a filter row's, is the one thing after it, at the rightmost edge. A sheet's Delete sits apart at the start of the footer. See the rule on Delete's fixed place on [Confirmations and Delete](../patterns/confirmations-and-delete.md).
 
 - **Do:** End a row with the Primary and put Cancel just before it, such as Cancel, then Save Changes.
 - **Don't:** Put the Primary first, such as Save Changes before Cancel.
 
 ### Choose the variant by its job, not its look
 
-A variant says what an action is, so the same action takes the same variant on every screen. An action that clears or
-removes something but loses no saved data, such as Clear Filters, is not red. The destructive-color rule on
-[Confirmations and Delete](../patterns/confirmations-and-delete.md) says when red is right.
+A variant says what an action is, so the same action takes the same variant on every screen. An action that clears or removes something but loses no saved data, such as Clear Filters, is not red. The destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md) says when red is right.
 
 - **Do:** Give a footer's Cancel the Outline variant everywhere, such as in a sheet and in a dialog.
 - **Don't:** Pick a variant for its look, such as Ghost or Secondary for Cancel beside the Primary.
 
 ### Take a button's look from its variant and size
 
-A class that recolors or resizes a button makes the same action look different from one screen to the next. A red one
-also skips the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md).
+A class that recolors or resizes a button makes the same action look different from one screen to the next. A red one also skips the destructive-color rule on [Confirmations and Delete](../patterns/confirmations-and-delete.md).
 
 - **Do:** Use the `destructive` variant for an action that loses saved data, such as Delete Stage.
 - **Don't:** Color another variant red with a class, such as a Ghost Remove colored red.
@@ -167,8 +148,7 @@ also skips the destructive-color rule on [Confirmations and Delete](../patterns/
 
 Labels that do not line up make a dense row look broken.
 
-- **Do:** Give the buttons and fields of one row the same height, such as an Export button at `default` beside a search
-  field.
+- **Do:** Give the buttons and fields of one row the same height, such as an Export button at `default` beside a search field.
 - **Don't:** Mix heights in one row, such as a `sm` Export beside a `default` search field.
 
 ## Reference
@@ -187,16 +167,12 @@ Labels that do not line up make a dense row look broken.
 
 ## Composition
 
-- An icon button is a `Button` with an icon and `size="icon"` or `size="icon-sm"`, inside a [`Tooltip`](tooltip.md). The
-  `TooltipTrigger` takes `asChild`.
+- An icon button is a `Button` with an icon and `size="icon"` or `size="icon-sm"`, inside a [`Tooltip`](tooltip.md). The `TooltipTrigger` takes `asChild`.
 - A button disabled for a reason is a `disabled` `Button` inside [`ReasonTooltip`](reason-tooltip.md).
-- A button that starts a task users wait on takes `disabled` and a [`Spinner`](spinner.md) with
-  `data-icon="inline-start"` before its label, and keeps its label. See
-  [Saving and Feedback](../foundations/saving-and-feedback.md).
+- A button that starts a task users wait on takes `disabled` and a [`Spinner`](spinner.md) with `data-icon="inline-start"` before its label, and keeps its label. See [Saving and Feedback](../foundations/saving-and-feedback.md).
 - A button inside a form takes `type="button"` unless it submits the form.
 - A `link` button that opens a page takes `asChild` around the app's link, so users can open it in a new tab.
-- A sheet's footer is [`SheetForm`](sheet-form.md). A confirmation's buttons are `AlertDialogCancel` and
-  `AlertDialogAction` of an [`AlertDialog`](alert-dialog.md).
+- A sheet's footer is [`SheetForm`](sheet-form.md). A confirmation's buttons are `AlertDialogCancel` and `AlertDialogAction` of an [`AlertDialog`](alert-dialog.md).
 - A red action is the `destructive` variant, never another variant colored red with a class.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:33ddbe6639f6 -->

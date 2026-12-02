@@ -10,17 +10,14 @@ Use a label when a control sits outside a form's `Field`, and the label's words 
 
 ## When not to use
 
-- For a control in a form, use a [Field](field.md) with a `FieldLabel`, which adds the help text and the error line that
-  a bare label lacks.
-- For a heading or a caption that names no control, use plain text. A label that names no control does nothing when
-  users press it.
+- For a control in a form, use a [Field](field.md) with a `FieldLabel`, which adds the help text and the error line that a bare label lacks.
+- For a heading or a caption that names no control, use plain text. A label that names no control does nothing when users press it.
 
 ## Behavior
 
 - Pressing a label focuses the text control it names, or toggles the checkbox, radio button, or switch it names.
 - A label wraps onto more lines when its text is longer than its box, and its text cannot be selected.
-- A label around a checkbox, a radio button, or a switch is a row 36px tall on a touch screen, so a finger lands on it.
-  A label beside the control keeps its text's height.
+- A label around a checkbox, a radio button, or a switch is a row 36px tall on a touch screen, so a finger lands on it. A label beside the control keeps its text's height.
 - A disabled control dims its label by half, and pressing the label does nothing.
 - A screen reader hears the label's text as the control's name.
 
@@ -32,17 +29,14 @@ Use a label when a control sits outside a form's `Field`, and the label's words 
 
 ### Link every label to its control
 
-Set the label's `htmlFor` to the control's `id`, or wrap the control in the label. A label that is neither linked nor
-wrapping does not name the control. A screen reader then falls back on the placeholder, and pressing the label
-focuses nothing.
+Set the label's `htmlFor` to the control's `id`, or wrap the control in the label. A label that is neither linked nor wrapping does not name the control. A screen reader then falls back on the placeholder, and pressing the label focuses nothing.
 
 - **Do:** Link each label to its control, such as a Routing Number label to the routing number input.
 - **Don't:** Place a label above a control with nothing linking them.
 
 ### Wrap a choice and its text in one label
 
-Outside a `Field`, put the checkbox or the radio button and its text inside the `Label`, so the whole line is the tap
-target. A label around the text alone leaves a control that is hard to hit on a phone.
+Outside a `Field`, put the checkbox or the radio button and its text inside the `Label`, so the whole line is the tap target. A label around the text alone leaves a control that is hard to hit on a phone.
 
 - **Do:** Wrap a checkbox and its text in one label, so tapping the text checks it.
 - **Don't:** Put the checkbox and its text side by side, with the label on the text alone.

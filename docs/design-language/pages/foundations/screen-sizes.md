@@ -50,8 +50,7 @@ Fit a value too long for its space by the kind of text it is:
 
 ### Lay out a page by its column's width
 
-Change a page's sections at the page column's container steps, never at `md:` or `lg:`. A row of tiles changes at
-`@min-page-md`, and a split at `@min-page-lg`, as [Page Layout](page-layout.md) shows.
+Change a page's sections at the page column's container steps, never at `md:` or `lg:`. A row of tiles changes at `@min-page-md`, and a split at `@min-page-lg`, as [Page Layout](page-layout.md) shows.
 
 - **Do:** Change a section's layout by the page column's width, such as four tiles in a row at `@min-page-md` and two to a row below it.
 - **Don't:** Change a section's layout by the window's width, such as four tiles in a row squeezed into a column that an open sidebar narrows.

@@ -262,7 +262,7 @@ const LocalOnly = import.meta.env.DEV
         : [...sections, { heading: changedHeading, body: "" }]
       return (
         <section
-          aria-label="Local notes"
+          aria-label="Local Notes"
           className="my-8 rounded-xl border border-dashed border-border p-5"
         >
           <p className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -403,7 +403,7 @@ export function DocumentationStatus() {
         size="sm"
         value={filter}
         onValueChange={(value) => setFilter(value as Filter)}
-        aria-label="Show the pages in a state"
+        aria-label="Show the Pages in a State"
         className="my-4 flex-wrap"
       >
         <ToggleGroupItem value="all">All pages ({ENTRIES.length})</ToggleGroupItem>

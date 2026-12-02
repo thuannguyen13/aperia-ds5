@@ -12,11 +12,8 @@ It fits a set of results that has pages but no list toolbar, such as the pages o
 
 ## When not to use
 
-- For a table or list of records, use a [List Pager](list-pager.md). It adds the count, chooses which page numbers show,
-  dims Previous on the first page and Next on the last with its reason, and gives each page its address. Pagination is
-  only the links, and the app builds the page numbers.
-- For a table with search, filters, and Sort, use a [Data Table](data-table.md), which draws a List Pager under its
-  rows.
+- For a table or list of records, use a [List Pager](list-pager.md). It adds the count, chooses which page numbers show, dims Previous on the first page and Next on the last with its reason, and gives each page its address. Pagination is only the links, and the app builds the page numbers.
+- For a table with search, filters, and Sort, use a [Data Table](data-table.md), which draws a List Pager under its rows.
 
 ## Behavior
 
@@ -28,14 +25,10 @@ It fits a set of results that has pages but no list toolbar, such as the pages o
 
 ### Interaction
 
-- Tab moves through every link in order, the current page's link included. Enter follows the link. Pagination does not
-  change pages itself, because each link goes where the app sends it.
-- A screen reader hears a navigation named "pagination". It hears the current page's link as the current page, and
-  Previous and Next as "Go to previous page" and "Go to next page".
-- Pagination does not turn off Previous on the first page or Next on the last. Each stays a working link until the app
-  leaves it out.
-- The ellipsis stands for skipped pages but is not a link. Users cannot click it or tab to it, and a screen reader
-  skips it.
+- Tab moves through every link in order, the current page's link included. Enter follows the link. Pagination does not change pages itself, because each link goes where the app sends it.
+- A screen reader hears a navigation named "pagination". It hears the current page's link as the current page, and Previous and Next as "Go to Previous Page" and "Go to Next Page".
+- Pagination does not turn off Previous on the first page or Next on the last. Each stays a working link until the app leaves it out.
+- The ellipsis stands for skipped pages but is not a link. Users cannot click it or tab to it, and a screen reader skips it.
 
 ## The app decides
 
@@ -77,8 +70,7 @@ The mark shows users which page they are on and tells a screen reader.
 
 ## Composition
 
-- `Pagination` holds a `PaginationContent`. Each link sits in a `PaginationItem`. `PaginationPrevious` and
-  `PaginationNext` go at the ends, `PaginationLink` is a number, and `PaginationEllipsis` stands for skipped pages.
+- `Pagination` holds a `PaginationContent`. Each link sits in a `PaginationItem`. `PaginationPrevious` and `PaginationNext` go at the ends, `PaginationLink` is a number, and `PaginationEllipsis` stands for skipped pages.
 - The current page's `PaginationLink` takes `isActive`. Each link takes the `href` of its page.
 - A list's own footer is [`ListPager`](list-pager.md), built from these parts.
 

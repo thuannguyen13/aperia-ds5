@@ -6,24 +6,17 @@ A switch lets users turn a setting on or off and see at a glance whether it is o
 
 Use a switch when both of these hold:
 - The setting has two states, on and off, and the switch shows which one it is in now.
-- The change takes effect as the switch flips, with no Save after it. This is Aperia's convention for a setting, because
-  a change with no button to press has to be real the moment it shows. See
-  [Saving and Feedback](../foundations/saving-and-feedback.md).
+- The change takes effect as the switch flips, with no Save after it. This is Aperia's convention for a setting, because a change with no button to press has to be real the moment it shows. See [Saving and Feedback](../foundations/saving-and-feedback.md).
 
-It fits a notification for each event and channel in a grid, and a filter on a list toolbar, such as Active Only. It
-also fits a source that users turn on or off in a panel, and a chart's Show Grid.
+It fits a notification for each event and channel in a grid, and a filter on a list toolbar, such as Active Only. It also fits a source that users turn on or off in a panel, and a chart's Show Grid.
 
 ## When not to use
 
-- For a yes or no that is saved with a form, use a [Checkbox](checkbox.md). A form waits for its Save, so a switch in
-  it would show a change as made before it is saved.
-- For one value from a list of options, use a [Select](select.md), or a [Radio Group](radio-group.md) when every option
-  stays in view. A switch has exactly two states and no other value.
-- For a tool that stays on in a toolbar, such as Bold, use a [Toggle](toggle.md). A toggle is a button that shows it is
-  on by being pressed, and a switch is a track beside its label.
+- For a yes or no that is saved with a form, use a [Checkbox](checkbox.md). A form waits for its Save, so a switch in it would show a change as made before it is saved.
+- For one value from a list of options, use a [Select](select.md), or a [Radio Group](radio-group.md) when every option stays in view. A switch has exactly two states and no other value.
+- For a tool that stays on in a toolbar, such as Bold, use a [Toggle](toggle.md). A toggle is a button that shows it is on by being pressed, and a switch is a track beside its label.
 - For a pick between named views, such as Board and Table, use a [Toggle Group](toggle-group.md).
-- For a setting inside a menu, such as a column a table shows, use a [Dropdown Menu](dropdown-menu.md) with a checkbox
-  item. The menu shows the state with a check, so a switch inside an item adds a second control.
+- For a setting inside a menu, such as a column a table shows, use a [Dropdown Menu](dropdown-menu.md) with a checkbox item. The menu shows the state with a check, so a switch inside an item adds a second control.
 
 ## Principles
 
@@ -90,16 +83,11 @@ The rules run in order.
 
 - In a grid, each switch has a word for its state beside it, such as Yes or No.
 - A switch never takes a status color, as the status-color rule on [Status](../patterns/status.md) sets, and color is never its only sign, as the color rule on [Accessibility](../foundations/accessibility.md) sets.
-- A setting row is a [`Field`](field.md) with `orientation="horizontal"`. Put a `FieldContent` with the `FieldLabel`
-  and a `FieldDescription` first, then the `Switch`. Add no margin or `ml-auto` to the switch.
-- A filter on a list toolbar is a field of the `boolean` type in [`ListToolbar`](list-toolbar.md), which builds the
-  switch with its label.
-- A switch in a grid is a `Switch` with `size="sm"` in a [`Table`](table.md) cell, inside a [`Label`](label.md) with
-  its Yes or No. Name it by its row and its column. See the naming rule on Table.
-- A switch that cannot be changed says why in a [`ReasonTooltip`](reason-tooltip.md). See
-  [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
-- A switch that saves on change takes `disabled` while the save runs, and returns to its saved value when the save is
-  refused. See [Errors and Validation](../foundations/errors-and-validation.md).
+- A setting row is a [`Field`](field.md) with `orientation="horizontal"`. Put a `FieldContent` with the `FieldLabel` and a `FieldDescription` first, then the `Switch`. Add no margin or `ml-auto` to the switch.
+- A filter on a list toolbar is a field of the `boolean` type in [`ListToolbar`](list-toolbar.md), which builds the switch with its label.
+- A switch in a grid is a `Switch` with `size="sm"` in a [`Table`](table.md) cell, inside a [`Label`](label.md) with its Yes or No. Name it by its row and its column. See the naming rule on Table.
+- A switch that cannot be changed says why in a [`ReasonTooltip`](reason-tooltip.md). See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
+- A switch that saves on change takes `disabled` while the save runs, and returns to its saved value when the save is refused. See [Errors and Validation](../foundations/errors-and-validation.md).
 - Add no color class to a switch. The primary color is the on color in every app.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:7feb05ae3339 -->

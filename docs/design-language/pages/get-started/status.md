@@ -1,7 +1,6 @@
 # Status
 
-Status shows in one place where the docs and the library stand, so anyone can see which pages are ready to follow and
-which still wait for review.
+Status shows in one place where the docs and the library stand, so anyone can see which pages are ready to follow and which still wait for review.
 
 ## At a glance
 
@@ -9,20 +8,15 @@ The counts come from the review list and from the code, so every build of the do
 
 ## Documentation
 
-Every page has a review state, which the owner sets in one list. The deployed site shows every page in full. A page that
-is not reviewed carries a Preview badge by its title and a line under its lead. The states and this page show only in
-the local Storybook.
+Every page has a review state, which the owner sets in one list. The deployed site shows every page in full. A page that is not reviewed carries a Preview badge by its title and a line under its lead. The states and this page show only in the local Storybook.
 
 ## Components
 
-Each component of the library appears with its stories, its guidance and that guidance's review state, its behavior
-tests, and its link to Figma. A component that apps do not import, such as a part that other components use inside, is
-marked as internal.
+Each component of the library appears with its stories, its guidance and that guidance's review state, its behavior tests, and its link to Figma. A component that apps do not import, such as a part that other components use inside, is marked as internal.
 
 ## Code Connect
 
-Code Connect links each Figma component to the code that builds it, so Dev Mode shows that code beside the design. Each
-Figma component maps to one template, `<kebab-name>.figma.ts`, beside its code component in `components/ui/<name>/`.
+Code Connect links each Figma component to the code that builds it, so Dev Mode shows that code beside the design. Each Figma component maps to one template, `<kebab-name>.figma.ts`, beside its code component in `components/ui/<name>/`.
 
 ### Publish Code Connect
 
@@ -37,8 +31,7 @@ npm run cc:audit                  # print a check of every template's Figma prop
 
 ## Removed
 
-Each component and page that left the library and the docs in 0.4.0 appears with what to use instead. The list comes
-from the release notes of 0.4.0.
+Each component and page that left the library and the docs in 0.4.0 appears with what to use instead. The list comes from the release notes of 0.4.0.
 
 ## Glossary
 

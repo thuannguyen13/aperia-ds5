@@ -6,25 +6,18 @@ A select lets users pick one value from a list of options that stays out of the 
 
 Use a select when all of these hold:
 - Users pick exactly one option, from up to 10.
-- The options are short labels that users recognize, not records they look up, such as a stage, a risk tier, or a
-  reason.
+- The options are short labels that users recognize, not records they look up, such as a stage, a risk tier, or a reason.
 - The options can stay out of sight until users open the list, because the space is short.
 
-It fits a field in a form, and a pick on a table row, such as what an import does with each row. It also fits a pick in
-a card's header or a page's toolbar that changes what the page shows, such as a dashboard's date range.
+It fits a field in a form, and a pick on a table row, such as what an import does with each row. It also fits a pick in a card's header or a page's toolbar that changes what the page shows, such as a dashboard's date range.
 
 ## When not to use
 
-- For more than 10 options, or for records such as prospects or users, which users find by typing, use a
-  [Combobox](combobox.md).
-- For a list that users add to while they pick, use a Combobox with an Add row, which opens the new record's form. A
-  select's list holds only values, so an action in it, such as Add or Edit, reads as one more value.
-- For a filter or the order of a list, which sit on the list's toolbar and apply at once, use the
-  [List Toolbar](list-toolbar.md)'s filters and its [Sort Control](sort-control.md).
-- For a few options that users compare side by side, which stay in view instead of in a list, use a
-  [Radio Group](radio-group.md).
-- For actions, such as Edit and Delete, which do something instead of setting a value, use a
-  [Dropdown Menu](dropdown-menu.md).
+- For more than 10 options, or for records such as prospects or users, which users find by typing, use a [Combobox](combobox.md).
+- For a list that users add to while they pick, use a Combobox with an Add row, which opens the new record's form. A select's list holds only values, so an action in it, such as Add or Edit, reads as one more value.
+- For a filter or the order of a list, which sit on the list's toolbar and apply at once, use the [List Toolbar](list-toolbar.md)'s filters and its [Sort Control](sort-control.md).
+- For a few options that users compare side by side, which stay in view instead of in a list, use a [Radio Group](radio-group.md).
+- For actions, such as Edit and Delete, which do something instead of setting a value, use a [Dropdown Menu](dropdown-menu.md).
 
 ## Principles
 
@@ -35,9 +28,7 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 ### Layout and sizing
 
 - A select is as wide as its picked option or its prompt, so its width changes with each pick, unless the app sets one.
-- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320px wide at
-  every width. An option too long for that width ends in "…" in the list and in the select. See the long-text rule on
-  [Screen Sizes](../foundations/screen-sizes.md).
+- The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320px wide at every width. An option too long for that width ends in "…" in the list and in the select. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - When there is no room below, the list opens above the select. A list taller than its room scrolls, with a scrollbar.
 - The list shows at most 10 options, and scrolls the rest.
 - On a phone, the same list opens on the page, not the device's own list.
@@ -46,22 +37,15 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 ### Interaction
 
 - A click on the select, or Enter, Space, or an arrow key while it has focus, opens the list.
-- Focus moves to the picked option as the list opens, or to the first option that can be picked when none is picked.
-  The arrow keys, Home, End, and typing move between options, including an option that cannot be picked.
-- While the keyboard is on an option that cannot be picked, the option shows the list's highlight and its reason opens
-  in a tooltip. Enter, Space, or a click on it picks nothing, and the list stays open.
+- Focus moves to the picked option as the list opens, or to the first option that can be picked when none is picked. The arrow keys, Home, End, and typing move between options, including an option that cannot be picked.
+- While the keyboard is on an option that cannot be picked, the option shows the list's highlight and its reason opens in a tooltip. Enter, Space, or a click on it picks nothing, and the list stays open.
 - Escape first closes an option's open reason, and a second Escape closes the list.
-- Enter, Space, or a click picks an option and closes the list. Escape or a click outside closes it with no change.
-  Either way, focus returns to the select.
+- Enter, Space, or a click picks an option and closes the list. Escape or a click outside closes it with no change. Either way, focus returns to the select.
 - Tab does nothing while the list is open.
-- Typing while the select has focus and its list is closed picks the first option that can be picked and starts with
-  those letters, without opening the list.
-- A screen reader hears the select with its label and its picked option. It hears each option as selected or not, and
-  an option that cannot be picked as unavailable, then its reason.
-- Tab still reaches a select that cannot be changed. Its list does not open by a click or a key, and typing does not
-  change its value.
-- A screen reader hears a select that cannot be changed as unavailable, with its label, its value, and its reason, when
-  the select names the line under it.
+- Typing while the select has focus and its list is closed picks the first option that can be picked and starts with those letters, without opening the list.
+- A screen reader hears the select with its label and its picked option. It hears each option as selected or not, and an option that cannot be picked as unavailable, then its reason.
+- Tab still reaches a select that cannot be changed. Its list does not open by a click or a key, and typing does not change its value.
+- A screen reader hears a select that cannot be changed as unavailable, with its label, its value, and its reason, when the select names the line under it.
 
 ### States and feedback
 
@@ -115,24 +99,21 @@ a card's header or a page's toolbar that changes what the page shows, such as a 
 
 ### Show a prompt until something is picked
 
-Write the prompt as "Pick a" or "Pick an" and the thing to pick, such as "Pick a stage". The prompt uses the same
-words as the error the field shows when the select is left empty. A select with nothing in it looks broken.
+Write the prompt as "Pick a" or "Pick an" and the thing to pick, such as "Pick a stage". The prompt uses the same words as the error the field shows when the select is left empty. A select with nothing in it looks broken.
 
 - **Do:** Show "Pick a" and the thing to pick in an empty select, such as "Pick a role".
 - **Don't:** Leave an empty select blank, or repeat the field's label as the prompt.
 
 ### Give an optional select an option for none
 
-Put the option for none first in the list, and name what it means, such as No Team. A select cannot go back to its
-prompt once users pick an option, so a pick made by mistake stays.
+Put the option for none first in the list, and name what it means, such as No Team. A select cannot go back to its prompt once users pick an option, so a pick made by mistake stays.
 
 - **Do:** Start an optional select's list with an option that names the empty value, such as No Team.
 - **Don't:** Name the empty value only in the prompt, where users cannot pick it again.
 
 ### Give a select in a toolbar a fixed width
 
-The selects in a list toolbar's filters have a fixed width already, so the rule covers a select the app places in a
-toolbar or a card's header itself. A select's width otherwise changes with each pick, and the controls after it move.
+The selects in a list toolbar's filters have a fixed width already, so the rule covers a select the app places in a toolbar or a card's header itself. A select's width otherwise changes with each pick, and the controls after it move.
 
 - **Do:** Give the select one width that fits its longest option, such as a date range's Last 12 Months.
 - **Don't:** Let a select grow and shrink with each pick.
@@ -141,19 +122,12 @@ toolbar or a card's header itself. A select's width otherwise changes with each 
 
 - In a form, a select spans the same width as the controls above and below it, so their borders line up.
 - An option that cannot be picked stays in the list, dimmed, with its reason in a tooltip, and a select that cannot be changed gives its reason in a line under it, as [Disabled With a Reason](../foundations/disabled-with-a-reason.md) sets.
-- `Select` holds `SelectTrigger` with a `SelectValue`, and `SelectContent` with a `SelectItem` for each option.
-  Options in groups sit in `SelectGroup`s, each with a `SelectLabel`, with a `SelectSeparator` between groups.
-- In a form, the select sits in a [`Field`](field.md) with a `FieldLabel` whose `htmlFor` is the trigger's `id`. The
-  trigger takes `w-full`, because it is otherwise only as wide as its value.
-- A select with no label in view, such as on a table row, takes an `aria-label` on its trigger, such as "Action for
-  row 12". See [Accessibility](../foundations/accessibility.md).
-- The trigger takes `aria-invalid` for an error, with a `FieldError` under it. See
-  [Errors and Validation](../foundations/errors-and-validation.md) for when the form shows it.
-- An option that cannot be picked takes `disabled`, with its text inside a [`ReasonTooltip`](reason-tooltip.md). A
-  select that cannot be changed takes `disabled`, with its reason in a `FieldDescription` whose `id` the trigger's
-  `aria-describedby` names.
-- An option for none takes a value such as `"none"`, which the app saves as empty, because an option's value cannot be
-  empty.
+- `Select` holds `SelectTrigger` with a `SelectValue`, and `SelectContent` with a `SelectItem` for each option. Options in groups sit in `SelectGroup`s, each with a `SelectLabel`, with a `SelectSeparator` between groups.
+- In a form, the select sits in a [`Field`](field.md) with a `FieldLabel` whose `htmlFor` is the trigger's `id`. The trigger takes `w-full`, because it is otherwise only as wide as its value.
+- A select with no label in view, such as on a table row, takes an `aria-label` on its trigger, such as "Action for row 12". See [Accessibility](../foundations/accessibility.md).
+- The trigger takes `aria-invalid` for an error, with a `FieldError` under it. See [Errors and Validation](../foundations/errors-and-validation.md) for when the form shows it.
+- An option that cannot be picked takes `disabled`, with its text inside a [`ReasonTooltip`](reason-tooltip.md). A select that cannot be changed takes `disabled`, with its reason in a `FieldDescription` whose `id` the trigger's `aria-describedby` names.
+- An option for none takes a value such as `"none"`, which the app saves as empty, because an option's value cannot be empty.
 - A select in a toolbar takes its width as a class on the trigger, such as `w-40`.
 
 <!-- Generated by scripts/component-docs.mjs from the stories and prop types. Edit above this line only. hash:f09bd3410ac0 -->

@@ -15,22 +15,18 @@ It fits a name, an email address, a phone number, an acronym, a merchant ID, and
 
 - For text that runs past one line or needs line breaks, such as a note or a reason, use a [Textarea](textarea.md).
 - For a dollar amount, which adds the $ and the commas as users type, use a [Money Input](money-input.md).
-- For a date, which users pick from a calendar that disables the days outside a range, use a
-  [Date Picker](date-picker.md).
+- For a date, which users pick from a calendar that disables the days outside a range, use a [Date Picker](date-picker.md).
 - For a one-time code, which takes one character in each slot, use an [Input OTP](input-otp.md).
 - For a file from the device, which the app uploads and lists, use a [File Picker](file-picker.md).
-- For a value from a list the app already knows, use a [Select](select.md) or, for a long list users search, a
-  [Combobox](combobox.md).
-- For a search over a list, which sits on the list's toolbar and filters at once, use the
-  [List Toolbar](list-toolbar.md).
+- For a value from a list the app already knows, use a [Select](select.md) or, for a long list users search, a [Combobox](combobox.md).
+- For a search over a list, which sits on the list's toolbar and filters at once, use the [List Toolbar](list-toolbar.md).
 - For a line of text with an icon, a unit, or a button inside its border, use an [Input Group](input-group.md).
 
 ## Behavior
 
 ### Layout and sizing
 
-- An input is as wide as its container, so the app sets a narrower width for a short value. A value longer than the
-  box scrolls inside it, and the box never grows.
+- An input is as wide as its container, so the app sets a narrower width for a short value. A value longer than the box scrolls inside it, and the box never grows.
 - Its text is 16px on a touch screen, so a phone or a tablet does not zoom when it takes focus, and 14px with a mouse at every width.
 - On a touch screen, an input is 36px tall. With a mouse, it is 32px.
 
@@ -91,25 +87,18 @@ The rules run in order.
 
 ### Type digits as text with an input mode
 
-Take a whole number, an ID, or a code as text that brings up the number keys. Take a figure with decimals as text that
-brings up the number keys with a decimal point. A `number` input takes the letter e and changes
-its value when users scroll over it while it has focus. It hands the app a number, so `02134` reads as 2134.
+Take a whole number, an ID, or a code as text that brings up the number keys. Take a figure with decimals as text that brings up the number keys with a decimal point. A `number` input takes the letter e and changes its value when users scroll over it while it has focus. It hands the app a number, so `02134` reads as 2134.
 
 - **Do:** Take a ZIP code of `02134` as text that brings up the number keys.
 - **Don't:** Take a ZIP code in a `number` input, which reads it as the number 2134.
 
 ## Composition
 
-- Put an input in a [`Field`](field.md), with a `FieldLabel`. A placeholder shows an example or a format, never the
-  label. See [Copy](../foundations/copy.md).
-- An input with no label in view, such as one on a table row, takes an `aria-label`. See
-  [Accessibility](../foundations/accessibility.md).
-- Give an input the same `maxLength` as its schema's limit, so it stops at the limit. See the rule on preventing errors
-  on [Errors and Validation](../foundations/errors-and-validation.md).
-- Mark an input in error with `aria-invalid`, never with a red class. The `Field` around it turns its label red from
-  the same attribute.
-- Set the width of a short value's input as a class, such as `w-32`. See [Spacing and Sizes](../foundations/spacing-and-sizes.md)
-  for the rule that a control keeps its height.
+- Put an input in a [`Field`](field.md), with a `FieldLabel`. A placeholder shows an example or a format, never the label. See [Copy](../foundations/copy.md).
+- An input with no label in view, such as one on a table row, takes an `aria-label`. See [Accessibility](../foundations/accessibility.md).
+- Give an input the same `maxLength` as its schema's limit, so it stops at the limit. See the rule on preventing errors on [Errors and Validation](../foundations/errors-and-validation.md).
+- Mark an input in error with `aria-invalid`, never with a red class. The `Field` around it turns its label red from the same attribute.
+- Set the width of a short value's input as a class, such as `w-32`. See [Spacing and Sizes](../foundations/spacing-and-sizes.md) for the rule that a control keeps its height.
 - Set a figure in tabular numbers where an input holds a count. See [Money and Numbers](../foundations/money-and-numbers.md).
 - Take a dollar amount with `MoneyInput` and a date with `DatePicker`, never with a `number` or `date` input.
 - Text that brings up the number keys takes `inputMode="numeric"`, and text with decimals takes `inputMode="decimal"`.

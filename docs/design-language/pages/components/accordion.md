@@ -9,15 +9,12 @@ Use an accordion when all of these hold:
 - Users need some of the sections, and the headings tell them which.
 - The sections stack on the page, and opening one only moves the other sections down.
 
-It fits a list of questions with answers, and a playbook's situations with what to say in each. It fits detail sections in
-a record's side column. It also fits a phone's page, when every section in full runs past a screen, such as a playbook's answers.
+It fits a list of questions with answers, and a playbook's situations with what to say in each. It fits detail sections in a record's side column. It also fits a phone's page, when every section in full runs past a screen, such as a playbook's answers.
 
 ## When not to use
 
-- For one section that users hide to make room, use a [Collapsible](collapsible.md). An accordion is a list, which moves
-  focus between its headings with the arrow keys, and can keep one section open.
-- For views that replace one another in the same place, use [Tabs](tabs.md). An accordion's sections stack, and an open
-  one pushes the other sections down.
+- For one section that users hide to make room, use a [Collapsible](collapsible.md). An accordion is a list, which moves focus between its headings with the arrow keys, and can keep one section open.
+- For views that replace one another in the same place, use [Tabs](tabs.md). An accordion's sections stack, and an open one pushes the other sections down.
 - For content that everyone needs, which belongs in view, use a [Card](card.md). A heading hides content behind a press.
 
 ## Principles
@@ -28,26 +25,19 @@ a record's side column. It also fits a phone's page, when every section in full 
 
 ### Layout and sizing
 
-- An accordion is as wide as its container. A heading too long for its line wraps, and the chevron stays at the end of
-  the first line.
+- An accordion is as wide as its container. A heading too long for its line wraps, and the chevron stays at the end of the first line.
 - Opening a section pushes the sections after it down. The page does not scroll by itself.
-- A section's content shows in full, and a long word with no spaces wraps inside the width. The content has no scroll of
-  its own.
+- A section's content shows in full, and a long word with no spaces wraps inside the width. The content has no scroll of its own.
 - On a touch screen, each heading is at least 36px tall.
 
 ### Interaction
 
-- A click on a heading, or Enter or Space while it has focus, opens its section. The same again closes it. Focus stays on
-  the heading.
-- An accordion that opens one section at a time closes the open section when another opens. Pressing the open
-  section's heading closes it, unless the accordion keeps one section open, and then the open heading does nothing.
+- A click on a heading, or Enter or Space while it has focus, opens its section. The same again closes it. Focus stays on the heading.
+- An accordion that opens one section at a time closes the open section when another opens. Pressing the open section's heading closes it, unless the accordion keeps one section open, and then the open heading does nothing.
 - An accordion that opens any number of sections leaves the others as they are.
-- Tab reaches each heading, and then the controls in an open section, such as a link. A closed section's content cannot be
-  reached.
-- Down Arrow and Up Arrow move focus between the headings, skipping a section that is disabled and wrapping from the last
-  to the first. Home goes to the first heading and End to the last.
-- A screen reader hears each heading with whether its section is open, and hears an open section's content as a region
-  named by its heading.
+- Tab reaches each heading, and then the controls in an open section, such as a link. A closed section's content cannot be reached.
+- Down Arrow and Up Arrow move focus between the headings, skipping a section that is disabled and wrapping from the last to the first. Home goes to the first heading and End to the last.
+- A screen reader hears each heading with whether its section is open, and hears an open section's content as a region named by its heading.
 
 ### States and feedback
 
@@ -84,8 +74,7 @@ The rules run in order, and the first one that fits decides.
 
 ## Composition
 
-- `Accordion` holds one `AccordionItem` for each section. An item holds an `AccordionTrigger`, which is the heading, and an
-  `AccordionContent`.
+- `Accordion` holds one `AccordionItem` for each section. An item holds an `AccordionTrigger`, which is the heading, and an `AccordionContent`.
 - Each item takes a `value`. A `single` accordion takes a string `defaultValue`, and a `multiple` one an array.
 - A `single` accordion takes `collapsible={false}` to keep one section open at all times.
 - An `AccordionItem` takes `disabled` for a section that cannot be opened.
