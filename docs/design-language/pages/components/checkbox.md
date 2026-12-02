@@ -42,7 +42,7 @@ It fits an option on a form, such as Remind Me, and several options picked from 
 | Unchecked | An empty box | Check it with a click or Space |
 | Checked | A filled box with a check | Uncheck it |
 | Mixed | A filled box with a dash | Check it, which checks every option it stands for |
-| Invalid | A red box and label, with the error under the field | Check it, or fix what the error names |
+| Invalid | A red box, with the error under the field; the label stays neutral | Check it, or fix what the error names |
 | Disabled | The box dimmed, and its label dimmed with it | Read it. Tab skips it. |
 
 ## The app decides

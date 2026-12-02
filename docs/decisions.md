@@ -47,6 +47,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Design language and tokens
 
+- **2026-12-02** A field in error keeps its label and help text neutral; only the control's border and the error under it are red. Why: Color's "Keep each color for what it marks" gives red only to what is in error, and a principle stays hard to bend rather than gaining an exception for labels. Reverses shadcn's red label (`field.tsx`); a behavior test holds it.
 - **2026-12-02** A control's name, such as an `aria-label`, a tooltip that names an action, or a menu choice, is in Title Case: "More Actions", "Open Sidebar", "Default Order". Where a decision and the Copy page differ, the Copy page wins. Why: one copy convention for every app. ESLint `aperia/name-title-case` checks the code and `check-docs` the pages' code samples.
 - **2026-12-02** Whether a negative figure is red is the app's choice. ds5 sets the format (parentheses for money, a minus for any other number) and offers the destructive color; recipes take `markNegative`. Reverses the stat tile's red default (49bc936). Why: the library gives tools and standards, not an app's business rules.
 - **2026-11-23** No brand token: the sidebar navy is `--sidebar` itself. Why: simplicity.

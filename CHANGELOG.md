@@ -5,6 +5,7 @@
 ### Changed
 
 - **Names in Title Case**, as the Copy page sets: "More Actions" (`RecordActions`), "Open Sidebar" and "Close Sidebar" (`SidebarTrigger`), "Default Order" (`SortControl`), "More Pages" (`Breadcrumb`, `Pagination`), "Go to Previous Page" and "Go to Next Page" (`Pagination`). A test or a query that finds these by name needs the new case.
+- **Field:** a field in error keeps its label and help text in the normal text color; the control's border and the error under it stay red. Labels were red.
 - **Money and Numbers:** whether a negative figure is red is the app's choice. A negative amount is still in parentheses.
 
 ### Fixed

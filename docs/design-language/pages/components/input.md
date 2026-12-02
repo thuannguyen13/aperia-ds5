@@ -97,7 +97,7 @@ Take a whole number, an ID, or a code as text that brings up the number keys. Ta
 - Put an input in a [`Field`](field.md), with a `FieldLabel`. A placeholder shows an example or a format, never the label. See [Copy](../foundations/copy.md).
 - An input with no label in view, such as one on a table row, takes an `aria-label`. See [Accessibility](../foundations/accessibility.md).
 - Give an input the same `maxLength` as its schema's limit, so it stops at the limit. See the rule on preventing errors on [Errors and Validation](../foundations/errors-and-validation.md).
-- Mark an input in error with `aria-invalid`, never with a red class. The `Field` around it turns its label red from the same attribute.
+- Mark an input in error with `aria-invalid`, never with a red class. It turns the border red; the `Field`'s label stays neutral.
 - Set the width of a short value's input as a class, such as `w-32`. See [Spacing and Sizes](../foundations/spacing-and-sizes.md) for the rule that a control keeps its height.
 - Set a figure in tabular numbers where an input holds a count. See [Money and Numbers](../foundations/money-and-numbers.md).
 - Take a dollar amount with `MoneyInput` and a date with `DatePicker`, never with a `number` or `date` input.

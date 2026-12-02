@@ -43,7 +43,7 @@ It fits a reason chosen from a handful, such as why a deal was lost, and the sco
 |---|---|---|
 | Unpicked | An empty circle on each option, when no option starts picked | Pick one option |
 | Picked | A filled circle on one option | Pick another option. Nothing clears the pick. |
-| Invalid | Red circles and labels, with the error under the group | Pick an option |
+| Invalid | Red circles, with the error under the group; the labels stay neutral | Pick an option |
 | Disabled | The option dimmed | Pick any other option. The arrow keys skip it. |
 
 ## The app decides

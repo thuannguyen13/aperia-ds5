@@ -76,8 +76,9 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// Aperia: a field is invalid when a control in it is (`aria-invalid`), so apps need not set `data-invalid` by hand as
-// well; `data-invalid` still marks it, and `data-invalid={false}` keeps it plain.
+// Aperia: a field in error keeps its label and help text neutral; only its control's border and the error under it are
+// red, since red marks only what is in error (Color, "Keep each color for what it marks"; owner, 2026-12-02). shadcn
+// turned the whole field red.
 // Aperia: on a touch screen, a row with a checkbox, radio or switch is 36px tall and its label fills the row's height,
 // so the whole row is a target the size of a finger. A choice card (a FieldLabel around the field) is the target itself
 // and takes its height in FieldLabel. The mouse keeps the row as it is.
@@ -86,7 +87,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 // sit on the line's middle). On a touch screen a label beside the choice starts half the row's spare height down
 // (`1lh` is its line), and the choice the same, so a one-line row stays centered in its 36px.
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 has-aria-invalid:not-data-[invalid=false]:text-destructive data-[invalid=true]:text-destructive",
+  "group/field flex w-full gap-2",
   {
     variants: {
       orientation: {

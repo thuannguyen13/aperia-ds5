@@ -43,7 +43,7 @@ It fits each input, select, textarea, switch, and checkbox of a form. It also fi
 |---|---|---|
 | Default | The label over the control | Fill in the control |
 | With help text | A muted line under the control | Read it while they fill in the control |
-| Invalid | The label and the control's border in red, with the error under the control | Fix the value |
+| Invalid | The control's border in red, with the error under the control; the label and help text stay neutral | Fix the value |
 | Disabled | The control dimmed, with the label dimmed too | Read the value. |
 
 The field shows an error only while it has a message. An empty message leaves no line, and several different messages show as a list, with a repeated message shown once.
@@ -106,7 +106,7 @@ Put radio buttons or checkboxes that answer one question in a field set with a l
 - A switch, a checkbox, or a radio button with help text takes a `FieldContent` that holds the `FieldLabel` and the `FieldDescription`, placed before the control in a `horizontal` field.
 - Put the fields of a form in a `FieldGroup`, and add no margin to a field. A `responsive` field needs a `FieldGroup` around it. See [Spacing and Sizes](../foundations/spacing-and-sizes.md).
 - A group of choices is a `FieldSet` with a `FieldLegend`. A `FieldSeparator` divides a group of fields, with words such as Or when it has children.
-- Mark a field in error with `aria-invalid` on the control. The field turns its label red from it, so `data-invalid` is needed only for a field whose control cannot take `aria-invalid`. Put the `FieldError` under the control, with the message as its children, or with a form library's errors as `errors`. See [Errors and Validation](../foundations/errors-and-validation.md).
+- Mark a field in error with `aria-invalid` on the control, which turns its border red; the label and help text stay neutral. Put `data-invalid` on the `Field` only when its control cannot take `aria-invalid`, so the form still finds the field in error. Put the `FieldError` under the control, with the message as its children, or with a form library's errors as `errors`. See [Errors and Validation](../foundations/errors-and-validation.md).
 - A control in a `Field`, such as an `Input` or a `Select`, is described by the field's `FieldDescription` and `FieldError`, help text first, with no `aria-describedby` from the app. One the control sets itself comes first.
 - A disabled field takes `disabled` on the control, which dims the field's label too. Its reason is the `FieldDescription`. See [Disabled With a Reason](../foundations/disabled-with-a-reason.md).
 - A label that only a screen reader reads takes `sr-only`.

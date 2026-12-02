@@ -310,13 +310,13 @@
     },
     "components/checkbox.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. A list of boxes is a checkbox-group FieldGroup, 4 apart with a mouse, flush on touch; new rule: leave the space between options to the group. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-02",
+      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. A list of boxes is a checkbox-group FieldGroup, 4 apart with a mouse, flush on touch; new rule: leave the space between options to the group. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
     },
     "components/radio-group.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Options are 4 apart with a mouse, flush on touch (44 rows); new rule: leave the space between options to the group. Choice cards 12 apart by default. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-02",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Options are 4 apart with a mouse, flush on touch (44 rows); new rule: leave the space between options to the group. Choice cards 12 apart by default. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
     },
     "components/switch.md": {
       "state": "look-again",
@@ -350,8 +350,8 @@
     },
     "components/input.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen an input is 40 tall. Text is 16 on touch and 14 with a mouse at every width (was 16 below 768). Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-02",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen an input is 40 tall. Text is 16 on touch and 14 with a mouse at every width (was 16 below 768). Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
     },
     "components/input-group.md": {
       "state": "look-again",
@@ -370,8 +370,8 @@
     },
     "components/field.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Option rows are 40 on touch (were 44). Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-02",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Option rows are 40 on touch (were 44). Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
     },
     "components/label.md": {
       "state": "look-again",

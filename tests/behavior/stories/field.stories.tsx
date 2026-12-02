@@ -289,3 +289,26 @@ export const LongLabels: Story = {
     </FieldGroup>
   ),
 }
+
+/** A field in error (`#bad`, and a checkbox `#agree`) beside a plain one (`#ok`), each with help text. */
+export const Invalid: Story = {
+  render: () => (
+    <div className="grid w-[40rem] grid-cols-2 gap-6">
+      <Field>
+        <FieldLabel htmlFor="ok">Plain</FieldLabel>
+        <Input id="ok" />
+        <FieldDescription>Plain help.</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="bad">In Error</FieldLabel>
+        <Input id="bad" aria-invalid />
+        <FieldDescription>Bad help.</FieldDescription>
+        <FieldError>Bad error.</FieldError>
+      </Field>
+      <Field orientation="horizontal" data-invalid>
+        <Checkbox id="agree" aria-invalid />
+        <FieldLabel htmlFor="agree">Agree</FieldLabel>
+      </Field>
+    </div>
+  ),
+}

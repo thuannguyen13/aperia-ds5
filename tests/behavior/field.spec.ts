@@ -14,6 +14,7 @@ import { test, expect, openStory, boxOf, PHONE } from "../support"
 const DESCRIBED = "tests-field--described"
 const DISABLED = "tests-field--disabled"
 const LONG = "tests-field--long-labels"
+const INVALID = "tests-field--invalid"
 
 const label = (page: Page, forId: string) => page.locator(`label[for="${forId}"]`)
 const opacity = (page: Page, forId: string) => label(page, forId).evaluate((l) => getComputedStyle(l).opacity)
@@ -170,5 +171,23 @@ test.describe("Layout and sizing", () => {
       })
       expect(Math.abs(control.y + control.height / 2 - (row.y + row.height / 2))).toBeLessThanOrEqual(1.5)
     })
+  })
+})
+
+test.describe("States", () => {
+  test("Invalid: the control's border in red, with the error under the control. The label and the help text stay neutral", async ({ page }) => {
+    // Owner, 2026-12-02: red marks only what is in error (Color, "Keep each color for what it marks"), so a field in error
+    // no longer turns its label red.
+    await openStory(page, INVALID)
+    const color = (selector: string) => page.locator(selector).evaluate((e) => getComputedStyle(e).color)
+    const plain = await color('label[for="ok"]')
+    expect(await color('label[for="bad"]'), "the label of a field in error").toBe(plain)
+    expect(await color('label[for="agree"]'), "the label of a checkbox in error").toBe(plain)
+    const help = await color("[data-slot=field-description]:text('Plain help.')")
+    expect(await color("[data-slot=field-description]:text('Bad help.')"), "its help text").toBe(help)
+    const error = await color("[data-slot=field-error]")
+    expect(error, "the error is red").not.toBe(plain)
+    const ring = (selector: string) => page.locator(selector).evaluate((e) => getComputedStyle(e).boxShadow)
+    expect(await ring("#bad"), "the control's border is red").not.toBe(await ring("#ok"))
   })
 })
