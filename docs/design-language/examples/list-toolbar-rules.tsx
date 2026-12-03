@@ -121,7 +121,7 @@ export const listToolbarRuleExamples = {
       badNote="a picker of saved views, which sets the page's scope"
     />
   ),
-  "Keep a list's actions in its toolbar": (
+  "Keep list actions in the toolbar": (
     <DoDont
       stack
       good={<TabbedList />}

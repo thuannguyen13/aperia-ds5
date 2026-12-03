@@ -511,7 +511,7 @@
     "patterns/list-toolbar.md": {
       "state": "look-again",
       "date": "2026-12-03",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep a list's actions in its toolbar (Add included; a head above holds them only when the list has no toolbar)."
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records)."
     },
     "patterns/filters.md": {
       "state": "look-again",
