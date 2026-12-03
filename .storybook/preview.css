@@ -39,3 +39,18 @@ body {
 .sbdocs-wrapper:has(.dl-page) .sbdocs-content {
   max-width: 72rem;
 }
+
+/* A story's Canvas on a design-language page takes the frame of the pages' own examples (Example and DoDont in
+   docs/design-language/blocks.tsx): ds5's border radius, a 0.5px ring in the border color and no shadow, instead of
+   Storybook's 1px border, drop shadow and small radius. Unlayered, as Storybook's own rule is, so it wins by
+   specificity. */
+.sbdocs-wrapper:has(.dl-page) .sbdocs-preview {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 0.5px var(--border);
+  background: var(--background);
+  overflow: hidden;
+}
+.sbdocs-wrapper:has(.dl-page) .sbdocs-preview .docs-story {
+  background: transparent;
+}
