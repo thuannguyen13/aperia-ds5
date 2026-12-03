@@ -22,7 +22,7 @@ Each kind of thing on a screen has one place.
 | What | Where it goes | See |
 |---|---|---|
 | Moving between pages | The entries of the sidebar, or of the top bar in a shell without a sidebar | [Sidebar](../components/sidebar.md) |
-| Where the page sits | The breadcrumb in the pane header, with a link to each page above this one | [Page Layout](page-layout.md) |
+| Where the page sits | The breadcrumb in the pane header, on a page under another, with a link to each page above it | [Page Layout](page-layout.md) |
 | A control that changes every page | The top bar | The rule below |
 | Search across the app | The sidebar or the top bar, as the app decides. ⌘K opens it from any page. | [Global Search](../patterns/global-search.md) |
 | Notifications | The sidebar or the end of the top bar, as the app decides | [Notifications](../patterns/notifications.md) |
@@ -83,7 +83,7 @@ Offer an action in one of the page header, the list toolbar, or a sheet's footer
 
 - The app wires its layout once. [`SidebarProvider`](../components/sidebar.md) holds the app's own sidebar, built from the sidebar's parts, then [`AppMain`](../components/app-shell.md).
 - `AppMain`'s `topBar` takes a [`TopBar`](../components/top-bar.md). Leave out the sidebar for a shell with a top bar alone, and leave out `topBar` for a shell with a sidebar alone.
-- `AppMain` holds one `AppPane`, or several for a split view. A pane that holds a page has `AppPaneHeader`, then `AppPaneContent`. Another kind of view, such as a chat, renders its own content in the pane, with or without a pane header.
+- `AppMain` holds one `AppPane`, or several for a split view. A pane that holds a page has `AppPaneContent`, with an `AppPaneHeader` above it only when the app needs one. Another kind of view, such as a chat, renders its own content in the pane.
 - `AppPaneHeader` has three slots, as `TopBar` does. `AppPaneHeaderStart` comes first, `AppPaneHeaderContent` holds the app's breadcrumb, and `AppPaneHeaderEnd` holds controls that belong to the whole pane. A page's own actions go in `PageHeader`, never in the pane header.
 - Text and icons placed straight on the top bar take `text-sidebar-foreground`.
 - Below the medium width, `AppMain` shows the phone bar, a `TopBar` with the sidebar's button at its start when the shell has a sidebar. `AppMain`'s `phoneBar` fills the rest with `TopBar` parts, such as a `TopBarContent` with the logo and a `TopBarEnd` with Search, Notifications, and the account. Without `phoneBar`, the phone bar is the app's `topBar`, or the button alone.

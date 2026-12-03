@@ -3,7 +3,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * The page's pane and column, from Sales Portal's layout. Put it inside `AppPaneHeader`, around the page.
+ * The page's pane and column, from Sales Portal's layout. Put it in `AppPane` around the page, after `AppPaneHeader` when
+ * the pane has one.
  *
  * The pane is the page's one scroll, with 20px around the column. The column is centered and at most 1440px wide, and
  * puts 20px between the page's sections (its `PageHeader`, tiles, toolbar, cards): sections stack with this gap, and

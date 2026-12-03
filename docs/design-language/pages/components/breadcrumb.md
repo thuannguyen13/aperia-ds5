@@ -8,7 +8,7 @@ Use a breadcrumb when both of these hold:
 - The page sits under other pages, such as a record under its list, and users may need to go back up to one of them.
 - The trail follows where the page sits, not how users reached it, so it reads the same from every route. See [Page Layout](../foundations/page-layout.md).
 
-It fits the pane header of every page in the shell. It also fits a screen outside a pane header that users open from a list, such as a report opened from a queue.
+It fits the pane header of a page that sits under another page. It also fits a screen outside a pane header that users open from a list, such as a report opened from a queue.
 
 ## When not to use
 

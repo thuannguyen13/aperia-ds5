@@ -89,7 +89,7 @@ When a list on a page has more than 10 items, show its latest 10, then View All,
 
 ### Keep a page's own content out of the pane header
 
-Put everything that belongs to one page in its sections, such as its title in the page header and its filters in the list toolbar. The pane header then shows only where users are, the same way on every page.
+Put everything that belongs to one page in its sections, such as its title in the page header and its filters in the list toolbar. A pane header, when the app adds one, then shows only where users are.
 
 - **Do:** Show "Prospects / Northwind Payments" in the pane header.
 - **Don't:** Put a record's status chip or an Add button in the pane header.
@@ -110,10 +110,11 @@ Both parts of a 6/6 take the taller one's height, so the section under them star
 
 ## Composition
 
-- [`AppPane`](../components/app-shell.md) holds `AppPaneHeader`, the pane header, then `AppPaneContent`, the page column. Each section of a page is a direct child of `AppPaneContent`, with no margin of its own.
-- The pane header holds the app's breadcrumb, built from the [`Breadcrumb`](../components/breadcrumb.md) parts in `AppPaneHeaderContent`. Its last crumb is the page's title, the same as the `PageHeader` title.
+- [`AppPane`](../components/app-shell.md) holds `AppPaneContent`, the page column, and an optional `AppPaneHeader`, the pane header, above it. Each section of a page is a direct child of `AppPaneContent`, with no margin of its own.
+- Add a pane header only for the app's own needs, such as a breadcrumb on a page that sits under another, or Close on a side pane.
+- A breadcrumb in the pane header is built from the [`Breadcrumb`](../components/breadcrumb.md) parts in `AppPaneHeaderContent`. Its last crumb is the page's title, the same as the `PageHeader` title.
 - `PageHeader` is the first section of the page column.
-- The breadcrumb starts with the page's section and ends with the page's title. A section's own page shows its title alone, and a page outside every section shows the product name. See [App Shell](app-shell.md) for the zones around the pane.
+- A breadcrumb starts with the page's section and ends with the page's title. A section's own page needs none. See [App Shell](app-shell.md) for the zones around the pane.
 - A record that belongs to another record shows the parent record's page in its breadcrumb, wherever users came from.
 - A record page puts its tiles before its cards, and a list page puts its toolbar before its table or board.
 - `AppPaneContent` centers the page column and caps its width. `FullWidth` anywhere in a page gives the page the whole pane.

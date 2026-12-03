@@ -83,7 +83,8 @@ function AppMain({
 
 /**
  * A pane: one rounded panel in Main Content that holds one view and scrolls by itself. What is inside depends on the
- * view. A page puts `AppPaneHeader` (the pane header, with the breadcrumb) around `AppPaneContent`.
+ * view, and it shows no header of its own: a page puts `AppPaneContent` in it, with an `AppPaneHeader` above only when
+ * the app needs one, such as for a breadcrumb or a side pane's Close.
  */
 function AppPane({ className, ...props }: React.ComponentProps<"div">) {
   return (

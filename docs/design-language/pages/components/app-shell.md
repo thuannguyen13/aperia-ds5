@@ -5,7 +5,7 @@
 ## When to use
 
 - The layout of every screen, wired once for the app.
-- A page's pane header and page column, inside a pane.
+- A page's column inside a pane, and a pane header when the app needs one.
 
 ## When not to use
 
