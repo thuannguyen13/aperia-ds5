@@ -122,6 +122,20 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
     })
   }
 
+  for (const [old, renamed] of [
+    ["AppHeader", "AppPaneHeader"],
+    ["AppContent", "AppPaneContent"],
+  ]) {
+    it(`flags ${old} from aperia-ds5 and names ${renamed}`, async () => {
+      const found = await full(`import { ${old} } from "aperia-ds5"`)
+      assert.equal(found.length, 1)
+      assert.match(found[0], new RegExp(`^'${old}' import from 'aperia-ds5' is restricted\\. It is deprecated in aperia-ds5\\.`))
+      assert.ok(found[0].includes(`\`${renamed}\``), found[0])
+    })
+  }
+  it("allows AppPaneHeader and AppPaneContent", async () =>
+    assert.deepEqual(await full(`import { AppPaneHeader, AppPaneContent } from "aperia-ds5"`), []))
+
   it("allows RecordLink and the Table parts", async () =>
     assert.deepEqual(await full(`import { Table, TableRow, TableCell, RecordLink } from "aperia-ds5"`), []))
   it("allows RecordLink from the data-table subpath", async () =>
@@ -137,13 +151,13 @@ describe("aperia-ds5/eslint, layout and toggle group", () => {
       await ids(`const a = <div className="grid grid-cols-12 gap-4"><div className="lg:col-span-9" /><div className="lg:col-span-3" /></div>`),
       ["aperia-ds5/split-container-step", "aperia-ds5/split-container-step"]
     ))
-  it("flags a section straight in AppContent laid out at md:", async () =>
-    assert.deepEqual(await ids(`const a = <AppContent><div className="grid md:grid-cols-4" /></AppContent>`), [
+  it("flags a section straight in AppPaneContent laid out at md:", async () =>
+    assert.deepEqual(await ids(`const a = <AppPaneContent><div className="grid md:grid-cols-4" /></AppPaneContent>`), [
       "aperia-ds5/split-container-step",
     ]))
   it("allows a split at the page column's step and a form's grid in a sheet", async () =>
     assert.deepEqual(
-      await ids(`const a = <><AppContent><div className="grid @min-page-lg:grid-cols-12"><div className="@min-page-lg:col-span-9" /></div></AppContent><SheetContent><div className="grid sm:grid-cols-2" /></SheetContent></>`),
+      await ids(`const a = <><AppPaneContent><div className="grid @min-page-lg:grid-cols-12"><div className="@min-page-lg:col-span-9" /></div></AppPaneContent><SheetContent><div className="grid sm:grid-cols-2" /></SheetContent></>`),
       []
     ))
   it("flags a guard against a Toggle Group's empty value", async () =>

@@ -263,7 +263,7 @@ Every Aperia app uses the same shell: a sidebar, a top bar or both, and a pane t
 
 ```tsx
 import Link from "next/link"
-import { AppMain, AppPane, AppHeader, AppContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppMain, AppPane, AppPaneHeader, AppPaneContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
 import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, built from the Sidebar parts
 
 <TooltipProvider>
@@ -271,9 +271,9 @@ import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, b
     <AppSidebar />
     <AppMain>                              {/* topBar={<TopBar>…</TopBar>} for app-wide controls */}
       <AppPane>
-        <AppHeader crumbs={crumbsBeforeTitle} link={Link}>
-          <AppContent>{children}</AppContent>
-        </AppHeader>
+        <AppPaneHeader crumbs={crumbsBeforeTitle} link={Link}>
+          <AppPaneContent>{children}</AppPaneContent>
+        </AppPaneHeader>
       </AppPane>
     </AppMain>
   </SidebarProvider>
@@ -282,7 +282,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, b
 
 Build `app-sidebar.tsx` from the Sidebar parts: `Sidebar variant="inset" collapsible="icon"`, `SidebarHeader`, `SidebarContent`, and `SidebarFooter` with the app's account row. The Sidebar page shows the composition and the account recipe.
 
-`AppContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections. A board or wide table renders `<FullWidth />` to fill the pane. `TooltipProvider` goes around the shell once: the sidebar's tooltips need it.
+`AppPaneContent` is the page's scroll and column: 20px around it, centered up to 1440px, 20px between the page's sections. A board or wide table renders `<FullWidth />` to fill the pane. `TooltipProvider` goes around the shell once: the sidebar's tooltips need it.
 
 Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<RecordActions … />}`, `properties`); its title fills the breadcrumb's last crumb. A table opens a record from its name: `<TableCell><RecordLink href={…}>{name}</RecordLink></TableCell>`. The stories under Components/Navigation/App Shell show a list page, a record page, Dark and phone width.
 

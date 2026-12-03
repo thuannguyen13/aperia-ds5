@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * The page's pane and column, from Sales Portal's layout. Put it inside `AppHeader`, around the page.
+ * The page's pane and column, from Sales Portal's layout. Put it inside `AppPaneHeader`, around the page.
  *
  * The pane is the page's one scroll, with 20px around the column. The column is centered and at most 1440px wide, and
  * puts 20px between the page's sections (its `PageHeader`, tiles, toolbar, cards): sections stack with this gap, and
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
  * (a board, a wide table) renders `<FullWidth />` anywhere in its markup. The column is a container, so a page lays out
  * by the width it gets (`@min-page-md:grid-cols-4`), and it's the target of a "Skip to content" link (`#content`).
  */
-function AppContent({
+function AppPaneContent({
   className,
   children,
   ...props
@@ -42,4 +42,10 @@ function FullWidth() {
   return <span data-layout="full" hidden />
 }
 
-export { AppContent, FullWidth }
+/**
+ * @deprecated Renamed `AppPaneContent`: it is one pane's page column, and a split view has several. It still works; the
+ * app lint config flags it with the new name.
+ */
+const AppContent = AppPaneContent
+
+export { AppPaneContent, AppContent, FullWidth }

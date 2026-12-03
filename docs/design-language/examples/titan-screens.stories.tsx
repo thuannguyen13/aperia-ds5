@@ -2,8 +2,8 @@ import { useState, type ComponentProps, type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ExternalLinkIcon, ListChecksIcon, StoreIcon } from "lucide-react"
 import {
-  AppContent,
-  AppHeader,
+  AppPaneContent,
+  AppPaneHeader,
   SidebarSearch,
   Avatar,
   AvatarFallback,
@@ -135,9 +135,9 @@ function Shell({
         }
       >
         <AppPane>
-          <AppHeader crumbs={crumbs} link={FrameLink}>
-            <AppContent>{children}</AppContent>
-          </AppHeader>
+          <AppPaneHeader crumbs={crumbs} link={FrameLink}>
+            <AppPaneContent>{children}</AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

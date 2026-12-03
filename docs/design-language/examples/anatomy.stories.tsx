@@ -9,8 +9,8 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import {
-  AppContent,
-  AppHeader,
+  AppPaneContent,
+  AppPaneHeader,
   AppMain,
   AppPane,
   SidebarNotifications,
@@ -92,11 +92,11 @@ export const AppSidebarParts: Story = {
       />
       <AppMain>
         <AppPane>
-          <AppHeader
+          <AppPaneHeader
             crumbs={[{ label: "Items", href: "/items" }]}
             link={Link}
           >
-            <AppContent>
+            <AppPaneContent>
               <PageHeader
                 title="North Office"
                 subtitle="Item #101"
@@ -110,8 +110,8 @@ export const AppSidebarParts: Story = {
                   An amount of $4,200,000 across three programs.
                 </CardContent>
               </TitledCard>
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

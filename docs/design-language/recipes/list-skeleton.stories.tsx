@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ListSkeleton } from "./list-skeleton"
-import { AppContent } from "@/components/ui/app-shell/app-content"
+import { AppPaneContent } from "@/components/ui/app-shell/app-content"
 
 const meta: Meta<typeof ListSkeleton> = {
   title: "Design Language/Recipes/ListSkeleton",
@@ -18,9 +18,9 @@ const meta: Meta<typeof ListSkeleton> = {
   decorators: [
     (Story) => (
       <div className="flex h-[720px] flex-col bg-background">
-        <AppContent>
+        <AppPaneContent>
           <Story />
-        </AppContent>
+        </AppPaneContent>
       </div>
     ),
   ],

@@ -78,7 +78,7 @@ Put the actions that add to the list or work on it in the toolbar, beside the li
 
 ## Composition
 
-- `ListToolbar` is a direct child of [`AppContent`](../components/app-shell.md), after `PageHeader` and before the list.
+- `ListToolbar` is a direct child of [`AppPaneContent`](../components/app-shell.md), after `PageHeader` and before the list.
 - The search, the filters, Sort, and the actions are its props. A control only the app needs is its `children`, which sits before Sort and the actions.
 - The toolbar renders its wide row and its phone rows both, and hides one. A control passed in, such as the `children`, renders in each, so it keeps its state with the list, not in itself.
 - [`ListPager`](../components/list-pager.md) goes under the list. See [Paging](paging.md).

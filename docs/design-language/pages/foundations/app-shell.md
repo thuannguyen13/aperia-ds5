@@ -83,8 +83,8 @@ Offer an action in one of the page header, the list toolbar, or a sheet's footer
 
 - The app wires its layout once. [`SidebarProvider`](../components/sidebar.md) holds the app's own sidebar, built from the sidebar's parts, then [`AppMain`](../components/app-shell.md).
 - `AppMain`'s `topBar` takes a [`TopBar`](../components/top-bar.md). Leave out the sidebar for a shell with a top bar alone, and leave out `topBar` for a shell with a sidebar alone.
-- `AppMain` holds one `AppPane`, or several for a split view. A page puts `AppHeader` around `AppContent` inside the pane. Another kind of view, such as a chat, renders its own content in the pane.
-- `AppHeader` takes `crumbs` from the route, and `link`, which is the app's router link. A page's own actions go in `PageHeader`, never in the pane header's `end`.
+- `AppMain` holds one `AppPane`, or several for a split view. A page puts `AppPaneHeader` around `AppPaneContent` inside the pane. Another kind of view, such as a chat, renders its own content in the pane.
+- `AppPaneHeader` takes `crumbs` from the route, and `link`, which is the app's router link. A page's own actions go in `PageHeader`, never in the pane header's `end`.
 - Text and icons placed straight on the top bar take `text-sidebar-foreground`.
 - Below the medium width, `AppMain` shows the phone bar, a `TopBar` with the sidebar's button at its start when the shell has a sidebar. `AppMain`'s `phoneBar` fills the rest with `TopBar` parts, such as a `TopBarContent` with the logo and a `TopBarEnd` with Search, Notifications, and the account. Without `phoneBar`, the phone bar is the app's `topBar`, or the button alone.
 - A form in a sheet is `FormSheet` with `SheetForm`, never a raw `Sheet`. See [Forms in Sheets](../patterns/forms-in-sheets.md). Above the shell sit [`AlertDialog`](../components/alert-dialog.md), the app's search [`CommandDialog`](../components/command.md), the notifications [`Popover`](../components/popover.md), and the one [`Toaster`](../components/sonner.md).

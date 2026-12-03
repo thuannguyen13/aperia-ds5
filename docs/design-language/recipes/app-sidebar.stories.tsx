@@ -9,8 +9,8 @@ import {
   SquareKanbanIcon,
 } from "lucide-react"
 import { AppSidebar, type AppPage } from "./app-sidebar"
-import { AppContent } from "@/components/ui/app-shell/app-content"
-import { AppHeader } from "@/components/ui/app-shell/app-header"
+import { AppPaneContent } from "@/components/ui/app-shell/app-content"
+import { AppPaneHeader } from "@/components/ui/app-shell/app-header"
 import { AppMain, AppPane } from "@/components/ui/app-shell/app-main"
 import {
   SidebarNotifications,
@@ -82,16 +82,16 @@ export const Default: Story = {
       />
       <AppMain>
         <AppPane>
-          <AppHeader
+          <AppPaneHeader
             crumbs={[{ label: "Prospects", href: "/prospects" }]}
             link={Link}
           >
-            <AppContent>
+            <AppPaneContent>
               <p className="text-sm text-muted-foreground">
                 The page's content.
               </p>
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

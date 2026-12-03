@@ -46,8 +46,8 @@ import {
   DropdownMenuTrigger,
 } from "../dropdown-menu/dropdown-menu"
 import { initials } from "@/lib/format"
-import { AppContent } from "../app-shell/app-content"
-import { AppHeader } from "../app-shell/app-header"
+import { AppPaneContent } from "../app-shell/app-content"
+import { AppPaneHeader } from "../app-shell/app-header"
 import { AppMain, AppPane } from "../app-shell/app-main"
 import { SidebarNotifications, SidebarSearch } from "./sidebar-entries"
 import {
@@ -268,13 +268,13 @@ function Shell({
       </Sidebar>
       <AppMain>
         <AppPane>
-          <AppHeader fallback="Prospects">
-            <AppContent>
+          <AppPaneHeader fallback="Prospects">
+            <AppPaneContent>
               <p className="text-sm text-muted-foreground">
                 The page's content.
               </p>
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

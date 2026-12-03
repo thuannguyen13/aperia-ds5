@@ -223,13 +223,13 @@ tester.run("split-container-step", splitContainerStep, {
   valid: [
     {
       name: "Page Layout's 9/3, at the page column's step",
-      code: `const a = <AppContent>
+      code: `const a = <AppPaneContent>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @min-page-lg:grid-cols-12">
           <div className="grid gap-4 @min-page-lg:col-span-9" />
           <div className="grid gap-4 @min-page-lg:col-span-3" />
         </div>
         <div className="grid grid-cols-2 gap-4 @min-page-md:grid-cols-4" />
-      </AppContent>`,
+      </AppPaneContent>`,
     },
     {
       name: "a form's grid in a sheet follows the window, which sets the sheet's width",
@@ -237,7 +237,7 @@ tester.run("split-container-step", splitContainerStep, {
     },
     {
       name: "a grid inside a section, such as tiles in a card",
-      code: `const a = <AppContent><Card><CardContent className="grid grid-cols-2 sm:grid-cols-3" /></Card></AppContent>`,
+      code: `const a = <AppPaneContent><Card><CardContent className="grid grid-cols-2 sm:grid-cols-3" /></Card></AppPaneContent>`,
     },
     {
       name: "the docs' own frames, such as state cards side by side",
@@ -246,13 +246,13 @@ tester.run("split-container-step", splitContainerStep, {
   ],
   invalid: [
     {
-      name: "a 9/3 split at the window's lg:, straight in AppContent",
-      code: `const a = <AppContent>
+      name: "a 9/3 split at the window's lg:, straight in AppPaneContent",
+      code: `const a = <AppPaneContent>
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="lg:col-span-9" />
           <div className="lg:col-span-3" />
         </div>
-      </AppContent>`,
+      </AppPaneContent>`,
       errors: [{ messageId: "window" }, { messageId: "window" }, { messageId: "window" }],
     },
     {
@@ -261,13 +261,13 @@ tester.run("split-container-step", splitContainerStep, {
       errors: [{ messageId: "window", data: { token: "md:grid-cols-4", what: "a section of the page" } }],
     },
     {
-      name: "a split on the 12-column grid in a page component, away from AppContent",
+      name: "a split on the 12-column grid in a page component, away from AppPaneContent",
       code: `function Page() { return <div className="grid grid-cols-12 gap-4"><div className="col-span-12 md:col-span-6" /><div className="max-lg:col-span-12" /></div> }`,
       errors: [{ messageId: "window" }, { messageId: "window" }],
     },
     {
-      name: "a split with arbitrary columns straight in AppContent",
-      code: `const a = <AppContent><div className="grid sm:grid-cols-[minmax(0,1fr)_20rem]" /></AppContent>`,
+      name: "a split with arbitrary columns straight in AppPaneContent",
+      code: `const a = <AppPaneContent><div className="grid sm:grid-cols-[minmax(0,1fr)_20rem]" /></AppPaneContent>`,
       errors: [{ messageId: "window" }],
     },
   ],

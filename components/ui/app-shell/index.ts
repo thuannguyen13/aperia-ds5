@@ -1,7 +1,8 @@
-export { AppContent, FullWidth } from "./app-content"
+export { AppPaneContent, AppContent, FullWidth } from "./app-content"
 export { AppMain, AppPane } from "./app-main"
 export {
   type AppLinkComponent,
+  AppPaneHeader,
   AppHeader,
   PageHeader,
   PageCrumb,

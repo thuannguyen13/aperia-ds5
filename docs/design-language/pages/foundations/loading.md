@@ -33,7 +33,7 @@ On a phone, the list toolbar loads with Filter and Sort as two icon buttons at t
 
 ## Composition
 
-- Build every loading state from [`Skeleton`](../components/skeleton.md) inside [`AppContent`](../components/app-shell.md), where the page will be, so the blocks get the same space between sections as the page.
+- Build every loading state from [`Skeleton`](../components/skeleton.md) inside [`AppPaneContent`](../components/app-shell.md), where the page will be, so the blocks get the same space between sections as the page.
 - Take the sizes from the page. They are the title's width, the number of filters and toolbar buttons, each column's share of the width, the row count, and the row height.
 - A page that renders `FullWidth` renders it in its skeleton too.
 - A list that changes while users type, such as search results, keeps its last results dimmed. See [Global Search](../patterns/global-search.md) for its results and [Motion](motion.md) for when the list shrinks.
@@ -48,7 +48,7 @@ import { Card, FullWidth, Skeleton } from "aperia-ds5"
  * A list page while it loads, in the page's own shape so nothing moves when it lands: the title, any stat tiles, the
  * toolbar's search, filters, Sort and the list's actions, then the table's header and rows at their real heights and
  * the count under them. A board shows a column per stage instead of the table. Put it where the page would be, inside
- * `AppContent`, which puts 20px between its parts as it does the page's sections.
+ * `AppPaneContent`, which puts 20px between its parts as it does the page's sections.
  *
  * Every size is the page's, so pass what the page has: its title's width, how many filters, its columns' shares. A
  * page that fills the pane (`<FullWidth />`) passes `fullWidth`, or the column would widen when the page lands.

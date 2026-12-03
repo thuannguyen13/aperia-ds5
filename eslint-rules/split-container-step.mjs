@@ -1,19 +1,20 @@
 // A page's split, or a row of tiles, laid out at a window breakpoint instead of the page column's container step.
 //
 // Decided on Page Layout (Composition): a split puts its parts side by side from `@min-page-lg:`, and a row of tiles
-// changes at `@min-page-md:`, both measured on the page column (`AppContent`). The page column narrows when the sidebar
+// changes at `@min-page-md:`, both measured on the page column (`AppPaneContent`). The page column narrows when the sidebar
 // is open or a pane sits beside it, so a split at the window's `lg:` stays side by side in a column too narrow for it.
 //
 // Catches a window-prefixed grid class (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`, `max-*:`, `min-[…]:`, with
 // `grid-cols-*`, `col-span-*`, `col-start-*` or `col-end-*`) on:
-// - a section of a page: an element placed straight in `AppContent` or `FullWidth`, and a column of such a grid;
+// - a section of a page: an element placed straight in `AppPaneContent` or `FullWidth`, and a column of such a grid;
 // - a split on the 12-column grid anywhere (`grid-cols-12`, which is how every split is built), and its columns.
 //
 // Not covered: a split written with arbitrary columns (`lg:grid-cols-[minmax(0,1fr)_320px]`) in a file that does not
-// hold `AppContent` (a Next.js page, whose `AppContent` is in the layout). It cannot be told from a form's grid in a
+// hold `AppPaneContent` (a Next.js page, whose `AppPaneContent` is in the layout). It cannot be told from a form's grid in a
 // sheet or a dialog, which rightly follows the window, because those panels take the window's width.
 
-const PAGE = new Set(["AppContent", "FullWidth"])
+// `AppContent` is the deprecated name of `AppPaneContent`.
+const PAGE = new Set(["AppPaneContent", "AppContent", "FullWidth"])
 const WINDOW = /^(?:sm|md|lg|xl|2xl|max-(?:sm|md|lg|xl|2xl)|min-\[[^\]]+\]|max-\[[^\]]+\])$/
 const GRID = /^(?:grid-cols|col-span|col-start|col-end)-/
 

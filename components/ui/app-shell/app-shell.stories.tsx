@@ -13,9 +13,9 @@ import {
 } from "lucide-react"
 
 import { SidebarNotifications, SidebarSearch } from "../sidebar/sidebar-entries"
-import { AppContent } from "./app-content"
+import { AppPaneContent } from "./app-content"
 import { AppMain, AppPane } from "./app-main"
-import { AppHeader, PageHeader, type AppCrumbs } from "./app-header"
+import { AppPaneHeader, PageHeader, type AppCrumbs } from "./app-header"
 import { RecordActions } from "./record-actions"
 import { RecordLink } from "../table/record-link"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
@@ -300,9 +300,9 @@ function Shell({
         }
       >
         <AppPane>
-          <AppHeader crumbs={crumbs} link={StoryLink} sidebar={sidebar}>
-            <AppContent>{children}</AppContent>
-          </AppHeader>
+          <AppPaneHeader crumbs={crumbs} link={StoryLink} sidebar={sidebar}>
+            <AppPaneContent>{children}</AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -577,7 +577,7 @@ const meta: Meta<typeof AppMain> = {
     docs: {
       usage: ShellUsage,
       // Their props get a table each on the component's page.
-      subcomponents: { AppHeader, PageHeader, RecordActions },
+      subcomponents: { AppPaneHeader, PageHeader, RecordActions },
     },
   },
 }
@@ -593,11 +593,11 @@ function ShellUsage() {
         {/* The app's own sidebar goes here, from its components/layout/app-sidebar.tsx. */}
         <AppMain>
           <AppPane>
-            <AppHeader crumbs={[{ label: "Prospects", href: "/prospects" }]}>
-              <AppContent>
+            <AppPaneHeader crumbs={[{ label: "Prospects", href: "/prospects" }]}>
+              <AppPaneContent>
                 <PageHeader title="Northwind Payments" />
-              </AppContent>
-            </AppHeader>
+              </AppPaneContent>
+            </AppPaneHeader>
           </AppPane>
         </AppMain>
       </SidebarProvider>
@@ -639,11 +639,11 @@ export const SidebarAndPane: Story = {
       <AppSidebar />
       <AppMain>
         <AppPane>
-          <AppHeader crumbs={[]}>
-            <AppContent>
+          <AppPaneHeader crumbs={[]}>
+            <AppPaneContent>
               <PageHeader title="Prospects" />
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -669,11 +669,11 @@ export const TopBarBesideASidebar: Story = {
         }
       >
         <AppPane>
-          <AppHeader crumbs={[]}>
-            <AppContent>
+          <AppPaneHeader crumbs={[]}>
+            <AppPaneContent>
               <PageHeader title="Prospects" />
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -700,11 +700,11 @@ export const TopBarAlone: Story = {
         }
       >
         <AppPane>
-          <AppHeader sidebar={false} crumbs={[]}>
-            <AppContent>
+          <AppPaneHeader sidebar={false} crumbs={[]}>
+            <AppPaneContent>
               <PageHeader title="Prospects" />
-            </AppContent>
-          </AppHeader>
+            </AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

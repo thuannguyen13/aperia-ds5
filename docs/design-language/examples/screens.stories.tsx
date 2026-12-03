@@ -7,8 +7,8 @@ import {
   SettingsIcon,
 } from "lucide-react"
 import {
-  AppContent,
-  AppHeader,
+  AppPaneContent,
+  AppPaneHeader,
   SidebarNotifications,
   SidebarSearch,
   Command,
@@ -109,9 +109,9 @@ function Shell({
         }
       >
         <AppPane>
-          <AppHeader crumbs={crumbs} link={FrameLink}>
-            <AppContent>{children}</AppContent>
-          </AppHeader>
+          <AppPaneHeader crumbs={crumbs} link={FrameLink}>
+            <AppPaneContent>{children}</AppPaneContent>
+          </AppPaneHeader>
         </AppPane>
       </AppMain>
     </SidebarProvider>

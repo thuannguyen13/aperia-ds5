@@ -85,7 +85,7 @@ A page shows one alert about the whole page, so users read it before they start 
 ## Composition
 
 - An alert is `Alert`, a Lucide icon, `AlertTitle`, `AlertDescription`, and `AlertAction`. The icon comes first.
-- An alert about the whole page is a direct child of `AppContent`, between `PageHeader` and the content. On a list page, it sits between the page header and the list toolbar. An alert about a section sits in that section.
+- An alert about the whole page is a direct child of `AppPaneContent`, between `PageHeader` and the content. On a list page, it sits between the page header and the list toolbar. An alert about a section sits in that section.
 - A warning is `default` with `TriangleAlertIcon`, the app's pale warning fill on the `Alert` and its warning color on the icon only, through `className`, never raw colors. The title and the description stay neutral, so they take no color class.
 
 ```tsx

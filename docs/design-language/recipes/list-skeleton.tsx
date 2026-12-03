@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton/skeleton"
  * A list page while it loads, in the page's own shape so nothing moves when it lands: the title, any stat tiles, the
  * toolbar's search, filters, Sort and the list's actions, then the table's header and rows at their real heights and
  * the count under them. A board shows a column per stage instead of the table. Put it where the page would be, inside
- * `AppContent`, which puts 20px between its parts as it does the page's sections.
+ * `AppPaneContent`, which puts 20px between its parts as it does the page's sections.
  *
  * Every size is the page's, so pass what the page has: its title's width, how many filters, its columns' shares. A
  * page that fills the pane (`<FullWidth />`) passes `fullWidth`, or the column would widen when the page lands.

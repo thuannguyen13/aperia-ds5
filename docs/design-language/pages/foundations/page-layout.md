@@ -110,14 +110,14 @@ Both parts of a 6/6 take the taller one's height, so the section under them star
 
 ## Composition
 
-- [`AppHeader`](../components/app-shell.md) is the pane header, and `AppContent` inside it is the page column. Each section of a page is a direct child of `AppContent`, with no margin of its own.
+- [`AppPaneHeader`](../components/app-shell.md) is the pane header, and `AppPaneContent` inside it is the page column. Each section of a page is a direct child of `AppPaneContent`, with no margin of its own.
 - `PageHeader` is the first section, and its title fills the last crumb of the breadcrumb.
 - The breadcrumb starts with the page's section and ends with the page's title. A section's own page shows its title alone, and a page outside every section shows the product name. See [App Shell](app-shell.md) for the zones around the pane.
 - A record that belongs to another record shows the parent record's page in its breadcrumb, wherever users came from.
 - A record page puts its tiles before its cards, and a list page puts its toolbar before its table or board.
-- `AppContent` centers the page column and caps its width. `FullWidth` anywhere in a page gives the page the whole pane.
-- Build a split from Tailwind's grid classes on `grid-cols-12`, with its parts side by side from `@min-page-lg:`, the page column's container step on `AppContent`. A split follows the page column's width, not the window's, so it still stacks correctly when the sidebar is open or a pane sits beside it, as the column-width rule on [Screen Sizes](screen-sizes.md) asks.
-- A split is a direct child of `AppContent`, so the query measures the page column and no container inside it.
+- `AppPaneContent` centers the page column and caps its width. `FullWidth` anywhere in a page gives the page the whole pane.
+- Build a split from Tailwind's grid classes on `grid-cols-12`, with its parts side by side from `@min-page-lg:`, the page column's container step on `AppPaneContent`. A split follows the page column's width, not the window's, so it still stacks correctly when the sidebar is open or a pane sits beside it, as the column-width rule on [Screen Sizes](screen-sizes.md) asks.
+- A split is a direct child of `AppPaneContent`, so the query measures the page column and no container inside it.
 - A split of columns is `items-start`, so each column ends where its sections end. A 6/6 keeps the grid's own stretch.
 
 ```tsx

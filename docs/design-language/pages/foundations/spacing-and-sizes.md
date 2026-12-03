@@ -84,7 +84,7 @@ Controls on one row share one height, so their borders and text line up. Use the
 
 ## Composition
 
-- `AppContent` ([App Shell](../components/app-shell.md)) pads the page column and spaces its sections. Add no margin to a section.
+- `AppPaneContent` ([App Shell](../components/app-shell.md)) pads the page column and spaces its sections. Add no margin to a section.
 - A step sets padding the same way it sets a gap, such as `p-4` for a box's padding.
 - `FieldGroup` and `FieldSet` ([Field](../components/field.md)) space the fields of a form. Add no margin to a field.
 - Give a popover of your own the `w-popover-sm` or `w-popover-lg` width, never a width of its own.

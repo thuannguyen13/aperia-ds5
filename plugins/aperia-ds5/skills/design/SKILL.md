@@ -103,7 +103,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | The app-wide search | A [`CommandDialog`](https://aperia-ds5.vercel.app/llms/components/command.md) ([Global Search](https://aperia-ds5.vercel.app/llms/patterns/global-search.md)) |
 | Controls for every page, or the pages of an app with no sidebar | `TopBar` in `AppMain`'s `topBar` ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)) |
 | The account and its menu | The account recipe on [Sidebar](https://aperia-ds5.vercel.app/llms/components/sidebar.md): `SidebarMenuButton size="lg"` with an `Avatar`, the name, and one line of text (the email or the role), in a `DropdownMenu` |
-| The pane header and the page column | `AppHeader` around `AppContent` ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md)) |
+| The pane header and the page column | `AppPaneHeader` around `AppPaneContent` ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md)) |
 | A page's title, facts, and actions | `PageHeader`, with `RecordActions` on a record's page ([Page Header](https://aperia-ds5.vercel.app/llms/patterns/page-header.md)) |
 | A list page's table | [`DataTable`](https://aperia-ds5.vercel.app/llms/components/data-table.md), or its parts for another layout, actions on selected rows, or server paging |
 | Search, filters, Sort, and actions above another list | [`ListToolbar`](https://aperia-ds5.vercel.app/llms/components/list-toolbar.md) and [`SortControl`](https://aperia-ds5.vercel.app/llms/components/sort-control.md) |

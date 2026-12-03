@@ -36,7 +36,7 @@ const SetTrail = React.createContext<(trail: AppCrumbs | null) => void>(
  * it, inside `AppPane`. Below md the breadcrumb gives way to a back link to the nearest crumb, such as "‹ Prospects".
  * The sidebar's trigger is in the phone bar (`AppMain`), not here.
  */
-export function AppHeader({
+export function AppPaneHeader({
   crumbs,
   fallback,
   link: Link = "a",
@@ -60,7 +60,7 @@ export function AppHeader({
   sidebar?: boolean
   /** Merged into the bar's own classes. */
   className?: string
-  /** The page: `AppContent` with its sections. */
+  /** The page: `AppPaneContent` with its sections. */
   children: React.ReactNode
 }) {
   // Held in state rather than looked up by id, so a page mounting in the same commit as its crumb still finds it.
@@ -266,3 +266,9 @@ export function PageHeader({
     </header>
   )
 }
+
+/**
+ * @deprecated Renamed `AppPaneHeader`: it heads one pane, and a split view has several. It still works; the app lint
+ * config flags it with the new name.
+ */
+export const AppHeader = AppPaneHeader

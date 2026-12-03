@@ -72,6 +72,8 @@ const REMOVED = [
 
 // Exports that aperia-ds5 deprecated: they still work, and each message says what replaces it.
 const DEPRECATED = [
+  [["AppHeader"], "Use `AppPaneHeader`, the same part renamed: it heads one pane, and a split view has several."],
+  [["AppContent"], "Use `AppPaneContent`, the same part renamed: it is one pane's page column, and a split view has several."],
   [
     ["opensOnClick", "openable"],
     "A table row no longer opens on click: a record opens from its name. Put the name in a `RecordLink` (`href` for its page, `onClick` for a sheet) and leave the row's props off.",
