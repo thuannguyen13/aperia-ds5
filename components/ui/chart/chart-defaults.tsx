@@ -14,7 +14,7 @@ import { ChartTooltip, ChartTooltipContent } from "./chart"
 const CHART_AXIS = { tickLine: false, axisLine: false, tickMargin: 8 } as const
 
 /**
- * Left stays 0 because <YAxis> reserves its own width; the gap it needs is not margin.
+ * Left stays 0 because <YAxis> takes the width of its labels (`chartAxisProps`); the gap it needs is not margin.
  * Bottom stays 0 because tickMargin already holds the x labels off the plot.
  */
 const CHART_MARGIN = { top: 4, right: 8, bottom: 0, left: 0 } as const
@@ -80,6 +80,9 @@ function chartAxisProps(narrow = false) {
     // and switches collision handling off entirely.
     interval: "preserveStartEnd" as const,
     minTickGap: narrow ? 24 : 8,
+    // Aperia: a y-axis is as wide as its widest label, so the plot starts right after the labels and the labels start on
+    // the card's content edge; recharts reserves a fixed 60px otherwise. An x-axis ignores it.
+    width: "auto" as const,
   }
 }
 

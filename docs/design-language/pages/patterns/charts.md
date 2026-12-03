@@ -88,7 +88,8 @@ A chart's key figure shows as text as well as in the tooltip, so keyboard, scree
 - Put the chart in the titled card of [`Card`](../components/card.md), in its `CardContent`. With no data, render an empty state built from [`Empty`](../components/empty.md) there instead.
 - [`ChartContainer`](../components/chart.md) takes a `config` that names each series and gives it a chart color in order. A series then fills with `var(--color-created)`.
 - On every chart, set `margin={CHART_MARGIN}`, add `<ChartGrid />` (`vertical` for bars laid across), spread `{...chartAxisProps(narrow)}` on every axis, and add `<ChartTip />`. Add `<ChartLegend content={<ChartLegendContent />} />` for two series or more.
-- Write labels as [Money and Numbers](../foundations/money-and-numbers.md) says, and format axis amounts with `money` from `aperia-ds5/format` on an axis with `width="auto"`, so a full amount fits.
+- Write labels as [Money and Numbers](../foundations/money-and-numbers.md) says, and format axis amounts with `money` from `aperia-ds5/format`.
+- `chartAxisProps` sizes a y-axis to its longest label. A full amount fits, and the labels line up with the card's title.
 
 ```tsx
 // AppCard is the app's own titled card, built once as Card shows.

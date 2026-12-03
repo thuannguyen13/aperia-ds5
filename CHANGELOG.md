@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- **Chart:** `chartAxisProps` sizes a y-axis to its longest label (`width: "auto"`), so the labels start on the card's content edge, in line with the title. Recharts kept a fixed 60px, which left an empty strip before short labels such as 999. An axis that sets `width` after the spread keeps it.
 - **Table:** a column pinned to the end whose cells are all empty, such as an actions column where no row has an action, is not drawn, heading included. It showed a blank 32px strip with its divider. Applies to `DataTable` and a hand-built `Table`.
 - **Data Table:** in a titled list card (a plain `Card` holding `DataTableToolbar` and `DataTableContent card={false}`), the title, the toolbar, the headings and the pager sit 16px apart by the card's gap alone. The toolbar no longer adds 16px above and below (it read about 32px), and the pager drops its divider, fill and padding there. The toolbar takes the card's side line. An app that followed the old docs removes `gap-0 py-0` from that `Card` and `className="px-4 pt-0 pb-4"` from the toolbar; with them, the toolbar sits on the headings. A list one wrapper deeper, such as a tab's body, keeps its look.
 - **ReasonTooltip:** around a single control (a Checkbox, Switch, RadioGroupItem or Button), such as the box of a horizontal `Field`, its trigger hugs the control, so the label stays beside the box; it took the row's width and pushed the label to the middle. Around a row or an item it still fills the row.
