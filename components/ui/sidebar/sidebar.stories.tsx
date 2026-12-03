@@ -47,7 +47,13 @@ import {
 } from "../dropdown-menu/dropdown-menu"
 import { initials } from "@/lib/format"
 import { AppPaneContent } from "../app-shell/app-content"
-import { AppPaneHeader } from "../app-shell/app-header"
+import { AppPaneHeader, AppPaneHeaderContent } from "../app-shell/app-header"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "../breadcrumb/breadcrumb"
 import { AppMain, AppPane } from "../app-shell/app-main"
 import { SidebarNotifications, SidebarSearch } from "./sidebar-entries"
 import {
@@ -268,13 +274,20 @@ function Shell({
       </Sidebar>
       <AppMain>
         <AppPane>
-          <AppPaneHeader fallback="Prospects">
-            <AppPaneContent>
-              <p className="text-sm text-muted-foreground">
-                The page's content.
-              </p>
-            </AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>Prospects</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <p className="text-sm text-muted-foreground">The page's content.</p>
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>

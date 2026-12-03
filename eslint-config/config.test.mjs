@@ -125,6 +125,7 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
   for (const [old, renamed] of [
     ["AppHeader", "AppPaneHeader"],
     ["AppContent", "AppPaneContent"],
+    ["PageCrumb", "BreadcrumbPage"],
   ]) {
     it(`flags ${old} from aperia-ds5 and names ${renamed}`, async () => {
       const found = await full(`import { ${old} } from "aperia-ds5"`)

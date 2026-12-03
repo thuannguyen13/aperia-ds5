@@ -263,7 +263,8 @@ Every Aperia app uses the same shell: a sidebar, a top bar or both, and a pane t
 
 ```tsx
 import Link from "next/link"
-import { AppMain, AppPane, AppPaneHeader, AppPaneContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppMain, AppPane, AppPaneHeader, AppPaneHeaderContent, AppPaneContent, SidebarProvider, TooltipProvider } from "aperia-ds5"
+import { AppBreadcrumb } from "@/components/layout/app-breadcrumb" // the app's own, built from the Breadcrumb parts
 import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, built from the Sidebar parts
 
 <TooltipProvider>
@@ -271,9 +272,12 @@ import { AppSidebar } from "@/components/layout/app-sidebar" // the app's own, b
     <AppSidebar />
     <AppMain>                              {/* topBar={<TopBar>…</TopBar>} for app-wide controls */}
       <AppPane>
-        <AppPaneHeader crumbs={crumbsBeforeTitle} link={Link}>
-          <AppPaneContent>{children}</AppPaneContent>
+        <AppPaneHeader>
+          <AppPaneHeaderContent>
+            <AppBreadcrumb /> {/* the app's own, from the Breadcrumb parts: see Page Layout */}
+          </AppPaneHeaderContent>
         </AppPaneHeader>
+        <AppPaneContent>{children}</AppPaneContent>
       </AppPane>
     </AppMain>
   </SidebarProvider>

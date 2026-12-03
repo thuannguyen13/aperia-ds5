@@ -70,13 +70,13 @@
     },
     "foundations/app-shell.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. "
+      "date": "2026-12-03",
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb."
     },
     "foundations/page-layout.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table."
+      "date": "2026-12-03",
+      "note": "A link to the removed Tables page now points to Data Table or Table. Composition: the pane header holds the app's breadcrumb from the Breadcrumb parts; its code added."
     },
     "foundations/screen-sizes.md": {
       "state": "changed",

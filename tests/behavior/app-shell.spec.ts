@@ -535,10 +535,19 @@ test.describe("The pane header's breadcrumb", () => {
 // Story: Record Actions, whose Delete is blocked; below the large width the actions fold into the More Actions menu,
 // which sits at the screen's right edge.
 test.describe("A blocked menu item on a phone", () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  })
 
-  test("A blocked menu item stays in its place in the menu. Its reason opens above it. Selecting the item does nothing, and the menu stays open.", async ({ page }) => {
-    await openStory(page, "components-navigation-app-shell--record-actions-menu")
+  test("A blocked menu item stays in its place in the menu. Its reason opens above it. Selecting the item does nothing, and the menu stays open.", async ({
+    page,
+  }) => {
+    await openStory(
+      page,
+      "components-navigation-app-shell--record-actions-menu"
+    )
     await page.getByRole("button", { name: "More Actions" }).tap()
     const del = page.getByRole("menuitem", { name: "Delete" })
     await expect(del).toHaveAttribute("aria-disabled", "true")
@@ -546,20 +555,27 @@ test.describe("A blocked menu item on a phone", () => {
     await del.tap({ force: true })
     const reason = page.getByRole("tooltip")
     await expect(reason).toBeVisible()
-    await expect(page.locator("[data-slot=dropdown-menu-content]"), "the menu stays open").toBeVisible()
+    await expect(
+      page.locator("[data-slot=dropdown-menu-content]"),
+      "the menu stays open"
+    ).toBeVisible()
     await settle(page)
     const tip = await boxOf(page, "[data-slot=tooltip-content]")
     const item = await del.boundingBox()
     expect(tip.x, "inside the screen's left edge").toBeGreaterThanOrEqual(0)
     expect(tip.right, "inside the screen's right edge").toBeLessThanOrEqual(390)
-    expect(tip.bottom, "above the item").toBeLessThanOrEqual(Math.round(item!.y) + 1)
+    expect(tip.bottom, "above the item").toBeLessThanOrEqual(
+      Math.round(item!.y) + 1
+    )
   })
 })
 
 // The page header's media sits in a fixed 48px box and scales to fit it (app-header.tsx), so a title never shifts with
 // the size of its picture.
 test.describe("The page header's media", () => {
-  test("Every media fits the same 48px box, so each title starts at the same place", async ({ page }) => {
+  test("Every media fits the same 48px box, so each title starts at the same place", async ({
+    page,
+  }) => {
     await openStory(page, "tests-page-header-media--mixed")
     const boxes = await page
       .locator("[data-slot=page-header-media]")
@@ -567,19 +583,29 @@ test.describe("The page header's media", () => {
         all.map((box) => {
           const outer = box.getBoundingClientRect()
           const inner = box.firstElementChild!.getBoundingClientRect()
-          return { w: outer.width, h: outer.height, innerW: inner.width, innerH: inner.height }
+          return {
+            w: outer.width,
+            h: outer.height,
+            innerW: inner.width,
+            innerH: inner.height,
+          }
         })
       )
     expect(boxes).toHaveLength(3)
     for (const box of boxes) {
       expect(box.w).toBe(48)
       expect(box.h).toBe(48)
-      expect(box.innerW, "the media fills the box, not more").toBeLessThanOrEqual(48)
+      expect(
+        box.innerW,
+        "the media fills the box, not more"
+      ).toBeLessThanOrEqual(48)
       expect(box.innerH).toBeLessThanOrEqual(48)
     }
     const titles = await page
       .locator("[data-slot=page-header] h1")
-      .evaluateAll((all) => all.map((h) => Math.round(h.getBoundingClientRect().left)))
+      .evaluateAll((all) =>
+        all.map((h) => Math.round(h.getBoundingClientRect().left))
+      )
     expect(new Set(titles).size, `title starts: ${titles}`).toBe(1)
   })
 })
@@ -587,13 +613,17 @@ test.describe("The page header's media", () => {
 // The page header wraps by its own width, not the screen's (owner, 2026-12-02; reported by Titan: in a 512px pane on a
 // desktop screen the actions stayed on the title's line and cut the title short).
 test.describe("The page header in a narrow pane", () => {
-  test("Below 640px wide, as on a phone, the page's actions leave the title's line and share a row under it, with the primary action first", async ({ page }) => {
+  test("Below 640px wide, as on a phone, the page's actions leave the title's line and share a row under it, with the primary action first", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await openStory(page, "tests-page-header-media--narrow-pane")
     const look = (pane: string) =>
       page.locator(`#${pane} [data-slot=page-header]`).evaluate((header) => {
         const title = header.querySelector("h1")!
-        const buttons = [...header.querySelectorAll("button")].map((b) => b.getBoundingClientRect())
+        const buttons = [...header.querySelectorAll("button")].map((b) =>
+          b.getBoundingClientRect()
+        )
         const t = title.getBoundingClientRect()
         const list = header.querySelector("dl")!
         return {
@@ -605,15 +635,74 @@ test.describe("The page header in a narrow pane", () => {
         }
       })
     const narrow = await look("narrow")
-    expect(narrow.below, "in a narrow pane, the actions sit under the title").toBe(true)
+    expect(
+      narrow.below,
+      "in a narrow pane, the actions sit under the title"
+    ).toBe(true)
     expect(narrow.cut, "and the title is not cut short").toBe(false)
     // A button in a ReasonTooltip takes its share too (reported by Titan, 2026-12-02: it kept its own width). A longer
     // label keeps its whole text, so the shares are close, not equal.
-    expect(Math.abs(narrow.widths[0] + narrow.widths[1] + 8 - narrow.row), `the buttons fill the row: ${narrow.widths}`).toBeLessThanOrEqual(2)
-    expect(Math.abs(narrow.widths[0] - narrow.widths[1]), "in close shares").toBeLessThanOrEqual(40)
+    expect(
+      Math.abs(narrow.widths[0] + narrow.widths[1] + 8 - narrow.row),
+      `the buttons fill the row: ${narrow.widths}`
+    ).toBeLessThanOrEqual(2)
+    expect(
+      Math.abs(narrow.widths[0] - narrow.widths[1]),
+      "in close shares"
+    ).toBeLessThanOrEqual(40)
     expect(narrow.properties, "the properties sit in two columns").toBe("grid")
     const wide = await look("wide")
-    expect(wide.below, "in a wide pane they stay on the title's line").toBe(false)
+    expect(wide.below, "in a wide pane they stay on the title's line").toBe(
+      false
+    )
     expect(wide.properties).toBe("flex")
   })
+})
+
+// The pane header's slots (docs/design-language/pages/components/app-shell.md, Behavior): AppPaneHeaderContent takes the
+// room left and lets the breadcrumb shrink, and AppPaneHeaderEnd never shrinks. Tests/App Shell's Pane Header Slots.
+test.describe("The pane header's slots", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+  test(`In the pane header, a long breadcrumb ends in "…", and the controls at its end stay whole.`, async ({
+    page,
+  }) => {
+    await openStory(page, "tests-app-shell--pane-header-slots")
+    const header = page.locator("[data-slot=app-header]")
+    const look = await header.evaluate((element) => {
+      const crumb = element.querySelector(
+        "[data-slot=breadcrumb-page]"
+      ) as HTMLElement
+      const close = element.querySelector(
+        "[data-slot=app-header-end] button"
+      ) as HTMLElement
+      const bar = element.getBoundingClientRect()
+      return {
+        cut: crumb.scrollWidth > crumb.clientWidth,
+        closeWhole: close.scrollWidth <= close.clientWidth,
+        closeInside: close.getBoundingClientRect().right <= bar.right,
+        oneRow: Math.round(bar.height) <= 49,
+      }
+    })
+    expect(look).toEqual({
+      cut: true,
+      closeWhole: true,
+      closeInside: true,
+      oneRow: true,
+    })
+  })
+})
+
+// The deprecated AppHeader keeps 0.4's behavior, so apps on it keep working until they move to AppPaneHeader: the
+// breadcrumb from \`crumbs\`, and the page inside it, whose PageHeader title fills the last crumb.
+test("The deprecated AppHeader still builds the breadcrumb, and the page's title fills its last crumb", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await openStory(page, "tests-app-shell--deprecated-app-header")
+  await expect(
+    page.locator("[data-slot=app-header] [data-slot=breadcrumb-link]")
+  ).toHaveText("Prospects")
+  await expect(
+    page.locator("[data-slot=app-header] [data-slot=breadcrumb-page]")
+  ).toHaveText("Northwind Payments")
 })

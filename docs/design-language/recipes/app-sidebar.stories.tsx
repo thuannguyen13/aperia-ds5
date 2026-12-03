@@ -10,7 +10,11 @@ import {
 } from "lucide-react"
 import { AppSidebar, type AppPage } from "./app-sidebar"
 import { AppPaneContent } from "@/components/ui/app-shell/app-content"
-import { AppPaneHeader } from "@/components/ui/app-shell/app-header"
+import {
+  AppPaneHeader,
+  AppPaneHeaderContent,
+} from "@/components/ui/app-shell/app-header"
+import { PaneBreadcrumb } from "./pane-breadcrumb"
 import { AppMain, AppPane } from "@/components/ui/app-shell/app-main"
 import {
   SidebarNotifications,
@@ -82,16 +86,14 @@ export const Default: Story = {
       />
       <AppMain>
         <AppPane>
-          <AppPaneHeader
-            crumbs={[{ label: "Prospects", href: "/prospects" }]}
-            link={Link}
-          >
-            <AppPaneContent>
-              <p className="text-sm text-muted-foreground">
-                The page's content.
-              </p>
-            </AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <PaneBreadcrumb title="Prospects" link={Link} />
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <p className="text-sm text-muted-foreground">The page's content.</p>
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>

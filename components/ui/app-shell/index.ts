@@ -3,6 +3,9 @@ export { AppMain, AppPane } from "./app-main"
 export {
   type AppLinkComponent,
   AppPaneHeader,
+  AppPaneHeaderStart,
+  AppPaneHeaderContent,
+  AppPaneHeaderEnd,
   AppHeader,
   PageHeader,
   PageCrumb,

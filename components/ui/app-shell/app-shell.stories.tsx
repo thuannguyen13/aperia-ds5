@@ -15,7 +15,21 @@ import {
 import { SidebarNotifications, SidebarSearch } from "../sidebar/sidebar-entries"
 import { AppPaneContent } from "./app-content"
 import { AppMain, AppPane } from "./app-main"
-import { AppPaneHeader, PageHeader, type AppCrumbs } from "./app-header"
+import {
+  AppPaneHeader,
+  AppPaneHeaderContent,
+  PageHeader,
+  type AppCrumbs,
+} from "./app-header"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbTrail,
+} from "../breadcrumb/breadcrumb"
 import { RecordActions } from "./record-actions"
 import { RecordLink } from "../table/record-link"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
@@ -189,9 +203,43 @@ const ACCOUNT_ITEMS = (
 )
 const ROLE = "Sales Manager"
 
+// The app's breadcrumb, built from the Breadcrumb parts as Page Layout's recipe (PaneBreadcrumb) builds it.
+function PaneBreadcrumb({
+  crumbs = [],
+  title,
+  link: Link,
+}: {
+  crumbs?: AppCrumbs
+  title: string
+  link: React.ElementType
+}) {
+  return (
+    <Breadcrumb>
+      <BreadcrumbTrail crumbs={crumbs} link={Link}>
+        <BreadcrumbList>
+          {crumbs.map((crumb, at) => (
+            <React.Fragment key={at}>
+              <BreadcrumbItem className="max-md:hidden">
+                <BreadcrumbLink asChild>
+                  <Link href={crumb.href}>{crumb.label}</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator className="max-md:hidden" />
+            </React.Fragment>
+          ))}
+          <BreadcrumbItem>
+            <BreadcrumbPage>{title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </BreadcrumbTrail>
+    </Breadcrumb>
+  )
+}
+
 function Shell({
   path,
   crumbs,
+  title,
   topBar,
   sidebar = true,
   children,
@@ -202,6 +250,8 @@ function Shell({
   sidebar?: boolean
   path: string
   crumbs?: AppCrumbs
+  /** The page's own name, the breadcrumb's last crumb. */
+  title: string
   children: React.ReactNode
 }) {
   const [searching, setSearching] = React.useState(false)
@@ -300,9 +350,12 @@ function Shell({
         }
       >
         <AppPane>
-          <AppPaneHeader crumbs={crumbs} link={StoryLink} sidebar={sidebar}>
-            <AppPaneContent>{children}</AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <PaneBreadcrumb crumbs={crumbs} title={title} link={StoryLink} />
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>{children}</AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -358,7 +411,13 @@ function ListPage({
 }) {
   const [opened, setOpened] = React.useState<string | null>(null)
   return (
-    <Shell path="/prospects" crumbs={[]} topBar={topBar} sidebar={sidebar}>
+    <Shell
+      path="/prospects"
+      crumbs={[]}
+      title="Prospects"
+      topBar={topBar}
+      sidebar={sidebar}
+    >
       <PageHeader
         title="Prospects"
         subtitle={
@@ -376,6 +435,7 @@ function RecordPage() {
     <Shell
       path="/prospects/101"
       crumbs={[{ label: "Prospects", href: "/prospects" }]}
+      title="Northwind Payments"
     >
       <PageHeader
         title="Northwind Payments"
@@ -593,11 +653,27 @@ function ShellUsage() {
         {/* The app's own sidebar goes here, from its components/layout/app-sidebar.tsx. */}
         <AppMain>
           <AppPane>
-            <AppPaneHeader crumbs={[{ label: "Prospects", href: "/prospects" }]}>
-              <AppPaneContent>
-                <PageHeader title="Northwind Payments" />
-              </AppPaneContent>
+            <AppPaneHeader>
+              <AppPaneHeaderContent>
+                {/* The app's breadcrumb, from its routes. */}
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink href="/prospects">
+                        Prospects
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>Northwind Payments</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+              </AppPaneHeaderContent>
             </AppPaneHeader>
+            <AppPaneContent>
+              <PageHeader title="Northwind Payments" />
+            </AppPaneContent>
           </AppPane>
         </AppMain>
       </SidebarProvider>
@@ -639,11 +715,20 @@ export const SidebarAndPane: Story = {
       <AppSidebar />
       <AppMain>
         <AppPane>
-          <AppPaneHeader crumbs={[]}>
-            <AppPaneContent>
-              <PageHeader title="Prospects" />
-            </AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>Prospects</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <PageHeader title="Prospects" />
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -669,11 +754,20 @@ export const TopBarBesideASidebar: Story = {
         }
       >
         <AppPane>
-          <AppPaneHeader crumbs={[]}>
-            <AppPaneContent>
-              <PageHeader title="Prospects" />
-            </AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>Prospects</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <PageHeader title="Prospects" />
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -700,11 +794,20 @@ export const TopBarAlone: Story = {
         }
       >
         <AppPane>
-          <AppPaneHeader sidebar={false} crumbs={[]}>
-            <AppPaneContent>
-              <PageHeader title="Prospects" />
-            </AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>Prospects</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <PageHeader title="Prospects" />
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>

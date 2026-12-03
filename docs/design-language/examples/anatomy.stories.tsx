@@ -11,6 +11,7 @@ import {
 import {
   AppPaneContent,
   AppPaneHeader,
+  AppPaneHeaderContent,
   AppMain,
   AppPane,
   SidebarNotifications,
@@ -23,7 +24,7 @@ import {
   type SortState,
 } from "aperia-ds5"
 import { type SortField } from "aperia-ds5/list"
-import { TitledCard } from "../recipes"
+import { PaneBreadcrumb, TitledCard } from "../recipes"
 import {
   AppSidebar,
   type AppPage,
@@ -84,34 +85,35 @@ export const AppSidebarParts: Story = {
         currentPath="/items/101"
         link={Link}
         account={
-          <SidebarAccount
-            user={{ name: "Dana Whitfield" }}
-            detail="Manager"
-          />
+          <SidebarAccount user={{ name: "Dana Whitfield" }} detail="Manager" />
         }
       />
       <AppMain>
         <AppPane>
-          <AppPaneHeader
-            crumbs={[{ label: "Items", href: "/items" }]}
-            link={Link}
-          >
-            <AppPaneContent>
-              <PageHeader
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <PaneBreadcrumb
+                crumbs={[{ label: "Items", href: "/items" }]}
                 title="North Office"
-                subtitle="Item #101"
-                properties={[
-                  ["Owner", "Dana Whitfield"],
-                  ["Status", <Badge variant="outline">Open</Badge>],
-                ]}
+                link={Link}
               />
-              <TitledCard title="Details">
-                <CardContent className="pb-4 text-sm text-muted-foreground">
-                  An amount of $4,200,000 across three programs.
-                </CardContent>
-              </TitledCard>
-            </AppPaneContent>
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>
+            <PageHeader
+              title="North Office"
+              subtitle="Item #101"
+              properties={[
+                ["Owner", "Dana Whitfield"],
+                ["Status", <Badge variant="outline">Open</Badge>],
+              ]}
+            />
+            <TitledCard title="Details">
+              <CardContent className="pb-4 text-sm text-muted-foreground">
+                An amount of $4,200,000 across three programs.
+              </CardContent>
+            </TitledCard>
+          </AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>

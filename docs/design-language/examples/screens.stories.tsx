@@ -1,3 +1,4 @@
+import { PaneBreadcrumb } from "../recipes/pane-breadcrumb"
 import { useState, type ComponentProps, type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
@@ -9,6 +10,7 @@ import {
 import {
   AppPaneContent,
   AppPaneHeader,
+  AppPaneHeaderContent,
   SidebarNotifications,
   SidebarSearch,
   Command,
@@ -59,10 +61,13 @@ const FrameLink = ({ href, ...props }: ComponentProps<"a">) => (
 function Shell({
   path,
   crumbs,
+  title,
   children,
 }: {
   path: string
   crumbs?: AppCrumbs
+  /** The page's own name, the breadcrumb's last crumb. */
+  title: string
   children: ReactNode
 }) {
   const [searching, setSearching] = useState(false)
@@ -109,9 +114,12 @@ function Shell({
         }
       >
         <AppPane>
-          <AppPaneHeader crumbs={crumbs} link={FrameLink}>
-            <AppPaneContent>{children}</AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <PaneBreadcrumb crumbs={crumbs} title={title} link={FrameLink} />
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>{children}</AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -120,7 +128,7 @@ function Shell({
 
 export const ListPage: Story = {
   render: () => (
-    <Shell path="/prospects" crumbs={[]}>
+    <Shell path="/prospects" crumbs={[]} title="Prospects">
       <ProspectsPage />
     </Shell>
   ),
@@ -131,6 +139,7 @@ export const RecordPage: Story = {
     <Shell
       path="/prospects/659"
       crumbs={[{ label: "Prospects", href: "/prospects" }]}
+      title="Northwind Card Processing"
     >
       <RecordPageContent />
     </Shell>
@@ -139,7 +148,7 @@ export const RecordPage: Story = {
 
 export const Dashboard: Story = {
   render: () => (
-    <Shell path="/dashboard" crumbs={[]}>
+    <Shell path="/dashboard" crumbs={[]} title="Dashboard">
       <DashboardPage />
     </Shell>
   ),
@@ -147,7 +156,7 @@ export const Dashboard: Story = {
 
 export const Settings: Story = {
   render: () => (
-    <Shell path="/settings" crumbs={[]}>
+    <Shell path="/settings" crumbs={[]} title="Settings">
       <SettingsPageContent />
     </Shell>
   ),

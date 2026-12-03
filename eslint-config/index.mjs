@@ -72,7 +72,11 @@ const REMOVED = [
 
 // Exports that aperia-ds5 deprecated: they still work, and each message says what replaces it.
 const DEPRECATED = [
-  [["AppHeader"], "Use `AppPaneHeader`, the same part renamed: it heads one pane, and a split view has several."],
+  [
+    ["AppHeader"],
+    "Use `AppPaneHeader`, the bar of one pane, with the app's breadcrumb from the `Breadcrumb` parts in its `AppPaneHeaderContent`, beside `AppPaneContent` in `AppPane`.",
+  ],
+  [["PageCrumb"], "Put the page's name in the app's breadcrumb, a `BreadcrumbPage` in `AppPaneHeader`."],
   [["AppContent"], "Use `AppPaneContent`, the same part renamed: it is one pane's page column, and a split view has several."],
   [
     ["opensOnClick", "openable"],

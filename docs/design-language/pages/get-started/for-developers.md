@@ -69,7 +69,8 @@ The shell goes in the app's root layout, once ([App Shell](../foundations/app-sh
 
 ```tsx
 import Link from "next/link"
-import { AppPaneContent, AppPaneHeader, AppMain, AppPane, SidebarProvider, Toaster, TooltipProvider } from "aperia-ds5"
+import { AppMain, AppPane, AppPaneContent, AppPaneHeader, AppPaneHeaderContent, SidebarProvider, Toaster, TooltipProvider } from "aperia-ds5"
+import { AppBreadcrumb } from "@/components/layout/app-breadcrumb"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 
 <TooltipProvider>
@@ -77,9 +78,12 @@ import { AppSidebar } from "@/components/layout/app-sidebar"
     <AppSidebar />
     <AppMain>
       <AppPane>
-        <AppPaneHeader crumbs={crumbs} link={Link}>
-          <AppPaneContent>{children}</AppPaneContent>
+        <AppPaneHeader>
+          <AppPaneHeaderContent>
+            <AppBreadcrumb /> {/* the app's own, from the Breadcrumb parts: see Page Layout */}
+          </AppPaneHeaderContent>
         </AppPaneHeader>
+        <AppPaneContent>{children}</AppPaneContent>
       </AppPane>
     </AppMain>
   </SidebarProvider>

@@ -1,9 +1,11 @@
+import { PaneBreadcrumb } from "../recipes/pane-breadcrumb"
 import { useState, type ComponentProps, type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ExternalLinkIcon, ListChecksIcon, StoreIcon } from "lucide-react"
 import {
   AppPaneContent,
   AppPaneHeader,
+  AppPaneHeaderContent,
   SidebarSearch,
   Avatar,
   AvatarFallback,
@@ -85,10 +87,13 @@ const FrameLink = ({ href, ...props }: ComponentProps<"a">) => (
 function Shell({
   path,
   crumbs,
+  title,
   children,
 }: {
   path: string
   crumbs?: AppCrumbs
+  /** The page's own name, the breadcrumb's last crumb. */
+  title: string
   children: ReactNode
 }) {
   const [searching, setSearching] = useState(false)
@@ -135,9 +140,12 @@ function Shell({
         }
       >
         <AppPane>
-          <AppPaneHeader crumbs={crumbs} link={FrameLink}>
-            <AppPaneContent>{children}</AppPaneContent>
+          <AppPaneHeader>
+            <AppPaneHeaderContent>
+              <PaneBreadcrumb crumbs={crumbs} title={title} link={FrameLink} />
+            </AppPaneHeaderContent>
           </AppPaneHeader>
+          <AppPaneContent>{children}</AppPaneContent>
         </AppPane>
       </AppMain>
     </SidebarProvider>
@@ -651,7 +659,7 @@ function MerchantRecordPage() {
 
 export const Queues: Story = {
   render: () => (
-    <Shell path="/queues" crumbs={[]}>
+    <Shell path="/queues" crumbs={[]} title="Queue View">
       <QueuesPage />
     </Shell>
   ),
@@ -659,7 +667,7 @@ export const Queues: Story = {
 
 export const Merchants: Story = {
   render: () => (
-    <Shell path="/merchants" crumbs={[]}>
+    <Shell path="/merchants" crumbs={[]} title="Merchant View">
       <MerchantsPage />
     </Shell>
   ),
@@ -670,6 +678,7 @@ export const MerchantRecord: Story = {
     <Shell
       path={`/merchants/${MERCHANT.mid}`}
       crumbs={[{ label: "Merchant View", href: "/merchants" }]}
+      title={MERCHANT.name}
     >
       <MerchantRecordPage />
     </Shell>

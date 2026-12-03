@@ -27,16 +27,79 @@ const SetTrail = React.createContext<(trail: AppCrumbs | null) => void>(
   () => {}
 )
 
+// Aperia: the shell's 48px band, 4px above and below a 40px row (48.5px with the divider), at every input, so the
+// bar's content is centered on the line of the sidebar's logo row without a top bar.
+const PANE_HEADER =
+  "box-content flex min-h-10 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 max-md:px-4"
+
 /**
- * The pane header of a pane that holds a page, the same on every page: the breadcrumb, and `end`, a slot at the bar's end for controls that belong to the whole pane (empty by
- * default). No page title, status, filters or page actions: each page names itself in its own `PageHeader`, whose
- * title fills the breadcrumb's last crumb. Controls that apply to every page go in the `TopBar`. `crumbs` are those
- * before the last crumb, from the route: the section on a record's page, none on the section's own page. Without
- * `crumbs` (a page outside every section) the bar shows `fallback`, such as the product name. Wrap the page content in
- * it, inside `AppPane`. Below md the breadcrumb gives way to a back link to the nearest crumb, such as "‹ Prospects".
- * The sidebar's trigger is in the phone bar (`AppMain`), not here.
+ * The pane header: the bar at the top of a pane, above `AppPaneContent`, in the shell's 48px band. It is a container
+ * with three slots, as `TopBar` is: `AppPaneHeaderStart`, `AppPaneHeaderContent` (takes the room left, so a long
+ * breadcrumb ends in "…") and `AppPaneHeaderEnd` (controls that belong to the whole pane, such as Close). What goes in
+ * it is the app's: usually its breadcrumb, built from the `Breadcrumb` parts. A pane that holds another kind of view,
+ * such as a chat, may leave the header out. A page's own title and actions go in its `PageHeader`, never here.
  */
 export function AppPaneHeader({
+  className,
+  ...props
+}: React.ComponentProps<"header">) {
+  return (
+    <header
+      data-slot="app-header"
+      className={cn(PANE_HEADER, className)}
+      {...props}
+    />
+  )
+}
+
+/** The start of the pane header, such as a back button. It keeps its own width. */
+export function AppPaneHeaderStart({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="app-pane-header-start"
+      className={cn("flex shrink-0 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+/** The middle of the pane header, which takes the room the start and end leave: usually the app's breadcrumb. */
+export function AppPaneHeaderContent({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="app-pane-header-content"
+      className={cn("flex min-w-0 flex-1 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+/** The end of the pane header: controls that belong to the whole pane, such as Close. It never shrinks. */
+export function AppPaneHeaderEnd({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="app-header-end"
+      className={cn("ml-auto flex shrink-0 items-center gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * @deprecated Use `AppPaneHeader` with its slots and the app's own breadcrumb from the `Breadcrumb` parts, beside
+ * `AppPaneContent` in `AppPane`. It still works: the breadcrumb from `crumbs`, `end`, and the page inside it, whose
+ * `PageHeader` title fills the last crumb.
+ */
+export function AppHeader({
   crumbs,
   fallback,
   link: Link = "a",
@@ -74,15 +137,7 @@ export function AppPaneHeader({
   return (
     <Crumb value={crumb}>
       <SetTrail value={setTrail}>
-        <header
-          data-slot="app-header"
-          // The shell's 48px band, 4px above and below a 40px row (48.5px with the divider), at every input, so the
-          // breadcrumb is centered on the line of the sidebar's logo row without a top bar.
-          className={cn(
-            "box-content flex min-h-10 shrink-0 items-center gap-2 border-b bg-background px-5 py-1 max-md:px-4",
-            className
-          )}
-        >
+        <header data-slot="app-header" className={cn(PANE_HEADER, className)}>
           {/* A shell without AppMain (0.3.0's SidebarInset) keeps the toggle here below md. */}
           {sidebar && !inShell && (
             <SidebarTrigger className="-ml-1.5 md:hidden" />
@@ -141,6 +196,8 @@ export function AppPaneHeader({
 }
 
 /**
+ * @deprecated Works only inside the deprecated `AppHeader`. With `AppPaneHeader`, the app's breadcrumb names the page.
+ *
  * The pane header's last crumb alone, for a page that names its record in its content rather than a `PageHeader`.
  * `parents` replace the route's crumbs, for a page that sits under another record wherever it is opened from.
  */
@@ -196,9 +253,9 @@ export function PageHeader({
   properties,
   className,
 }: {
-  /** The page's name, on one line that ends in "…" when it is too long. It is also the pane header's last crumb. */
+  /** The page's name, on one line that ends in "…" when it is too long. */
   title: string
-  /** The crumbs before the title, for a record that sits under another one; see `PageCrumb`. */
+  /** @deprecated Works only inside the deprecated `AppHeader`; with `AppPaneHeader` the app's breadcrumb holds them. */
   parents?: AppCrumbs
   /** A picture before the title, such as an `Avatar` or a logo, scaled to fit a 48px box. */
   media?: React.ReactNode
@@ -219,7 +276,10 @@ export function PageHeader({
       data-slot="page-header"
       // Aperia: it wraps by its own width (a `page-header` container), not the screen's, so in a narrow pane its actions
       // leave the title's line as on a phone and the title is not cut short beside them.
-      className={cn("@container/page-header flex shrink-0 flex-col gap-4", className)}
+      className={cn(
+        "@container/page-header flex shrink-0 flex-col gap-4",
+        className
+      )}
     >
       <PageCrumb title={title} parents={parents} />
       {/* Buttons 8px apart, the actions' and the menu's alike; the media keeps 14px to the title. */}
@@ -266,9 +326,3 @@ export function PageHeader({
     </header>
   )
 }
-
-/**
- * @deprecated Renamed `AppPaneHeader`: it heads one pane, and a split view has several. It still works; the app lint
- * config flags it with the new name.
- */
-export const AppHeader = AppPaneHeader
