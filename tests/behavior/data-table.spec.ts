@@ -1010,3 +1010,17 @@ test("A list nested in a card keeps its toolbar's padding and its pager's divide
     footerBottom: "8px",
   })
 })
+
+
+// Data Table, "Show the actions column only when a row has an action": an actions column whose cells are all empty is
+// not drawn, its heading included, so no blank pinned strip shows; one row with an action keeps the column.
+test("An actions column where no row has an action is not drawn, its heading included, and one row with an action keeps it.", async ({ page }) => {
+  const shown = () =>
+    root(page)
+      .locator("[data-pinned=end]")
+      .evaluateAll((cells) => cells.filter((cell) => cell.getBoundingClientRect().width > 0).length)
+  await openStory(page, "tests-data-table--no-row-has-an-action")
+  expect(await shown()).toBe(0)
+  await openStory(page, "tests-data-table--one-row-has-an-action")
+  expect(await shown()).toBeGreaterThan(1)
+})

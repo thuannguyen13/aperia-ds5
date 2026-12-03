@@ -43,7 +43,13 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn(
+          "w-full caption-bottom text-sm",
+          // Aperia: a column pinned to the end whose body cells are all empty, such as an actions column where no row has
+          // an action, is not drawn, heading included, so no blank pinned strip with its divider shows.
+          "[&:not(:has(tbody_td[data-pinned=end]:not(:empty)))_[data-pinned=end]]:hidden",
+          className
+        )}
         {...props}
       />
     </div>

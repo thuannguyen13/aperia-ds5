@@ -32,6 +32,7 @@ It fits an app's main lists, such as Prospects, Asset Requests, or an audit log.
 - When a table is wider than its box and scrolls sideways, its actions column stays at the right edge, its heading too.
 - A divider on its left shows while content scrolls under it, and not when the table is scrolled to its right end or fits.
 - The pinned cells take their row's fill, under the pointer and when selected, so nothing shows through.
+- An actions column where no row has an action is not drawn, its heading included, and one row with an action keeps it.
 - Plain text in a cell ends in "…" past 320px wide at every width, and a badge or a button stays whole, as in a [Table](table.md). See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - On a phone, the toolbar folds to the search with Filter and Sort as icon buttons. The list's actions come first. See [List Toolbar](list-toolbar.md).
 - A list with no rows at all shows only its empty state in the white box, with no toolbar, headings, or footer.

@@ -139,6 +139,40 @@ export const WideTable: Story = {
   ),
 }
 
+/** The wide columns, with the row's action only on the rows `withAction` names (none by default). */
+const actionOn = (ids: string[]): ColumnDef<DataTableFeatures, Invoice>[] => [
+  ...wideColumns.slice(0, -1),
+  {
+    id: "actions",
+    enableHiding: false,
+    enableGlobalFilter: false,
+    cell: ({ row }) =>
+      ids.includes(row.original.id) ? (
+        <Button variant="ghost" size="icon-sm" aria-label="More Actions">
+          <MoreHorizontalIcon />
+        </Button>
+      ) : null,
+  },
+]
+
+/** An actions column where no row has an action: the column is not drawn. */
+export const NoRowHasAnAction: Story = {
+  render: () => (
+    <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+      <DataTable columns={actionOn([])} data={INVOICES} />
+    </div>
+  ),
+}
+
+/** An actions column where only the first row has an action: the column stays. */
+export const OneRowHasAnAction: Story = {
+  render: () => (
+    <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+      <DataTable columns={actionOn([INVOICES[0].id])} data={INVOICES} />
+    </div>
+  ),
+}
+
 /** The same columns in a box wide enough for all of them, so nothing scrolls. */
 export const TableThatFits: Story = {
   render: () => (
