@@ -76,6 +76,13 @@ Put the actions that add to the list or work on it in the toolbar, beside the li
 - **Do:** Put the actions that add to the list or work on it in the toolbar, such as Add Prospect and Import.
 - **Don't:** Put a control that sets the page's scope in the toolbar, such as a picker of saved views or a report's date.
 
+### Keep a list's actions in its toolbar
+
+When a list has a toolbar, its actions sit at the toolbar's end, Add included. A head above the list, such as the page header, a card's title row, or a tabs row, holds them only when the list has no toolbar. Users then find every control for the same rows in one row. While the list is empty, the toolbar hides and the empty state holds Add, so the action shows in one place.
+
+- **Do:** Put Add at the end of the list's toolbar, after its search and filters.
+- **Don't:** Put Add in a head above the list while the list has its own toolbar, such as a tabs row.
+
 ## Composition
 
 - `ListToolbar` is a direct child of [`AppPaneContent`](../components/app-shell.md), after `PageHeader` and before the list.

@@ -56,7 +56,7 @@ A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog.
 
 ### Head every card the same way
 
-Put the title and the action on the header's one row, so cards side by side have their first lines level. Put Add in that row too, never under the list. The title has no count beside it.
+Put the title and the action on the header's one row, so cards side by side have their first lines level. When the card's list has no toolbar, put Add in that row too, never under the list. The title has no count beside it.
 
 - **Do:** Put the title and the action on one row, such as Tasks and Add.
 - **Don't:** Build a header by hand, such as a title as large as the page title with a count beside it and a button under it.
