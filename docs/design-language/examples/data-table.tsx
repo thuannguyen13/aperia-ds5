@@ -133,21 +133,21 @@ const alertedColumns: ColumnDef<DataTableFeatures, Alerted>[] = [
 ]
 
 /**
- * A list in a titled card, from the real parts: the title in a `CardHeader`, the toolbar, then `DataTableContent` with
- * `card={false}` so the table sits in the app's card with no box in a box. The Do has no divider under the title, so the
+ * A list in a titled card, from the real parts in a plain `Card`: the title in a `CardHeader`, the toolbar, then
+ * `DataTableContent` with `card={false}` so the table sits in the app's card with no box in a box. The card's own 16 gap
+ * spaces every part; none adds padding of its own. The Do has no divider under the title, so the
  * title, the toolbar and the headings follow each other 16px apart; the Don't draws one.
  */
 function TitledList({ divided }: { divided?: boolean }) {
   const table = useDataTable({ columns: alertedColumns, data: ALERTED })
   return (
     <Wide>
-      <Card className="w-full max-w-2xl gap-0 py-0">
-        <CardHeader className={divided ? "border-b py-4" : "py-4"}>
+      <Card className="w-full max-w-2xl">
+        <CardHeader className={divided ? "border-b" : undefined}>
           <CardTitle>Alerted Items</CardTitle>
         </CardHeader>
         <DataTableToolbar
           table={table}
-          className="px-4 pt-0 pb-4"
           search={{ placeholder: "Search items" }}
           filters={{
             fields: [{ id: "amount", label: "Amount", type: "money" }],

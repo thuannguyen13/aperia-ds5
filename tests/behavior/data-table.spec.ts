@@ -887,7 +887,9 @@ test.describe("The actions column", () => {
       expect(hovered).not.toMatch(/rgba\(.*, 0\)$/)
     })
 
-    test("A pinned cell fades with its row, so its hover fill never lags behind the rest of the row", async ({ page }) => {
+    test("A pinned cell fades with its row, so its hover fill never lags behind the rest of the row", async ({
+      page,
+    }) => {
       await openStory(page, WIDE)
       const timing = (selector: "row" | "cell") =>
         pinned(page).evaluate((element, which) => {
@@ -928,5 +930,83 @@ test.describe("The actions column's width", () => {
       return Math.round(card.right - button.right)
     })
     expect(gap).toBe(16)
+  })
+})
+
+// The titled list card (docs/design-language/pages/components/data-table.md, the rule "Leave out the divider under a
+// list's title"): in a plain Card, the title, the toolbar, the headings and the pager sit 16 apart by the card's gap
+// alone, none adding padding of its own. Tests/Data Table's Titled List In Plain Card. Measured from the controls users
+// see: the search field and the buttons, the header row, the last row and the pager.
+test.describe("A list in a titled card", () => {
+  for (const [input, use] of [
+    ["a mouse", { viewport: { width: 1280, height: 800 } }],
+    ["touch", PHONE],
+  ] as const)
+    test.describe(input, () => {
+      test.use(use)
+      test(`The title, the toolbar, the column headings and the pager are 16px apart, from the card's gap alone (${input})`, async ({
+        page,
+      }) => {
+        await openStory(page, "tests-data-table--titled-list-in-plain-card")
+        const gaps = await root(page).evaluate((element) => {
+          const card = element.querySelector("[data-slot=card]")!
+          const box = (e: Element) => e.getBoundingClientRect()
+          const shown = (e: Element) => box(e).height > 0
+          const controls = [
+            ...card.querySelectorAll(
+              "[data-slot=data-table-toolbar] [data-slot=input-group], [data-slot=data-table-toolbar] button"
+            ),
+          ]
+            .filter(shown)
+            .map(box)
+          const rows = card.querySelectorAll("[data-slot=table-body] tr")
+          const pager = box(card.querySelector("[data-slot=list-pager]")!)
+          return {
+            titleToToolbar: Math.round(
+              Math.min(...controls.map((b) => b.top)) -
+                box(card.querySelector("[data-slot=card-title]")!).bottom
+            ),
+            toolbarToHeadings: Math.round(
+              box(card.querySelector("[data-slot=table-header] tr")!).top -
+                Math.max(...controls.map((b) => b.bottom))
+            ),
+            lastRowToPager: Math.round(
+              pager.top - box(rows[rows.length - 1]).bottom
+            ),
+            pagerToCardBottom: Math.round(box(card).bottom - pager.bottom),
+          }
+        })
+        expect(gaps).toEqual({
+          titleToToolbar: 16,
+          toolbarToHeadings: 16,
+          lastRowToPager: 16,
+          pagerToCardBottom: 16,
+        })
+      })
+    })
+})
+
+// The titled-card spacing applies only to the card's direct parts. A list one wrapper deeper, such as a tab's body,
+// keeps its toolbar's own padding and its pager's footer: a divider over a row-tall pager. Tests/Data Table's List
+// Nested In Card.
+test("A list nested in a card keeps its toolbar's padding and its pager's divider", async ({ page }) => {
+  await openStory(page, "tests-data-table--list-nested-in-card")
+  const look = await root(page).evaluate((element) => {
+    const toolbar = getComputedStyle(element.querySelector("[data-slot=data-table-toolbar]")!)
+    const footer = getComputedStyle(element.querySelector("[data-slot=card-footer]")!)
+    return {
+      toolbarTop: toolbar.paddingTop,
+      toolbarBottom: toolbar.paddingBottom,
+      footerDivider: footer.borderTopWidth,
+      footerTop: footer.paddingTop,
+      footerBottom: footer.paddingBottom,
+    }
+  })
+  expect(look).toEqual({
+    toolbarTop: "16px",
+    toolbarBottom: "16px",
+    footerDivider: "1px",
+    footerTop: "8px",
+    footerBottom: "8px",
   })
 })

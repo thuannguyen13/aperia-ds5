@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MoreHorizontalIcon, PlusIcon } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
+import { Field, FieldLabel } from "@/components/ui/field/field"
+import { Input } from "@/components/ui/input/input"
 import {
   Card,
   CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card/card"
@@ -136,6 +139,46 @@ export const TitleSpacing: Story = {
           <CardTitle>Tasks</CardTitle>
         </CardHeader>
         <CardContent>Send the pricing proposal by Friday.</CardContent>
+      </Card>
+    </div>
+  ),
+}
+
+/** Plain cards as the docs compose them, to measure each part's spacing: a list of items, a form, and a footer. */
+export const Compositions: Story = {
+  render: () => (
+    <div className="grid w-[28rem] gap-6">
+      <Card data-case="items">
+        <CardHeader>
+          <CardTitle>Contacts</CardTitle>
+        </CardHeader>
+        <ItemGroup>
+          {["Dana Ruiz", "Marcus Lee"].map((name) => (
+            <Item key={name}>
+              <ItemContent>
+                <ItemTitle>{name}</ItemTitle>
+              </ItemContent>
+            </Item>
+          ))}
+        </ItemGroup>
+      </Card>
+      <Card data-case="form">
+        <CardHeader>
+          <CardTitle>Details</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel htmlFor="card-name">Name</FieldLabel>
+            <Input id="card-name" defaultValue="Harbor Coffee" />
+          </Field>
+        </CardContent>
+      </Card>
+      <Card data-case="footer">
+        <CardHeader>
+          <CardTitle>Tasks</CardTitle>
+        </CardHeader>
+        <CardContent>Send the pricing proposal by Friday.</CardContent>
+        <CardFooter>Updated 11/24/2026</CardFooter>
       </Card>
     </div>
   ),

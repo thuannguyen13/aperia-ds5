@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- **Data Table:** in a titled list card (a plain `Card` holding `DataTableToolbar` and `DataTableContent card={false}`), the title, the toolbar, the headings and the pager sit 16px apart by the card's gap alone. The toolbar no longer adds 16px above and below (it read about 32px), and the pager drops its divider, fill and padding there. The toolbar takes the card's side line. An app that followed the old docs removes `gap-0 py-0` from that `Card` and `className="px-4 pt-0 pb-4"` from the toolbar; with them, the toolbar sits on the headings. A list one wrapper deeper, such as a tab's body, keeps its look.
 - **ReasonTooltip:** around a single control (a Checkbox, Switch, RadioGroupItem or Button), such as the box of a horizontal `Field`, its trigger hugs the control, so the label stays beside the box; it took the row's width and pushed the label to the middle. Around a row or an item it still fills the row.
 - **Lint:** `aperia-ds5/control-in-field` no longer flags a Checkbox or RadioGroupItem in its `Field` when a `ReasonTooltip`, `Tooltip`, `TooltipTrigger`, `HoverCard` or `HoverCardTrigger` sits between them. A control with no Field around it is still flagged.
 - **Button:** the primary button darkens under the pointer as a button too, not only as a link.

@@ -22,6 +22,12 @@ function Card({
       data-size={size}
       className={cn(
         "group/card flex min-h-fit flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground shadow-sm ring-[0.5px] ring-border has-data-[slot=card-footer]:pb-0 has-[>[data-slot=table-container]:first-child]:pt-0 has-[>[data-slot=table-container]:last-child]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[size=sm]:[&_[data-slot=table-container]_tr>*:first-child]:pl-3 data-[size=sm]:[&_[data-slot=table-container]_tr>*:last-child]:pr-3 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        // Aperia: a Data Table toolbar placed straight in the card (a titled list card) has no padding above or below
+        // of its own, so the card's gap alone spaces it, and sits on the card's side line (12 in a small card).
+        "*:data-[slot=data-table-toolbar]:px-4 *:data-[slot=data-table-toolbar]:py-0 data-[size=sm]:*:data-[slot=data-table-toolbar]:px-3",
+        // Aperia: so does the pager of `DataTableContent card={false}` placed straight in the card: no divider or top
+        // padding, and the card's 16 (12 small) below it. Nested deeper (a tab's body), it keeps its footer look.
+        "*:data-in-app-card:border-t-0 *:data-in-app-card:pt-0 *:data-in-app-card:pb-4 data-[size=sm]:*:data-in-app-card:pb-3",
         "has-[>[data-slot=item-group]:first-child]:pt-0 has-[>[data-slot=item-group]:last-child]:pb-0 [&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:rounded-none [&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:px-[15px] data-[size=sm]:[&>[data-slot=item-group]>[data-slot=item][data-variant=default]]:px-[11px]",
         className
       )}

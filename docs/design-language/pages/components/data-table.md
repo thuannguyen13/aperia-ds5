@@ -202,7 +202,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - Import `DataTable` from `aperia-ds5/data-table`, which also re-exports TanStack Table. Its `columns` are TanStack column definitions.
 - Each filter field's `id` and each sort option's `value` is a column's id. `sort` shows the Sort button. Its fields only rename or reorder columns, since every column that can sort is listed.
 - A column leaves both Sort and its heading with `enableSorting: false`.
-- A list in a titled card is a `Card` with a `CardHeader` for the title, then `DataTableToolbar` with `className="px-4 pt-0 pb-4"`, then `DataTableContent` with `card={false}` and `DataTablePagination` as its `footer`.
+- A list in a titled card is a plain `Card` with a `CardHeader` for the title, then `DataTableToolbar`, then `DataTableContent` with `card={false}` and `DataTablePagination` as its `footer`. The card's gap spaces each part 16px apart, and none takes padding of its own.
 - The count always names the records items, such as "3 items". The empty state's title is "No Items" unless `empty` sets another.
 - A column of numbers takes `meta: { align: "right" }`, which moves the heading with its numbers. See [Money and Numbers](../foundations/money-and-numbers.md).
 - A column with no `cell` shows its value as text that ends in "…" past a set width. `meta: { cellClassName }` sets a wider cap.

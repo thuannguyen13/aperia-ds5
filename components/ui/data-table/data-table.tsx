@@ -405,6 +405,9 @@ function DataTableToolbar<TData extends RowData>({
   return (
     <div
       data-slot="data-table-toolbar"
+      // Aperia: on the page it keeps 16 above and below. As a direct part of a Card (a titled list card), the Card takes
+      // its padding above and below away and gives it the card's side line (card.tsx), so the card's 16 gap alone
+      // spaces it from the title and the headings.
       className={cn("flex flex-col gap-2 py-4", className)}
     >
       <ListToolbar
@@ -694,6 +697,10 @@ function DataTableEmptyView({
   )
 }
 
+// Aperia: whether the content sits in the app's card (`DataTableContent card={false}`), so its pager is a plain part of
+// that card rather than the content card's own footer.
+const InAppCard = React.createContext(false)
+
 /**
  * The table on a surface: its heading row and its rows. When the search and filters leave no rows, the card holds
  * `NoResults` alone (with Clear Filters when filters are on), with no headings and no footer.
@@ -837,7 +844,7 @@ function DataTableContent<TData extends RowData>({
           ))}
         </TableBody>
       </Table>
-      {footer}
+      <InAppCard value={!card}>{footer}</InAppCard>
     </>
   )
 }
@@ -864,11 +871,18 @@ function DataTablePagination<TData extends RowData>({
 }) {
   const { pageIndex, pageSize } = table.store.state.pagination
   const total = table.getRowCount()
+  const inAppCard = React.use(InAppCard)
   if (total <= 0) return null
   return (
     // Aperia: the pager's footer keeps the card's white, not CardFooter's muted fill, and is as tall as a row (py-2
     // around its 32px controls, as a cell's p-2), so it reads as the end of the list rather than a gray band.
-    <CardFooter className={cn("bg-card py-2", className)}>
+    // `data-in-app-card` marks a pager under `DataTableContent card={false}`: when that footer is a direct part of the
+    // app's Card (a titled list card), the Card drops its divider and top padding (card.tsx), so the card's 16 gap
+    // spaces it. Anywhere else, such as a tab's body inside the card, it keeps this footer look.
+    <CardFooter
+      data-in-app-card={inAppCard || undefined}
+      className={cn("bg-card py-2", className)}
+    >
       <ListPager
         page={pageIndex + 1}
         pageSize={pageSize}

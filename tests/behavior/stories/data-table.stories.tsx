@@ -158,8 +158,8 @@ export const TitledTasks: Story = {
     const table = useDataTable({ columns, data: INVOICES })
     return (
       <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
-        <Card className="gap-0 py-0">
-          <CardHeader className="py-4">
+        <Card>
+          <CardHeader>
             <CardTitle role="heading" aria-level={2}>
               Tasks
             </CardTitle>
@@ -186,16 +186,15 @@ export const TitledAlertedItems: Story = {
     React.useEffect(() => table.setPageSize(5), [table])
     return (
       <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
-        <Card className="gap-0 py-0">
-          <CardHeader className="py-4">
+        <Card>
+          <CardHeader>
             <CardTitle role="heading" aria-level={2}>
               Alerted Items
             </CardTitle>
           </CardHeader>
-          {/* The toolbar 16 under the title (the header's padding), and 16 above the headings. */}
+          {/* The toolbar 16 under the title and 16 above the headings, by the card's gap. */}
           <DataTableToolbar
             table={table}
-            className="px-4 pt-0 pb-4"
             search={{ placeholder: "Search alerted items" }}
             filters={{ fields: [{ id: "amount", label: "Amount", type: "money" }] }}
             sort={dataTableSortFields(table)}
@@ -205,6 +204,65 @@ export const TitledAlertedItems: Story = {
             card={false}
             footer={<DataTablePagination table={table} pageSizes={[5, 10, 25]} />}
           />
+        </Card>
+      </div>
+    )
+  },
+}
+
+/**
+ * The titled list card as an app writes it with a plain `Card` (its own 16 of padding and 16 between parts): the title,
+ * the toolbar, `DataTableContent card={false}` and its pager. Each part sits 16 from the next by the card's gap alone.
+ */
+export const TitledListInPlainCard: Story = {
+  render: function Render() {
+    const table = useDataTable({ columns: wideColumns, data: ALERTED })
+    React.useEffect(() => table.setPageSize(5), [table])
+    return (
+      <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+        <Card>
+          <CardHeader>
+            <CardTitle role="heading" aria-level={2}>
+              Alerted Items
+            </CardTitle>
+          </CardHeader>
+          <DataTableToolbar
+            table={table}
+            search={{ placeholder: "Search alerted items" }}
+            sort={dataTableSortFields(table)}
+          />
+          <DataTableContent
+            table={table}
+            card={false}
+            footer={<DataTablePagination table={table} pageSizes={[5, 10, 25]} />}
+          />
+        </Card>
+      </div>
+    )
+  },
+}
+
+// A list in a wrapper inside a card, such as a tab's body (Titan's merchant tabs): the toolbar and the content are not
+// the card's direct parts, so both keep their own spacing and the pager keeps its footer's divider.
+export const ListNestedInCard: Story = {
+  render: function Render() {
+    const table = useDataTable({ columns: wideColumns, data: ALERTED })
+    React.useEffect(() => table.setPageSize(5), [table])
+    return (
+      <div style={{ width: "min(720px, calc(100vw - 32px))" }}>
+        <Card className="gap-0 py-0">
+          <div className="flex flex-col">
+            <DataTableToolbar
+              table={table}
+              search={{ placeholder: "Search alerted items" }}
+              className="px-4 pt-4 pb-4"
+            />
+            <DataTableContent
+              table={table}
+              card={false}
+              footer={<DataTablePagination table={table} pageSizes={[5, 10, 25]} />}
+            />
+          </div>
         </Card>
       </div>
     )
