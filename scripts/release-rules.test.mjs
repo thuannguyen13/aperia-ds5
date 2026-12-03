@@ -1,0 +1,104 @@
+// Run with `npm run test:release`. The cases of scripts/release-rules.mjs: branch names, version steps against the
+// changelog, and where a release is published from.
+import assert from "node:assert/strict"
+import { test } from "node:test"
+
+import {
+  branchProblems,
+  changelogSection,
+  latestRelease,
+  publishProblems,
+  releaseProblems,
+} from "./release-rules.mjs"
+
+const log = (sections) => `# Changelog\n\n${sections}`
+const FIX = "### Fixed\n\n- **Select:** opens at its width.\n"
+const BREAKING = "### Changed\n\n- **Breaking: `noun` removed** from `ListPager`.\n"
+
+test("main, dev and prefixed short branches pass", () => {
+  for (const good of ["main", "dev", "feat/split-view", "fix/select-width", "docs/copy-page", "chore/deps", "exp/split-view", "fix/v0.4.3-field"]) {
+    assert.deepEqual(branchProblems(good), [], good)
+  }
+})
+
+test("other branch names fail and say which names to use", () => {
+  for (const bad of ["feat/v0.5.0/x", "feature/split-view", "lists", "feat/Split-View", "feat/", "develop", "exp/split view"]) {
+    const problems = branchProblems(bad)
+    assert.equal(problems.length, 1, bad)
+    assert.match(problems[0], /feat\/<name>, fix\/<name>/)
+  }
+})
+
+test("the newest release leaves out prereleases and the version being released", () => {
+  assert.equal(latestRelease(["v0.3.0", "v0.4.2", "v0.4.10", "v0.5.0-exp.1", "v0.1.9"]), "0.4.10")
+  assert.equal(latestRelease(["v0.4.2", "v0.5.0"], "0.5.0"), "0.4.2")
+  assert.equal(latestRelease([]), null)
+})
+
+test("a changelog section runs to the next ## heading", () => {
+  const text = log(`## [Unreleased]\n\n## 0.5.0\n\n${FIX}\n## 0.4.2\n\n${BREAKING}`)
+  assert.match(changelogSection(text, "0.5.0"), /Select/)
+  assert.doesNotMatch(changelogSection(text, "0.5.0"), /noun/)
+  assert.equal(changelogSection(text, "0.9.0"), null)
+})
+
+test("a patch with fixes only passes", () => {
+  assert.deepEqual(releaseProblems({ version: "0.4.3", previous: "0.4.2", changelog: log(`## [Unreleased]\n\n## 0.4.3\n\n${FIX}`) }), [])
+})
+
+test("a breaking change in a 0.x patch fails and names the minor release (0.4.2's mistake)", () => {
+  const problems = releaseProblems({ version: "0.4.2", previous: "0.4.1", changelog: log(`## [Unreleased]\n\n## 0.4.2\n\n${BREAKING}`) })
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /Breaking/)
+  assert.match(problems[0], /Release it as 0\.5\.0/)
+})
+
+test("a breaking change in a 0.x minor release passes", () => {
+  assert.deepEqual(releaseProblems({ version: "0.5.0", previous: "0.4.2", changelog: log(`## [Unreleased]\n\n## 0.5.0\n\n${BREAKING}`) }), [])
+})
+
+test("from 1.0, a breaking change needs the first number", () => {
+  const changelog = (v) => log(`## [Unreleased]\n\n## ${v}\n\n${BREAKING}`)
+  assert.match(releaseProblems({ version: "1.3.0", previous: "1.2.4", changelog: changelog("1.3.0") })[0], /Release it as 2\.0\.0/)
+  assert.deepEqual(releaseProblems({ version: "2.0.0", previous: "1.2.4", changelog: changelog("2.0.0") }), [])
+})
+
+test("a version that isn't one step up fails", () => {
+  const changelog = (v) => log(`## [Unreleased]\n\n## ${v}\n\n${FIX}`)
+  assert.match(releaseProblems({ version: "0.4.2", previous: "0.4.2", changelog: changelog("0.4.2") })[0], /isn't newer/)
+  assert.match(releaseProblems({ version: "0.4.1", previous: "0.4.2", changelog: changelog("0.4.1") })[0], /isn't newer/)
+  assert.match(releaseProblems({ version: "0.4.4", previous: "0.4.2", changelog: changelog("0.4.4") })[0], /skips a version/)
+  assert.match(releaseProblems({ version: "0.6.0", previous: "0.4.2", changelog: changelog("0.6.0") })[0], /skips a version/)
+  assert.match(releaseProblems({ version: "0.5.1", previous: "0.4.2", changelog: changelog("0.5.1") })[0], /skips a version/)
+})
+
+test("a release needs its own changelog section and an empty Unreleased", () => {
+  const missing = releaseProblems({ version: "0.5.0", previous: "0.4.2", changelog: log(`## [Unreleased]\n\n${FIX}`) })
+  assert.ok(missing.some((p) => /no "## 0\.5\.0" section/.test(p)))
+  assert.ok(missing.some((p) => /\[Unreleased\]" still lists entries/.test(p)))
+  const empty = releaseProblems({ version: "0.5.0", previous: "0.4.2", changelog: log("## [Unreleased]\n\n## 0.5.0\n\n### Fixed\n") })
+  assert.match(empty[0], /lists nothing/)
+})
+
+test("a prerelease is checked against Unreleased and numbered for the next release", () => {
+  const unreleased = (entries) => log(`## [Unreleased]\n\n${entries}\n## 0.4.2\n\n${FIX}`)
+  assert.deepEqual(releaseProblems({ version: "0.5.0-exp.1", previous: "0.4.2", changelog: unreleased(BREAKING) }), [])
+  assert.match(releaseProblems({ version: "0.4.3-exp.1", previous: "0.4.2", changelog: unreleased(BREAKING) })[0], /0\.5\.0-exp\.1/)
+  assert.match(releaseProblems({ version: "0.4.2-exp.1", previous: "0.4.2", changelog: unreleased(FIX) })[0], /already released/)
+})
+
+test("the first release has nothing to compare with", () => {
+  assert.deepEqual(releaseProblems({ version: "0.1.0", previous: null, changelog: log(`## [Unreleased]\n\n## 0.1.0\n\n${FIX}`) }), [])
+})
+
+test("a release goes out from main with a clean tree", () => {
+  assert.deepEqual(publishProblems({ version: "0.5.0", branch: "main", clean: true, npmTag: "latest" }), [])
+  assert.match(publishProblems({ version: "0.5.0", branch: "dev", clean: true, npmTag: "latest" })[0], /from main/)
+  assert.match(publishProblems({ version: "0.5.0", branch: "main", clean: false, npmTag: "latest" })[0], /working tree/)
+})
+
+test("a prerelease goes out from any branch, never under latest", () => {
+  assert.deepEqual(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "experimental" }), [])
+  assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "latest" })[0], /--tag experimental/)
+  assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: undefined })[0], /--tag experimental/)
+})

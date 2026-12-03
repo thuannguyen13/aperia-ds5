@@ -1,0 +1,133 @@
+// The rules a branch name and a release must meet, as plain functions with no git or file access, so their cases in
+// scripts/release-rules.test.mjs run as they are. scripts/check-branch.mjs and scripts/check-release.mjs feed them.
+// Each returns a list of problems, each saying what to do instead; an empty list passes.
+
+/** Long-lived branches; every other branch is a short one under a prefix from `dev` (CLAUDE.md, Branches). */
+export const FIXED_BRANCHES = ["main", "dev"]
+export const BRANCH_PREFIXES = ["feat", "fix", "docs", "chore", "exp"]
+const SLUG = /^[a-z0-9][a-z0-9.-]*$/
+
+/** Problems with a branch's name, such as `feat/split-view`. */
+export function branchProblems(name) {
+  if (FIXED_BRANCHES.includes(name)) return []
+  const [prefix, ...rest] = name.split("/")
+  const slug = rest.join("/")
+  const hint = `Name it ${BRANCH_PREFIXES.map((p) => `${p}/<name>`).join(", ")} (lowercase, digits, dots and dashes), or push to ${FIXED_BRANCHES.join(" or ")}: git branch -m <new-name>.`
+  if (!BRANCH_PREFIXES.includes(prefix) || rest.length !== 1 || !SLUG.test(slug)) {
+    return [`Branch "${name}" doesn't follow the branch names. ${hint}`]
+  }
+  return []
+}
+
+const SEMVER = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/
+
+/** `{ major, minor, patch, pre }` for a version such as `0.5.0-exp.1`, or null. */
+export function parseVersion(text) {
+  const m = SEMVER.exec(text)
+  if (!m) return null
+  return { major: +m[1], minor: +m[2], patch: +m[3], pre: m[4] ?? null }
+}
+
+const base = (v) => `${v.major}.${v.minor}.${v.patch}`
+const compare = (a, b) => a.major - b.major || a.minor - b.minor || a.patch - b.patch
+
+/** The newest released version among git tags such as `v0.4.2`, leaving out prereleases and `except`. */
+export function latestRelease(tags, except) {
+  let best = null
+  for (const tag of tags) {
+    const v = parseVersion(tag.replace(/^v/, ""))
+    if (!v || v.pre || tag.replace(/^v/, "") === except) continue
+    if (!best || compare(v, best) > 0) best = v
+  }
+  return best && base(best)
+}
+
+/** The text under a `## <heading>` of the changelog, up to the next `## `; null when there is no such heading. */
+export function changelogSection(changelog, heading) {
+  const lines = changelog.split("\n")
+  const start = lines.findIndex((line) => line.trim() === `## ${heading}`)
+  if (start === -1) return null
+  const end = lines.findIndex((line, i) => i > start && line.startsWith("## "))
+  return lines.slice(start + 1, end === -1 ? undefined : end).join("\n")
+}
+
+const hasEntries = (section) => /^\s*[-*] /m.test(section ?? "")
+const hasBreaking = (section) => /^\s*[-*] .*\bBreaking\b/m.test(section ?? "")
+
+/**
+ * Problems with releasing `version` after `previous` (the newest released version, or null for the first), given the
+ * changelog. A release is one step up: the patch for fixes only, the middle number (on 0.x) or the first (from 1.0) for
+ * a breaking change, since npm's `^0.4.0` takes every 0.4.x and `^1.2.0` every 1.x. A prerelease (`0.5.0-exp.1`) is
+ * checked against the Unreleased section; a release needs its own `## <version>` section and an empty Unreleased.
+ */
+export function releaseProblems({ version, previous, changelog }) {
+  const next = parseVersion(version)
+  if (!next) return [`package.json's version "${version}" isn't a version such as 0.5.0 or 0.5.0-exp.1.`]
+  const problems = []
+
+  const unreleased = changelogSection(changelog, "[Unreleased]")
+  const own = changelogSection(changelog, version)
+  let section
+  if (next.pre) {
+    section = unreleased
+  } else {
+    section = own
+    if (own === null) {
+      problems.push(`CHANGELOG.md has no "## ${version}" section. Rename "## [Unreleased]" to "## ${version}" and start an empty "## [Unreleased]" above it.`)
+    } else if (!hasEntries(own)) {
+      problems.push(`CHANGELOG.md's "## ${version}" section lists nothing. Move the release's entries under it.`)
+    }
+    if (hasEntries(unreleased)) {
+      problems.push(`CHANGELOG.md's "## [Unreleased]" still lists entries. Move them under "## ${version}" before releasing.`)
+    }
+  }
+
+  const prev = previous && parseVersion(previous)
+  if (!prev) return problems
+  const order = compare(next, prev)
+  if (order < 0 || (order === 0 && !next.pre)) {
+    problems.push(`${version} isn't newer than the last release, ${previous}. Bump package.json's version.`)
+    return problems
+  }
+  if (order === 0) {
+    problems.push(`The prerelease ${version} leads up to ${previous}, which is already released. Number it for the next release, such as ${prev.major}.${prev.minor + 1}.0-${next.pre}.`)
+    return problems
+  }
+
+  const step =
+    next.major === prev.major + 1 && next.minor === 0 && next.patch === 0
+      ? "major"
+      : next.major === prev.major && next.minor === prev.minor + 1 && next.patch === 0
+        ? "minor"
+        : next.major === prev.major && next.minor === prev.minor && next.patch === prev.patch + 1
+          ? "patch"
+          : null
+  if (!step) {
+    problems.push(`${base(next)} skips a version after ${previous}. Use ${prev.major}.${prev.minor}.${prev.patch + 1} (fixes), ${prev.major}.${prev.minor + 1}.0 or ${prev.major + 1}.0.0.`)
+    return problems
+  }
+
+  if (hasBreaking(section)) {
+    const needed = prev.major === 0 ? "minor" : "major"
+    const ok = needed === "minor" ? step !== "patch" : step === "major"
+    if (!ok) {
+      const want = needed === "minor" ? `${prev.major}.${prev.minor + 1}.0` : `${prev.major + 1}.0.0`
+      problems.push(`The changelog lists a Breaking change, but ${base(next)} is a ${step} step after ${previous}: apps on ^${previous} would take it without asking. Release it as ${want}${next.pre ? `-${next.pre}` : ""}, or move the breaking change to that release.`)
+    }
+  }
+  return problems
+}
+
+/** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
+export function publishProblems({ version, branch, clean, npmTag }) {
+  const v = parseVersion(version)
+  const problems = []
+  if (!clean) problems.push("The working tree has changes. Commit or stash them, so what is published is what is tagged.")
+  if (v && !v.pre && branch !== "main") {
+    problems.push(`A release is published from main, not "${branch}". Merge dev into main, then publish from main.`)
+  }
+  if (v && v.pre && (!npmTag || npmTag === "latest")) {
+    problems.push(`The prerelease ${version} would go under the "latest" tag, which every app installs. Publish it with --tag experimental (or --tag next).`)
+  }
+  return problems
+}

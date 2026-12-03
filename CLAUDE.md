@@ -62,7 +62,8 @@ Values live only in `styles/base.css`; rules live on exactly one page; this file
 
 ## Branches, releases and decisions
 
-- Work toward a release happens on `feat/vX.Y.Z`, named for that release (now `feat/v0.5.0`; 0.4.3 was folded into it, 2026-12-02). Every release is tagged `vX.Y.Z`; a fix to a released version branches from its tag. Push only when the owner asks.
+- **Branches.** `main` is the latest release: the docs deploy from it, and every release on it is tagged `vX.Y.Z`. `dev` is where finished work lands; it passes the pre-push checks at every merge. Work happens on short branches from `dev`, named for the change (`feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`), and merges back when done. An experiment not ready for a release lives on `exp/<name>` from `dev` and takes `dev` in often. A release merges `dev` into `main`; a fix to a released version branches from its tag. The pre-push hook rejects any other branch name. Push only when the owner asks.
+- **Versions.** On 0.x a breaking change bumps the middle number (0.4.2 → 0.5.0) and a patch holds fixes only, since npm's `^0.4.0` takes every 0.4.x; from 1.0 a breaking change bumps the first. A prerelease (`0.5.0-exp.1`) goes under its own npm tag, never `latest`. `npm run release` runs `scripts/check-release.mjs` (version, changelog, branch, clean tree), every pre-push check and `npm publish --dry-run`, then stops for the owner; `prepublishOnly` runs the same checks, so a real `npm publish` cannot skip them.
 - An owner decision lands in the same change as its dated entry in [`docs/decisions.md`](docs/decisions.md) and, when apps see it, a line under Unreleased in `CHANGELOG.md`.
 - Scratch and build output is never edited by hand and is left out of any repo-wide find-and-replace: `.team/`, `test-results/`, `storybook-static/`, `dist/`, `.claude/worktrees/` and `.git/`.
 

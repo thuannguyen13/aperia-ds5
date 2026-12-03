@@ -8,6 +8,7 @@
 
 ### Changed
 
+- **Versions:** on 0.x, a change that breaks an app comes only with a new middle number (0.5.0), never in a patch, so `^0.5.0` takes fixes only. 0.4.2 removed `noun` and `starts` in a patch; a check now stops that before publishing.
 - **Names in Title Case**, as the Copy page sets: "More Actions" (`RecordActions`), "Open Sidebar" and "Close Sidebar" (`SidebarTrigger`), "Default Order" (`SortControl`), "More Pages" (`Breadcrumb`, `Pagination`), "Go to Previous Page" and "Go to Next Page" (`Pagination`). A test or a query that finds these by name needs the new case.
 - **Field:** a field in error keeps its label and help text in the normal text color; the control's border and the error under it stay red. Labels were red.
 - **Money and Numbers:** whether a negative figure is red is the app's choice. A negative amount is still in parentheses.

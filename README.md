@@ -38,6 +38,7 @@ npm run dev                      # start Storybook at http://localhost:6006
 | `npm run build:storybook` | Build Storybook for static deployment |
 | `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the local rules in `eslint-rules/`) |
 | `npm run test:lint` | Test the local ESLint rules and the shareable app config |
+| `npm run test:release` | Test the branch-name and release rules (`scripts/release-rules.mjs`) |
 | `npm run format` | Prettier |
 | `npm run typecheck` | TypeScript check of the library, the docs and the tests (no emit) |
 | `npm run check:docs` | Check the design pages against the page standard, the hosted files `llms.txt` lists, and `SKILL.md`'s links |
@@ -46,6 +47,7 @@ npm run dev                      # start Storybook at http://localhost:6006
 | `npm run test:known-bugs` | List the behavior tests of known bugs, which fail until the bug is fixed |
 | `npm run test:a11y` | Accessibility scan: axe on every story, against `tests/a11y/baseline.json` |
 | `npm run hooks` | Turn on the pre-push hook for this checkout (`npm install` does it too) |
+| `npm run release` | Check a release and dry-run `npm publish`; publishes nothing (see Releasing) |
 | `npm run cc:publish` | Publish all Code Connect templates to Figma |
 | `npm run cc:audit` | Print a check of every Code Connect template's Figma property names, to run in the Figma file |
 | `npm run generate:icons` | Regenerate the icon Code Connect templates from Figma (needs `FIGMA_ACCESS_TOKEN` in `.env.local`) |
@@ -61,7 +63,17 @@ The accessibility scan (`npm run test:a11y`, about 80 seconds) runs axe on every
 
 ### Pre-push hook
 
-Before each push, `.githooks/pre-push` runs `lint`, `typecheck`, `check:docs`, `test:docs`, `test:lint` and `test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install` turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set `core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
+Before each push, `.githooks/pre-push` checks the names of the branches being pushed (`main`, `dev`, or `feat/`, `fix/`, `docs/`, `chore/` or `exp/` and a lowercase name), then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release` and `test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install` turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set `core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
+
+### Releasing
+
+Branches and the version rule are in `CLAUDE.md` (Branches, Versions). To release:
+
+1. Merge `dev` into `main`. Bump `package.json`'s `version` and SKILL.md's version line, and rename `## [Unreleased]` in `CHANGELOG.md` to `## <version>`, with an empty `## [Unreleased]` above it. Commit.
+2. `npm run release`: `scripts/check-release.mjs` fails when the version is not one step after the last tag, when the changelog lists a Breaking change on a 0.x patch (it needs the middle number), when Unreleased still lists entries, or when the release is not on a clean `main`. Then every pre-push check runs, then `npm publish --dry-run`. Nothing is published.
+3. With the owner's approval: `npm publish`, `git tag v<version>`, and push `main` and the tag.
+
+A prerelease (`0.5.0-exp.1`) can go out from any branch, checked against Unreleased, with `npm publish --tag experimental`; the check refuses it under `latest`. `npm publish` runs the same checks first (`prepublishOnly`).
 
 ### Adding a new component
 

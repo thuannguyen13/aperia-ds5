@@ -2,6 +2,11 @@
 
 The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 9 of [`design-language/page-template.md`](design-language/page-template.md).
 
+## Branches and releases
+
+- **2026-12-03** Branches are named for the change, not the release: `main` (the latest release), `dev` (where finished work lands) and short `feat/`, `fix/`, `docs/` and `chore/` branches from `dev`; long experiments on `exp/<name>`. Releases are planned by picking from `dev`. Replaces `feat/vX.Y.Z` per release (`feat/v0.5.0` became `dev`). Why: easier to manage, and a release no longer waits on unfinished work such as the split view. The pre-push hook checks the names (`scripts/check-branch.mjs`).
+- **2026-12-03** On 0.x, a breaking change bumps the middle number and a patch holds fixes only. Why: 0.4.2 removed `noun` and `starts` in a patch, which apps on `^0.4.0` took without asking. `scripts/check-release.mjs` fails a release whose changelog lists a Breaking change on a patch step, and runs before every `npm publish`.
+
 ## Library scope
 
 - **2026-11-30** The account is a recipe, not a component: `AppAccount` removed; apps build it from `SidebarMenuButton size="lg"` or an `Avatar` in `TopBarEnd`, opening one `DropdownMenu` (`docs/design-language/recipes/account-menu.tsx`). Why: plain parts cover it. A role `Badge` in its detail line was dropped the same day, so the row is always 52px.

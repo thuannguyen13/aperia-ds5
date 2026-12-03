@@ -1,5 +1,6 @@
 #!/bin/sh
-# aperia-ds5 pre-push hook: the checks a push must pass, in order, stopping at the first that fails.
+# aperia-ds5 pre-push hook: the checks a push must pass, in order, stopping at the first that fails. The first checks
+# the names of the branches being pushed (git passes them on standard input); `npm publish` runs the hook too.
 # `npm run hooks` points this checkout's git at .githooks (git config core.hooksPath .githooks).
 #   SKIP_BEHAVIOR=1 git push    skips the behavior tests (the slowest step), and says so
 #   git push --no-verify        skips the whole hook
@@ -23,12 +24,14 @@ step() {
   echo "pre-push: $name passed in $(($(date +%s) - at))s"
 }
 
+step "branch name" node scripts/check-branch.mjs
 step "lint" npm run --silent lint
 step "typecheck" npm run --silent typecheck
 step "import case" npm run --silent check:case
 step "docs check" npm run --silent check:docs
 step "docs check's own tests" npm run --silent test:docs
 step "lint rules' tests" npm run --silent test:lint
+step "release rules' tests" npm run --silent test:release
 if [ "${SKIP_BEHAVIOR:-}" = "1" ]; then
   echo ""
   echo "pre-push: SKIPPED the behavior tests, because SKIP_BEHAVIOR=1"
