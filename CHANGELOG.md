@@ -4,10 +4,13 @@
 
 ### New
 
+- **Before close:** `useBeforeClose(check)`, in any part inside a `Sheet` or `Dialog`, checks before a close users ask for (Cancel, the ×, Escape or a click outside) and hears how they asked: `"cancel"`, `"close-button"`, `"escape"` or `"outside"`. Return false to keep it open. `Sheet` and `Dialog` take the same check as `onBeforeClose`. A close the app makes itself, by setting `open` to false, is not checked.
+- **SheetForm in any sheet:** a `SheetForm` checks for unsaved changes in the `Sheet` it sits in, at any depth, such as inside the app's own form component: a close waits while the save runs, and asks with Unsaved Changes once something was typed. `guard={false}` turns it off.
 - **Lint (app config):** `aperia-ds5/eslint` exports `ds5Syntax` and `ds5Imports`, the options of its `no-restricted-syntax` and `no-restricted-imports`. An app that sets either rule itself replaced aperia-ds5's options for those files, so `DatePicker` and the removed-prop checks went silent; spread these into the app's own (README, Lint rules for apps).
 
 ### Changed
 
+- **Deprecated `FormSheet`:** build a form sheet as a `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm` under it. `FormSheet` still works; `aperia-ds5/eslint` names the replacement.
 - **Pane header:** `AppPaneHeader` is the pane's bar with three slots, as `TopBar` has: `AppPaneHeaderStart`, `AppPaneHeaderContent` and `AppPaneHeaderEnd`. It sits beside `AppPaneContent` in `AppPane`, no longer around it, and it builds no breadcrumb: the app puts its own, from the `Breadcrumb` parts, in `AppPaneHeaderContent`, with the page's title as the last crumb (Page Layout shows it). A pane that is not a page may have no header. The deprecated `AppHeader` keeps 0.4's behavior (`crumbs`, `fallback`, `end`, the page inside it), and `PageCrumb` works only inside it.
 - **Shell names:** `AppHeader` is now `AppPaneHeader`, and `AppContent` is now `AppPaneContent`, since each heads or holds one pane and a split view has several. Every shell part keeps the `App` prefix: `AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`. The old names still work and are deprecated; `aperia-ds5/eslint` names the new one.
 - **Versions:** on 0.x, a change that breaks an app comes only with a new middle number (0.5.0), never in a patch, so `^0.5.0` takes fixes only. 0.4.2 removed `noun` and `starts` in a patch; a check now stops that before publishing.

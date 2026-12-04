@@ -126,6 +126,7 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
     ["AppHeader", "AppPaneHeader"],
     ["AppContent", "AppPaneContent"],
     ["PageCrumb", "BreadcrumbPage"],
+    ["FormSheet", "SheetForm"],
   ]) {
     it(`flags ${old} from aperia-ds5 and names ${renamed}`, async () => {
       const found = await full(`import { ${old} } from "aperia-ds5"`)
@@ -134,6 +135,8 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
       assert.ok(found[0].includes(`\`${renamed}\``), found[0])
     })
   }
+  it("allows Sheet, SheetForm and useBeforeClose", async () =>
+    assert.deepEqual(await full(`import { Sheet, SheetForm, useBeforeClose } from "aperia-ds5"`), []))
   it("allows AppPaneHeader and AppPaneContent", async () =>
     assert.deepEqual(await full(`import { AppPaneHeader, AppPaneContent } from "aperia-ds5"`), []))
 

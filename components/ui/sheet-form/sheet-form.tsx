@@ -1,8 +1,9 @@
 "use client"
 
-import { createContext, useContext, useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import { Button } from "../button/button"
-import { useCloseGuard, type CloseGuard } from "../dialog/close-guard"
+import { useBeforeClose } from "../before-close/before-close"
+import { useDiscardConfirm } from "../dialog/close-guard"
 import { FieldError } from "../field/field"
 import {
   Sheet,
@@ -22,17 +23,12 @@ import { cn } from "@/lib/utils"
 const FOCUSABLE =
   'input, textarea, select, button, [tabindex]:not([tabindex="-1"])'
 
-/** What the form in a `FormSheet` reports, so a close the user asks for can wait for the save or ask first. */
-const GuardContext = createContext<{ current: CloseGuard } | null>(null)
-
 /**
- * The sheet a record is added or edited in: from the right, a 56px header with its title over a line, and the form
- * under it, which is a `SheetForm`. Every form opens in one, so they all look and close alike.
+ * @deprecated Use `Sheet` with `SheetContent`, a `SheetHeader` and the `SheetForm`: the `SheetForm` checks for unsaved
+ * changes in any sheet (docs/component-model.md, one thing, one component). Kept for 0.5, removed later.
  *
- * Closing it, by Cancel, the ×, Escape or a click outside, waits while a save runs, as what it will have saved isn't
- * known yet, and asks first with Unsaved Changes once something was typed. A save that went through closes it
- * by calling `onOpenChange(false)` itself, which asks nothing. The form inside reports what was typed through its
- * `form`, so the check works wherever `useSheetForm` sits, in the sheet's component or a form component inside it.
+ * The sheet a record is added or edited in: from the right, a 56px header with its title over a line, and the form
+ * under it, which is a `SheetForm`.
  */
 export function FormSheet({
   open,
@@ -60,42 +56,29 @@ export function FormSheet({
   onCloseAutoFocus?: (event: Event) => void
   children: React.ReactNode
 }) {
-  const guard = useRef<CloseGuard>({ dirty: false, pending: false })
-  // The same check before closing as a Dialog with `dirty` and `pending` (close-guard.tsx).
-  const { request, confirm } = useCloseGuard(
-    () => guard.current,
-    () => onOpenChange(false)
-  )
-  function change(next: boolean) {
-    if (next) onOpenChange(true)
-    else request()
-  }
   return (
-    <GuardContext value={guard}>
-      <Sheet open={open} onOpenChange={change}>
-        {/* Aperia: the `SheetForm` inside lays out its own scrolling body and footer, so the sheet adds none. */}
-        <OwnBodyContext value={true}>
-          <SheetContent
-            side="right"
-            // Without a description nothing describes it, rather than Radix warning that nothing does.
-            {...(description === undefined && {
-              "aria-describedby": undefined,
-            })}
-            className={className}
-            onCloseAutoFocus={onCloseAutoFocus}
-          >
-            <SheetHeader>
-              <SheetTitle>{title}</SheetTitle>
-              {description !== undefined && (
-                <SheetDescription>{description}</SheetDescription>
-              )}
-            </SheetHeader>
-            {children}
-          </SheetContent>
-        </OwnBodyContext>
-      </Sheet>
-      {confirm}
-    </GuardContext>
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      {/* Aperia: the `SheetForm` inside lays out its own scrolling body and footer, so the sheet adds none. */}
+      <OwnBodyContext value={true}>
+        <SheetContent
+          side="right"
+          // Without a description nothing describes it, rather than Radix warning that nothing does.
+          {...(description === undefined && {
+            "aria-describedby": undefined,
+          })}
+          className={className}
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
+          <SheetHeader>
+            <SheetTitle>{title}</SheetTitle>
+            {description !== undefined && (
+              <SheetDescription>{description}</SheetDescription>
+            )}
+          </SheetHeader>
+          {children}
+        </SheetContent>
+      </OwnBodyContext>
+    </Sheet>
   )
 }
 
@@ -111,6 +94,11 @@ export function FormSheet({
  * `readOnly` shows a record to someone who may not change it, such as one who may only delete it: the fields stay
  * disabled and the footer holds Close and `start` alone.
  *
+ * Closing the sheet by Cancel, the ×, Escape or a click outside waits while the save runs, and asks first with
+ * Unsaved Changes once something was typed, in any `Sheet` and at any depth. `guard={false}` turns that off; an app
+ * adds its own check beside it with `useBeforeClose`. A save that went through closes the sheet by setting `open` to
+ * false, which asks nothing.
+ *
  * Closing gives focus back to what opened the sheet. A form opened from somewhere that returns focus itself sits inside
  * `OpenerReturnsFocus` and leaves it to that.
  */
@@ -122,6 +110,7 @@ export function SheetForm({
   readOnly = false,
   start,
   beside,
+  guard = true,
   children,
 }: {
   /** The form's `useSheetForm`. */
@@ -141,22 +130,19 @@ export function SheetForm({
   start?: React.ReactNode
   /** Between Cancel and the save, a step taken before saving, such as an email's Preview. */
   beside?: React.ReactNode
+  /** Whether closing the sheet waits for the save and asks about unsaved changes. On by default. */
+  guard?: boolean
   children: React.ReactNode
 }) {
   useReturnFocus()
   const element = useRef<HTMLFormElement>(null)
   const handled = useRef(form.failures)
 
-  // Tells the FormSheet around it, if any, whether closing should wait or ask.
-  const guard = useContext(GuardContext)
+  // Aperia: the sheet's check before close (before-close.tsx): a close users ask for waits while the save runs, as
+  // what it will have saved isn't known yet, and asks first once something was typed.
   const dirty = !readOnly && Boolean(form.dirty)
-  useEffect(() => {
-    if (!guard) return
-    guard.current = { dirty, pending }
-    return () => {
-      guard.current = { dirty: false, pending: false }
-    }
-  }, [guard, dirty, pending])
+  const { ask, confirm } = useDiscardConfirm()
+  useBeforeClose(() => (pending ? false : dirty ? ask() : true), guard)
 
   // After the fields re-render with their messages, and once the fieldset is enabled again after a refused save.
   useEffect(() => {
@@ -177,72 +163,75 @@ export function SheetForm({
   }, [form, pending])
 
   return (
-    <form
-      ref={element}
-      // Aperia: the sheet's body finds the form by this, at any depth in the app's own components (sheet.tsx).
-      data-slot="sheet-form"
-      noValidate
-      className="flex min-h-0 flex-1 flex-col"
-      onSubmit={(event) => {
-        // A submit that did not start on this form is not this form's. React bubbles a submit through portals, so a
-        // form in a popover in this sheet, or the form of a sheet opened over this one, reaches here too.
-        if (event.target !== event.currentTarget) return
-        event.preventDefault()
-        if (!readOnly) onSubmit()
-      }}
-      onBlur={form.revalidate}
-    >
-      {/* The fields scroll in a box of their own: a fieldset does not scroll in a sheet sized to what it holds. */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        {/* As tall as the box at least, by flex: a fieldset's inner box ignores a min-height, so a field could not take
-            what is left, as an email's message does. Shrinks to nothing never, so a long form still scrolls. */}
-        <fieldset
-          disabled={pending || readOnly}
-          className="flex min-w-0 flex-none grow flex-col p-4"
-        >
-          {children}
-        </fieldset>
-      </div>
-      {/* With a message, the line above the footer moves to above it, so the message reads with the buttons. */}
-      {form.refusal && (
-        <FieldError className="border-t px-4 pt-3">{form.refusal}</FieldError>
-      )}
-      {/* On a phone the footer wraps, the start, a Delete with its reason, on a line above the buttons. Its divider is
-          the sheet footer's own, which the message above takes while it shows. */}
-      <SheetFooter
-        className={cn(
-          "flex-row flex-wrap justify-end sm:flex-nowrap",
-          form.refusal && "border-t-0"
-        )}
+    <>
+      <form
+        ref={element}
+        // Aperia: the sheet's body finds the form by this, at any depth in the app's own components (sheet.tsx).
+        data-slot="sheet-form"
+        noValidate
+        className="flex min-h-0 flex-1 flex-col"
+        onSubmit={(event) => {
+          // A submit that did not start on this form is not this form's. React bubbles a submit through portals, so a
+          // form in a popover in this sheet, or the form of a sheet opened over this one, reaches here too.
+          if (event.target !== event.currentTarget) return
+          event.preventDefault()
+          if (!readOnly) onSubmit()
+        }}
+        onBlur={form.revalidate}
       >
-        {/* Disabled while the save runs, so a Delete there cannot start under it. */}
-        {start && (
+        {/* The fields scroll in a box of their own: a fieldset does not scroll in a sheet sized to what it holds. */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {/* As tall as the box at least, by flex: a fieldset's inner box ignores a min-height, so a field could not take
+            what is left, as an email's message does. Shrinks to nothing never, so a long form still scrolls. */}
           <fieldset
-            disabled={pending}
-            className="mr-auto min-w-0 max-sm:basis-full"
+            disabled={pending || readOnly}
+            className="flex min-w-0 flex-none grow flex-col p-4"
           >
-            {start}
+            {children}
           </fieldset>
+        </div>
+        {/* With a message, the line above the footer moves to above it, so the message reads with the buttons. */}
+        {form.refusal && (
+          <FieldError className="border-t px-4 pt-3">{form.refusal}</FieldError>
         )}
-        <SheetClose asChild>
-          {/* Read-only, focus starts on Close rather than the first button in the footer, a red Delete. Aperia: Cancel is
+        {/* On a phone the footer wraps, the start, a Delete with its reason, on a line above the buttons. Its divider is
+          the sheet footer's own, which the message above takes while it shows. */}
+        <SheetFooter
+          className={cn(
+            "flex-row flex-wrap justify-end sm:flex-nowrap",
+            form.refusal && "border-t-0"
+          )}
+        >
+          {/* Disabled while the save runs, so a Delete there cannot start under it. */}
+          {start && (
+            <fieldset
+              disabled={pending}
+              className="mr-auto min-w-0 max-sm:basis-full"
+            >
+              {start}
+            </fieldset>
+          )}
+          <SheetClose asChild>
+            {/* Read-only, focus starts on Close rather than the first button in the footer, a red Delete. Aperia: Cancel is
               outline, as it is in every panel. */}
-          <Button type="button" variant="outline" autoFocus={readOnly}>
-            {readOnly ? "Close" : "Cancel"}
-          </Button>
-        </SheetClose>
-        {beside}
-        {!readOnly && (
-          <Button
-            type="submit"
-            disabled={pending}
-            aria-busy={pending || undefined}
-          >
-            {pending && <Spinner data-icon="inline-start" />}
-            {submit}
-          </Button>
-        )}
-      </SheetFooter>
-    </form>
+            <Button type="button" variant="outline" autoFocus={readOnly}>
+              {readOnly ? "Close" : "Cancel"}
+            </Button>
+          </SheetClose>
+          {beside}
+          {!readOnly && (
+            <Button
+              type="submit"
+              disabled={pending}
+              aria-busy={pending || undefined}
+            >
+              {pending && <Spinner data-icon="inline-start" />}
+              {submit}
+            </Button>
+          )}
+        </SheetFooter>
+      </form>
+      {confirm}
+    </>
   )
 }

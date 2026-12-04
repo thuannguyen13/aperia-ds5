@@ -77,6 +77,10 @@ const DEPRECATED = [
     "Use `AppPaneHeader`, the bar of one pane, with the app's breadcrumb from the `Breadcrumb` parts in its `AppPaneHeaderContent`, beside `AppPaneContent` in `AppPane`.",
   ],
   [["PageCrumb"], "Put the page's name in the app's breadcrumb, a `BreadcrumbPage` in `AppPaneHeader`."],
+  [
+    ["FormSheet"],
+    "Use `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm`: the `SheetForm` waits for the save and asks about unsaved changes in any sheet.",
+  ],
   [["AppContent"], "Use `AppPaneContent`, the same part renamed: it is one pane's page column, and a split view has several."],
   [
     ["opensOnClick", "openable"],

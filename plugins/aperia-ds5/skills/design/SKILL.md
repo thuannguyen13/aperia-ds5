@@ -111,7 +111,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 | Any other table | [`Table`](https://aperia-ds5.vercel.app/llms/components/table.md), with the record's name in a `RecordLink` |
 | A row's actions | A More Actions [`DropdownMenu`](https://aperia-ds5.vercel.app/llms/components/dropdown-menu.md) ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md)) |
 | Rows users order by hand | [`SortableList`](https://aperia-ds5.vercel.app/llms/components/sortable-list.md) |
-| Adding or editing a record | [`FormSheet`](https://aperia-ds5.vercel.app/llms/components/sheet-form.md) around `SheetForm` |
+| Adding or editing a record | [`SheetForm`](https://aperia-ds5.vercel.app/llms/components/sheet-form.md) in a `Sheet` |
 | A label with its control and messages | [`Field`](https://aperia-ds5.vercel.app/llms/components/field.md) with `FieldLabel` ([Forms in Sheets](https://aperia-ds5.vercel.app/llms/patterns/forms-in-sheets.md)) |
 | Up to 10 options that are not records | [`Select`](https://aperia-ds5.vercel.app/llms/components/select.md) |
 | A record, or more than 10 options | [`Combobox`](https://aperia-ds5.vercel.app/llms/components/combobox.md) |
