@@ -29,6 +29,10 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: echo "refs/heads/$BRANCH $GITHUB_SHA refs/heads/$BRANCH 0" | sh .githooks/pre-push
+      # The docs site's production build, as Vercel runs it, with its contract check (llms-txt --check-build): a review
+      # state name in CHANGELOG broke 0.4.2's deploy after the push to main.
+      - name: Docs site build
+        run: npm run build:storybook
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
