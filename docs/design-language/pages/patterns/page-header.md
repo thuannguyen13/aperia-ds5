@@ -57,7 +57,7 @@ Write the record's kind and its number first, then the record it belongs to. Use
 
 ## Composition
 
-- [`PageHeader`](../components/app-shell.md) is the page header. A record that sits under another record sets its `parents`, so the breadcrumb shows the parent record's page.
+- [`PageHeader`](../components/app-shell.md) is the page header. Its props cover most pages. A header the props cannot describe, such as a subtitle built in the app's own component, is written with its parts instead. They go in the order the header shows them, which is `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu`, and `PageHeaderProperties` holding `PageProperty` items. A header takes its props or its parts, never both. A record that sits under another record sets its `parents`, so the breadcrumb shows the parent record's page.
 - A page that names its record in its content renders `PageCrumb` in place of `PageHeader`.
 - `media` takes an [`Avatar`](../components/avatar.md) of size `xl`, in the shape that Avatar's rule on circles and squares gives.
 - `actions` holds buttons in the order that [Button](../components/button.md) sets for a row of buttons.

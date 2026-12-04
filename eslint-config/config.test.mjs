@@ -168,6 +168,11 @@ describe("aperia-ds5/eslint, layout and toggle group", () => {
     assert.deepEqual(await ids(`const a = <ToggleGroup type="single" onValueChange={(v) => v && setMode(v)} />`), [
       "aperia-ds5/toggle-group-required",
     ]))
+  it("flags a page header's actions written before its title", async () =>
+    assert.deepEqual(
+      await ids(`const a = <PageHeader><PageHeaderActions /><PageHeaderTitle>Cases</PageHeaderTitle></PageHeader>`),
+      ["aperia-ds5/part-order"]
+    ))
   it("allows required with the value passed on, and the same guard on a Select", async () =>
     assert.deepEqual(
       await ids(`const a = <><ToggleGroup type="single" required onValueChange={(v) => setMode(v)} /><Select onValueChange={(v) => v && set(v)} /></>`),

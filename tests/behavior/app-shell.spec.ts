@@ -706,3 +706,122 @@ test("The deprecated AppHeader still builds the breadcrumb, and the page's title
     page.locator("[data-slot=app-header] [data-slot=breadcrumb-page]")
   ).toHaveText("Northwind Payments")
 })
+
+// PageHeader takes its props or its parts (docs/component-model.md, principle 4). Its grid places each part, so the
+// header never reads its children and finds a part inside a component of the app's own.
+test.describe("The page header's parts", () => {
+  const boxes = (page: import("@playwright/test").Page, id: string) =>
+    page.locator(`#${id} [data-slot=page-header]`).evaluate((header) => {
+      const top = header.getBoundingClientRect()
+      return [
+        "page-header-media",
+        "page-header-title",
+        "page-header-subtitle",
+        "page-header-actions",
+        "page-header-menu",
+        "page-header-properties",
+      ].map((slot) => {
+        const box = header
+          .querySelector(`[data-slot=${slot}]`)!
+          .getBoundingClientRect()
+        return [
+          slot,
+          Math.round(box.left - top.left),
+          Math.round(box.top - top.top),
+          Math.round(box.width),
+          Math.round(box.height),
+        ]
+      })
+    })
+
+  test("A header written with its parts, even inside the app's own component, lays out exactly as one written with its props, at a wide and a narrow width", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openStory(page, "tests-page-header-media--props-and-parts")
+    for (const width of ["wide", "narrow"]) {
+      expect(
+        await boxes(page, `parts-${width}`),
+        `the ${width} header's parts`
+      ).toEqual(await boxes(page, `props-${width}`))
+    }
+  })
+
+  test("The media, actions and menu center on the title and subtitle; in a narrow header the actions take a row of their own and the menu stays on the title's line", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openStory(page, "tests-page-header-media--props-and-parts")
+    const at = async (id: string) =>
+      Object.fromEntries(
+        (await boxes(page, id)).map(([slot, , top, , height]) => [
+          slot,
+          {
+            top: top as number,
+            middle: (top as number) + (height as number) / 2,
+          },
+        ])
+      )
+    const wide = await at("parts-wide")
+    const block =
+      (wide["page-header-title"].top +
+        wide["page-header-subtitle"].top +
+        2 *
+          (wide["page-header-subtitle"].middle -
+            wide["page-header-subtitle"].top)) /
+      2
+    for (const slot of [
+      "page-header-media",
+      "page-header-actions",
+      "page-header-menu",
+    ])
+      expect(
+        Math.abs(wide[slot].middle - block),
+        `${slot} centers on the title and subtitle`
+      ).toBeLessThanOrEqual(1)
+    const narrow = await at("parts-narrow")
+    expect(
+      narrow["page-header-actions"].top,
+      "the actions sit under the subtitle"
+    ).toBeGreaterThan(narrow["page-header-subtitle"].top)
+    expect(
+      Math.abs(
+        narrow["page-header-menu"].middle - narrow["page-header-media"].middle
+      ),
+      "the menu stays on the title's line"
+    ).toBeLessThanOrEqual(1)
+  })
+
+  test("Screen readers and Tab meet the parts in the order they are written: the title, the subtitle's link, the actions, the menu", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-page-header-media--props-and-parts")
+    const order = await page
+      .locator("#parts-wide [data-slot=page-header]")
+      .evaluate((header) =>
+        [...header.querySelectorAll("h1, a, button")].map(
+          (el) => el.getAttribute("aria-label") || el.textContent?.trim()
+        )
+      )
+    expect(order).toEqual([
+      "Foreign Card Dispute",
+      "Account 2201",
+      "Open in VisionWeb",
+      "Edit Case",
+      "More Actions",
+    ])
+  })
+
+  test("A part outside a page header, and a page header given both a prop and parts, each stop with an error that says what to do", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-page-header-media--part-outside")
+    await expect(page.getByRole("alert")).toHaveText(
+      "PageHeaderTitle must be inside a PageHeader."
+    )
+    await openStory(page, "tests-page-header-media--prop-and-parts")
+    await expect(page.getByRole("alert")).toContainText(
+      "PageHeader takes its props or its parts as children, not both."
+    )
+  })
+})
