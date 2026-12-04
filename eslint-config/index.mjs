@@ -17,6 +17,7 @@ import splitContainerStep from "../eslint-rules/split-container-step.mjs"
 import toggleGroupRequired from "../eslint-rules/toggle-group-required.mjs"
 import partOrder from "../eslint-rules/part-order.mjs"
 import loneToolbarActions from "../eslint-rules/lone-toolbar-actions.mjs"
+import recordEventLabels from "../eslint-rules/record-event-labels.mjs"
 
 const aperia = {
   meta: { name: "aperia-ds5" },
@@ -28,6 +29,7 @@ const aperia = {
     "toggle-group-required": toggleGroupRequired,
     "part-order": partOrder,
     "lone-toolbar-actions": loneToolbarActions,
+    "record-event-labels": recordEventLabels,
   },
 }
 
@@ -136,6 +138,8 @@ export default [
       "aperia-ds5/part-order": "error",
       // A warning: a toolbar of actions alone still works; App Shell's "Give no action a row alone" says where they go.
       "aperia-ds5/lone-toolbar-actions": "warn",
+      // A warning: other audit labels still work; Copy sets Created and Updated so every app reads the same.
+      "aperia-ds5/record-event-labels": "warn",
       "aperia-ds5/control-in-field": "error",
       // Apps use components as shipped, adjusting them with className for layout only: a control's height, padding and
       // type size come from its `size` prop. (The repo's no-hand-built-control stays out of apps: a raw `<button>` has

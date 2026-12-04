@@ -43,6 +43,7 @@ npm run dev                      # start Storybook at http://localhost:6006
 | `npm run typecheck` | TypeScript check of the library, the docs and the tests (no emit) |
 | `npm run check:docs` | Check the design pages against the page standard, the hosted files `llms.txt` lists, and `SKILL.md`'s links |
 | `npm run test:docs` | Test the docs checks |
+| `npm run test:format` | Tests of `aperia-ds5/format` (`lib/format.test.mjs`) |
 | `npm run test:behavior` | Behavior tests of the components, in Chromium against Storybook (`-- <file>` runs one file) |
 | `npm run test:known-bugs` | List the behavior tests of known bugs, which fail until the bug is fixed |
 | `npm run test:a11y` | Accessibility scan: axe on every story, against `tests/a11y/baseline.json` |
@@ -63,7 +64,7 @@ The accessibility scan (`npm run test:a11y`, about 80 seconds) runs axe on every
 
 ### Pre-push hook
 
-Before each push, `.githooks/pre-push` checks the names of the branches being pushed (`main`, `dev`, or `feat/`, `fix/`, `docs/`, `chore/` or `exp/` and a lowercase name), then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release` and `test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install` turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set `core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait. GitHub runs the same hook on every push and pull request to `dev` and `main` (`.github/workflows/checks.yml`), so a push from another machine or with `--no-verify` is still checked; change the checks in the hook, never in the workflow.
+Before each push, `.githooks/pre-push` checks the names of the branches being pushed (`main`, `dev`, or `feat/`, `fix/`, `docs/`, `chore/` or `exp/` and a lowercase name), then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format` and `test:behavior`, in that order, and stops at the first that fails, naming it. It takes about a minute. `npm install` turns it on for this checkout (`prepare` runs `scripts/install-hooks.mjs`, which acts only when npm runs in this checkout itself, so an app installing aperia-ds5 never has its git changed), and so does `npm run hooks`; both set `core.hooksPath` in this checkout's own git config. `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait. GitHub runs the same hook on every push and pull request to `dev` and `main` (`.github/workflows/checks.yml`), so a push from another machine or with `--no-verify` is still checked; change the checks in the hook, never in the workflow.
 
 ### Releasing
 

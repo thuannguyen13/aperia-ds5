@@ -235,3 +235,12 @@ describe("aperia-ds5/eslint, a list toolbar of actions alone", () => {
     assert.match(m.message, /card's title row/)
   })
 })
+
+describe("aperia-ds5/eslint, a record's audit labels", () => {
+  it("warns and names the standard label and helper", async () => {
+    const [result] = await eslint.lintText(`const a = <dt>Last Updated</dt>`, { filePath: "app.tsx" })
+    const m = result.messages.find((x) => x.ruleId === "aperia-ds5/record-event-labels")
+    assert.equal(m?.severity, 1)
+    assert.match(m.message, /Label this "Updated".*recordEvent/)
+  })
+})

@@ -32,6 +32,7 @@ step "docs check" npm run --silent check:docs
 step "docs check's own tests" npm run --silent test:docs
 step "lint rules' tests" npm run --silent test:lint
 step "release rules' tests" npm run --silent test:release
+step "format tests" npm run --silent test:format
 if [ "${SKIP_BEHAVIOR:-}" = "1" ]; then
   echo ""
   echo "pre-push: SKIPPED the behavior tests, because SKIP_BEHAVIOR=1"

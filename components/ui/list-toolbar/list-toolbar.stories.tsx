@@ -149,7 +149,7 @@ const VOLUME: FilterField<Prospect> = {
 }
 const UPDATED: FilterField<Prospect> = {
   id: "updated",
-  label: "Last Updated",
+  label: "Updated",
   type: "day",
   read: (row) => row.updated,
 }
@@ -171,7 +171,7 @@ const SORT_FIELDS: SortField<Prospect>[] = [
   },
   {
     value: "updated",
-    label: "Last Updated",
+    label: "Updated",
     read: (row) => row.updated,
   },
 ]
@@ -196,7 +196,7 @@ function ProspectTable({
             <TableHead>Owner</TableHead>
             <TableHead>Stage</TableHead>
             <TableHead className="text-right">Annual Volume</TableHead>
-            <TableHead>Last Updated</TableHead>
+            <TableHead>Updated</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
