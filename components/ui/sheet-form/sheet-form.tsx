@@ -179,6 +179,8 @@ export function SheetForm({
   return (
     <form
       ref={element}
+      // Aperia: the sheet's body finds the form by this, at any depth in the app's own components (sheet.tsx).
+      data-slot="sheet-form"
       noValidate
       className="flex min-h-0 flex-1 flex-col"
       onSubmit={(event) => {
