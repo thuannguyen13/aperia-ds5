@@ -577,9 +577,8 @@ export function ListToolbarActions({
       className={cn(
         "flex items-center gap-2",
         // Aperia: on a phone, a row of their own in equal columns (a grid: flex would count each button's padding), in
-        // the desktop's order with the primary last. A button in a ReasonTooltip fills its wrapper's column.
-        place === "bottom" &&
-          "grid basis-full auto-cols-fr grid-flow-col *:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
+        // the desktop's order with the primary last. A button in a ReasonTooltip fills its wrapper's column (ReasonTooltip).
+        place === "bottom" && "grid basis-full auto-cols-fr grid-flow-col",
         className
       )}
       {...props}
