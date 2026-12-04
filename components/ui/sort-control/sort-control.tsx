@@ -17,7 +17,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../dropdown-menu/dropdown-menu"
-import { Field, FieldDescription, FieldLabel } from "../field/field"
+import { Field, FieldLabel } from "../field/field"
+import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
 import { RadioGroup, RadioGroupItem } from "../radio-group/radio-group"
 import {
   Sheet,
@@ -236,44 +237,40 @@ export function SortControl({
                 ))}
               </RadioGroup>
             </div>
-            {/* The direction, pinned above the buttons. In the list's own order it is disabled, and its reason is a line
-                under it, as a field's reason is (Disabled With a Reason): a tooltip is awkward in a sheet. */}
-            <div className="flex shrink-0 flex-col gap-2 border-t p-4">
-              <ToggleGroup
-                type="single"
-                variant="outline"
-                spacing={0}
-                aria-label="Direction"
-                aria-describedby={draftBy ? undefined : reasonId}
-                disabled={!draftBy}
-                // A sort always runs one way, so the direction that is on stays on when pressed.
-                required
-                value={draftBy ? draft.direction : ""}
-                onValueChange={(direction) => {
-                  if (draftBy && direction)
-                    setDraft({
-                      ...draft,
-                      direction: direction as SortDirection,
-                    })
-                }}
-                className="w-full"
-              >
-                {DIRECTIONS.map(({ value: direction, label, Icon }) => (
-                  <ToggleGroupItem
-                    key={direction}
-                    value={direction}
-                    className="flex-1"
-                  >
-                    <Icon data-icon="inline-start" />
-                    {label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-              {!draftBy && (
-                <FieldDescription id={reasonId}>
-                  {DIRECTION_REASON}
-                </FieldDescription>
-              )}
+            {/* The direction, pinned above the buttons. In the list's own order it is disabled, and a tap opens its reason
+                in a tooltip, as a disabled button's (Disabled With a Reason; owner, 2026-12-04: no line under it). */}
+            <div className="flex shrink-0 flex-col border-t p-4">
+              <ReasonTooltip reason={draftBy ? undefined : DIRECTION_REASON}>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  spacing={0}
+                  aria-label="Direction"
+                  disabled={!draftBy}
+                  // A sort always runs one way, so the direction that is on stays on when pressed.
+                  required
+                  value={draftBy ? draft.direction : ""}
+                  onValueChange={(direction) => {
+                    if (draftBy && direction)
+                      setDraft({
+                        ...draft,
+                        direction: direction as SortDirection,
+                      })
+                  }}
+                  className="w-full"
+                >
+                  {DIRECTIONS.map(({ value: direction, label, Icon }) => (
+                    <ToggleGroupItem
+                      key={direction}
+                      value={direction}
+                      className="flex-1"
+                    >
+                      <Icon data-icon="inline-start" />
+                      {label}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </ReasonTooltip>
             </div>
             <SheetBar>
               <Button

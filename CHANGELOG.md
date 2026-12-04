@@ -12,6 +12,7 @@
 
 ### Changed
 
+- **Sort on a phone:** in the list's own order, the sheet's disabled direction has no line under it; a tap on it opens "Pick a column to choose a direction." in a tooltip, as other disabled controls do.
 - **Page header on a phone:** in a narrow header, the page's buttons keep their order, with the primary action last, as on a wide screen and as a list toolbar's actions on a phone, and take equal widths. The primary used to come first.
 - **List toolbar on a phone:** the search, Filter and Sort come first, then the app's control, then the list's actions in a full-width row of equal buttons. The actions used to sit above the search. Each row is read in the order it shows.
 - **Deprecated `FormSheet`:** build a form sheet as a `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm` under it. `FormSheet` still works; `aperia-ds5/eslint` names the replacement.

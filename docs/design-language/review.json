@@ -520,8 +520,8 @@
     },
     "patterns/sort.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. Sort is now a menu: picks keep it open; Ascending and Descending stay in place, disabled with a reason, in the list's own order; the columns scroll between Sort By and the direction. Items 32 with a mouse. At most 10 columns at a time. Every sort starts ascending; switching columns keeps the direction; the starts rule and prop are gone. On a phone, Sort is a bottom sheet with a draft and Apply Sort. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. "
+      "date": "2026-12-04",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. Sort is now a menu: picks keep it open; Ascending and Descending stay in place, disabled with a reason, in the list's own order; the columns scroll between Sort By and the direction. Items 32 with a mouse. At most 10 columns at a time. Every sort starts ascending; switching columns keeps the direction; the starts rule and prop are gone. On a phone, Sort is a bottom sheet with a draft and Apply Sort. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. On a phone the disabled direction's reason is a tooltip on tap, no longer a line under it."
     },
     "patterns/paging.md": {
       "state": "look-again",
