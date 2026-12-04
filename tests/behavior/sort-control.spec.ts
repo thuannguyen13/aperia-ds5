@@ -230,17 +230,16 @@ test.describe("Many columns on a phone", () => {
     }
   })
 
-  test("On a phone, in the list's own order, the direction is disabled, with its reason as a line under it", async ({ page }) => {
+  test("On a phone, in the list's own order, the direction is disabled, with no line under it; a tap on it opens its reason in a tooltip", async ({ page }) => {
     await openSheet(page)
     const ascending = radio(page, "Ascending")
     await expect(ascending).toBeDisabled()
-    const reason = sheet(page).getByText("Pick a column to choose a direction.")
-    await expect(reason).toBeVisible()
-    await expect(sheet(page).getByRole("group", { name: "Direction" })).toHaveAccessibleDescription("Pick a column to choose a direction.")
+    await expect(sheet(page).getByText("Pick a column to choose a direction.")).toHaveCount(0)
+    await sheet(page).getByRole("group", { name: "Direction" }).tap()
+    await expect(page.getByRole("tooltip")).toHaveText("Pick a column to choose a direction.")
     await radio(page, "Column 3").tap()
     await expect(ascending).toBeEnabled()
     await expect(ascending).toBeChecked()
-    await expect(reason).toHaveCount(0)
   })
 
   test("On a phone, picks change a draft. Apply Sort applies it and closes the sheet; × or Escape drops it, and the list keeps its sort", async ({ page }) => {

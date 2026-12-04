@@ -20,7 +20,7 @@ Sort lets users put a list in the order they need, by choosing a column and a di
 - The Sort button reads "Sort" while the list is in its own order. Once a column is chosen, it names the column, such as "Sort: Last Alert".
 - From the tablet width up, Sort is a menu. Under Sort By come Default Order and each column, and under them Ascending and Descending. A check marks the column and the direction in use.
 - On a phone, Sort opens as a sheet from the bottom, as Filter does, with Sort By and its columns, the direction pinned under them, and Apply Sort.
-- On a phone, in the list's own order, the direction is disabled, with its reason as a line under it.
+- On a phone, in the list's own order, the direction is disabled, and a tap on it opens its reason in a tooltip.
 - On a phone, picks change a draft. Apply Sort applies it and closes the sheet; × or Escape drops it, and the list keeps its sort.
 - Picking a column from Default Order sorts it ascending, for every column, numbers and dates too. Switching to another column keeps the direction, which changes only when users pick one.
 - Picking a column or a direction applies it at once and keeps the menu open, so the button's label changes as users pick. Escape or a click outside closes it.
