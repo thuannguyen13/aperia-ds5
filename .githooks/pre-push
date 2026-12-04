@@ -25,6 +25,7 @@ step() {
 }
 
 step "branch name" node scripts/check-branch.mjs
+step "root files" node scripts/check-root.mjs
 step "lint" npm run --silent lint
 step "typecheck" npm run --silent typecheck
 step "import case" npm run --silent check:case

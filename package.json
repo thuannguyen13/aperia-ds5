@@ -70,7 +70,7 @@
     "check:docs": "node scripts/llms-txt.mjs --check && node scripts/check-docs.mjs && node scripts/check-md-wrap.mjs",
     "test:docs": "node --test scripts/check-docs.test.mjs scripts/example-keys.test.mjs scripts/review.test.mjs scripts/check-import-case.test.mjs scripts/reading-order.test.mjs scripts/check-md-wrap.test.mjs",
     "test:lint": "node --test eslint-rules/rules.test.mjs eslint-config/config.test.mjs",
-    "test:release": "node --test scripts/release-rules.test.mjs",
+    "test:release": "node --test scripts/release-rules.test.mjs scripts/check-root.test.mjs",
     "test:format": "node --test lib/format.test.mjs",
     "test:behavior": "playwright test --project=behavior",
     "test:a11y": "playwright test --project=a11y",
