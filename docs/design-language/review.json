@@ -510,8 +510,8 @@
     },
     "patterns/list-toolbar.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records)."
+      "date": "2026-12-04",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone."
     },
     "patterns/filters.md": {
       "state": "look-again",

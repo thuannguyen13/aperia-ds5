@@ -71,14 +71,14 @@ A toolbar built by hand has no phone layout and puts its controls where no other
 
 ### Keep the toolbar to controls that change the list
 
-Put the actions that add to the list or work on it in the toolbar, beside the list they change. A control that sets the page's scope belongs to the page.
+Put only controls that change the list in its toolbar, such as its search, filters, Sort, and actions. A control that sets the page's scope belongs to the page, above the toolbar.
 
-- **Do:** Put the actions that add to the list or work on it in the toolbar, such as Add Prospect and Import.
+- **Do:** Put the controls that change the list in the toolbar, such as the search and Sort.
 - **Don't:** Put a control that sets the page's scope in the toolbar, such as a picker of saved views or a report's date.
 
 ### Keep list actions in the toolbar
 
-When a list has a toolbar, put the actions for the whole list at the toolbar's end, including the one that adds to it, such as Add Record. Users then find the list's controls in one row. With no records at all, Add moves to the empty state, as the rule to show an empty list as an empty state alone on [Empty States](../foundations/empty-states.md) sets.
+When a list has a toolbar, put the actions for the whole list at the toolbar's end, beside the list they change, including the one that adds to it, such as Add Record. Users then find the list's controls in one row. With no records at all, Add moves to the empty state, as the rule to show an empty list as an empty state alone on [Empty States](../foundations/empty-states.md) sets.
 
 - **Do:** Put Add at the end of the toolbar, after the search, filters, and Sort.
 - **Don't:** Put Add on a row above the list, such as a tabs row, while the list has a toolbar.

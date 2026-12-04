@@ -103,7 +103,7 @@ export const listToolbarRuleExamples = {
     <DoDont
       stack
       good={<Toolbar />}
-      goodNote="Import and Add Prospect change the list"
+      goodNote="the search, Sort, and actions each change the list"
       bad={
         <Toolbar
           extra={
