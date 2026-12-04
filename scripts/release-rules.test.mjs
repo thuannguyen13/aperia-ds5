@@ -4,6 +4,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import {
+  packProblems,
   branchProblems,
   changelogSection,
   latestRelease,
@@ -107,4 +108,9 @@ test("a prerelease goes out from any branch, never under latest", () => {
   assert.deepEqual(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "experimental" }), [])
   assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "latest" })[0], /--tag experimental/)
   assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: undefined })[0], /--tag experimental/)
+})
+
+test("a test file in the package is a problem; the package's own files are not", () => {
+  assert.equal(packProblems(["eslint-config/config.test.mjs", "dist/index.js"]).length, 1)
+  assert.deepEqual(packProblems(["eslint-config/index.mjs", "eslint-rules/part-order.mjs", "dist/format.js"]), [])
 })

@@ -128,6 +128,13 @@ export function prereleaseTag(pre) {
 }
 
 /** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
+/** Files in the package that apps never need, such as a test file (eslint-config/config.test.mjs shipped in 0.4.2). */
+export function packProblems(files) {
+  return files
+    .filter((f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f))
+    .map((f) => `${f} is in the package but is a test. Leave it out with a "!" pattern in package.json "files".`)
+}
+
 export function publishProblems({ version, branch, clean, npmTag }) {
   const v = parseVersion(version)
   const problems = []
