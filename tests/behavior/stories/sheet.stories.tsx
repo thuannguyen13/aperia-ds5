@@ -1,6 +1,6 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { MoreHorizontalIcon } from "lucide-react"
+import { Columns2Icon, MoreHorizontalIcon } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
 import { Input } from "@/components/ui/input/input"
 import { SheetForm } from "@/components/ui/sheet-form/sheet-form"
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu/dropdown-menu"
 import {
   Sheet,
+  SheetAction,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -203,6 +204,33 @@ export const NestedSheetForm: Story = {
           <SheetDescription>Northwind Payments</SheetDescription>
         </SheetHeader>
         <NoteForm />
+      </SheetContent>
+    </Sheet>
+  ),
+}
+
+/** A sheet open on load with a view action in its header, a long title, and a description. */
+export const HeaderAction: Story = {
+  render: () => (
+    <Sheet defaultOpen>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Case 48213 for Northwind Payments and Card Services of North America</SheetTitle>
+          <SheetDescription>Opened 10/28/2026</SheetDescription>
+          <SheetAction>
+            <Button variant="ghost" size="sm">
+              <Columns2Icon data-icon="inline-start" />
+              Open in Split View
+            </Button>
+          </SheetAction>
+        </SheetHeader>
+        <p>The case's details.</p>
+        <SheetFooter>
+          <SheetClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </SheetClose>
+          <Button>Save</Button>
+        </SheetFooter>
       </SheetContent>
     </Sheet>
   ),

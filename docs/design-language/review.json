@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom. onBeforeClose and useBeforeClose check before a close users ask for."
+      "date": "2026-12-04",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom. onBeforeClose and useBeforeClose check before a close users ask for. SheetAction: a view action, such as Open in Split View, before the × (owner, 2026-12-04); the one exception to buttons in the footer."
     },
     "components/popover.md": {
       "state": "look-again",

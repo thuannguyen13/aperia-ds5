@@ -58,6 +58,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Panels
 
+- **2026-12-04** A sheet's header holds one action that changes how the sheet is shown, such as Open in Split View, in `SheetAction` just before the ×: a small ghost button with an icon and a label, as tall as the ×. Why: Titan's case sheet needed it, and the footer is for the sheet's own work. Every other button stays in the footer. On a touch screen the × now starts 4px higher, so it stays centered on the title's line.
 - **2026-11-30** A sheet with another open over it is pushed back: from `sm` up a left or right one moves 16px from its side and scales to 0.98 (`data-stacked`, from a module store in `sheet.tsx` that orders the open sheets across portals). Top and bottom sheets and the phone sidebar (`FLUSH`) stay.
 
 ## Design language and tokens

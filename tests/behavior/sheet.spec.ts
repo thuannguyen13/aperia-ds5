@@ -369,3 +369,29 @@ for (const [screen, device, keyboard] of SCREENS) {
     }
   })
 }
+
+// Sheet, Behavior: a SheetAction sits on the title's line just before the ×, as tall as the ×; a long title ends in "…"
+// before it, and the description stays under the title.
+const ACTION = "tests-sheet--header-action"
+for (const [input, use] of [["a desktop", { viewport: { width: 1280, height: 800 } }], ["a phone", PHONE]] as const)
+  test.describe(`a header action, on ${input}`, () => {
+    test.use(use)
+    test("A view action sits on the title's line just before the ×, as tall as the ×, and a long title ends before it", async ({ page }) => {
+      await openStory(page, ACTION)
+      const dialog = page.getByRole("dialog")
+      const action = await boxOf(page, "[role=dialog] [data-slot=sheet-action] button")
+      const close = await boxOf(page, "[role=dialog] > [data-slot=sheet-close]")
+      const title = await boxOf(page, "[role=dialog] [data-slot=sheet-title]")
+      const header = await boxOf(page, "[role=dialog] [data-slot=sheet-header]")
+      expect(Math.abs(action.height - close.height)).toBeLessThanOrEqual(1)
+      expect(Math.abs(action.y + action.height / 2 - (close.y + close.height / 2))).toBeLessThanOrEqual(1)
+      expect(close.x - (action.x + action.width)).toBeGreaterThanOrEqual(4)
+      expect(close.x - (action.x + action.width)).toBeLessThanOrEqual(12)
+      expect(title.x + title.width).toBeLessThanOrEqual(action.x)
+      expect(await dialog.locator("[data-slot=sheet-title]").evaluate((t) => t.scrollWidth > t.clientWidth)).toBe(true)
+      const description = await boxOf(page, "[role=dialog] [data-slot=sheet-description]")
+      expect(Math.abs(description.x - title.x)).toBeLessThanOrEqual(1)
+      expect(description.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
+      expect(header.y + header.height).toBeGreaterThan(description.y + description.height)
+    })
+  })

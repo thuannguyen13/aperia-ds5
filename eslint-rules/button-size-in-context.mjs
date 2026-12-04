@@ -8,7 +8,7 @@
 // headers, a card's header, action or footer, a form's `Field` or `FieldGroup`, `ListToolbar`, an alert's action or an
 // empty state's content.
 //
-// Allowed: the same button when a dense row sits between it and that part: `TableCell`, `TableHead`, `ItemActions`,
+// Allowed: the same button when a dense row sits between it and that part: `TableCell`, `TableHead`, `ItemActions`, `SheetAction`,
 // `Item`, an input group's addon (`InputGroupAddon`), or a chip (`ComboboxChip`, `Badge`).
 //
 // Not covered: a component boundary hides the ancestor. A button in a component of its own, rendered inside a
@@ -49,6 +49,8 @@ export const DENSE = new Set([
   "InputGroupAddon",
   "ComboboxChip",
   "Badge",
+  // A sheet header's action is as tall as the × beside it (Sheet, 2026-12-04).
+  "SheetAction",
 ])
 
 const nameOf = (opening) => {

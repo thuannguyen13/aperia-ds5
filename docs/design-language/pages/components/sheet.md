@@ -33,6 +33,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 - When a software keyboard opens over the page, the sheet's bottom edge rises to the keyboard's top, and the field being typed in scrolls into view. A sheet from the bottom sits above the keyboard, and a sheet from the side gets shorter.
 - A header with the title stays at the top and a footer with the buttons stays at the bottom. What sits between them scrolls, in a body the sheet adds, so the sheet has one scrollbar however long the content is.
 - A form in a sheet, even one the app writes as its own component, takes the sheet's padding once, and its footer stays at the bottom while its fields scroll.
+- An action that changes how the sheet is shown, such as Open in Split View, sits on the title's line just before the ×, and is as tall as the ×. The title ends in "…" before it.
 - A title longer than its line ends in "…". The description wraps in full, even a word with no spaces. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - From the tablet width up, a sheet the app widens grows up to the screen less its margins, and no further.
 - From the tablet width up, a sheet from the left or right that has another sheet open over it moves 16px away from its edge and shrinks a little. It returns when that sheet closes. Each sheet under the top one is pushed back once, by the same amount. A sheet from the top or bottom stays in place, and on a phone the sheet underneath stays in place, covered by the one on top. With reduced motion, the sheet underneath stays in place.
@@ -42,7 +43,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 - A sheet slides in from its edge when users press its trigger, or when the app opens it. The page behind it cannot be scrolled or pressed, and a screen reader skips it.
 - The × at the top right of the header, Escape, and a click on the dimmed window each close the sheet. A sheet with no × still closes on Escape and on a click outside it. Close in the footer closes it too.
 - Focus moves into the sheet as it opens. It goes to the first control in view, with the caret at the end of a field and its text not selected. When the body scrolls and holds no control, such as a long read-only list, focus goes to the body, so the arrow keys scroll it.
-- Tab moves through the sheet's controls in order, the body's first, then the footer's buttons, then the ×, and wraps back to the start. It never reaches the page behind.
+- Tab moves through the sheet's controls in order, the header's action, the body's, then the footer's buttons, then the ×, and wraps back to the start. It never reaches the page behind.
 - When a sheet that was opened from its trigger button closes, focus returns to that button. A sheet that the app opens from its own state, such as from a View All link, gives focus back to the button that opened it. From a menu item, focus goes back to the menu's button.
 - A screen reader hears a dialog named by the sheet's title, and described by its description when it has one.
 - A sheet opened from inside a sheet slides in over it, with its own dimmed layer, and pushes the sheet underneath back. Escape and the × close only the top one, and focus returns to the control that opened it.
@@ -63,6 +64,7 @@ A sheet has no working or refused state of its own. A form in a sheet has them, 
 - How wide it is, when it needs more than the default.
 - Whether it has a description under its title.
 - Whether it has a footer, and the words of its buttons.
+- Whether its header holds an action that changes how it is shown, and whether that action shows on a phone.
 - Whether closing needs a check first, such as for text users typed.
 
 ## Options
@@ -89,7 +91,7 @@ On a phone every sheet fills the screen, so the side matters from the tablet wid
 
 ### Keep a sheet's buttons in its footer
 
-Put every button of a sheet in its footer, with Close, an Outline button, at the end of the row. Buttons that end the content scroll out of view when the content is long.
+Put every button of a sheet in its footer, with Close, an Outline button, at the end of the row. Buttons that end the content scroll out of view when the content is long. The one exception is an action that changes how the sheet is shown, such as Open in Split View, which sits in the header beside the ×.
 
 - **Do:** Put the buttons in the sheet's footer, such as Close under a long list.
 - **Don't:** End the content with a row of buttons, such as Close after a long list.
@@ -104,6 +106,7 @@ Put a long list or text straight between the header and the footer. A wrapper th
 ## Composition
 
 - `Sheet` holds `SheetTrigger` and `SheetContent`. `SheetContent` holds `SheetHeader` with `SheetTitle` and an optional `SheetDescription`, then the content, then an optional `SheetFooter`.
+- `SheetAction` in `SheetHeader`, after the title, holds a `ghost` [`Button`](button.md) at `size="sm"` with an icon and a label, as tall as the ×. A phone shows it, and an app hides it with `className` when the action has no use there, such as a split view.
 - `SheetTrigger` takes `asChild` around the button that opens the sheet, so focus returns to it. See [Accessibility](../foundations/accessibility.md).
 - `SheetFooter` puts its buttons in a row at its end, under a divider like the header's, and on a phone stacks them with the action on top. Close is a [`Button`](button.md) with the Outline variant inside `SheetClose`.
 - A sheet needs no wrapper around its content, and no divider under its header. Both come with it.

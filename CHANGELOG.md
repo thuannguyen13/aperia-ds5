@@ -4,6 +4,7 @@
 
 ### New
 
+- **`SheetAction`:** an action that changes how a sheet is shown, such as Open in Split View, in `SheetHeader` just before the ×, as a ghost `size="sm"` button with an icon and a label. The app lint rule `button-size-in-context` allows that small button there.
 - **Created and Updated:** a record shows who added and last changed it as two properties, Created and Updated, each written by `recordEvent(moment, by)` from `aperia-ds5/format`, such as "11/03/2026 02:05 PM CST · Dana Whitfield". The app lint warning `aperia-ds5/record-event-labels` flags Created By, Last Updated and the like.
 - **Lint (app config):** a warning, `aperia-ds5/lone-toolbar-actions`, for a `ListToolbar` that holds only actions: put them at the end of the card's title row or the tabs row.
 - **List toolbar parts:** `ListToolbar` takes its parts as children in place of its props: `ListToolbarSearch`, `ListToolbarFilters` (or the app's own filter), and `ListToolbarEnd` holding the app's controls, `ListToolbarSort` and `ListToolbarActions`. They lay out exactly as the props do and work inside the app's own components. A toolbar takes props or parts, not both; `aperia-ds5/part-order` checks their order.

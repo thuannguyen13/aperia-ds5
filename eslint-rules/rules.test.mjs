@@ -511,6 +511,7 @@ tester.run("button-size-in-context", buttonSizeInContext, {
   valid: [
     { name: "the default size in a popover", code: `const a = <PopoverContent><Field><Input /></Field><Button>Apply</Button></PopoverContent>` },
     { name: "an icon button in a sheet's footer", code: `const a = <SheetFooter><Button size="icon" aria-label="More" /></SheetFooter>` },
+    { name: "a small button in a sheet header's action, as tall as the ×", code: `const a = <SheetHeader><SheetTitle>Case</SheetTitle><SheetAction><Button variant="ghost" size="sm">Open in Split View</Button></SheetAction></SheetHeader>` },
     { name: "a row's icon button in a table cell", code: `const a = <TableCell><Button size="icon-sm" aria-label="More" /></TableCell>` },
     {
       name: "a table in a sheet: the dense row is nearer than the sheet",

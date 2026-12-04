@@ -305,7 +305,8 @@ function SheetContent({
           >
             <Button
               variant="ghost"
-              className="absolute top-3.5 right-3"
+              // Aperia: 36 tall on a touch screen, so it starts 4 higher and stays centered on the title's line.
+              className="absolute top-3.5 right-3 pointer-coarse:top-2.5"
               size="icon-sm"
             >
               <XIcon />
@@ -325,6 +326,27 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sheet-header"
       className={cn(
         "flex min-h-14 shrink-0 flex-col gap-0.5 border-b px-4 py-[15.5px]",
+        // Aperia: with a SheetAction, a grid like CardHeader's: the title and description in the first column, the
+        // action on the title's line in the second, before the ×.
+        "has-data-[slot=sheet-action]:grid has-data-[slot=sheet-action]:grid-cols-[minmax(0,1fr)_auto] has-data-[slot=sheet-action]:gap-x-2 has-data-[slot=sheet-action]:[&>[data-slot=sheet-title]]:pr-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * Aperia: an action that changes how the sheet is shown, such as Open in Split View, on the title's line just before
+ * the ×. It holds one small ghost button with an icon and a label, as tall as the ×. The sheet's own actions, such as
+ * Save and Delete, stay in its footer. Placed in `SheetHeader`.
+ */
+function SheetAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sheet-action"
+      className={cn(
+        "col-start-2 row-start-1 mr-9 flex h-6 items-center gap-1 self-start",
         className
       )}
       {...props}
@@ -383,6 +405,7 @@ export {
   SheetClose,
   SheetContent,
   SheetHeader,
+  SheetAction,
   SheetFooter,
   SheetTitle,
   SheetDescription,
