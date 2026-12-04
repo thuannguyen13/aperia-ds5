@@ -1,17 +1,27 @@
 # Component Model
 
-How aperia-ds5 shapes a component's API: what an app composes, what the library keeps, and where behavior lives. It is for whoever adds or changes a component, and for reviewing one. Each level below names its components; a new component takes the level that fits it. The dated decision is in [`decisions.md`](decisions.md), under Component model.
-
+How aperia-ds5 builds a component: what an app composes, what the library keeps, and where behavior lives. It is the owner's and the agents' guideline for adding, changing and reviewing components, and is not published. The public pages distill it into guidance written for their readers, never by copying it. The dated decision is in [`decisions.md`](decisions.md), under Component model.
 ## The levels
+
+Four levels, from the frame in: the shell holds pages, a page is built from patterns, and a pattern is built from compounds and controls. The ends are closed, so the frame and the smallest pieces look the same in every app; the middle is open, so apps can arrange it.
+
+```
+Shell        the frame of every page        closed, with slots
+ └ Pattern   one part of a page             open: parts, with props as the shortcut
+    ├ Compound  a root and its parts        open: behavior through context
+    └ Control   one piece users operate     closed: props only
+```
 
 | Level | Components | Shape |
 |---|---|---|
-| App scaffold | `AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`, the phone bar | Closed. The arrangement is fixed, and content goes in through slots, such as `topBar`, `phoneBar`, and the three `AppPaneHeader` slots. |
-| Page patterns | `PageHeader`, `ListToolbar` | Open. The parts are exported, and the props stay as the shortcut the docs show first. |
-| Primitives | The shadcn set, such as `Sheet`, `Dialog`, `Card`, `Tabs`, `Select`, `Field` | Open. A root and named parts, with behavior shared through context. |
-| Small controls | `SortControl`, `ListPager`, `MoneyInput`, `FilePicker` | Closed. One control each, set by props, with `className`, `ref`, and the native props passed on. |
+| Shell | `AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`, the phone bar | Closed. The arrangement is fixed, and content goes in through slots, such as `topBar`, `phoneBar`, and the three `AppPaneHeader` slots. |
+| Pattern | `PageHeader`, `ListToolbar` | Open. The parts are exported, and the props stay as the shortcut the docs show first. |
+| Compound | The shadcn set, such as `Sheet`, `Dialog`, `Card`, `Tabs`, `Select`, `Field`, `Breadcrumb` | Open. A root and named parts, with behavior shared through context. |
+| Control | `Button`, `SortControl`, `ListPager`, `MoneyInput`, `FilePicker` | Closed. One piece, set by props, with `className`, `ref`, and the native props passed on. |
 
-### Why the scaffold is closed
+The test between the last two: a component with parts an app arranges is a compound; one piece is a control. A new component takes the level that fits it.
+
+### Why the shell is closed
 
 Every app gets the same frame, and the library keeps room for features built into it, such as a split view. A slot the apps outgrow is widened in the library, never worked around in an app.
 
@@ -26,7 +36,7 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 3. **Layout that depends on what a component holds is CSS.** A root styles itself with `:has([data-slot=…])`, which works at any depth and on the first frame. Context carries behavior, not layout.
 4. **Props are shortcuts over the parts.** A shortcut renders the same exported parts, so a hand-built version looks the same. A piece is set one way: passing it as a prop and as a part is an error in the types and at runtime.
 5. **One thing, one component.** Behavior added to a component attaches to it through a part that registers with its root, never through a second component beside it.
-6. **Small controls stay closed** while nothing inside them is something an app would place differently.
+6. **Controls stay closed** while nothing inside them is something an app would place differently. When an app needs to arrange its insides, it becomes a compound.
 7. **Open late, never close.** Export a part only when an app needs that arrangement. Closing an open part, or wrapping open parts in a new one, breaks apps.
 
 ## Rules for every component
