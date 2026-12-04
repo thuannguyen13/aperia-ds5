@@ -39,6 +39,8 @@ for (const [input, use] of [
           ),
         }
       })
-      expect(Math.abs(edges.labels - edges.title)).toBeLessThanOrEqual(2)
+      // Within 3px: text draws up to 3px wider on Linux (CI) than on a Mac, with the font loaded and nothing moving
+      // after. The bug this catches, recharts' fixed 60px axis, puts the labels tens of pixels in.
+      expect(Math.abs(edges.labels - edges.title)).toBeLessThanOrEqual(3)
     })
   })
