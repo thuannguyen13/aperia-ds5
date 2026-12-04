@@ -44,6 +44,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Shell
 
+- **2026-12-04** An action goes at the end of the nearest row that heads what it changes (list toolbar, tabs row, card or section title, page header), never on a row alone; one that still makes sense with every list gone goes in the page header. A control that changes the whole page, such as a date range, sits among the page header's actions (reversing the row of its own under the header). A section's heading holds its action like a card's title. Add Another in a form is a ghost button after the last row it adds. A list toolbar of actions alone is an app lint warning (`aperia-ds5/lone-toolbar-actions`), not an error, since it still works.
 - **2026-12-01** Figma's shell binds to the Tailwind variables only; touch sizes live in the `Mobile=True` variants. A `6. Shell` Pointer/Touch collection was tried and removed the same day.
 - **2026-11-30** Every band (sidebar header, top bar, pane header, phone bar) is 48px, 4px around a 40px row, reversing the 40px band of 2026-11-25. Why: a larger logo fits.
 - **2026-11-30** On a touch screen the shell's controls are 40px with 4px between entries (option A, after 44px read too spaced); icons stay 16px and the shell's tooltips hide (`pointer-coarse:`, `SHELL_TIP` in `sidebar.tsx`).

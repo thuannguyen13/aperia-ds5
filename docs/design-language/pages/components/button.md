@@ -160,6 +160,8 @@ Labels that do not line up make a dense row look broken.
 | Page header | The page's actions with the Primary last, then the record's in More Actions | [Page Header](../patterns/page-header.md) |
 | List toolbar | After Sort, the list's actions, such as Import, then Add Prospect | [List Toolbar](../patterns/list-toolbar.md) |
 | Card's header | Its action at the right, such as Add | [Card](card.md) |
+| Tabs row, or a section's heading | The selected view's or the section's action at the right | [Tabs](tabs.md), [App Shell](../foundations/app-shell.md) |
+| A form's repeated rows | A `ghost` button after the last row it adds, such as Add Line | This table |
 | Sheet's footer | Delete apart at the start, then Cancel, then the save button | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Dialog's footer | Cancel, then the action. On a phone, the action is on top. | [Dialog](dialog.md) |
 | Table row | At the row's end | [Data Table](data-table.md) |

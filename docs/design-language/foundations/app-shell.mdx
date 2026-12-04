@@ -6,6 +6,7 @@ import { SkillDoc } from "../skill-doc"
 import { appShellAnatomy } from "../examples/app-shell-anatomy"
 import { Captioned } from "../blocks"
 import { appShellSplitExamples } from "../examples/app-shell-split"
+import { appShellRules } from "../examples/app-shell-rules"
 
 <Meta title="Foundations/Layout/App Shell" />
 
@@ -14,6 +15,7 @@ import { appShellSplitExamples } from "../examples/app-shell-split"
   after={{
     Anatomy: appShellAnatomy,
     ...appShellSplitExamples,
+    ...appShellRules,
     Principles: (
       <>
         <Captioned caption="A shell with a sidebar. Search is the first entry of the sidebar, and the pane starts at the top of the shell.">

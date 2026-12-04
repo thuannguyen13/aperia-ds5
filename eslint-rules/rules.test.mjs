@@ -17,6 +17,7 @@ import buttonSizeInContext from "./button-size-in-context.mjs"
 import noSizeOverride from "./no-size-override.mjs"
 import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
+import loneToolbarActions from "./lone-toolbar-actions.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -632,5 +633,19 @@ tester.run("part-order", partOrder, {
       code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{shown && <PageHeaderProperties />}<PageHeaderMenu /></PageHeader>`,
       errors: [{ messageId: "order" }],
     },
+  ],
+})
+
+tester.run("lone-toolbar-actions", loneToolbarActions, {
+  valid: [
+    { name: "actions beside a search", code: `const a = <ListToolbar search={s} actions={<Button>Add</Button>} />` },
+    { name: "actions beside the app's own control", code: `const a = <ListToolbar actions={<Button>Add</Button>}><ViewSwitch /></ListToolbar>` },
+    { name: "parts with Sort", code: `const a = <ListToolbar><ListToolbarEnd><ListToolbarSort /><ListToolbarActions /></ListToolbarEnd></ListToolbar>` },
+    { name: "parts with a search", code: `const a = <ListToolbar><ListToolbarSearch /><ListToolbarEnd><ListToolbarActions /></ListToolbarEnd></ListToolbar>` },
+    { name: "spread props, unknown", code: `const a = <ListToolbar {...props} actions={<Button>Add</Button>} />` },
+  ],
+  invalid: [
+    { name: "actions alone, with props", code: `const a = <ListToolbar actions={<Button>Add Item</Button>} />`, errors: [{ messageId: "lone" }] },
+    { name: "actions alone, with parts", code: `const a = <ListToolbar><ListToolbarEnd><ListToolbarActions><Button>Add</Button></ListToolbarActions></ListToolbarEnd></ListToolbar>`, errors: [{ messageId: "lone" }] },
   ],
 })

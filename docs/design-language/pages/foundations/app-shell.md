@@ -6,6 +6,7 @@ Every screen shares one shell, so navigation and content stay in the same places
 
 - **Navigation never moves.** It stays in the same place on every screen while the content scrolls on its own, so users can always find their way.
 - **The shell frames content but does not shape it.** What sits inside depends on the kind of view, such as a page or a chat, so each view keeps its own layout.
+- **An action sits with what it changes.** Each action ends the row that heads what it changes, so users read its reach from where it sits.
 - **Focused tasks open over everything.** A task that needs attention opens over the whole window, not inside one area, so it is clear what users are working on.
 
 ## The app decides
@@ -28,10 +29,14 @@ Each kind of thing on a screen has one place.
 | Notifications | The sidebar or the end of the top bar, as the app decides | [Notifications](../patterns/notifications.md) |
 | The account and the theme | The foot of the sidebar, or the end of the top bar in a shell without a sidebar. Its menu holds the theme and Log Out. | [Sidebar](../components/sidebar.md) |
 | The page's title and facts | The page header, the first section of the page column | [Page Header](../patterns/page-header.md) |
+| A control that changes the whole page, such as a date range | Among the page header's actions, before the buttons | [Page Header](../patterns/page-header.md) |
 | The page's actions | The end of the page header's title line, with the primary action last | [Page Header](../patterns/page-header.md) |
 | A record's actions | The end of the record's page header | [Page Header](../patterns/page-header.md) |
 | A small record's actions, such as an option's or a note's | Its sheet's footer | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | A list's search, filters, sort, and actions | The list toolbar, with the search and filters at its start, and Sort and the actions at its end, the primary action last | [List Toolbar](../patterns/list-toolbar.md) |
+| A view's actions under tabs, when its list has no list toolbar | The end of the tabs row | [Tabs](../components/tabs.md) |
+| A card's actions, or those of a list in a card with no list toolbar | The end of the card's title row | [Card](../components/card.md) |
+| A section's actions, in a section with a heading and no card | The end of the heading's row | The rule on a row alone, below |
 | A list's count and pages | The footer under the list | [Paging](../patterns/paging.md) |
 | Adding or editing a record | A form in a sheet | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Confirming a delete | A dialog over every pane, or over the sheet that opened it | [Confirmations and Delete](../patterns/confirmations-and-delete.md) |
@@ -74,10 +79,17 @@ A form that adds or edits a record still opens in a sheet. That is Aperia's conv
 
 ### Give each action one place
 
-Offer an action in one of the page header, the list toolbar, or a sheet's footer, never in two. Users otherwise wonder which of two buttons to use. A confirmation that repeats its action, such as Delete, is the same action, not a second place.
+Put an action at the end of the nearest row that heads what it changes, such as the list toolbar, the tabs, a card's or a section's title, or the page header. An action that still makes sense with every list on the page gone changes the page, so it goes in the page header. Offer it in that one place, never in two, or users wonder which of two buttons to use. A confirmation that repeats its action, such as Delete, is the same action, not a second place.
 
 - **Do:** Put Add Prospect at the right end of the list toolbar.
 - **Don't:** Offer Add in the page header and again in the list toolbar.
+
+### Give no action a row alone
+
+When what an action changes has no row above it, such as a list with no search, filters, or Sort, put the action at the end of the next head up, such as the card's title or the section's heading. A row for one button pushes the content down and sits apart from what it changes. A form's buttons follow its fields, so they are not a row alone.
+
+- **Do:** Put Add at the end of the card's title row when its list has no search, filters, or Sort.
+- **Don't:** Add a row above a list that holds only an Add button.
 
 ## Composition
 

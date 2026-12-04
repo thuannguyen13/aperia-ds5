@@ -69,9 +69,9 @@
       "note": "A record in a table opens from its name, a link, not from its row.A link to the removed Tables page now points to Data Table or Table. New rule: Make every touch target at least 44. Touch target rule is now 40 with 4 between. Every control the library ships now grows to 40 on touch; flush rows are 44; small buttons in a field take taps on a 40 area. Buttons in a field, a table row or heading, or an item's actions keep their size and take taps on a 40 area. Flush full-width rows are 40, as menu items. Touch spec is now look 36, tap 40 (rows 36, flush). Touch sizes follow the main pointer; a tablet with a keyboard or trackpad keeps mouse sizes."
     },
     "foundations/app-shell.md": {
-      "state": "changed",
-      "date": "2026-12-03",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm."
+      "state": "look-again",
+      "date": "2026-12-04",
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone."
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -160,8 +160,8 @@
     },
     "components/button.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. "
+      "date": "2026-12-04",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. Where buttons sit: rows for the tabs row, a section's heading and a form's repeated rows."
     },
     "components/button-group.md": {
       "state": "look-again",
@@ -275,8 +275,8 @@
     },
     "components/tabs.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-04",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). New rule: Put a view's action on the tabs."
     },
     "components/app-shell.md": {
       "state": "look-again",
@@ -496,7 +496,7 @@
     "patterns/page-header.md": {
       "state": "look-again",
       "date": "2026-12-04",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths."
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A control that changes the whole page, such as a date range, now sits among the header's actions (owner, 2026-12-04)."
     },
     "patterns/charts.md": {
       "state": "look-again",

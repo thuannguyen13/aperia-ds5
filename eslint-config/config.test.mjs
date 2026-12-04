@@ -226,3 +226,12 @@ describe("an app that sets its own restricted rules", () => {
     assert.ok(found.includes("no-restricted-imports"), "sonner is flagged")
   })
 })
+
+describe("aperia-ds5/eslint, a list toolbar of actions alone", () => {
+  it("warns and says where the actions go", async () => {
+    const [result] = await eslint.lintText(`const a = <ListToolbar actions={<Button>Add Item</Button>} />`, { filePath: "app.tsx" })
+    const m = result.messages.find((x) => x.ruleId === "aperia-ds5/lone-toolbar-actions")
+    assert.equal(m?.severity, 1)
+    assert.match(m.message, /card's title row/)
+  })
+})
