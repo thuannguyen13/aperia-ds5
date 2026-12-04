@@ -60,6 +60,7 @@ export { ReasonTooltip } from "./reason-tooltip/reason-tooltip"
 export { FormSheet, SheetForm } from "./sheet-form/sheet-form"
 export { useSheetForm, combineForms, fieldErrors, type SheetFormStatus, type FormSchema, type FormRefusal } from "./sheet-form/use-sheet-form"
 export { useSheet } from "./sheet-form/use-sheet"
+export { useBeforeClose, type BeforeCloseCheck, type CloseReason } from "./before-close/before-close"
 export { lastOpener, returnFocus, useReturnFocus, OpenerReturnsFocus } from "./return-focus/return-focus"
 // Inputs and files
 export { MoneyInput, MoneyField } from "./money-input/money-input"

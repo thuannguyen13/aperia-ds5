@@ -75,7 +75,7 @@ Use these words exactly, even when part of the work already saved. The message n
 ## Composition
 
 - Build a confirmation from [`AlertDialog`](../components/alert-dialog.md). `AlertDialogTitle` holds "Confirm Delete Contact", `AlertDialogDescription` holds the message, and `AlertDialogCancel` and `AlertDialogAction` are the two buttons.
-- `FormSheet`, and a `Dialog` with `dirty`, show Unsaved Changes themselves, with the wording of one form.
+- `SheetForm`, and a `Dialog` with `dirty`, show Unsaved Changes themselves, with the wording of one form.
 - Use `EmptyTitle` and `EmptyDescription` for an empty state, and `NoResults` when a search or filters match nothing.
 - Use `ReasonTooltip` and the Icon Button example on [`Button`](../components/button.md) for why something is disabled, `Spinner` in a working button that keeps its label, and `HIDDEN_MONEY` from `aperia-ds5/format`.
 - A message follows the voice and the case rules of [Copy](copy.md).

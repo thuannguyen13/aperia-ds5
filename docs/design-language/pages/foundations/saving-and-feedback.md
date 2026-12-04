@@ -102,7 +102,7 @@ What confirms a save depends on whether the screen already shows the change.
 
 ## Composition
 
-- Build a form from `FormSheet` around `SheetForm`. Its `pending` disables every field. It also shows a `Spinner` beside the save button's label. `useSheetForm`'s `dirty` makes the sheet show Unsaved Changes, and `useSheet` keys each opening, so a closed form starts fresh.
+- Build a form from `SheetForm` in a `Sheet`. Its `pending` disables every field. It also shows a `Spinner` beside the save button's label. `useSheetForm`'s `dirty` makes the sheet show Unsaved Changes, and `useSheet` keys each opening, so a closed form starts fresh.
 - After the save, call `onOpenChange(false)`, then `toast.success("Note added.")`. A refusal is on [Errors and Validation](errors-and-validation.md).
 - Mount one [`Toaster`](../components/sonner.md) at the app's root, and send every toast through it. A change that saves at once calls `toast.success("Changed to Demo.", { action: { label: "Undo", onClick } })`.
 - A confirmation that saves is an [`AlertDialog`](../components/alert-dialog.md). Its `AlertDialogAction` `onClick` may return a Promise. While it runs, the action shows a spinner and Cancel is disabled.

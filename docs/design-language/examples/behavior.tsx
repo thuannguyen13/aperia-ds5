@@ -24,7 +24,6 @@ import {
   FieldGroup,
   FieldLabel,
   Label,
-  FormSheet,
   IN_USE_DELETE,
   Input,
   RecordActions,
@@ -167,13 +166,14 @@ function FreshSheet() {
       <Button variant="outline" onClick={() => sheet.show(null)}>
         Add Note
       </Button>
-      <FormSheet
-        open={sheet.open}
-        onOpenChange={sheet.onOpenChange}
-        title="Add Note"
-      >
-        <NoteForm key={sheet.key} onDone={() => sheet.onOpenChange(false)} />
-      </FormSheet>
+      <Sheet open={sheet.open} onOpenChange={sheet.onOpenChange}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Add Note</SheetTitle>
+          </SheetHeader>
+          <NoteForm key={sheet.key} onDone={() => sheet.onOpenChange(false)} />
+        </SheetContent>
+      </Sheet>
     </>
   )
 }

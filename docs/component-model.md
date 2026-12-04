@@ -38,6 +38,9 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 5. **One thing, one component.** Behavior added to a component attaches to it through a part that registers with its root, never through a second component beside it.
 6. **Controls stay closed** while nothing inside them is something an app would place differently. When an app needs to arrange its insides, it becomes a compound.
 7. **Open late, never close.** Export a part only when an app needs that arrangement. Closing an open part, or wrapping open parts in a new one, breaks apps.
+8. **A root carries only its own behavior.** What one part needs comes with that part, so an app that does not use the part does not load it. A `Sheet` imports no `AlertDialog`; the `SheetForm` that asks about unsaved changes does.
+9. **Built-in behavior is a default, not a lock.** The library builds a behavior on a public hook that apps use too, so an app can turn it off, add its own beside it, or replace it. `SheetForm`'s unsaved-changes check is registered through `useBeforeClose`; `guard={false}` turns it off, and an app adds a check, such as for a running upload, through the same hook.
+10. **Moments share names across the library.** A component names its moments for the user's flow, and the same moment has the same name everywhere. Temporary surfaces (sheet, dialog, alert dialog, popover, menu, tooltip, toast) share one lifecycle: open, opened, before close, closed. A close carries one of a shared list of reasons, `"cancel"`, `"close-button"`, `"escape"`, and `"outside"`, extended only when a surface needs another. A component offers only the moments it has.
 
 ## Rules for every component
 
@@ -47,6 +50,12 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 - A part that reads context is a client component. Content an app renders on the server passes in as `children`.
 - The component keeps its own responsive layout, so a composed version still works on a phone.
 - The parts of a list pattern share one state model, the one in `aperia-ds5/list`.
+- A moment has one name. `on<Moment>` is the prop for the component's owner, and `use<Moment>` is the hook for parts inside it, such as `onBeforeClose` and `useBeforeClose`. A state change is `on<Thing>Change`, as Radix names them: `onOpenChange`, `onValueChange`, `onCheckedChange`. A moment that can be stopped is named `Before<Moment>`, and its check returns false to stop it.
+
+### Known exceptions
+
+Kept as they are, since renaming them breaks apps. New components do not copy them:
+- `SortControl`, `FilePicker`, and `MoneyInput` take a plain `onChange` for their value, where the rule above says `onValueChange`.
 
 ## Checks
 
@@ -56,9 +65,13 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 
 ## What it changes
 
-- `FormSheet` becomes a deprecated alias of `Sheet`. `SheetForm` registers its unsaved-changes guard with the `Sheet` it sits in, and `SheetContent` lays it out through `:has([data-slot=sheet-form])`.
+- Done: `SheetContent` lays out a `SheetForm` at any depth through `:has([data-slot=sheet-form])`. `Sheet` and `Dialog` run the checks registered with `useBeforeClose`, and their `onBeforeClose`; `SheetForm` registers its unsaved-changes check there. `FormSheet` is deprecated.
 - `SheetContent`, the dialog's content parts, `Sidebar`, and `AppMain` stop checking their children's types.
 - `PageHeader` and `ListToolbar` export their parts beside their props.
+
+## Changing the model
+
+The model and its principles can change, and a principle can be replaced, but only by one that gives better guidance. A replacement shows what the old rule got wrong, with a real case or research. It covers every case the old rule did, and it is as easy to apply. Being conservative keeps the library steady, and a better rule gives it a better foundation, so neither "it has always been this way" nor "it is new" is a reason on its own. A replacement lands with its dated entry in [`decisions.md`](decisions.md).
 
 ## Sources
 

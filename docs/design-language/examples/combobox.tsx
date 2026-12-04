@@ -16,7 +16,6 @@ import {
   Field,
   FieldError,
   FieldLabel,
-  FormSheet,
   Input,
   InputGroupAddon,
   SheetForm,
@@ -25,6 +24,10 @@ import {
   useSheet,
   useSheetForm,
   type FormSchema,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
 } from "aperia-ds5"
 
 // A record picker with an Add row, as an app writes it: the Add row opens the record's own form in a sheet, and a save
@@ -295,21 +298,22 @@ function ProspectFieldWithAdd({
         onAdd={sheet.show}
         invalid={invalid}
       />
-      <FormSheet
-        open={sheet.open}
-        onOpenChange={sheet.onOpenChange}
-        title="Add Prospect"
-      >
-        <ProspectForm
-          key={sheet.key}
-          name={sheet.record}
-          save={save}
-          onSaved={(newId) => {
-            sheet.onOpenChange(false)
-            onChange(newId)
-          }}
-        />
-      </FormSheet>
+      <Sheet open={sheet.open} onOpenChange={sheet.onOpenChange}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Add Prospect</SheetTitle>
+          </SheetHeader>
+          <ProspectForm
+            key={sheet.key}
+            name={sheet.record}
+            save={save}
+            onSaved={(newId) => {
+              sheet.onOpenChange(false)
+              onChange(newId)
+            }}
+          />
+        </SheetContent>
+      </Sheet>
     </>
   )
 }
@@ -404,43 +408,44 @@ export function AddInASheet() {
       <Button variant="outline" onClick={() => sheet.show(null)}>
         Add Opportunity
       </Button>
-      <FormSheet
-        open={sheet.open}
-        onOpenChange={sheet.onOpenChange}
-        title="Add Opportunity"
-      >
-        <SheetForm
-          form={form}
-          onSubmit={submit}
-          pending={false}
-          submit="Add Opportunity"
-        >
-          <div className="flex flex-col gap-5">
-            <Field data-invalid={Boolean(errors.name)}>
-              <FieldLabel htmlFor="opportunity-name">Name</FieldLabel>
-              <Input
-                id="opportunity-name"
-                value={draft.name}
-                aria-invalid={Boolean(errors.name)}
-                onChange={(event) => set("name", event.target.value)}
-              />
-              <FieldError>{errors.name}</FieldError>
-            </Field>
-            <Field data-invalid={Boolean(errors.prospect)}>
-              <FieldLabel htmlFor="opportunity-prospect">Prospect</FieldLabel>
-              <ProspectFieldWithAdd
-                id="opportunity-prospect"
-                prospects={prospects}
-                value={draft.prospect}
-                onChange={(id) => set("prospect", id)}
-                save={save}
-                invalid={Boolean(errors.prospect)}
-              />
-              <FieldError>{errors.prospect}</FieldError>
-            </Field>
-          </div>
-        </SheetForm>
-      </FormSheet>
+      <Sheet open={sheet.open} onOpenChange={sheet.onOpenChange}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Add Opportunity</SheetTitle>
+          </SheetHeader>
+          <SheetForm
+            form={form}
+            onSubmit={submit}
+            pending={false}
+            submit="Add Opportunity"
+          >
+            <div className="flex flex-col gap-5">
+              <Field data-invalid={Boolean(errors.name)}>
+                <FieldLabel htmlFor="opportunity-name">Name</FieldLabel>
+                <Input
+                  id="opportunity-name"
+                  value={draft.name}
+                  aria-invalid={Boolean(errors.name)}
+                  onChange={(event) => set("name", event.target.value)}
+                />
+                <FieldError>{errors.name}</FieldError>
+              </Field>
+              <Field data-invalid={Boolean(errors.prospect)}>
+                <FieldLabel htmlFor="opportunity-prospect">Prospect</FieldLabel>
+                <ProspectFieldWithAdd
+                  id="opportunity-prospect"
+                  prospects={prospects}
+                  value={draft.prospect}
+                  onChange={(id) => set("prospect", id)}
+                  save={save}
+                  invalid={Boolean(errors.prospect)}
+                />
+                <FieldError>{errors.prospect}</FieldError>
+              </Field>
+            </div>
+          </SheetForm>
+        </SheetContent>
+      </Sheet>
     </>
   )
 }
