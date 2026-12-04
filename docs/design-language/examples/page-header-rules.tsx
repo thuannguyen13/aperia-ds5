@@ -1,13 +1,18 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import {
   Button,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  Input,
-  Label,
+  DatePicker,
   PageHeader,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  type DayRange,
 } from "aperia-ds5"
 import { DoDont } from "../blocks"
 
@@ -19,11 +24,20 @@ function Frame({ children }: { children: ReactNode }) {
 }
 
 function DateRange() {
+  const [range, setRange] = useState<DayRange>({ from: "2026-11-01", to: "2026-11-30" })
+  return <DatePicker mode="range" aria-label="Date Range" value={range} onChange={setRange} />
+}
+
+function StageFilter() {
   return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor="range">Date Range</Label>
-      <Input id="range" className="w-48" defaultValue="Last 30 Days" readOnly />
-    </div>
+    <Select>
+      <SelectTrigger className="w-32" aria-label="Stage">
+        <SelectValue placeholder="Stage" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="proposal">Proposal</SelectItem>
+      </SelectContent>
+    </Select>
   )
 }
 
@@ -62,17 +76,24 @@ export const pageHeaderRules = {
     <DoDont
       good={
         <Frame>
-          <PageHeader title="Dashboard" />
-          <DateRange />
+          <PageHeader title="Dashboard" actions={<DateRange />} />
         </Frame>
       }
       bad={
         <Frame>
-          <PageHeader title="Dashboard" actions={<DateRange />} />
+          <PageHeader
+            title="Prospects"
+            actions={
+              <>
+                <StageFilter />
+                <Button>Add Prospect</Button>
+              </>
+            }
+          />
         </Frame>
       }
-      goodNote="The date range sits on a row of its own under the header."
-      badNote="A filter sits among the header's actions, a field with a label over it."
+      goodNote="The date range changes everything the dashboard shows, so it sits among the header's actions."
+      badNote="A filter for the list of prospects sits in the header, away from the list's toolbar."
     />
   ),
   "Start a record's subtitle with its kind and number": (

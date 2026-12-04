@@ -1,4 +1,5 @@
-import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "aperia-ds5"
+import { useState } from "react"
+import { Badge, Button, Card, CardAction, CardContent, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
 import { DoDont, LiveOptions } from "../blocks"
 import { StateTable, forceState } from "../states"
@@ -40,7 +41,46 @@ function Tab({
   )
 }
 
+/** A card with two views. `onTabs` puts Add Note on the tabs row, shown only with Notes; otherwise in the card's title row. */
+function ViewAction({ onTabs }: { onTabs?: boolean }) {
+  const [view, setView] = useState("notes")
+  const add = <Button variant="outline">Add Note</Button>
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Activity</CardTitle>
+        {!onTabs && <CardAction>{add}</CardAction>}
+      </CardHeader>
+      <CardContent>
+        <Tabs value={view} onValueChange={setView}>
+          <div className="flex items-center gap-2">
+            <TabsList>
+              <TabsTrigger value="notes">Notes</TabsTrigger>
+              <TabsTrigger value="calls">Calls</TabsTrigger>
+            </TabsList>
+            {onTabs && view === "notes" && <div className="ml-auto">{add}</div>}
+          </div>
+          <TabsContent value="notes" className="pt-3 text-sm text-muted-foreground">
+            Two notes this week.
+          </TabsContent>
+          <TabsContent value="calls" className="pt-3 text-sm text-muted-foreground">
+            One call this week.
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  )
+}
+
 export const tabsExamples = {
+  "Put a view's action on the tabs": (
+    <DoDont
+      good={<ViewAction onTabs />}
+      goodNote="Add Note ends the tabs row and shows only with Notes; select Calls to see it go."
+      bad={<ViewAction />}
+      badNote="Add Note sits in the card's title row, so it shows on Calls too."
+    />
+  ),
   Variants: (
     <LiveOptions
       items={{

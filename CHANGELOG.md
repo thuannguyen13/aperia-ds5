@@ -4,6 +4,7 @@
 
 ### New
 
+- **Lint (app config):** a warning, `aperia-ds5/lone-toolbar-actions`, for a `ListToolbar` that holds only actions: put them at the end of the card's title row or the tabs row.
 - **List toolbar parts:** `ListToolbar` takes its parts as children in place of its props: `ListToolbarSearch`, `ListToolbarFilters` (or the app's own filter), and `ListToolbarEnd` holding the app's controls, `ListToolbarSort` and `ListToolbarActions`. They lay out exactly as the props do and work inside the app's own components. A toolbar takes props or parts, not both; `aperia-ds5/part-order` checks their order.
 - **Page header parts:** `PageHeader` takes its parts as children in place of its props: `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties` (with `PageProperty`). They lay out exactly as the props do and work inside the app's own components. A header takes props or parts, not both. `aperia-ds5/part-order` flags parts written out of the header's order, which screen readers and Tab follow.
 - **Before close:** `useBeforeClose(check)`, in any part inside a `Sheet` or `Dialog`, checks before a close users ask for (Cancel, the ×, Escape or a click outside) and hears how they asked: `"cancel"`, `"close-button"`, `"escape"` or `"outside"`. Return false to keep it open. `Sheet` and `Dialog` take the same check as `onBeforeClose`. A close the app makes itself, by setting `open` to false, is not checked.
@@ -12,6 +13,7 @@
 
 ### Changed
 
+- **Where an action goes:** at the end of the nearest row that heads what it changes, never on a row alone (App Shell, Tabs, Button, Page Header). A control that changes the whole page, such as a date range, now sits among the page header's actions.
 - **Sort on a phone:** in the list's own order, the sheet's disabled direction has no line under it; a tap on it opens "Pick a column to choose a direction." in a tooltip, as other disabled controls do.
 - **Page header on a phone:** in a narrow header, the page's buttons keep their order, with the primary action last, as on a wide screen and as a list toolbar's actions on a phone, and take equal widths. The primary used to come first.
 - **List toolbar on a phone:** the search, Filter and Sort come first, then the app's control, then the list's actions in a full-width row of equal buttons. The actions used to sit above the search. Each row is read in the order it shows.

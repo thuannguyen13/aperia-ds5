@@ -1,10 +1,11 @@
 // Local ESLint rules for this repo. Used by `eslint.config.mjs` as the `aperia` plugin. `split-container-step`,
-// `toggle-group-required`, `control-in-field`, `no-size-override`, `button-size-in-context` and `part-order` also reach apps through `eslint-config/`, so they ship in the
+// `toggle-group-required`, `control-in-field`, `no-size-override`, `button-size-in-context`, `part-order` and `lone-toolbar-actions` also reach apps through `eslint-config/`, so they ship in the
 // package (package.json `files`), with `no-hand-built-control`, whose class reader `no-size-override` imports.
 import anatomyReal from "./anatomy-real.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
 import controlInField from "./control-in-field.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
+import loneToolbarActions from "./lone-toolbar-actions.mjs"
 import motionReduce from "./motion-reduce.mjs"
 import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
@@ -22,6 +23,7 @@ export default {
     "button-size-in-context": buttonSizeInContext,
     "control-in-field": controlInField,
     "list-pager-in-card-footer": listPagerInCardFooter,
+    "lone-toolbar-actions": loneToolbarActions,
     "motion-reduce": motionReduce,
     "name-title-case": nameTitleCase,
     "no-children-api": noChildrenApi,
