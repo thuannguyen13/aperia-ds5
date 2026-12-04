@@ -1,6 +1,16 @@
 # Component Model
 
 How aperia-ds5 builds a component: what an app composes, what the library keeps, and where behavior lives. It is the owner's and the agents' guideline for adding, changing and reviewing components, and is not published. The public pages distill it into guidance written for their readers, never by copying it. The dated decision is in [`decisions.md`](decisions.md), under Component model.
+## Purpose
+
+The library is a toolkit, not a fence. It gives app builders speed, convenience and consistency, and never stops them from building what a case needs: a hammer is made for nails, and still opens a wall or cracks a shell. App users get patterns that feel the same everywhere and still fit each scenario.
+
+- **Prebuilt, not required.** Every pattern ships ready to use, and its parts stay available, so an app that needs its own piece, such as its own filter, builds it from the parts and the guidance.
+- **Guidance over prevention.** The docs say how a piece should behave, so a piece an app builds still feels like the rest.
+- **A guard stops only what breaks.** A runtime error or a lint error is for a result that is broken: a bug, a lost accessibility, two settings that contradict. A different choice an app makes on purpose gets guidance, not a block.
+
+Every principle below serves this purpose; one that only restricts is replaced (see Changing the model).
+
 ## The levels
 
 Four levels, from the frame in: the shell holds pages, a page is built from patterns, and a pattern is built from compounds and controls. The ends are closed, so the frame and the smallest pieces look the same in every app; the middle is open, so apps can arrange it.
