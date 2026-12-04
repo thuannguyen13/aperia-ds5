@@ -4,6 +4,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Branches and releases
 
+- **2026-12-04** A release to try before it is official is a beta: `0.5.0-beta.1`, `beta.2` and so on, published under npm's `beta` tag (`npm i aperia-ds5@beta`), then `0.5.0` on `latest`. `exp` stays for experiments, under `experimental`. Why: the owner found "beta" clearer than "rc" for testing the next release.
 - **2026-12-03** Branches are named for the change, not the release: `main` (the latest release), `dev` (where finished work lands) and short `feat/`, `fix/`, `docs/` and `chore/` branches from `dev`; long experiments on `exp/<name>`. Releases are planned by picking from `dev`. Replaces `feat/vX.Y.Z` per release (`feat/v0.5.0` became `dev`). Why: easier to manage, and a release no longer waits on unfinished work such as the split view. The pre-push hook checks the names (`scripts/check-branch.mjs`).
 - **2026-12-03** On 0.x, a breaking change bumps the middle number and a patch holds fixes only. Why: 0.4.2 removed `noun` and `starts` in a patch, which apps on `^0.4.0` took without asking. `scripts/check-release.mjs` fails a release whose changelog lists a Breaking change on a patch step, and runs before every `npm publish`.
 

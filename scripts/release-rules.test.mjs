@@ -97,6 +97,12 @@ test("a release goes out from main with a clean tree", () => {
   assert.match(publishProblems({ version: "0.5.0", branch: "main", clean: false, npmTag: "latest" })[0], /working tree/)
 })
 
+test("a beta goes under the beta tag, an experiment under experimental", () => {
+  assert.deepEqual(publishProblems({ version: "0.5.0-beta.1", branch: "dev", clean: true, npmTag: "beta" }), [])
+  assert.match(publishProblems({ version: "0.5.0-beta.1", branch: "dev", clean: true, npmTag: undefined })[0], /--tag beta\./)
+  assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "latest" })[0], /--tag experimental\./)
+})
+
 test("a prerelease goes out from any branch, never under latest", () => {
   assert.deepEqual(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "experimental" }), [])
   assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: "latest" })[0], /--tag experimental/)

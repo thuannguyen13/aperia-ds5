@@ -73,7 +73,7 @@ Branches and the version rule are in `CLAUDE.md` (Branches, Versions). To releas
 2. `npm run release`: `scripts/check-release.mjs` fails when the version is not one step after the last tag, when the changelog lists a Breaking change on a 0.x patch (it needs the middle number), when Unreleased still lists entries, or when the release is not on a clean `main`. Then every pre-push check runs, then `npm publish --dry-run`. Nothing is published.
 3. With the owner's approval: `npm publish`, `git tag v<version>`, and push `main` and the tag.
 
-A prerelease (`0.5.0-exp.1`) can go out from any branch, checked against Unreleased, with `npm publish --tag experimental`; the check refuses it under `latest`. `npm publish` runs the same checks first (`prepublishOnly`).
+A prerelease can go out from any branch, checked against Unreleased, under its own npm tag: a beta of the next release (`0.5.0-beta.1`) with `npm publish --tag beta`, which apps try with `npm i aperia-ds5@beta`, and an experiment (`0.5.0-exp.1`) with `npm publish --tag experimental`. The check refuses a prerelease under `latest`. The official release after `0.5.0-beta.N` is `0.5.0`. `npm publish` runs the same checks first (`prepublishOnly`).
 
 ### Adding a new component
 

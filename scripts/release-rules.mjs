@@ -57,7 +57,7 @@ const hasBreaking = (section) => /^\s*[-*] .*\bBreaking\b/m.test(section ?? "")
 /**
  * Problems with releasing `version` after `previous` (the newest released version, or null for the first), given the
  * changelog. A release is one step up: the patch for fixes only, the middle number (on 0.x) or the first (from 1.0) for
- * a breaking change, since npm's `^0.4.0` takes every 0.4.x and `^1.2.0` every 1.x. A prerelease (`0.5.0-exp.1`) is
+ * a breaking change, since npm's `^0.4.0` takes every 0.4.x and `^1.2.0` every 1.x. A prerelease (`0.5.0-beta.1` to try the next release, `0.5.0-exp.1` for an experiment) is
  * checked against the Unreleased section; a release needs its own `## <version>` section and an empty Unreleased.
  */
 export function releaseProblems({ version, previous, changelog }) {
@@ -118,6 +118,15 @@ export function releaseProblems({ version, previous, changelog }) {
   return problems
 }
 
+/**
+ * The npm tag a prerelease goes under, by its name: `0.5.0-beta.1`, the next release to try, under `beta`;
+ * `0.5.0-exp.1`, an experiment, under `experimental`.
+ */
+export function prereleaseTag(pre) {
+  const name = pre.split(".")[0]
+  return { beta: "beta", exp: "experimental" }[name] ?? name
+}
+
 /** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
 export function publishProblems({ version, branch, clean, npmTag }) {
   const v = parseVersion(version)
@@ -127,7 +136,7 @@ export function publishProblems({ version, branch, clean, npmTag }) {
     problems.push(`A release is published from main, not "${branch}". Merge dev into main, then publish from main.`)
   }
   if (v && v.pre && (!npmTag || npmTag === "latest")) {
-    problems.push(`The prerelease ${version} would go under the "latest" tag, which every app installs. Publish it with --tag experimental (or --tag next).`)
+    problems.push(`The prerelease ${version} would go under the "latest" tag, which every app installs. Publish it with --tag ${prereleaseTag(v.pre)}.`)
   }
   return problems
 }
