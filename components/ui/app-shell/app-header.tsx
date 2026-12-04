@@ -316,7 +316,8 @@ export function PageHeaderSubtitle({
 
 /**
  * Buttons at the end of the title's line, secondary first and the primary last. Below 640px wide (the header's own
- * width, so a narrow pane wraps as a phone does) they leave the title's line and share a row under it, primary first.
+ * width, so a narrow pane wraps as a phone does) they leave the title's line and share a row under it in equal
+ * columns, in the same order, the primary last.
  */
 export function PageHeaderActions({
   className,
@@ -326,11 +327,12 @@ export function PageHeaderActions({
   return (
     <div
       data-slot="page-header-actions"
-      // Aperia: in a row of their own the buttons share it evenly, a button in a ReasonTooltip too: its wrapper takes
-      // the share (over the wrapper's own hug, hence `!`) and the button fills the wrapper.
+      // Aperia: in a row of their own the buttons take equal columns (a grid: flex would count each button's padding), in
+      // the same order as on the title's line, the primary last, as a list toolbar's actions on a phone. A button in a
+      // ReasonTooltip fills its wrapper's column.
       className={cn(
         BESIDE_TITLE,
-        "col-start-3 ml-2 flex gap-2 @max-page-sm/page-header:col-start-1 @max-page-sm/page-header:col-end-[-1] @max-page-sm/page-header:row-start-5 @max-page-sm/page-header:row-end-6 @max-page-sm/page-header:mt-4 @max-page-sm/page-header:ml-0 @max-page-sm/page-header:flex-row-reverse @max-page-sm/page-header:*:flex-1! @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
+        "col-start-3 ml-2 flex gap-2 @max-page-sm/page-header:col-start-1 @max-page-sm/page-header:col-end-[-1] @max-page-sm/page-header:row-start-5 @max-page-sm/page-header:row-end-6 @max-page-sm/page-header:mt-4 @max-page-sm/page-header:ml-0 @max-page-sm/page-header:grid @max-page-sm/page-header:auto-cols-fr @max-page-sm/page-header:grid-flow-col @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
         className
       )}
       {...props}

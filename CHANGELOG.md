@@ -12,6 +12,7 @@
 
 ### Changed
 
+- **Page header on a phone:** in a narrow header, the page's buttons keep their order, with the primary action last, as on a wide screen and as a list toolbar's actions on a phone, and take equal widths. The primary used to come first.
 - **List toolbar on a phone:** the search, Filter and Sort come first, then the app's control, then the list's actions in a full-width row of equal buttons. The actions used to sit above the search. Each row is read in the order it shows.
 - **Deprecated `FormSheet`:** build a form sheet as a `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm` under it. `FormSheet` still works; `aperia-ds5/eslint` names the replacement.
 - **Pane header:** `AppPaneHeader` is the pane's bar with three slots, as `TopBar` has: `AppPaneHeaderStart`, `AppPaneHeaderContent` and `AppPaneHeaderEnd`. It sits beside `AppPaneContent` in `AppPane`, no longer around it, and it builds no breadcrumb: the app puts its own, from the `Breadcrumb` parts, in `AppPaneHeaderContent`, with the page's title as the last crumb (Page Layout shows it). A pane that is not a page may have no header. The deprecated `AppHeader` keeps 0.4's behavior (`crumbs`, `fallback`, `end`, the page inside it), and `PageCrumb` works only inside it.

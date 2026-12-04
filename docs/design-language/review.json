@@ -81,7 +81,7 @@
     "foundations/screen-sizes.md": {
       "state": "changed",
       "date": "2026-12-04",
-      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. Typed text row: 16 on touch, 14 with a mouse, at every width. The list toolbar's phone row order changed: search, Filter and Sort first; the actions last, full width."
+      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. Typed text row: 16 on touch, 14 with a mouse, at every width. The list toolbar's phone row order changed: search, Filter and Sort first; the actions last, full width. Page header's buttons on a phone: same order, primary last."
     },
     "foundations/color.md": {
       "state": "changed",
@@ -496,7 +496,7 @@
     "patterns/page-header.md": {
       "state": "look-again",
       "date": "2026-12-04",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both."
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths."
     },
     "patterns/charts.md": {
       "state": "look-again",
