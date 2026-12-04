@@ -69,6 +69,10 @@ Kept as they are, since renaming them breaks apps. New components do not copy th
 - `SheetContent`, the dialog's content parts, `Sidebar`, and `AppMain` stop checking their children's types.
 - `PageHeader` and `ListToolbar` export their parts beside their props.
 
+## Changing the model
+
+The model and its principles can change, and a principle can be replaced, but only by one that gives better guidance. A replacement shows what the old rule got wrong, with a real case or research. It covers every case the old rule did, and it is as easy to apply. Being conservative keeps the library steady, and a better rule gives it a better foundation, so neither "it has always been this way" nor "it is new" is a reason on its own. A replacement lands with its dated entry in [`decisions.md`](decisions.md).
+
 ## Sources
 
 The research behind this, 2026-12-03:
