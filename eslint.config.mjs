@@ -101,6 +101,7 @@ export default defineConfig([
     rules: {
       "aperia/split-container-step": "error",
       "aperia/toggle-group-required": "error",
+      "aperia/part-order": "error",
       "aperia/control-in-field": "error",
       // A control's name in Title Case, as the Copy page sets it.
       "aperia/name-title-case": "error",
@@ -216,6 +217,7 @@ export default defineConfig([
     rules: {
       "aperia/prop-not-forwarded": "warn",
       "aperia/motion-reduce": "warn",
+      "aperia/no-children-api": "error",
     },
   },
 ])

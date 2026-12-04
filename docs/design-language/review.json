@@ -71,7 +71,7 @@
     "foundations/app-shell.md": {
       "state": "changed",
       "date": "2026-12-03",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb."
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm."
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -119,9 +119,9 @@
       "note": ""
     },
     "foundations/copy-templates.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-12-03",
+      "note": "SheetForm, not FormSheet, shows Unsaved Changes."
     },
     "foundations/money-and-numbers.md": {
       "state": "changed",
@@ -134,9 +134,9 @@
       "note": ""
     },
     "foundations/saving-and-feedback.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-12-03",
+      "note": "A form is SheetForm in a Sheet."
     },
     "foundations/errors-and-validation.md": {
       "state": "reviewed",
@@ -160,7 +160,7 @@
     },
     "components/button.md": {
       "state": "look-again",
-      "date": "2026-12-01",
+      "date": "2026-12-03",
       "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. "
     },
     "components/button-group.md": {
@@ -245,8 +245,8 @@
     },
     "components/dialog.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Unsaved Changes wording follows the UI Style Guide; Rewritten after review, with its sizes and the guard against losing changes. A software keyboard no longer covers the dialog."
+      "date": "2026-12-03",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Unsaved Changes wording follows the UI Style Guide; Rewritten after review, with its sizes and the guard against losing changes. A software keyboard no longer covers the dialog. onBeforeClose and useBeforeClose check before a close, before dirty and pending."
     },
     "components/alert-dialog.md": {
       "state": "look-again",
@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-12-01",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. "
+      "date": "2026-12-03",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom. onBeforeClose and useBeforeClose check before a close users ask for."
     },
     "components/popover.md": {
       "state": "look-again",
@@ -330,8 +330,8 @@
     },
     "components/combobox.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen the field and options are 40 tall; a chip's remove button takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Field and options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls (was about 12)."
+      "date": "2026-12-03",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen the field and options are 40 tall; a chip's remove button takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Field and options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls (was about 12). The Add row's form opens in a Sheet, not a FormSheet."
     },
     "components/slider.md": {
       "state": "no-guidance",
@@ -470,8 +470,8 @@
     },
     "components/sheet-form.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-12-03",
+      "note": "Principles rewritten to the new standard; \"users\" for people. FormSheet deprecated: examples build the sheet from Sheet parts."
     },
     "components/money-input.md": {
       "state": "look-again",
@@ -495,8 +495,8 @@
     },
     "patterns/page-header.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone."
+      "date": "2026-12-04",
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both."
     },
     "patterns/charts.md": {
       "state": "look-again",
@@ -535,13 +535,13 @@
     },
     "patterns/forms-in-sheets.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. "
+      "date": "2026-12-03",
+      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A form sheet is a Sheet holding SheetForm; FormSheet deprecated. Behavior lists each close that asks first; guard={false} and useBeforeClose in Composition."
     },
     "patterns/confirmations-and-delete.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A link to the removed Tables page now points to Data Table or Table."
+      "date": "2026-12-03",
+      "note": "Rules rewritten after review; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. SheetForm, not FormSheet, asks Unsaved Changes."
     },
     "patterns/files-and-images.md": {
       "state": "look-again",

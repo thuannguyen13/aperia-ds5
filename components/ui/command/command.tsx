@@ -193,18 +193,6 @@ function CommandSeparator({
   )
 }
 
-// Aperia: a `span` with nothing but text and no props of its own, such as `<span>Calendar</span>`, is that text.
-function bareText(child: React.ReactNode) {
-  if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return child
-  if (child.type !== "span") return child
-  const { children, ...rest } = child.props
-  const text = React.Children.toArray(children)
-  return Object.keys(rest).length === 0 &&
-    text.every((each) => typeof each === "string" || typeof each === "number")
-    ? text.join("")
-    : child
-}
-
 // Aperia: an item is 36 tall on a touch screen (`pointer: coarse`), flush, as a Select's options are.
 function CommandItem({
   className,
@@ -223,14 +211,15 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none pointer-coarse:min-h-9 in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none pointer-coarse:min-h-9 in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground [&>span:not([class])]:min-w-0 [&>span:not([class])]:truncate",
         className
       )}
       {...props}
     >
       {/* Aperia: the item's text stays on one line and ends in "…", as a menu's items do (endWithEllipsis); an icon, a
-          shortcut or any other element stays whole. Text in a bare span, as shadcn writes it, counts as text. */}
-      {endWithEllipsis(React.Children.map(children, bareText))}
+          shortcut or any other element stays whole. Text in a bare span, as shadcn writes it, is cut by the item's own
+          class for a span with no class, not by reading the span. */}
+      {endWithEllipsis(children)}
       <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )

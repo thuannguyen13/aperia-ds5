@@ -236,13 +236,168 @@ export function PageProperty({
   )
 }
 
+const InPageHeader = React.createContext(false)
+
+function usePart(name: string) {
+  if (!React.use(InPageHeader))
+    throw new Error(`${name} must be inside a PageHeader.`)
+}
+
+// Aperia: the header is one grid, as shadcn's CardHeader is, so its parts need no wrapper and the header never reads
+// its children. Columns: media, title (takes the room left), actions, menu. Rows: the title and subtitle sit between
+// two flexible rows, so the media, actions and menu, which span all four, center on them; then the actions' own row
+// below 640px, then the properties. A part that is absent leaves an empty track of no size; space between parts is
+// each part's own margin, so an absent part leaves no gap either.
+const PAGE_HEADER =
+  "@container/page-header grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] grid-rows-[1fr_auto_auto_1fr_auto_auto]"
+// The parts that sit beside the title span its four rows and center on it.
+const BESIDE_TITLE = "row-start-1 row-end-5 self-center"
+
+/** A picture before the title, such as an `Avatar` or a logo, scaled to fit a 48px box. */
+export function PageHeaderMedia({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  usePart("PageHeaderMedia")
+  return (
+    <div
+      data-slot="page-header-media"
+      // Aperia: the media sits in a fixed 48px box and scales to fit it (`*:size-full!`, an image or SVG kept whole by
+      // `object-contain`), so an avatar, a logo or a wide mark all start the title at the same place. 14px to the title.
+      className={cn(
+        BESIDE_TITLE,
+        "col-start-1 mr-3.5 flex size-12 items-center justify-center *:size-full! *:object-contain",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 /**
- * Every page's header, in one layout: `media` (a picture scaled to fit 48px), the title, which is also the pane header's last crumb, and
- * a one-line `subtitle` under it; `actions` (secondary buttons, then the primary) and `menu` (such as `RecordActions`)
- * at the end of the title's line; then `properties`, label over value. Filters, tiles, toolbars and tabs are content,
- * not header. The title's line is at least a button's height, so a page without actions lines up with one that has
- * them. On a phone the menu stays on the title's line and the buttons take a full-width row under it, primary first.
+ * The page's name, the page's heading, on one line that ends in "…" when it is too long (the long-text rule on Screen
+ * Sizes); a record's details show its whole name. Its 36px line is a button's height, so a page without actions lines
+ * up with one that has them.
  */
+export function PageHeaderTitle({
+  className,
+  ...props
+}: React.ComponentProps<"h1">) {
+  usePart("PageHeaderTitle")
+  return (
+    <h1
+      data-slot="page-header-title"
+      className={cn(
+        "col-start-2 row-start-2 truncate text-2xl leading-9 font-semibold tracking-tight",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** One line under the title. */
+export function PageHeaderSubtitle({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  usePart("PageHeaderSubtitle")
+  return (
+    <div
+      data-slot="page-header-subtitle"
+      className={cn(
+        "col-start-2 row-start-3 text-sm text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * Buttons at the end of the title's line, secondary first and the primary last. Below 640px wide (the header's own
+ * width, so a narrow pane wraps as a phone does) they leave the title's line and share a row under it, primary first.
+ */
+export function PageHeaderActions({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  usePart("PageHeaderActions")
+  return (
+    <div
+      data-slot="page-header-actions"
+      // Aperia: in a row of their own the buttons share it evenly, a button in a ReasonTooltip too: its wrapper takes
+      // the share (over the wrapper's own hug, hence `!`) and the button fills the wrapper.
+      className={cn(
+        BESIDE_TITLE,
+        "col-start-3 ml-2 flex gap-2 @max-page-sm/page-header:col-start-1 @max-page-sm/page-header:col-end-[-1] @max-page-sm/page-header:row-start-5 @max-page-sm/page-header:row-end-6 @max-page-sm/page-header:mt-4 @max-page-sm/page-header:ml-0 @max-page-sm/page-header:flex-row-reverse @max-page-sm/page-header:*:flex-1! @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** A record's `RecordActions`, after the buttons. It stays on the title's line at every width. */
+export function PageHeaderMenu({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  usePart("PageHeaderMenu")
+  return (
+    <div
+      data-slot="page-header-menu"
+      className={cn(BESIDE_TITLE, "col-start-4 ml-2 flex", className)}
+      {...props}
+    />
+  )
+}
+
+/** A record's key facts under the title: `PageProperty` items, label over value, in two columns below 640px. */
+export function PageHeaderProperties({
+  className,
+  ...props
+}: React.ComponentProps<"dl">) {
+  usePart("PageHeaderProperties")
+  return (
+    <dl
+      data-slot="page-header-properties"
+      className={cn(
+        "col-start-1 col-end-[-1] row-start-6 mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm @min-page-sm/page-header:flex @min-page-sm/page-header:flex-wrap @min-page-sm/page-header:gap-x-9",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type Shortcuts = {
+  title: string
+  parents?: AppCrumbs
+  media?: React.ReactNode
+  subtitle?: React.ReactNode
+  actions?: React.ReactNode
+  menu?: React.ReactNode
+  properties?: (readonly [string, React.ReactNode] | false)[]
+  className?: string
+  children?: never
+}
+
+type Parts = {
+  [K in Exclude<keyof Shortcuts, "children" | "className">]?: never
+} & {
+  className?: string
+  children: React.ReactNode
+}
+
+/**
+ * Every page's header, in one layout: the media, the title and a subtitle under it, the page's actions and a record's
+ * menu at the end of the title's line, then the record's properties. Filters, tiles, toolbars and tabs are content,
+ * not header. Write it with its props, or with its parts as children for what the props do not cover, such as a
+ * subtitle built in the app's own component: one or the other, never both.
+ */
+export function PageHeader(props: Shortcuts): React.ReactElement
+export function PageHeader(props: Parts): React.ReactElement
 export function PageHeader({
   title,
   parents,
@@ -252,77 +407,68 @@ export function PageHeader({
   menu,
   properties,
   className,
+  children,
 }: {
-  /** The page's name, on one line that ends in "…" when it is too long. */
-  title: string
+  /** The page's name: `PageHeaderTitle`. Required unless the header is written with its parts. */
+  title?: string
   /** @deprecated Works only inside the deprecated `AppHeader`; with `AppPaneHeader` the app's breadcrumb holds them. */
   parents?: AppCrumbs
-  /** A picture before the title, such as an `Avatar` or a logo, scaled to fit a 48px box. */
+  /** `PageHeaderMedia`: a picture before the title, such as an `Avatar` or a logo, scaled to fit a 48px box. */
   media?: React.ReactNode
-  /** One line under the title. */
+  /** `PageHeaderSubtitle`: one line under the title. */
   subtitle?: React.ReactNode
-  /** Buttons at the end of the title's line, the primary one last. */
+  /** `PageHeaderActions`: buttons at the end of the title's line, the primary one last. */
   actions?: React.ReactNode
-  /** A record's `RecordActions`, after the buttons. */
+  /** `PageHeaderMenu`: a record's `RecordActions`, after the buttons. */
   menu?: React.ReactNode
-  /** Label and value pairs; a false item is left out. */
+  /** `PageHeaderProperties`: label and value pairs; a false item is left out. */
   properties?: (readonly [string, React.ReactNode] | false)[]
   /** Merged into the header's own classes. */
   className?: string
+  /** The header's parts, in place of the props above. */
+  children?: React.ReactNode
 }) {
+  const shortcut = [
+    title,
+    parents,
+    media,
+    subtitle,
+    actions,
+    menu,
+    properties,
+  ].some((value) => value !== undefined)
+  if (shortcut && children != null)
+    throw new Error(
+      "PageHeader takes its props or its parts as children, not both. Move every prop into its part, such as `title` into PageHeaderTitle."
+    )
   const shown = properties?.filter((pair) => pair !== false) ?? []
   return (
-    <header
-      data-slot="page-header"
-      // Aperia: it wraps by its own width (a `page-header` container), not the screen's, so in a narrow pane its actions
-      // leave the title's line as on a phone and the title is not cut short beside them.
-      className={cn(
-        "@container/page-header flex shrink-0 flex-col gap-4",
-        className
-      )}
-    >
-      <PageCrumb title={title} parents={parents} />
-      {/* Buttons 8px apart, the actions' and the menu's alike; the media keeps 14px to the title. */}
-      <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-4">
-        {/* Aperia: the media sits in a fixed 48px box and scales to fit it (`*:size-full!`, an image or SVG kept whole
-            by `object-contain`), so an avatar, a logo or a wide mark all start the title at the same place. */}
-        {media && (
-          <div
-            data-slot="page-header-media"
-            className="mr-1.5 flex size-12 shrink-0 items-center justify-center *:size-full! *:object-contain"
-          >
-            {media}
-          </div>
+    <InPageHeader value={true}>
+      <header data-slot="page-header" className={cn(PAGE_HEADER, className)}>
+        {shortcut ? (
+          <>
+            {title !== undefined && (
+              <PageCrumb title={title} parents={parents} />
+            )}
+            {media && <PageHeaderMedia>{media}</PageHeaderMedia>}
+            <PageHeaderTitle>{title}</PageHeaderTitle>
+            {subtitle && <PageHeaderSubtitle>{subtitle}</PageHeaderSubtitle>}
+            {actions && <PageHeaderActions>{actions}</PageHeaderActions>}
+            {menu && <PageHeaderMenu>{menu}</PageHeaderMenu>}
+            {shown.length > 0 && (
+              <PageHeaderProperties>
+                {shown.map(([label, value]) => (
+                  <PageProperty key={label} label={label}>
+                    {value}
+                  </PageProperty>
+                ))}
+              </PageHeaderProperties>
+            )}
+          </>
+        ) : (
+          children
         )}
-        <div className="flex min-w-0 flex-1 basis-0 flex-col">
-          {/* A 36px line, the row's own height: the title starts at the same place with a subtitle or without. */}
-          {/* Aperia: one line that ends in "…", like every other title (the long-text rule on Screen Sizes); a record's details show its
-              whole name. */}
-          <h1 className="truncate text-2xl leading-9 font-semibold tracking-tight">
-            {title}
-          </h1>
-          {subtitle && (
-            <div className="text-sm text-muted-foreground">{subtitle}</div>
-          )}
-        </div>
-        {/* Aperia: in a row of their own the buttons share it evenly, a button in a ReasonTooltip too: its wrapper takes
-            the share (over the wrapper's own hug, hence `!`) and the button fills the wrapper. */}
-        {actions && (
-          <div className="flex shrink-0 gap-2 @max-page-sm/page-header:order-last @max-page-sm/page-header:basis-full @max-page-sm/page-header:flex-row-reverse @max-page-sm/page-header:*:flex-1! @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1">
-            {actions}
-          </div>
-        )}
-        {menu && <div className="flex shrink-0">{menu}</div>}
-      </div>
-      {shown.length > 0 && (
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm @min-page-sm/page-header:flex @min-page-sm/page-header:flex-wrap @min-page-sm/page-header:gap-x-9">
-          {shown.map(([label, value]) => (
-            <PageProperty key={label} label={label}>
-              {value}
-            </PageProperty>
-          ))}
-        </dl>
-      )}
-    </header>
+      </header>
+    </InPageHeader>
   )
 }

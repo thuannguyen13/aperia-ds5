@@ -25,7 +25,11 @@ A form in a sheet adds or edits a record without leaving the page.
 - The sheet has the task's title, the form under it, and Cancel and the save button. It is a [Sheet](../components/sheet.md) in every other way.
 - Pressing the save button checks the form, then shows the working state while the save runs. See [Errors and Validation](../foundations/errors-and-validation.md) and [Saving and Feedback](../foundations/saving-and-feedback.md).
 - A save that goes through closes the sheet, and a toast states the result. A refused save keeps the sheet open, as [Errors and Validation](../foundations/errors-and-validation.md) shows.
-- Closing after typing shows "Unsaved Changes" first.
+- Closing after typing shows "Unsaved Changes" first, whether by Cancel, the ×, Escape, or a click outside.
+- Continue Editing keeps the sheet open with what was typed.
+- Discard Changes closes the sheet.
+- With nothing typed, the sheet closes at once.
+- While the save runs, the sheet does not close.
 
 ## The app decides
 
@@ -62,7 +66,8 @@ When a checked checkbox reveals a field, show the field under it, indented to th
 
 ## Composition
 
-- Build the sheet from [`FormSheet`](../components/sheet-form.md) around `SheetForm`, which holds the form's body and footer. Never build a form sheet from a raw [`Sheet`](../components/sheet.md).
+- Build the sheet from a [`Sheet`](../components/sheet.md) with `SheetContent` and a `SheetHeader` holding the `SheetTitle`. Put [`SheetForm`](../components/sheet-form.md) under the header, directly or as the root of the app's own form component. `SheetForm` holds the form's body and footer, and checks for unsaved changes before the sheet closes.
+- `guard={false}` on `SheetForm` turns its check off. `useBeforeClose`, in any part inside the sheet, adds the app's own check beside it, such as for an upload that is still running. Its check hears how users asked to close, `"cancel"`, `"close-button"`, `"escape"`, or `"outside"`, and returns false to keep the sheet open.
 - `useSheetForm` holds the draft and its messages, and `useSheet` keys each opening. Check with `form.check(schema, draft)` before saving, and pass a refusal to `form.refused`. Close the sheet only once the save went through.
 - Put the record's Delete in `SheetForm`'s `start`, and a step before saving in `beside`.
 - Label an optional field "(Optional)". See [Copy](../foundations/copy.md) for how a label and a placeholder read.

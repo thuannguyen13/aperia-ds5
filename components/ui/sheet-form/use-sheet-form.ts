@@ -129,7 +129,7 @@ export const combineForms = (...forms: SheetFormStatus[]): SheetFormStatus => ({
  * back as it loses focus if the value is still wrong.
  *
  * `refused(failure)` takes the server's refusal: under the field it names, or above the buttons, and the sheet stays
- * open with what was typed. `dirty` says whether the draft differs from where it started, for `FormSheet`'s check
+ * open with what was typed. `dirty` says whether the draft differs from where it started, for `SheetForm`'s check
  * before closing. `reset` starts over on another record, as a sheet reused for the next one does.
  */
 export function useSheetForm<D>(initial: D | (() => D)) {

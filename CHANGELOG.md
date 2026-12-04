@@ -4,10 +4,14 @@
 
 ### New
 
+- **Page header parts:** `PageHeader` takes its parts as children in place of its props: `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties` (with `PageProperty`). They lay out exactly as the props do and work inside the app's own components. A header takes props or parts, not both. `aperia-ds5/part-order` flags parts written out of the header's order, which screen readers and Tab follow.
+- **Before close:** `useBeforeClose(check)`, in any part inside a `Sheet` or `Dialog`, checks before a close users ask for (Cancel, the ×, Escape or a click outside) and hears how they asked: `"cancel"`, `"close-button"`, `"escape"` or `"outside"`. Return false to keep it open. `Sheet` and `Dialog` take the same check as `onBeforeClose`. A close the app makes itself, by setting `open` to false, is not checked.
+- **SheetForm in any sheet:** a `SheetForm` checks for unsaved changes in the `Sheet` it sits in, at any depth, such as inside the app's own form component: a close waits while the save runs, and asks with Unsaved Changes once something was typed. `guard={false}` turns it off.
 - **Lint (app config):** `aperia-ds5/eslint` exports `ds5Syntax` and `ds5Imports`, the options of its `no-restricted-syntax` and `no-restricted-imports`. An app that sets either rule itself replaced aperia-ds5's options for those files, so `DatePicker` and the removed-prop checks went silent; spread these into the app's own (README, Lint rules for apps).
 
 ### Changed
 
+- **Deprecated `FormSheet`:** build a form sheet as a `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm` under it. `FormSheet` still works; `aperia-ds5/eslint` names the replacement.
 - **Pane header:** `AppPaneHeader` is the pane's bar with three slots, as `TopBar` has: `AppPaneHeaderStart`, `AppPaneHeaderContent` and `AppPaneHeaderEnd`. It sits beside `AppPaneContent` in `AppPane`, no longer around it, and it builds no breadcrumb: the app puts its own, from the `Breadcrumb` parts, in `AppPaneHeaderContent`, with the page's title as the last crumb (Page Layout shows it). A pane that is not a page may have no header. The deprecated `AppHeader` keeps 0.4's behavior (`crumbs`, `fallback`, `end`, the page inside it), and `PageCrumb` works only inside it.
 - **Shell names:** `AppHeader` is now `AppPaneHeader`, and `AppContent` is now `AppPaneContent`, since each heads or holds one pane and a split view has several. Every shell part keeps the `App` prefix: `AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`. The old names still work and are deprecated; `aperia-ds5/eslint` names the new one.
 - **Versions:** on 0.x, a change that breaks an app comes only with a new middle number (0.5.0), never in a patch, so `^0.5.0` takes fixes only. 0.4.2 removed `noun` and `starts` in a patch; a check now stops that before publishing.
@@ -17,6 +21,7 @@
 
 ### Fixed
 
+- **Sheet:** a `SheetForm` that the app puts in its own form component, inside a plain `Sheet` under its `SheetHeader`, takes the sheet's padding once and keeps its footer at the bottom while the fields scroll. The sheet found the form only as a direct `<form>` holding a `SheetFooter`, so it padded the fields twice (32px) and the footer scrolled away with them. It now finds the form by its `data-slot`, inside any component.
 - **Chart:** `chartAxisProps` sizes a y-axis to its longest label (`width: "auto"`), so the labels start on the card's content edge, in line with the title. Recharts kept a fixed 60px, which left an empty strip before short labels such as 999. An axis that sets `width` after the spread keeps it.
 - **Table:** a column pinned to the end whose cells are all empty, such as an actions column where no row has an action, is not drawn, heading included. It showed a blank 32px strip with its divider. Applies to `DataTable` and a hand-built `Table`.
 - **Data Table:** in a titled list card (a plain `Card` holding `DataTableToolbar` and `DataTableContent card={false}`), the title, the toolbar, the headings and the pager sit 16px apart by the card's gap alone. The toolbar no longer adds 16px above and below (it read about 32px), and the pager drops its divider, fill and padding there. The toolbar takes the card's side line. An app that followed the old docs removes `gap-0 py-0` from that `Card` and `className="px-4 pt-0 pb-4"` from the toolbar; with them, the toolbar sits on the headings. A list one wrapper deeper, such as a tab's body, keeps its look.

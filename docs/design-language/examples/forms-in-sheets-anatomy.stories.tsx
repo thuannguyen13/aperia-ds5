@@ -15,11 +15,14 @@ import {
   Field,
   FieldGroup,
   FieldLabel,
-  FormSheet,
   Input,
   SheetForm,
   Textarea,
   useSheetForm,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
 } from "aperia-ds5"
 import { FormSection } from "../recipes"
 import { WithoutDim } from "./anatomy-panel"
@@ -142,13 +145,16 @@ function EditSheet() {
       <WithoutDim />
       {/* The frame is wide enough for the sheet's own layout (sm and up); the sheet sits in its middle. */}
       <style>{`[data-slot="sheet-content"] { right: auto !important; left: calc(50% - 12rem) !important; }`}</style>
-      <FormSheet
-        open={open}
-        onOpenChange={setOpen}
-        title={<span data-anatomy="2">Edit Contact</span>}
-      >
-        <ContactForm onDone={() => setOpen(false)} />
-      </FormSheet>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>
+              <span data-anatomy="2">Edit Contact</span>
+            </SheetTitle>
+          </SheetHeader>
+          <ContactForm onDone={() => setOpen(false)} />
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

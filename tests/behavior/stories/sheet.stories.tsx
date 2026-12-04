@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MoreHorizontalIcon } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
 import { Input } from "@/components/ui/input/input"
+import { SheetForm } from "@/components/ui/sheet-form/sheet-form"
+import { useSheetForm } from "@/components/ui/sheet-form/use-sheet-form"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -178,3 +180,30 @@ export const StackedFromLeft: Story = { render: () => <StackedSheets side="left"
 
 /** Stacked sheets over a sheet from the bottom, which stays in place. */
 export const StackedFromBottom: Story = { render: () => <StackedSheets side="bottom" /> }
+
+/** The app's own form component, whose root is a SheetForm, as Sales Portal writes each of its forms. */
+function NoteForm() {
+  const form = useSheetForm({ note: "" })
+  return (
+    <SheetForm form={form} onSubmit={() => {}} pending={false} submit="Save Note">
+      {Array.from({ length: 30 }, (_, i) => (
+        <Input key={i} aria-label={`Line ${i + 1}`} className="mb-2" />
+      ))}
+    </SheetForm>
+  )
+}
+
+/** A plain sheet, open on load, holding the app's form component one level under its header. */
+export const NestedSheetForm: Story = {
+  render: () => (
+    <Sheet defaultOpen>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Add Note</SheetTitle>
+          <SheetDescription>Northwind Payments</SheetDescription>
+        </SheetHeader>
+        <NoteForm />
+      </SheetContent>
+    </Sheet>
+  ),
+}

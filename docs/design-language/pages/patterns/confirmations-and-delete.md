@@ -6,7 +6,7 @@ A confirmation asks users to approve a change that cannot be undone, such as del
 
 - Deleting or taking away saved data, such as Delete Prospect, Remove Member, or Revoke Access, takes a destructive confirmation.
 - A step that replaces what someone entered without deleting a record, such as Apply Template, which replaces lines already there, takes a confirmation. Its action is destructive unless the step offers Undo.
-- Dropping what was typed in a form takes "Unsaved Changes", which a [`FormSheet`](../components/sheet-form.md) asks itself.
+- Dropping what was typed in a form takes "Unsaved Changes", which a [`SheetForm`](../components/sheet-form.md) asks itself.
 
 ## When not to use
 

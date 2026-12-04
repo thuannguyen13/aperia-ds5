@@ -26,7 +26,8 @@ import {
 import { Input } from "../input/input"
 import { Textarea } from "../textarea/textarea"
 import { ReasonTooltip } from "../reason-tooltip/reason-tooltip"
-import { FormSheet, SheetForm } from "./sheet-form"
+import { SheetForm } from "./sheet-form"
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../sheet/sheet"
 import { useSheet } from "./use-sheet"
 import { useSheetForm, type FormSchema } from "./use-sheet-form"
 
@@ -253,19 +254,22 @@ function ContactSheet({
       <Button variant="outline" onClick={() => sheet.show(contact)}>
         {contact ? "Edit Contact" : "Add Contact"}
       </Button>
-      <FormSheet
-        open={sheet.open}
-        onOpenChange={sheet.onOpenChange}
-        title={sheet.record ? "Edit Contact" : "Add Contact"}
-      >
-        <ContactForm
-          key={sheet.key}
-          contact={sheet.record}
-          save={save}
-          onDone={() => sheet.onOpenChange(false)}
-          {...rest}
-        />
-      </FormSheet>
+      <Sheet open={sheet.open} onOpenChange={sheet.onOpenChange}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>
+              {sheet.record ? "Edit Contact" : "Add Contact"}
+            </SheetTitle>
+          </SheetHeader>
+          <ContactForm
+            key={sheet.key}
+            contact={sheet.record}
+            save={save}
+            onDone={() => sheet.onOpenChange(false)}
+            {...rest}
+          />
+        </SheetContent>
+      </Sheet>
     </>
   )
 }
@@ -275,29 +279,30 @@ function SheetFormUsage() {
   const sheet = useSheet<Contact | null>(null)
   const form = useSheetForm(EMPTY)
   return (
-    <FormSheet
-      open={sheet.open}
-      onOpenChange={sheet.onOpenChange}
-      title="Add Contact"
-    >
-      <SheetForm
-        form={form}
-        onSubmit={() => {}}
-        pending={false}
-        submit="Add Contact"
-      >
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="contact-name">Name</FieldLabel>
-            <Input
-              id="contact-name"
-              value={form.draft.name}
-              onChange={(event) => form.set("name", event.target.value)}
-            />
-          </Field>
-        </FieldGroup>
-      </SheetForm>
-    </FormSheet>
+    <Sheet open={sheet.open} onOpenChange={sheet.onOpenChange}>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Add Contact</SheetTitle>
+        </SheetHeader>
+        <SheetForm
+          form={form}
+          onSubmit={() => {}}
+          pending={false}
+          submit="Add Contact"
+        >
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="contact-name">Name</FieldLabel>
+              <Input
+                id="contact-name"
+                value={form.draft.name}
+                onChange={(event) => form.set("name", event.target.value)}
+              />
+            </Field>
+          </FieldGroup>
+        </SheetForm>
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -305,7 +310,6 @@ const meta: Meta<typeof SheetForm> = {
   title: "Pattern Components/SheetForm",
   // Shown on its pattern page's Code tab (site.ts), not in the sidebar or the Components index.
   component: SheetForm,
-  subcomponents: { FormSheet },
   tags: ["!dev"],
   parameters: {
     layout: "padded",

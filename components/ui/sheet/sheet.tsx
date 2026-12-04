@@ -1,4 +1,5 @@
 "use client"
+/* eslint-disable aperia/no-children-api -- the panel body reads one level of children on purpose, so apps write shadcn's markup as it is (docs/component-model.md, What it changes) */
 
 import * as React from "react"
 import {
@@ -20,6 +21,11 @@ import {
   useDescribedBy,
 } from "@/components/ui/dialog/content-parts"
 import { OwnBodyContext } from "./own-body"
+import {
+  useBeforeCloseRoot,
+  useMarkClose,
+  type BeforeCloseCheck,
+} from "../before-close/before-close"
 import { useVisibleArea } from "@/lib/visual-viewport"
 // Aperia: closing gives focus back to what opened the sheet, with or without a trigger.
 import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
@@ -66,6 +72,7 @@ function Sheet({
   open: openProp,
   defaultOpen,
   onOpenChange,
+  onBeforeClose,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Root> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
@@ -75,22 +82,36 @@ function Sheet({
   defaultOpen?: boolean
   /** Called when it opens or closes. */
   onOpenChange?: (open: boolean) => void
+  /**
+   * Checks before a close users ask for, by Cancel, the ×, Escape or a click outside, with how they asked. Return
+   * false to keep the sheet open. Parts inside add their own checks with `useBeforeClose`.
+   */
+  onBeforeClose?: BeforeCloseCheck
 }) {
   // Aperia: the sheet knows whether it is open, controlled or not, so its content can join the stack of open sheets.
   const [ownOpen, setOwnOpen] = React.useState(defaultOpen ?? false)
   const open = openProp ?? ownOpen
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next)
+    onOpenChange?.(next)
+  }
+  // Aperia: a close users ask for runs the sheet's checks first, such as a SheetForm's for unsaved changes
+  // (before-close.tsx). With none, it closes at once.
+  const { registry, request, Provider } = useBeforeCloseRoot(
+    onBeforeClose,
+    () => setOpen(false)
+  )
   return (
-    <SheetOpenContext.Provider value={open}>
-      <SheetPrimitive.Root
-        data-slot="sheet"
-        open={open}
-        onOpenChange={(next) => {
-          setOwnOpen(next)
-          onOpenChange?.(next)
-        }}
-        {...props}
-      />
-    </SheetOpenContext.Provider>
+    <Provider value={registry}>
+      <SheetOpenContext.Provider value={open}>
+        <SheetPrimitive.Root
+          data-slot="sheet"
+          open={open}
+          onOpenChange={(next) => (next ? setOpen(true) : request())}
+          {...props}
+        />
+      </SheetOpenContext.Provider>
+    </Provider>
   )
 }
 
@@ -101,9 +122,21 @@ function SheetTrigger({
 }
 
 function SheetClose({
+  onClick,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Close>) {
-  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+  // Aperia: a close from here is a Cancel to the sheet's checks (before-close.tsx).
+  const mark = useMarkClose()
+  return (
+    <SheetPrimitive.Close
+      data-slot="sheet-close"
+      onClick={(event) => {
+        mark("cancel")
+        onClick?.(event)
+      }}
+      {...props}
+    />
+  )
 }
 
 function SheetPortal({
@@ -171,6 +204,8 @@ function SheetContent({
   showCloseButton = true,
   onOpenAutoFocus,
   onCloseAutoFocus,
+  onEscapeKeyDown,
+  onInteractOutside,
   ref,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
@@ -204,6 +239,8 @@ function SheetContent({
   // Aperia: closing gives focus back to the element that had focus when the sheet opened, such as the button or the
   // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
   const opener = useOpenerFocus()
+  // Aperia: tells the sheet's checks how users asked to close it (before-close.tsx).
+  const mark = useMarkClose()
   // Aperia: the sheet stays in the part of the screen users see, above a software keyboard (visual-viewport.ts).
   useVisibleArea()
   return (
@@ -236,6 +273,14 @@ function SheetContent({
           onCloseAutoFocus?.(event)
           opener.closed(event)
         }}
+        onEscapeKeyDown={(event) => {
+          mark("escape")
+          onEscapeKeyDown?.(event)
+        }}
+        onInteractOutside={(event) => {
+          mark("outside")
+          onInteractOutside?.(event)
+        }}
         {...props}
         {...described}
       >
@@ -245,12 +290,19 @@ function SheetContent({
               header: [SheetHeader, "sheet-header"],
               footer: [SheetFooter, "sheet-footer"],
               body: "sheet-body",
+              // Aperia: a SheetForm the app puts in its own form component lands in the body, which then neither
+              // pads nor scrolls, so the form's fields scroll and its footer stays at the bottom.
+              // Found by its data-slot, not its element type, so any component may hold it.
               bodyClassName:
-                "flex min-h-0 flex-1 scroll-py-4 flex-col gap-4 overflow-y-auto p-4",
+                "flex min-h-0 flex-1 scroll-py-4 flex-col gap-4 overflow-y-auto p-4 has-[>[data-slot=sheet-form]]:gap-0 has-[>[data-slot=sheet-form]]:overflow-hidden has-[>[data-slot=sheet-form]]:p-0",
               formClassName: "flex min-h-0 flex-1 flex-col",
             })}
         {showCloseButton && (
-          <SheetPrimitive.Close data-slot="sheet-close" asChild>
+          <SheetPrimitive.Close
+            data-slot="sheet-close"
+            asChild
+            onClick={() => mark("close-button")}
+          >
             <Button
               variant="ghost"
               className="absolute top-3.5 right-3"

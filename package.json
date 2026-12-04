@@ -17,6 +17,7 @@
     "eslint-rules/control-in-field.mjs",
     "eslint-rules/no-hand-built-control.mjs",
     "eslint-rules/no-size-override.mjs",
+    "eslint-rules/part-order.mjs",
     "eslint-rules/split-container-step.mjs",
     "eslint-rules/toggle-group-required.mjs"
   ],

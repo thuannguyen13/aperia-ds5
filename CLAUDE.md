@@ -26,6 +26,7 @@ Aperia's internal React component library (shadcn/ui + Tailwind v4 + Radix), pub
 ## Conventions
 
 - **Few components.** A component is added or kept only when many apps need it and it is Aperia-specific or hard to get right. What shadcn covers ships no component; an Aperia composition of parts is a recipe or docs example. Pattern components (`ListToolbar`, `SortControl`, `ListPager`, `SortableList`, `FileDrop`, `ReasonTooltip`, `SheetForm`, `MoneyInput`, `FilePicker`, the app shell) are the exception; add one only when every app needs it or its behavior is hard to get right. Do not `shadcn add` a removed component back without a real use in an app.
+- **Component APIs follow [`docs/component-model.md`](docs/component-model.md)**: Shell, Pattern, Compound and Control, closed at the ends and open in the middle; behavior through context, never a check of a child's type. It is our guideline, not a public page.
 - **shadcn code is changed in place**, each change marked `// Aperia:`.
 - **Apps use components as shipped**, adjusting only through props and `className` (layout, not a new look). A look lives in the component's classes, not in `data-slot` CSS, so `className` still overrides it through `cn()`.
 - **Fixes go in the component**, so plain usage works in every app; never patch an example or ask apps to add classes.

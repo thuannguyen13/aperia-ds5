@@ -1,6 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
-import { PageHeader } from "@/components/ui/app-shell/app-header"
+import * as React from "react"
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderMedia,
+  PageHeaderMenu,
+  PageHeaderProperties,
+  PageHeaderSubtitle,
+  PageHeaderTitle,
+  PageProperty,
+} from "@/components/ui/app-shell/app-header"
 import { Button } from "@/components/ui/button/button"
 import { ReasonTooltip } from "@/components/ui/reason-tooltip/reason-tooltip"
 
@@ -83,6 +93,134 @@ export const NarrowPane: Story = {
           {header}
         </div>
       </div>
+    )
+  },
+}
+
+// The parts the app writes in its own components, so the header finds them by context, not by reading its children.
+function CaseTitle() {
+  return (
+    <>
+      <PageHeaderTitle>Foreign Card Dispute</PageHeaderTitle>
+      <PageHeaderSubtitle>
+        Case #4410 for <a href="#account">Account 2201</a>
+      </PageHeaderSubtitle>
+    </>
+  )
+}
+
+const media = (
+  <Avatar size="xl" shape="square">
+    <AvatarFallback>FD</AvatarFallback>
+  </Avatar>
+)
+const actions = (
+  <>
+    <Button variant="outline">Open in VisionWeb</Button>
+    <Button>Edit Case</Button>
+  </>
+)
+const menu = (
+  <Button variant="outline" size="icon" aria-label="More Actions">
+    …
+  </Button>
+)
+
+/**
+ * The same header twice, at a wide (`#wide`, 896) and a narrow (`#narrow`, 448) width: `#props-*` from its props and
+ * `#parts-*` from its parts, the title and subtitle inside a component of the app's own.
+ */
+export const PropsAndParts: Story = {
+  render: () => {
+    const byProps = (
+      <PageHeader
+        title="Foreign Card Dispute"
+        subtitle={
+          <>
+            Case #4410 for <a href="#account">Account 2201</a>
+          </>
+        }
+        media={media}
+        actions={actions}
+        menu={menu}
+        properties={[
+          ["Status", "Open"],
+          ["Owner", "Dana Reyes"],
+        ]}
+      />
+    )
+    const byParts = (
+      <PageHeader>
+        <PageHeaderMedia>{media}</PageHeaderMedia>
+        <CaseTitle />
+        <PageHeaderActions>{actions}</PageHeaderActions>
+        <PageHeaderMenu>{menu}</PageHeaderMenu>
+        <PageHeaderProperties>
+          <PageProperty label="Status">Open</PageProperty>
+          <PageProperty label="Owner">Dana Reyes</PageProperty>
+        </PageHeaderProperties>
+      </PageHeader>
+    )
+    return (
+      <div className="flex flex-col gap-10 p-6">
+        {(["wide", "narrow"] as const).map((width) => (
+          <div
+            key={width}
+            className={width === "wide" ? "w-[56rem]" : "w-[28rem]"}
+          >
+            <div id={`props-${width}`}>{byProps}</div>
+            <div id={`parts-${width}`} className="mt-10">
+              {byParts}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  },
+}
+
+class Caught extends React.Component<
+  { children: React.ReactNode },
+  { message?: string }
+> {
+  state: { message?: string } = {}
+  static getDerivedStateFromError(error: Error) {
+    return { message: error.message }
+  }
+  render() {
+    return this.state.message ? (
+      <p role="alert">{this.state.message}</p>
+    ) : (
+      this.props.children
+    )
+  }
+}
+
+/** A part outside any page header, which throws. */
+export const PartOutside: Story = {
+  render: () => (
+    <Caught>
+      <PageHeaderTitle>Cases</PageHeaderTitle>
+    </Caught>
+  ),
+}
+
+/** A page header given both a prop and parts, which throws. */
+export const PropAndParts: Story = {
+  render: () => {
+    // The types refuse both, checked here by `npm run typecheck`:
+    // @ts-expect-error a PageHeader takes its props or its parts, not both
+    void (<PageHeader title="Cases">{actions}</PageHeader>)
+    // Typed out of the way on purpose, to reach the runtime error.
+    const Header = PageHeader as React.ComponentType<
+      Record<string, unknown> & { children?: React.ReactNode }
+    >
+    return (
+      <Caught>
+        <Header title="Cases">
+          <PageHeaderActions>{actions}</PageHeaderActions>
+        </Header>
+      </Caught>
     )
   },
 }

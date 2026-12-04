@@ -13,6 +13,11 @@ import {
 } from "@/components/ui/dialog/content-parts"
 // Aperia: closing a dialog with fields waits for its action and asks before it drops what was typed.
 import { useCloseGuard } from "@/components/ui/dialog/close-guard"
+import {
+  useBeforeCloseRoot,
+  useMarkClose,
+  type BeforeCloseCheck,
+} from "@/components/ui/before-close/before-close"
 // Aperia: closing gives focus back to what opened the dialog, with or without a trigger.
 import { useOpenerFocus } from "@/components/ui/return-focus/return-focus"
 // Aperia: the dialog stays in the part of the screen users see, above a software keyboard.
@@ -27,6 +32,7 @@ function Dialog({
   onOpenChange,
   dirty,
   pending,
+  onBeforeClose,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root> & {
   // Aperia: Radix's own props, written out so the props table can describe them.
@@ -46,6 +52,11 @@ function Dialog({
   dirty?: boolean
   /** Whether the dialog's action runs. The dialog ignores every close, hides its ×, and disables its footer's buttons. */
   pending?: boolean
+  /**
+   * Checks before a close users ask for, by Cancel, the ×, Escape or a click outside, with how they asked. Return
+   * false to keep the dialog open. Parts inside add their own checks with `useBeforeClose`.
+   */
+  onBeforeClose?: BeforeCloseCheck
 }) {
   // Aperia: the dialog keeps its own open state too, so a close it asks about first can still close an uncontrolled
   // dialog. Radix's own state did the same; a dialog without `dirty` or `pending` behaves as it did.
@@ -56,21 +67,26 @@ function Dialog({
     onOpenChange?.(next)
   }
   // Aperia: a close users ask for waits while `pending` and asks first while `dirty` (close-guard.tsx), as a
-  // FormSheet does.
+  // SheetForm does.
   const { request, confirm } = useCloseGuard(
     () => ({ dirty: Boolean(dirty), pending: Boolean(pending) }),
     () => setOpen(false)
   )
+  // Aperia: the dialog's checks run before `dirty` and `pending` do (before-close.tsx). They also keep a form in a
+  // dialog opened from a sheet checking with the dialog, not the sheet.
+  const checks = useBeforeCloseRoot(onBeforeClose, request)
   return (
-    <PendingContext value={pending}>
-      <DialogPrimitive.Root
-        data-slot="dialog"
-        open={open}
-        onOpenChange={(next) => (next ? setOpen(true) : request())}
-        {...props}
-      />
-      {dirty !== undefined && confirm}
-    </PendingContext>
+    <checks.Provider value={checks.registry}>
+      <PendingContext value={pending}>
+        <DialogPrimitive.Root
+          data-slot="dialog"
+          open={open}
+          onOpenChange={(next) => (next ? setOpen(true) : checks.request())}
+          {...props}
+        />
+        {dirty !== undefined && confirm}
+      </PendingContext>
+    </checks.Provider>
   )
 }
 
@@ -87,9 +103,21 @@ function DialogPortal({
 }
 
 function DialogClose({
+  onClick,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+  // Aperia: a close from here is a Cancel to the dialog's checks (before-close.tsx).
+  const mark = useMarkClose()
+  return (
+    <DialogPrimitive.Close
+      data-slot="dialog-close"
+      onClick={(event) => {
+        mark("cancel")
+        onClick?.(event)
+      }}
+      {...props}
+    />
+  )
 }
 
 function DialogOverlay({
@@ -127,6 +155,8 @@ function DialogContent({
   showCloseButton = true,
   onOpenAutoFocus,
   onCloseAutoFocus,
+  onEscapeKeyDown,
+  onInteractOutside,
   ref,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
@@ -154,6 +184,8 @@ function DialogContent({
   // Aperia: closing gives focus back to the element that had focus when the dialog opened, such as the button or the
   // menu's button that opened it from the app's state, where Radix returns it only to a trigger (return-focus.ts).
   const opener = useOpenerFocus()
+  // Aperia: tells the dialog's checks how users asked to close it (before-close.tsx).
+  const mark = useMarkClose()
   // Aperia: centered in the part of the screen users see, and never taller than it, so a software keyboard that opens
   // over the page (iPad and iPhone Safari) does not cover the dialog (visual-viewport.ts).
   useVisibleArea()
@@ -177,6 +209,14 @@ function DialogContent({
           onCloseAutoFocus?.(event)
           opener.closed(event)
         }}
+        onEscapeKeyDown={(event) => {
+          mark("escape")
+          onEscapeKeyDown?.(event)
+        }}
+        onInteractOutside={(event) => {
+          mark("outside")
+          onInteractOutside?.(event)
+        }}
         {...props}
         {...described}
       >
@@ -186,7 +226,11 @@ function DialogContent({
           body: "dialog-body",
         })}
         {showCloseButton && (
-          <DialogPrimitive.Close data-slot="dialog-close" asChild>
+          <DialogPrimitive.Close
+            data-slot="dialog-close"
+            asChild
+            onClick={() => mark("close-button")}
+          >
             <Button
               variant="ghost"
               className={cn(

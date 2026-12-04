@@ -10,11 +10,13 @@ import motionReduce from "./motion-reduce.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
 import splitContainerStep from "./split-container-step.mjs"
 import toggleGroupRequired from "./toggle-group-required.mjs"
+import partOrder from "./part-order.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
 import noSizeOverride from "./no-size-override.mjs"
 import nameTitleCase from "./name-title-case.mjs"
+import noChildrenApi from "./no-children-api.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -564,5 +566,57 @@ tester.run("name-title-case", nameTitleCase, {
       errors: [{ messageId: "sentenceCase" }, { messageId: "sentenceCase" }],
     },
     { name: "a menu choice", code: `const choices = [{ value: "", label: "Default order" }]`, errors: [{ messageId: "sentenceCase" }] },
+  ],
+})
+
+tester.run("no-children-api", noChildrenApi, {
+  valid: [
+    { name: "a prop's type compared with a string", code: `const single = props.type === "single"` },
+    { name: "a field's type compared with a string", code: `if (field.type === "enum") go()` },
+    { name: "context from the root", code: `const open = React.useContext(SheetOpenContext)` },
+    { name: "a part found with CSS", code: `const c = "has-[>[data-slot=sidebar-trigger]]:flex"` },
+  ],
+  invalid: [
+    {
+      name: "SidebarMenuItem, before: looked for a SidebarTrigger among its children",
+      code: `const beside = React.Children.toArray(children).some((c) => React.isValidElement(c) && c.type === SidebarTrigger)`,
+      errors: [{ messageId: "children" }, { messageId: "type" }],
+    },
+    { name: "Children imported on its own", code: `Children.map(children, wrap)`, errors: [{ messageId: "children" }] },
+    {
+      name: "AppMain, before: cloned the app's top bar to hide it on a phone",
+      code: `const bar = React.cloneElement(topBar, { className: "max-md:hidden" })`,
+      errors: [{ messageId: "clone" }],
+    },
+    { name: "a Fragment check", code: `if (child.type === React.Fragment) open(child)`, errors: [{ messageId: "type" }] },
+  ],
+})
+
+tester.run("part-order", partOrder, {
+  valid: [
+    {
+      name: "a page header's parts in their order",
+      code: `const a = <PageHeader><PageHeaderMedia /><PageHeaderTitle>Cases</PageHeaderTitle><PageHeaderSubtitle /><PageHeaderActions /><PageHeaderMenu /><PageHeaderProperties /></PageHeader>`,
+    },
+    {
+      name: "parts left out, and parts behind a condition, in their order",
+      code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{busy ? null : <PageHeaderActions />}{record && <PageHeaderMenu />}</PageHeader>`,
+    },
+    {
+      name: "the props, with no parts",
+      code: `const a = <PageHeader title="Cases" actions={<Button />} />`,
+    },
+  ],
+  invalid: [
+    {
+      name: "the actions before the title",
+      code: `const a = <PageHeader><PageHeaderActions /><PageHeaderTitle>Cases</PageHeaderTitle></PageHeader>`,
+      errors: [{ messageId: "order" }],
+    },
+    {
+      name: "the properties before the menu, behind a condition",
+      code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{shown && <PageHeaderProperties />}<PageHeaderMenu /></PageHeader>`,
+      errors: [{ messageId: "order" }],
+    },
   ],
 })

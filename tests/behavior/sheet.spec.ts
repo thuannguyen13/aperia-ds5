@@ -18,6 +18,7 @@ const FROM_STATE = "tests-sheet--opened-from-app-state"
 const SHEET_FORM = "pattern-components-sheetform--add-contact"
 const SHEET_FORM_REFUSED = "pattern-components-sheetform--refused-above-buttons"
 const DEFAULT = "components-containment-sheet--default"
+const NESTED_FORM = "tests-sheet--nested-sheet-form"
 
 const sheet = (page: Page) => page.locator("[data-slot=sheet-content]")
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true })
@@ -181,6 +182,23 @@ test.describe("Layout and sizing", () => {
     expect(parseFloat(after.refusal), "the divider sits above the refusal").toBeGreaterThan(0)
     expect(after.footer, "and not again between the refusal and the buttons").toBe("0px")
   })
+})
+
+// A plain Sheet holding the app's form component, whose root is a SheetForm: the form sat in the sheet's padded,
+// scrolling body, so its fields took 16px twice and its footer scrolled away with them (Sales Portal, 0.4.2).
+test(`A form in a sheet, even one the app writes as its own component, takes the sheet's padding once, and its footer stays at the bottom while its fields scroll.`, async ({ page }) => {
+  await openStory(page, NESTED_FORM)
+  await expect(sheet(page)).toBeVisible()
+  await settle(page)
+  const content = await boxOf(page, "[data-slot=sheet-content]")
+  const field = (await page.getByLabel("Line 1", { exact: true }).boundingBox())!
+  expect(Math.round(field.x - content.x), "the fields sit 16 from the sheet's edge, once").toBe(16)
+  const footer = page.locator("[data-slot=sheet-footer]")
+  const before = (await footer.boundingBox())!
+  expect(Math.abs(before.y + before.height - (content.y + content.height)), "the footer ends at the sheet's bottom").toBeLessThanOrEqual(1)
+  await page.getByLabel("Line 30", { exact: true }).scrollIntoViewIfNeeded()
+  const after = (await footer.boundingBox())!
+  expect(Math.round(after.y), "the footer stays put while the fields scroll").toBe(Math.round(before.y))
 })
 
 test.describe("Interaction", () => {
