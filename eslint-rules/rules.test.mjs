@@ -15,6 +15,7 @@ import noHandBuiltControl from "./no-hand-built-control.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
 import noSizeOverride from "./no-size-override.mjs"
 import nameTitleCase from "./name-title-case.mjs"
+import noChildrenApi from "./no-children-api.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -564,5 +565,28 @@ tester.run("name-title-case", nameTitleCase, {
       errors: [{ messageId: "sentenceCase" }, { messageId: "sentenceCase" }],
     },
     { name: "a menu choice", code: `const choices = [{ value: "", label: "Default order" }]`, errors: [{ messageId: "sentenceCase" }] },
+  ],
+})
+
+tester.run("no-children-api", noChildrenApi, {
+  valid: [
+    { name: "a prop's type compared with a string", code: `const single = props.type === "single"` },
+    { name: "a field's type compared with a string", code: `if (field.type === "enum") go()` },
+    { name: "context from the root", code: `const open = React.useContext(SheetOpenContext)` },
+    { name: "a part found with CSS", code: `const c = "has-[>[data-slot=sidebar-trigger]]:flex"` },
+  ],
+  invalid: [
+    {
+      name: "SidebarMenuItem, before: looked for a SidebarTrigger among its children",
+      code: `const beside = React.Children.toArray(children).some((c) => React.isValidElement(c) && c.type === SidebarTrigger)`,
+      errors: [{ messageId: "children" }, { messageId: "type" }],
+    },
+    { name: "Children imported on its own", code: `Children.map(children, wrap)`, errors: [{ messageId: "children" }] },
+    {
+      name: "AppMain, before: cloned the app's top bar to hide it on a phone",
+      code: `const bar = React.cloneElement(topBar, { className: "max-md:hidden" })`,
+      errors: [{ messageId: "clone" }],
+    },
+    { name: "a Fragment check", code: `if (child.type === React.Fragment) open(child)`, errors: [{ messageId: "type" }] },
   ],
 })

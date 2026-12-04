@@ -9,6 +9,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Component model
 
+- **2026-12-03** Panels keep finding their scrolling body by reading one level of their children, so apps write shadcn's markup (header, content, footer) with no body part. An explicit `SheetBody` and `DialogBody` was turned down. Why: it would change every panel in every app for a limit no app has hit, and the case that did break (a `SheetForm` in the app's own component) is fixed with CSS. An opt-out for an app's own scroller comes when an app needs one.
 - **2026-12-03** Components follow one model ([`component-model.md`](component-model.md)), in four levels, Shell, Pattern, Compound and Control, closed at the ends and open in the middle: the shell (`AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`) stays closed with slots; page patterns (`PageHeader`, `ListToolbar`) export their parts beside their props; behavior reaches parts through context, never by checking a child's type; one thing is one component, so `FormSheet` is to become a deprecated alias of `Sheet`, with `SheetForm` registering its guard. Why: a form one component deep in a plain `Sheet` broke Sales Portal's layout, and research on Primer, Chakra, MUI, React Aria, Atlassian and Shopify found every system moving shells toward closed and page patterns toward parts, with none shipping a form-specific sheet. The page is the owner's and agents' guideline for building components; public pages distill it.
 
 ## Library scope

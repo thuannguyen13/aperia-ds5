@@ -59,14 +59,15 @@ Kept as they are, since renaming them breaks apps. New components do not copy th
 
 ## Checks
 
-- `react-children-api` (planned) fails `child.type ===`, `cloneElement`, and `Children` in `components/ui` outside `asChild`.
+- `aperia/no-children-api` fails `Children.*`, `cloneElement`, and an element's `type` compared with a component, in `components/`. The library's own element swap (`asChild`, a `render` prop) disables it on that line and says why.
 - A part-order rule for each open pattern (planned), in `eslint-config/index.mjs`, backed by a behavior test of the rendered order, since lint reads one file at a time.
 - A deprecated component or prop gets an entry in `DEPRECATED` in `eslint-config/index.mjs` naming its replacement.
 
 ## What it changes
 
 - Done: `SheetContent` lays out a `SheetForm` at any depth through `:has([data-slot=sheet-form])`. `Sheet` and `Dialog` run the checks registered with `useBeforeClose`, and their `onBeforeClose`; `SheetForm` registers its unsaved-changes check there. `FormSheet` is deprecated.
-- `SheetContent`, the dialog's content parts, `Sidebar`, and `AppMain` stop checking their children's types.
+- Done: `SidebarMenuItem` finds a `SidebarTrigger` with CSS, `AppMain` hides the top bar beside a phone bar with CSS instead of cloning it, and `CommandItem` cuts a bare span's text with CSS.
+- Kept on purpose: the panel body. `SheetContent`, `DialogContent`, and `AlertDialogContent` read one level of their children to put what sits between the header and the footer in a body that scrolls. Apps then write shadcn's markup as it is, with no body part to learn, and a `SheetForm` inside the app's own component is found by CSS. An explicit `SheetBody` and `DialogBody` was weighed and turned down: every panel in every app would change, for a limit no app has hit. When an app needs its own scroller, such as a chat or a long virtual list, the panels get an opt-out (`body={false}`), not before. The two files that read children disable `no-children-api` and say why.
 - `PageHeader` and `ListToolbar` export their parts beside their props.
 
 ## Changing the model
