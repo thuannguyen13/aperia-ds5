@@ -88,6 +88,13 @@ export const formatMoment = (value: Date, zone = ZONE) => {
   return name ? `${formatDate(value, zone)} ${name}` : formatDate(value, zone)
 }
 
+/**
+ * The value of a record's Created or Updated property: the moment with its zone, then who did it, "11/03/2026 02:05 PM
+ * CST · Dana Whitfield". With no one, such as a record from an import, the moment alone.
+ */
+export const recordEvent = (moment: Date, by?: string | null, zone = ZONE) =>
+  by?.trim() ? `${formatMoment(moment, zone)} · ${by.trim()}` : formatMoment(moment, zone)
+
 /** A span of days in words: "09/01/2026–09/30/2026", "From 09/01/2026", "Until 09/30/2026", or "" for neither end. */
 export function dayRangeLabel(from: string | null, to: string | null) {
   if (from && to) return `${formatDate(from)}–${formatDate(to)}`

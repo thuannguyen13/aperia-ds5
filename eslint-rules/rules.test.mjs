@@ -18,6 +18,7 @@ import noSizeOverride from "./no-size-override.mjs"
 import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
 import loneToolbarActions from "./lone-toolbar-actions.mjs"
+import recordEventLabels from "./record-event-labels.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -647,5 +648,20 @@ tester.run("lone-toolbar-actions", loneToolbarActions, {
   invalid: [
     { name: "actions alone, with props", code: `const a = <ListToolbar actions={<Button>Add Item</Button>} />`, errors: [{ messageId: "lone" }] },
     { name: "actions alone, with parts", code: `const a = <ListToolbar><ListToolbarEnd><ListToolbarActions><Button>Add</Button></ListToolbarActions></ListToolbarEnd></ListToolbar>`, errors: [{ messageId: "lone" }] },
+  ],
+})
+
+tester.run("record-event-labels", recordEventLabels, {
+  valid: [
+    { name: "the standard labels", code: `const a = <><PageProperty label="Created" /><dt>Updated</dt></>` },
+    { name: "a toast's sentence", code: `toast.success("Case created.")` },
+    { name: "a domain event of its own", code: `const a = <dt>Opened On</dt>` },
+    { name: "a label inside longer text", code: `const a = <p>Created by the import on Monday.</p>` },
+  ],
+  invalid: [
+    { name: "Created By as text", code: `const a = <dt>Created By</dt>`, errors: [{ messageId: "label", data: { word: "Created" } }] },
+    { name: "Last Updated as a prop", code: `const a = <PageProperty label="Last Updated" />`, errors: [{ messageId: "label", data: { word: "Updated" } }] },
+    { name: "a column heading", code: "const c = { header: `Last Modified By` }", errors: [{ messageId: "label", data: { word: "Updated" } }] },
+    { name: "Date Created, any case", code: `const c = { header: "date created" }`, errors: [{ messageId: "label", data: { word: "Created" } }] },
   ],
 })

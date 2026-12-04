@@ -114,9 +114,9 @@
       "note": ""
     },
     "foundations/copy.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-12-04",
+      "note": "A record's Created and Updated properties, with recordEvent (2026-12-04)."
     },
     "foundations/copy-templates.md": {
       "state": "changed",

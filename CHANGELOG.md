@@ -4,6 +4,7 @@
 
 ### New
 
+- **Created and Updated:** a record shows who added and last changed it as two properties, Created and Updated, each written by `recordEvent(moment, by)` from `aperia-ds5/format`, such as "11/03/2026 02:05 PM CST · Dana Whitfield". The app lint warning `aperia-ds5/record-event-labels` flags Created By, Last Updated and the like.
 - **Lint (app config):** a warning, `aperia-ds5/lone-toolbar-actions`, for a `ListToolbar` that holds only actions: put them at the end of the card's title row or the tabs row.
 - **List toolbar parts:** `ListToolbar` takes its parts as children in place of its props: `ListToolbarSearch`, `ListToolbarFilters` (or the app's own filter), and `ListToolbarEnd` holding the app's controls, `ListToolbarSort` and `ListToolbarActions`. They lay out exactly as the props do and work inside the app's own components. A toolbar takes props or parts, not both; `aperia-ds5/part-order` checks their order.
 - **Page header parts:** `PageHeader` takes its parts as children in place of its props: `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties` (with `PageProperty`). They lay out exactly as the props do and work inside the app's own components. A header takes props or parts, not both. `aperia-ds5/part-order` flags parts written out of the header's order, which screen readers and Tab follow.
