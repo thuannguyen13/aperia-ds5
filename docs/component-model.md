@@ -59,14 +59,15 @@ Kept as they are, since renaming them breaks apps. New components do not copy th
 
 ## Checks
 
-- `react-children-api` (planned) fails `child.type ===`, `cloneElement`, and `Children` in `components/ui` outside `asChild`.
+- `aperia/no-children-api` fails `Children.*`, `cloneElement`, and an element's `type` compared with a component, in `components/`. The library's own element swap (`asChild`, a `render` prop) disables it on that line and says why.
 - A part-order rule for each open pattern (planned), in `eslint-config/index.mjs`, backed by a behavior test of the rendered order, since lint reads one file at a time.
 - A deprecated component or prop gets an entry in `DEPRECATED` in `eslint-config/index.mjs` naming its replacement.
 
 ## What it changes
 
 - Done: `SheetContent` lays out a `SheetForm` at any depth through `:has([data-slot=sheet-form])`. `Sheet` and `Dialog` run the checks registered with `useBeforeClose`, and their `onBeforeClose`; `SheetForm` registers its unsaved-changes check there. `FormSheet` is deprecated.
-- `SheetContent`, the dialog's content parts, `Sidebar`, and `AppMain` stop checking their children's types.
+- Done: `SidebarMenuItem` finds a `SidebarTrigger` with CSS, `AppMain` hides the top bar beside a phone bar with CSS instead of cloning it, and `CommandItem` cuts a bare span's text with CSS.
+- Open: the panel body. `SheetContent`, `DialogContent`, and `AlertDialogContent` still read their children to put what sits between the header and the footer in a body that scrolls, and to find a description. The two files that do it disable `no-children-api` until the owner picks a design.
 - `PageHeader` and `ListToolbar` export their parts beside their props.
 
 ## Changing the model

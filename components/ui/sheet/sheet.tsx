@@ -1,4 +1,5 @@
 "use client"
+/* eslint-disable aperia/no-children-api -- the panel body reads its children until the body's design is decided (docs/component-model.md, What it changes) */
 
 import * as React from "react"
 import {

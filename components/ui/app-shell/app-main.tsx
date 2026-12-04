@@ -42,13 +42,6 @@ function AppMain({
 }) {
   // Aperia: one bar at a time. With `phoneBar`, `topBar` hides below md and the phone bar shows; without it, `topBar`
   // is the bar at every width (TopBar adds the trigger on a phone), or a bar with the trigger alone stands in.
-  const desktopBar =
-    phoneBar !== undefined &&
-    React.isValidElement<{ className?: string }>(topBar)
-      ? React.cloneElement(topBar, {
-          className: cn(topBar.props.className, "max-md:hidden"),
-        })
-      : topBar
   const phone =
     phoneBar !== undefined ? (
       <TopBar data-phone-bar="" className="md:hidden">
@@ -64,12 +57,15 @@ function AppMain({
         className={cn(
           // Aperia: below md, no padding: a phone screen is small, so the pane runs edge to edge under the phone bar.
           "flex min-h-0 min-w-0 flex-1 flex-col bg-sidebar md:gap-2 md:p-2 md:peer-data-[variant=inset]:pl-0",
+          // Aperia: with a phone bar, the app's top bar hides below md, found by CSS rather than by cloning it.
+          phoneBar !== undefined &&
+            "max-md:[&>[data-slot=top-bar]:not([data-phone-bar])]:hidden",
           className
         )}
         {...props}
       >
         {phone}
-        {desktopBar}
+        {topBar}
         <main
           data-slot="app-main-content"
           className="flex min-h-0 min-w-0 flex-1 md:gap-2"

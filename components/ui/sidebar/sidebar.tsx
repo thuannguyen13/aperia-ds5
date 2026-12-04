@@ -333,8 +333,7 @@ function SidebarTrigger({
   }
 
   return (
-    // The trigger is not beside itself: inside the header's row it keeps an entry's own look.
-    <BesideTrigger value={false}>
+    <>
       <Tooltip>
         <TooltipTrigger asChild>
           {inHeader ? (
@@ -372,7 +371,7 @@ function SidebarTrigger({
         </TooltipTrigger>
         <TooltipContent className={SHELL_TIP}>{label}</TooltipContent>
       </Tooltip>
-    </BesideTrigger>
+    </>
   )
 }
 
@@ -592,33 +591,26 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
-// Aperia: whether a menu button sits in an item beside a `SidebarTrigger`, such as the header's logo and name.
-const BesideTrigger = React.createContext(false)
-
 function SidebarMenuItem({
   className,
   children,
   ...props
 }: React.ComponentProps<"li">) {
-  // Aperia: an item whose children include a `SidebarTrigger` (the header's row with the logo) lays the two out in a
-  // row, and collapsed to the rail the trigger sits alone over the icons. The classes are plain and come before
-  // `className` in `cn()`, so an app's own classes win. Read at render, so the server sends the row laid out.
-  const besideTrigger = React.Children.toArray(children).some(
-    (child) => React.isValidElement(child) && child.type === SidebarTrigger
-  )
+  // Aperia: an item that holds a `SidebarTrigger` (the header's row with the logo) lays the two out in a row, and
+  // collapsed to the rail the trigger sits alone over the icons. Found by CSS (`:has`), so the server sends the row
+  // laid out and the trigger may sit inside any element of the app's.
   return (
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
       className={cn(
         "group/menu-item relative",
-        besideTrigger &&
-          "flex items-center gap-1 group-data-[collapsible=icon]:gap-0",
+        "has-[>[data-slot=sidebar-trigger]]:flex has-[>[data-slot=sidebar-trigger]]:items-center has-[>[data-slot=sidebar-trigger]]:gap-1 group-data-[collapsible=icon]:has-[>[data-slot=sidebar-trigger]]:gap-0",
         className
       )}
       {...props}
     >
-      <BesideTrigger value={besideTrigger}>{children}</BesideTrigger>
+      {children}
     </li>
   )
 }
@@ -678,7 +670,6 @@ function SidebarMenuButton({
   }) {
   const Comp = asChild ? Slot.Root : "button"
   const { isMobile, state } = useSidebar()
-  const besideTrigger = React.use(BesideTrigger)
   const inHeader = React.use(InSidebarHeader)
 
   const button = (
@@ -691,12 +682,11 @@ function SidebarMenuButton({
         sidebarMenuButtonVariants({ variant, size }),
         // Aperia: beside a `SidebarTrigger`, the entry (the logo and name) takes the space the trigger leaves, with 4px
         // after its logo; as the rail narrows its name is cut and fades, and collapsed it hides behind the trigger.
-        besideTrigger &&
-          "min-w-0 flex-1 gap-1 transition-[height,padding,opacity,visibility] group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:opacity-0",
+        // Found by CSS, not by reading the item's children, so the entry works at any depth (docs/component-model.md).
+        "[[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:min-w-0 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:flex-1 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:gap-1 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:transition-[height,padding,opacity,visibility] [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:invisible [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:p-0! [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:opacity-0",
         // Aperia: the logo has no fill on hover, on press or as the current page, since some brands want nothing behind
         // their mark; it stays a link with a pointer, and keyboard focus keeps the ring.
-        besideTrigger &&
-          "cursor-pointer hover:bg-transparent hover:text-sidebar-foreground active:bg-transparent active:text-sidebar-foreground data-open:hover:bg-transparent data-open:hover:text-sidebar-foreground data-active:bg-transparent data-active:text-sidebar-foreground data-active:hover:bg-transparent data-active:hover:text-sidebar-foreground",
+        "[[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:cursor-pointer [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:hover:bg-transparent [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:hover:text-sidebar-foreground [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:active:bg-transparent [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:active:text-sidebar-foreground [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-open:hover:bg-transparent [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-open:hover:text-sidebar-foreground [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-active:bg-transparent [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-active:text-sidebar-foreground [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-active:hover:bg-transparent [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:data-active:hover:text-sidebar-foreground",
         // Aperia: in the header, the logo's entry is the 40 row at every input, so a larger logo fits; the trigger
         // beside it keeps its own 32 (40 on touch), and the rail keeps 32 (`size-8!`).
         inHeader &&
