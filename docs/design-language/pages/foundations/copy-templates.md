@@ -26,6 +26,7 @@ Angle brackets mark what you fill in. \<Action\> is a present-tense verb. Exampl
 | A failure with a known cause | The failure, the cause in the passive voice, then an instruction | Failed to save notification settings. The server could not be reached. Try again. |
 | A card or list could not load | Failed to \<Action\>, with no item, as an empty state's title. The card or list around it names the item. | Failed to Load |
 | An action went through | \<Item\> \<past-tense action\>. | Note added. · Case created. · Card status updated. · Transaction removed. |
+| A warning about a state that limits what users get | \<What is true\>, so \<the effect\>. \<Instruction\>, only when users can act. | Multiplier is 0, so this line adds no revenue. Set a multiplier to count it. |
 | More results than can be shown | Too many results to display. Narrow your criteria and search again. | |
 | A button or file at work | Its own label, disabled, with a spinner. No "Saving…" or "Uploading…". | |
 | A field or a form is refused | See [Errors and Validation](errors-and-validation.md) | |

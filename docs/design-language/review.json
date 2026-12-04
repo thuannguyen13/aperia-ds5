@@ -120,8 +120,8 @@
     },
     "foundations/copy-templates.md": {
       "state": "changed",
-      "date": "2026-12-03",
-      "note": "SheetForm, not FormSheet, shows Unsaved Changes."
+      "date": "2026-12-04",
+      "note": "SheetForm, not FormSheet, shows Unsaved Changes. A Warning row: <What is true>, so <the effect>. <Instruction>, from Ask Nanci's Multiplier message."
     },
     "foundations/money-and-numbers.md": {
       "state": "changed",
