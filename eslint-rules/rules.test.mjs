@@ -603,6 +603,10 @@ tester.run("part-order", partOrder, {
       code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{busy ? null : <PageHeaderActions />}{record && <PageHeaderMenu />}</PageHeader>`,
     },
     {
+      name: "a list toolbar's parts in their order, with the app's own control in its end",
+      code: `const a = <ListToolbar><ListToolbarSearch /><ListToolbarFilters /><ListToolbarEnd><ViewSwitch /><ListToolbarSort /><ListToolbarActions /></ListToolbarEnd></ListToolbar>`,
+    },
+    {
       name: "the props, with no parts",
       code: `const a = <PageHeader title="Cases" actions={<Button />} />`,
     },
@@ -611,6 +615,16 @@ tester.run("part-order", partOrder, {
     {
       name: "the actions before the title",
       code: `const a = <PageHeader><PageHeaderActions /><PageHeaderTitle>Cases</PageHeaderTitle></PageHeader>`,
+      errors: [{ messageId: "order" }],
+    },
+    {
+      name: "a list toolbar's actions before its Sort, in its end",
+      code: `const a = <ListToolbar><ListToolbarSearch /><ListToolbarEnd><ListToolbarActions /><ListToolbarSort /></ListToolbarEnd></ListToolbar>`,
+      errors: [{ messageId: "order" }],
+    },
+    {
+      name: "a list toolbar's end before its search",
+      code: `const a = <ListToolbar><ListToolbarEnd /><ListToolbarSearch /></ListToolbar>`,
       errors: [{ messageId: "order" }],
     },
     {

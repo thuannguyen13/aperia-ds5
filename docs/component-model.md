@@ -79,7 +79,7 @@ Kept as they are, since renaming them breaks apps. New components do not copy th
 - Done: `SidebarMenuItem` finds a `SidebarTrigger` with CSS, `AppMain` hides the top bar beside a phone bar with CSS instead of cloning it, and `CommandItem` cuts a bare span's text with CSS.
 - Kept on purpose: the panel body. `SheetContent`, `DialogContent`, and `AlertDialogContent` read one level of their children to put what sits between the header and the footer in a body that scrolls. Apps then write shadcn's markup as it is, with no body part to learn, and a `SheetForm` inside the app's own component is found by CSS. An explicit `SheetBody` and `DialogBody` was weighed and turned down: every panel in every app would change, for a limit no app has hit. When an app needs its own scroller, such as a chat or a long virtual list, the panels get an opt-out (`body={false}`), not before. The two files that read children disable `no-children-api` and say why.
 - Done: `PageHeader` exports `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties`. Its grid places each part, as shadcn's `CardHeader` does, so it reads no children and finds a part inside the app's own component; the props render the same parts.
-- `ListToolbar` exports its parts beside its props.
+- Done: `ListToolbar` exports `ListToolbarSearch`, `ListToolbarFilters`, `ListToolbarEnd`, `ListToolbarSort` and `ListToolbarActions`. It renders its parts once for the wide row and once for each phone row, each part in its form for that place, so each row's markup is in the order it shows; an app's own controls render in each and keep their state outside.
 
 ## Changing the model
 

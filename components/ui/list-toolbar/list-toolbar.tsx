@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { useId, useState } from "react"
 import {
   ChevronLeftIcon,
@@ -85,43 +86,67 @@ export type ListFilters = {
   form?: "advanced" | "simple"
 }
 
+// Aperia: the toolbar takes its props or its parts (docs/component-model.md, principle 4). "props" marks what the app
+// passes in a toolbar built from props, where a part would set a piece twice; "parts" marks the parts themselves.
+const ToolbarMode = React.createContext<"props" | "parts" | null>(null)
+
+// Aperia: where a part renders. The toolbar renders its parts once for the wide row and, below sm, once for each of
+// the phone's two rows, so each row's markup is in the order users see it: "top" holds the search, Filter and Sort,
+// "bottom" the app's controls and the actions. Each part renders its form for the place, or nothing.
+type Place = "wide" | "top" | "bottom"
+const ToolbarPlace = React.createContext<Place>("wide")
+
+function usePart(name: string) {
+  const place = React.use(ToolbarPlace)
+  const mode = React.use(ToolbarMode)
+  if (!mode) throw new Error(`${name} must be inside a ListToolbar.`)
+  if (mode === "props")
+    throw new Error(
+      `ListToolbar takes its props or its parts, not both: ${name} sits in a toolbar given search, filters, sort or actions. Move every prop into its part.`
+    )
+  return place
+}
+
 /**
- * A list's one toolbar: its search and filters on the left; Sort and the list's own actions (such as Import or Add
- * Prospect) on the right. `children` is a slot for an app's own control, which sits before Sort and the actions.
- * Every list page has this one, above its list, as a section of the
- * page. It holds only what changes or adds to the list: what picks a list's scope, such as a report date, is the app's
- * own, outside it. The list's count is under the list, with its pages (`ListPager`).
+ * A list's one toolbar: its search and filters on the left; the app's own controls, Sort and the list's actions (such
+ * as Import or Add Prospect) on the right. Every list page has this one, above its list, as a section of the page. It
+ * holds only what changes or adds to the list: what picks a list's scope, such as a report date, is the app's own,
+ * outside it. The list's count is under the list, with its pages (`ListPager`).
+ *
+ * Write it with its props, where `children` is a slot for the app's own control before Sort; or with its parts as
+ * children: `ListToolbarSearch`, `ListToolbarFilters` (or the app's own filter), and `ListToolbarEnd` holding the app's
+ * controls, `ListToolbarSort` and `ListToolbarActions`. One or the other, never both.
  *
  * Filters come in two forms on one model (`FilterField`, `FilterRule`), so either form, the phone's sheet and Clear All
  * work the same. Advanced filters, the default, are one Filter button that opens a popover where each filter on is a
  * row of Column, Operator and Value, added from Add Filter. Simple filters (`form: "simple"`), for a list with four
  * filters or fewer, are fixed controls on the toolbar. Apply them with `filterRows`, or send them to the server.
  *
- * On a phone the slot's controls and the actions take the first row, when the list has any. The next row is the search,
- * then Filter (counting those on) and Sort as icon buttons; under it the filters that are on show as chips on one line
- * that scrolls sideways. The filters are set in a sheet from the bottom that opens on one line per filter, and a tap
- * opens that filter alone.
+ * On a phone the first row is the search, then Filter (counting those on) and Sort as icon buttons; the app's controls
+ * and the actions take the row under it, when the list has any. The filters are set in a sheet from the bottom that
+ * opens on one line per filter, and a tap opens that filter alone.
  *
- * The wide row and the phone's rows are both in the markup, one hidden by CSS, so the server renders the right one with
- * no flash: a control passed in renders twice, so it keeps its state with the list (controlled), not in itself.
+ * The wide row and the phone's rows are each in the markup, all but one hidden by CSS, so the server renders the right
+ * one with no flash and each is read in the order it shows: a control the app passes in renders in each, so it keeps
+ * its state with the list (controlled), not in itself.
  */
 export function ListToolbar({
   search,
   filters,
   sort,
   actions,
+  shown,
+  total,
+  className,
   children,
 }: {
-  /** The list's search. It finds rows in this list only, and its placeholder names what it searches. */
-  search?: {
-    placeholder: string
-    value: string
-    onChange: (value: string) => void
-  }
+  /** `ListToolbarSearch`: the list's search. It finds rows in this list only, and its placeholder names what it searches. */
+  search?: ListSearch
   /**
-   * The list's filters. `form` is `advanced` (the default), one Filter button that opens a popover, or `simple`, fixed
-   * controls on the row for enum, boolean, and day fields. A field's type sets its operators: text has contains and
-   * starts with, numbers and amounts have = and ≥, choices have is and is not, days have is before and is between.
+   * `ListToolbarFilters`: the list's filters. `form` is `advanced` (the default), one Filter button that opens a
+   * popover, or `simple`, fixed controls on the row for enum, boolean, and day fields. A field's type sets its
+   * operators: text has contains and starts with, numbers and amounts have = and ≥, choices have is and is not, days
+   * have is before and is between.
    */
   filters?: ListFilters
   /**
@@ -134,28 +159,122 @@ export function ListToolbar({
    * @deprecated Kept so apps that pass it still compile.
    */
   total?: number
-  /** The list's Sort: what it sorts by, from the list's own order, and which way (`SortControl`). */
+  /** `ListToolbarSort`: what the list sorts by, from the list's own order, and which way (`SortControl`). */
   sort?: React.ComponentProps<typeof SortControl>
-  /** The list's own actions, such as Import or Add Prospect, at the right end with the primary last. */
+  /** `ListToolbarActions`: the list's own actions, such as Import or Add Prospect, at the end with the primary last. */
   actions?: React.ReactNode
-  /** A slot for an app's own control, which sits before Sort and the actions. */
+  /** Merged into the toolbar's own classes. */
+  className?: string
+  /**
+   * With the props, a slot for the app's own control, which sits before Sort and the actions. Without them, the
+   * toolbar's parts.
+   */
   children?: React.ReactNode
 }) {
+  const shortcut = [search, filters, sort, actions, shown, total].some(
+    (value) => value !== undefined
+  )
+  const content = shortcut ? (
+    <>
+      {search && <ListToolbarSearch {...search} />}
+      {filters && <ListToolbarFilters {...filters} />}
+      {(children || sort || actions) && (
+        <ListToolbarEnd>
+          <ToolbarMode value="props">{children}</ToolbarMode>
+          {sort && <ListToolbarSort {...sort} />}
+          {actions && <ListToolbarActions>{actions}</ListToolbarActions>}
+        </ListToolbarEnd>
+      )}
+    </>
+  ) : (
+    children
+  )
+  return (
+    <ToolbarMode value="parts">
+      <div
+        data-slot="list-toolbar"
+        className={cn(
+          "flex shrink-0 flex-wrap items-center gap-3 max-sm:hidden",
+          className
+        )}
+      >
+        <ToolbarPlace value="wide">{content}</ToolbarPlace>
+      </div>
+      <div
+        data-slot="list-toolbar"
+        className={cn("flex shrink-0 flex-col gap-2 sm:hidden", className)}
+      >
+        {/* Shown when it holds the search, Filter or Sort. The app's own controls show on the row under it, so here they
+            are hidden: those written in the toolbar, and those in ListToolbarEnd. */}
+        <div className="hidden items-center gap-2 has-[[data-slot=list-toolbar-search],[data-slot=list-toolbar-filters],[data-slot=list-toolbar-sort]]:flex [&>:not([data-slot^=list-toolbar-])]:hidden">
+          <ToolbarPlace value="top">{content}</ToolbarPlace>
+        </div>
+        {/* Shown when it holds anything: an app's control, or what ListToolbarEnd shows here. */}
+        <div className="hidden flex-wrap items-center gap-2 [&:has(>:not([data-slot=list-toolbar-end]),>[data-slot=list-toolbar-end]>*)]:flex">
+          <ToolbarPlace value="bottom">{content}</ToolbarPlace>
+        </div>
+      </div>
+    </ToolbarMode>
+  )
+}
+
+/** The list's search: what it searches, and its value. */
+export type ListSearch = {
+  placeholder: string
+  value: string
+  onChange: (value: string) => void
+}
+
+/** The list's search. It finds rows in this list only, and its placeholder names what it searches. */
+export function ListToolbarSearch({
+  placeholder,
+  value,
+  onChange,
+  className,
+}: ListSearch & { className?: string }) {
+  if (usePart("ListToolbarSearch") === "bottom") return null
+  return (
+    // On the row it gives up width before a filter wraps to a second line; on a phone it takes the room the icons leave.
+    <InputGroup
+      data-slot="list-toolbar-search"
+      className={cn("w-full sm:max-w-64 sm:min-w-40 sm:flex-1", className)}
+    >
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupInput
+        data-list-search=""
+        placeholder={placeholder}
+        aria-label={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </InputGroup>
+  )
+}
+
+/**
+ * The list's filters: on the row, one Filter button that opens a popover (advanced) or fixed controls (`form:
+ * "simple"`); on a phone, a Filter icon button that counts the filters on and opens them in a sheet from the bottom.
+ * An app with its own filter writes it here instead, following Filters' guidance.
+ */
+export function ListToolbarFilters(filters: ListFilters) {
+  const place = usePart("ListToolbarFilters")
   const [open, setOpen] = useState(false)
   // The sheet shows its list of filters, or one step: "add" (pick a column), a rule's id (advanced filters), or a
   // field's id (simple filters).
   const [step, setStep] = useState<string | null>(null)
-  const fields = filters?.fields ?? []
+  const fields = filters.fields
   // The list's filters, which the wide row changes at once.
-  const live = filters?.value ?? []
-  const form = filters?.form ?? "advanced"
+  const live = filters.value
+  const form = filters.form ?? "advanced"
   const fieldOf = (rule: FilterRule) =>
     fields.find((field) => field.id === rule.field)
   // A rule on a field the list no longer offers is left alone, not shown.
   const on = live.filter((rule) => fieldOf(rule)).filter(isComplete)
   // Simple filters on the wide row hold one filter per column, so they change by column.
   const changeLive = (field: string, rule: FilterRule | null) =>
-    filters?.onChange(withRule(live, field, rule))
+    filters.onChange(withRule(live, field, rule))
 
   // Aperia: the phone's sheet works on a draft of the filters, taken when it opens. Apply Filters gives it to the list
   // and closes; closing any other way drops it, and the list keeps its filters.
@@ -179,100 +298,59 @@ export function ListToolbar({
   const stepField =
     form === "simple" ? fields.find((field) => field.id === step) : undefined
 
-  const searchField = search && (
-    // On the row it gives up width before a filter wraps to a second line.
-    <InputGroup className="w-full sm:max-w-64 sm:min-w-40 sm:flex-1">
-      <InputGroupAddon>
-        <SearchIcon />
-      </InputGroupAddon>
-      <InputGroupInput
-        data-list-search=""
-        placeholder={search.placeholder}
-        aria-label={search.placeholder}
-        value={search.value}
-        onChange={(event) => search.onChange(event.target.value)}
-      />
-    </InputGroup>
-  )
-  const sorting = sort && <SortControl {...sort} />
-
-  return (
-    <>
-      <div
-        data-slot="list-toolbar"
-        className="flex shrink-0 flex-wrap items-center gap-3 max-sm:hidden"
-      >
-        {searchField}
-        {form === "simple"
-          ? fields.map((field) => (
-              <FilterDropdown
-                key={field.id}
-                field={field}
-                rule={ruleOn(live, field.id)}
-                onChange={(rule) => changeLive(field.id, rule)}
-              />
-            ))
-          : filters && (
-              <FilterBuilder
-                fields={fields}
-                rules={live}
-                onRulesChange={filters.onChange}
-              />
-            )}
-        {(children || sorting || actions) && (
-          <div className="ml-auto flex items-center gap-3">
-            {children}
-            {sorting}
-            {actions && (
-              <div className="flex items-center gap-2">{actions}</div>
-            )}
-          </div>
+  if (place === "bottom") return null
+  if (place === "wide")
+    return (
+      // The Filter button or the fixed controls, on the row. Aperia: `contents`, so fixed controls wrap one by one with
+      // the rest of the row.
+      <div data-slot="list-toolbar-filters" className="contents">
+        {form === "simple" ? (
+          fields.map((field) => (
+            <FilterDropdown
+              key={field.id}
+              field={field}
+              rule={ruleOn(live, field.id)}
+              onChange={(rule) => changeLive(field.id, rule)}
+            />
+          ))
+        ) : (
+          <FilterBuilder
+            fields={fields}
+            rules={live}
+            onRulesChange={filters.onChange}
+          />
         )}
       </div>
-
-      {/* A phone: the slot's controls and the actions, when the list has any; then the search with Filter and Sort as icon
-          buttons. Aperia: no chips for the filters that are on; Filter's count badge says how many, and the sheet lists and
-          clears them. */}
-      <div
-        data-slot="list-toolbar"
-        className="flex shrink-0 flex-col gap-2 sm:hidden"
-      >
-        {(children || actions) && (
-          <div className="flex flex-wrap items-center gap-2">
-            {children}
-            {actions && (
-              <div className="ml-auto flex items-center gap-2">{actions}</div>
+    )
+  return (
+    <>
+      {/* A phone: Filter as an icon button. Aperia: no chips for the filters that are on; Filter's count badge says how
+          many, and the sheet lists and clears them. */}
+      <div data-slot="list-toolbar-filters" className="flex">
+        {fields.length > 0 && (
+          <IconButton
+            label={on.length > 0 ? `Filter, ${on.length} on` : "Filter"}
+            variant="outline"
+            size="icon"
+            className="relative shrink-0"
+            onClick={() => {
+              setDraft(withIds(live))
+              setStep(null)
+              setOpen(true)
+            }}
+          >
+            <FilterIcon />
+            {on.length > 0 && (
+              // Aperia: the library's Badge, pinned to the button's corner.
+              <Badge
+                aria-hidden
+                className="absolute -top-1.5 -right-1.5 tabular-nums"
+              >
+                {on.length}
+              </Badge>
             )}
-          </div>
+          </IconButton>
         )}
-        <div className="flex items-center gap-2">
-          {searchField}
-          {fields.length > 0 && (
-            <IconButton
-              label={on.length > 0 ? `Filter, ${on.length} on` : "Filter"}
-              variant="outline"
-              size="icon"
-              className="relative shrink-0"
-              onClick={() => {
-                setDraft(withIds(live))
-                setStep(null)
-                setOpen(true)
-              }}
-            >
-              <FilterIcon />
-              {on.length > 0 && (
-                // Aperia: the library's Badge, pinned to the button's corner.
-                <Badge
-                  aria-hidden
-                  className="absolute -top-1.5 -right-1.5 tabular-nums"
-                >
-                  {on.length}
-                </Badge>
-              )}
-            </IconButton>
-          )}
-          {sort && <SortControl {...sort} iconOnly />}
-        </div>
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>
@@ -430,7 +508,7 @@ export function ListToolbar({
             >
               <Button
                 onClick={() => {
-                  filters?.onChange(draft)
+                  filters.onChange(draft)
                   setOpen(false)
                 }}
               >
@@ -441,6 +519,71 @@ export function ListToolbar({
         </OwnBodyContext>
       </Sheet>
     </>
+  )
+}
+
+/**
+ * The end of the row: the app's own controls, then `ListToolbarSort` and `ListToolbarActions`. It stays together when
+ * the row wraps. On a phone its Sort joins the search's row, and the app's controls and the actions take the row under it.
+ */
+export function ListToolbarEnd({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const place = usePart("ListToolbarEnd")
+  return (
+    <div
+      data-slot="list-toolbar-end"
+      className={cn(
+        place === "wide"
+          ? "ml-auto flex items-center gap-3"
+          : // On the phone's top row only its Sort shows; the app's controls show on the row under it.
+            place === "top"
+            ? "contents *:not-data-[slot=list-toolbar-sort]:hidden"
+            : "contents",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** The list's Sort (`SortControl`): a button with its order on the row, an icon button on a phone. */
+export function ListToolbarSort(
+  props: React.ComponentProps<typeof SortControl>
+) {
+  const place = usePart("ListToolbarSort")
+  if (place === "bottom") return null
+  return (
+    <div data-slot="list-toolbar-sort" className="contents">
+      <SortControl {...props} iconOnly={place === "top" || props.iconOnly} />
+    </div>
+  )
+}
+
+/**
+ * The list's own actions, such as Import or Add Prospect, with the primary last. On a phone they take a row of their
+ * own at the end, each the same width, in the same order, with the primary last.
+ */
+export function ListToolbarActions({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const place = usePart("ListToolbarActions")
+  if (place === "top") return null
+  return (
+    <div
+      data-slot="list-toolbar-actions"
+      className={cn(
+        "flex items-center gap-2",
+        // Aperia: on a phone, a row of their own in equal columns (a grid: flex would count each button's padding), in
+        // the desktop's order with the primary last. A button in a ReasonTooltip fills its wrapper's column.
+        place === "bottom" &&
+          "grid basis-full auto-cols-fr grid-flow-col *:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
