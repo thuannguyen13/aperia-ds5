@@ -245,8 +245,11 @@ function SheetContent({
               header: [SheetHeader, "sheet-header"],
               footer: [SheetFooter, "sheet-footer"],
               body: "sheet-body",
+              // Aperia: a SheetForm the app puts in its own form component lands in the body, which then neither
+              // pads nor scrolls, so the form's fields scroll and its footer stays at the bottom, as in a FormSheet.
+              // Found by its data-slot, not its element type, so any component may hold it.
               bodyClassName:
-                "flex min-h-0 flex-1 scroll-py-4 flex-col gap-4 overflow-y-auto p-4",
+                "flex min-h-0 flex-1 scroll-py-4 flex-col gap-4 overflow-y-auto p-4 has-[>[data-slot=sheet-form]]:gap-0 has-[>[data-slot=sheet-form]]:overflow-hidden has-[>[data-slot=sheet-form]]:p-0",
               formClassName: "flex min-h-0 flex-1 flex-col",
             })}
         {showCloseButton && (

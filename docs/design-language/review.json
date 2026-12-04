@@ -160,7 +160,7 @@
     },
     "components/button.md": {
       "state": "look-again",
-      "date": "2026-12-01",
+      "date": "2026-12-03",
       "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. On a touch screen every size is at least 40 tall (icon sizes 40 wide); size table has a touch column; xs and icon-sm advice says so. A button in a table row or heading or an item's actions keeps its size on touch and takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Anatomy numbered in reading order: Icon before Label. "
     },
     "components/button-group.md": {
@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-12-01",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. "
+      "date": "2026-12-03",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom."
     },
     "components/popover.md": {
       "state": "look-again",
