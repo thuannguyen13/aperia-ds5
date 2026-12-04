@@ -8,6 +8,7 @@ The library is a toolkit, not a fence. It gives app builders speed, convenience 
 - **Prebuilt, not required.** Every pattern ships ready to use, and its parts stay available, so an app that needs its own piece, such as its own filter, builds it from the parts and the guidance.
 - **Guidance over prevention.** The docs say how a piece should behave, so a piece an app builds still feels like the rest.
 - **A guard stops only what breaks.** A runtime error or a lint error is for a result that is broken: a bug, a lost accessibility, two settings that contradict. A different choice an app makes on purpose gets guidance, not a block.
+- **The look is the exception.** A control's size, a Radix part used in place of the library's component, a native date input, and a deprecated import are app lint errors on purpose, though the result still works. They keep every app looking the same and moving off what is going away, which is what the library is for. The parts and the layout stay open; only the look of a control is held. (Owner, 2026-12-04, after weighing them as warnings.)
 
 Every principle below serves this purpose; one that only restricts is replaced (see Changing the model).
 
