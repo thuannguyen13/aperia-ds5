@@ -329,10 +329,10 @@ export function PageHeaderActions({
       data-slot="page-header-actions"
       // Aperia: in a row of their own the buttons take equal columns (a grid: flex would count each button's padding), in
       // the same order as on the title's line, the primary last, as a list toolbar's actions on a phone. A button in a
-      // ReasonTooltip fills its wrapper's column.
+      // ReasonTooltip fills its wrapper's column (ReasonTooltip).
       className={cn(
         BESIDE_TITLE,
-        "col-start-3 ml-2 flex gap-2 @max-page-sm/page-header:col-start-1 @max-page-sm/page-header:col-end-[-1] @max-page-sm/page-header:row-start-5 @max-page-sm/page-header:row-end-6 @max-page-sm/page-header:mt-4 @max-page-sm/page-header:ml-0 @max-page-sm/page-header:grid @max-page-sm/page-header:auto-cols-fr @max-page-sm/page-header:grid-flow-col @max-page-sm/page-header:*:data-[slot=tooltip-trigger]:*:data-[slot=button]:flex-1",
+        "col-start-3 ml-2 flex gap-2 @max-page-sm/page-header:col-start-1 @max-page-sm/page-header:col-end-[-1] @max-page-sm/page-header:row-start-5 @max-page-sm/page-header:row-end-6 @max-page-sm/page-header:mt-4 @max-page-sm/page-header:ml-0 @max-page-sm/page-header:grid @max-page-sm/page-header:auto-cols-fr @max-page-sm/page-header:grid-flow-col",
         className
       )}
       {...props}
