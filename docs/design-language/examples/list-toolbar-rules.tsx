@@ -6,6 +6,9 @@ import {
   ListToolbar,
   Select,
   SelectContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -45,6 +48,34 @@ function Toolbar({ extra }: { extra?: React.ReactNode }) {
   )
 }
 
+// A list under tabs, with a search and Sort. `addOnTabs` moves Add to the tabs row, the Don't.
+function TabbedList({ addOnTabs }: { addOnTabs?: boolean }) {
+  const [query, setQuery] = useState("")
+  const [sort, setSort] = useState(UNSORTED)
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-4">
+      <Tabs defaultValue="records">
+        <div className="flex items-center gap-2">
+          <TabsList>
+            <TabsTrigger value="records">Records</TabsTrigger>
+            <TabsTrigger value="history">History</TabsTrigger>
+          </TabsList>
+          {addOnTabs && <Button className="ml-auto">Add Record</Button>}
+        </div>
+      </Tabs>
+      <ListToolbar
+        search={{
+          placeholder: "Search records",
+          value: query,
+          onChange: setQuery,
+        }}
+        sort={{ fields: SORT, value: sort, onChange: setSort }}
+        actions={addOnTabs ? undefined : <Button>Add Record</Button>}
+      />
+    </div>
+  )
+}
+
 export const listToolbarRuleExamples = {
   "Build a list's controls with the list toolbar": (
     <DoDont
@@ -72,7 +103,7 @@ export const listToolbarRuleExamples = {
     <DoDont
       stack
       good={<Toolbar />}
-      goodNote="Import and Add Prospect change the list"
+      goodNote="the search, Sort, and actions each change the list"
       bad={
         <Toolbar
           extra={
@@ -88,6 +119,15 @@ export const listToolbarRuleExamples = {
         />
       }
       badNote="a picker of saved views, which sets the page's scope"
+    />
+  ),
+  "Keep list actions in the toolbar": (
+    <DoDont
+      stack
+      good={<TabbedList />}
+      goodNote="Add Record ends the toolbar of the list it adds to"
+      bad={<TabbedList addOnTabs />}
+      badNote="Add Record on the tabs row, away from the list's own toolbar"
     />
   ),
 }

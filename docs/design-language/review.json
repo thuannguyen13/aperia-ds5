@@ -235,8 +235,8 @@
     },
     "components/card.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. "
+      "date": "2026-12-03",
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. Head every card the same way: Add goes in the title row when the card's list has no toolbar."
     },
     "components/item.md": {
       "state": "look-again",
@@ -510,8 +510,8 @@
     },
     "patterns/list-toolbar.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. "
+      "date": "2026-12-04",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone."
     },
     "patterns/filters.md": {
       "state": "look-again",
