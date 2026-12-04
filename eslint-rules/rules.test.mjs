@@ -10,6 +10,7 @@ import motionReduce from "./motion-reduce.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
 import splitContainerStep from "./split-container-step.mjs"
 import toggleGroupRequired from "./toggle-group-required.mjs"
+import partOrder from "./part-order.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
@@ -588,5 +589,34 @@ tester.run("no-children-api", noChildrenApi, {
       errors: [{ messageId: "clone" }],
     },
     { name: "a Fragment check", code: `if (child.type === React.Fragment) open(child)`, errors: [{ messageId: "type" }] },
+  ],
+})
+
+tester.run("part-order", partOrder, {
+  valid: [
+    {
+      name: "a page header's parts in their order",
+      code: `const a = <PageHeader><PageHeaderMedia /><PageHeaderTitle>Cases</PageHeaderTitle><PageHeaderSubtitle /><PageHeaderActions /><PageHeaderMenu /><PageHeaderProperties /></PageHeader>`,
+    },
+    {
+      name: "parts left out, and parts behind a condition, in their order",
+      code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{busy ? null : <PageHeaderActions />}{record && <PageHeaderMenu />}</PageHeader>`,
+    },
+    {
+      name: "the props, with no parts",
+      code: `const a = <PageHeader title="Cases" actions={<Button />} />`,
+    },
+  ],
+  invalid: [
+    {
+      name: "the actions before the title",
+      code: `const a = <PageHeader><PageHeaderActions /><PageHeaderTitle>Cases</PageHeaderTitle></PageHeader>`,
+      errors: [{ messageId: "order" }],
+    },
+    {
+      name: "the properties before the menu, behind a condition",
+      code: `const a = <PageHeader><PageHeaderTitle>Cases</PageHeaderTitle>{shown && <PageHeaderProperties />}<PageHeaderMenu /></PageHeader>`,
+      errors: [{ messageId: "order" }],
+    },
   ],
 })

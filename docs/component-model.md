@@ -34,7 +34,7 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 1. **Parts first.** A component is a root and named parts. The parts own the look, so `className` on a part adjusts layout and never restyles it.
 2. **Behavior lives in the root and reaches the parts through context.** A part works at any depth inside its root. The library never checks a child's element type or position, and never clones the app's children. Cloning its own child for `asChild` is fine.
 3. **Layout that depends on what a component holds is CSS.** A root styles itself with `:has([data-slot=…])`, which works at any depth and on the first frame. Context carries behavior, not layout.
-4. **Props are shortcuts over the parts.** A shortcut renders the same exported parts, so a hand-built version looks the same. A piece is set one way: passing it as a prop and as a part is an error in the types and at runtime.
+4. **Props are shortcuts over the parts.** A shortcut renders the same exported parts, so a hand-built version looks the same. A root takes its props or its parts as children, never both: the types refuse it and the root throws. Mixing would put a part written by hand and one rendered from a prop in an order no one wrote, and screen readers and Tab follow that order. The parts' written order is checked by `aperia-ds5/part-order`.
 5. **One thing, one component.** Behavior added to a component attaches to it through a part that registers with its root, never through a second component beside it.
 6. **Controls stay closed** while nothing inside them is something an app would place differently. When an app needs to arrange its insides, it becomes a compound.
 7. **Open late, never close.** Export a part only when an app needs that arrangement. Closing an open part, or wrapping open parts in a new one, breaks apps.
@@ -68,7 +68,8 @@ Kept as they are, since renaming them breaks apps. New components do not copy th
 - Done: `SheetContent` lays out a `SheetForm` at any depth through `:has([data-slot=sheet-form])`. `Sheet` and `Dialog` run the checks registered with `useBeforeClose`, and their `onBeforeClose`; `SheetForm` registers its unsaved-changes check there. `FormSheet` is deprecated.
 - Done: `SidebarMenuItem` finds a `SidebarTrigger` with CSS, `AppMain` hides the top bar beside a phone bar with CSS instead of cloning it, and `CommandItem` cuts a bare span's text with CSS.
 - Kept on purpose: the panel body. `SheetContent`, `DialogContent`, and `AlertDialogContent` read one level of their children to put what sits between the header and the footer in a body that scrolls. Apps then write shadcn's markup as it is, with no body part to learn, and a `SheetForm` inside the app's own component is found by CSS. An explicit `SheetBody` and `DialogBody` was weighed and turned down: every panel in every app would change, for a limit no app has hit. When an app needs its own scroller, such as a chat or a long virtual list, the panels get an opt-out (`body={false}`), not before. The two files that read children disable `no-children-api` and say why.
-- `PageHeader` and `ListToolbar` export their parts beside their props.
+- Done: `PageHeader` exports `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties`. Its grid places each part, as shadcn's `CardHeader` does, so it reads no children and finds a part inside the app's own component; the props render the same parts.
+- `ListToolbar` exports its parts beside its props.
 
 ## Changing the model
 
