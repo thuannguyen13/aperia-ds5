@@ -78,10 +78,10 @@ Each shared part has one phone layout, set by its component, so a screen adds no
 
 | Part | On a phone | Owner |
 |---|---|---|
-| Page header's buttons | A full-width row under the title, with the primary action first and every button the same width | [Page Header](../patterns/page-header.md) |
+| Page header's buttons | A full-width row under the title, every button the same width, in the same order with the primary action last | [Page Header](../patterns/page-header.md) |
 | Record actions | One More Actions button on the title's line. This holds below the desktop width, so a tablet folds them too. | [Page Header](../patterns/page-header.md) |
 | Page header's properties | Two columns | [Page Header](../patterns/page-header.md) |
-| List toolbar | Two rows, with the list's actions first, then the search with Filter and Sort as icon buttons | [List Toolbar](../patterns/list-toolbar.md) |
+| List toolbar | The search with Filter and Sort as icon buttons first, then the app's control, then the list's actions in a full-width row of equal buttons | [List Toolbar](../patterns/list-toolbar.md) |
 | Filters | Behind one Filter icon button beside the search, in a sheet that covers the screen | [Filters](../patterns/filters.md) |
 | Sort | An icon button that shows a dot while the list is sorted | [Sort](../patterns/sort.md) |
 | Table | Every column stays, and the table scrolls sideways inside its box | [Table](../components/table.md) |

@@ -4,6 +4,7 @@
 
 ### New
 
+- **List toolbar parts:** `ListToolbar` takes its parts as children in place of its props: `ListToolbarSearch`, `ListToolbarFilters` (or the app's own filter), and `ListToolbarEnd` holding the app's controls, `ListToolbarSort` and `ListToolbarActions`. They lay out exactly as the props do and work inside the app's own components. A toolbar takes props or parts, not both; `aperia-ds5/part-order` checks their order.
 - **Page header parts:** `PageHeader` takes its parts as children in place of its props: `PageHeaderMedia`, `PageHeaderTitle`, `PageHeaderSubtitle`, `PageHeaderActions`, `PageHeaderMenu` and `PageHeaderProperties` (with `PageProperty`). They lay out exactly as the props do and work inside the app's own components. A header takes props or parts, not both. `aperia-ds5/part-order` flags parts written out of the header's order, which screen readers and Tab follow.
 - **Before close:** `useBeforeClose(check)`, in any part inside a `Sheet` or `Dialog`, checks before a close users ask for (Cancel, the ×, Escape or a click outside) and hears how they asked: `"cancel"`, `"close-button"`, `"escape"` or `"outside"`. Return false to keep it open. `Sheet` and `Dialog` take the same check as `onBeforeClose`. A close the app makes itself, by setting `open` to false, is not checked.
 - **SheetForm in any sheet:** a `SheetForm` checks for unsaved changes in the `Sheet` it sits in, at any depth, such as inside the app's own form component: a close waits while the save runs, and asks with Unsaved Changes once something was typed. `guard={false}` turns it off.
@@ -11,6 +12,8 @@
 
 ### Changed
 
+- **Page header on a phone:** in a narrow header, the page's buttons keep their order, with the primary action last, as on a wide screen and as a list toolbar's actions on a phone, and take equal widths. The primary used to come first.
+- **List toolbar on a phone:** the search, Filter and Sort come first, then the app's control, then the list's actions in a full-width row of equal buttons. The actions used to sit above the search. Each row is read in the order it shows.
 - **Deprecated `FormSheet`:** build a form sheet as a `Sheet` with `SheetContent`, a `SheetHeader` holding the `SheetTitle`, and the `SheetForm` under it. `FormSheet` still works; `aperia-ds5/eslint` names the replacement.
 - **Pane header:** `AppPaneHeader` is the pane's bar with three slots, as `TopBar` has: `AppPaneHeaderStart`, `AppPaneHeaderContent` and `AppPaneHeaderEnd`. It sits beside `AppPaneContent` in `AppPane`, no longer around it, and it builds no breadcrumb: the app puts its own, from the `Breadcrumb` parts, in `AppPaneHeaderContent`, with the page's title as the last crumb (Page Layout shows it). A pane that is not a page may have no header. The deprecated `AppHeader` keeps 0.4's behavior (`crumbs`, `fallback`, `end`, the page inside it), and `PageCrumb` works only inside it.
 - **Shell names:** `AppHeader` is now `AppPaneHeader`, and `AppContent` is now `AppPaneContent`, since each heads or holds one pane and a split view has several. Every shell part keeps the `App` prefix: `AppMain`, `AppPane`, `AppPaneHeader`, `AppPaneContent`. The old names still work and are deprecated; `aperia-ds5/eslint` names the new one.

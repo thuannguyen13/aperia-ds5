@@ -1,8 +1,8 @@
 // A pattern's parts written out of their order.
 //
 // Catches: a part written straight inside its root before a part that comes ahead of it, such as `PageHeaderActions`
-// before `PageHeaderTitle`. The root's grid puts each part in its place on screen whatever the order, so the page
-// looks right, but screen readers and Tab follow the written order: the actions would be reached before the title.
+// before `PageHeaderTitle`, or `ListToolbarActions` before `ListToolbarSort`. A root may lay each part out in its place
+// on screen whatever the order, but screen readers and Tab follow the written order.
 //
 // Not covered: parts inside a component of the app's own, or in a fragment, a condition or a `.map()` that is not
 // written straight inside the root; the parts there keep their own order.
@@ -17,6 +17,8 @@ export const ORDER = {
     "PageHeaderMenu",
     "PageHeaderProperties",
   ],
+  ListToolbar: ["ListToolbarSearch", "ListToolbarFilters", "ListToolbarEnd"],
+  ListToolbarEnd: ["ListToolbarSort", "ListToolbarActions"],
 }
 
 const nameOf = (element) => (element.openingElement.name.type === "JSXIdentifier" ? element.openingElement.name.name : undefined)
@@ -38,7 +40,7 @@ export default {
     schema: [],
     messages: {
       order:
-        "`{{part}}` comes before `{{previous}}` here, but `{{root}}` shows it after. Write the parts in the order the header shows them ({{order}}): screen readers and Tab follow the written order, not the layout.",
+        "`{{part}}` comes before `{{previous}}` here, but `{{root}}` shows it after. Write the parts in the order `{{root}}` shows them ({{order}}): screen readers and Tab follow the written order, not the layout.",
     },
   },
   create(context) {

@@ -80,8 +80,8 @@
     },
     "foundations/screen-sizes.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. Typed text row: 16 on touch, 14 with a mouse, at every width."
+      "date": "2026-12-04",
+      "note": "A link to the removed Tables page now points to Data Table or Table. Phone: the phone bar, the pane as a card, and the back link. The pane header row links Breadcrumb's phone rule. Typed text row: 16 on touch, 14 with a mouse, at every width. The list toolbar's phone row order changed: search, Filter and Sort first; the actions last, full width. Page header's buttons on a phone: same order, primary last."
     },
     "foundations/color.md": {
       "state": "changed",
@@ -496,7 +496,7 @@
     "patterns/page-header.md": {
       "state": "look-again",
       "date": "2026-12-04",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both."
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths."
     },
     "patterns/charts.md": {
       "state": "look-again",
@@ -511,7 +511,7 @@
     "patterns/list-toolbar.md": {
       "state": "look-again",
       "date": "2026-12-04",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone."
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone. The phone layout: search, Filter and Sort first, then the app's control, then the actions in a full-width row of equal buttons. Composition: the toolbar can be written with its parts, never with props too."
     },
     "patterns/filters.md": {
       "state": "look-again",

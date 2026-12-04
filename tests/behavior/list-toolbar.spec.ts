@@ -361,3 +361,121 @@ test.describe("A filter's choices panel", () => {
     expect(grown.fits).toBe(true)
   })
 })
+
+// ListToolbar takes its props or its parts (docs/component-model.md, principle 4). Below sm it renders each of the
+// phone's two rows on its own, so each is read in the order it shows: the search, Filter and Sort, then the app's
+// controls and the actions.
+test.describe("The list toolbar's parts", () => {
+  const PARTS = "tests-list-toolbar-parts--props-and-parts"
+  // The visible controls of a toolbar, each with its name and its box from the toolbar's corner, in the markup's order.
+  const controls = (page: import("@playwright/test").Page, id: string) =>
+    page.locator(`#${id}`).evaluate((root) => {
+      const bar = [...root.querySelectorAll("[data-slot=list-toolbar]")].find(
+        (each) => each.getClientRects().length > 0
+      )!
+      const edge = bar.getBoundingClientRect()
+      return [...bar.querySelectorAll<HTMLElement>("input, button")]
+        .filter((each) => each.getClientRects().length > 0)
+        .map((each) => {
+          const box = each.getBoundingClientRect()
+          return {
+            name: each.getAttribute("aria-label") || each.textContent!.trim(),
+            x: Math.round(box.left - edge.left),
+            y: Math.round(box.top - edge.top),
+            w: Math.round(box.width),
+            right: Math.round(edge.right - box.right),
+          }
+        })
+    })
+
+  for (const [screen, width] of [
+    ["a desktop", 1280],
+    ["a phone", 390],
+  ] as const)
+    test(`A toolbar written with its parts, its end inside the app's own component, lays out as one written with its props, on ${screen}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await openStory(page, PARTS)
+      expect(await controls(page, "parts")).toEqual(
+        await controls(page, "props")
+      )
+    })
+
+  test("On a phone, the search, Filter and Sort share the first row; the app's control and the actions follow, each once, and are read in the order they show", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await openStory(page, PARTS)
+    const shown = await controls(page, "parts")
+    expect(shown.map((each) => each.name)).toEqual([
+      "Search prospects",
+      "Filter",
+      "Sort",
+      "Table",
+      "Board",
+      "Import",
+      "Add Prospect",
+    ])
+    const rows = [...new Set(shown.map((each) => each.y))]
+    expect(rows, "three rows, top to bottom in the order read").toEqual(
+      [...rows].sort((a, b) => a - b)
+    )
+    for (const row of rows) {
+      const xs = shown.filter((each) => each.y === row).map((each) => each.x)
+      expect(xs, "left to right in the order read").toEqual(
+        [...xs].sort((a, b) => a - b)
+      )
+    }
+    expect(
+      shown
+        .filter((each) => each.name !== "Table" && each.name !== "Board")
+        .slice(0, 3)
+        .every((each) => each.y === shown[0].y),
+      "the search, Filter and Sort on the first row"
+    ).toBe(true)
+  })
+
+  test("On a phone, the actions take a row of their own, each the same width, in the desktop's order with the primary last", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await openStory(page, PARTS)
+    const shown = await controls(page, "parts")
+    const [importButton, add] = shown.slice(-2)
+    expect(importButton.name).toBe("Import")
+    expect(add.name).toBe("Add Prospect")
+    expect(importButton.y, "one row").toBe(add.y)
+    expect(importButton.x, "from the toolbar's left edge").toBe(0)
+    expect(add.right, "to its right edge").toBe(0)
+    expect(
+      Math.abs(importButton.w - add.w),
+      "the same width"
+    ).toBeLessThanOrEqual(1)
+  })
+
+  test("On a phone, a toolbar with no app control and no actions is one row", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await openStory(page, PHONE_STORY)
+    const height = await page
+      .locator("[data-slot=list-toolbar]")
+      .filter({ visible: true })
+      .evaluate((bar) => Math.round(bar.getBoundingClientRect().height))
+    expect(height).toBe(32)
+  })
+
+  test("A part outside a list toolbar, and a toolbar given both its props and a part, each stop with an error that says what to do", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-list-toolbar-parts--part-outside")
+    await expect(page.getByRole("alert")).toHaveText(
+      "ListToolbarActions must be inside a ListToolbar."
+    )
+    await openStory(page, "tests-list-toolbar-parts--prop-and-parts")
+    await expect(page.getByRole("alert")).toContainText(
+      "ListToolbar takes its props or its parts, not both"
+    )
+  })
+})

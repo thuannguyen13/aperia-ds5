@@ -613,7 +613,7 @@ test.describe("The page header's media", () => {
 // The page header wraps by its own width, not the screen's (owner, 2026-12-02; reported by Titan: in a 512px pane on a
 // desktop screen the actions stayed on the title's line and cut the title short).
 test.describe("The page header in a narrow pane", () => {
-  test("Below 640px wide, as on a phone, the page's actions leave the title's line and share a row under it, with the primary action first", async ({
+  test("Below 640px wide, as on a phone, the page's actions leave the title's line and share a row under it in equal columns, in the same order with the primary action last", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -621,14 +621,18 @@ test.describe("The page header in a narrow pane", () => {
     const look = (pane: string) =>
       page.locator(`#${pane} [data-slot=page-header]`).evaluate((header) => {
         const title = header.querySelector("h1")!
-        const buttons = [...header.querySelectorAll("button")].map((b) =>
-          b.getBoundingClientRect()
-        )
+        const all = [...header.querySelectorAll("button")]
+        const buttons = all.map((b) => b.getBoundingClientRect())
         const t = title.getBoundingClientRect()
         const list = header.querySelector("dl")!
         return {
           below: buttons.every((b) => b.top >= t.bottom),
           widths: buttons.map((b) => Math.round(b.width)),
+          // The buttons' names, left to right.
+          order: all
+            .map((b, at) => [b.textContent!.trim(), buttons[at].left] as const)
+            .sort((a, b) => a[1] - b[1])
+            .map(([name]) => name),
           row: Math.round(header.getBoundingClientRect().width),
           cut: title.scrollWidth > title.clientWidth,
           properties: getComputedStyle(list).display,
@@ -640,16 +644,19 @@ test.describe("The page header in a narrow pane", () => {
       "in a narrow pane, the actions sit under the title"
     ).toBe(true)
     expect(narrow.cut, "and the title is not cut short").toBe(false)
-    // A button in a ReasonTooltip takes its share too (reported by Titan, 2026-12-02: it kept its own width). A longer
-    // label keeps its whole text, so the shares are close, not equal.
+    // A button in a ReasonTooltip takes its share too (reported by Titan, 2026-12-02: it kept its own width).
     expect(
       Math.abs(narrow.widths[0] + narrow.widths[1] + 8 - narrow.row),
       `the buttons fill the row: ${narrow.widths}`
     ).toBeLessThanOrEqual(2)
     expect(
       Math.abs(narrow.widths[0] - narrow.widths[1]),
-      "in close shares"
-    ).toBeLessThanOrEqual(40)
+      "in equal shares"
+    ).toBeLessThanOrEqual(1)
+    expect(narrow.order, "in the same order, the primary last").toEqual([
+      "Open in VisionWeb",
+      "Edit Case",
+    ])
     expect(narrow.properties, "the properties sit in two columns").toBe("grid")
     const wide = await look("wide")
     expect(wide.below, "in a wide pane they stay on the title's line").toBe(
