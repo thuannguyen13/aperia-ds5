@@ -129,10 +129,18 @@ export function prereleaseTag(pre) {
 
 /** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
 /** Files in the package that apps never need, such as a test file (eslint-config/config.test.mjs shipped in 0.4.2). */
+// Files an app's agent reads from node_modules: the skill sends it to the changelog when the app is newer than the pages.
+const PACKED = ["CHANGELOG.md", "plugins/aperia-ds5/skills/design/SKILL.md"]
+
 export function packProblems(files) {
-  return files
-    .filter((f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f))
-    .map((f) => `${f} is in the package but is a test. Leave it out with a "!" pattern in package.json "files".`)
+  return [
+    ...files
+      .filter((f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f))
+      .map((f) => `${f} is in the package but is a test. Leave it out with a "!" pattern in package.json "files".`),
+    ...PACKED.filter((f) => !files.includes(f)).map(
+      (f) => `${f} is missing from the package. The skill tells an app's agent to read it from node_modules; add it to package.json "files".`,
+    ),
+  ]
 }
 
 export function publishProblems({ version, branch, clean, npmTag }) {

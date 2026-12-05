@@ -17,7 +17,7 @@ The pages are Markdown on the docs site. A change to a page reaches every app at
 
 Get each page whole. With a shell, fetch it with `curl -sL <url>`. With only a web-fetch tool, ask the tool for the page's full text, word for word. Never work from a summary of a page with Rules, Behavior, or Reference, because a summary drops rules.
 
-**Version.** Read `version` in the app's `node_modules/aperia-ds5/package.json` and compare it with the index's. When the app's version is older, a page may name a component or a prop the app does not have yet. Check what exists in the installed types, `node_modules/aperia-ds5/dist/*.d.ts`. Tell the user to upgrade aperia-ds5 before you follow guidance that depends on something missing.
+**Version.** Read `version` in the app's `node_modules/aperia-ds5/package.json` and compare it with the index's. When the app's version is older, a page may name a component or a prop the app does not have yet. Check what exists in the installed types, `node_modules/aperia-ds5/dist/*.d.ts`. Tell the user to upgrade aperia-ds5 before you follow guidance that depends on something missing. When the app's version is newer, such as a beta, the pages do not cover its changes yet: read the Unreleased section and the app's version's section of `node_modules/aperia-ds5/CHANGELOG.md`, and check the installed types, before you follow a page that the changelog says has changed.
 
 **Preview.** A page whose entry ends with "Preview." is not reviewed yet, and its guidance may still change. Follow it, and where two pages disagree, follow the one that is not marked Preview. A page whose entry ends with "Preview, usage only." has no written guidance: use that component as its usage and props show, and invent no rules for it.
 

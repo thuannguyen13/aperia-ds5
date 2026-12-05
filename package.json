@@ -12,6 +12,7 @@
     "plugins/aperia-ds5/.claude-plugin/plugin.json",
     "plugins/aperia-ds5/skills/design/SKILL.md",
     "bin",
+    "CHANGELOG.md",
     "eslint-config",
     "!**/*.test.mjs",
     "eslint-rules/button-size-in-context.mjs",
