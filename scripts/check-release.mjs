@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 
-import { latestRelease, publishProblems, releaseProblems } from "./release-rules.mjs"
+import { latestRelease, packProblems, publishProblems, releaseProblems } from "./release-rules.mjs"
 
 const git = (...args) => execFileSync("git", args).toString().trim()
 const version = JSON.parse(readFileSync("package.json", "utf8")).version
@@ -18,6 +18,9 @@ if (tags.includes(`v${version}`) && git("rev-list", "-n", "1", `v${version}`) !=
   problems.push(`v${version} is already released (tag v${version}). Bump package.json's version.`)
 }
 problems.push(...releaseProblems({ version, previous: latestRelease(tags, version), changelog }))
+// What npm would pack, read without running any script (prepublishOnly runs this file).
+const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"]).toString())[0].files.map((f) => f.path)
+problems.push(...packProblems(packed))
 
 if (!process.argv.includes("--rules-only")) {
   problems.push(
