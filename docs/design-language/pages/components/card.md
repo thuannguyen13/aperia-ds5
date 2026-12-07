@@ -113,6 +113,7 @@ When a figure is wider than its tile, make the figure smaller, never cut or brok
 - A [`Table`](table.md) goes straight inside the card, with no `CardContent`. Other content goes in `CardContent`.
 - [`DataTable`](data-table.md) draws the box around its table itself, so a list page's table takes no `Card` around it.
 - When a card holds a list that runs past one page, put its pager in the card's footer, as Data Table does. That footer keeps the card's `card` fill rather than the muted one, and is as tall as a row, so it reads as the end of the list. Any other card uses its footer only for a line about the card.
+- A switch between layouts of the card's content, such as Chart and Grid, goes in `CardAction`, as the rule to give each control one place on [App Shell](../foundations/app-shell.md) sets.
 - [`Tabs`](tabs.md) go in `CardContent`.
 - An [`ItemGroup`](item.md) goes straight in the card, with no negative margins.
 - Set a part apart inside a card with `bg-muted/50`. The fill runs from edge to edge, and the part's text keeps the title's line with `px-4`.

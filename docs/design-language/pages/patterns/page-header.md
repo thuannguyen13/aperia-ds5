@@ -44,7 +44,7 @@ Write the page's name only in its page header's title, which also fills the last
 
 ### Keep the header to the page's name, actions, and facts
 
-Put tiles, toolbars, tabs, and cards after the page header. A list's filters go in its [list toolbar](list-toolbar.md). A control that changes everything the page shows, such as a date range, sits among the header's actions, before the buttons. See the rule on giving each action one place on [App Shell](../foundations/app-shell.md).
+Put tiles, toolbars, tabs, and cards after the page header. A list's filters go in its [list toolbar](list-toolbar.md). A control that changes everything the page shows, such as a date range, sits among the header's actions, before the buttons. See the rule to give each control one place on [App Shell](../foundations/app-shell.md).
 
 - **Do:** Put a control that changes the whole page among the header's actions, such as a date range.
 - **Don't:** Put a filter for one list in the header, such as a stage filter over a list of prospects.

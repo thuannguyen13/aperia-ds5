@@ -31,12 +31,12 @@ The design language serves Aperia's enterprise apps in finance and AI, where use
 
 - **Recognizably Aperia.** Every app has the same shell, patterns, and copy ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 - **Calm and dense.** Content is the loudest thing on screen, and the primary blue marks the main action ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md)).
-- **One way to do each thing.** The same concept gets the same control, and each action has one place ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
+- **One way to do each thing.** The same concept gets the same control, and each action and control has one place ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 - **Nothing moves unexpectedly** ([Loading](https://aperia-ds5.vercel.app/llms/foundations/loading.md), [Empty States](https://aperia-ds5.vercel.app/llms/foundations/empty-states.md)).
 - **Say only what users need to act** ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
 - **Alignment is the taste** ([Spacing and Sizes](https://aperia-ds5.vercel.app/llms/foundations/spacing-and-sizes.md)).
 
-The pages hold principles, not strict laws, and [How binding each section is](#how-binding-each-section-is) says which sections an app must follow. When no page covers a case, choose what keeps the spirit.
+The pages hold principles, not strict laws, and [How binding each section is](#how-binding-each-section-is) says which sections an app must follow. When no page covers a case, follow [When no rule covers a case](https://aperia-ds5.vercel.app/llms/overview.md) on Overview, and say in the change which page the choice came from.
 
 ## What the app owns
 

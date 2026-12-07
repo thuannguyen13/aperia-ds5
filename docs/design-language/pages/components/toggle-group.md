@@ -124,10 +124,11 @@ It fits a switch between layouts of the same content, such as Board, Timeline, a
 |---|---|
 | Use `0` for a choice that reads as one control, such as Day, Week, and Month. | Joined options show that they belong to one choice. |
 | Leave the spacing at `2` for options in a toolbar, such as a switch between layouts. | The gap lets each option read as its own button next to the toolbar's other controls. |
+| Use `0` and `outline` for a group alone in a title row, such as Chart and Grid in a card's title. | With nothing beside it, joined options read as one control, and the border shows they can be pressed. |
 
 ## Composition
 
-- A switch between a list's layouts goes in the [List Toolbar](list-toolbar.md). Write each option's label as [Copy](../foundations/copy.md) sets.
+- A switch between a list's layouts goes in the [List Toolbar](list-toolbar.md). With no list toolbar, a switch goes at the end of the title row of what it lays out, such as a card's `CardAction`, as the rule to give each control one place on [App Shell](../foundations/app-shell.md) sets. Write each option's label as [Copy](../foundations/copy.md) sets.
 - A group is a `ToggleGroup` of `ToggleGroupItem`s, each with a `value`. Set `variant`, `size`, and `spacing` on the group, not on each option.
 - A group takes an `aria-label` that names what it switches, such as "Layout".
 - A group of one choice that keeps one option on, such as a switch between layouts, takes `required`. Pressing the option that is on then sends no change.

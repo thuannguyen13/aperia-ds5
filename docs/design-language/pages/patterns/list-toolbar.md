@@ -71,7 +71,7 @@ A toolbar built by hand has no phone layout and puts its controls where no other
 
 ### Keep the toolbar to controls that change the list
 
-Put only controls that change the list in its toolbar, such as its search, filters, Sort, and actions. A control that sets the page's scope belongs to the page, above the toolbar.
+Put only controls that change the list in its toolbar, such as its search, filters, Sort, and actions. A control that sets the scope of the page or of the list, such as a date range that sets which records load, belongs to the row that heads what it scopes, above the toolbar, as the rule to give each control one place on [App Shell](../foundations/app-shell.md) sets. When Clear All must not remove a control, it sets a scope and is not a filter.
 
 - **Do:** Put the controls that change the list in the toolbar, such as the search and Sort.
 - **Don't:** Put a control that sets the page's scope in the toolbar, such as a picker of saved views or a report's date.

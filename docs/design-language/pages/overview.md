@@ -22,6 +22,16 @@ A page marked Preview has guidance that may still change. It leaves Preview when
 
 A pattern's own component, such as the list toolbar, is not in the Components index. Its examples and props are on its pattern's Code tab.
 
+## When no rule covers a case
+
+When no page has a rule for what is being built, work it out in this order:
+
+1. Name what it does, not what it is, such as "a control that changes how one card shows its content". Then look for the rule for that kind of thing. [Choosing a place](foundations/app-shell.md#choosing-a-place) on App Shell says where most things go.
+2. Follow the closest case the pages show. A switch in a card's title row follows the same rule as an action in that row.
+3. Keep the Principles of the nearest page. They hold where its rules do not match.
+4. When two answers fit, take the plainer one. Use the component as it ships, in the place users already look, with no new look.
+5. Name the page the choice came from in the app's change, and propose the missing rule as below, so the next team does not have to guess.
+
 ## Proposing a change
 
 Raise a change as an issue in the [aperia-ds5 repository](https://github.com/thuannguyen13/aperia-ds5/issues), the shared library, not in one app, so every app gets the fix. A good request names the page and the rule, gives a Do and a Don't, and states any exception with its condition.

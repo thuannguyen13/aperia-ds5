@@ -35,8 +35,8 @@
   "pages": {
     "overview.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "Adds one sentence on what a page marked Preview means."
+      "date": "2026-12-07",
+      "note": "Adds one sentence on what a page marked Preview means. New section: When no rule covers a case, five steps."
     },
     "get-started/for-designers.md": {
       "state": "reviewed",
@@ -71,7 +71,7 @@
     "foundations/app-shell.md": {
       "state": "look-again",
       "date": "2026-12-07",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone. A record opens on its own page from a link; new rule Give each record its own page. Split view is experimental, only from the medium width; the rule Show a record's details in a pane beside its list is now Show split-view details in a pane."
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone. A record opens on its own page from a link; new rule Give each record its own page. Split view is experimental, only from the medium width; the rule Show a record's details in a pane beside its list is now Show split-view details in a pane. Give each action one place is now Give each control one place: actions, scope controls and layout switches share the nearest-row ladder; a phone gives a control its own row. Choosing a place has one general row for them."
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -175,8 +175,8 @@
     },
     "components/toggle-group.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. "
+      "date": "2026-12-07",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. A switch with no list toolbar goes at the end of its title row; alone in a title row it is outline with spacing 0."
     },
     "components/dropdown-menu.md": {
       "state": "look-again",
@@ -235,8 +235,8 @@
     },
     "components/card.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. Head every card the same way: Add goes in the title row when the card's list has no toolbar."
+      "date": "2026-12-07",
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. Head every card the same way: Add goes in the title row when the card's list has no toolbar. A layout switch goes in CardAction."
     },
     "components/item.md": {
       "state": "look-again",
@@ -275,8 +275,8 @@
     },
     "components/tabs.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). New rule: Put a view's action on the tabs."
+      "date": "2026-12-07",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen each tab is 40 tall and the track grows. Touch spec is now look 36, tap 40 (rows 36, flush). New rule: Put a view's action on the tabs. Put a view's action on the tabs is now Put a view's controls on the tabs: a scope or layout control for one view goes there even with a toolbar."
     },
     "components/app-shell.md": {
       "state": "look-again",
@@ -495,8 +495,8 @@
     },
     "patterns/page-header.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A control that changes the whole page, such as a date range, now sits among the header's actions (owner, 2026-12-04)."
+      "date": "2026-12-07",
+      "note": "A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A principle no longer assumes an optional part. Principles rewritten to the new standard; specifics moved to Composition; \"users\" for people. Anatomy numbered in reading order: Actions and Record actions before Subtitle. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. The header wraps by its own width, below 640px, so it wraps in a narrow pane as on a phone. Composition: the header can be written with its parts instead of its props, never both. On a phone the buttons keep their order, primary last, in equal widths. A control that changes the whole page, such as a date range, now sits among the header's actions (owner, 2026-12-04). Points to Give each control one place."
     },
     "patterns/charts.md": {
       "state": "look-again",
@@ -510,8 +510,8 @@
     },
     "patterns/list-toolbar.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone. The phone layout: search, Filter and Sort first, then the app's control, then the actions in a full-width row of equal buttons. Composition: the toolbar can be written with its parts, never with props too."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. When to use covers any list and links Data Table. No noun for the count. New rule for review: Keep list actions in the toolbar (the whole list's actions, Add too; Add moves to the empty state while the list has no records). Keep the toolbar to controls that change the list now says only what stays out (scope controls); where the list's actions go is the new rule alone. The phone layout: search, Filter and Sort first, then the app's control, then the actions in a full-width row of equal buttons. Composition: the toolbar can be written with its parts, never with props too. A scope control, of the page or of the list, goes on the row that heads it; Clear All tells a scope from a filter."
     },
     "patterns/filters.md": {
       "state": "look-again",

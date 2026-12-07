@@ -73,7 +73,7 @@ function ViewAction({ onTabs }: { onTabs?: boolean }) {
 }
 
 export const tabsExamples = {
-  "Put a view's action on the tabs": (
+  "Put a view's controls on the tabs": (
     <DoDont
       good={<ViewAction onTabs />}
       goodNote="Add Note ends the tabs row and shows only with Notes; select Calls to see it go."
