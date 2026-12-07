@@ -289,6 +289,50 @@ test.describe("A filter's choices panel", () => {
     expect(rows[1].top - rows[0].top).toBe(32)
   })
 
+  /** Each choice's box and words, against the middle of its row: how far off each sits, rounded to a pixel. */
+  const offCenter = (panel: import("@playwright/test").Locator) =>
+    panel.locator("[data-slot=field]").evaluateAll((all) =>
+      all.slice(0, 3).map((row) => {
+        const middle = (element: Element) => {
+          const box = element.getBoundingClientRect()
+          return box.top + box.height / 2
+        }
+        const words = row.querySelector("[data-slot=field-label] span")!
+        const range = document.createRange()
+        range.selectNodeContents(words)
+        const text = range.getBoundingClientRect()
+        return {
+          box: Math.round(middle(row.querySelector("[role=checkbox]")!) - middle(row)),
+          words: Math.round(text.top + text.height / 2 - middle(row)),
+        }
+      })
+    )
+
+  test("Each choice's box and words sit in the middle of its row", async ({ page }) => {
+    const panel = await openPanel(page, /^Parameter:/)
+    for (const row of await offCenter(panel)) {
+      expect(Math.abs(row.box), "the box").toBeLessThanOrEqual(1)
+      expect(Math.abs(row.words), "the words").toBeLessThanOrEqual(1)
+    }
+  })
+
+  test.describe("on a touch screen", () => {
+    test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true })
+    test("Each choice's box and words sit in the middle of its row, 36 tall on touch", async ({ page }) => {
+      await openStory(page, "tests-list-toolbar--choice-lists")
+      await page.getByRole("button", { name: /^Filter/ }).tap()
+      await page.getByRole("button", { name: /^Parameter:/ }).tap()
+      const panel = page.locator("[data-slot=popover-content]").last()
+      await expect(panel.getByRole("checkbox").first()).toBeVisible()
+      await settle(page)
+      expect(await panel.locator("[data-slot=field]").first().evaluate((row) => row.getBoundingClientRect().height)).toBe(36)
+      for (const row of await offCenter(panel)) {
+        expect(Math.abs(row.box), "the box").toBeLessThanOrEqual(1)
+        expect(Math.abs(row.words), "the words").toBeLessThanOrEqual(1)
+      }
+    })
+  })
+
   test("The panel's shadow shows on every side: nothing around it clips it, and it keeps 8 from the screen's edge", async ({
     page,
   }) => {
