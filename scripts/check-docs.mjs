@@ -6,8 +6,8 @@
 //   node scripts/check-docs.mjs --errors    errors only, no warnings
 // An error breaks the standard for certain. A warning is worth a look but can be right as it is (a rule with no live
 // example yet, a section a page adds of its own). It exits 1 when any error is found.
-// The pages listed in docs/design-language/converted-pages.json also get the writing checks of the template's Writing
-// section as errors: hedge words, contractions, sentences over 30 words, colons inside a sentence, a numbered rule,
+// The pages listed in docs/design-language/converted-pages.json also get the writing checks of
+// docs/guidelines/writing.md as errors: hedge words, contractions, sentences over 30 words, colons inside a sentence, a numbered rule,
 // and a lead that names props, ARIA, or values. Rules have no numbers, so a citation by page and number ("Page Layout
 // 5") is an error on every page: a page links the page that owns a rule and names the rule in words.
 // scripts/check-docs.test.mjs holds a fail case and a pass case for each check (node --test scripts/check-docs.test.mjs).
@@ -422,7 +422,7 @@ function sentenceSpans(text) {
 
 // ── The writing checks of a converted page ──────────────────────────────────────────────────────────────────────────
 
-/** Words the template's Writing section leaves out: the section a statement sits in says how binding it is. */
+/** Words docs/guidelines/writing.md leaves out: the section a statement sits in says how binding it is. */
 const HEDGE =
   /\b(?:should(?!n['’]t)|might|tr(?:y|ies|ying) to|consider(?:s|ed|ing)?|we recommend|recommended|ideally|whenever possible)\b/gi
 const SOFT_HEDGE = /\brequired\b/gi

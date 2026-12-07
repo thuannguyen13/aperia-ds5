@@ -41,8 +41,8 @@ Values live only in `styles/base.css`, and a rule lives on exactly one page; oth
 # Title
 Lead.
 
-## When to use         optional, bullets, on a component that has similar ones
-## When not to use     optional, bullets that each link the component that fits instead
+## When to use         bullets; on a component that has similar ones, both these sections are required
+## When not to use     bullets that each link the component that fits instead
 ## Principles          required on a shared page, optional on a component file
 ## Behavior            optional, under up to three ### headings
 ## The app decides     optional, bullets
@@ -53,7 +53,7 @@ Lead.
 ## Composition         required on a component file with guidance, optional elsewhere
 ```
 
-A page holds nothing else: no How it looks and behaves, What is available, or In code. In Storybook, an Anatomy, when the page has one, opens the Overview right under the lead, and the live states sit under Behavior's "States and feedback", or close Guidelines on a page with no Behavior (section 5).
+A page holds nothing else: no How it looks and behaves, What is available, or In code. In Storybook, an Anatomy, when the page has one, opens the Overview right under the lead, and the live states sit under Behavior's "States and feedback", or close Guidelines on a page with no "States and feedback" heading (section 5).
 
 **Not every page has an Anatomy.** Draw one only when the subject has parts users need to name to design or build with it: a component with several parts, such as a card or a toast, or a composed region, such as the app shell or a page's layout. A page about a rule, a scale, or a convention, such as Color, Typography, Spacing, Copy, or Loading, has none; its live examples show it. A drawing that only labels one element, or repeats a part list the Reference already holds, is left out.
 
@@ -101,8 +101,7 @@ Add both to a component that has similar ones, on the Overview tab after Anatomy
 
 ## When not to use
 - For more than 10 options, which users search rather than scan, use a [Combobox](combobox.md).
-- For a yes or no, which is one state rather than a pick among options, use a [Checkbox](checkbox.md) or a
-  [Switch](switch.md).
+- For a yes or no, which is one state rather than a pick among options, use a [Checkbox](checkbox.md) or a [Switch](switch.md).
 ```
 
 ### Principles
@@ -201,7 +200,7 @@ How the pages are written (the six standards, the house style and its checks, wh
 | Tab | Holds |
 |---|---|
 | Overview | Anatomy (when the page has one), When to use, When not to use, Principles, The app decides, Options, and Choosing a … |
-| Guidelines | Behavior, with the live states under "States and feedback", then Rules beside their live pairs, then Reference, then States on a page with no Behavior |
+| Guidelines | Behavior, with the live states under "States and feedback", then Rules beside their live pairs, then Reference, then States on a page with no "States and feedback" heading |
 | Code | Composition, then a component's Usage, Examples, and Props |
 
 A page's tabs come from its folder, not its headings. A component file with no guidance shows its lead, Usage, Examples and Props with no tabs; a Get Started page shows as one page. `SkillDoc` (`skill-doc.tsx`) renders each page through a `?raw` import, so Storybook never holds a copy of the text. Anatomy and States live only in the `.mdx` (`after.Anatomy` with its own `legend`, `after.States`), never in the `.md`. A pair too wide for half the page takes `stack`. A story's `Canvas` goes inside `Captioned` (`blocks.tsx`) with one line that says what it shows, and the `.md` never points at an example, because agents read it outside Storybook.
@@ -241,7 +240,7 @@ A page's tabs come from its folder, not its headings. A component file with no g
 | A class recipe with no component behind it, such as `-mx-3` on `Item` in a card. | Not on a shared page. List it for the page that builds the recipe. |
 | A token choice for something the library has no component for. | Keep it in Composition, with the token's name and without its value. |
 | The page has no real rule. | Leave out Rules. |
-| Word target exceeded. | Cut repeats and looks first. Keep every real rule and every behavior a user needs, and report the count. |
+| Page over its length (writing.md, What is an error and what is a warning). | Cut repeats and looks first. Keep every real rule and every behavior a user needs, and report the count. |
 
 **How to say it**
 
