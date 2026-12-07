@@ -11,7 +11,7 @@ import {
 } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
-// Dialog: docs/design-language/pages/components/dialog.md, Behavior. Each title is the page's sentence.
+// Dialog: site/content/components/dialog.md, Behavior. Each title is the page's sentence.
 // Stories: components/ui/dialog/dialog.stories.tsx. Sizes has three triggers (Default, Large, Extra Large); Unsaved
 // Input opens Send Back on load with `dirty` set once something is typed, and its action runs for 1.5 seconds; Working
 // holds Send Back in `pending`.

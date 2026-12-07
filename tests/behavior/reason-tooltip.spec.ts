@@ -1,6 +1,6 @@
 import { test, expect, openStory } from "../support"
 
-// Reason Tooltip (docs/design-language/pages/foundations/disabled-with-a-reason.md): its trigger fills a row it wraps
+// Reason Tooltip (site/content/foundations/disabled-with-a-reason.md): its trigger fills a row it wraps
 // and hugs a single control it wraps. Tests/Reason Tooltip's Around A Control: a horizontal Field with no tooltip
 // (plain), one with a ReasonTooltip around its Checkbox alone (box), and a ReasonTooltip around a whole row (row).
 

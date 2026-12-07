@@ -1,6 +1,6 @@
 import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
-// Calendar: docs/design-language/pages/components/calendar.md, Behavior. Each title is the page's sentence.
+// Calendar: site/content/components/calendar.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/calendar): Default (one day, today picked), With Dropdown Caption (the month and year as
 // lists, today picked), No Outside Days (nothing picked).
 //

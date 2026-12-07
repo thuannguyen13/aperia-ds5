@@ -23,14 +23,14 @@ const storyIdOf = (title: string) =>
 /**
  * A component's story address from its name and the story's part of the address, such as
  * `componentStory("Combobox", "multiple")` for components-selection-combobox--multiple. The group comes from the site
- * map (docs/design-language/site.ts), so a test never names it, and moving a component to another group breaks no test.
+ * map (site/src/site.ts), so a test never names it, and moving a component to another group breaks no test.
  */
 export function componentStory(name: string, story: string) {
   const components = sections.find((s: { title: string }) => s.title === "Components")
   const group = components?.groups.find((g: { pages: { name?: string }[] }) =>
     g.pages.some((p) => p.name === name)
   )
-  if (!group) throw new Error(`${name} is not a component in docs/design-language/site.ts: use its name as the sidebar shows it`)
+  if (!group) throw new Error(`${name} is not a component in site/src/site.ts: use its name as the sidebar shows it`)
   return `${storyIdOf(`Components/${group.title}/${name}`)}--${story}`
 }
 

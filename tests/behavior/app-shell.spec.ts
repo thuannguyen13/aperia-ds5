@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, boxOf, settle } from "../support"
 
-// App Shell: docs/design-language/pages/foundations/app-shell.md, Principles ("A sheet, a dialog, and a toast belong to
+// App Shell: site/content/foundations/app-shell.md, Principles ("A sheet, a dialog, and a toast belong to
 // the window, not to a pane"). Each title is the page's sentence.
 // Stories: Tests/App Shell (tests/behavior/stories/app-shell.stories.tsx) has a sidebar and two panes side by side,
 // with the buttons that open a sheet, a dialog and a toast in the first pane. The window is 1440 x 900.
@@ -122,7 +122,7 @@ test.describe("Overlays belong to the window", () => {
   })
 })
 
-// Touch targets in the pane header and the top bar (docs/design-language/pages/components/app-shell.md and
+// Touch targets in the pane header and the top bar (site/content/components/app-shell.md and
 // top-bar.md, Behavior). A Chromium context with `isMobile` and `hasTouch` reports `pointer: coarse`. Heights are the
 // inner box (`clientHeight`), without the pane header's divider.
 const BESIDE = componentStory("App Shell", "top-bar-beside-a-sidebar")
@@ -243,7 +243,7 @@ test.describe("Touch targets in the bars, with a mouse", () => {
   })
 })
 
-// The phone bar (docs/design-language/pages/foundations/app-shell.md and components/top-bar.md): below md, AppMain
+// The phone bar (site/content/foundations/app-shell.md and components/top-bar.md): below md, AppMain
 // shows a TopBar in the shell color above the pane, the sidebar's trigger first, then the app's `phoneBar`. The Sales
 // Portal record page (Design Language/Examples/Screens) passes the logo, Search, Notifications and the account.
 const RECORD = "design-language-examples-screens--record-page"
@@ -455,7 +455,7 @@ test.describe("A shell with a sidebar and a top bar, on a phone", () => {
   })
 })
 
-// The pane header's breadcrumb (docs/design-language/pages/components/app-shell.md, Behavior): the Breadcrumb as it
+// The pane header's breadcrumb (site/content/components/app-shell.md, Behavior): the Breadcrumb as it
 // ships, text-sm at normal weight, links muted and the current page in the foreground; on a phone the way back too.
 test.describe("The pane header's breadcrumb", () => {
   const RECORD_SHELL = componentStory("App Shell", "record")
@@ -666,7 +666,7 @@ test.describe("The page header in a narrow pane", () => {
   })
 })
 
-// The pane header's slots (docs/design-language/pages/components/app-shell.md, Behavior): AppPaneHeaderContent takes the
+// The pane header's slots (site/content/components/app-shell.md, Behavior): AppPaneHeaderContent takes the
 // room left and lets the breadcrumb shrink, and AppPaneHeaderEnd never shrinks. Tests/App Shell's Pane Header Slots.
 test.describe("The pane header's slots", () => {
   test.use({ viewport: { width: 1280, height: 800 } })

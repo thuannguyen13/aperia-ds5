@@ -1,6 +1,6 @@
 import { test, expect, openStory } from "../support"
 
-// The stat tile recipe (docs/design-language/recipes/stat-tile.tsx). Money and Numbers owns the rule: a negative amount
+// The stat tile recipe (site/src/recipes/stat-tile.tsx). Money and Numbers owns the rule: a negative amount
 // is in parentheses; whether it is also red is the app's choice (The app decides), which `markNegative` makes.
 test("A negative figure stays in the body color, and takes the destructive color only with markNegative", async ({ page }) => {
   await openStory(page, "design-language-recipes-stattile--negative")

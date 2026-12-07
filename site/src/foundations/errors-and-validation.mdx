@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../../content/foundations/errors-and-validation.md?raw"
+import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.stories"
+import { errorsExamples } from "../examples/errors"
+import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
+
+<Meta title="Foundations/States/Errors and Validation" />
+
+<SkillDoc
+  source={source}
+  after={{
+    ...errorsExamples,
+    Principles: (
+      <Captioned caption="A contact form after Save with nothing typed. Each message sits under its field, and focus is on the first field.">
+        <Canvas of={SheetFormStories.FieldErrors} sourceState="none" />
+      </Captioned>
+    ),
+  }}
+/>

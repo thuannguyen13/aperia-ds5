@@ -1,4 +1,4 @@
-// Checks every design page (docs/design-language/pages) and the design skill's SKILL.md against the docs' page
+// Checks every design page (site/content) and the design skill's SKILL.md against the docs' page
 // structure and writing standard, and reports each finding with its file and line. It changes nothing. Run it after
 // editing a page:
 //   node scripts/check-docs.mjs             every page, and SKILL.md
@@ -6,7 +6,7 @@
 //   node scripts/check-docs.mjs --errors    errors only, no warnings
 // An error breaks the standard for certain. A warning is worth a look but can be right as it is (a rule with no live
 // example yet, a section a page adds of its own). It exits 1 when any error is found.
-// The pages listed in docs/design-language/converted-pages.json also get the writing checks of the template's Writing
+// The pages listed in site/src/converted-pages.json also get the writing checks of the template's Writing
 // section as errors: hedge words, contractions, sentences over 30 words, colons inside a sentence, a numbered rule,
 // and a lead that names props, ARIA, or values. Rules have no numbers, so a citation by page and number ("Page Layout
 // 5") is an error on every page: a page links the page that owns a rule and names the rule in words.
@@ -33,7 +33,7 @@ const pathOf = (file) =>
     : file.startsWith("docs/")
       ? join(ROOT, file)
       : join(PAGES, file)
-const DOCS = join(ROOT, "docs/design-language")
+const DOCS = join(ROOT, "site/src")
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((f) => {
@@ -87,7 +87,7 @@ const EXAMPLE = [
 // where it fits (When to use) and where another component fits instead (When not to use), a choice between a
 // component's own sizes, variants, or a page's layouts when it has one ("Choosing a layout"), the rules whose breaking
 // is a real mistake, and which components to use (Composition). Anatomy, States, live examples, and token values live in Storybook only. The
-// pages in this form are listed once, in docs/design-language/converted-pages.json, which SkillDoc reads too; a page
+// pages in this form are listed once, in site/src/converted-pages.json, which SkillDoc reads too; a page
 // joins the list when it is converted, and the old checks keep applying to every other page.
 const CONVERTED = new Set(JSON.parse(read(join(DOCS, "converted-pages.json"))))
 const SHARED = [
@@ -305,7 +305,7 @@ function examplesByPage() {
   for (const mdx of walk(DOCS).filter((f) => f.endsWith(".mdx"))) {
     const text = read(mdx)
     const page =
-      text.match(/\/pages\/([^"?]+\.md)\?raw/)?.[1] ??
+      text.match(/\/content\/([^"?]+\.md)\?raw/)?.[1] ??
       text.match(/<ComponentHome\s+guide="([^"]+)"/)?.[1]
     if (!page) continue
     // Keys written in the .mdx itself, and keys that come with a shared examples object (`after={x}` or `...x`),
@@ -1380,7 +1380,7 @@ function checkPage(file, text, ctx) {
     .filter((l) => l.text.startsWith("## "))
     .map((l) => ({ n: l.n, title: l.text.slice(3).trim() }))
 
-  // A component whose state is no-guidance in the review list (docs/design-language/review.json) has no guidance: its
+  // A component whose state is no-guidance in the review list (docs/review.json) has no guidance: its
   // file holds its title, its lead and the one no-guidance line, and a file with that line has that state. Both are
   // errors, so the list and the file cannot drift apart.
   const soon = ctx.soon?.has(file) ?? false
@@ -2075,7 +2075,7 @@ function main() {
   if (!only.length)
     for (const p of walk(DOCS)) {
       const file = relative(ROOT, p)
-      if (/^docs\/design-language\/pages\//.test(file)) continue
+      if (/^site\/content\//.test(file)) continue
       if (/\.(tsx|mdx)$/.test(p)) findings.push(...checkExampleText(file, read(p)))
       if (/\.mdx$/.test(p)) findings.push(...checkPagerFences(file, read(p)), ...checkMdxTables(file, read(p)))
     }

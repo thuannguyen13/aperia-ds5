@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import * as AppShell from "../../../components/ui/app-shell/app-shell.stories"
+import { Captioned } from "../blocks"
+import source from "../../content/foundations/page-layout.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { pageLayoutAnatomy } from "../examples/page-layout-anatomy"
+import { pageLayoutLive } from "../examples/page-layout"
+
+<Meta title="Foundations/Layout/Page Layout" />
+
+<SkillDoc
+  source={source}
+  after={{
+    Anatomy: pageLayoutAnatomy,
+    Principles: (
+      <>
+        <Captioned caption="A section's own page. The breadcrumb shows the title alone, Prospects.">
+          <Canvas
+            of={AppShell.List}
+            story={{ inline: false, height: "640px" }}
+            sourceState="none"
+          />
+        </Captioned>
+        <Captioned caption="A record's page. The breadcrumb starts with the section, Prospects, then the record's title.">
+          <Canvas
+            of={AppShell.Record}
+            story={{ inline: false, height: "640px" }}
+            sourceState="none"
+          />
+        </Captioned>
+        <div style={{ maxWidth: 400 }}>
+          <Captioned caption="A page on a phone. The pane header holds the button that opens the sidebar, then the breadcrumb.">
+            <Canvas
+              of={AppShell.Phone}
+              story={{ inline: false, height: "640px" }}
+              sourceState="none"
+            />
+          </Captioned>
+        </div>
+      </>
+    ),
+    ...pageLayoutLive,
+  }}
+/>

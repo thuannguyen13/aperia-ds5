@@ -66,7 +66,7 @@ test("a page with no entry, an entry for no page, an unknown state and a bad dat
     review: list({ "foundations/fixture.md": entry("reviewed"), "Get Started/Changelog": entry("reviewed") }),
   })
   assert.equal(missing.length, 1)
-  assert.match(missing[0], /components\/fixture\.md has no entry in docs\/design-language\/review\.json/)
+  assert.match(missing[0], /components\/fixture\.md has no entry in docs\/review\.json/)
 
   const extra = checkReviewList({
     files,
@@ -218,8 +218,8 @@ test("the contract: the Status page is absent from a production build", () => {
   assert.match(buildProblems({ outputs: indexed, pages, review })[0], /index\.json holds the Storybook entry get-started-status/)
   // Its .mdx is the one .storybook/main.ts leaves out of a production build.
   const main = readFileSync(join(ROOT, ".storybook/main.ts"), "utf8")
-  assert.deepEqual(DEV_ONLY_MDX, ["docs/design-language/get-started/status.mdx"])
-  assert.ok(main.includes(`"../docs/design-language/get-started/!(status).mdx"`))
+  assert.deepEqual(DEV_ONLY_MDX, ["site/src/get-started/status.mdx"])
+  assert.ok(main.includes(`"../site/src/get-started/!(status).mdx"`))
   assert.ok(mdxFiles().some((f) => f.endsWith("get-started/status.mdx")))
 })
 
@@ -232,7 +232,7 @@ test("the gate serves the Preview data with no state or note, empties review.jso
   for (const state of ["look-again", "unreviewed", "no-guidance"]) assert.ok(!preview.includes(state), state)
   for (const key of Object.keys(REVIEW.pages))
     assert.equal(preview.includes(JSON.stringify(key)), isPublished(key), key)
-  const file = join(ROOT, "docs/design-language/review.json")
+  const file = join(ROOT, "docs/review.json")
   assert.equal(await docsGatePlugin({ gate: true }).load.call(ctx, file), EMPTY_REVIEW)
   assert.equal(await docsGatePlugin({ gate: false }).load.call(ctx, file), undefined)
   const notes = await docsGatePlugin({ gate: true }).load.call(ctx, "\0virtual:status-notes")

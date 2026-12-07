@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../../content/foundations/disabled-with-a-reason.md?raw"
+import * as ReasonStories from "../../../components/ui/reason-tooltip/reason-tooltip.stories"
+import { buttonExamples } from "../examples/button"
+import { disabledExamples } from "../examples/forms-and-values"
+import { dependentFieldExample, roleLimitExamples } from "../examples/behavior"
+import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
+
+<Meta title="Foundations/States/Disabled With a Reason" />
+
+<SkillDoc
+  source={source}
+  after={{
+    "Choosing a place for a reason": (
+      <>
+        <Captioned caption="A disabled Remove Merchant button. Pointing at it opens the reason in a tooltip.">
+          <Canvas of={ReasonStories.Default} sourceState="none" />
+        </Captioned>
+        <Captioned caption="A list of queues where two cannot be picked. They keep their place, and pointing at one opens its reason.">
+          <Canvas of={ReasonStories.InPicker} sourceState="none" />
+        </Captioned>
+        {dependentFieldExample}
+      </>
+    ),
+    Behavior: roleLimitExamples["How it looks and behaves"],
+    "Give a disabled control its reason": buttonExamples["Say why a button is disabled"],
+    "Put a field's reason under it":
+      disabledExamples["Put a field's reason under it"],
+    "Leave out an action users can never take":
+      roleLimitExamples["Leave out an action users can never take"],
+    "Show a small record read-only to users who cannot change it":
+      roleLimitExamples[
+        "Show a record read-only to someone who cannot change it"
+      ],
+  }}
+/>

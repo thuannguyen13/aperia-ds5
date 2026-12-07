@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, settle, PHONE } from "../support"
 
-// Sidebar: docs/design-language/pages/components/sidebar.md, Behavior. Each title is the page's sentence.
+// Sidebar: site/content/components/sidebar.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/app-shell): Phone (the app shell on a phone, its sidebar closed behind "Open Sidebar").
 //
 // Not tested yet (open for porting): every other Behavior sentence. This spec starts with the phone panel giving focus
@@ -196,7 +196,7 @@ test.describe("Touch targets, with a mouse", () => {
   })
 })
 
-// The account row is a recipe built on `SidebarMenuButton size="lg"`, which hugs its content (docs/design-language/
+// The account row is a recipe built on `SidebarMenuButton size="lg"`, which hugs its content (site/src/
 // pages/components/sidebar.md, Composition): 52 with a text detail, never under 48, with no height class.
 test.describe("The account row", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -240,7 +240,7 @@ test.describe("The account row", () => {
 })
 
 // The header's row is balanced: the trigger's box sits as far in from the panel's right edge as the logo's mark sits
-// from its left (docs/design-language/pages/components/sidebar.md, Layout and sizing).
+// from its left (site/content/components/sidebar.md, Layout and sizing).
 const headerInsets = (page: Page, scope = "") =>
   page.evaluate((scope) => {
     const header = document.querySelector(
@@ -297,7 +297,7 @@ test.describe("The header's row", () => {
   })
 })
 
-// The header's band (docs/design-language/pages/components/sidebar.md, Layout and sizing): 48 from md at every input, 4
+// The header's band (site/content/components/sidebar.md, Layout and sizing): 48 from md at every input, 4
 // around the logo's 40 row, and the phone bar's 56 on a phone, 8 around it; with the trigger centered in it; the row's center is the pane header's, and the first entry sits 12
 // below the header. App Shell/List is the shell with no top bar.
 const SIDEBAR_AND_PANE = componentStory("App Shell", "list")
@@ -411,7 +411,7 @@ test.describe("The header's band", () => {
   })
 })
 
-// The logo (docs/design-language/pages/components/sidebar.md, Layout and sizing): no fill on hover or press, a pointer,
+// The logo (site/content/components/sidebar.md, Layout and sizing): no fill on hover or press, a pointer,
 // and the focus ring on Tab. App Shell/List has the logo as a link beside the trigger.
 test.describe("The header's logo", () => {
   test.use({ viewport: { width: 1280, height: 800 } })

@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, settle, MOUSE, PHONE } from "../support"
 
-// Group labels: docs/design-language/pages/foundations/typography.md, Choosing a size and weight. A label over a group of choices looks the same in
+// Group labels: site/content/foundations/typography.md, Choosing a size and weight. A label over a group of choices looks the same in
 // every component that draws one: Dropdown Menu, Select, Command, and Sort's phone sheet.
 const SENTENCE = "A label over a group of choices is 12px, regular, in the muted color, in every menu, list, and sheet"
 

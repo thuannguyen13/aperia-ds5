@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../../content/patterns/forms-in-sheets.md?raw"
+import * as SheetFormStories from "../../../components/ui/sheet-form/sheet-form.stories"
+import * as FormSectionStories from "../recipes/form-section.stories"
+import { SkillDoc } from "../skill-doc"
+import { PatternCode } from "../component-page"
+import { formsInSheetsAnatomy } from "../examples/forms-in-sheets-anatomy"
+import { Captioned } from "../blocks"
+import { formsInSheetsExamples } from "../examples/forms-in-sheets"
+
+<Meta title="Patterns/Editing/Forms in Sheets" />
+
+<SkillDoc
+  source={source}
+  code={
+    <PatternCode
+      components={[{ name: "SheetForm", stories: SheetFormStories }]}
+    />
+  }
+  after={{
+    Anatomy: formsInSheetsAnatomy,
+    Principles: (
+      <>
+        <Captioned caption="A save with nothing typed. Each message sits under its field, and focus is on the first field in error.">
+          <Canvas of={SheetFormStories.FieldErrors} sourceState="none" />
+        </Captioned>
+        <Captioned caption="A read-only sheet for a contact. The fields are disabled, and the footer holds Close.">
+          <Canvas of={SheetFormStories.ReadOnly} sourceState="none" />
+        </Captioned>
+      </>
+    ),
+    ...formsInSheetsExamples,
+    Composition: (
+      <Captioned caption="A form with two sections. The first has no line above its title, and the second has a line as wide as its fields.">
+        <Canvas of={FormSectionStories.Sections} sourceState="none" />
+      </Captioned>
+    ),
+  }}
+/>

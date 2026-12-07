@@ -4,12 +4,12 @@
 //   llms.txt        the index (llmstxt.org): the aperia-ds5 version the pages describe, then every page of the site
 //                   map, in site order, with its lead
 //   llms-full.txt   the same header, then every page in one file, in site order, each preceded by its URL
-//   llms/<path>.md  every page at the same relative path as in docs/design-language/pages, so the links between pages
+//   llms/<path>.md  every page at the same relative path as in site/content, so the links between pages
 //                   keep working
 //   llms/<path>     every file under assets/ (when the folder exists), which SKILL.md may link, and any other
 //                   non-page file a page links to
-// The site map is docs/design-language/site.ts, read by scripts/lib/site-map.mjs.
-// Every page is served in full (decided 2026-11-30). A page the review list (docs/design-language/review.json) does not
+// The site map is site/src/site.ts, read by scripts/lib/site-map.mjs.
+// Every page is served in full (decided 2026-11-30). A page the review list (docs/review.json) does not
 // publish is marked Preview: its Markdown carries the Preview line under its lead (scripts/lib/review.mjs), and its entry
 // in llms.txt ends with "Preview." ("Preview, usage only." for a component with no guidance). The dev-only pages (the
 // Status page) are left out. The review states and the owner's notes are never served.

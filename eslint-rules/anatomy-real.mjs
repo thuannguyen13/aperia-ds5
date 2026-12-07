@@ -2,7 +2,7 @@
 //
 // The owner's rule (2026-11-29): "Components display as actual component except for places like foundation or
 // principle docs where there is no component at all; there we can use a wireframe as a way to visualize what we mean."
-// Catches both directions, in `docs/design-language/examples/`:
+// Catches both directions, in `site/src/examples/`:
 // - A wireframe file (the `wireframes` option: a layout page's drawing, such as App Shell's zones) that imports a real
 //   component, from `aperia-ds5`, `components/ui` or the recipes. The layout is the subject, so a real part in it reads
 //   as content the page decides. An entry of the option may `allow` names that are not part of the picture, each with

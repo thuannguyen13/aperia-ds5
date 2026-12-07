@@ -140,7 +140,7 @@ const WIREFRAMES = {
     "screen-sizes.example.tsx": { reason: "a layout", allow: ["ToggleGroup", "ToggleGroupItem"] },
   },
 }
-const EXAMPLES = "/repo/docs/design-language/examples"
+const EXAMPLES = "/repo/site/src/examples"
 
 tester.run("anatomy-real", anatomyReal, {
   valid: [

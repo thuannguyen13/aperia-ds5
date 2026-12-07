@@ -1,4 +1,4 @@
-// Reads the docs' site map (docs/design-language/site.ts), the pattern components' list and each page's title and lead,
+// Reads the docs' site map (site/src/site.ts), the pattern components' list and each page's title and lead,
 // for the scripts that publish and check the design pages: scripts/llms-txt.mjs (the hosted Markdown pages and
 // llms.txt) and scripts/check-docs.mjs (the links of SKILL.md, which point at the hosted pages).
 import { existsSync, readFileSync } from "node:fs"
@@ -8,7 +8,7 @@ import { NO_GUIDANCE, NO_GUIDANCE_LINE, isPublished, previewNote, reviewOf } fro
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 /** The design pages: every page of the site map, at the same path as on the docs site under /llms/. */
-export const PAGES = join(ROOT, "docs/design-language/pages")
+export const PAGES = join(ROOT, "site/content")
 /** The design skill's one file, which agents read from the plugin or the npm package. It links the hosted pages. */
 export const SKILL_MD = join(ROOT, "plugins/aperia-ds5/skills/design/SKILL.md")
 
@@ -23,10 +23,10 @@ export const BASE_URL = (process.env.DOCS_BASE_URL || SITE_URL).replace(
   ""
 )
 
-const site = readFileSync(join(ROOT, "docs/design-language/site.ts"), "utf8")
+const site = readFileSync(join(ROOT, "site/src/site.ts"), "utf8")
 export const patternComponents = JSON.parse(
   readFileSync(
-    join(ROOT, "docs/design-language/pattern-components.json"),
+    join(ROOT, "site/src/pattern-components.json"),
     "utf8"
   )
 )
@@ -89,7 +89,7 @@ export const patternComponentPages = Object.entries(patternComponents).map(
   ([dir, { name }]) => ({ file: `components/${dir}.md`, name })
 )
 
-// Each page's review state, from the review list (docs/design-language/review.json): `published` when the deployed
+// Each page's review state, from the review list (docs/review.json): `published` when the deployed
 // site shows it with no Preview label, `soon` when it is a component file with no guidance yet, `note` what its entry
 // in llms.txt ends with.
 for (const page of [

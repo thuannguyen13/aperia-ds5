@@ -1,4 +1,4 @@
-// The review list (docs/design-language/review.json): every docs page's review state, the day its entry last changed, and
+// The review list (docs/review.json): every docs page's review state, the day its entry last changed, and
 // a short note. One list decides how the deployed docs label each page (decided 2026-11-30):
 // - a page whose state is published (reviewed, changed) is served as it is, with no label;
 // - any other page (look-again, unreviewed, no-guidance) is served in full too, marked Preview: a Preview badge by its
@@ -7,15 +7,15 @@
 // The states and the notes are the owner's: they show on the dev server only, never in a production build.
 // Readers: scripts/llms-txt.mjs (llms.txt, llms-full.txt and /llms/), scripts/lib/docs-gate.mjs (the Vite plugin that
 // keeps the states and notes out of a production Storybook build), scripts/check-docs.mjs (the no-guidance pages), and
-// in Storybook docs/design-language/review.ts (the dev server's banner and the Status page) and preview.ts (the label).
+// in Storybook site/src/review.ts (the dev server's banner and the Status page) and preview.ts (the label).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
-export const DOCS = join(ROOT, "docs/design-language")
-export const PAGES = join(DOCS, "pages")
-export const REVIEW_FILE = join(DOCS, "review.json")
+export const DOCS = join(ROOT, "site/src")
+export const PAGES = join(ROOT, "site/content")
+export const REVIEW_FILE = join(ROOT, "docs/review.json")
 
 /** The list as it is on disk. */
 export const readReview = () => JSON.parse(readFileSync(REVIEW_FILE, "utf8"))
@@ -40,7 +40,7 @@ export const NO_GUIDANCE_LINE = "Preview: this component has no written guidance
  */
 export const DEV_ONLY_PAGES = ["get-started/status.md"]
 /** The .mdx files of the dev-only pages, which .storybook/main.ts leaves out of a production build. */
-export const DEV_ONLY_MDX = ["docs/design-language/get-started/status.mdx"]
+export const DEV_ONLY_MDX = ["site/src/get-started/status.mdx"]
 /** The review state names, which never appear in a production build. */
 export const STATE_NAMES = ["look-again", "unreviewed", NO_GUIDANCE]
 
@@ -171,9 +171,9 @@ const walk = (dir) =>
       })
     : []
 
-/** Every .mdx that Storybook loads (.storybook/main.ts: docs/**, components/**). */
+/** Every .mdx that Storybook loads (.storybook/main.ts: site/**, components/**). */
 export const mdxFiles = () =>
-  [...walk(join(ROOT, "docs")), ...walk(join(ROOT, "components"))]
+  [...walk(join(ROOT, "site")), ...walk(join(ROOT, "components"))]
     .filter((f) => f.endsWith(".mdx"))
     .filter((f) => !f.includes(`${sep}plans${sep}`))
     .sort()
@@ -205,7 +205,7 @@ export function mdxPage(file, source) {
   const rawName = source.match(/<SkillDoc\b[\s\S]*?\bsource=\{(\w+)/)?.[1]
   const raw =
     rawName &&
-    source.match(new RegExp(`^import ${rawName} from ["']([^"']*/pages/([^"']+\\.md))\\?raw["']`, "m"))
+    source.match(new RegExp(`^import ${rawName} from ["']([^"']*/content/([^"']+\\.md))\\?raw["']`, "m"))
   if (raw) return { key: raw[2], kind: "page" }
   const title = mdxTitle(file, source)
   return title ? { key: title, kind: "storybook" } : undefined
@@ -226,12 +226,12 @@ export function checkReviewList({ files, storybook, review = REVIEW }) {
   for (const key of pages)
     if (!review.pages[key])
       errors.push(
-        `${key} has no entry in docs/design-language/review.json: add one, such as { "state": "unreviewed", "date": "YYYY-MM-DD", "note": "" }`
+        `${key} has no entry in docs/review.json: add one, such as { "state": "unreviewed", "date": "YYYY-MM-DD", "note": "" }`
       )
   for (const [key, entry] of Object.entries(review.pages)) {
     if (!pages.has(key))
       errors.push(
-        `review.json names ${key}, which is no page of the docs: remove the entry, or fix its key (a page's file under docs/design-language/pages, or a Storybook page's sidebar title)`
+        `review.json names ${key}, which is no page of the docs: remove the entry, or fix its key (a page's file under site/content, or a Storybook page's sidebar title)`
       )
     if (!review.states[entry?.state])
       errors.push(

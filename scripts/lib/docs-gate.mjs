@@ -1,14 +1,14 @@
-// The review gate in Storybook (the list: docs/design-language/review.json, read through scripts/lib/review.mjs).
+// The review gate in Storybook (the list: docs/review.json, read through scripts/lib/review.mjs).
 //
 // Every page is shown in full, on the dev server and in a production build (decided 2026-11-30). A page the list does
-// not publish is marked Preview (docs/design-language/preview.tsx), on both, so what the owner reviews locally matches
+// not publish is marked Preview (site/src/preview.tsx), on both, so what the owner reviews locally matches
 // what the deployed site shows. The review states and the owner's notes are for the dev server only:
 // - `virtual:docs-preview` serves the keys of the published pages and the two Preview lines, and no state or note;
 // - in a production build (`storybook build`, which Vercel deploys), review.json itself is served empty, so no state
 //   name or note reaches a bundle even if a module imports it;
 // - the Status page is left out of a production build by .storybook/main.ts (DEV_ONLY_MDX).
 //
-// It also serves two virtual modules to the Status page (docs/design-language/status.tsx):
+// It also serves two virtual modules to the Status page (site/src/status.tsx):
 // - `virtual:docs-status`: the data read from the code (scripts/lib/status-data.mjs);
 // - `virtual:status-notes`: the lead's notes for the owner (docs/plans/status-notes.md), on the dev server only. A
 //   production build gets null, so the notes never reach the deployed site, and a missing file is not an error.

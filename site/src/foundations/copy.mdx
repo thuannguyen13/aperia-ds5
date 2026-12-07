@@ -1,0 +1,9 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../content/foundations/copy.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { copyExamples } from "../examples/foundations"
+import { copyMoreExamples } from "../examples/copy"
+
+<Meta title="Foundations/Content Design/Copy" />
+
+<SkillDoc source={source} after={{ ...copyExamples, ...copyMoreExamples }} />

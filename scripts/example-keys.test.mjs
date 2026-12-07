@@ -6,9 +6,9 @@ import { test } from "node:test"
 import { checkMdx, headingsOf } from "./lib/example-keys.mjs"
 
 const ROOT = "/repo"
-const MDX = "/repo/docs/design-language/foundations/page.mdx"
-const EXAMPLES = "/repo/docs/design-language/examples/page.tsx"
-const MD = "/repo/docs/design-language/pages/foundations/page.md"
+const MDX = "/repo/site/src/foundations/page.mdx"
+const EXAMPLES = "/repo/site/src/examples/page.tsx"
+const MD = "/repo/site/content/foundations/page.md"
 
 const PAGE_MD = `# Page
 
@@ -43,7 +43,7 @@ function run({ after, examples = "", mdx, md = PAGE_MD }) {
   const files = {
     [MDX]:
       mdx ??
-      `import source from "../pages/foundations/page.md?raw"
+      `import source from "../../content/foundations/page.md?raw"
 import { pageExamples } from "../examples/page"
 import { SkillDoc } from "../skill-doc"
 
@@ -71,7 +71,7 @@ test("headings: every ## and ### of the Markdown, a rule's number stripped, and 
 
 test("a key that matches no heading is flagged, inline and through a spread", () => {
   const inline = run({ after: `{ "Gone rule": (<p />), "Keep the save button enabled": (<p />) }` })
-  assert.deepEqual(checks(inline, "example-key"), ["Example 'Gone rule' matches no heading on docs/design-language/pages/foundations/page.md: move it to its rule, or delete it."])
+  assert.deepEqual(checks(inline, "example-key"), ["Example 'Gone rule' matches no heading on site/content/foundations/page.md: move it to its rule, or delete it."])
   const spread = run({
     after: `{ ...pageExamples }`,
     examples: `export const pageExamples = {\n  "Name the field": (<p />),\n  "Removed rule": (<p />),\n}\n`,

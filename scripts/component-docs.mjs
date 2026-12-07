@@ -1,6 +1,6 @@
 // A component's developer docs, read from its stories file and its prop types: a short usage with its import, every
 // example's code with its caption, and the props. Each component has one design page,
-// `docs/design-language/pages/components/<dir>.md`: its title, its lead and any hand-written guidance sit above a
+// `site/content/components/<dir>.md`: its title, its lead and any hand-written guidance sit above a
 // marker line, and this script writes everything below the marker. Storybook renders the page from the same file and
 // draws the Code tab from the same docs object through the Vite plugin below, so people and agents read the same
 // content and nothing is written twice.
@@ -40,7 +40,7 @@ const prettier = require("prettier")
 /** The component files, among the design pages that the docs site serves (scripts/llms-txt.mjs). */
 export const COMPONENTS_DIR = path.join(
   ROOT,
-  "docs/design-language/pages/components"
+  "site/content/components"
 )
 // The marker line between a file's hand-written part and its generated part. Its hash is of the generated part, so a
 // hand edit below the marker shows.
@@ -233,11 +233,11 @@ function packagePathOf(name, file) {
 
 /**
  * The pattern components, which have no card in the Components index: each one's name and the page that holds its
- * guidance (`docs/design-language/pattern-components.json`).
+ * guidance (`site/src/pattern-components.json`).
  */
 const PATTERN_COMPONENTS = JSON.parse(
   fs.readFileSync(
-    path.join(ROOT, "docs/design-language/pattern-components.json"),
+    path.join(ROOT, "site/src/pattern-components.json"),
     "utf8"
   )
 )
@@ -245,7 +245,7 @@ const PATTERN_COMPONENTS = JSON.parse(
 /** A component's site map entry (`name`, `lead`, `pattern`), read from site.ts's text. */
 function siteEntry(dir) {
   if (PATTERN_COMPONENTS[dir]) return PATTERN_COMPONENTS[dir]
-  const site = parseFile(path.join(ROOT, "docs/design-language/site.ts"))
+  const site = parseFile(path.join(ROOT, "site/src/site.ts"))
   let entry
   const visit = (node) => {
     if (
@@ -788,7 +788,7 @@ export async function componentDoc(storiesFile) {
   const patternText =
     patternFile &&
     fs.readFileSync(
-      path.join(ROOT, "docs/design-language/pages", patternFile),
+      path.join(ROOT, "site/content", patternFile),
       "utf8"
     )
   const pattern = patternFile && {

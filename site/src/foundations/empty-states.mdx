@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../../content/foundations/empty-states.md?raw"
+import * as EmptyValue from "../recipes/empty-value.stories"
+import { SkillDoc } from "../skill-doc"
+import { Captioned } from "../blocks"
+import {
+  emptyStateExamples,
+} from "../examples/empty-state"
+import { emptyStatesAnatomy } from "../examples/empty-states-anatomy"
+
+<Meta title="Foundations/States/Empty States" />
+
+<SkillDoc
+  source={source}
+  after={{
+    Anatomy: emptyStatesAnatomy,
+    "Choosing a mark for a missing value": (
+      <>
+        <Captioned caption="A table of merchants. A missing value is a dash, 0 shows as 0, and an amount this user may not see shows as $XX,XXX.">
+          <Canvas of={EmptyValue.InTable} sourceState="none" />
+        </Captioned>
+        <Captioned caption="A record's details. A missing website is a dash, an empty priority reads No priority, and a hidden amount shows as $XX,XXX.">
+          <Canvas of={EmptyValue.InDetails} sourceState="none" />
+        </Captioned>
+      </>
+    ),
+    "Choosing an empty state": (
+      <>
+        {emptyStateExamples["An empty container"]}
+        {emptyStateExamples["No matches"]}
+      </>
+    ),
+    "Use the empty state, never bare text":
+      emptyStateExamples["Use the empty state, never bare text"],
+    "Move Add into an empty card":
+      emptyStateExamples["Move Add into an empty card"],
+    "Never say who to ask": emptyStateExamples["Never say who to ask"],
+  }}
+/>

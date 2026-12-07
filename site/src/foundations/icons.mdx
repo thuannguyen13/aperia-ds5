@@ -1,0 +1,8 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../content/foundations/icons.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { iconsOptions, iconsRuleExamples } from "../examples/icons-rules"
+
+<Meta title="Foundations/Visual/Icons" />
+
+<SkillDoc source={source} after={{ ...iconsOptions, ...iconsRuleExamples }} />
