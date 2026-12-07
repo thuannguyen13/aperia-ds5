@@ -89,9 +89,9 @@
       "note": "The app decides whether a negative figure is red; the Destructive rule names it. "
     },
     "foundations/typography.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-12-07",
+      "note": "A group label over choices is XS Regular, muted."
     },
     "foundations/spacing-and-sizes.md": {
       "state": "changed",

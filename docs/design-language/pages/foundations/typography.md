@@ -50,6 +50,7 @@ Text follows one shared type scale, so titles, labels, and values keep the same 
 | Set a record's name in a table row or a list's item in SM and Medium, and the other cells in SM and Regular. | Users find a row by scanning down its names. |
 | Set a second line under a name in a table cell, such as a contact's title, in XS. | The row stays short, and the name stays first. |
 | Set a fact's label over its value in XS, and a detail row's label beside its value in SM. | Over a value, a small label adds little height. Beside a value, a label of the same size keeps one line. |
+| Set a label over a group of choices, such as Sort By in a menu, in a list, or in a sheet, in XS and Regular, in the muted color. | Its size and color already set it apart from the choices under it, so a heavier weight would outweigh them. |
 | Set a tile's number larger than its label. | The number is what users came to read, and the label only names it. |
 | Set help text under a field or above a form's section in SM. | Users must read help text whole, so it stays at the body's size. |
 | Use `leading-6` for a paragraph of `text-sm` users read in full, and `leading-5` for a note in `text-xs` cut to three lines. | A size's own line height packs several lines too tightly to read. |

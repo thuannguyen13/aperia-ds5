@@ -104,7 +104,7 @@ function BlockedDirection({
 
 /** A group's label in the phone's sheet, the same as a menu's (`DropdownMenuLabel`), so both sizes name the groups
  * alike and under the sheet's title. */
-const GROUP_LABEL = "text-xs font-medium text-muted-foreground"
+const GROUP_LABEL = "text-xs text-muted-foreground"
 
 /**
  * The one Sort a list has: one button that opens a menu with what to sort by and which way. It sits at the right end
