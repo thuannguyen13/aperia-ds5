@@ -38,6 +38,19 @@ import type { SortDirection, SortOption, SortState } from "./sort"
 // The list's value for its own order, which no field's value is: Radix needs a real value for every option.
 const UNSORTED_VALUE = "default"
 
+
+/** The edge of a button that stays put when it grows: widened for a moment, with no paint in between, a button at a
+ * row's right end moves its left edge, and any other keeps it. */
+function fixedEdge(button: HTMLElement): "start" | "end" {
+  const before = button.getBoundingClientRect()
+  const minWidth = button.style.minWidth
+  button.style.minWidth = `${before.width + 24}px`
+  const after = button.getBoundingClientRect()
+  button.style.minWidth = minWidth
+  const rtl = getComputedStyle(button).direction === "rtl"
+  const leftMoved = after.left < before.left - 1
+  return leftMoved !== rtl ? "end" : "start"
+}
 /** Why the direction cannot be picked in the list's own order. */
 const DIRECTION_REASON = "Pick a column to choose a direction."
 
@@ -95,7 +108,7 @@ function BlockedDirection({
           {children}
         </DropdownMenuRadioItem>
       </TooltipTrigger>
-      {/* Above the item rather than beside it: the menu sits at the screen's right edge, where a reason beside it is
+      {/* Above the item rather than beside it: the menu can sit at the screen's right edge, where a reason beside it is
           cut off on a phone. */}
       <TooltipContent side="top">{DIRECTION_REASON}</TooltipContent>
     </Tooltip>
@@ -160,6 +173,10 @@ export function SortControl({
   // closes, and × or Escape drops it, so the list keeps its sort. The menu on a wider screen applies at once.
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [draft, setDraft] = React.useState(value)
+  // Aperia: the menu lines up with the edge of the button that stays put as its label grows, so picking a column with
+  // a longer name never moves the menu: its left edge beside a Filter button, its right edge at a row's right end.
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const [align, setAlign] = React.useState<"start" | "end">("end")
   const draftBy = fields.find((field) => field.value === draft.by)
 
   const button = iconOnly ? (
@@ -288,14 +305,20 @@ export function SortControl({
     )
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
+    <DropdownMenu
+      onOpenChange={(open) => {
+        if (open && triggerRef.current) setAlign(fixedEdge(triggerRef.current))
+      }}
+    >
+      <DropdownMenuTrigger ref={triggerRef} asChild>
+        {button}
+      </DropdownMenuTrigger>
       {/* Aperia: Sort By stays at the top and the directions at the foot; only the fields scroll between them, and a
           scroll that reaches their end stops there instead of moving the page. The fields show at most 10 rows
           (`--list-row`): 10 rows; past that, typing or search finds faster than scrolling. So the menu itself takes
           only the room on the screen as its cap, and the 10 rows are the fields', not the whole menu's. */}
       <DropdownMenuContent
-        align="end"
+        align={align}
         className="flex max-h-(--radix-dropdown-menu-content-available-height) min-w-48 flex-col overflow-hidden"
       >
         <DropdownMenuLabel className="shrink-0">Sort By</DropdownMenuLabel>
