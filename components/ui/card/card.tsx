@@ -67,9 +67,11 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
+    // Aperia: the whole header's width, under the action too, since the action takes only the title's row; in one
+    // column beside it, a narrow card's description wrapped onto lines while the room under the action stayed empty.
     <div
       data-slot="card-description"
-      className={cn("text-sm wrap-anywhere text-muted-foreground", className)}
+      className={cn("col-span-full text-sm wrap-anywhere text-muted-foreground", className)}
       {...props}
     />
   )

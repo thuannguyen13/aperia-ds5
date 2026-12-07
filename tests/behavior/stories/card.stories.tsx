@@ -101,6 +101,14 @@ export const TitleSpacing: Story = {
         </CardHeader>
         <CardContent>Send the pricing proposal by Friday.</CardContent>
       </Card>
+      <Card data-case="description-narrow" className="w-[300px]">
+        <CardHeader>
+          <CardTitle>Tasks</CardTitle>
+          <CardDescription>Updated 10/28/2026 06:12 PM by the account's owner</CardDescription>
+          <CardAction>{add}</CardAction>
+        </CardHeader>
+        <CardContent>Send the pricing proposal by Friday.</CardContent>
+      </Card>
       <Card data-case="table">
         <CardHeader>
           <CardTitle>Tasks</CardTitle>
