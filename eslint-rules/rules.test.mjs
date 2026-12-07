@@ -19,6 +19,7 @@ import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
 import loneToolbarActions from "./lone-toolbar-actions.mjs"
 import recordEventLabels from "./record-event-labels.mjs"
+import componentStoryByName from "./component-story-by-name.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -664,5 +665,18 @@ tester.run("record-event-labels", recordEventLabels, {
     { name: "Last Updated as a prop", code: `const a = <PageProperty label="Last Updated" />`, errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "a column heading", code: "const c = { header: `Last Modified By` }", errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "Date Created, any case", code: `const c = { header: "date created" }`, errors: [{ messageId: "label", data: { word: "Created" } }] },
+  ],
+})
+
+tester.run("component-story-by-name", componentStoryByName, {
+  valid: [
+    { name: "by name", code: `openStory(page, componentStory("Combobox", "multiple"))` },
+    { name: "a pattern component has no group", code: `const SORTED = "pattern-components-sortcontrol--sorted"` },
+    { name: "a test story", code: `const BUTTONS = "tests-touch-targets--buttons"` },
+    { name: "a word that only starts the same", code: `const note = "components-are listed in site.ts"` },
+  ],
+  invalid: [
+    { name: "a hand-written address", code: `const MULTIPLE = "components-selection-combobox--multiple"`, errors: [{ messageId: "byName" }] },
+    { name: "a template address", code: "const story = (name) => `components-lists-and-tables-table--${name}`", errors: [{ messageId: "byName" }] },
   ],
 })

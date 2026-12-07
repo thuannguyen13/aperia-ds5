@@ -1,10 +1,10 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Toggle: docs/design-language/pages/components/toggle.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/toggle): Sizes (sm, default and lg).
 //
 // Not tested yet (open for porting): every other Behavior sentence.
-const SIZES = "components-actions-toggle--sizes"
+const SIZES = componentStory("Toggle", "sizes")
 const TOGGLE = "[data-slot=toggle]"
 const SENTENCE = "On a touch screen, a toggle looks at least 36 wide and tall and takes taps on 40. With a mouse, each size keeps its height."
 

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, settle, PHONE } from "../support"
+import { test, expect, openStory, componentStory, boxOf, settle, PHONE } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Alert Dialog: docs/design-language/pages/components/alert-dialog.md, Behavior. Each title is the page's sentence.
@@ -11,8 +11,8 @@ import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard
 // a phone; the icon; first focus on Cancel, Tab, the screen reader; Escape, a click outside and Cancel by state; the
 // working, refused and done states.
 
-const DEFAULT = "components-containment-alert-dialog--default"
-const SMALL = "components-containment-alert-dialog--small-size"
+const DEFAULT = componentStory("Alert Dialog", "default")
+const SMALL = componentStory("Alert Dialog", "small-size")
 const LONG = "tests-alert-dialog--long-description"
 const WIDENED = "tests-alert-dialog--widened"
 

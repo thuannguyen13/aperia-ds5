@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, settle } from "../support"
+import { test, expect, openStory, componentStory, boxOf, settle } from "../support"
 
 // App Shell: docs/design-language/pages/foundations/app-shell.md, Principles ("A sheet, a dialog, and a toast belong to
 // the window, not to a pane"). Each title is the page's sentence.
@@ -125,8 +125,8 @@ test.describe("Overlays belong to the window", () => {
 // Touch targets in the pane header and the top bar (docs/design-language/pages/components/app-shell.md and
 // top-bar.md, Behavior). A Chromium context with `isMobile` and `hasTouch` reports `pointer: coarse`. Heights are the
 // inner box (`clientHeight`), without the pane header's divider.
-const BESIDE = "components-navigation-app-shell--top-bar-beside-a-sidebar"
-const PHONE_SHELL = "components-navigation-app-shell--phone"
+const BESIDE = componentStory("App Shell", "top-bar-beside-a-sidebar")
+const PHONE_SHELL = componentStory("App Shell", "phone")
 const heightOf = (page: Page, selector: string) =>
   page
     .locator(selector)
@@ -204,7 +204,7 @@ test.describe("Touch targets in the bars, with a mouse", () => {
   test("The pane header is 48 tall at every width, with its breadcrumb centered in the 40 row inside it (a mouse)", async ({
     page,
   }) => {
-    await openStory(page, "components-navigation-app-shell--sidebar-and-pane")
+    await openStory(page, componentStory("App Shell", "sidebar-and-pane"))
     expect(await heightOf(page, "[data-slot=app-header]")).toBe(48)
     const offCenter = await page
       .locator("[data-slot=app-header]")
@@ -408,7 +408,7 @@ test.describe("The phone bar, from 768 wide", () => {
 
 // A shell with a sidebar and a top bar (App Shell's With Top Bar example): Search and Notifications in the top bar,
 // the pages in the sidebar. On a phone the top bar is the phone bar (the fallback), with the sidebar's button first.
-const WITH_TOP_BAR = "components-navigation-app-shell--with-top-bar"
+const WITH_TOP_BAR = componentStory("App Shell", "with-top-bar")
 
 test.describe("A shell with a sidebar and a top bar", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -458,7 +458,7 @@ test.describe("A shell with a sidebar and a top bar, on a phone", () => {
 // The pane header's breadcrumb (docs/design-language/pages/components/app-shell.md, Behavior): the Breadcrumb as it
 // ships, text-sm at normal weight, links muted and the current page in the foreground; on a phone the way back too.
 test.describe("The pane header's breadcrumb", () => {
-  const RECORD_SHELL = "components-navigation-app-shell--record"
+  const RECORD_SHELL = componentStory("App Shell", "record")
   const look = (page: Page, selector: string) =>
     page
       .locator(selector)
@@ -546,7 +546,7 @@ test.describe("A blocked menu item on a phone", () => {
   }) => {
     await openStory(
       page,
-      "components-navigation-app-shell--record-actions-menu"
+      componentStory("App Shell", "record-actions-menu")
     )
     await page.getByRole("button", { name: "More Actions" }).tap()
     const del = page.getByRole("menuitem", { name: "Delete" })

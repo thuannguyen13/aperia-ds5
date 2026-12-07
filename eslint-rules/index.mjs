@@ -3,6 +3,7 @@
 // package (package.json `files`), with `no-hand-built-control`, whose class reader `no-size-override` imports.
 import anatomyReal from "./anatomy-real.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
+import componentStoryByName from "./component-story-by-name.mjs"
 import controlInField from "./control-in-field.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import loneToolbarActions from "./lone-toolbar-actions.mjs"
@@ -22,6 +23,7 @@ export default {
   rules: {
     "anatomy-real": anatomyReal,
     "button-size-in-context": buttonSizeInContext,
+    "component-story-by-name": componentStoryByName,
     "control-in-field": controlInField,
     "list-pager-in-card-footer": listPagerInCardFooter,
     "lone-toolbar-actions": loneToolbarActions,

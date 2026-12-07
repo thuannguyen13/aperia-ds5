@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test"
-import { test, expect, openStory, settle, MOUSE, PHONE } from "../support"
+import { test, expect, openStory, componentStory, settle, MOUSE, PHONE } from "../support"
 
 // Group labels: docs/design-language/pages/foundations/typography.md, Choosing a size and weight. A label over a group of choices looks the same in
 // every component that draws one: Dropdown Menu, Select, Command, and Sort's phone sheet.
@@ -29,17 +29,17 @@ test.describe("With a mouse", () => {
   test(SENTENCE, async ({ page }) => {
     const found: Record<string, { size: string; weight: string; color: string }> = {}
 
-    await openStory(page, "components-actions-dropdown-menu--default")
+    await openStory(page, componentStory("Dropdown Menu", "default"))
     await page.getByRole("button").first().click()
     await settle(page)
     found["Dropdown Menu"] = await look(page.locator("[data-slot=dropdown-menu-label]"))
 
-    await openStory(page, "components-selection-select--with-groups")
+    await openStory(page, componentStory("Select", "with-groups"))
     await page.getByRole("combobox").first().click()
     await settle(page)
     found["Select"] = await look(page.locator("[data-slot=select-label]"))
 
-    await openStory(page, "components-navigation-command--default")
+    await openStory(page, componentStory("Command", "default"))
     found["Command"] = await look(page.locator("[cmdk-group-heading]"))
 
     const color = await muted(page)

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, focused } from "../support"
+import { test, expect, openStory, componentStory, focused } from "../support"
 
 // Table: docs/design-language/pages/components/table.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/table): Default (no links), Opens From Its Name (each invoice number links to "#invoice-<id>"),
@@ -8,7 +8,7 @@ import { test, expect, openStory, focused } from "../support"
 // Not tested yet (open for porting): the layout and sizing sentences; a menu returning focus to the row's button; the
 // screen reader's names.
 
-const story = (name: string) => `components-lists-and-tables-table--${name}`
+const story = (name: string) => componentStory("Table", name)
 const LINKS = story("opens-from-its-name")
 const SHEET = story("opens-in-a-sheet")
 

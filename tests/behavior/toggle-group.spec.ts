@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle } from "../support"
+import { test, expect, openStory, componentStory, settle } from "../support"
 
 // Toggle Group: docs/design-language/pages/components/toggle-group.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/toggle-group): Default (one choice: Align left, center (on), right, justify), Multiple (Bold,
@@ -10,8 +10,8 @@ import { test, expect, openStory, settle } from "../support"
 // Not tested yet (open for porting): Layout and sizing (the group's width following its labels, no wrapping, a
 // vertical group, the phone size); the Focused ring.
 
-const DEFAULT = "components-actions-toggle-group--default"
-const MULTIPLE = "components-actions-toggle-group--multiple"
+const DEFAULT = componentStory("Toggle Group", "default")
+const MULTIPLE = componentStory("Toggle Group", "multiple")
 const BETWEEN = "tests-toggle-group--between-buttons"
 const MUST_KEEP = "tests-toggle-group--must-keep-a-choice"
 

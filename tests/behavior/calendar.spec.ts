@@ -1,4 +1,4 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Calendar: docs/design-language/pages/components/calendar.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/calendar): Default (one day, today picked), With Dropdown Caption (the month and year as
@@ -9,9 +9,9 @@ import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } fr
 // used alone still unpicks it; and with the Calendar fixes of component-bugs.md B (the year list's default range, and
 // today as the day in Chicago).
 
-const DEFAULT = "components-selection-calendar--default"
-const DROPDOWN = "components-selection-calendar--with-dropdown-caption"
-const NOTHING_PICKED = "components-selection-calendar--no-outside-days"
+const DEFAULT = componentStory("Calendar", "default")
+const DROPDOWN = componentStory("Calendar", "with-dropdown-caption")
+const NOTHING_PICKED = componentStory("Calendar", "no-outside-days")
 
 test.describe("Layout and sizing", () => {
   test("The year list runs from 100 years back to 10 ahead, unless the app sets the first and last month", async ({ page }) => {

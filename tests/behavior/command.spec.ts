@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
+import { test, expect, openStory, componentStory, settle, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 import { COMMANDS, tenRows, heightOf } from "../support/long-lists"
 
 // Command: docs/design-language/pages/components/command.md, Behavior. Each title is the page's sentence.
@@ -12,10 +12,10 @@ import { COMMANDS, tenRows, heightOf } from "../support/long-lists"
 // Not tested yet (open for porting): the dialog's width and place; the phone layout; filtering,
 // the mark, the arrow keys, Home and End; Tab in a dialog; a disabled item; Escape on a page; the screen reader's names.
 
-const DEFAULT = "components-navigation-command--default"
+const DEFAULT = componentStory("Command", "default")
 const SEARCH = "tests-command--search-dialog"
 const LONG_ITEMS = "tests-command--long-items"
-const SIDEBAR = "components-navigation-app-shell--list"
+const SIDEBAR = componentStory("App Shell", "list")
 
 const dialog = (page: Page) => page.locator("[data-slot=dialog-content]")
 const search = (page: Page) => page.locator("#storybook-root").getByRole("button", { name: /^Search/ })
@@ -105,7 +105,7 @@ test.describe("Interaction", () => {
 
 // Touch targets. Stories (components/ui/command): Default.
 const TOUCH_SENTENCE = "On a touch screen, the search field is 36 tall and takes taps on 40, and each item is at least 36 tall. With a mouse, they are 32."
-const COMMAND = "components-navigation-command--default"
+const COMMAND = componentStory("Command", "default")
 const FIELD = "[data-slot=command-input-wrapper] [data-slot=input-group]"
 
 test.describe("Layout and sizing, on a touch screen", () => {

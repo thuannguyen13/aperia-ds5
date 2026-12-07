@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import {
   test,
   expect,
-  openStory,
+  openStory, componentStory,
   settle,
   boxOf,
   linesOf,
@@ -19,11 +19,11 @@ import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard
 // Not tested yet (open for porting): the dialog in the middle of the screen over a dimmed page that does not scroll;
 // its height fitting short content; the Refused and Done states.
 
-const SIZES = "components-containment-dialog--sizes"
-const UNSAVED = "components-containment-dialog--unsaved-input"
-const WORKING = "components-containment-dialog--working"
-const NO_CLOSE = "components-containment-dialog--without-close-button"
-const REVIEW = "components-containment-dialog--default"
+const SIZES = componentStory("Dialog", "sizes")
+const UNSAVED = componentStory("Dialog", "unsaved-input")
+const WORKING = componentStory("Dialog", "working")
+const NO_CLOSE = componentStory("Dialog", "without-close-button")
+const REVIEW = componentStory("Dialog", "default")
 
 /** The dialog's panel. Found by its slot, since Unsaved Changes hides it from the accessibility tree while it asks. */
 const dialog = (page: Page) => page.locator("[data-slot=dialog-content]")

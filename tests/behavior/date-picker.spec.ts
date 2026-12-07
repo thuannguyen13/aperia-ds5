@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, settle, boxOf, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Date Picker: docs/design-language/pages/components/date-picker.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/date-picker): Default (Due Date, 11/25/2026), Empty, Date Range (11/01 to 11/30/2026),
@@ -9,10 +9,10 @@ import { test, expect, openStory, settle, boxOf, TOUCH, MOUSE, isCoarse, sizeOf,
 // month and year lists and their range; the Calendar keys inside it; a span closing with Escape or a click outside; a
 // span with only its end; days outside the allowed days.
 
-const DEFAULT = "components-selection-date-picker--default"
-const EMPTY = "components-selection-date-picker--empty"
-const RANGE = "components-selection-date-picker--date-range"
-const OPEN_END = "components-selection-date-picker--open-end"
+const DEFAULT = componentStory("Date Picker", "default")
+const EMPTY = componentStory("Date Picker", "empty")
+const RANGE = componentStory("Date Picker", "date-range")
+const OPEN_END = componentStory("Date Picker", "open-end")
 
 const fieldOf = (page: Page) => page.locator("[data-slot=date-picker]")
 const calendar = (page: Page) => page.getByRole("dialog")
@@ -223,7 +223,7 @@ test.describe("Interaction", () => {
   })
 
   test("In a span with only its end, a pick on that end makes a one-day span", async ({ page }) => {
-    await openStory(page, "components-selection-date-picker--open-start")
+    await openStory(page, componentStory("Date Picker", "open-start"))
     await fieldOf(page).click()
     // November 30 shows twice: in November, and dimmed at the start of December.
     await day(page, "November 30th, 2026").first().click()
@@ -256,7 +256,7 @@ test.describe("Interaction", () => {
   })
 
   test("A disabled field shows its day, does not open, and takes no focus", async ({ page }) => {
-    await openStory(page, "components-selection-date-picker--disabled")
+    await openStory(page, componentStory("Date Picker", "disabled"))
     await expect(fieldOf(page)).toContainText("11/25/2026")
     await expect(fieldOf(page)).toBeDisabled()
     await fieldOf(page).click({ force: true })

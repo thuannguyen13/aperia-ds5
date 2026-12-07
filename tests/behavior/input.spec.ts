@@ -1,10 +1,10 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 
 // Input: docs/design-language/pages/components/input.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/input): Default.
 //
 // Not tested yet (open for porting): every other Behavior sentence.
-const DEFAULT = "components-text-inputs-input--default"
+const DEFAULT = componentStory("Input", "default")
 const SENTENCE = "On a touch screen, an input is 36 tall. With a mouse, it is 32."
 
 test.describe("Layout and sizing, on a touch screen", () => {
@@ -30,16 +30,16 @@ test.describe("Layout and sizing, with a mouse", () => {
 const FONT_SENTENCE =
   "Its text is 16 on a touch screen, so a phone or a tablet does not zoom when it takes focus, and 14 with a mouse at every width."
 const FIELDS: Array<[string, string, string]> = [
-  ["an input", "components-text-inputs-input--default", "[data-slot=input]"],
-  ["a textarea", "components-text-inputs-textarea--default", "[data-slot=textarea]"],
-  ["an input group's input", "components-text-inputs-input-group--with-trailing-button", "[data-slot=input-group-control]"],
-  ["a combobox's input", "components-selection-combobox--default", "[data-slot=input-group-control]"],
-  ["a combobox's chips input", "components-selection-combobox--multiple", "[data-slot=combobox-chip-input]"],
-  ["Command's search", "components-navigation-command--default", "[data-slot=command-input]"],
+  ["an input", componentStory("Input", "default"), "[data-slot=input]"],
+  ["a textarea", componentStory("Textarea", "default"), "[data-slot=textarea]"],
+  ["an input group's input", componentStory("Input Group", "with-trailing-button"), "[data-slot=input-group-control]"],
+  ["a combobox's input", componentStory("Combobox", "default"), "[data-slot=input-group-control]"],
+  ["a combobox's chips input", componentStory("Combobox", "multiple"), "[data-slot=combobox-chip-input]"],
+  ["Command's search", componentStory("Command", "default"), "[data-slot=command-input]"],
 ]
 // Input OTP's own hidden input, which takes the code, is drawn by the input-otp package at a size above 16, so it never
 // zooms; its slots show the code at 14.
-const OTP: [string, string, string] = ["Input OTP's input", "components-text-inputs-input-otp--default", "[data-slot=input-otp]"]
+const OTP: [string, string, string] = ["Input OTP's input", componentStory("Input OTP", "default"), "[data-slot=input-otp]"]
 const fontOf = (page: import("@playwright/test").Page, selector: string) =>
   page.locator(selector).first().evaluate((field) => {
     ;(field as HTMLElement).focus()

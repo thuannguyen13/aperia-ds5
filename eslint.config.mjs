@@ -221,4 +221,10 @@ export default defineConfig([
       "aperia/no-children-api": "error",
     },
   },
+  // Behavior tests open a component's story by name, never by an address that holds its group.
+  {
+    files: ["tests/**/*.ts"],
+    plugins: { aperia },
+    rules: { "aperia/component-story-by-name": "error" },
+  },
 ])
