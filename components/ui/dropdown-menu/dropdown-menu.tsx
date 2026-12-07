@@ -207,6 +207,7 @@ function DropdownMenuLabel({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
   inset?: boolean
 }) {
+  // Aperia: regular weight, not shadcn's medium, as every group label (Typography): the size and the muted color set it apart.
   // Aperia: a label that is only text stays on one line and ends in "…", as the items do. A label built from elements,
   // such as the account's name over its detail, keeps its own layout.
   const textOnly = isTextOnly(children)
@@ -215,7 +216,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        "px-1.5 py-1 text-xs text-muted-foreground data-inset:pl-7",
         textOnly && "truncate",
         className
       )}

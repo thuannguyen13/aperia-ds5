@@ -89,9 +89,9 @@
       "note": "The app decides whether a negative figure is red; the Destructive rule names it. "
     },
     "foundations/typography.md": {
-      "state": "reviewed",
-      "date": "2026-11-29",
-      "note": ""
+      "state": "changed",
+      "date": "2026-12-07",
+      "note": "A group label over choices is XS Regular, muted."
     },
     "foundations/spacing-and-sizes.md": {
       "state": "changed",
@@ -100,8 +100,8 @@
     },
     "foundations/surfaces-and-elevation.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table."
+      "date": "2026-12-07",
+      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table. New rule: Title a panel only over its button."
     },
     "foundations/motion.md": {
       "state": "reviewed",
@@ -180,8 +180,8 @@
     },
     "components/dropdown-menu.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. Items 36 tall on a touch screen. Items 32 with a mouse. At most 10 items, then scrolls."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. Items 36 tall on a touch screen. Items 32 with a mouse. At most 10 items, then scrolls. New rule: Label every group or none."
     },
     "components/alert.md": {
       "state": "look-again",
@@ -515,13 +515,13 @@
     },
     "patterns/filters.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. The sheet's count says items. A filter's choices are boxes to tick (radio buttons for yes or no), with a search only above 8; the phone step has Operator (a select) and Value; new rule Show a filter's choices as boxes to tick. "
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. New When to use: any list, linking Data Table. The sheet's count says items. A filter's choices are boxes to tick (radio buttons for yes or no), with a search only above 8; the phone step has Operator (a select) and Value; new rule Show a filter's choices as boxes to tick. The popover has no title; an empty row's Operator and Value are disabled with their reason."
     },
     "patterns/sort.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. Sort is now a menu: picks keep it open; Ascending and Descending stay in place, disabled with a reason, in the list's own order; the columns scroll between Sort By and the direction. Items 32 with a mouse. At most 10 columns at a time. Every sort starts ascending; switching columns keeps the direction; the starts rule and prop are gone. On a phone, Sort is a bottom sheet with a draft and Apply Sort. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. On a phone the disabled direction's reason is a tooltip on tap, no longer a line under it."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; specifics moved to Behavior or Composition; \"users\" for people. Headings sort by default; with no Sort button a third press returns the list's order; the one-Sort rule no longer forbids headings alone. Sort and the headings cover the same columns. When to use covers any list and links Data Table. One heading cycle with or without the Sort control. Sort is now a menu: picks keep it open; Ascending and Descending stay in place, disabled with a reason, in the list's own order; the columns scroll between Sort By and the direction. Items 32 with a mouse. At most 10 columns at a time. Every sort starts ascending; switching columns keeps the direction; the starts rule and prop are gone. On a phone, Sort is a bottom sheet with a draft and Apply Sort. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. On a phone the disabled direction's reason is a tooltip on tap, no longer a line under it. Direction labels the directions; the phone sheet is titled Sort."
     },
     "patterns/paging.md": {
       "state": "look-again",

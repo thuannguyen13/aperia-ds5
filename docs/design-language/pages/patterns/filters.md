@@ -18,6 +18,8 @@ Filters let users narrow a list to the rows they need, by the values they set on
 - Simple filters are fixed controls on the toolbar's row, after the search. A choice is a select, a yes or no is a switch, and a span of days is a date range picker.
 - Advanced filters are one Filter button after the search. Its count says how many filters are on, and only a filter with a value counts.
 - The Filter button opens a popover under it, 720px wide, or the window's width less 32px in a narrower window. The popover has a row for each filter under the headings Column, Operator, and Value, with a × at the end of each row. Add Filter sits at the bottom left, and Clear All at the bottom right.
+- The popover has no title, since the Filter button above it names it, and a screen reader hears it as Filters.
+- Until a row has its column, its Operator and Value are disabled, with the reason "Pick a column first."
 - On a phone, both forms sit behind one Filter icon button beside the search. The filters that are on do not show as chips. The count on the button says how many are on, and its sheet lists them and clears them.
 - The phone's sheet covers the screen, with the title Filters and a close button. A footer stays at its foot while the filters above it scroll, with Clear All at its left and Apply Filters at its right. A filter's own step has the same footer.
 

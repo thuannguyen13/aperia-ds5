@@ -131,6 +131,13 @@ A menu fits its widest item, up to its maximum. A width set on it cuts a label t
 - **Do:** Leave the width alone, so the menu is as wide as its longest label, such as Reassign to Another Owner.
 - **Don't:** Set a width on the menu, such as a width narrower than Reassign to Another Owner.
 
+### Label every group or none
+
+When a menu labels one group, label every group. A group with no label under a labeled one reads as part of it.
+
+- **Do:** Label both groups of a sort menu, such as Sort By over the columns and Direction over Ascending and Descending.
+- **Don't:** Label the columns Sort By and leave Ascending and Descending with no label under them.
+
 ### Keep submenus to one level
 
 A submenu inside a submenu is hard to hit with a pointer and hard to follow on a touch screen. Group a long menu with labels and dividers instead.

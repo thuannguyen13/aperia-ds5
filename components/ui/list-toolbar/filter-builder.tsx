@@ -86,12 +86,14 @@ export function FilterBuilder({
           )}
         </Button>
       </PopoverTrigger>
+      {/* Aperia: no title, since the Filter button right above it names it; a screen reader hears it as Filters. A
+          phone's sheet, which covers the button, keeps its title (Surfaces and Elevation; owner, 2026-12-07). */}
       <PopoverContent
         align="start"
+        aria-label="Filters"
         className="w-[min(45rem,calc(100vw-2rem))] gap-0 p-0"
       >
         <div className="flex flex-col gap-2 p-3">
-          <p className="text-sm font-medium">Filters</p>
           {shown.length + drafts.length === 0 ? (
             <p className="text-sm text-muted-foreground">No filters applied.</p>
           ) : (
@@ -128,8 +130,17 @@ export function FilterBuilder({
                   set([...rows, { ...newRule(field), id }])
                 }}
               />
-              <div className="h-8 rounded-lg bg-foreground/4" aria-hidden />
-              <div className="h-8 rounded-lg bg-foreground/4" aria-hidden />
+              {/* Aperia: disabled until the row has its column, with the reason, as any blocked control is
+                  (Disabled With a Reason). */}
+              {["Operator", "Value"].map((name) => (
+                <ReasonTooltip key={name} reason={PICK_COLUMN_FIRST}>
+                  <Select disabled>
+                    <SelectTrigger className="w-full" aria-label={name}>
+                      <SelectValue />
+                    </SelectTrigger>
+                  </Select>
+                </ReasonTooltip>
+              ))}
               <IconButton
                 label="Remove Filter"
                 // Its right padding reaches past the column, so the × sits on the popover's right content line.
@@ -180,6 +191,9 @@ export function FilterBuilder({
     </Popover>
   )
 }
+
+/** Why a row's Operator and Value are disabled. */
+const PICK_COLUMN_FIRST = "Pick a column first."
 
 /** The column a row filters on: any of the list's fields, since one column can hold several filters. */
 function ColumnSelect({
