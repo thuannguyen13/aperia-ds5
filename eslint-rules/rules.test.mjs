@@ -19,6 +19,7 @@ import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
 import loneToolbarActions from "./lone-toolbar-actions.mjs"
 import recordEventLabels from "./record-event-labels.mjs"
+import noRawColor from "./no-raw-color.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -664,5 +665,23 @@ tester.run("record-event-labels", recordEventLabels, {
     { name: "Last Updated as a prop", code: `const a = <PageProperty label="Last Updated" />`, errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "a column heading", code: "const c = { header: `Last Modified By` }", errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "Date Created, any case", code: `const c = { header: "date created" }`, errors: [{ messageId: "label", data: { word: "Created" } }] },
+  ],
+})
+
+tester.run("no-raw-color", noRawColor, {
+  valid: [
+    { name: "a token class", code: `<div className="bg-primary text-foreground" />` },
+    { name: "a token in an arbitrary value", code: `<div className="bg-[var(--brand)] shadow-[0_1px_2px_var(--shadow)]" />` },
+    { name: "a color derived from a token", code: `<div className="hover:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)]" />` },
+    { name: "a hex outside a class", code: `<svg><path fill="#002f67" /></svg>` },
+    { name: "an id selector that is not a color", code: `<div className="[&_#main]:p-2" />` },
+    { name: "a cva of tokens", code: `const v = cva("bg-card", { variants: { tone: { muted: "bg-muted" } } })` },
+  ],
+  invalid: [
+    { name: "a hex fill", code: `<div className="bg-[#002f67]" />`, errors: [{ messageId: "raw" }] },
+    { name: "rgb text behind a variant", code: `<div className="hover:text-[rgb(0,0,0)]" />`, errors: [{ messageId: "raw" }] },
+    { name: "in cn()", code: `<div className={cn("p-2", open && "border-[hsl(0_0%_50%)]")} />`, errors: [{ messageId: "raw" }] },
+    { name: "a cva variant", code: `const v = cva("p-2", { variants: { tone: { brand: "bg-[oklch(0.5_0.1_250)]" } } })`, errors: [{ messageId: "raw" }] },
+    { name: "a hex with alpha", code: `<div className="ring-[#00000080]/50" />`, errors: [{ messageId: "raw" }] },
   ],
 })

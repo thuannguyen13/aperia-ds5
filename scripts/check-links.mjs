@@ -3,10 +3,12 @@
 //   which check-docs reads);
 // - a mention of a docs file, such as `docs/guidelines/components.md`, anywhere in a tracked text file, which is how code
 //   comments and lint messages point at a rule.
+// It also fails when a guideline, a file in docs/guidelines/, is named neither in CLAUDE.md's "Read before" table nor
+// in CONTRIBUTING.md's folder map ("Where things live"): a guideline nobody is pointed at is never read.
 // docs/plans/ is never committed, so a mention of it is not checked: CI would never find the file. Not read: test files,
 // whose cases name missing files on purpose, and page-template.md, whose sample links are written from a page's folder.
 import { execFileSync } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 
 const GUIDE = /(^|\/)CLAUDE\.md$|^README\.md$|^docs\/(?!design-language\/pages\/|plans\/).*\.md$/
@@ -35,12 +37,47 @@ export function brokenLinks(file, text, exists) {
   return found
 }
 
+/** The text of a Markdown section, from its "## " heading to the next one; empty when the heading is missing. */
+const sectionOf = (markdown, heading) => {
+  const text = `\n${markdown}`
+  const at = text.indexOf(`\n## ${heading}\n`)
+  if (at < 0) return ""
+  const end = text.indexOf("\n## ", at + 1)
+  return text.slice(at, end < 0 ? undefined : end)
+}
+
+/** The guidelines (file names in docs/guidelines/) that neither index names, as "file: what to do". */
+export function unlistedGuidelines(guidelines, claudeMd, contributingMd) {
+  const readBefore = sectionOf(claudeMd, "Read before")
+  // The folder map's row for docs/guidelines/ may name a guideline by its file name alone.
+  const row = sectionOf(contributingMd, "Where things live")
+    .split("\n")
+    .filter((line) => /^\|\s*\[?`docs\/guidelines\//.test(line))
+    .join("\n")
+  return guidelines
+    .filter((name) => {
+      const full = `docs/guidelines/${name}`
+      return !readBefore.includes(full) && !row.includes(full) && !row.includes(`\`${name}\``)
+    })
+    .map(
+      (name) =>
+        `docs/guidelines/${name}: no index names it. Add it to CLAUDE.md's "Read before" table (before which work to read it) or to the docs/guidelines/ row of CONTRIBUTING.md's "Where things live".`
+    )
+}
+
 const isMain = import.meta.url === `file://${process.argv[1]}`
 if (isMain) {
   const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
     .split("\n")
     .filter((file) => file && TEXT.test(file) && !SKIP.test(file) && existsSync(file))
   const found = files.flatMap((file) => brokenLinks(file, readFileSync(file, "utf8"), existsSync))
+  found.push(
+    ...unlistedGuidelines(
+      readdirSync("docs/guidelines").filter((f) => f.endsWith(".md")),
+      readFileSync("CLAUDE.md", "utf8"),
+      readFileSync("CONTRIBUTING.md", "utf8")
+    )
+  )
   if (found.length) {
     console.error(found.join("\n"))
     console.error(`\ncheck-links: ${found.length} broken link${found.length === 1 ? "" : "s"}.`)

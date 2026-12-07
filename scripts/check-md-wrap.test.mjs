@@ -32,8 +32,17 @@ test("blocks that are not prose are left alone", () => {
     "A deliberate break  \nstays.\n",
     "A break<br>\nstays.\n",
     "<details>\n<summary>More</summary>\n</details>\n",
-    "> A quote\n> goes on.\n",
+    "> A quote.\n>\n> Another quoted paragraph.\n",
+    "> - A quoted item.\n> - Another.\n",
+    "> [!NOTE]\n> A callout.\n",
+    "> A quote.\n>> A nested one.\n",
     "Text\n---\n",
   ])
     assert.deepEqual(unwrap(good).broken, [], good)
+})
+
+test("a quoted paragraph broken across several > lines is found and joined into one > line", () => {
+  const { text, broken } = unwrap("> **Coding agents:** in an app,\n> run `init` once,\n> then read SKILL.md.\n\nNext.\n")
+  assert.deepEqual(broken, [1])
+  assert.equal(text, "> **Coding agents:** in an app, run `init` once, then read SKILL.md.\n\nNext.\n")
 })

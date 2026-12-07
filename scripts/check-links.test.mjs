@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { brokenLinks } from "./check-links.mjs"
+import { brokenLinks, unlistedGuidelines } from "./check-links.mjs"
 
 const files = new Set(["docs/guidelines/components.md", "docs/decisions.md", "CLAUDE.md"])
 const exists = (file) => files.has(file)
@@ -33,3 +33,18 @@ test("a relative link in a file that is not a guide is left to its own checker",
 
 test("a mention of a Claude rule that reaches no file fails", () =>
   assert.equal(brokenLinks("docs/design-language/review.ts", "// .claude/rules/old-pages.md says how", exists).length, 1))
+
+test("a guideline named in CLAUDE.md's Read before table or CONTRIBUTING.md's folder map passes", () => {
+  const claude = "# CLAUDE.md\n\n## Read before\n\n| Before | Read |\n|---|---|\n| Changing a component | `docs/guidelines/components.md` |\n\n## Other\n"
+  const contributing =
+    "# Contributing\n\n## Where things live\n\n| Path | What it is |\n|---|---|\n| [`docs/guidelines/`](docs/guidelines/principles.md) | [`writing.md`](docs/guidelines/writing.md) (how docs are written) |\n\n## Scripts\n"
+  assert.deepEqual(unlistedGuidelines(["components.md", "writing.md", "principles.md"], claude, contributing), [])
+})
+
+test("a guideline that no index names fails and says where to add it", () => {
+  const claude = "## Read before\n\n| Before | Read |\n|---|---|\n| x | `docs/guidelines/components.md` |\n\n## Writing\n\nSee docs/guidelines/writing.md.\n"
+  const contributing = "## Where things live\n\n| Path | What it is |\n|---|---|\n| `scripts/` | writing.md is not this row |\n"
+  const found = unlistedGuidelines(["components.md", "writing.md"], claude, contributing)
+  assert.equal(found.length, 1)
+  assert.match(found[0], /^docs\/guidelines\/writing\.md: no index names it\. Add it to CLAUDE\.md's "Read before" table/)
+})

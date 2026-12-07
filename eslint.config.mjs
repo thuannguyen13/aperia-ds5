@@ -219,6 +219,7 @@ export default defineConfig([
       "aperia/prop-not-forwarded": "warn",
       "aperia/motion-reduce": "warn",
       "aperia/no-children-api": "error",
+      "aperia/no-raw-color": "error",
     },
   },
 ])

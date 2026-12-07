@@ -1,6 +1,6 @@
-// Local ESLint rules for this repo. Used by `eslint.config.mjs` as the `aperia` plugin. `split-container-step`,
-// `toggle-group-required`, `control-in-field`, `no-size-override`, `button-size-in-context`, `part-order`, `lone-toolbar-actions` and `record-event-labels` also reach apps through `eslint-config/`, so they ship in the
-// package (package.json `files`), with `no-hand-built-control`, whose class reader `no-size-override` imports.
+// Local ESLint rules for this repo, used by `eslint.config.mjs` as the `aperia` plugin. The rules that apps need are
+// also registered in `eslint-config/index.mjs` (the list there is the one that counts), so they ship in the package
+// (package.json `files`), with `no-hand-built-control`, whose class reader `no-size-override` imports.
 import anatomyReal from "./anatomy-real.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
 import controlInField from "./control-in-field.mjs"
@@ -10,6 +10,7 @@ import motionReduce from "./motion-reduce.mjs"
 import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
+import noRawColor from "./no-raw-color.mjs"
 import noSizeOverride from "./no-size-override.mjs"
 import partOrder from "./part-order.mjs"
 import recordEventLabels from "./record-event-labels.mjs"
@@ -29,6 +30,7 @@ export default {
     "name-title-case": nameTitleCase,
     "no-children-api": noChildrenApi,
     "no-hand-built-control": noHandBuiltControl,
+    "no-raw-color": noRawColor,
     "no-size-override": noSizeOverride,
     "part-order": partOrder,
     "prop-not-forwarded": propNotForwarded,

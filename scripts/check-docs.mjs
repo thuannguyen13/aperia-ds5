@@ -1,7 +1,7 @@
 // Checks every design page (docs/design-language/pages) and the design skill's SKILL.md against the docs' page
-// structure and writing standard, and reports each finding with its file and line. It changes nothing. Run it after
-// editing a page:
-//   node scripts/check-docs.mjs             every page, and SKILL.md
+// structure and writing standard, and README.md against the house-style words, and reports each finding with its file
+// and line. It changes nothing. Run it after editing a page:
+//   node scripts/check-docs.mjs             every page, SKILL.md and README.md
 //   node scripts/check-docs.mjs <file.md>…  only these (paths from the repo root or the pages' folder, or SKILL.md)
 //   node scripts/check-docs.mjs --errors    errors only, no warnings
 // An error breaks the standard for certain. A warning is worth a look but can be right as it is (a rule with no live
@@ -30,10 +30,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const pathOf = (file) =>
   file === "SKILL.md"
     ? SKILL_MD
+    : file === "README.md"
+      ? README
     : file.startsWith("docs/")
       ? join(ROOT, file)
       : join(PAGES, file)
 const DOCS = join(ROOT, "docs/design-language")
+const README = join(ROOT, "README.md")
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((f) => {
@@ -446,6 +449,13 @@ const PART_NAMES = [
   [/\bwidgets?\b/gi, "control"],
   [/\b(?:breadcrumb|crumb) trail\b/gi, "breadcrumb"],
 ]
+/** The old names for a part in a run of masked text. */
+function checkPartNames(masked, at, add) {
+  for (const [pattern, name] of PART_NAMES)
+    for (const m of masked.matchAll(pattern))
+      add(at(m.index), CORRECTION_LEVEL.part, "part", `"${m[0]}": the shared name is "${name}" (docs/guidelines/writing.md)`)
+}
+
 /** What follows a number that is a quantity, not a rule's number: "Sort 2 options". */
 const UNIT =
   /^\s*(?:px|rem|ms|%|times|columns?|items?|rows?|options?|cards?|tiles?|lines?|pixels?|days?|minutes?|seconds?)\b/i
@@ -502,14 +512,7 @@ function checkWriting(lines, blocks, add) {
         "hedge",
         `"${m[0]}": the section a statement sits in says how binding it is`
       )
-    for (const [pattern, name] of PART_NAMES)
-      for (const m of masked.matchAll(pattern))
-        add(
-          at(m.index),
-          "warning",
-          "part",
-          `"${m[0]}": the shared name is "${name}" (docs/guidelines/writing.md)`
-        )
+    checkPartNames(masked, at, add)
     if (u.heading) {
       // A heading is a sentence too: no colon. The page title may name its subject with one.
       if (!/^# /.test(u.raw) && masked.slice(masked.indexOf(" ")).includes(":"))
@@ -687,11 +690,15 @@ const CORRECTION_LEVEL = {
   "dodont-rule": "error",
   // Swept on 2026-11-30 ("36", "16 from the card"), so a new bare size is an error.
   "bare-size": "error",
-  // New on 2026-12-01: 78 of 198 rule headings were over 7 words, so it stays a warning until the owner rewrites them.
+  // New on 2026-12-01, and the owner set the limit at 6 words on 2026-12-06: many rule headings are longer, so it stays a
+  // warning until the owner rewrites them.
   "rule-heading": "warning",
+  // An old name for a part ("modal", "side nav"): some are right in context (a quoted label, a third-party name), so it
+  // stays a warning, read by hand.
+  part: "warning",
   // Swept on 2026-12-02 ("More actions", "Open sidebar"), so a new name in sentence case in a code sample is an error.
   "name-title-case": "error",
-  // New on 2026-12-06; no page names another design system, so a new one is an error.
+  // Rule from the owner 2026-11-24, check added 2026-12-06; no page names another design system, so a new one is an error.
   "reference-credit": "error",
 }
 
@@ -708,10 +715,10 @@ const RULE_VERBS = new Set(
   place prefer prevent put remove reserve return round run save say scroll select separate set show shrink sort space
   split stack start state stay swap take tell truncate turn type undo use validate wait warn word wrap write`.split(/\s+/)
 )
-/** Words a rule heading may run to before it is flagged: the standard is 6, and one more is left for judgment. */
-const RULE_HEADING_WORDS = 7
+/** Words a rule heading may run to before it is flagged (the owner's limit, 2026-12-06). */
+const RULE_HEADING_WORDS = 6
 const RULE_HEADING_SAY =
-  "write a short imperative, 6 words or fewer, that starts with a verb, such as \"Keep one scroll\", and move the condition into the text"
+  `write a short imperative, ${RULE_HEADING_WORDS} words or fewer, that starts with a verb, such as "Keep one scroll", and move the condition into the text`
 
 /** What is wrong with a rule's heading text, or undefined when it is a short imperative. */
 function ruleHeadingProblem(heading) {
@@ -1174,7 +1181,7 @@ function checkPeopleWord(lines, add) {
   }
 }
 
-// ── No credit to another design system (2026-11-24) ─────────────────────────────────────────────────────────────────
+// ── No credit to another design system (rule from the owner 2026-11-24, check added 2026-12-06) ─────────────────────
 // The owner: "it our decision. what we reference only for the work not something to mention." A page states a decision
 // and its reason in our own terms; it never says it follows Material, Polaris, Carbon or another system. Aperia's own UI
 // Style Guide is ours, so it is not on the list.
@@ -1391,6 +1398,36 @@ function checkLabelToken(lines, add) {
   }
 }
 
+// ── House style outside the pages (2026-12-06) ───────────────────────────────────────────────────────────────────────
+// The house-style words of docs/guidelines/writing.md hold in all repo prose, not only on the pages. SKILL.md gets them
+// in checkPage beside its own checks; README.md gets them here. Only the word checks run: no page structure.
+/** The words checked on SKILL.md and README.md: part names and contractions in table cells (checkPage reads its prose). */
+function checkProseWords(lines, blocks, add) {
+  for (const block of blocks) checkPartNames(maskOf(joined(block)), (o) => lineAt(block, o), add)
+  for (const cell of lines.filter((l) => l.kind === "table").flatMap(cellsOf)) {
+    const masked = maskOf(cell.raw)
+    checkPartNames(masked, () => cell.n, add)
+    for (const m of masked.replace(VERDICT_NAME, (v) => " ".repeat(v.length)).matchAll(CONTRACTION))
+      add(cell.n, "error", "contraction", `"${m[0]}" in a table cell`)
+  }
+}
+
+/** The house-style word checks on a Markdown file that is not a page, such as README.md. */
+function checkHouseStyle(file, text) {
+  const findings = []
+  const add = (n, level, check, message) => findings.push({ file, n, level, check, message })
+  const lines = linesOf(text)
+  const blocks = blocksOf(lines)
+  for (const block of blocks)
+    for (const m of maskOf(joined(block)).replace(VERDICT_NAME, (v) => " ".repeat(v.length)).matchAll(CONTRACTION))
+      add(lineAt(block, m.index), "error", "contraction", `"${m[0]}": write it out ("is not", "what is")`)
+  checkProseWords(lines, blocks, add)
+  checkPeopleWord(lines, add)
+  checkReferenceCredit(lines, add)
+  checkEdgeWord(lines, add)
+  return findings
+}
+
 function checkPage(file, text, ctx) {
   const findings = []
   const add = (n, level, check, message) =>
@@ -1426,6 +1463,8 @@ function checkPage(file, text, ctx) {
   checkBareSize(lines, add)
   checkLabelToken(lines, add)
   checkNameTitleCase(lines, add)
+  // SKILL.md is not a converted page, so the house-style words that checkWriting reads on those are read here.
+  if (file === "SKILL.md") checkProseWords(lines, blocks, add)
 
   // Structure: the standard sections, each once, in order. A component file with a generated part and no guidance yet
   // has only its title and lead above the marker.
@@ -2038,7 +2077,9 @@ function main() {
       )
       return a === "SKILL.md" || full === SKILL_MD
         ? "SKILL.md"
-        : relative(PAGES, full)
+        : full === README
+          ? "README.md"
+          : relative(PAGES, full)
     })
 
   const site = read(join(DOCS, "site.ts"))
@@ -2095,6 +2136,11 @@ function main() {
     .flatMap((file) => checkPage(file, texts.get(file), ctx))
     .filter((f) => pages.includes(f.file))
   for (const file of pages) findings.push(...checkBareSizeGenerated(file, read(pathOf(file))))
+  // README.md is no page: it gets the house-style word checks only.
+  if (!only.length || only.includes("README.md")) {
+    findings.push(...checkHouseStyle("README.md", read(README)))
+    pages.push("README.md")
+  }
   // The live examples (and the MDX that places them) are not pages, so they are read here, for a run over every page.
   if (!only.length)
     for (const p of walk(DOCS)) {
@@ -2206,4 +2252,4 @@ if (
 )
   main()
 
-export { checkPage, checkExampleText, checkPagerFences, checkMdxTables, checkBareSizeGenerated, CONVERTED }
+export { checkPage, checkHouseStyle, checkExampleText, checkPagerFences, checkMdxTables, checkBareSizeGenerated, CONVERTED }

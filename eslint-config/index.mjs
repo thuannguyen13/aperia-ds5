@@ -4,11 +4,10 @@
 //   import aperia from "aperia-ds5/eslint"
 //   export default [...yourConfigs, ...aperia]
 //
-// The app installs nothing more: the rules are core ESLint, and five of aperia-ds5's own (a split at the page column's
-// step, `required` on a Toggle Group, a radio or checkbox in its Field row, no size or type override on a control, and
-// the default Button size outside a dense row), which ship with the package from eslint-rules/. Each one catches an import or
-// a form that bypasses what aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use in an
-// app are here.
+// The app installs nothing more: the rules are core ESLint and aperia-ds5's own rules that apps need (the ones imported
+// below and registered in the `aperia-ds5` plugin), which ship with the package from eslint-rules/. Each one catches an
+// import or a form that bypasses what aperia-ds5 already ships, so the apps stay one design. Only rules with no valid use
+// in an app are here.
 
 import buttonSizeInContext from "../eslint-rules/button-size-in-context.mjs"
 import controlInField from "../eslint-rules/control-in-field.mjs"

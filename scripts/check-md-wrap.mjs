@@ -6,6 +6,9 @@
 //   node scripts/check-md-wrap.mjs          fails on a line that breaks inside a paragraph or a list item
 //   node scripts/check-md-wrap.mjs --fix    joins each such line with the lines that continue it
 //
+// A blockquote is prose too: a quoted paragraph broken across several `>` lines is joined into one `>` line. A quoted
+// list item, heading, table row or fence, an empty `>` line, and a callout label such as `> [!NOTE]` each stay a line.
+//
 // Not covered: code fences, front matter, tables, headings, HTML lines, and a line that ends in a deliberate break (two
 // spaces or <br>). `.mdx` files are JSX, not prose, so they are left alone.
 
@@ -21,6 +24,15 @@ const OPENS_BLOCK = /^\s*([-*+]\s|\d+[.)]\s|#{1,6}\s|\||>|<|```|~~~|(-{3,}|\*{3,
 /** A line that is not prose: a heading, a table row, a quote, or HTML. */
 const NOT_PROSE = /^\s*(#{1,6}\s|\||>|<)/
 const HARD_BREAK = /( {2}|<br\s*\/?>)$/
+/** A blockquote line: its markers (`> `, `> > `) and its text. */
+const QUOTE = /^(\s*(?:>\s?)+)(.*)$/
+/** A callout's label line, such as `[!NOTE]`, which stays on a line of its own. */
+const CALLOUT = /^\[![A-Za-z]+\]\s*$/
+/** The quoted text of a line, when it sits in a blockquote with exactly these markers. */
+const quoted = (line, markers) => {
+  const m = line?.match(QUOTE)
+  return m && m[1].replace(/\s/g, "") === markers ? m[2] : undefined
+}
 
 /**
  * The lines of `text` with each broken paragraph or list item joined, and the 1-based numbers of the lines that broke.
@@ -42,6 +54,25 @@ export function unwrap(text) {
     if (/^\s*(```|~~~)/.test(line)) {
       fence = !fence
       out.push(line)
+      continue
+    }
+    const quote = line.match(QUOTE)
+    if (quote) {
+      // A quoted paragraph: its text is prose, joined with the next lines of the same quote.
+      const markers = quote[1].replace(/\s/g, "")
+      const prose = (text) => text?.trim() && !OPENS_BLOCK.test(text) && !CALLOUT.test(text)
+      let joined = line
+      let at = i
+      if (!fence && prose(quote[2]))
+        while (!HARD_BREAK.test(joined)) {
+          const next = quoted(lines[at + 1], markers)
+          if (!prose(next)) break
+          if (at === i) broken.push(i + 1)
+          joined = `${joined.trimEnd()} ${next.trim()}`
+          at++
+        }
+      out.push(joined)
+      i = at
       continue
     }
     if (fence || !line.trim() || NOT_PROSE.test(line)) {
