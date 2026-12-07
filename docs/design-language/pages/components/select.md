@@ -30,7 +30,7 @@ It fits a field in a form, and a pick on a table row, such as what an import doe
 - A select is as wide as its picked option or its prompt, so its width changes with each pick, unless the app sets one.
 - The list opens just under the select, at least as wide as the select, and grows to fit its options up to 320px wide at every width. An option too long for that width ends in "…" in the list and in the select. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - When there is no room below, the list opens above the select. A list taller than its room scrolls, with a scrollbar.
-- The list shows at most 10 options, and scrolls the rest.
+- The list shows at most 10 options, and scrolls to the others.
 - On a phone, the same list opens on the page, not the device's own list.
 - On a touch screen, the select looks 36px tall and takes taps on 40px, and each option in its list is at least 36px tall. With a mouse, the select keeps its size and each option is 32px.
 

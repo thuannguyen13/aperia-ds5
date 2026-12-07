@@ -38,7 +38,7 @@ Aperia's internal React component library (shadcn/ui + Tailwind v4 + Radix), pub
 ## Commands and checks
 
 - `npm run test:behavior` checks each component's `## Behavior` sentences against its stories (`tests/behavior/<dir>.spec.ts`; an unfixed bug is a `test.fail` tagged `@known-bug`). `npm run test:a11y` runs axe on every story against `tests/a11y/baseline.json`. Tests start their own Storybook on 6008; `STORYBOOK_PORT=<port>` picks a free one when another teammate holds it.
-- `npm run check:docs` checks the pages, `npm run test:docs` the checker's own cases, `npm run test:lint` the lint rules. `node scripts/component-docs.mjs <dir>` regenerates a component file's generated part (`--check` fails when stale). `node scripts/sidebar-order.mjs --check` holds `site.ts`, the sidebar and the pages together.
+- `npm run check:docs` checks the pages, `npm run test:docs` the checker's own cases, `npm run test:lint` the lint rules. `node scripts/component-docs.mjs <dir>` regenerates a component file's generated part (`--check` fails when stale). `node scripts/sidebar-order.mjs --write` writes the sidebar order from `site.ts` into `.storybook/preview.tsx` (`npm run storybook` runs it first; `check:docs` runs `--check`).
 - `.githooks/pre-push` is on through `npm install` or `npm run hooks`; `SKIP_BEHAVIOR=1 git push` skips its behavior tests. The README's Tests section has the rest.
 - After changing the skill: `claude plugin validate .` and `claude plugin validate plugins/aperia-ds5`.
 

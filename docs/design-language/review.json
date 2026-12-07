@@ -71,7 +71,7 @@
     "foundations/app-shell.md": {
       "state": "look-again",
       "date": "2026-12-07",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone. A record opens on its own page from a link; new rule Give each record its own page. Split view is experimental, only from the medium width; the rule Show a record's details in a pane beside its list is now Show split-view details in a pane. Give each action one place is now Give each control one place: actions, scope controls and layout switches share the nearest-row ladder; a phone gives a control its own row. Choosing a place has one general row for them."
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone. A record opens on its own page from a link; new rule Give each record its own page. Split view is experimental, only from the medium width; the rule Show a record's details in a pane beside its list is now Show split-view details in a pane. Give each action one place is now Give each control one place: actions, scope controls and layout switches share the nearest-row ladder; a phone gives a control its own row. Choosing a place has one general row for them. Wording only: names what \"the rest\" or \"It\" meant."
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -181,7 +181,7 @@
     "components/dropdown-menu.md": {
       "state": "look-again",
       "date": "2026-12-07",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. Items 36 tall on a touch screen. Items 32 with a mouse. At most 10 items, then scrolls. New rule: Label every group or none."
+      "note": "Principles rewritten to the new standard; \"users\" for people. A link to the removed Tables page now points to Data Table or Table. The account's menu is built from the parts, as Sidebar shows. Items 36 tall on a touch screen. Items 32 with a mouse. At most 10 items, then scrolls. New rule: Label every group or none. Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/alert.md": {
       "state": "look-again",
@@ -285,8 +285,8 @@
     },
     "components/sidebar.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). Touch sizes now 40 with a 4 gap, band 48. The phone bar's button opens the sidebar on a phone. The account's detail is one line of text (no role Badge); the header's button inset matches the logo's. The header's band is 48 at every input, around the logo's 40 row; the trigger stays 32 with a mouse, centered. The logo has no fill on hover or press; focus keeps its ring. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. "
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Touch targets: 44 entries and buttons, a 52 band, on a touch screen. The account is a recipe built from the parts (AppAccount removed). Touch sizes now 40 with a 4 gap, band 48. The phone bar's button opens the sidebar on a phone. The account's detail is one line of text (no role Badge); the header's button inset matches the logo's. The header's band is 48 at every input, around the logo's 40 row; the trigger stays 32 with a mouse, centered. The logo has no fill on hover or press; focus keeps its ring. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order.  Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/top-bar.md": {
       "state": "look-again",
@@ -305,18 +305,18 @@
     },
     "components/command.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles removed: they repeated Global Search and Empty States; \"users\" for people. On a touch screen the search field and each item are 40 tall. The search field's text links Input's text-size sentence. Touch spec is now look 36, tap 40 (rows 36, flush). At most 10 items under the field (was 288)."
+      "date": "2026-12-07",
+      "note": "Principles removed: they repeated Global Search and Empty States; \"users\" for people. On a touch screen the search field and each item are 40 tall. The search field's text links Input's text-size sentence. Touch spec is now look 36, tap 40 (rows 36, flush). At most 10 items under the field (was 288). Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/checkbox.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. A list of boxes is a checkbox-group FieldGroup, 4 apart with a mouse, flush on touch; new rule: leave the space between options to the group. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
+      "date": "2026-12-07",
+      "note": "Principles removed: the indent rule lives on Forms in Sheets; \"users\" for people. A list of boxes is a checkbox-group FieldGroup, 4 apart with a mouse, flush on touch; new rule: leave the space between options to the group. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02). Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/radio-group.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Options are 4 apart with a mouse, flush on touch (44 rows); new rule: leave the space between options to the group. Choice cards 12 apart by default. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02)."
+      "date": "2026-12-07",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. Options are 4 apart with a mouse, flush on touch (44 rows); new rule: leave the space between options to the group. Choice cards 12 apart by default. The tap area is 40 tall on touch. Rows are 40 on touch, flush. Touch spec is now look 36, tap 40 (rows 36, flush). A field in error keeps its label neutral (owner, 2026-12-02). Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/switch.md": {
       "state": "look-again",
@@ -325,13 +325,13 @@
     },
     "components/select.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards. On a touch screen the select and its options are 40 tall; size table has a touch column. Touch spec is now look 36, tap 40 (rows 36, flush). Options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls. No scroll arrows: 10 whole options, then a scrollbar."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people. Approved on 2026-11-28. A keyboard fix changed its Behavior afterwards. On a touch screen the select and its options are 40 tall; size table has a touch column. Touch spec is now look 36, tap 40 (rows 36, flush). Options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls. No scroll arrows: 10 whole options, then a scrollbar. Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/combobox.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen the field and options are 40 tall; a chip's remove button takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Field and options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls (was about 12). The Add row's form opens in a Sheet, not a FormSheet."
+      "date": "2026-12-07",
+      "note": "A scenario-specific principle moved to Composition. Principles rewritten to the new standard; \"users\" for people. On a touch screen the field and options are 40 tall; a chip's remove button takes taps on a 40 area. Touch spec is now look 36, tap 40 (rows 36, flush). Field and options 32 with a mouse, in the Behavior line. At most 10 options, then scrolls (was about 12). The Add row's form opens in a Sheet, not a FormSheet. Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/slider.md": {
       "state": "no-guidance",
@@ -345,8 +345,8 @@
     },
     "components/date-picker.md": {
       "state": "look-again",
-      "date": "2026-11-30",
-      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the field is 40 tall and each day 40. Touch spec is now look 36, tap 40 (rows 36, flush)."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people. On a touch screen the field is 40 tall and each day 40. Touch spec is now look 36, tap 40 (rows 36, flush). Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/input.md": {
       "state": "look-again",
@@ -380,8 +380,8 @@
     },
     "components/avatar.md": {
       "state": "look-again",
-      "date": "2026-11-29",
-      "note": "Principles rewritten to the new standard; \"users\" for people. "
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people.  Wording only: names what \"the rest\" or \"It\" meant."
     },
     "components/attachment.md": {
       "state": "look-again",
@@ -535,8 +535,8 @@
     },
     "patterns/forms-in-sheets.md": {
       "state": "look-again",
-      "date": "2026-12-03",
-      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A form sheet is a Sheet holding SheetForm; FormSheet deprecated. Behavior lists each close that asks first; guard={false} and useBeforeClose in Composition."
+      "date": "2026-12-07",
+      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A form sheet is a Sheet holding SheetForm; FormSheet deprecated. Behavior lists each close that asks first; guard={false} and useBeforeClose in Composition. Wording only: names what \"the rest\" or \"It\" meant."
     },
     "patterns/confirmations-and-delete.md": {
       "state": "look-again",

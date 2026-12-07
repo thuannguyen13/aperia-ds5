@@ -27,7 +27,7 @@ It fits a prospect on an opportunity, a person on a sales team, and a template f
 ### Layout and sizing
 
 - The list opens just under the field and is as wide as the field. When there is no room below, it opens above the field.
-- A list shows at most 10 options and scrolls the rest, and is never taller than the room on the screen. Inside a sheet or a dialog, it scrolls on its own and leaves the panel where it is.
+- A list shows at most 10 options and scrolls to the others, and is never taller than the room on the screen. Inside a sheet or a dialog, it scrolls on its own and leaves the panel where it is.
 - An option longer than the list ends in "…" on one line.
 - A field of chips grows taller as chips wrap onto new lines, and its list is as wide as the whole field.
 - On a phone, the list opens on the page under the field, at the field's width, as it does on a wide screen.
@@ -125,7 +125,7 @@ A field inside the form that an Add row opened lists only its options, so sheets
 
 ## Composition
 
-- When users may add a record, the list ends with an Add row that opens the record's form in a sheet and picks the new record on save. This is Aperia's convention, so users meet one form for each record.
+- When users may add a record, the list ends with an Add row that opens the record's form in a sheet and picks the new record on save. Aperia does this in every app, so users meet one form for each record.
 - The picked record shows its picture at the start of the field, and a chip shows its record's picture. See [Avatar](avatar.md).
 - An option that cannot be picked stays in the list, dimmed, with its reason, as [Disabled With a Reason](../foundations/disabled-with-a-reason.md) sets. A combobox that waits on another pick is disabled, with its reason under it.
 - A combobox in a form is as wide as the controls above and below it, so their borders line up. The Add row's form follows [Forms in Sheets](../patterns/forms-in-sheets.md).

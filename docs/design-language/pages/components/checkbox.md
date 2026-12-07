@@ -85,7 +85,7 @@ Write the label as what happens when the box is checked. Users hesitate over a b
 
 ### Leave the space between options to the group
 
-A list of boxes spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the rest of the form down.
+A list of boxes spaces its options 4px apart with a mouse, and flush on a touch screen, where each option's row is 36px tall and is a target of its own. Added space makes a short list read as separate questions, and on a phone pushes the form's later fields down.
 
 - **Do:** Put the options in the group as they are, with no space added between them.
 - **Don't:** Add a gap between the options, such as 12px.

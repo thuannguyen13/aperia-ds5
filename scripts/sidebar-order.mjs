@@ -1,8 +1,11 @@
-// Prints the Storybook sidebar order (storySort.order) from the docs' site map, and with --check, fails when
-// .storybook/preview.tsx or a page's Meta title disagrees with it. Run after moving or adding a docs page:
-//   node scripts/sidebar-order.mjs          print the order to paste into .storybook/preview.tsx
+// The Storybook sidebar order (storySort.order) from the docs' site map. Storybook reads storySort from preview.tsx
+// without running it, so the order must be written there as a literal; this script writes it, and `npm run storybook`
+// runs it first, so nobody copies it by hand.
+//   node scripts/sidebar-order.mjs          print the order
+//   node scripts/sidebar-order.mjs --write  write it into .storybook/preview.tsx
 //   node scripts/sidebar-order.mjs --check  check preview.tsx, every .mdx Meta title and every story title
-import { readFileSync, readdirSync, statSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 const site = readFileSync("docs/design-language/site.ts", "utf8")
@@ -36,13 +39,25 @@ const ROOTS = ["Get Started", "Foundations", "Components", "Patterns", "Examples
 const byRoot = ROOTS.flatMap((root) => { const i = order.indexOf(root); return [root, order[i + 1]] })
 const text = JSON.stringify(byRoot, null, 2)
 
+const PREVIEW = ".storybook/preview.tsx"
+const BLOCK = /(\/\/ sidebar-order:start\n)([\s\S]*?)(\n\s*\/\/ sidebar-order:end)/
+const preview = readFileSync(PREVIEW, "utf8")
+const inPreview = preview.match(BLOCK)?.[2]
+const agrees = () =>
+  inPreview && JSON.stringify(eval(`(${inPreview.trim().replace(/^order:/, "").replace(/,$/, "")})`)) === JSON.stringify(byRoot)
+
+if (process.argv.includes("--write")) {
+  if (agrees()) process.exit(0)
+  writeFileSync(PREVIEW, preview.replace(BLOCK, (_, start, _old, end) => `${start}order: ${text},${end}`))
+  execFileSync("npx", ["prettier", "--write", PREVIEW], { stdio: "ignore" })
+  console.log("Wrote the sidebar order from site.ts into .storybook/preview.tsx")
+  process.exit(0)
+}
 if (!process.argv.includes("--check")) { console.log(text); process.exit(0) }
 
 let bad = 0
-const preview = readFileSync(".storybook/preview.tsx", "utf8")
-const inPreview = preview.match(/\/\/ sidebar-order:start\n([\s\S]*?)\n\s*\/\/ sidebar-order:end/)?.[1]
-if (!inPreview || JSON.stringify(eval(`(${inPreview.trim().replace(/^order:/, "").replace(/,$/, "")})`)) !== JSON.stringify(byRoot)) {
-  console.log("preview.tsx sidebar order differs from site.ts: run node scripts/sidebar-order.mjs and paste it"); bad++
+if (!agrees()) {
+  console.log("preview.tsx sidebar order differs from site.ts: run node scripts/sidebar-order.mjs --write"); bad++
 }
 // Every title the site map names must exist as an .mdx Meta title or a story title.
 const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : [p] })

@@ -18,7 +18,7 @@ It fits beside a name in a table cell, a list, a picker row, or a card, such as 
 
 ## Principles
 
-- **A group shows three avatars, then a count.** Up to three avatars, then "+N" for the rest, so a group stays compact and users still see how many there are.
+- **A group shows three avatars, then a count.** Up to three avatars, then "+N" for the avatars left out, so a group stays compact and users still see how many there are.
 
 ## Behavior
 
@@ -120,7 +120,7 @@ Give a record the same picture, initials, and colors on every page and in every 
 - A lone avatar takes `label`. A `title` is not a label.
 - The app's fill and text colors for initials go in `colors`, picked from the record's id.
 - A square takes `shape="square"`. No one is `empty`, with the role named in words beside it, such as "No assignee".
-- A group is `AvatarGroup`, with `AvatarGroupCount` for the rest.
+- A group is `AvatarGroup`, with `AvatarGroupCount` for the avatars left out.
 - A dot on the corner is `AvatarBadge`.
 - In a list of records, an avatar sits in an `ItemMedia`. See [Item](item.md).
 

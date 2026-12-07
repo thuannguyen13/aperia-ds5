@@ -22,7 +22,7 @@ A form in a sheet adds or edits a record without leaving the page.
 
 ## Behavior
 
-- The sheet has the task's title, the form under it, and Cancel and the save button. It is a [Sheet](../components/sheet.md) in every other way.
+- The sheet has the task's title, the form under it, and Cancel and the save button. In every other way, the form's sheet is a [Sheet](../components/sheet.md).
 - Pressing the save button checks the form, then shows the working state while the save runs. See [Errors and Validation](../foundations/errors-and-validation.md) and [Saving and Feedback](../foundations/saving-and-feedback.md).
 - A save that goes through closes the sheet, and a toast states the result. A refused save keeps the sheet open, as [Errors and Validation](../foundations/errors-and-validation.md) shows.
 - Closing after typing shows "Unsaved Changes" first, whether by Cancel, the ×, Escape, or a click outside.
