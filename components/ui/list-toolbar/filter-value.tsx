@@ -174,11 +174,13 @@ function ChoiceList({
     ? { "aria-labelledby": labelledBy }
     : { "aria-label": field.label }
   // Aperia: in the panel each choice is a menu row, as DropdownMenu's and Command's are: `--list-row` tall (32, 36 on
-  // touch), 6 in from the list's 4 of padding, a fill under the pointer, and no gap between rows. On the phone's sheet
-  // the rows stay the form's option rows, spaced by their group.
+  // touch), 6 in from the list's 4 of padding, a fill under the pointer, and no gap between rows. A field puts its box
+  // at the top, beside a label's first line, so with a mouse the row centers the box and its one line of words in the
+  // taller row; touch already centers them in its 36. On the phone's sheet the rows stay the form's option rows,
+  // spaced by their group.
   const row = sheet
     ? undefined
-    : "min-h-(--list-row) gap-1.5 rounded-md px-1.5 pointer-coarse:min-h-(--list-row) hover:bg-accent hover:text-accent-foreground"
+    : "min-h-(--list-row) gap-1.5 rounded-md px-1.5 pointer-coarse:min-h-(--list-row) pointer-fine:has-[>[data-slot=checkbox],>[data-slot=radio-group-item]]:items-center pointer-fine:*:data-[slot=checkbox]:mt-0 pointer-fine:*:data-[slot=radio-group-item]:mt-0 hover:bg-accent hover:text-accent-foreground"
   // The option's words, its picture and its count, the label of its box or radio button.
   const words = (option: FilterChoice) => (
     <FieldLabel

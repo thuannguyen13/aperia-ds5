@@ -32,6 +32,7 @@
 
 ### Fixed
 
+- **Filters:** with a mouse, each choice in a filter's list of choices has its box and words in the middle of its 32px row. They sat at the row's top, with the space below them, because a field keeps its box beside a label's first line.
 - **Sheet:** a `SheetForm` that the app puts in its own form component, inside a plain `Sheet` under its `SheetHeader`, takes the sheet's padding once and keeps its footer at the bottom while the fields scroll. The sheet found the form only as a direct `<form>` holding a `SheetFooter`, so it padded the fields twice (32px) and the footer scrolled away with them. It now finds the form by its `data-slot`, inside any component.
 - **Chart:** `chartAxisProps` sizes a y-axis to its longest label (`width: "auto"`), so the labels start on the card's content edge, in line with the title. Recharts kept a fixed 60px, which left an empty strip before short labels such as 999. An axis that sets `width` after the spread keeps it.
 - **Table:** a column pinned to the end whose cells are all empty, such as an actions column where no row has an action, is not drawn, heading included. It showed a blank 32px strip with its divider. Applies to `DataTable` and a hand-built `Table`.
