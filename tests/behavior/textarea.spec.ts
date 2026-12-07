@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf } from "../support"
 
-// Textarea: docs/design-language/pages/components/textarea.md, Behavior. Each title is the page's sentence.
+// Textarea: docs/design-language/pages/components/textarea.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Textarea Heights (no rows, rows 6, rows 20, rows 6 with the app's min-h-32, and an input group's
 // textarea with rows 6).
 //

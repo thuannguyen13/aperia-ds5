@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, settle, PHONE } from "../support"
 
-// Breadcrumb: docs/design-language/pages/components/breadcrumb.md, Behavior. Each title is the page's sentence.
+// Breadcrumb: docs/design-language/pages/components/breadcrumb.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Breadcrumb (tests/behavior/stories/breadcrumb.stories.tsx) has Deep (Settings › Roles › Admin), One
 // Level (Prospects › Northwind Payments), Long Parent and No Parent, each in a box with 16 of padding on a phone.
 

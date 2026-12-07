@@ -1,6 +1,6 @@
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 
-// RecordLink: docs/design-language/pages/components/table.md, Behavior (the record's name). Each title is the page's
+// RecordLink: docs/design-language/pages/components/table.md#behavior (the record's name). Each title is the page's
 // sentence. Stories: Tests/Touch Targets' Record Name (a row with Blue Harbor Coffee as a RecordLink, and a row of
 // plain text).
 const RECORD = "tests-touch-targets--record-name"

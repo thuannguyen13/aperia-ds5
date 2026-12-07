@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf, PHONE } from "../support"
 
-// Field: docs/design-language/pages/components/field.md, Behavior. Each title is the page's sentence.
+// Field: docs/design-language/pages/components/field.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Field Described (a field around each control the library ships, with help text and an error), Error
 // Appears, Disabled (fields disabled through their control), Long Labels (a checkbox, a radio button and a switch
 // beside a label that wraps).

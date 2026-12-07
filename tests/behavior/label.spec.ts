@@ -1,6 +1,6 @@
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 
-// Label: docs/design-language/pages/components/label.md, Behavior. Each title is the page's sentence.
+// Label: docs/design-language/pages/components/label.md#behavior. Each title is the page's sentence.
 // Stories (components/ui/label): With Checkbox (a label around a checkbox and its words).
 //
 // Not tested yet (open for porting): every other Behavior sentence.

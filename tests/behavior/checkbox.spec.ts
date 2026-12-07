@@ -1,6 +1,6 @@
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, gapsOf, tapAreaOf } from "../support"
 
-// Checkbox: docs/design-language/pages/components/checkbox.md, Behavior. Each title is the page's sentence.
+// Checkbox: docs/design-language/pages/components/checkbox.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Touch Targets' Option Lists (a radio group and a checkbox list of Email, Phone and Text Message, each
 // option in its Field row).
 //

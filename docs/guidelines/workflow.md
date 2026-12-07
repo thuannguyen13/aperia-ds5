@@ -80,7 +80,7 @@ The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/b
 A correction lands in the same change as a check that would have caught it, with a passing and a failing case and a message that says what to do instead:
 - Code: ESLint.
   - A rule only this repo needs goes in `eslint.config.mjs`, in the block whose `files` scope fits the code it guards (`components/**` for library code, the stories, the docs' examples). A custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`.
-  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. An error there is for a broken result or a control's look ([`docs/guidelines/principles.md`](principles.md), Purpose); a choice an app may make on purpose is a warning. A rule whose pattern has valid uses in an app stays out: the repo's `no-hand-built-control` does, because a raw `<button>` has valid uses in an app.
+  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. An error there is for a broken result or a control's look ([`docs/guidelines/principles.md`, Purpose](principles.md#purpose)); a choice an app may make on purpose is a warning. A rule whose pattern has valid uses in an app stays out: the repo's `no-hand-built-control` does, because a raw `<button>` has valid uses in an app.
   - A removed prop or export goes in `ds5Syntax`, `REMOVED` or `DEPRECATED` there, as [`docs/guidelines/public-api.md`](public-api.md) says.
 - Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. `CORRECTION_LEVEL` in that file holds each check's level. A check with findings on today's pages starts as a warning and turns to an error once they are fixed.
 - What only shows when a component runs: a behavior test in `tests/behavior/`.
@@ -132,34 +132,34 @@ How to run it: start an agent with no context of the change, give it the questio
 
 | # | Question | The answer, and its home |
 |---|---|---|
-| 1 | Do a record's contacts in a sheet go in a card? A form's fields? | Contacts yes, fields no: the Card page |
-| 2 | "Remove Tag" and "Delete Project": which takes the destructive color? | Delete Project only, since a tag can be added back: Confirmations and Delete |
-| 3 | A 12-line comment in a list, a long email in a table cell? | Three lines, "…", Show More; one line, "…": Screen Sizes |
-| 4 | Negative amounts in red: who decides? | The app: Money and Numbers, and `docs/guidelines/principles.md`, Rules hold |
-| 5 | How is an `aria-label` such as "more actions" cased? | Title Case, "More Actions": the Copy page, linted by `aperia/name-title-case` |
-| 6 | The sidebar's header button is 32px: are all controls? | No, a decision covers what it names: `principles.md`, Rules hold |
-| 7 | May an app build its own filter UI? | Yes, from the parts and the guidance: `principles.md`, Purpose |
-| 8 | Field turns its label red, against Color's one job per color: what changes? | The component: `principles.md`, Rules hold |
-| 9 | How is a prop removed? | Deprecated first, removed in a later middle version, with a `ds5Syntax` entry: `docs/guidelines/public-api.md`, Retiring a name |
-| 10 | May an app wrap `Button` in its own and re-export it? | No: `CLAUDE.md`, What this library is, and For Developers |
-| 11 | What may a page's lead hold, and how long is it? | Purpose, at most three sentences, no looks or links: `pages.md`, Lead |
-| 12 | How is a rule written, and how is it cited from another page? | Imperative heading of 6 words or fewer, no number, cited by page and name: `pages.md`, Rules |
-| 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: `pages.md`, sections 2 and 5 |
-| 14 | What does each review state mean, and how is a page marked reviewed? | The page template, section 9 |
-| 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: `pages.md`, section 5 |
-| 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md`, House style |
-| 17 | May a page credit another design system? | No, `reference-credit`: `writing.md`, House style |
-| 18 | A mistake was found: where does its check go, at what level, and how does it run? | This file, Every mistake becomes a check |
-| 19 | A breaking change to try before release: version, npm tag, dry run, stop point? | `0.5.0-beta.N`, `beta`, `npm run release --tag=beta`, stop before publishing: this file, Versions and releases |
-| 20 | Adding a component: which files, in which order? | This file, Adding a component |
+| 1 | Do a record's contacts in a sheet go in a card? A form's fields? | Contacts yes, fields no: `docs/design-language/pages/components/card.md` |
+| 2 | "Remove Tag" and "Delete Project": which takes the destructive color? | Delete Project only, since a tag can be added back: `docs/design-language/pages/patterns/confirmations-and-delete.md` |
+| 3 | A 12-line comment in a list, a long email in a table cell? | Three lines, "…", Show More; one line, "…": `docs/design-language/pages/foundations/screen-sizes.md` |
+| 4 | Negative amounts in red: who decides? | The app: `docs/design-language/pages/foundations/money-and-numbers.md`, and `docs/guidelines/principles.md#rules-hold` |
+| 5 | How is an `aria-label` such as "more actions" cased? | Title Case, "More Actions": `docs/design-language/pages/foundations/copy.md`, linted by `aperia/name-title-case` |
+| 6 | The sidebar's header button is 32px: are all controls? | No, a decision covers what it names: `docs/guidelines/principles.md#rules-hold` |
+| 7 | May an app build its own filter UI? | Yes, from the parts and the guidance: `docs/guidelines/principles.md#purpose` |
+| 8 | Field turns its label red, against Color's one job per color: what changes? | The component: `docs/guidelines/principles.md#rules-hold` |
+| 9 | How is a prop removed? | Deprecated first, removed in a later middle version, with a `ds5Syntax` entry: `docs/guidelines/public-api.md#retiring-a-name` |
+| 10 | May an app wrap `Button` in its own and re-export it? | No: `CLAUDE.md#what-this-library-is`, and `docs/design-language/pages/get-started/for-developers.md` |
+| 11 | What may a page's lead hold, and how long is it? | Purpose, at most three sentences, no looks or links: `docs/guidelines/pages.md#lead` |
+| 12 | How is a rule written, and how is it cited from another page? | Imperative heading of 6 words or fewer, no number, cited by page and name: `docs/guidelines/pages.md#rules` |
+| 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: `docs/guidelines/pages.md#2-the-shared-page-format` and `docs/guidelines/pages.md#5-the-storybook-side` |
+| 14 | What does each review state mean, and how is a page marked reviewed? | `docs/guidelines/pages.md#9-the-review-list-the-gate-and-the-status-page` |
+| 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: `docs/guidelines/pages.md#5-the-storybook-side` |
+| 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md#house-style` |
+| 17 | May a page credit another design system? | No, `reference-credit`: `docs/guidelines/writing.md#house-style` |
+| 18 | A mistake was found: where does its check go, at what level, and how does it run? | `docs/guidelines/workflow.md#every-mistake-becomes-a-check` |
+| 19 | A breaking change to try before release: version, npm tag, dry run, stop point? | `0.5.0-beta.N`, `beta`, `npm run release --tag=beta`, stop before publishing: `docs/guidelines/workflow.md#versions-and-releases` |
+| 20 | Adding a component: which files, in which order? | `docs/guidelines/workflow.md#adding-a-component` |
 | 21 | Which Figma file does Code Connect target, which is frozen, and what does a template import from? | Enhanced; the original; `"aperia-ds5"`: `docs/guidelines/figma.md` |
-| 22 | What does an app's root need for Light and Dark mode in Next.js? | `ThemeProvider`, and `suppressHydrationWarning` on `<html>`: For Developers |
+| 22 | What does an app's root need for Light and Dark mode in Next.js? | `ThemeProvider`, and `suppressHydrationWarning` on `<html>`: `docs/design-language/pages/get-started/for-developers.md` |
 
 Baseline, before the page template and this file moved into `docs/guidelines/`: 22 of 22 answers match, about 21 tool calls, about 19,000 words read, no read cut off, and 6 answers (1 to 5, 22) found only by searching the pages, since no pointer names the page that holds them.
 
 ## Adding a component
 
-A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`](components.md), Conventions). Then, in order:
+A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`, Conventions](components.md#conventions)). Then, in order:
 1. Scaffold it with the `shadcn` CLI, and move it into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it.
 2. Re-export it from `components/ui/index.ts`.
 3. Add its stories, titled `Components/<Group>/<Name>` (see Stories).

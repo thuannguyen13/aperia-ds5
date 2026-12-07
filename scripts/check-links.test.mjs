@@ -95,3 +95,9 @@ test("a link to a heading in the same file is checked against that file", () => 
   assert.deepEqual(brokenLinks("docs/guidelines/public-api.md", "See [Names](#names).", (f) => both.has(f), anchors), [])
   assert.equal(brokenLinks("docs/guidelines/public-api.md", "See [Peers](#peers).", (f) => both.has(f), anchors).length, 1)
 })
+
+test("a mention of CLAUDE.md#heading is checked like a docs file", () => {
+  const anchors = (file) => (file === "CLAUDE.md" ? new Set(["safety-rules"]) : null)
+  assert.deepEqual(brokenLinks("docs/guidelines/figma.md", "See `CLAUDE.md#safety-rules`.", exists, anchors), [])
+  assert.match(brokenLinks("docs/guidelines/figma.md", "See `CLAUDE.md#old`.", exists, anchors)[0], /has no heading for #old/)
+})

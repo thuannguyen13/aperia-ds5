@@ -38,7 +38,7 @@ Templates are Code Connect v2 parserless files: `components/ui/<dir>/<kebab-name
 
 **Comments in snippets.** Everything inside `figma.code` appears verbatim in the Dev Mode snippet panel, so a `{/* ... */}` JSX comment there reaches developers. Use it for placement hints for sub-components or non-obvious composition context. Ordinary `//` comments outside `figma.code` are not shown.
 
-**Publishing.** `npm run cc:publish` passes `--skip-validation` because the Figma API response for this file exceeds the CLI's validation buffer. `npm run cc:publish -- --dry-run` lists every template that would publish and uploads nothing; run it after any template change. A real publish needs the owner's approval first (`CLAUDE.md`, Safety rules).
+**Publishing.** `npm run cc:publish` passes `--skip-validation` because the Figma API response for this file exceeds the CLI's validation buffer. `npm run cc:publish -- --dry-run` lists every template that would publish and uploads nothing; run it after any template change. A real publish needs the owner's approval first (`CLAUDE.md#safety-rules`).
 
 **Mapped nodes** are the `// url=` headers: `grep -h '^// url=' components/ui/*/*.figma.ts`. A node listed there needs only a shadcn refresh, not a new template.
 
@@ -91,7 +91,7 @@ Shipped as utilities in `styles/base.css`, used by the components:
 - Choice cards (Checkbox, Radio and Switch with Type=Box; code: `FieldLabel` wrapping a `Field`): `control` fill under the card in every state, `border` edge; checked adds `primary` 5% (Dark 10%) on top and a `primary` 30% (Dark 20%) edge. Figma stacks two fills; code needs one opaque mix, `color-mix(in oklab, var(--primary) 5%, var(--control))`, since CSS can't stack two background colors. ds5's FieldLabel has the control recipe (`bg-control ring-[0.5px] ring-input shadow-sm`) when it wraps a `Field`. Figma stacks the selected edge too (`input`, then `primary` 30% on top); code: `ring-[color-mix(in_oklab,var(--primary)_30%,var(--input))]`, which composites the same.
 - Panels (dialog, alert dialog, sheet): `background` fill, `border` edge, `shadow-lg`, `overlay` dim.
 - Shadows have four steps (resting `sm`, menu `md`, panel `lg`, dragging `xl`); `md`, `lg` and `xl` each include `sm`.
-- Every `outline` variant sits on `control` (the rule is in [`components.md`](components.md), Rules for every component): Button, Toggle, Badge and Badge Number. Badge `outline` gets `bg-control` (Sales Portal's control rule only matches `button`/`a`, and the badge is a `span`); Toggle `outline` gets the control recipe.
+- Every `outline` variant sits on `control` (the rule is in [`components.md`, Rules for every component](components.md#rules-for-every-component)): Button, Toggle, Badge and Badge Number. Badge `outline` gets `bg-control` (Sales Portal's control rule only matches `button`/`a`, and the badge is a `span`); Toggle `outline` gets the control recipe.
 
 ### Components in Figma
 

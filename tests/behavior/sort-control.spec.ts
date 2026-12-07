@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, settle, boxOf } from "../support"
 
-// Sort Control: docs/design-language/pages/patterns/sort.md, Behavior. Each title is the page's sentence.
+// Sort Control: docs/design-language/pages/patterns/sort.md#behavior. Each title is the page's sentence.
 // Stories: Pattern Components/SortControl (components/ui/sort-control) has Default (the list's own order) and Sorted
 // (Open Alerts, descending); Tests/SortControl (tests/behavior/stories/sort-control.stories.tsx) has Many Columns: 24
 // columns, the Sort button halfway down a page taller than the screen.

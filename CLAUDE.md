@@ -16,7 +16,7 @@ Aperia's internal React component library (shadcn/ui + Tailwind v4 + Radix), pub
 
 ## Every mistake becomes a check
 
-Encode a correction in the same change that makes it, as a lint rule, a docs check or a behavior test, and say so when a machine cannot check it reliably: `docs/guidelines/workflow.md`, Every mistake becomes a check.
+Encode a correction in the same change that makes it, as a lint rule, a docs check or a behavior test, and say so when a machine cannot check it reliably: `docs/guidelines/workflow.md#every-mistake-becomes-a-check`.
 
 ## Writing
 
@@ -24,7 +24,7 @@ Markdown is one line per paragraph, list item and table row, and docs text follo
 
 ## Checks before done
 
-Run the checks of what changed (`docs/guidelines/workflow.md`, Pre-push hook, lists them); the hook runs them all before a push (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
+Run the checks of what changed (`docs/guidelines/workflow.md#the-pre-push-hook` lists them); the hook runs them all before a push (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
 
 ## Read before
 

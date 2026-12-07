@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf, windowOf } from "../support"
 
-// Hover Card: docs/design-language/pages/components/hover-card.md, Behavior. Each title is the page's sentence.
+// Hover Card: docs/design-language/pages/components/hover-card.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Hover Card (tests/behavior/stories/hover-card.stories.tsx) has Tall Summary (40 notes) and At the
 // Edges (a link at each edge of the screen, its card aligned toward the other). Both open at once.
 //

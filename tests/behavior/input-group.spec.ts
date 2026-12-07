@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
-// Input Group: docs/design-language/pages/components/input-group.md, Behavior. Each title is the page's sentence.
+// Input Group: docs/design-language/pages/components/input-group.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Input Group Disabled (a group whose input is disabled, one whose input works beside a disabled
 // button, and one with nothing disabled).
 //

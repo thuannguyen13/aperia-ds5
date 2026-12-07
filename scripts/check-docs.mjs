@@ -430,7 +430,7 @@ const SOFT_HEDGE = /\brequired\b/gi
 const COMPONENT_NAME =
   /^(?:<[A-Z]\w*\s*\/?>|[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)*)$/
 const ARIA = /\baria-[\w-]+|\brole=|\bARIA\b/g
-/** Words people used for a part before the shared names (docs/guidelines/writing.md, Shared part names), safe to flag without reading the context. */
+/** Words people used for a part before the shared names (docs/guidelines/writing.md#shared-part-names), safe to flag without reading the context. */
 const PART_NAMES = [
   [/\bside ?nav\b|\bleft panel\b/gi, "sidebar"],
   [/\bnav(?:igation)? items?\b/gi, "entry"],

@@ -52,7 +52,7 @@ Pages differ more than shells do, and a pattern closed by props grows a prop for
 8. **A root carries only its own behavior.** What one part needs comes with that part, so an app that does not use the part does not load it. A `Sheet` imports no `AlertDialog`; the `SheetForm` that asks about unsaved changes does.
 9. **Built-in behavior is a default, not a lock.** The library builds a behavior on a public hook that apps use too, so an app can turn it off, add its own beside it, or replace it. `SheetForm`'s unsaved-changes check is registered through `useBeforeClose`; `guard={false}` turns it off, and an app adds a check, such as for a running upload, through the same hook.
 
-How a component names its moments and props is in [`public-api.md`](public-api.md), Moments and props.
+How a component names its moments and props is in [`public-api.md`, Moments and props](public-api.md#moments-and-props).
 
 ## Rules for every component
 

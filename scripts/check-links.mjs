@@ -77,7 +77,7 @@ export function brokenLinks(file, text, exists, anchors = () => null) {
       }
     }
     if (fenced) return
-    for (const [, mention, hash] of line.matchAll(/(?<![\w/.])((?:docs|\.claude\/rules)\/[\w./-]+\.md)\b(?:#([\p{L}\p{N}_-]+))?/gu)) {
+    for (const [, mention, hash] of line.matchAll(/(?<![\w/.])((?:docs|\.claude\/rules)\/[\w./-]+\.md|(?<![\w/.-])CLAUDE\.md(?=#))\b(?:#([\p{L}\p{N}_-]+))?/gu)) {
       if (mention.startsWith("docs/plans/")) continue
       if (!exists(mention)) found.push(`${where}: ${mention} does not exist. Name the file where the rule lives now.`)
       else {

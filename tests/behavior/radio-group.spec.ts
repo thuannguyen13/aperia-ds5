@@ -1,6 +1,6 @@
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, gapsOf, tapAreaOf } from "../support"
 
-// Radio Group: docs/design-language/pages/components/radio-group.md, Behavior. Each title is the page's sentence.
+// Radio Group: docs/design-language/pages/components/radio-group.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Touch Targets' Option Lists (a radio group and a checkbox list of Email, Phone and Text Message, each
 // option in its Field row).
 //

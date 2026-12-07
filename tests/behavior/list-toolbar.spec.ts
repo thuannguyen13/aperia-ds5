@@ -67,7 +67,7 @@ test.describe("Clear Filters", () => {
   })
 })
 
-// A filter's choices (docs/design-language/pages/patterns/filters.md, Interaction and the rule "Show a filter's choices
+// A filter's choices (docs/design-language/pages/patterns/filters.md#interaction and the rule "Show a filter's choices
 // as boxes to tick"). Tests/List Toolbar's Choice Lists: State has 10 choices, Status 2, and Active is a yes or no.
 test.describe("A filter's choices", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -362,7 +362,7 @@ test.describe("A filter's choices panel", () => {
   })
 })
 
-// ListToolbar takes its props or its parts (docs/guidelines/components.md, principle 4). Below sm it renders each of the
+// ListToolbar takes its props or its parts (docs/guidelines/components.md#principles, principle 4). Below sm it renders each of the
 // phone's two rows on its own, so each is read in the order it shows: the search, Filter and Sort, then the app's
 // controls and the actions.
 test.describe("The list toolbar's parts", () => {

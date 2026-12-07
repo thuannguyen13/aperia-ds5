@@ -4,7 +4,7 @@
 // deeper (Sales Portal's own form components) was padded twice and its footer scrolled away. `Children.*`,
 // `cloneElement`, and `child.type === SomeComponent` all see only the elements written directly inside, never what a
 // component renders, so they break as soon as an app moves a part into its own component. React calls them fragile
-// (react.dev/reference/react/Children). docs/guidelines/components.md, principle 2.
+// (react.dev/reference/react/Children). docs/guidelines/components.md#principles, principle 2.
 //
 // Instead: share behavior from the root through context, and find a part for layout with CSS (`has-[[data-slot=…]]`).
 // The library's own element swap (`asChild`, a `render` prop) clones on purpose; it disables this rule on that line and
@@ -19,11 +19,11 @@ export default {
     schema: [],
     messages: {
       children:
-        "`Children.{{name}}` reads the app's children, which breaks when a part sits inside the app's own component. Share behavior through context from the root, and find a part for layout with CSS (`has-[[data-slot=…]]`). See docs/guidelines/components.md, principle 2.",
+        "`Children.{{name}}` reads the app's children, which breaks when a part sits inside the app's own component. Share behavior through context from the root, and find a part for layout with CSS (`has-[[data-slot=…]]`). See docs/guidelines/components.md#principles, principle 2.",
       clone:
-        "`cloneElement` rewrites an element the app wrote. Pass what the part needs through context, or swap the element with `asChild`. See docs/guidelines/components.md, principle 2.",
+        "`cloneElement` rewrites an element the app wrote. Pass what the part needs through context, or swap the element with `asChild`. See docs/guidelines/components.md#principles, principle 2.",
       type:
-        "Comparing an element's `type` finds a part only when it is written directly inside, never inside the app's own component. Use context or a `data-slot` with CSS. See docs/guidelines/components.md, principle 2.",
+        "Comparing an element's `type` finds a part only when it is written directly inside, never inside the app's own component. Use context or a `data-slot` with CSS. See docs/guidelines/components.md#principles, principle 2.",
     },
   },
   create(context) {

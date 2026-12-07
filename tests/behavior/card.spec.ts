@@ -1,6 +1,6 @@
 import { test, expect, openStory } from "../support"
 
-// Card: docs/design-language/pages/components/card.md, Composition. Each title is the page's sentence.
+// Card: docs/design-language/pages/components/card.md#composition. Each title is the page's sentence.
 // Stories: Tests/Card (tests/behavior/stories/card.stories.tsx) has a card for each case, by `data-case`: a title
 // alone, with an action (a Button or an icon button), with a description, above a table, above a list of items, over a
 // divider, and the small size; Design Language/Recipes/TitledCard has the recipe's.

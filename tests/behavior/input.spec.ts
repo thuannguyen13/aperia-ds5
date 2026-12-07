@@ -1,6 +1,6 @@
 import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 
-// Input: docs/design-language/pages/components/input.md, Behavior. Each title is the page's sentence.
+// Input: docs/design-language/pages/components/input.md#behavior. Each title is the page's sentence.
 // Stories (components/ui/input): Default.
 //
 // Not tested yet (open for porting): every other Behavior sentence.
