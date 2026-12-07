@@ -14,7 +14,7 @@ It fits the full list behind a card's View All, the full text of a note or an em
 ## When not to use
 
 - For a form that adds or edits a record, use a [Sheet Form](sheet-form.md). It is a sheet with the form's body and footer built in. Opening a record's form in a sheet is Aperia's convention, so users find it in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
-- For a record's details or a preview in a view with several panes, use a pane beside the list. See the rule to show details in a pane on [App Shell](../foundations/app-shell.md).
+- For a record's details, link to its own page. In a split view, use a pane beside the list. See [App Shell](../foundations/app-shell.md).
 - For a record with related content of its own, such as a prospect with contacts and activity, use the record's own page. See [Page Layout](../foundations/page-layout.md).
 - For a task or a review that users finish before they go on, use a [Dialog](dialog.md), which holds it in the middle of the screen.
 - For a question that confirms an action before it runs, such as a delete, use an [Alert Dialog](alert-dialog.md).

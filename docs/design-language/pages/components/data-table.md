@@ -216,7 +216,7 @@ Name a switch, checkbox, or select in a cell "row, column", with the group in fr
 - `DataTable` does not write the address. To keep the page and the page size there, build from the parts and hold the paging with `readPaging` and `pagingAddress`, as the Build your own page shows.
 - Build from the parts for a different layout, actions on the selected rows, or state that the app keeps, such as server paging.
 - `useDataTable` holds the state, and `DataTableToolbar`, `DataTableContent`, and `DataTablePagination` take its table. `DataTablePagination` goes in `DataTableContent`'s `footer`, so the pager sits in the table's box. Leave out the toolbar when `isDataTableEmpty(table)` is true.
-- In a view with several panes, a record opens in the pane beside the table, as the rule to show details in a pane on [App Shell](../foundations/app-shell.md) says.
+- A record opens on its own page from its link. In a split view, which is experimental, it may open in the pane beside the table instead. See [App Shell](../foundations/app-shell.md).
 - A row's menu is a [`DropdownMenu`](dropdown-menu.md) that an icon button named More Actions opens, in the table's last column.
 
 ### Group row

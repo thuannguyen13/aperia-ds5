@@ -14,7 +14,7 @@ Every screen shares one shell, so navigation and content stay in the same places
 - Whether the shell has a sidebar, a top bar, or both.
 - Which pages the top bar lists, in a shell without a sidebar.
 - Whether Search and Notifications sit in the sidebar or in the top bar. See [Sidebar](../components/sidebar.md).
-- Whether a view is split into several panes.
+- Whether a wide screen splits a view into several panes. Split view is experimental, and only from the medium width.
 
 ## Choosing a place
 
@@ -68,9 +68,16 @@ The sidebar holds the app's entries, Search, Notifications, and the account. Put
 - **Do:** Put a record's status in its page header.
 - **Don't:** Put a summary of open tasks under the sidebar's entries.
 
-### Show a record's details in a pane beside its list
+### Give each record its own page
 
-When a view has several panes, put a record's details or a preview in a pane, not in a sheet. A sheet opens from the window's right edge over every pane and dims the window, so it covers the pane users were reading.
+A record opens on its own page from a link, as on any website, and Back returns users to the list where they left it. Every record has an address of its own, so a link to it can be shared and bookmarked. On a phone one pane shows at a time, so a link always opens the record's page. A split view never replaces the record's page.
+
+- **Do:** Link a prospect's name to the prospect's page.
+- **Don't:** Make a pane beside the list the only way to open a record.
+
+### Show split-view details in a pane
+
+In a split view, which is experimental and only from the medium width, put a record's details or a preview in a pane, not in a sheet. A sheet opens from the window's right edge over every pane and dims the window, so it covers the pane users were reading.
 
 A form that adds or edits a record still opens in a sheet. That is Aperia's convention, so users find a form in the same place in every app. See [Forms in Sheets](../patterns/forms-in-sheets.md).
 
@@ -95,7 +102,7 @@ When what an action changes has no row above it, such as a list with no search, 
 
 - The app wires its layout once. [`SidebarProvider`](../components/sidebar.md) holds the app's own sidebar, built from the sidebar's parts, then [`AppMain`](../components/app-shell.md).
 - `AppMain`'s `topBar` takes a [`TopBar`](../components/top-bar.md). Leave out the sidebar for a shell with a top bar alone, and leave out `topBar` for a shell with a sidebar alone.
-- `AppMain` holds one `AppPane`, or several for a split view. A pane that holds a page has `AppPaneContent`, with an `AppPaneHeader` above it only when the app needs one. Another kind of view, such as a chat, renders its own content in the pane.
+- `AppMain` holds one `AppPane`. An app opts in to a split view, which is experimental, by placing more `AppPane`s beside it, and renders only one below the medium width. A pane that holds a page has `AppPaneContent`, with an `AppPaneHeader` above it only when the app needs one. Another kind of view, such as a chat, renders its own content in the pane.
 - `AppPaneHeader` has three slots, as `TopBar` does. `AppPaneHeaderStart` comes first, `AppPaneHeaderContent` holds the app's breadcrumb, and `AppPaneHeaderEnd` holds controls that belong to the whole pane. A page's own actions go in `PageHeader`, never in the pane header.
 - Text and icons placed straight on the top bar take `text-sidebar-foreground`.
 - Below the medium width, `AppMain` shows the phone bar, a `TopBar` with the sidebar's button at its start when the shell has a sidebar. `AppMain`'s `phoneBar` fills the rest with `TopBar` parts, such as a `TopBarContent` with the logo and a `TopBarEnd` with Search, Notifications, and the account. Without `phoneBar`, the phone bar is the app's `topBar`, or the button alone.
