@@ -25,6 +25,7 @@ A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog.
 ## Behavior
 
 - A card is as wide as its container and as tall as its content. In a column with a set height it keeps its content's height, so the page or the sheet scrolls and the card does not.
+- With an action, the description runs the header's whole width, under the action too.
 - A title too long for its line ends in "…". A description wraps in full, even a word with no spaces. See the long-text rule on [Screen Sizes](../foundations/screen-sizes.md).
 - A table or a list of items placed straight in the card runs to the card's edges, and a list's text keeps the title's line. A card that holds only one of them has no space above or below it.
 - A footer sits flush with the card's bottom edge, under a divider.

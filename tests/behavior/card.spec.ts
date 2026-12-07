@@ -118,3 +118,19 @@ test.describe("A card's title", () => {
       expect(measured).toEqual({ top: 16, left: 16, right: 16, below: 16 })
     })
 })
+
+test("With an action, the description runs the header's whole width, under the action too", async ({ page }) => {
+  await openStory(page, SPACING)
+  for (const name of ["description", "description-narrow"]) {
+    const found = await page.locator(`[data-case=${name}] [data-slot=card-header]`).evaluate((header) => {
+      const style = getComputedStyle(header)
+      const inner = header.getBoundingClientRect()
+      const description = header.querySelector("[data-slot=card-description]")!.getBoundingClientRect()
+      return {
+        left: Math.round(description.left - inner.left - parseFloat(style.paddingLeft)),
+        right: Math.round(inner.right - parseFloat(style.paddingRight) - description.right),
+      }
+    })
+    expect(found, name).toEqual({ left: 0, right: 0 })
+  }
+})
