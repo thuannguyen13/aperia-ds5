@@ -18,26 +18,72 @@ const GUIDE = /(^|\/)CLAUDE\.md$|^README\.md$|^docs\/(?!design-language\/pages\/
 const TEXT = /\.(md|mdx|mjs|js|ts|tsx|json|css|sh|yml)$|(^|\/)pre-push$/
 const SKIP = /^(CHANGELOG\.md|docs\/plans\/|dist\/|storybook-static\/|\.team\/|test-results\/)|\.test\.mjs$/
 
-/** The broken links in one file's text, as "file:line: what to do". */
-export function brokenLinks(file, text, exists) {
+/** A heading's anchor as GitHub writes it: lowercase, punctuation dropped, each space a hyphen. */
+export const slug = (heading) =>
+  heading
+    .replace(/`/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .replace(/\s/g, "-")
+
+/** The anchors of a Markdown text's headings, outside code blocks; a repeated heading gets "-1", "-2", as on GitHub. */
+export function anchorsOf(text) {
+  const anchors = new Set()
+  const seen = new Map()
+  let fenced = false
+  for (const line of text.split("\n")) {
+    if (/^\s*```/.test(line)) fenced = !fenced
+    const heading = !fenced && line.match(/^#{1,6}\s+(.*?)\s*$/)
+    if (!heading) continue
+    const base = slug(heading[1])
+    const count = seen.get(base) ?? 0
+    seen.set(base, count + 1)
+    anchors.add(count ? `${base}-${count}` : base)
+  }
+  return anchors
+}
+
+/**
+ * The broken links in one file's text, as "file:line: what to do". `anchors(file)` gives a Markdown file's heading
+ * anchors, so a link or a mention to `file.md#heading` fails when the heading is gone.
+ */
+export function brokenLinks(file, text, exists, anchors = () => null) {
+  const missingAnchor = (target, hash, where) => {
+    const known = hash && anchors(target)
+    return known && !known.has(hash)
+      ? `${where}: ${target} has no heading for #${hash}. Link the heading as it is now, or the file alone.`
+      : null
+  }
   const found = []
   const lines = text.split("\n")
   let fenced = false
   lines.forEach((line, at) => {
     const where = `${file}:${at + 1}`
-    if (/^\s*```/.test(line)) fenced = !fenced
+    // Only Markdown has code blocks; a code file's backticks are part of its code.
+    if (/\.mdx?$/.test(file) && /^\s*```/.test(line)) fenced = !fenced
     if (GUIDE.test(file) && !fenced) {
       for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
         // "…" stands for any page in a sample sentence, such as "[Screen Sizes](…)".
-        if (/^(https?:|mailto:|#|…$)/.test(target)) continue
-        const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target.split("#")[0]))
+        if (/^(https?:|mailto:|…$)/.test(target)) continue
+        const [targetPath, hash] = target.split("#")
+        const resolved = targetPath ? path.posix.normalize(path.posix.join(path.posix.dirname(file), targetPath)) : file
         if (resolved.startsWith("docs/plans/")) continue
         if (!exists(resolved)) found.push(`${where}: the link to ${target} reaches no file. Point it at the file's new place, or drop it.`)
+        else {
+          const problem = missingAnchor(resolved, hash, where)
+          if (problem) found.push(problem)
+        }
       }
     }
-    for (const [mention] of line.matchAll(/(?<![\w/.])(?:docs|\.claude\/rules)\/[\w./-]+\.md\b/g)) {
+    if (fenced) return
+    for (const [, mention, hash] of line.matchAll(/(?<![\w/.])((?:docs|\.claude\/rules)\/[\w./-]+\.md)\b(?:#([\p{L}\p{N}_-]+))?/gu)) {
       if (mention.startsWith("docs/plans/")) continue
       if (!exists(mention)) found.push(`${where}: ${mention} does not exist. Name the file where the rule lives now.`)
+      else {
+        const problem = missingAnchor(mention, hash, where)
+        if (problem) found.push(problem)
+      }
     }
   })
   return found
@@ -87,6 +133,14 @@ export function figmaKeysOutsideHome(file, text) {
     )
 }
 
+const anchorCache = new Map()
+/** A Markdown file's heading anchors, read once; null for any other file. */
+const anchorsAt = (file) => {
+  if (!file.endsWith(".md") || !existsSync(file)) return null
+  if (!anchorCache.has(file)) anchorCache.set(file, anchorsOf(readFileSync(file, "utf8")))
+  return anchorCache.get(file)
+}
+
 const isMain = import.meta.url === `file://${process.argv[1]}`
 if (isMain) {
   const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
@@ -94,7 +148,7 @@ if (isMain) {
     .filter((file) => file && TEXT.test(file) && !SKIP.test(file) && existsSync(file))
   const found = files.flatMap((file) => {
     const text = readFileSync(file, "utf8")
-    return [...brokenLinks(file, text, existsSync), ...figmaKeysOutsideHome(file, text)]
+    return [...brokenLinks(file, text, existsSync, anchorsAt), ...figmaKeysOutsideHome(file, text)]
   })
   found.push(
     ...unlistedGuidelines(

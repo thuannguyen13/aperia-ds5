@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { brokenLinks, figmaKeysOutsideHome, unlistedGuidelines } from "./check-links.mjs"
+import { anchorsOf, brokenLinks, figmaKeysOutsideHome, slug, unlistedGuidelines } from "./check-links.mjs"
 
 const files = new Set(["docs/guidelines/components.md", "docs/decisions.md", "CLAUDE.md"])
 const exists = (file) => files.has(file)
@@ -70,4 +70,28 @@ test("a link inside a fenced code block is a sample and is not checked", () => {
   assert.deepEqual(brokenLinks("docs/guidelines/pages.md", text, () => false), [])
   assert.equal(brokenLinks("docs/guidelines/pages.md", "See [Combobox](combobox.md).\n", () => false).length, 1)
   assert.deepEqual(brokenLinks("docs/guidelines/pages.md", "the long-text rule on [Screen Sizes](…)\n", () => false), [])
+})
+
+test("a heading's anchor is written as GitHub writes it", () => {
+  assert.equal(slug("5. The Storybook side"), "5-the-storybook-side")
+  assert.equal(slug("Choosing a …"), "choosing-a-")
+  assert.equal(slug("`SKILL.md` and the pages"), "skillmd-and-the-pages")
+  assert.deepEqual([...anchorsOf("# A\n## Rules\n```\n## Not a heading\n```\n## Rules\n")], ["a", "rules", "rules-1"])
+})
+
+test("a link or a mention to a heading that exists passes, and to one that is gone fails with what to do", () => {
+  const anchors = (file) => (file === "docs/guidelines/components.md" ? new Set(["principles", "rules-hold"]) : null)
+  assert.deepEqual(brokenLinks("docs/guidelines/public-api.md", "See [it](components.md#principles).", exists, anchors), [])
+  assert.deepEqual(brokenLinks("scripts/x.mjs", "// docs/guidelines/components.md#rules-hold", exists, anchors), [])
+  const [link] = brokenLinks("docs/guidelines/public-api.md", "See [it](components.md#old-name).", exists, anchors)
+  assert.match(link, /has no heading for #old-name\. Link the heading as it is now/)
+  const [mention] = brokenLinks("scripts/x.mjs", "// docs/guidelines/components.md#gone", exists, anchors)
+  assert.match(mention, /has no heading for #gone/)
+})
+
+test("a link to a heading in the same file is checked against that file", () => {
+  const anchors = (file) => (file === "docs/guidelines/public-api.md" ? new Set(["names"]) : null)
+  const both = new Set([...files, "docs/guidelines/public-api.md"])
+  assert.deepEqual(brokenLinks("docs/guidelines/public-api.md", "See [Names](#names).", (f) => both.has(f), anchors), [])
+  assert.equal(brokenLinks("docs/guidelines/public-api.md", "See [Peers](#peers).", (f) => both.has(f), anchors).length, 1)
 })
