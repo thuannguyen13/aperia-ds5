@@ -49,10 +49,12 @@ function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        // Aperia: 48 at every input, 4 around a 40 row, the band of the sidebar's header and the pane header.
+        // Aperia: from md, 48 at every input, 4 around a 40 row, the band of the sidebar's header and the pane header.
+        // Below md it is the phone bar, 56 with 8 around the 40 row: a phone has no pane header beside it to line up
+        // with, and 4 left the row pressed against the screen's top. The phone sidebar's header takes the same band.
         // Aperia: below md, 4 at its start and 8 at its end: the 40 trigger's 16 icon then starts 16 from the screen's
         // edge, on the line of the back link and the page's content.
-        "flex min-h-12 shrink-0 items-center gap-2 py-1 max-md:pr-2 max-md:pl-1",
+        "flex min-h-12 shrink-0 items-center gap-2 py-1 max-md:min-h-14 max-md:py-2 max-md:pr-2 max-md:pl-1",
         className
       )}
       {...props}

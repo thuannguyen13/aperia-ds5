@@ -15,6 +15,7 @@
 
 ### Changed
 
+- **Phone bar and the phone sidebar:** below the medium width, the phone bar and the open sidebar's header are 56px tall, 8px around their 40px row, so the logo and the buttons no longer sit against the screen's top. From the medium width both stay 48px, on the pane header's line.
 - **Agent skill:** when the app's aperia-ds5 is newer than the docs site, such as a beta, the skill reads the changelog shipped in the package (`node_modules/aperia-ds5/CHANGELOG.md`) before following a page. The package now includes `CHANGELOG.md`.
 - **Where an action goes:** at the end of the nearest row that heads what it changes, never on a row alone (App Shell, Tabs, Button, Page Header). A control that changes the whole page, such as a date range, now sits among the page header's actions.
 - **Sort on a phone:** in the list's own order, the sheet's disabled direction has no line under it; a tap on it opens "Pick a column to choose a direction." in a tooltip, as other disabled controls do.

@@ -181,7 +181,7 @@ test.describe("Touch targets in the bars, on a touch screen", () => {
     ).toEqual({ width: 40, height: 40 })
   })
 
-  test("The bar is 48 tall at every width, 4 around a 40 row (touch)", async ({
+  test("From the medium width, the bar is 48 tall, 4 around a 40 row (touch)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1024, height: 768 })
@@ -228,7 +228,7 @@ test.describe("Touch targets in the bars, with a mouse", () => {
     ).toEqual({ width: 32, height: 32 })
   })
 
-  test("The bar is 48 tall at every width, 4 around a 40 row (a mouse)", async ({
+  test("From the medium width, the bar is 48 tall, 4 around a 40 row (a mouse)", async ({
     page,
   }) => {
     await openStory(page, BESIDE)
@@ -271,13 +271,13 @@ test.describe("The phone bar", () => {
     isMobile: true,
   })
 
-  test("Below 768 wide, a bar in the shell's color sits above the pane, 48 tall", async ({
+  test("Below 768 wide, a bar in the shell's color sits above the pane, 56 tall, 8 around its 40 row", async ({
     page,
   }) => {
     await openStory(page, RECORD)
     const bar = page.locator(BAR)
     await expect(bar).toBeVisible()
-    expect(await heightOf(page, BAR)).toBe(48)
+    expect(await heightOf(page, BAR)).toBe(56)
     const colors = await bar.evaluate((element) => {
       const shell = element.closest("[data-slot=app-main]")!
       return [

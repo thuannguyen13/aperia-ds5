@@ -14,7 +14,7 @@
 
 ## Behavior
 
-- Below the medium width, a bar in the shell's color sits above the pane, 48px tall. The sidebar's button sits at the bar's start, 4px from the screen's edge, and opens the sidebar. The bar's content sits at its left, right after the button, and its buttons at its right end.
+- Below the medium width, a bar in the shell's color sits above the pane, 56px tall, 8px around its 40px row. The sidebar's button sits at the bar's start, 4px from the screen's edge, and opens the sidebar. The bar's content sits at its left, right after the button, and its buttons at its right end.
 - On a phone, the page runs edge to edge under the bar, with rounded top corners. Only the pane scrolls; the bar stays in place.
 - On a phone, the trigger's icon, the breadcrumb's way back and the page's content start 16px from the screen's edge.
 - The pane header's breadcrumb is the [Breadcrumb](breadcrumb.md) as it ships, with no look of its own.

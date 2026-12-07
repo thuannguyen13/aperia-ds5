@@ -32,7 +32,8 @@ It fits the shell of a product with many pages, such as Prospects, Pipeline, and
 - Entries in a group sit under its label. A sidebar with one group has no label.
 - The header's button sits as far in from the right edge as the logo's mark does from the left.
 - The logo in the header has no fill on hover or press, so a brand's mark sits on the sidebar's color alone. Keyboard focus still shows its ring.
-- At every width, the header's band is 48px, 4px around a 40px row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12px below the header.
+- From the medium width, the header's band is 48px, 4px around a 40px row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12px below the header.
+- On a phone, the panel's header takes the phone bar's band, 56px, 8px around the 40px row, so its logo sits on the bar's line.
 - On a touch screen, the header's button is 40px wide and tall, and each entry is 40px tall with 4px between entries. With a mouse or a trackpad, both are 32px. The rail keeps its 32px entries.
 
 ### Interaction
