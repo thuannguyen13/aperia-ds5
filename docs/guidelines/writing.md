@@ -1,6 +1,6 @@
 # Writing
 
-How the docs are written: the docs pages, `SKILL.md`, the changelog, story captions, legends and JSDoc. UI text inside an app follows the public [Copy](../design-language/pages/foundations/copy.md) page instead. How a page is laid out, its sections and what each holds, is in [`../design-language/page-template.md`](../design-language/page-template.md).
+How the docs are written: the docs pages, `SKILL.md`, the changelog, story captions, legends and JSDoc. UI text inside an app follows the public [Copy](../design-language/pages/foundations/copy.md) page instead. How a page is laid out, its sections and what each holds, is in [`pages.md`](pages.md).
 
 The other guidelines beside this file are [`principles.md`](principles.md), [`components.md`](components.md), [`public-api.md`](public-api.md) and [`figma.md`](figma.md).
 

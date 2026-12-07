@@ -6,7 +6,7 @@ Aperia design system — UI component library built on React 19, Tailwind CSS v4
 
 ## Contributing
 
-Working in this repo, from setup to releasing, is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Working in this repo, from setup to releasing, is in [`docs/guidelines/workflow.md`](docs/guidelines/workflow.md).
 
 ---
 

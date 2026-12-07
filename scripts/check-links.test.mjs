@@ -34,7 +34,7 @@ test("a relative link in a file that is not a guide is left to its own checker",
 test("a mention of a Claude rule that reaches no file fails", () =>
   assert.equal(brokenLinks("docs/design-language/review.ts", "// .claude/rules/old-pages.md says how", exists).length, 1))
 
-test("a guideline named in CLAUDE.md's Read before table or CONTRIBUTING.md's folder map passes", () => {
+test("a guideline named in CLAUDE.md's Read before table or workflow.md's folder map passes", () => {
   const claude = "# CLAUDE.md\n\n## Read before\n\n| Before | Read |\n|---|---|\n| Changing a component | `docs/guidelines/components.md` |\n\n## Other\n"
   const contributing =
     "# Contributing\n\n## Where things live\n\n| Path | What it is |\n|---|---|\n| [`docs/guidelines/`](docs/guidelines/principles.md) | [`writing.md`](docs/guidelines/writing.md) (how docs are written) |\n\n## Scripts\n"
@@ -63,4 +63,11 @@ test("a Figma file key in figma.md, a page, the changelog or code passes", () =>
   for (const file of ["docs/guidelines/figma.md", "docs/design-language/pages/get-started/for-designers.md", "CHANGELOG.md", "scripts/check-coverage.mjs"])
     assert.equal(figmaKeysOutsideHome(file, line).length, 0, file)
   assert.equal(figmaKeysOutsideHome("CLAUDE.md", "Enhanced is live; the keys are in figma.md.\n").length, 0)
+})
+
+test("a link inside a fenced code block is a sample and is not checked", () => {
+  const text = "```\n- see [Combobox](combobox.md)\n```\n"
+  assert.deepEqual(brokenLinks("docs/guidelines/pages.md", text, () => false), [])
+  assert.equal(brokenLinks("docs/guidelines/pages.md", "See [Combobox](combobox.md).\n", () => false).length, 1)
+  assert.deepEqual(brokenLinks("docs/guidelines/pages.md", "the long-text rule on [Screen Sizes](…)\n", () => false), [])
 })

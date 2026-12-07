@@ -141,7 +141,7 @@ export function DoDont({
 }
 
 /**
- * The live look of each value in an Options table (page-template.md, Options), keyed by the value as the table's first
+ * The live look of each value in an Options table (docs/guidelines/pages.md, Options), keyed by the value as the table's first
  * column writes it ("default", "icon-sm"). Keyed to the table's `###` heading in `after`, it is drawn by SkillDoc in a
  * last column of each row, after the value and what it is for, so the table's words stay in the Markdown alone. On its own it shows the values in a
  * row.

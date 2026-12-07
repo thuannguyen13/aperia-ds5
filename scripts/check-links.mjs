@@ -4,28 +4,32 @@
 // - a mention of a docs file, such as `docs/guidelines/components.md`, anywhere in a tracked text file, which is how code
 //   comments and lint messages point at a rule.
 // It also fails when a guideline, a file in docs/guidelines/, is named neither in CLAUDE.md's "Read before" table nor
-// in CONTRIBUTING.md's folder map ("Where things live"): a guideline nobody is pointed at is never read.
+// in docs/guidelines/workflow.md's folder map ("Where things live"): a guideline nobody is pointed at is never read.
 // It also fails when a Figma file key is written in an instruction file other than docs/guidelines/figma.md (owner,
 // 2026-12-06): the keys have one home, and every other guide names the file and points there.
 // docs/plans/ is never committed, so a mention of it is not checked: CI would never find the file. Not read: test files,
-// whose cases name missing files on purpose, and page-template.md, whose sample links are written from a page's folder.
+// whose cases name missing files on purpose. A link inside a fenced code block is a sample, such as the page format in
+// docs/guidelines/pages.md written from a page's folder, so it is not checked.
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 
 const GUIDE = /(^|\/)CLAUDE\.md$|^README\.md$|^docs\/(?!design-language\/pages\/|plans\/).*\.md$/
 const TEXT = /\.(md|mdx|mjs|js|ts|tsx|json|css|sh|yml)$|(^|\/)pre-push$/
-const SKIP = /^(CHANGELOG\.md|docs\/plans\/|dist\/|storybook-static\/|\.team\/|test-results\/)|\.test\.mjs$|^docs\/design-language\/page-template\.md$/
+const SKIP = /^(CHANGELOG\.md|docs\/plans\/|dist\/|storybook-static\/|\.team\/|test-results\/)|\.test\.mjs$/
 
 /** The broken links in one file's text, as "file:line: what to do". */
 export function brokenLinks(file, text, exists) {
   const found = []
   const lines = text.split("\n")
+  let fenced = false
   lines.forEach((line, at) => {
     const where = `${file}:${at + 1}`
-    if (GUIDE.test(file)) {
+    if (/^\s*```/.test(line)) fenced = !fenced
+    if (GUIDE.test(file) && !fenced) {
       for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
-        if (/^(https?:|mailto:|#)/.test(target)) continue
+        // "…" stands for any page in a sample sentence, such as "[Screen Sizes](…)".
+        if (/^(https?:|mailto:|#|…$)/.test(target)) continue
         const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target.split("#")[0]))
         if (resolved.startsWith("docs/plans/")) continue
         if (!exists(resolved)) found.push(`${where}: the link to ${target} reaches no file. Point it at the file's new place, or drop it.`)
@@ -49,10 +53,10 @@ const sectionOf = (markdown, heading) => {
 }
 
 /** The guidelines (file names in docs/guidelines/) that neither index names, as "file: what to do". */
-export function unlistedGuidelines(guidelines, claudeMd, contributingMd) {
+export function unlistedGuidelines(guidelines, claudeMd, workflowMd) {
   const readBefore = sectionOf(claudeMd, "Read before")
   // The folder map's row for docs/guidelines/ may name a guideline by its file name alone.
-  const row = sectionOf(contributingMd, "Where things live")
+  const row = sectionOf(workflowMd, "Where things live")
     .split("\n")
     .filter((line) => /^\|\s*\[?`docs\/guidelines\//.test(line))
     .join("\n")
@@ -63,7 +67,7 @@ export function unlistedGuidelines(guidelines, claudeMd, contributingMd) {
     })
     .map(
       (name) =>
-        `docs/guidelines/${name}: no index names it. Add it to CLAUDE.md's "Read before" table (before which work to read it) or to the docs/guidelines/ row of CONTRIBUTING.md's "Where things live".`
+        `docs/guidelines/${name}: no index names it. Add it to CLAUDE.md's "Read before" table (before which work to read it) or to the docs/guidelines/ row of docs/guidelines/workflow.md's "Where things live".`
     )
 }
 
@@ -96,7 +100,7 @@ if (isMain) {
     ...unlistedGuidelines(
       readdirSync("docs/guidelines").filter((f) => f.endsWith(".md")),
       readFileSync("CLAUDE.md", "utf8"),
-      readFileSync("CONTRIBUTING.md", "utf8")
+      readFileSync("docs/guidelines/workflow.md", "utf8")
     )
   )
   if (found.length) {

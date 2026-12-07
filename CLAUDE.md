@@ -16,7 +16,7 @@ Aperia's internal React component library (shadcn/ui + Tailwind v4 + Radix), pub
 
 ## Every mistake becomes a check
 
-Encode a correction in the same change that makes it, as a lint rule, a docs check or a behavior test, and say so when a machine cannot check it reliably: `CONTRIBUTING.md`, Every mistake becomes a check.
+Encode a correction in the same change that makes it, as a lint rule, a docs check or a behavior test, and say so when a machine cannot check it reliably: `docs/guidelines/workflow.md`, Every mistake becomes a check.
 
 ## Writing
 
@@ -24,7 +24,7 @@ Markdown is one line per paragraph, list item and table row, and docs text follo
 
 ## Checks before done
 
-Run the checks of what changed (`CONTRIBUTING.md`, Pre-push hook, lists them); the hook runs them all before a push (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
+Run the checks of what changed (`docs/guidelines/workflow.md`, Pre-push hook, lists them); the hook runs them all before a push (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
 
 ## Read before
 
@@ -34,10 +34,10 @@ Run the checks of what changed (`CONTRIBUTING.md`, Pre-push hook, lists them); t
 | Adding, renaming or removing anything an app imports | `docs/guidelines/public-api.md` |
 | Weighing what the library should offer or block, or changing a guideline | `docs/guidelines/principles.md` |
 | Any Figma or Code Connect work | `docs/guidelines/figma.md` |
-| Writing or changing a page, `SKILL.md` or `site.ts` | `docs/design-language/page-template.md` |
+| Writing or changing a page, `SKILL.md` or `site.ts` | `docs/guidelines/pages.md` |
 | Writing any docs text: pages, `SKILL.md`, changelog, captions, JSDoc | `docs/guidelines/writing.md` |
 | A UI question: cards, color, long text, money, copy, destructive actions | The Foundations and Patterns pages in `docs/design-language/pages/` |
-| Branching, releasing, logging work on the board, or adding a component | `CONTRIBUTING.md` |
+| Branching, releasing, logging work on the board, or adding a component | `docs/guidelines/workflow.md` |
 | An owner decision, or why something is the way it is | `docs/decisions.md` (a decision lands with its dated entry, and a changelog line when apps see it) |
 | Changing how apps install or use the library | `README.md`, and the For Developers page |
 

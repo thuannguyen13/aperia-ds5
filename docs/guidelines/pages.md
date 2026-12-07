@@ -185,7 +185,7 @@ Guidance: [Paging](../patterns/paging.md)     only when site.ts names a `pattern
 
 ## 4. Writing
 
-How the pages are written (the six standards, the house style and its checks, what is an error and what is a warning) and the one name for each part are in [`../guidelines/writing.md`](../guidelines/writing.md). Read it before writing a page.
+How the pages are written (the six standards, the house style and its checks, what is an error and what is a warning) and the one name for each part are in [`writing.md`](writing.md). Read it before writing a page.
 
 ## 5. The Storybook side
 
@@ -259,7 +259,7 @@ Five sections, the same in the folders of `pages/` and the Storybook sidebar:
 - **`patterns/`**: how components combine into the parts of a screen (Navigation, Content, Lists, Editing). A whole page, such as a list page, is an Example, not a pattern.
 - **`examples/`**: one page, Titan and Sales Portal before and after aperia-ds5, built in `examples/` (`screens.stories.tsx`, `titan-screens.stories.tsx`). Its own form (How it looks and behaves, Before and after, Which patterns it uses, In code), which `check-docs` holds.
 
-`site.ts` is the site map: every section, group and page in sidebar order, and each component's group, name and guide page (`pattern`). It reads each component's lead from its file. A new page needs its entry in `site.ts`, an `.mdx` in its section's folder (`get-started/`, `foundations/`, `components/`, `patterns/`, `example-pages/`) whose Meta title is `<Section>/<Group>/<the page's # title>`, and the sidebar order from `node scripts/sidebar-order.mjs` pasted into `.storybook/preview.tsx` (`--check` fails when they disagree). A new component takes the steps in `CONTRIBUTING.md`, Adding a component.
+`site.ts` is the site map: every section, group and page in sidebar order, and each component's group, name and guide page (`pattern`). It reads each component's lead from its file. A new page needs its entry in `site.ts`, an `.mdx` in its section's folder (`get-started/`, `foundations/`, `components/`, `patterns/`, `example-pages/`) whose Meta title is `<Section>/<Group>/<the page's # title>`, and the sidebar order from `node scripts/sidebar-order.mjs` pasted into `.storybook/preview.tsx` (`--check` fails when they disagree). A new component takes the steps in `docs/guidelines/workflow.md`, Adding a component.
 
 `SKILL.md` holds only what agents alone need: how to read the pages live (`llms.txt` first, then the pages a task needs, and the version check), the spirit, what the app owns, how binding each section is, the order of work, the need → component table, the invariants, the screenshot review and the review checklist, each line linking the page that owns its rule. It never restates a page, a style or a value. It links each page by its hosted URL (`https://aperia-ds5.vercel.app/llms/<path>.md`, `SITE_URL` in `scripts/lib/site-map.mjs`); `check-docs` errors on a relative link and on a URL that reaches no page.
 
