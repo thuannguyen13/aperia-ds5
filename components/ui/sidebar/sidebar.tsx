@@ -431,7 +431,8 @@ function SidebarInput({
 
 /**
  * Aperia: the header is the shell's 48px band, 4px above and below a 40px row (the logo's row, so a larger logo fits),
- * the band of the top bar and the pane header, so its row lines up with them in every setup. In the open inset sidebar its content runs the sidebar's width
+ * the band of the top bar and the pane header, so its row lines up with them in every setup. On a phone it is the phone
+ * bar's 56px band, 8px around the row, so the open panel's logo sits on the bar's line. In the open inset sidebar its content runs the sidebar's width
  * like the entries, so a button at its end ends 8px in, on the line where every entry's end sits. On the rail, on a
  * phone and in the other variants, which have no 8px frame around them, it keeps 8px at each side.
  */
@@ -445,8 +446,8 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
         data-slot="sidebar-header"
         data-sidebar="header"
         className={cn(
-          // Aperia: the shell's band, 48 at every input, 4 around a 40 row.
-          "flex min-h-12 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
+          // Aperia: the shell's band, 48 at every input, 4 around a 40 row; on a phone the phone bar's 56, 8 around it.
+          "flex min-h-12 flex-col justify-center gap-2 px-[var(--sidebar-gutter,0.5rem)] py-1 max-md:min-h-14 max-md:py-2 transition-[padding] duration-(--rail-duration) ease-(--rail-ease)",
           className
         )}
         {...props}

@@ -107,7 +107,7 @@ test.describe("Touch targets, on a touch screen", () => {
 
   test.describe("a phone", () => {
     test.use(PHONE)
-    test("On a phone, the phone bar's button, the panel's header button and its entries are 40, and its header's band is 48", async ({
+    test("On a phone, the phone bar's button, the panel's header button and its entries are 40, and its header's band is 56", async ({
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
@@ -124,7 +124,7 @@ test.describe("Touch targets, on a touch screen", () => {
       expect((await sizeOf(page, `[role=dialog] ${ENTRY}`)).height).toBe(40)
       expect(
         (await sizeOf(page, "[role=dialog] [data-slot=sidebar-header]")).height
-      ).toBe(48)
+      ).toBe(56)
     })
 
     test("On a phone, the panel is 288 wide", async ({ page }) => {
@@ -297,8 +297,8 @@ test.describe("The header's row", () => {
   })
 })
 
-// The header's band (docs/design-language/pages/components/sidebar.md, Layout and sizing): 48 at every input, 4 around
-// the logo's 40 row, with the trigger centered in it; the row's center is the pane header's, and the first entry sits 12
+// The header's band (docs/design-language/pages/components/sidebar.md, Layout and sizing): 48 from md at every input, 4
+// around the logo's 40 row, and the phone bar's 56 on a phone, 8 around it; with the trigger centered in it; the row's center is the pane header's, and the first entry sits 12
 // below the header. App Shell/List is the shell with no top bar.
 const SIDEBAR_AND_PANE = "components-navigation-app-shell--list"
 const band = (page: Page, scope = "") =>
@@ -336,9 +336,9 @@ const band = (page: Page, scope = "") =>
   }, scope)
 
 test.describe("The header's band", () => {
-  const check = async (page: Page, scope = "", pane = true) => {
+  const check = async (page: Page, scope = "", pane = true, height = 48) => {
     const b = await band(page, scope)
-    expect(b.band, "the band").toBe(48)
+    expect(b.band, "the band").toBe(height)
     expect(b.logo, "the logo's row").toBe(40)
     expect(
       Math.abs(b.triggerMiddle - b.logoMiddle),
@@ -377,14 +377,36 @@ test.describe("The header's band", () => {
 
   test.describe("the phone's panel", () => {
     test.use(PHONE)
-    test("The header's band is 48, 4 around a 40 row that holds the logo, and its button is centered in that row. The row's center is the pane header's, and the first entry sits 12 below the header (the phone's panel)", async ({
+    test("On a phone, the panel's header takes the phone bar's band, 56, 8 around the 40 row, so its logo sits on the bar's line (the phone's panel)", async ({
       page,
     }) => {
       await openStory(page, PHONE_SHELL)
       await button(page, "Open Sidebar").tap()
       await expect(panel(page)).toBeVisible()
       await settle(page)
-      await check(page, "[role=dialog]", false)
+      await check(page, "[role=dialog]", false, 56)
+      const lines = await page.evaluate(() => {
+        const middle = (el: Element) => {
+          const box = el.getBoundingClientRect()
+          return box.top + box.height / 2
+        }
+        return {
+          logo: middle(
+            document.querySelector(
+              "[role=dialog] [data-slot=sidebar-header] [data-sidebar=menu-button]:not([data-sidebar=trigger])"
+            )!
+          ),
+          bar: middle(
+            document.querySelector(
+              "[data-phone-bar] [data-slot=sidebar-trigger]"
+            )!
+          ),
+        }
+      })
+      expect(
+        Math.abs(lines.logo - lines.bar),
+        "the logo on the phone bar's line"
+      ).toBeLessThanOrEqual(0.5)
     })
   })
 })
