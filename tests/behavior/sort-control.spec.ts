@@ -4,13 +4,15 @@ import { test, expect, openStory, settle, boxOf } from "../support"
 // Sort Control: docs/design-language/pages/patterns/sort.md, Behavior. Each title is the page's sentence.
 // Stories: Pattern Components/SortControl (components/ui/sort-control) has Default (the list's own order) and Sorted
 // (Open Alerts, descending); Tests/SortControl (tests/behavior/stories/sort-control.stories.tsx) has Many Columns: 24
-// columns, the Sort button halfway down a page taller than the screen.
+// columns, the Sort button halfway down a page taller than the screen, at the right end of its row; Many Columns At
+// Start has it at the left of its row. Column 2's long name widens the button when picked.
 //
 // While the menu is open, Radix hides the rest of the page from a screen reader, so the button is found by its slot.
 
 const DEFAULT = "pattern-components-sortcontrol--default"
 const SORTED = "pattern-components-sortcontrol--sorted"
 const MANY = "tests-sortcontrol--many-columns"
+const MANY_AT_START = "tests-sortcontrol--many-columns-at-start"
 
 const trigger = (page: Page) => page.locator("[data-slot=dropdown-menu-trigger]")
 const menu = (page: Page) => page.locator("[data-slot=dropdown-menu-content]")
@@ -126,8 +128,8 @@ for (const [screen, device] of SCREENS) {
     test.use(device)
 
     /** Opens the menu with the Sort button in the middle of the screen, the page scrolled down to it. */
-    async function openMany(page: Page, at: "middle" | "top" = "middle") {
-      await openStory(page, MANY)
+    async function openMany(page: Page, at: "middle" | "top" = "middle", story = MANY) {
+      await openStory(page, story)
       const button = trigger(page)
       await button.evaluate(
         (element, at) => window.scrollBy(0, element.getBoundingClientRect().top - (at === "top" ? 16 : innerHeight / 2)),
@@ -189,6 +191,18 @@ for (const [screen, device] of SCREENS) {
       }
       await expect(trigger(page)).toHaveAttribute("aria-label", "Sort by Column 20, descending")
     })
+
+    for (const [where, story] of [["at the right end of its row", MANY], ["at the left of its row", MANY_AT_START]] as const)
+      test(`Picking a column applies it without moving the page or the menu, with the Sort button ${where}, as its label grows and shrinks`, async ({ page }) => {
+        await openMany(page, "middle", story)
+        const box = await boxOf(page, "[data-slot=dropdown-menu-content]")
+        for (const name of ["Column 2 With a Much Longer Name", "Column 3", "Default Order"]) {
+          await item(page, name).scrollIntoViewIfNeeded()
+          await press(page, name)
+          await settle(page)
+          expect(await boxOf(page, "[data-slot=dropdown-menu-content]"), `the menu after ${name}`).toEqual(box)
+        }
+      })
 
     test("On a touch screen, each item is at least 36 tall. With a mouse, it is 32.", async ({ page }) => {
       await openMany(page)

@@ -32,6 +32,7 @@
 
 ### Fixed
 
+- **Sort:** the Sort menu stays in place as users pick a column with a longer name. It lined up with the button's right edge, so with Sort at the left of its row, such as beside Filter, the menu moved as the button's label grew. It now lines up with the edge of the button that stays put, with nothing for the app to set.
 - **Sheet:** a `SheetForm` that the app puts in its own form component, inside a plain `Sheet` under its `SheetHeader`, takes the sheet's padding once and keeps its footer at the bottom while the fields scroll. The sheet found the form only as a direct `<form>` holding a `SheetFooter`, so it padded the fields twice (32px) and the footer scrolled away with them. It now finds the form by its `data-slot`, inside any component.
 - **Chart:** `chartAxisProps` sizes a y-axis to its longest label (`width: "auto"`), so the labels start on the card's content edge, in line with the title. Recharts kept a fixed 60px, which left an empty strip before short labels such as 999. An axis that sets `width` after the spread keeps it.
 - **Table:** a column pinned to the end whose cells are all empty, such as an actions column where no row has an action, is not drawn, heading included. It showed a blank 32px strip with its divider. Applies to `DataTable` and a hand-built `Table`.
