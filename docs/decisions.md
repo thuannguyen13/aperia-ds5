@@ -74,6 +74,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 - **2026-11-19** Status colors, access-level colors and the amber warning alert stay in the apps, which color `Badge` and `Alert` through `className`. Why: colors are per project.
 - **2026-11-19** Every `outline` variant sits on the `control` fill. Why: it would fade into the page.
 - **2026-11-19** Figma has no props the code lacks.
+- **2026-11-19** Code Connect points at Enhanced from 0.3.0; the original file stays frozen for Ask Nanci production.
 
 ## Docs and the agent skill
 

@@ -50,7 +50,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 | `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the rules in `eslint-rules/`) |
 | `npm run typecheck` | TypeScript check of the library, the docs and the tests |
 | `npm run check:case` | Import paths match the files' case |
-| `npm run check:docs` | The pages against the page standard, the house-style words in `README.md` and `SKILL.md`, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, every link to a repo file, and the code samples in `README.md` and the For Developers page against the app lint config (`scripts/check-readme-samples.mjs`) |
+| `npm run check:docs` | The pages against the page standard, the house-style words in `README.md` and `SKILL.md`, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, every link to a repo file and heading, each `.claude/rules` file a short pointer (`scripts/check-rules.mjs`), the guides free of history and repeated sentences (`scripts/check-guidelines.mjs`), and the code samples in `README.md` and the For Developers page against the app lint config (`scripts/check-readme-samples.mjs`) |
 | `npm run test:docs` | Tests of the docs checks |
 | `npm run test:lint` | Tests of the lint rules and the app config |
 | `npm run test:release` | Tests of the branch, release and root-file rules |

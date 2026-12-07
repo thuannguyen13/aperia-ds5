@@ -5,8 +5,7 @@
 //   comments and lint messages point at a rule.
 // It also fails when a guideline, a file in docs/guidelines/, is named neither in CLAUDE.md's "Read before" table nor
 // in docs/guidelines/workflow.md's folder map ("Where things live"): a guideline nobody is pointed at is never read.
-// It also fails when a Figma file key is written in an instruction file other than docs/guidelines/figma.md (owner,
-// 2026-12-06): the keys have one home, and every other guide names the file and points there.
+// It also fails when a Figma file key is written in an instruction file other than docs/guidelines/figma.md: the keys have one home, and every other guide names the file and points there.
 // docs/plans/ is never committed, so a mention of it is not checked: CI would never find the file. Not read: test files,
 // whose cases name missing files on purpose. A link inside a fenced code block is a sample, such as the page format in
 // docs/guidelines/pages.md written from a page's folder, so it is not checked.
