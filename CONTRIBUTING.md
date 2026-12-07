@@ -155,7 +155,7 @@ How to run it: start an agent with no context of the change, give it the questio
 | 21 | Which Figma file does Code Connect target, which is frozen, and what does a template import from? | Enhanced; the original; `"aperia-ds5"`: `docs/guidelines/figma.md` |
 | 22 | What does an app's root need for Light and Dark mode in Next.js? | `ThemeProvider`, and `suppressHydrationWarning` on `<html>`: For Developers |
 
-Baseline (before the move of the page template and this file into `docs/guidelines/`): to be recorded by the first run.
+Baseline, before the page template and this file moved into `docs/guidelines/`: 22 of 22 answers match, about 21 tool calls, about 19,000 words read, no read cut off, and 6 answers (1 to 5, 22) found only by searching the pages, since no pointer names the page that holds them.
 
 ## Adding a component
 
