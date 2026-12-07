@@ -102,6 +102,10 @@ function BlockedDirection({
   )
 }
 
+/** A group's label in the phone's sheet, the same as a menu's (`DropdownMenuLabel`), so both sizes name the groups
+ * alike and under the sheet's title. */
+const GROUP_LABEL = "text-xs font-medium text-muted-foreground"
+
 /**
  * The one Sort a list has: one button that opens a menu with what to sort by and which way. It sits at the right end
  * of the list's toolbar (`ListToolbar`'s `sort`), or alone in a card's header for a list inside a card. A table's
@@ -205,15 +209,19 @@ export function SortControl({
         <OwnBodyContext value={true}>
           <SheetContent side="bottom" className="gap-0">
             <SheetHeader>
-              <SheetTitle>Sort By</SheetTitle>
+              {/* Aperia: the sheet covers the Sort button, so it takes a title, the word on its Apply button. */}
+              <SheetTitle>Sort</SheetTitle>
             </SheetHeader>
             <div
               data-sheet-body=""
               data-slot="sort-control-columns"
-              className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
+              className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4"
             >
+              <p id={`${reasonId}-by`} className={GROUP_LABEL}>
+                Sort By
+              </p>
               <RadioGroup
-                aria-label="Sort by"
+                aria-labelledby={`${reasonId}-by`}
                 value={draft.by || UNSORTED_VALUE}
                 onValueChange={(next) => setDraft(picked(draft, next))}
               >
@@ -239,7 +247,10 @@ export function SortControl({
             </div>
             {/* The direction, pinned above the buttons. In the list's own order it is disabled, and a tap opens its reason
                 in a tooltip, as a disabled button's (Disabled With a Reason; owner, 2026-12-04: no line under it). */}
-            <div className="flex shrink-0 flex-col border-t p-4">
+            <div className="flex shrink-0 flex-col gap-2 border-t p-4">
+              <p id={`${reasonId}-direction`} className={GROUP_LABEL}>
+                Direction
+              </p>
               <ReasonTooltip reason={draftBy ? undefined : DIRECTION_REASON}>
                 <ToggleGroup
                   type="single"
@@ -322,6 +333,8 @@ export function SortControl({
           </DropdownMenuRadioGroup>
         </div>
         <DropdownMenuSeparator className="shrink-0" />
+        {/* Aperia: both groups take a label, since a menu that labels one group labels every group (Dropdown Menu). */}
+        <DropdownMenuLabel className="shrink-0">Direction</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           aria-label="Direction"
           className="shrink-0"

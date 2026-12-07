@@ -90,6 +90,13 @@ See [Spacing and Sizes](spacing-and-sizes.md) for the gap between cards and betw
 
 ## Rules
 
+### Title a panel only over its button
+
+A popover or a menu opens under the button that names it, so it takes no title, and group labels name its parts. A sheet or a dialog covers its button, so it takes a title, in the words of its main button, such as Filters with Apply Filters. A group label in a sheet looks like a menu's, so both sizes name their parts alike.
+
+- **Do:** Open a filter popover under its Filter button with no title, and title the phone's sheet Filters.
+- **Don't:** Repeat the button's word as the title of the popover under it.
+
 ### Put a list of rows on a card
 
 This holds in a sheet and a dialog too. A panel has the page's fill, so a row's hover fill barely shows unless the rows sit on a card.

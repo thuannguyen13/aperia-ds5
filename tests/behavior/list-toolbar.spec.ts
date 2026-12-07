@@ -479,3 +479,31 @@ test.describe("The list toolbar's parts", () => {
     )
   })
 })
+
+// The Filter popover on a desktop (docs/design-language/pages/patterns/filters.md, Behavior; Surfaces and Elevation's
+// rule on a panel's title): Tests/List Toolbar's Choice Lists.
+test.describe("The Filter popover", () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test("The popover has no title, since the Filter button above it names it, and a screen reader hears it as Filters", async ({ page }) => {
+    await openStory(page, "tests-list-toolbar--choice-lists")
+    await page.getByRole("button", { name: /^Filter/ }).click()
+    const panel = page.getByRole("dialog", { name: "Filters" })
+    await expect(panel).toBeVisible()
+    await expect(panel.getByText("Filters", { exact: true }), "no title").toHaveCount(0)
+  })
+
+  test("Until a row has its column, its Operator and Value are disabled, with the reason \"Pick a column first.\"", async ({ page }) => {
+    for (const name of ["Operator", "Value"]) {
+      // Each from a fresh page, so one reason's tooltip is not taken for the other's.
+      await openStory(page, "tests-list-toolbar--choice-lists")
+      await page.getByRole("button", { name: /^Filter/ }).click()
+      const panel = page.getByRole("dialog", { name: "Filters" })
+      await panel.getByRole("button", { name: "Add Filter" }).click()
+      const control = panel.getByRole("combobox", { name, exact: true }).last()
+      await expect(control, name).toBeDisabled()
+      await control.hover({ force: true })
+      await expect(page.getByRole("tooltip").filter({ hasText: "Pick a column first." }), `${name}'s reason`).toBeVisible()
+    }
+  })
+})

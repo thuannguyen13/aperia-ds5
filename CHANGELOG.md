@@ -15,6 +15,7 @@
 
 ### Changed
 
+- **Filters and Sort:** the Filter popover has no title, since its button names it; a screen reader still hears it as Filters. The Sort menu labels its directions Direction, as it labels its columns Sort By, and the phone's Sort sheet is titled Sort with the same two labels. Until a filter row has its column, its Operator and Value are disabled selects with the reason "Pick a column first.", not blank boxes.
 - **Records open on their own page:** a record opens from a link on its own page, and Back returns to the list. Split view, several `AppPane`s side by side, is experimental and only from the medium width; render one pane on a phone. The App Shell rule "Show a record's details in a pane beside its list" is now "Show split-view details in a pane".
 - **Phone bar and the phone sidebar:** below the medium width, the phone bar and the open sidebar's header are 56px tall, 8px around their 40px row, so the logo and the buttons no longer sit against the screen's top. From the medium width both stay 48px, on the pane header's line.
 - **Agent skill:** when the app's aperia-ds5 is newer than the docs site, such as a beta, the skill reads the changelog shipped in the package (`node_modules/aperia-ds5/CHANGELOG.md`) before following a page. The package now includes `CHANGELOG.md`.

@@ -88,6 +88,18 @@ test.describe("Interaction", () => {
     expect(after, "nothing moves or grows once a column is picked").toEqual(before)
   })
 
+  test("From the tablet width up, Sort is a menu. Under Sort By come Default Order and each column, and under Direction come Ascending and Descending", async ({ page }) => {
+    await openStory(page, DEFAULT)
+    await trigger(page).click()
+    const labels = menu(page).locator("[data-slot=dropdown-menu-label]")
+    await expect(labels).toHaveText(["Sort By", "Direction"])
+    const top = async (name: string) => (await item(page, name).boundingBox())!.y
+    const label = async (index: number) => (await labels.nth(index).boundingBox())!.y
+    expect(await label(0)).toBeLessThan(await top("Default Order"))
+    expect(await label(1)).toBeGreaterThan(await top("Default Order"))
+    expect(await label(1)).toBeLessThan(await top("Ascending"))
+  })
+
   test("The arrow keys move through the columns and the directions, and typing a column's first letters moves to it", async ({ page }) => {
     await openStory(page, SORTED)
     await trigger(page).focus()
@@ -214,11 +226,13 @@ test.describe("Many columns on a phone", () => {
     await settle(page)
   }
 
-  test("On a phone, Sort opens as a sheet from the bottom, as Filter does, with Sort By and its columns, the direction pinned under them, and Apply Sort", async ({ page }) => {
+  test("On a phone, Sort opens as a sheet from the bottom, as Filter does, titled Sort, with Sort By and its columns, Direction pinned under them, and Apply Sort", async ({ page }) => {
     await openSheet(page)
     await expect(page.locator("[data-slot=dropdown-menu-content]"), "no menu").toHaveCount(0)
     await expect(sheet(page)).toHaveAttribute("data-side", "bottom")
-    await expect(sheet(page).getByRole("heading", { name: "Sort By" })).toBeVisible()
+    await expect(sheet(page).getByRole("heading", { name: "Sort", exact: true }), "titled as its Apply button").toBeVisible()
+    await expect(sheet(page).getByText("Sort By", { exact: true }), "the columns' label").toBeVisible()
+    await expect(sheet(page).getByText("Direction", { exact: true }), "the directions' label").toBeVisible()
     await expect(sheet(page).getByRole("radiogroup", { name: "Sort by" }).getByRole("radio")).toHaveCount(25)
     const columns = page.locator("[data-slot=sort-control-columns]")
     expect(await columns.evaluate((list) => list.scrollHeight > list.clientHeight), "the columns scroll").toBe(true)
