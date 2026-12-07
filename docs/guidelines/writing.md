@@ -15,7 +15,7 @@ The other guidelines beside this file are [`principles.md`](principles.md), [`co
 
 ## House style
 
-Aperia's own decisions. Each one marked with a check is enforced by `check-docs` (`npm run check:docs`).
+Aperia's own decisions. Each one marked with a check is enforced by `check-docs` (`npm run check:docs`). The checks for credits to another design system (`reference-credit`), contractions (`contraction`), "people" (`people-user`), old part names (`part`) and "edge" for a border (`edge-border`) also run on `README.md` and `SKILL.md`.
 
 | Decision | Check |
 |---|---|
@@ -36,8 +36,11 @@ Aperia's own decisions. Each one marked with a check is enforced by `check-docs`
 | No removed component or pattern page, named as a page or in code. | `removed` |
 | A number, not a size word, when the number decides what to build. Only the owner sets one. | |
 | Every size has its unit, such as "16px". | `bare-size` |
-| A rule heading is an imperative of 6 words or fewer that starts with a verb. | `rule-heading` (warning) |
 | UI copy in a page or an example follows [Copy](../design-language/pages/foundations/copy.md), built on Aperia's UI Style Guide V4.3. | |
+
+## Markdown
+
+Markdown is one line per paragraph, list item and table row, in a blockquote too; never break a sentence at a column. `npm run check:docs` fails on a broken line, and `node scripts/check-md-wrap.mjs --fix` joins them.
 
 ## What is an error and what is a warning
 
@@ -45,7 +48,7 @@ Aperia's own decisions. Each one marked with a check is enforced by `check-docs`
 |---|---|---|
 | Structure | One home per fact, the right section, links that resolve, claims true of the code, shared choices apart from the app's | Errors |
 | House style | The table above | Errors, once every page is fixed; a new check starts as a warning |
-| Editorial | Sentence length (over 30 words), page length (about 400 words for a component's guidance, 600 for any other page), repeated phrasing, a rule with no live example | Warnings, for judgment |
+| Editorial | Sentence length (over 30 words, `long`), page length (about 400 words for a component's guidance, 600 for any other page), repeated phrasing (`repeated`), a rule with no live example | Warnings, for judgment |
 
 A 32-word sentence that explains a complex interaction accurately is better than two short ones that lose the distinction. Never cut a real rule to meet a length.
 
@@ -81,9 +84,3 @@ One name for each part, on every page. The left column is the name to use; the r
 | border | The line around a card, a control, or a panel | outline, hairline, stroke, edge |
 | padding | The space between a container's border and its content | inset |
 | border radius | The rounding of a box | corner |
-
-## Decisions
-
-- 2026-11-29: "users", not "people"; padding, border, and border radius as the shared terms.
-- 2026-11-29: the writing standards, the house style, and the three levels replaced 33 numbered rules; a long sentence is a warning, not an error.
-- 2026-12-06: no credit to another design system is checked on pages (`reference-credit`).

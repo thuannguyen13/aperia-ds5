@@ -15,11 +15,13 @@ The design audit lands in a duplicate of the library, not in place, because Ask 
 
 Templates are Code Connect v2 parserless files: `components/ui/<dir>/<kebab-name>.figma.ts`, one per Figma component, named after the code component it connects (`select-item.figma.ts`). When two templates connect the same code component to different Figma nodes, name them after the Figma component (`badge.figma.ts`, `badge-number.figma.ts`). `figma.config.json` includes `components/**/*.figma.ts` and excludes `components/ui/icon/**`, which publishes on its own through `npm run publish:icons`. Do not write `.figma.tsx` files or `figma.connect()`: that is the v1 parser format this repo migrated away from.
 
+**When a template is needed.** A component that has a Figma component gets a template, so Dev Mode shows its code. A component with no Figma component, such as a code-only pattern (`ListToolbar`, `SortControl`) or a hook, gets none. `node scripts/check-coverage.mjs` lists which components have a template (the Status page shows the same rows), and the `// url=` headers name the mapped nodes.
+
 **Before writing any `.figma.ts` template, always:**
-1. Fetch the shadcn component docs (e.g. `https://ui.shadcn.com/docs/components/<name>`) to confirm available props and their exact names/types.
+1. Fetch the shadcn component docs (e.g. `https://ui.shadcn.com/docs/components/<name>`) to confirm available props and their exact names/types. A component with no shadcn page, such as an Aperia pattern, skips this step: the component source and `get_context_for_code_connect` are its two sources.
 2. Call `get_context_for_code_connect` with the Figma node ID to get all component properties, variants, and descendants. Property names are case sensitive and some carry a `#id` suffix (`Items#21418:3`); copy them exactly.
 3. Read the component source (`<name>.tsx`) to verify the props interface.
-4. Cross-reference all three sources before writing the template.
+4. Cross-reference the sources (all three, or the last two without a shadcn page) before writing the template.
 
 **File shape.** The header comments are read by tooling: `// url=` is the Figma node the template attaches to (`scripts/check-coverage.mjs` reads it too), `// component=` is the code component name Dev Mode shows. Every template follows that shape; `components/ui/alert/alert.figma.ts` is a complete one.
 
@@ -34,7 +36,7 @@ Templates are Code Connect v2 parserless files: `components/ui/<dir>/<kebab-name
 
 **Comments in snippets.** Everything inside `figma.code` appears verbatim in the Dev Mode snippet panel, so a `{/* ... */}` JSX comment there reaches developers. Use it for placement hints for sub-components or non-obvious composition context. Ordinary `//` comments outside `figma.code` are not shown.
 
-**Publishing.** `npm run cc:publish` passes `--skip-validation` because the Figma API response for this file exceeds the CLI's validation buffer. `npm run cc:publish -- --dry-run` lists every template that would publish and uploads nothing; run it after any template change. Never run a real publish (`cc:publish`, `publish:icons`, or `npx figma connect publish` without `--dry-run`) on your own: show the planned `.figma.ts` changes and the dry run output first, then wait for explicit approval.
+**Publishing.** `npm run cc:publish` passes `--skip-validation` because the Figma API response for this file exceeds the CLI's validation buffer. `npm run cc:publish -- --dry-run` lists every template that would publish and uploads nothing; run it after any template change. A real publish needs the owner's approval first (`CLAUDE.md`, Safety rules).
 
 **Mapped nodes** are the `// url=` headers: `grep -h '^// url=' components/ui/*/*.figma.ts`. A node listed there needs only a shadcn refresh, not a new template.
 
@@ -87,7 +89,7 @@ Shipped as utilities in `styles/base.css`, used by the components:
 - Choice cards (Checkbox, Radio and Switch with Type=Box; code: `FieldLabel` wrapping a `Field`): `control` fill under the card in every state, `border` edge; checked adds `primary` 5% (Dark 10%) on top and a `primary` 30% (Dark 20%) edge. Figma stacks two fills; code needs one opaque mix, `color-mix(in oklab, var(--primary) 5%, var(--control))`, since CSS can't stack two background colors. ds5's FieldLabel has the control recipe (`bg-control ring-[0.5px] ring-input shadow-sm`) when it wraps a `Field`. Figma stacks the selected edge too (`input`, then `primary` 30% on top); code: `ring-[color-mix(in_oklab,var(--primary)_30%,var(--input))]`, which composites the same.
 - Panels (dialog, alert dialog, sheet): `background` fill, `border` edge, `shadow-lg`, `overlay` dim.
 - Shadows have four steps (resting `sm`, menu `md`, panel `lg`, dragging `xl`); `md`, `lg` and `xl` each include `sm`.
-- Every `outline` variant sits on `control` (white in Light) so it does not fade into the page: Button, Toggle, Badge and Badge Number. Badge `outline` gets `bg-control` (Sales Portal's control rule only matches `button`/`a`, and the badge is a `span`); Toggle `outline` gets the control recipe.
+- Every `outline` variant sits on `control` (the rule is in [`components.md`](components.md), Rules for every component): Button, Toggle, Badge and Badge Number. Badge `outline` gets `bg-control` (Sales Portal's control rule only matches `button`/`a`, and the badge is a `span`); Toggle `outline` gets the control recipe.
 
 ### Components in Figma
 

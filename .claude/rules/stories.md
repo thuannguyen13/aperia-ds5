@@ -1,7 +1,6 @@
 ---
 paths:
   - "**/*.stories.tsx"
-  - "docs/design-language/**/*.mdx"
 ---
 
 # Writing stories

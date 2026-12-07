@@ -106,9 +106,44 @@ Components come from the package's root. Charts, the data table, and the helpers
 | `aperia-ds5/list` | Sorting, filtering, and paging a list's rows, also on the server |
 | `aperia-ds5/utils` | `cn()`, which joins class names |
 | `aperia-ds5/theme-provider` | `ThemeProvider` |
+| `aperia-ds5/eslint` | The ESLint flat config for apps ([Set up the lint rules](#set-up-the-lint-rules)) |
+| `aperia-ds5/base.css` | The styles, tokens, and Tailwind configuration |
 
-An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps a component in its own copy or restyles it in the app's CSS, so every app gets the library's fixes.
+An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps or re-exports a component, and never restyles one in the app's CSS, so every app gets the library's fixes. Build a composition from the plain components instead, as each page's Composition shows.
+
+## Set up the lint rules
+
+`aperia-ds5/eslint` is an ESLint flat config (ESLint 9 or later) that catches drift from the library. It flags importing `sonner`, `recharts`, `@tanstack/react-table` or `radix-ui` (and `@radix-ui/*`) directly instead of from `aperia-ds5`, and a native `<input type="date">` where `DatePicker` exists. Each message names the import to use. It uses only core ESLint rules, so nothing else needs installing. Put it after the app's own configs:
+
+```js
+// eslint.config.mjs
+import aperia from "aperia-ds5/eslint"
+
+export default [
+  // ...the app's own configs
+  ...aperia,
+]
+```
+
+A flat config replaces a rule's options in every block that sets the rule, rather than merging them. An app that sets its own `no-restricted-imports` or `no-restricted-syntax` turns off aperia-ds5's for those files, so it spreads aperia-ds5's options into its own:
+
+```js
+import aperia, { ds5Imports, ds5Syntax } from "aperia-ds5/eslint"
+
+export default [
+  ...aperia,
+  {
+    files: ["src/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": ["error", ...ds5Syntax, /* the app's own */],
+      "no-restricted-imports": ["error", { ...ds5Imports, paths: [...ds5Imports.paths, /* the app's own */] }],
+    },
+  },
+]
+```
+
+A type-only import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
 
 ## Where to read
 
-Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5.
+Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5. What changed in each release is in `node_modules/aperia-ds5/CHANGELOG.md`.

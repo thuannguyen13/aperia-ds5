@@ -1,6 +1,6 @@
 {
   "about": [
-    "The review state of every docs page. .claude/rules/docs-pages.md (The review list) says how to change an entry.",
+    "The review state of every docs page. docs/design-language/page-template.md (section 9) says how to change an entry.",
     "A page is published with no label only when its state is reviewed or changed. Every other state shows the page in full on the deployed site, marked Preview. The states and notes show on the local Storybook only.",
     "A key is a page's file under docs/design-language/pages, or a Storybook page with no file, by its sidebar path.",
     "Each entry has its state, the day the entry last changed, and a short note."
@@ -45,8 +45,8 @@
     },
     "get-started/for-developers.md": {
       "state": "changed",
-      "date": "2026-11-30",
-      "note": "New section Set the viewport: the viewport meta with interactive-widget for Android, and why iPad needs nothing. New section Use the agent skill: what the skill is, setup, use, and updates."
+      "date": "2026-12-06",
+      "note": "New section Set up the lint rules (moved from the README). The imports table lists aperia-ds5/eslint and base.css, apps never wrap or re-export a component, and the changelog is named. New section Set the viewport: the viewport meta with interactive-widget for Android, and why iPad needs nothing. New section Use the agent skill: what the skill is, setup, use, and updates."
     },
     "get-started/status.md": {
       "state": "changed",

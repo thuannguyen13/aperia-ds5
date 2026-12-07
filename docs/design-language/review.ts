@@ -1,6 +1,6 @@
 // The review list in Storybook: every page's review state, from review.json, the one list the owner's decisions are
 // written in. scripts/lib/review.mjs reads the same file for llms.txt and the production build's gate, and
-// .claude/rules/docs-pages.md (The review list) says how to change an entry.
+// docs/design-language/page-template.md (section 9) says how to change an entry.
 import REVIEW from "./review.json"
 
 export type ReviewState = keyof typeof REVIEW.states

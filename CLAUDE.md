@@ -9,23 +9,22 @@ Aperia's internal React component library (shadcn/ui + Tailwind v4 + Radix), pub
 ## Safety rules
 
 - **Never publish without asking.** No real `npm run cc:publish`, `npm run publish:icons`, `npx figma connect publish` without `--dry-run`, or `npm publish`. Show the planned changes and the dry run output (`npm run cc:publish -- --dry-run`, `npm publish --dry-run`) first, then wait for explicit approval.
-- **Figma: Enhanced is live, the original is frozen.** All Figma work and every Code Connect template targets Aperia Shadcn Library (Enhanced), key `uXivJU4N3R0LWu0mbimHWt`. The original, key `XERddNbyfcDl7jAmRDbgqt`, is what Ask Nanci production runs: never edit, publish or unpublish it, or publish Code Connect to it. In Enhanced, add freely but never rename or delete a token or variant value (Swap library matches by name).
+- **Figma: Enhanced is live, the original is frozen.** All Figma work and every Code Connect template targets Aperia Shadcn Library (Enhanced); never edit, publish or unpublish the original, which Ask Nanci production runs, and never rename or delete a token or variant value in Enhanced. The file keys and the rest are in `docs/guidelines/figma.md`.
 - **`docs/plans/` is never committed.** It holds the lead's plans and the owner's notes (`status-notes.md`), and `.gitignore` keeps it out.
 - **Branches and pushes.** Work on a short branch from `dev` (`feat/`, `fix/`, `docs/`, `chore/` or `exp/` and a lowercase name); push only when the owner asks.
 - **Never edit scratch or build output by hand**, or include it in a repo-wide find-and-replace: `.team/`, `test-results/`, `storybook-static/`, `dist/`, `.claude/worktrees/`, `.git/`.
 
 ## Every mistake becomes a check
 
-Encode a correction in the same change that makes it, with a passing and a failing case and a message that says what to do instead: code in ESLint (`eslint-rules/`, or `eslint-config/` for a rule apps need), pages in `scripts/check-docs.mjs`, what only shows at runtime in a behavior test (`tests/behavior/`). A correction a machine cannot check reliably gets no rule; say so. Details: `CONTRIBUTING.md`, Every mistake becomes a check.
+Encode a correction in the same change that makes it, as a lint rule, a docs check or a behavior test, and say so when a machine cannot check it reliably: `CONTRIBUTING.md`, Every mistake becomes a check.
 
 ## Writing
 
-- Markdown is one line per paragraph, list item and table row; never break a sentence at a column. `npm run check:docs` fails on a broken line, and `node scripts/check-md-wrap.mjs --fix` joins them.
-- UI copy follows the Copy page (`docs/design-language/pages/foundations/copy.md`).
+Markdown is one line per paragraph, list item and table row, and docs text follows `docs/guidelines/writing.md`; UI copy follows the Copy page.
 
 ## Checks before done
 
-`npm run lint`, `npm run typecheck`, `npm run check:docs`, and the tests of what changed (`test:docs`, `test:lint`, `test:format`, `test:release`, `test:behavior`). The pre-push hook runs them all; `STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008. The full list is in `CONTRIBUTING.md`, Scripts.
+Run the checks in `CONTRIBUTING.md`, Scripts, for what changed; the pre-push hook runs them all (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
 
 ## Read before
 
@@ -37,6 +36,7 @@ Encode a correction in the same change that makes it, with a passing and a faili
 | Any Figma or Code Connect work | `docs/guidelines/figma.md` |
 | Writing or changing a page, `SKILL.md` or `site.ts` | `docs/design-language/page-template.md` |
 | Writing any docs text: pages, `SKILL.md`, changelog, captions, JSDoc | `docs/guidelines/writing.md` |
+| A UI question: cards, color, long text, money, copy, destructive actions | The Foundations and Patterns pages in `docs/design-language/pages/` |
 | Branching, releasing, logging work on the board, or adding a component | `CONTRIBUTING.md` |
 | An owner decision, or why something is the way it is | `docs/decisions.md` (a decision lands with its dated entry, and a changelog line when apps see it) |
 | Changing how apps install or use the library | `README.md`, and the For Developers page |

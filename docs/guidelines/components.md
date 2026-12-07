@@ -72,3 +72,8 @@ How a component names its moments and props is in [`public-api.md`](public-api.m
 
 - `aperia/no-children-api` fails `Children.*`, `cloneElement`, and an element's `type` compared with a component, in `components/`. The library's own element swap (`asChild`, a `render` prop) disables it on that line and says why.
 - `aperia-ds5/part-order` checks the written order of an open pattern's parts, backed by a behavior test of the rendered order, since lint reads one file at a time.
+- `aperia/prop-not-forwarded` (a warning) flags a prop a component takes out of its props and uses only for appearance, never passing it to the element behind `{...props}`, such as `orientation` that never reached Radix, which left keyboard arrows wrong.
+- `aperia/motion-reduce` (a warning) flags a looping animation (`animate-spin`, `animate-pulse`) with no `motion-reduce:` class beside it.
+- `aperia/no-hand-built-control` flags a raw `<button>`, `<input>`, `<textarea>`, `<select>`, a link or span drawn as a button or badge, or an element with a control's `role`, in the library's code, examples and stories, where a component ships.
+- `aperia/list-pager-in-card-footer` flags a `ListPager` with no `CardFooter` around it in the same JSX, since the pager is the footer of the card that holds the list.
+- `aperia-ds5/control-in-field`, `aperia-ds5/split-container-step` and `aperia-ds5/toggle-group-required` also run in apps: a radio or checkbox sits in a `Field` or `Label`; a page's split changes at the page column's container step (`@min-page-lg:`), not the window's `lg:`; and a single `ToggleGroup` that keeps one option on uses `required` rather than a hand-written guard.

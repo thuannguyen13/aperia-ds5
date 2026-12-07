@@ -31,12 +31,9 @@ An app imports components from `aperia-ds5` and a few areas from their own subpa
 - `aperia-ds5/chart`'s chrome lives in `components/ui/chart/chart-defaults.tsx`, kept out of `chart.tsx` because that file is refreshed from shadcn and diffed.
 - `aperia-ds5/format` holds how dates, times, money and counts are written; `aperia-ds5/list` the list state model (search, filters, sort, paging), server-safe for a page that sorts before rendering; `aperia-ds5/utils` holds `cn`.
 
-## Helpers
-
-How helpers are named and shaped is being settled in the helpers reformat (issue #24), and lands here with it.
-
 ## Retiring a name
 
 - A name that changes or goes away is deprecated first: it keeps working, and its replacement ships beside it. It is removed only in a later middle version on 0.x (the first number from 1.0), never in a patch.
 - Every deprecated component, prop or export has an entry in `DEPRECATED` in `eslint-config/index.mjs` naming its replacement, with a test in `eslint-config/config.test.mjs`. Apps see it as a lint error (the look's exception in [`principles.md`](principles.md)).
-- A removed one moves to `REMOVED` in the same file, with what replaces it, and to the changelog's Removed list.
+- A removed export moves to `REMOVED` in the same file, with what replaces it, and to the changelog's Removed list.
+- A prop goes the same way. It is deprecated first: it keeps working, its JSDoc says what replaces it, and the changelog's Changed list says so. It is removed only in a later middle version on 0.x (the first number from 1.0), as an entry marked `**Breaking: …**` that names what the app deletes. In the same change, `ds5Syntax` in `eslint-config/index.mjs`, the `no-restricted-syntax` options apps spread into their own config, gets a selector for the prop on the components that had it (`noun` on `ListPager`, `ListToolbar` and `DataTable`, `starts` on a sort field) and a message that says what to do, with its test in `eslint-config/config.test.mjs`. Apps then see each leftover as a lint error.

@@ -12,6 +12,15 @@ npx playwright install chromium  # once, for the behavior tests and the accessib
 npm run dev                      # Storybook at http://localhost:6006
 ```
 
+| Built with | For |
+|---|---|
+| [React 19](https://react.dev/) | UI runtime |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Styling |
+| [shadcn/ui](https://ui.shadcn.com/) | Component primitives |
+| [Storybook 10](https://storybook.js.org/) | Component development and documentation |
+| [tsup](https://tsup.egoist.dev/) | Library build |
+| [Figma Code Connect](https://github.com/figma/code-connect) | Figma ↔ code mappings |
+
 ## Where things live
 
 | Path | What it is |
@@ -27,12 +36,9 @@ npm run dev                      # Storybook at http://localhost:6006
 | [`docs/guidelines/`](docs/guidelines/principles.md) | How we build the library: [`principles.md`](docs/guidelines/principles.md) (its purpose and guards), [`components.md`](docs/guidelines/components.md) (how a component is built), [`public-api.md`](docs/guidelines/public-api.md) (how what apps import is named, exported and retired), [`figma.md`](docs/guidelines/figma.md) (the Figma library and Code Connect), [`writing.md`](docs/guidelines/writing.md) (how the docs are written) |
 | [`docs/decisions.md`](docs/decisions.md) | The owner's dated decisions, each with its reason |
 | `docs/design-language/` | The docs site: the pages in `pages/`, the Storybook files that render them, recipes in `recipes/`, and the page standard [`page-template.md`](docs/design-language/page-template.md) |
-| `docs/plans/` | The lead's plans and the owner's notes; `.gitignore` keeps it out of git |
 | `.claude/rules/` | Instructions Claude Code loads when it opens matching files |
 
 Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that scrolls between header and footer, for Dialog, Alert Dialog and Sheet; `focusFirstControl`), `components/ui/sheet/own-body.ts` (opt-out for sheets that own their scroller), `lib/end-with-ellipsis.tsx` (long text, used by `Badge`, `ItemTitle`, `TableCell` and menu items; `ownsText` in `table.tsx`), `lib/menu-fit.tsx` (menu widths). `IconButton` and `FieldNote` are internal. `components/ui/data-table/data-table.tsx` is the library's own, built from shadcn's Data Table guide (TanStack Table v9), with nothing to refresh; `DataTable` is built only from its exported parts.
-
-Scratch and build output is never edited by hand and is left out of any repo-wide find-and-replace: `.team/`, `test-results/`, `storybook-static/`, `dist/`, `.claude/worktrees/` and `.git/`.
 
 ## Scripts
 
@@ -44,7 +50,7 @@ Scratch and build output is never edited by hand and is left out of any repo-wid
 | `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the rules in `eslint-rules/`) |
 | `npm run typecheck` | TypeScript check of the library, the docs and the tests |
 | `npm run check:case` | Import paths match the files' case |
-| `npm run check:docs` | The pages against the page standard, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, and every link to a repo file |
+| `npm run check:docs` | The pages against the page standard, the house-style words in `README.md` and `SKILL.md`, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, every link to a repo file, and the code samples in `README.md` and the For Developers page against the app lint config (`scripts/check-readme-samples.mjs`) |
 | `npm run test:docs` | Tests of the docs checks |
 | `npm run test:lint` | Tests of the lint rules and the app config |
 | `npm run test:release` | Tests of the branch, release and root-file rules |
@@ -72,10 +78,15 @@ The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/b
 ## Every mistake becomes a check
 
 A correction lands in the same change as a check that would have caught it, with a passing and a failing case and a message that says what to do instead:
-- Code: ESLint. `eslint.config.mjs` wires the rules; a custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`. A rule apps need goes in `eslint-config/index.mjs`, tested in `eslint-config/config.test.mjs`; a custom rule it uses ships through `package.json` `files`.
-- Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. A check with findings on today's pages starts as a warning in `CORRECTION_LEVEL` and turns to an error once they are fixed.
+- Code: ESLint.
+  - A rule only this repo needs goes in `eslint.config.mjs`, in the block whose `files` scope fits the code it guards (`components/**` for library code, the stories, the docs' examples). A custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`.
+  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. Only a rule with no valid use in an app goes there: the repo's `no-hand-built-control` stays out because a raw `<button>` has valid uses in an app.
+  - A removed prop or export goes in `ds5Syntax`, `REMOVED` or `DEPRECATED` there, as [`docs/guidelines/public-api.md`](docs/guidelines/public-api.md) says.
+- Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. `CORRECTION_LEVEL` in that file holds each check's level. A check with findings on today's pages starts as a warning and turns to an error once they are fixed.
 - What only shows when a component runs: a behavior test in `tests/behavior/`.
 - A correction a machine cannot check reliably gets no rule; say so.
+
+To find out whether a check exists, search `eslint-rules/` and `eslint-config/index.mjs` for the rule, and `CORRECTION_LEVEL` and the check names in `scripts/check-docs.mjs` for a page rule.
 
 ## The pre-push hook
 
@@ -101,7 +112,7 @@ To try the next release first, publish a beta:
 2. Dry-run it from `dev` with `npm run release --tag=beta`. The tag goes before any `--`: `npm run release -- --tag beta` hands the flag to the script's last command instead, and the check then fails because the prerelease would go under `latest`. The prerelease is checked against Unreleased, from any branch, and nothing is published.
 3. With the owner's approval: `npm publish --tag beta`. Apps install it with `aperia-ds5@beta`. The next beta bumps the last number (`0.5.0-beta.2`); the release itself is `0.5.0`.
 
-A prerelease can go out from any branch. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them. Never publish, or publish Code Connect, without the owner's approval.
+A prerelease can go out from any branch. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them.
 
 ## The changelog
 
@@ -115,14 +126,18 @@ An owner decision lands in the same change as its dated entry in [`docs/decision
 
 ## Adding a component
 
-A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`](docs/guidelines/components.md), Conventions). Then:
-1. Scaffold it with the `shadcn` CLI.
-2. Move it into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it.
-3. Re-export it from `components/ui/index.ts`.
-4. Add its stories (see Stories) and its entry in `docs/design-language/site.ts`; paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`.
-5. Run `node scripts/component-docs.mjs`, which writes its page, `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run `npm run check:docs`.
-6. Run `npm run build:lib`.
-7. Optionally add a `<name>.figma.ts` Code Connect template beside it ([`docs/guidelines/figma.md`](docs/guidelines/figma.md)).
+A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`](docs/guidelines/components.md), Conventions). Then, in order:
+1. Scaffold it with the `shadcn` CLI, and move it into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it.
+2. Re-export it from `components/ui/index.ts`.
+3. Add its stories, titled `Components/<Group>/<Name>` (see Stories).
+4. Add its entry in `docs/design-language/site.ts`, with its group.
+5. Add its `.mdx`, `docs/design-language/components/<name>.mdx`, that attaches the stories with `<Meta of>`, and its examples file, `docs/design-language/examples/<name>.tsx`.
+6. Run `node scripts/component-docs.mjs <name>`, which writes its page, `docs/design-language/pages/components/<name>.md`, and write the lead above the marker line.
+7. Add its entry to `docs/design-language/review.json` as `no-guidance`. Once the guidance is written to [`page-template.md`](docs/design-language/page-template.md), add the page to `docs/design-language/converted-pages.json` and set its state to `unreviewed`.
+8. Paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`.
+9. Write its behavior test, `tests/behavior/<name>.spec.ts`, once its page has a Behavior section.
+10. Run `npm run build:lib` and `npm run check:docs`.
+11. Add a `<name>.figma.ts` Code Connect template beside it when the component has a Figma component ([`docs/guidelines/figma.md`](docs/guidelines/figma.md)).
 
 **Refreshing from shadcn:** `npx shadcn@latest add <name> --overwrite` writes to `components/ui/<name>.tsx`, the wrong place. Diff it against `components/ui/<name>/<name>.tsx`, update the real file where it differs, keep every `// Aperia:` change, then delete the stray.
 
@@ -138,8 +153,12 @@ A component is added only when many apps need it and it is Aperia-specific or ha
 
 Every token is a CSS custom property in `styles/base.css` (`:root` for light, `.dark` for dark). Edit it and run `npm run build:lib`; there is no token pipeline. Tokens are shadcn's names with Aperia's values.
 
-## Writing docs
+## The docs and the agent skill
 
-The pages in `docs/design-language/pages/` are the design-language documentation and its one source of truth, written for designers, POs and PMs first and agents second. Read [`page-template.md`](docs/design-language/page-template.md) before writing or changing a page, `SKILL.md` or `site.ts`. Values live only in `styles/base.css`, rules on exactly one page, and other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
+The pages in `docs/design-language/pages/` are the design-language documentation and its one source of truth. Read [`page-template.md`](docs/design-language/page-template.md) before writing or changing a page, `SKILL.md` or `site.ts`, and [`docs/guidelines/writing.md`](docs/guidelines/writing.md) before writing any docs text.
 
-Markdown is one line per paragraph, list item and table row; never break a sentence at a column. `npm run check:docs` fails on a broken line, and `node scripts/check-md-wrap.mjs --fix` joins them.
+`aperia-ds5:design` is the design skill apps install: the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need and reads the pages live from the docs site. The Storybook build writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version from `package.json` that the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`).
+
+The plugin has no `version`, so every commit to `main` is a new `SKILL.md`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy; apps with `autoUpdate` pick the skill up within a session and load it at the next launch (or `/reload-plugins`), with no npm release. The npm package ships `SKILL.md` and the plugin manifest, and no page, for Codex, Cursor and other agents; its copy of `SKILL.md` updates with the app's aperia-ds5 and only says how to read the live pages. Keep `package.json`'s `version` on `main` at the release the pages describe, since `llms.txt` states it.
+
+`npx aperia-ds5 init` also removes the rc.1 link `.claude/skills/aperia-app-design` from an app, which would load the skill twice.

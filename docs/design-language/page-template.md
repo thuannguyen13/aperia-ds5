@@ -1,6 +1,6 @@
 # Docs page template
 
-This is the standard for every shared page and every component file of the design language (`docs/design-language/pages/`). `.claude/rules/docs-pages.md` says where each page lives and how Storybook renders it.
+This is the standard for every shared page and every component file of the design language (`docs/design-language/pages/`). Section 8 says where each page lives, and section 9 how the owner's review gates it.
 
 Two pages show the format at its best. Read both before writing a page:
 - `docs/design-language/pages/components/sidebar.md`, a component file with guidance.
@@ -17,12 +17,14 @@ The template is strict about where information lives and whether it is true, and
 | Shared consistency | Common conventions make different Aperia apps feel familiar. |
 | Contextual flexibility | An app's own needs fit within the shared conventions, without weakening them. |
 
+Values live only in `styles/base.css`, and a rule lives on exactly one page; other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
+
 When this template does not cover a situation, decide by these four.
 
 **Exceptions.** Principles and the rows of a "Choosing a …" table set the default. An app may choose differently when its workflow needs it, and says why. Rules are not open to exceptions: a rule that blocks a real workflow is a proposal to change the rule. Apps change a component only through its props and `className`, never by copying or wrapping it.
 
 **Who each piece is for.** Every piece of information has a clear audience and purpose. Include it only when that audience needs it to understand, design, build, or maintain an Aperia app.
-- Shared pages are for everyone: designers, POs, PMs, developers, and agents. Write for a non-technical reader first.
+- Shared pages are for everyone: designers, POs, PMs, developers, and agents. Write for designers, POs, and PMs first and agents second, in words a non-technical reader follows.
 - Anatomy, live states, live examples, and token values are for people, and live in Storybook only.
 - The order of work, checklists, and the need → component table are for agents, and live in `SKILL.md` only.
 
@@ -53,23 +55,23 @@ Lead.
 
 A page holds nothing else: no How it looks and behaves, What is available, or In code. In Storybook, an Anatomy, when the page has one, opens the Overview right under the lead, and the live states sit under Behavior's "States and feedback", or close Guidelines on a page with no Behavior (section 5).
 
-**Not every page has an Anatomy** (owner, 2026-11-29). Draw one only when the subject has parts users need to name to design or build with it: a component with several parts, such as a card or a toast, or a composed region, such as the app shell or a page's layout. A page about a rule, a scale, or a convention, such as Color, Typography, Spacing, Copy, or Loading, has none; its live examples show it. A drawing that only labels one element, or repeats a part list the Reference already holds, is left out.
+**Not every page has an Anatomy.** Draw one only when the subject has parts users need to name to design or build with it: a component with several parts, such as a card or a toast, or a composed region, such as the app shell or a page's layout. A page about a rule, a scale, or a convention, such as Color, Typography, Spacing, Copy, or Loading, has none; its live examples show it. A drawing that only labels one element, or repeats a part list the Reference already holds, is left out.
 
 ### What each section holds
 
-| Section | Must hold | Must not hold |
-|---|---|---|
-| Lead | On a Foundations page, the shared constraint and what it keeps consistent, such as "Spacing and sizes follow a shared 4px grid, so positions, gaps, and dimensions align consistently across the interface." On a component or pattern page, its purpose and value to users. | Appearance, props, behavior, links, "instead", "use a …", or a sentence that starts with "See" |
-| When to use | The conditions under which this component is the right choice, then real cases after "such as" | Cases that fit only sometimes, unless it says when |
-| When not to use | One bullet per alternative: what separates it, then a link to the component that fits | An alternative without its link |
-| Principles | Shared design decisions, each in bold, then its consequence for users | Tokens, values, implementation details; on a Foundations page, any component or UI element name; on a pattern page, any component but its own parts |
-| Behavior | What the component does by itself, observable by a person, the same in every app | Looks, app choices, code |
-| The app decides | Choices the app owns, each starting with "Which" or "Whether", or naming the thing | Library defaults presented as choices; what the component holds |
-| Options | Every value of one option, from the smallest or strongest, each with what it is for | Recommendations, or a second option in a column |
-| Choosing a … | A rule and its reason for each choice among the subject's own options | Questions; a choice between this subject and another component |
-| Rules | Instructions whose breaking is a real mistake, each with its scope, case, and consequence | General advice, or a principle said again |
-| Reference | Lookup tables people consult rather than choose from, such as Copy's element wordings | Guidance that belongs in a rule |
-| Composition | Which components to use and how they combine, and which token to choose where no component covers it | The full API, props the component file already lists, or styling recipes |
+| Section | Must hold | Must not hold | Check |
+|---|---|---|---|
+| Lead | On a Foundations page, the shared constraint and what it keeps consistent, such as "Spacing and sizes follow a shared 4px grid, so positions, gaps, and dimensions align consistently across the interface." On a component or pattern page, its purpose and value to users. | Appearance, props, behavior, links, "instead", "use a …", or a sentence that starts with "See" | `purpose`, `lead` |
+| When to use | The conditions under which this component is the right choice, then real cases after "such as" | Cases that fit only sometimes, unless it says when |  |
+| When not to use | One bullet per alternative: what separates it, then a link to the component that fits | An alternative without its link | `alternative` |
+| Principles | Shared design decisions, each in bold, then its consequence for users | Tokens, values, implementation details; on a Foundations page, any component or UI element name; on a pattern page, any component but its own parts |  |
+| Behavior | What the component does by itself, observable by a person, the same in every app | Looks, app choices, code | `code-place` |
+| The app decides | Choices the app owns, each starting with "Which" or "Whether", or naming the thing | Library defaults presented as choices; what the component holds | `decides` |
+| Options | Every value of one option, from the smallest or strongest, each with what it is for | Recommendations, or a second option in a column | `options-table` |
+| Choosing a … | A rule and its reason for each choice among the subject's own options | Questions; a choice between this subject and another component | `choosing` |
+| Rules | Instructions whose breaking is a real mistake, each with its scope, case, and consequence | General advice, or a principle said again | `rules`, `citation`, `condition`, `dodont-rule`, `rule-heading` |
+| Reference | Lookup tables people consult rather than choose from, such as Copy's element wordings | Guidance that belongs in a rule |  |
+| Composition | Which components to use and how they combine, and which token to choose where no component covers it | The full API, props the component file already lists, or styling recipes | `pager-footer` |
 
 How binding each section is: Principles and Rules make an app recognizably Aperia, and every app follows them, within the exceptions above. Behavior is what the library does. A row of a "Choosing a …" table is the default. The app decides belongs to the app. `SKILL.md` says this once for agents; no page repeats it, and no section says "recommended" or "required" about itself.
 
@@ -109,7 +111,7 @@ Add both to a component that has similar ones, on the Overview tab after Anatomy
 - Each bullet is one decision every app shares: the decision in bold, then its consequence, such as "**Values outrank labels.** Users see the information first and the words that describe it second."
 - A component's own file, and a pattern page, may name its own subject and parts, such as "collapses to a rail of icons" or "a row opens its record". A pattern page links any other component rather than naming it. A Foundations page names no token, value, font, component, or UI element, so the principle holds for any screen and survives any change to the code. The specifics go in Options, Rules, and Composition.
 - No principle names a token or a look, such as a height, a color, a hover, or a timing.
-- A principle holds for the subject in general, never for one scenario or one app's feature (owner, 2026-11-29). A convention for one case, such as how an ID shows in its column or where a layout switch sits, goes in Composition or a "Choosing a …" row. Ask: would it still hold in an Aperia app that has no such screen? If not, it is not a principle. Test the substance, not the wording: an invariant, such as tools before pages in a sidebar, stays a principle even when its examples are optional parts; a placement that reasonably differs between apps, such as where the account sits, goes in Composition as a condition ("when the app has …").
+- A principle holds for the subject in general, never for one scenario or one app's feature. A convention for one case, such as how an ID shows in its column or where a layout switch sits, goes in Composition or a "Choosing a …" row. Ask: would it still hold in an Aperia app that has no such screen? If not, it is not a principle. Test the substance, not the wording: an invariant, such as tools before pages in a sidebar, stays a principle even when its examples are optional parts; a placement that reasonably differs between apps, such as where the account sits, goes in Composition as a condition ("when the app has …").
 
 ### Behavior
 
@@ -147,7 +149,7 @@ The text adds what the heading lacks: its scope, one case, and the consequence w
 ```
 
 - The heading is a short imperative, 6 words or fewer, that starts with a verb, such as "Keep one scroll". The text never restates it.
-- One idea per rule. Its condition goes in the text, never in the heading: "When a list has more than 10 items, …" opens the text under "Show the latest 10 items", not the heading. Two ideas are two rules.
+- One idea per rule. Its condition goes in the text, never in the heading, and a condition every screen meets is left out (`condition`): "When a list has more than 10 items, …" opens the text under "Show the latest 10 items", not the heading. Two ideas are two rules.
 - The text is instructions to the person who builds the app. When a rule holds in one case only, name the case first.
 - Do and Don't are optional. Each shows exactly what the heading says, done and broken, never a neighboring idea. Each adds a case in general words that hold in any app, never one named screen. With a live pair in Storybook, they caption its two pictures.
 - A rule has no number. Another page links the owner page and names the rule in words, such as "the long-text rule on [Screen Sizes](…)".
@@ -193,7 +195,7 @@ How the pages are written (the six standards, the house style and its checks, wh
 3. **States.** On a page with a Behavior heading "States and feedback", key the live `StateCards` or `StateTable` to that heading. On any other page, key it as `States`, and `SkillDoc` shows it last on Guidelines.
 4. **Options.** Key a `LiveOptions` (`blocks.tsx`) to each Options table's `###` heading, with one live element per value, keyed by the value as the first column writes it. Pass `values` for a live Value column. `SkillDoc` draws them in each row, so the table is never copied. A picture is never a table's first column.
 5. **Rules beside their pairs.** `SkillDoc` lays each rule out as one row: the heading and text on the left, its Do and Don't on the right, each with its half of the live pair. A pair keyed with `stack`, too wide for half the page, keeps the text above it and runs full width.
-6. **Keys follow headings.** A pair or a table is keyed by its heading. When a heading changes, rekey it in the `.mdx` or the examples file. `check-docs` errors on a key the page has no heading for. A live example whose heading is gone is rekeyed to a surviving heading it shows, or deleted with the code only it used.
+6. **Keys follow headings.** A pair or a table is keyed by its heading. When a heading changes, rekey it in the `.mdx` or the examples file. `check-docs` errors on a key the page has no heading for (`example-key`), and on a Markdown table in an `.mdx` (`mdx-table`). A live example whose heading is gone is rekeyed to a surviving heading it shows, or deleted with the code only it used.
 7. **Values live.** A value on a page, such as a spacing step or a border radius, is read by the browser from the class in a spec table's Value column. The page text never writes it.
 
 | Tab | Holds |
@@ -201,6 +203,8 @@ How the pages are written (the six standards, the house style and its checks, wh
 | Overview | Anatomy (when the page has one), When to use, When not to use, Principles, The app decides, Options, and Choosing a … |
 | Guidelines | Behavior, with the live states under "States and feedback", then Rules beside their live pairs, then Reference, then States on a page with no Behavior |
 | Code | Composition, then a component's Usage, Examples, and Props |
+
+A page's tabs come from its folder, not its headings. A component file with no guidance shows its lead, Usage, Examples and Props with no tabs; a Get Started page shows as one page. `SkillDoc` (`skill-doc.tsx`) renders each page through a `?raw` import, so Storybook never holds a copy of the text. Anatomy and States live only in the `.mdx` (`after.Anatomy` with its own `legend`, `after.States`), never in the `.md`. A pair too wide for half the page takes `stack`. A story's `Canvas` goes inside `Captioned` (`blocks.tsx`) with one line that says what it shows, and the `.md` never points at an example, because agents read it outside Storybook.
 
 ## 6. How to write or change a page
 
@@ -212,7 +216,7 @@ How the pages are written (the six standards, the house style and its checks, wh
 6. **Check.** Run `node scripts/check-docs.mjs <page>` until it reports 0 errors, then `npm run check:docs`, `npm run typecheck`, `npm run lint`, `node scripts/sidebar-order.mjs --check`, and, for a component, `node scripts/component-docs.mjs --check`.
 7. **Look at it.** Load the page at 1200 and 390 wide, in Light and in Dark, click every tab, and confirm no console errors, no empty Value or Example cell, and the right legend count.
 8. **Review it.** Answer the five questions of the quality test (section 1). Report the removed-sentence list, the word count, and every statement whose only home was the page you cut.
-9. **Gate it.** Set the page's state in `review.json` (`.claude/rules/docs-pages.md`). The owner's review publishes it.
+9. **Gate it.** Set the page's state in `review.json` (section 9). The owner's review publishes it.
 
 ## 7. Judgment calls
 
@@ -247,16 +251,37 @@ How the pages are written (the six standards, the house style and its checks, wh
 | An Aperia convention, such as a record's form opening in a sheet. | Say it is Aperia's convention and give its reason, so it does not read as a law of the components. |
 | A Foundations page of token values, such as Color. | Principles say what the color or elevation protects, with no token. Each token's role goes in the Options table, whose "Token" column drives the live swatches. |
 
-## 8. Decisions
+## 8. Where pages live
 
-The owner's decisions behind this template, with their dates, so the rules above stay free of history.
+Five sections, the same in the folders of `pages/` and the Storybook sidebar:
+- **Get Started**: `overview.md` and `get-started/` (For Designers, For Developers, Status). Their own layout. Storybook adds Changelog (`CHANGELOG.md`).
+- **`foundations/`**: the rules across every screen, in Accessibility, Layout (App Shell, Page Layout, Screen Sizes), Visual (Color, Typography, Spacing and Sizes, Surfaces and Elevation, Motion, Icons), Content Design (Copy and Message Templates, the one source for UI copy, built on Aperia's UI Style Guide V4.3; Money and Numbers) and States (Loading, Saving and Feedback, Errors and Validation, Empty States, Disabled With a Reason).
+- **`components/`**: one file per component, `<dir>.md`, with one home in Storybook under Components/<Group>. A pattern component (`pattern-components.json` maps each folder to its name and pattern page) has a file but no card in the Components index; its stories are "Pattern Components/<Name>", tagged `!dev`, shown on the pattern page's Code tab through `PatternCode`. `component-docs`, `check-docs`, `llms-txt` and `SkillDoc` read the map.
+- **`patterns/`**: how components combine into the parts of a screen (Navigation, Content, Lists, Editing). A whole page, such as a list page, is an Example, not a pattern.
+- **`examples/`**: one page, Titan and Sales Portal before and after aperia-ds5, built in `examples/` (`screens.stories.tsx`, `titan-screens.stories.tsx`). Its own form (How it looks and behaves, Before and after, Which patterns it uses, In code), which `check-docs` holds.
 
-- 2026-11-26: Reference holds lookup tables after Rules; leads only describe; one file per component.
-- 2026-11-28: Behavior added, under three headings; rules have no numbers; counts are set by the owner only.
-- 2026-11-29: Anatomy draws the real component, and a wireframe only on Page Layout, App Shell, and Screen Sizes. Not every page has an Anatomy: only a subject with parts users need to name.
-- 2026-11-29: Principles lead with a bold decision and its consequence; Foundations principles name no token, value, or UI element; a pattern page may name its own parts.
-- 2026-11-29: Foundations leads state the shared constraint first; the base of a scale may be named.
-- 2026-11-29: spec tables show the token alone, with no name beside it and no For column.
-- 2026-11-29: principles hold for the subject in general, never for one scenario or one app's feature.
-- 2026-11-29: exceptions: Principles and "Choosing a …" rows are defaults an app may depart from with a reason; Rules are not.
-- 2026-12-01: a rule heading is an imperative of 6 words or fewer, with its condition in the text; the Do and Don't show exactly what the heading says.
+`site.ts` is the site map: every section, group and page in sidebar order, and each component's group, name and guide page (`pattern`). It reads each component's lead from its file. A new page needs its entry in `site.ts`, an `.mdx` in its section's folder (`get-started/`, `foundations/`, `components/`, `patterns/`, `example-pages/`) whose Meta title is `<Section>/<Group>/<the page's # title>`, and the sidebar order from `node scripts/sidebar-order.mjs` pasted into `.storybook/preview.tsx` (`--check` fails when they disagree). A new component takes the steps in `CONTRIBUTING.md`, Adding a component.
+
+`SKILL.md` holds only what agents alone need: how to read the pages live (`llms.txt` first, then the pages a task needs, and the version check), the spirit, what the app owns, how binding each section is, the order of work, the need → component table, the invariants, the screenshot review and the review checklist, each line linking the page that owns its rule. It never restates a page, a style or a value. It links each page by its hosted URL (`https://aperia-ds5.vercel.app/llms/<path>.md`, `SITE_URL` in `scripts/lib/site-map.mjs`); `check-docs` errors on a relative link and on a URL that reaches no page.
+
+Every guidance page, and every component file with guidance, is listed in `converted-pages.json`; `check-docs` applies the writing checks to these as errors. `npm run check:docs` runs after changing a page, and `npm run test:docs` after changing `check-docs`. `node scripts/component-docs.mjs <dir>` writes a component file's Usage, Examples and Props below the marker; never edit below it.
+
+## 9. The review list, the gate and the Status page
+
+The owner reviews every page. `docs/design-language/review.json` holds where each page stands: each entry has a `state`, a `date` (YYYY-MM-DD, the day the entry last changed) and a short plain-words `note`. A key is a page's file under `pages/` (`foundations/color.md`), or a Storybook page with no file by its sidebar title (`Get Started/Changelog`).
+
+| State | Means | The deployed site shows |
+|---|---|---|
+| `reviewed` | The owner approved the page | The page in full, no label |
+| `changed` | Approved, then edited | The page in full, no label; the local Storybook flags it for another look |
+| `look-again` | The owner's feedback is applied, not yet approved | The page in full, marked Preview |
+| `unreviewed` | Not reviewed yet (a page missing from the list counts as this) | The page in full, marked Preview |
+| `no-guidance` | A component file with no guidance written yet | The page as it is, marked Preview |
+
+- **Mark a page reviewed** by changing only its entry, such as `"components/button.md": { "state": "reviewed", "date": "2026-11-30", "note": "" }`. When a reviewed page is edited, set `changed` with a note saying what changed. When the owner gives feedback, apply it and set `look-again`.
+- **A component with no guidance yet** has the state `no-guidance`. Its file holds only the title, the lead and `Preview: this component has no written guidance yet.` above the generated part; `check-docs` errors when the state and the line disagree. Giving it guidance means writing it to this template, removing the line, adding the file to `converted-pages.json`, and setting its state to `unreviewed`.
+- **Preview** is a secondary `Badge` beside the title and the line "Preview: this guidance may change before it is final." under the lead (`preview.tsx`), on its index card too. `llms.txt` ends the entry with "Preview." ("Preview, usage only." for a no-guidance file), and `/llms/<path>.md` and `llms-full.txt` carry the line (`servedPage` in `scripts/lib/review.mjs`). The label shows on the dev server too.
+- **The gate** (`scripts/lib/docs-gate.mjs`) keeps every state and note out of a production build; `npm run check:docs` and `npm run build:storybook` fail when the list, the pages and the build disagree (`scripts/lib/review.mjs`).
+- **The Status page** (Get Started/Status) is dev-only and no page links it. Its words are in `pages/get-started/status.md`; everything else on it is generated (`status.tsx`), never typed by hand.
+- **The owner's review is the gate,** not an agent's review or passing checks. Prepare pages in the owner's review order, a few ahead, and pilot one page of a new kind before a wave of them, so a mistake does not spread to pages the owner has not seen.
+- **The owner's notes** (Waiting on you, In progress, Changed since you last looked) live in `docs/plans/status-notes.md`, never committed; a missing file is not an error. The lead updates it after each step: a numbered question for the owner answerable in a word or two, what is in progress, and anything that changed beyond the list's own notes.
