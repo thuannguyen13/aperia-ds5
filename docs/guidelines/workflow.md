@@ -126,7 +126,7 @@ An owner decision lands in the same change as its dated entry in [`docs/decision
 
 ## Testing the docs
 
-Before and after any change that moves, merges or rewrites the instruction docs (`CLAUDE.md`, this file, `docs/guidelines/`, the page template, `.claude/rules/`), a fresh agent answers the questions below and the result is compared with the baseline. A change that scores below the baseline is reverted or fixed before it is committed. This is an agent's reading, not a machine check, so it is a required step rather than part of the pre-push hook.
+Before and after any change that moves, merges or rewrites the instruction docs (`CLAUDE.md`, `docs/guidelines/`, `.claude/rules/`), a fresh agent answers the questions below and the result is compared with the baseline. A change that scores below the baseline is reverted or fixed before it is committed. This is an agent's reading, not a machine check, so it is a required step rather than part of the pre-push hook.
 
 How to run it: start an agent with no context of the change, give it the questions without the answer column, tell it to skip this section, to open `CLAUDE.md` from disk and follow its pointers, and to answer each question with the rule quoted and its file and line. Record how many answers match, its tool calls, the words it read, any read cut off for size, and every place it found unclear or contradictory.
 
@@ -156,6 +156,8 @@ How to run it: start an agent with no context of the change, give it the questio
 | 22 | What does an app's root need for Light and Dark mode in Next.js? | `ThemeProvider`, and `suppressHydrationWarning` on `<html>`: `docs/design-language/pages/get-started/for-developers.md` |
 
 Baseline, before the page template and this file moved into `docs/guidelines/`: 22 of 22 answers match, about 21 tool calls, about 19,000 words read, no read cut off, and 6 answers (1 to 5, 22) found only by searching the pages, since no pointer names the page that holds them.
+
+After the move, `path#heading` pointers and the history, repeat and rule-length checks: 22 of 22 match, 20 tool calls, about 15,000 words read, no read cut off, and the same answers (1 to 5) found only by searching the pages.
 
 ## Adding a component
 
