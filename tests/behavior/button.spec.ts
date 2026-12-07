@@ -1,5 +1,5 @@
 import type { Browser } from "@playwright/test"
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Button: docs/design-language/pages/components/button.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Touch Targets' Buttons (one outline button of every size, text and icon, marked with `data-test`).
@@ -46,7 +46,7 @@ test.describe("Layout and sizing, with a mouse", () => {
 // More Actions icon-sm button) and Tests/Touch Targets' Row Actions (two icon-sm buttons 4 apart in a cell).
 const ROW_SENTENCE =
   "On a touch screen, a button in a table row or heading, or in an item's actions, keeps its size so the row does not grow, and takes taps on an area at least 40 wide and tall."
-const TABLE = "components-lists-and-tables-data-table--default"
+const TABLE = componentStory("Data Table", "default")
 const ROW_ACTIONS = "tests-touch-targets--row-actions"
 
 /** The height of each table row of a story, in a context with or without touch. */
@@ -103,7 +103,7 @@ test.describe("Layout and sizing, a button placed by its own position", () => {
 test.describe("Hover, with a mouse", () => {
   test.use(MOUSE)
   test("Every variant changes its fill or its text under the pointer, the primary one too", async ({ page }) => {
-    await openStory(page, "components-actions-button--variants")
+    await openStory(page, componentStory("Button", "variants"))
     const buttons = page.locator("[data-slot=button]")
     const count = await buttons.count()
     expect(count).toBeGreaterThan(4)

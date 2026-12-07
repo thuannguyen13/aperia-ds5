@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, focused, PHONE, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, settle, boxOf, focused, PHONE, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
@@ -13,8 +13,8 @@ import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 // Not tested yet (open for porting): the select as wide as its pick or prompt; the list growing to 320 wide; a list
 // taller than its room scrolling with an arrow; the Invalid state.
 
-const IN_A_FIELD = "components-selection-select--in-a-field"
-const DISABLED = "components-selection-select--disabled"
+const IN_A_FIELD = componentStory("Select", "in-a-field")
+const DISABLED = componentStory("Select", "disabled")
 const WON_REASON = "Add a signed contract before marking the deal won."
 
 const list = (page: Page) => page.getByRole("listbox")
@@ -392,11 +392,11 @@ const TOUCH_SENTENCE = "On a touch screen, the select looks 36 tall and takes ta
 test.describe("Layout and sizing, on a touch screen", () => {
   test.use(TOUCH)
   test(TOUCH_SENTENCE, async ({ page }) => {
-    await openStory(page, "components-selection-select--small-trigger")
+    await openStory(page, componentStory("Select", "small-trigger"))
     expect(await isCoarse(page)).toBe(true)
     expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height, "a small select").toBe(36)
     expect((await tapAreaOf(page.locator("[data-slot=select-trigger]"))).height).toBe(40)
-    await openStory(page, "components-selection-select--default")
+    await openStory(page, componentStory("Select", "default"))
     expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(36)
     await page.locator("[data-slot=select-trigger]").tap()
     const options = page.getByRole("option")
@@ -408,9 +408,9 @@ test.describe("Layout and sizing, on a touch screen", () => {
 test.describe("Layout and sizing, with a mouse", () => {
   test.use(MOUSE)
   test(TOUCH_SENTENCE, async ({ page }) => {
-    await openStory(page, "components-selection-select--small-trigger")
+    await openStory(page, componentStory("Select", "small-trigger"))
     expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(28)
-    await openStory(page, "components-selection-select--default")
+    await openStory(page, componentStory("Select", "default"))
     expect((await sizeOf(page.locator("[data-slot=select-trigger]"))).height).toBe(32)
     await page.locator("[data-slot=select-trigger]").click()
     const options = page.getByRole("option")

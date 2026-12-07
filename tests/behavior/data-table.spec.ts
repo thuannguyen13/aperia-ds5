@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, PHONE } from "../support"
+import { test, expect, openStory, componentStory, boxOf, PHONE } from "../support"
 
 // Data Table: docs/design-language/pages/components/data-table.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/data-table): Default (12 merchants; Volume stored as a number, shown as "$482,150"), Many
@@ -11,7 +11,7 @@ import { test, expect, openStory, boxOf, PHONE } from "../support"
 // cut at 320; the phone toolbar; page 1 after a filter; the fill under the pointer (tested on Table); the Selected state.
 
 const story = (name: string) =>
-  `components-lists-and-tables-data-table--${name}`
+  componentStory("Data Table", name)
 
 const root = (page: Page) => page.locator("#storybook-root")
 const search = (page: Page) =>

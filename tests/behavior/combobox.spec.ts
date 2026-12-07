@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, boxOf, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, settle, boxOf, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
@@ -15,10 +15,10 @@ import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 // growing taller, with its list as wide as the whole field; the phone layout; the States table (Searching, No match,
 // Nothing to pick yet, Invalid).
 
-const DEFAULT = "components-selection-combobox--default"
-const WITH_CLEAR = "components-selection-combobox--with-clear"
-const MULTIPLE = "components-selection-combobox--multiple"
-const RECORDS = "components-selection-combobox--several-records"
+const DEFAULT = componentStory("Combobox", "default")
+const WITH_CLEAR = componentStory("Combobox", "with-clear")
+const MULTIPLE = componentStory("Combobox", "multiple")
+const RECORDS = componentStory("Combobox", "several-records")
 
 const field = (page: Page) => page.getByRole("combobox").first()
 const list = (page: Page) => page.getByRole("listbox")
@@ -141,7 +141,7 @@ test.describe("Interaction", () => {
 
   for (const panel of ["Sheet", "Dialog"]) {
     test(`Escape with the list already closed, in a ${panel.toLowerCase()}, closes the panel`, async ({ page }) => {
-      await openStory(page, `components-selection-combobox--in-a-${panel.toLowerCase()}`)
+      await openStory(page, componentStory("Combobox", `in-a-${panel.toLowerCase()}`))
       await page.getByRole("button", { name: "Edit Address" }).click()
       await expect(page.getByRole("dialog")).toBeVisible()
       await settle(page)
@@ -344,7 +344,7 @@ test.describe("Interaction", () => {
   })
 
   test("A combobox shown as a button opens its list with a search field inside, and focus moves into the search. Picking, or Escape, closes the list, and focus returns to the button", async ({ page }) => {
-    await openStory(page, "components-selection-combobox--with-trigger")
+    await openStory(page, componentStory("Combobox", "with-trigger"))
     const button = page.locator("[data-slot=combobox-trigger]")
     await expect(button).toHaveText(/Florida/)
     await button.click()
@@ -389,7 +389,7 @@ test.describe("Interaction", () => {
     await page.keyboard.press("Shift+Tab")
     await expect(state, "and back").toBeFocused()
 
-    await openStory(page, "components-selection-combobox--disabled")
+    await openStory(page, componentStory("Combobox", "disabled"))
     await page.keyboard.press("Tab")
     await expect(page.locator("#contact"), "the component's own story too").toBeFocused()
     await expect(page.locator("#contact")).toHaveAccessibleDescription("Pick a prospect first.")
@@ -479,11 +479,11 @@ const TOUCH_SENTENCE =
 test.describe("Layout and sizing, on a touch screen", () => {
   test.use(TOUCH)
   test(TOUCH_SENTENCE, async ({ page }) => {
-    await openStory(page, "components-selection-combobox--multiple")
+    await openStory(page, componentStory("Combobox", "multiple"))
     expect(await isCoarse(page)).toBe(true)
     expect((await sizeOf(page.locator("[data-slot=combobox-chips]"))).height).toBe(36)
     expect(await tapAreaOf(page.locator("[data-slot=combobox-chip-remove]"))).toEqual({ width: 40, height: 40 })
-    await openStory(page, "components-selection-combobox--default")
+    await openStory(page, componentStory("Combobox", "default"))
     const field = page.locator("[data-slot=input-group]").first()
     expect((await sizeOf(field)).height).toBe(36)
     await page.getByRole("combobox").first().tap()
@@ -496,10 +496,10 @@ test.describe("Layout and sizing, on a touch screen", () => {
 test.describe("Layout and sizing, with a mouse", () => {
   test.use(MOUSE)
   test(TOUCH_SENTENCE, async ({ page }) => {
-    await openStory(page, "components-selection-combobox--multiple")
+    await openStory(page, componentStory("Combobox", "multiple"))
     expect((await sizeOf(page.locator("[data-slot=combobox-chips]"))).height).toBe(32)
     expect(await tapAreaOf(page.locator("[data-slot=combobox-chip-remove]"))).toEqual({ width: 24, height: 24 })
-    await openStory(page, "components-selection-combobox--default")
+    await openStory(page, componentStory("Combobox", "default"))
     expect((await sizeOf(page.locator("[data-slot=input-group]"))).height, "the field").toBe(32)
     await page.getByRole("combobox").first().click()
     const options = page.getByRole("option")

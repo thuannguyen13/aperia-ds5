@@ -1,10 +1,10 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 
 // Label: docs/design-language/pages/components/label.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/label): With Checkbox (a label around a checkbox and its words).
 //
 // Not tested yet (open for porting): every other Behavior sentence.
-const WITH_CHECKBOX = "components-text-inputs-label--with-checkbox"
+const WITH_CHECKBOX = componentStory("Label", "with-checkbox")
 const SENTENCE = "A label around a checkbox, a radio button, or a switch is a row 36 tall on a touch screen, so a finger lands on it."
 
 test.describe("Behavior, on a touch screen", () => {

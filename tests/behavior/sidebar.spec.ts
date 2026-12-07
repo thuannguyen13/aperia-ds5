@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, settle, PHONE } from "../support"
+import { test, expect, openStory, componentStory, settle, PHONE } from "../support"
 
 // Sidebar: docs/design-language/pages/components/sidebar.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/app-shell): Phone (the app shell on a phone, its sidebar closed behind "Open Sidebar").
@@ -9,7 +9,7 @@ import { test, expect, openStory, settle, PHONE } from "../support"
 // state brought: the phone panel is a sheet with no trigger of its own. It closes by its button and by a tap outside,
 // not by Escape, whose first press an entry's tooltip still takes (component-bugs.md C).
 
-const PHONE_SHELL = "components-navigation-app-shell--phone"
+const PHONE_SHELL = componentStory("App Shell", "phone")
 
 const panel = (page: Page) => page.getByRole("dialog", { name: "Sidebar" })
 const button = (page: Page, name: string) =>
@@ -45,7 +45,7 @@ test.describe("Interaction, on a phone", () => {
 
 // Touch targets: a touch screen (`pointer: coarse`, which a Chromium context with `isMobile` and `hasTouch` reports)
 // against a mouse. The heights are the inner box (`clientHeight`), without the pane header's 0.5px divider.
-const SHELL = "components-navigation-sidebar--default"
+const SHELL = componentStory("Sidebar", "default")
 const TOUCH_TABLET = {
   viewport: { width: 1024, height: 768 },
   hasTouch: true,
@@ -300,7 +300,7 @@ test.describe("The header's row", () => {
 // The header's band (docs/design-language/pages/components/sidebar.md, Layout and sizing): 48 from md at every input, 4
 // around the logo's 40 row, and the phone bar's 56 on a phone, 8 around it; with the trigger centered in it; the row's center is the pane header's, and the first entry sits 12
 // below the header. App Shell/List is the shell with no top bar.
-const SIDEBAR_AND_PANE = "components-navigation-app-shell--list"
+const SIDEBAR_AND_PANE = componentStory("App Shell", "list")
 const band = (page: Page, scope = "") =>
   page.evaluate((scope) => {
     const middle = (box: DOMRect) => box.top + box.height / 2
@@ -421,7 +421,7 @@ test.describe("The header's logo", () => {
   test("The logo in the header has no fill on hover or press, so a brand's mark sits on the sidebar's color alone. Keyboard focus still shows its ring", async ({
     page,
   }) => {
-    await openStory(page, "components-navigation-app-shell--list")
+    await openStory(page, componentStory("App Shell", "list"))
     const logo = page.locator(LOGO).first()
     const look = () =>
       logo.evaluate((element) => {

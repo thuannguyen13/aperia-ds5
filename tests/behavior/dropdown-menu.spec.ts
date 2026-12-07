@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, PHONE } from "../support"
+import { test, expect, openStory, componentStory, boxOf, PHONE } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 import { TOUCH, MOUSE, isCoarse, sizeOf } from "../support/touch"
 import { LONG_LISTS, LITTLE_ROOM, tenRows, heightOf } from "../support/long-lists"
@@ -12,7 +12,7 @@ import { LONG_LISTS, LITTLE_ROOM, tenRows, heightOf } from "../support/long-list
 // Not tested yet (open for porting): the widths and "…"; the scroll; the submenu; the keyboard; Escape and a click
 // outside; blocked items; the screen reader.
 
-const DEFAULT = "components-actions-dropdown-menu--default"
+const DEFAULT = componentStory("Dropdown Menu", "default")
 const EDGES = "tests-dropdown-menu--at-the-edges"
 
 const menu = (page: Page) => page.locator("[data-slot=dropdown-menu-content]")
@@ -79,10 +79,10 @@ test.describe("With a software keyboard open", () => {
 // Submenu (a submenu's trigger).
 const TOUCH_SENTENCE = "On a touch screen, each item is at least 36 tall. With a mouse, it is 32."
 const MENUS = [
-  ["components-actions-dropdown-menu--default", "Open Menu", "menuitem"],
-  ["components-actions-dropdown-menu--with-checkbox-items", null, "menuitemcheckbox"],
-  ["components-actions-dropdown-menu--with-radio-items", null, "menuitemradio"],
-  ["components-actions-dropdown-menu--with-submenu", "More Options", "menuitem"],
+  [componentStory("Dropdown Menu", "default"), "Open Menu", "menuitem"],
+  [componentStory("Dropdown Menu", "with-checkbox-items"), null, "menuitemcheckbox"],
+  [componentStory("Dropdown Menu", "with-radio-items"), null, "menuitemradio"],
+  [componentStory("Dropdown Menu", "with-submenu"), "More Options", "menuitem"],
 ] as const
 
 async function itemHeights(page: Page, story: string, trigger: string | null, role: string, tap: boolean) {

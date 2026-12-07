@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, settle, PHONE, windowOf } from "../support"
+import { test, expect, openStory, componentStory, boxOf, settle, PHONE, windowOf } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
 // Sheet: docs/design-language/pages/components/sheet.md, Behavior. Each title is the page's sentence.
@@ -17,7 +17,7 @@ const FOOTER = "tests-sheet--footer-with-action"
 const FROM_STATE = "tests-sheet--opened-from-app-state"
 const SHEET_FORM = "pattern-components-sheetform--add-contact"
 const SHEET_FORM_REFUSED = "pattern-components-sheetform--refused-above-buttons"
-const DEFAULT = "components-containment-sheet--default"
+const DEFAULT = componentStory("Sheet", "default")
 const NESTED_FORM = "tests-sheet--nested-sheet-form"
 
 const sheet = (page: Page) => page.locator("[data-slot=sheet-content]")
@@ -27,8 +27,8 @@ type Side = "right" | "left" | "bottom" | "top"
 /** A short sheet from each edge, and how to open it: the component's stories, and a test-only one for the top. */
 const SHORT: Record<Side, { id: string; open?: string }> = {
   right: { id: DEFAULT, open: "View Details" },
-  left: { id: "components-containment-sheet--from-left", open: "Open Left Sheet" },
-  bottom: { id: "components-containment-sheet--from-bottom", open: "Open Bottom Sheet" },
+  left: { id: componentStory("Sheet", "from-left"), open: "Open Left Sheet" },
+  bottom: { id: componentStory("Sheet", "from-bottom"), open: "Open Bottom Sheet" },
   top: { id: "tests-sheet--from-top" },
 }
 /** A sheet from the top or the bottom whose content is taller than its cap. */

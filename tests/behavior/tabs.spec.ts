@@ -1,10 +1,10 @@
-import { test, expect, openStory, TOUCH, MOUSE, PHONE, isCoarse, sizeOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, PHONE, isCoarse, sizeOf } from "../support"
 
 // Tabs: docs/design-language/pages/components/tabs.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/tabs): Default (a gray track) and Line.
 //
 // Not tested yet (open for porting): every other Behavior sentence.
-const STORIES = ["components-containment-tabs--default", "components-containment-tabs--line"]
+const STORIES = [componentStory("Tabs", "default"), componentStory("Tabs", "line")]
 const SENTENCE = "On a touch screen, each tab is 36 tall, and the track grows around the tabs. With a mouse, the track is 32."
 
 test.describe("Layout and sizing, on a touch screen", () => {

@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import {
   test,
   expect,
-  openStory,
+  openStory, componentStory,
   boxOf,
   focused,
   linesOf,
@@ -17,10 +17,10 @@ import {
 // The timing tests run on Playwright's clock (page.clock): `install` before the story opens, then `fastForward` jumps
 // past a toast's 4 seconds instead of waiting for them.
 
-const DEFAULT = "components-communication-toast--default"
-const VARIANTS = "components-communication-toast--all-variants"
-const WITH_ACTION = "components-communication-toast--error-with-action"
-const NOTIFICATIONS = "components-communication-toast--notifications"
+const DEFAULT = componentStory("Toast", "default")
+const VARIANTS = componentStory("Toast", "all-variants")
+const WITH_ACTION = componentStory("Toast", "error-with-action")
+const NOTIFICATIONS = componentStory("Toast", "notifications")
 const THAT_OPEN = "tests-toast--notifications-that-open"
 
 const toasts = (page: Page) => page.locator("[data-sonner-toast]")

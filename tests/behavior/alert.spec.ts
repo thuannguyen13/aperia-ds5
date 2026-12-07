@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test"
-import { test, expect, openStory, linesOf } from "../support"
+import { test, expect, openStory, componentStory, linesOf } from "../support"
 
 // Alert: docs/design-language/pages/components/alert.md, Behavior. Each title is the page's sentence.
 // Stories: Components/Communication/Alert's With Action (a short title beside Update). Tests/Alert
@@ -13,7 +13,7 @@ import { test, expect, openStory, linesOf } from "../support"
 
 const ONE_LINE = "tests-alert--one-line"
 const LONG_TITLE = "tests-alert--long-title-with-action"
-const WITH_ACTION = "components-communication-alert--with-action"
+const WITH_ACTION = componentStory("Alert", "with-action")
 const DESTRUCTIVE = "tests-alert--destructive-with-action"
 
 /** The alert's height inside its padding and edge, and its text parts' heights, as the browser lays them out. */

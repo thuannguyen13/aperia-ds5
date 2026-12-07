@@ -1,4 +1,4 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, gapsOf, tapAreaOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, gapsOf, tapAreaOf } from "../support"
 
 // Checkbox: docs/design-language/pages/components/checkbox.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Touch Targets' Option Lists (a radio group and a checkbox list of Email, Phone and Text Message, each
@@ -32,7 +32,7 @@ test.describe("Layout and sizing, the area that takes a tap", () => {
   test.describe("on a touch screen", () => {
     test.use(TOUCH)
     test(AREA, async ({ page }) => {
-      await openStory(page, "components-lists-and-tables-data-table--default")
+      await openStory(page, componentStory("Data Table", "default"))
       expect(await tapAreaOf(page.locator("[data-slot=table-cell] [data-slot=checkbox]")), "alone in a table cell").toEqual({ width: 40, height: 40 })
       await openStory(page, LISTS)
       expect(await tapAreaOf(page.locator("[data-slot=checkbox]")), "in a list, where its row is the target").toEqual({ width: 40, height: 32 })
@@ -41,7 +41,7 @@ test.describe("Layout and sizing, the area that takes a tap", () => {
   test.describe("with a mouse", () => {
     test.use(MOUSE)
     test(AREA, async ({ page }) => {
-      await openStory(page, "components-lists-and-tables-data-table--default")
+      await openStory(page, componentStory("Data Table", "default"))
       expect(await tapAreaOf(page.locator("[data-slot=table-cell] [data-slot=checkbox]"))).toEqual({ width: 40, height: 32 })
     })
   })

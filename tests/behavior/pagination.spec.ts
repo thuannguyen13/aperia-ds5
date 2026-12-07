@@ -1,10 +1,10 @@
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf, gapsOf } from "../support"
+import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf, gapsOf } from "../support"
 
 // Pagination: docs/design-language/pages/components/pagination.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/pagination): Default (Previous, pages 1 to 3, Next).
 //
 // Not tested yet (open for porting): every other Behavior sentence.
-const DEFAULT = "components-navigation-pagination--default"
+const DEFAULT = componentStory("Pagination", "default")
 const LINK = "[data-slot=pagination-link]"
 const SENTENCE = "On a touch screen, every link looks at least 36 wide and tall and takes taps on 40, with 4 between links."
 
