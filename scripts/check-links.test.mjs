@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { brokenLinks, unlistedGuidelines } from "./check-links.mjs"
+import { brokenLinks, figmaKeysOutsideHome, unlistedGuidelines } from "./check-links.mjs"
 
 const files = new Set(["docs/guidelines/components.md", "docs/decisions.md", "CLAUDE.md"])
 const exists = (file) => files.has(file)
@@ -47,4 +47,20 @@ test("a guideline that no index names fails and says where to add it", () => {
   const found = unlistedGuidelines(["components.md", "writing.md"], claude, contributing)
   assert.equal(found.length, 1)
   assert.match(found[0], /^docs\/guidelines\/writing\.md: no index names it\. Add it to CLAUDE\.md's "Read before" table/)
+})
+
+test("a Figma file key in an instruction file other than figma.md fails and says where it lives", () => {
+  const line = "Enhanced, key `uXivJU4N3R0LWu0mbimHWt`; the original, key `XERddNbyfcDl7jAmRDbgqt`.\n"
+  for (const file of ["CLAUDE.md", "CONTRIBUTING.md", ".claude/rules/figma.md", "docs/guidelines/components.md"]) {
+    const found = figmaKeysOutsideHome(file, line)
+    assert.equal(found.length, 1, file)
+    assert.match(found[0], /lives only in docs\/guidelines\/figma\.md/)
+  }
+})
+
+test("a Figma file key in figma.md, a page, the changelog or code passes", () => {
+  const line = "key `uXivJU4N3R0LWu0mbimHWt`\n"
+  for (const file of ["docs/guidelines/figma.md", "docs/design-language/pages/get-started/for-designers.md", "CHANGELOG.md", "scripts/check-coverage.mjs"])
+    assert.equal(figmaKeysOutsideHome(file, line).length, 0, file)
+  assert.equal(figmaKeysOutsideHome("CLAUDE.md", "Enhanced is live; the keys are in figma.md.\n").length, 0)
 })

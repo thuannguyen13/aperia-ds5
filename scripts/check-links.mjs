@@ -5,6 +5,8 @@
 //   comments and lint messages point at a rule.
 // It also fails when a guideline, a file in docs/guidelines/, is named neither in CLAUDE.md's "Read before" table nor
 // in CONTRIBUTING.md's folder map ("Where things live"): a guideline nobody is pointed at is never read.
+// It also fails when a Figma file key is written in an instruction file other than docs/guidelines/figma.md (owner,
+// 2026-12-06): the keys have one home, and every other guide names the file and points there.
 // docs/plans/ is never committed, so a mention of it is not checked: CI would never find the file. Not read: test files,
 // whose cases name missing files on purpose, and page-template.md, whose sample links are written from a page's folder.
 import { execFileSync } from "node:child_process"
@@ -65,12 +67,31 @@ export function unlistedGuidelines(guidelines, claudeMd, contributingMd) {
     )
 }
 
+/** The Figma file keys: Enhanced and the frozen original. Their one home among the instruction files is figma.md. */
+const FIGMA_KEYS = /uXivJU4N3R0LWu0mbimHWt|XERddNbyfcDl7jAmRDbgqt/
+const INSTRUCTIONS = /(^|\/)CLAUDE\.md$|^CONTRIBUTING\.md$|^README\.md$|^\.claude\/rules\/.*\.md$|^docs\/(?!design-language\/pages\/|plans\/).*\.md$/
+
+/** A Figma file key written outside figma.md in an instruction file, as "file:line: what to do". */
+export function figmaKeysOutsideHome(file, text) {
+  if (!INSTRUCTIONS.test(file) || file === "docs/guidelines/figma.md") return []
+  return text
+    .split("\n")
+    .flatMap((line, at) =>
+      FIGMA_KEYS.test(line)
+        ? [`${file}:${at + 1}: a Figma file key lives only in docs/guidelines/figma.md. Name the file (Enhanced, or the frozen original) and point to figma.md.`]
+        : []
+    )
+}
+
 const isMain = import.meta.url === `file://${process.argv[1]}`
 if (isMain) {
   const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
     .split("\n")
     .filter((file) => file && TEXT.test(file) && !SKIP.test(file) && existsSync(file))
-  const found = files.flatMap((file) => brokenLinks(file, readFileSync(file, "utf8"), existsSync))
+  const found = files.flatMap((file) => {
+    const text = readFileSync(file, "utf8")
+    return [...brokenLinks(file, text, existsSync), ...figmaKeysOutsideHome(file, text)]
+  })
   found.push(
     ...unlistedGuidelines(
       readdirSync("docs/guidelines").filter((f) => f.endsWith(".md")),
