@@ -27,7 +27,11 @@ It fits a card's views, such as Notes and Calls in an Activity card, and a panel
 ### Layout and sizing
 
 - The tabs sit in a row above their view, or in a column beside it.
-- Each tab is as wide as its label, and a label stays on one line. The row does not wrap or scroll, so a row wider than its container runs past it.
+- Each tab is as wide as its label, and a label stays on one line. The row does not wrap.
+- A row that fits its container is as wide as its tabs.
+- A row of tabs wider than its container fills the container and no more, and its tabs scroll sideways inside it, with no scrollbar.
+- Selecting a tab past the row's edge, by a click or the arrow keys, scrolls it into view, without moving the page.
+- A tab selected when the page opens shows in the row.
 - Only the selected tab's view is on the page. The content of the other views is not rendered.
 - On a touch screen, each tab is 36px tall, and the track grows around the tabs. With a mouse, the track is 32px.
 
@@ -102,7 +106,7 @@ Tabs let users jump to any view. Steps users take in order need a place that say
 
 ### Keep the set of tabs within one row
 
-The row does not wrap or scroll, so tabs past the container's edge run off it, and off a phone's screen. Give each view a short label, and leave a view out of the set before the row runs past its container.
+A row wider than its container scrolls, so the tabs past its end stay hidden until users scroll to them, and users may never know they are there. Give each view a short label, and leave a view out of the set before the row runs past its container.
 
 - **Do:** Give each view a label of one or two words, such as Notes and Calls.
 - **Don't:** Add tabs until the row runs past its container, such as one tab for each task.
