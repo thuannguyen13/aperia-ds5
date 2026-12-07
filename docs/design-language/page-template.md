@@ -147,6 +147,7 @@ The text adds what the heading lacks: its scope, one case, and the consequence w
 ```
 
 - The heading is a short imperative, 6 words or fewer, that starts with a verb, such as "Keep one scroll". The text never restates it.
+- Write a rule for what a thing does, not for one component, such as "a control that changes one card", so it covers the next component too. Overview's "When no rule covers a case" relies on it.
 - One idea per rule. Its condition goes in the text, never in the heading: "When a list has more than 10 items, …" opens the text under "Show the latest 10 items", not the heading. Two ideas are two rules.
 - The text is instructions to the person who builds the app. When a rule holds in one case only, name the case first.
 - Do and Don't are optional. Each shows exactly what the heading says, done and broken, never a neighboring idea. Each adds a case in general words that hold in any app, never one named screen. With a live pair in Storybook, they caption its two pictures.

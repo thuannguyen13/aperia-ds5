@@ -29,7 +29,7 @@ Each kind of thing on a screen has one place.
 | Notifications | The sidebar or the end of the top bar, as the app decides | [Notifications](../patterns/notifications.md) |
 | The account and the theme | The foot of the sidebar, or the end of the top bar in a shell without a sidebar. Its menu holds the theme and Log Out. | [Sidebar](../components/sidebar.md) |
 | The page's title and facts | The page header, the first section of the page column | [Page Header](../patterns/page-header.md) |
-| A control that changes the whole page, such as a date range | Among the page header's actions, before the buttons | [Page Header](../patterns/page-header.md) |
+| A control that limits or lays out part of the page, such as a date range or a switch between layouts | At the end of the nearest row that heads everything it changes, before any buttons | The rule to give each control one place, below |
 | The page's actions | The end of the page header's title line, with the primary action last | [Page Header](../patterns/page-header.md) |
 | A record's actions | The end of the record's page header | [Page Header](../patterns/page-header.md) |
 | A small record's actions, such as an option's or a note's | Its sheet's footer | [Forms in Sheets](../patterns/forms-in-sheets.md) |
@@ -84,9 +84,9 @@ A form that adds or edits a record still opens in a sheet. That is Aperia's conv
 - **Do:** Show a prospect's details in a pane beside the list of prospects.
 - **Don't:** Open a sheet for a record's details or a preview over the pane beside the list.
 
-### Give each action one place
+### Give each control one place
 
-Put an action at the end of the nearest row that heads what it changes, such as the list toolbar, the tabs, a card's or a section's title, or the page header. An action that still makes sense with every list on the page gone changes the page, so it goes in the page header. Offer it in that one place, never in two, or users wonder which of two buttons to use. A confirmation that repeats its action, such as Delete, is the same action, not a second place.
+Put an action, a control that limits what part of the page shows, such as a date range, or a switch between layouts, such as Chart and Grid, at the end of the nearest row that heads everything it changes. That is the page header for the whole page, a card's or a section's title for that card or section, the tabs row for one tab's view, shown only with that view, and the list toolbar for one list. A control that limits what a list shows stays out of its toolbar, as [List Toolbar](../patterns/list-toolbar.md) sets. An action that still makes sense with every list on the page gone changes the page, so it goes in the page header. Offer each in that one place, never in two, or users wonder which of two to use. A confirmation that repeats its action, such as Delete, is the same action, not a second place. On a phone, a control with no room beside its row's title or tabs takes a full-width row of its own under that row.
 
 - **Do:** Put Add Prospect at the right end of the list toolbar.
 - **Don't:** Offer Add in the page header and again in the list toolbar.
