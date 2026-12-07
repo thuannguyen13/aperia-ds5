@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-// Aperia: the "before close" moment of a temporary surface (docs/component-model.md, principles 9 and 10). The
+// Aperia: the "before close" moment of a temporary surface (docs/guidelines/components.md, principle 9; docs/guidelines/public-api.md, Moments and props). The
 // surface's root holds a list of checks and runs them, in the order they mounted, when users ask to close it; the
 // first that says no keeps it open. The surface knows nothing about what a check looks at: a SheetForm checks for
 // unsaved changes, an app may check for an upload that is still running. Sheet and Dialog have it today.

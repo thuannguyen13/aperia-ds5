@@ -339,7 +339,7 @@ function ComboboxItemRow({
       {typeof render === "function" ? (
         render(props, state)
       ) : render ? (
-        // eslint-disable-next-line aperia/no-children-api -- the `render` prop is the element swap, as `asChild` is (docs/component-model.md)
+        // eslint-disable-next-line aperia/no-children-api -- the `render` prop is the element swap, as `asChild` is (docs/guidelines/components.md)
         React.cloneElement(
           render,
           mergeProps(render.props as Record<string, unknown>, props)

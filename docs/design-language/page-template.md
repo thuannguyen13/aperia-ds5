@@ -1,6 +1,6 @@
 # Docs page template
 
-This is the standard for every shared page and every component file of the design language (`docs/design-language/pages/`). `docs/design-language/CLAUDE.md` says where each page lives and how Storybook renders it.
+This is the standard for every shared page and every component file of the design language (`docs/design-language/pages/`). `.claude/rules/docs-pages.md` says where each page lives and how Storybook renders it.
 
 Two pages show the format at its best. Read both before writing a page:
 - `docs/design-language/pages/components/sidebar.md`, a component file with guidance.
@@ -288,7 +288,7 @@ One name for each part, on every page. The left column is the name to use; the r
 6. **Check.** Run `node scripts/check-docs.mjs <page>` until it reports 0 errors, then `npm run check:docs`, `npm run typecheck`, `npm run lint`, `node scripts/sidebar-order.mjs --check`, and, for a component, `node scripts/component-docs.mjs --check`.
 7. **Look at it.** Load the page at 1200 and 390 wide, in Light and in Dark, click every tab, and confirm no console errors, no empty Value or Example cell, and the right legend count.
 8. **Review it.** Answer the five questions of the quality test (section 1). Report the removed-sentence list, the word count, and every statement whose only home was the page you cut.
-9. **Gate it.** Set the page's state in `review.json` (`docs/design-language/CLAUDE.md`). The owner's review publishes it.
+9. **Gate it.** Set the page's state in `review.json` (`.claude/rules/docs-pages.md`). The owner's review publishes it.
 
 ## 8. Judgment calls
 

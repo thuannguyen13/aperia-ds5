@@ -31,8 +31,9 @@
 # typescript
 *.tsbuildinfo
 
-# claude / ai tooling
-.claude/
+# claude / ai tooling: only the shared rules are committed
+.claude/*
+!.claude/rules/
 .agents
 skills-lock.json
 

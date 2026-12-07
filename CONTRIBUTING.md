@@ -1,0 +1,136 @@
+# Contributing
+
+How to work in this repo: where things live, how to run and check it, how branches and releases work, and how to add a component, a story or a page. Using aperia-ds5 in an app is in [`README.md`](README.md) and on the docs site.
+
+## Set up
+
+Node.js 20+ and npm 10+.
+
+```bash
+npm install                      # installs deps, builds dist/ and turns on the pre-push hook, via prepare
+npx playwright install chromium  # once, for the behavior tests and the accessibility scan
+npm run dev                      # Storybook at http://localhost:6006
+```
+
+## Where things live
+
+| Path | What it is |
+|---|---|
+| `components/ui/<name>/` | One folder per component: `<name>.tsx`, its stories, its `index.ts` (`export * from "./<name>"`, kept even when nothing imports it, because shadcn code imports `@/components/ui/<name>`), and its Code Connect template `<name>.figma.ts` |
+| `components/ui/index.ts` | The root barrel; it imports each component's file directly |
+| `styles/base.css` | Every token, hand-authored, with no build step; it keeps only tokens, the `surface` and `control` utilities, base element rules and panel motion |
+| `lib/` | The helpers behind `aperia-ds5/format`, `aperia-ds5/list` and `aperia-ds5/utils`, and shared internals |
+| `eslint-rules/`, `eslint-config/` | The repo's own lint rules, and the config apps use (`aperia-ds5/eslint`) |
+| `tests/behavior/`, `tests/a11y/` | Behavior tests and the accessibility scan |
+| `scripts/` | The checks, the docs build and the release check |
+| `plugins/aperia-ds5/skills/design/SKILL.md` | The agent skill apps install |
+| [`docs/guidelines/`](docs/guidelines/principles.md) | How we build the library: [`principles.md`](docs/guidelines/principles.md) (its purpose and guards), [`components.md`](docs/guidelines/components.md) (how a component is built), [`public-api.md`](docs/guidelines/public-api.md) (how what apps import is named, exported and retired), [`figma.md`](docs/guidelines/figma.md) (the Figma library and Code Connect) |
+| [`docs/decisions.md`](docs/decisions.md) | The owner's dated decisions, each with its reason |
+| `docs/design-language/` | The docs site: the pages in `pages/`, the Storybook files that render them, recipes in `recipes/`, and the page standard [`page-template.md`](docs/design-language/page-template.md) |
+| `docs/plans/` | The lead's plans and the owner's notes; `.gitignore` keeps it out of git |
+| `.claude/rules/` | Instructions Claude Code loads when it opens matching files |
+
+Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that scrolls between header and footer, for Dialog, Alert Dialog and Sheet; `focusFirstControl`), `components/ui/sheet/own-body.ts` (opt-out for sheets that own their scroller), `lib/end-with-ellipsis.tsx` (long text, used by `Badge`, `ItemTitle`, `TableCell` and menu items; `ownsText` in `table.tsx`), `lib/menu-fit.tsx` (menu widths). `IconButton` and `FieldNote` are internal. `components/ui/data-table/data-table.tsx` is the library's own, built from shadcn's Data Table guide (TanStack Table v9), with nothing to refresh; `DataTable` is built only from its exported parts.
+
+Scratch and build output is never edited by hand and is left out of any repo-wide find-and-replace: `.team/`, `test-results/`, `storybook-static/`, `dist/`, `.claude/worktrees/` and `.git/`.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Storybook dev server |
+| `npm run build:lib` | Compile the library to `dist/` (ESM and types) |
+| `npm run build:storybook` | Build Storybook for static deployment |
+| `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the rules in `eslint-rules/`) |
+| `npm run typecheck` | TypeScript check of the library, the docs and the tests |
+| `npm run check:case` | Import paths match the files' case |
+| `npm run check:docs` | The pages against the page standard, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, and every link to a repo file |
+| `npm run test:docs` | Tests of the docs checks |
+| `npm run test:lint` | Tests of the lint rules and the app config |
+| `npm run test:release` | Tests of the branch, release and root-file rules |
+| `npm run test:format` | Tests of `aperia-ds5/format` |
+| `npm run test:behavior` | Behavior tests in Chromium against Storybook (`-- <file>` runs one file) |
+| `npm run test:known-bugs` | List the behavior tests of known bugs |
+| `npm run test:a11y` | Accessibility scan: axe on every story, against `tests/a11y/baseline.json` |
+| `npm run format` | Prettier |
+| `npm run hooks` | Turn on the pre-push hook for this checkout (`npm install` does it too) |
+| `npm run release` | Check a release and dry-run `npm publish`; publishes nothing |
+| `npm run cc:publish` | Publish the Code Connect templates to Figma (`-- --dry-run` lists them) |
+| `npm run cc:audit` | Print a check of every template's Figma property names, to run in the Figma file |
+| `npm run generate:icons`, `npm run publish:icons` | Regenerate and publish the icon templates (needs `FIGMA_ACCESS_TOKEN` in `.env.local`) |
+
+`node scripts/component-docs.mjs <dir>` regenerates the generated part of a component's page (`--check` fails when stale). `node scripts/sidebar-order.mjs --check` holds `site.ts`, the sidebar and the pages together. After changing the skill, run `claude plugin validate .` and `claude plugin validate plugins/aperia-ds5`.
+
+## Tests
+
+The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page says it does in its `## Behavior` section. Each test's title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the sidebar and the docs. A known bug not fixed yet has a test of the correct behavior marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes red when the bug is fixed and the marker stays.
+
+Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers there; `STORYBOOK_PORT=<port>` picks another port when a teammate holds it. The whole suite takes about 40 seconds.
+
+The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/baseline.json` lists, per story, the rules it breaks today, so the scan fails only on a new violation. After a fix, `UPDATE_A11Y_BASELINE=1 npm run test:a11y` rewrites the baseline.
+
+## Every mistake becomes a check
+
+A correction lands in the same change as a check that would have caught it, with a passing and a failing case and a message that says what to do instead:
+- Code: ESLint. `eslint.config.mjs` wires the rules; a custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`. A rule apps need goes in `eslint-config/index.mjs`, tested in `eslint-config/config.test.mjs`; a custom rule it uses ships through `package.json` `files`.
+- Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. A check with findings on today's pages starts as a warning in `CORRECTION_LEVEL` and turns to an error once they are fixed.
+- What only shows when a component runs: a behavior test in `tests/behavior/`.
+- A correction a machine cannot check reliably gets no rule; say so.
+
+## The pre-push hook
+
+Before each push, `.githooks/pre-push` checks the branch names and that the repo root holds no stray file, then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format` and `test:behavior`, in that order, stopping at the first that fails. It takes about a minute. `npm install` or `npm run hooks` turns it on for this checkout (`scripts/install-hooks.mjs` acts only in this checkout, so an app installing aperia-ds5 never has its git changed). `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook.
+
+GitHub runs the same hook on every push and pull request to `dev` and `main` (`.github/workflows/checks.yml`), so a push from another machine or with `--no-verify` is still checked; change the checks in the hook, never in the workflow. GitHub also builds the docs site as Vercel does, so a page that would break the deploy fails before it reaches `main`.
+
+## Branches
+
+`main` is the latest release: the docs deploy from it, and every release on it is tagged `vX.Y.Z`. `dev` is where finished work lands; it passes the pre-push checks at every merge. Work happens on short branches from `dev`, named for the change (`feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`), and merges back when done. An experiment not ready for a release lives on `exp/<name>` from `dev` and takes `dev` in often. A release merges `dev` into `main`; a fix to a released version branches from its tag. The pre-push hook rejects any other branch name. Push only when the owner asks.
+
+## Versions and releases
+
+On 0.x a breaking change bumps the middle number (0.4.2 → 0.5.0) and a patch holds fixes only, since npm's `^0.4.0` takes every 0.4.x; from 1.0 a breaking change bumps the first. A prerelease goes under its own npm tag, never `latest`: `0.5.0-beta.1` to try the next release before it is official (`--tag beta`, installed with `aperia-ds5@beta`), `0.5.0-exp.1` for an experiment (`--tag experimental`). The official release after a beta is `0.5.0`, not `0.5.1`.
+
+To release:
+1. Merge `dev` into `main`. Bump `package.json`'s `version` and `SKILL.md`'s version line, and rename `## [Unreleased]` in `CHANGELOG.md` to `## <version>`, with an empty `## [Unreleased]` above it. Commit.
+2. `npm run release`: `scripts/check-release.mjs` fails when the version is not one step after the last tag, when the changelog lists a Breaking change on a 0.x patch, when Unreleased still lists entries, or when the release is not on a clean `main`. Then every pre-push check runs, then `npm publish --dry-run`. Nothing is published.
+3. With the owner's approval: `npm publish`, `git tag v<version>`, and push `main` and the tag.
+
+A prerelease can go out from any branch, checked against Unreleased. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them. Never publish, or publish Code Connect, without the owner's approval.
+
+## Tracking and decisions
+
+GitHub project #8 (Aperia DS5) holds the status of work that waits: the owner's decisions, requests and bugs from apps, and release themes, each an issue from a template (Bug, Enhancement, Decision). A change made and finished in one session needs no issue first; at the session's end it is logged as Done under the version it ships in (a milestone such as `0.5.0`), naming its merge commit. Work is planned by version. Close an issue when its change merges into `dev`, since GitHub closes one by itself only from `main`. A bug records its lesson: the check that now catches it.
+
+An owner decision lands in the same change as its dated entry in [`docs/decisions.md`](docs/decisions.md) and, when apps see it, a line under Unreleased in `CHANGELOG.md`.
+
+## Adding a component
+
+A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`](docs/guidelines/components.md), Conventions). Then:
+1. Scaffold it with the `shadcn` CLI.
+2. Move it into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it.
+3. Re-export it from `components/ui/index.ts`.
+4. Add its stories (see Stories) and its entry in `docs/design-language/site.ts`; paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`.
+5. Run `node scripts/component-docs.mjs`, which writes its page, `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run `npm run check:docs`.
+6. Run `npm run build:lib`.
+7. Optionally add a `<name>.figma.ts` Code Connect template beside it ([`docs/guidelines/figma.md`](docs/guidelines/figma.md)).
+
+**Refreshing from shadcn:** `npx shadcn@latest add <name> --overwrite` writes to `components/ui/<name>.tsx`, the wrong place. Diff it against `components/ui/<name>/<name>.tsx`, update the real file where it differs, keep every `// Aperia:` change, then delete the stray.
+
+## Stories
+
+- Import the component from its own file (`./button`), and another component by its relative path (`../button/button`), never from `aperia-ds5` or `@/components/ui/<name>`.
+- Title a component's stories `Components/<Group>/<Name>`, the group from its entry in `site.ts`. A pattern component's stories are `Pattern Components/<Name>`, tagged `!dev`. A component with a guide page attaches its docs through its `.mdx` (`<Meta of>`), so its stories drop `autodocs`.
+- Export a `Default` story, then one per variant, `Disabled` and a `Sizes` composite where they exist, an interactive story for an overlay (with `render:`), and a composed story for a component with parts.
+- Give every controllable prop an `argTypes` control (`select` with every option for a union, `boolean`, `text`, `number`), but none for a callback. A `render:` story destructures the args it uses, so the controls change what renders. Set meta-level `args` so `Default` shows something real.
+- Read the component's file before writing its story; never guess its API. Real-world content, no filler, and no Figma links (those belong in Code Connect).
+
+## Design tokens
+
+Every token is a CSS custom property in `styles/base.css` (`:root` for light, `.dark` for dark). Edit it and run `npm run build:lib`; there is no token pipeline. Tokens are shadcn's names with Aperia's values.
+
+## Writing docs
+
+The pages in `docs/design-language/pages/` are the design-language documentation and its one source of truth, written for designers, POs and PMs first and agents second. Read [`page-template.md`](docs/design-language/page-template.md) before writing or changing a page, `SKILL.md` or `site.ts`. Values live only in `styles/base.css`, rules on exactly one page, and other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
+
+Markdown is one line per paragraph, list item and table row; never break a sentence at a column. `npm run check:docs` fails on a broken line, and `node scripts/check-md-wrap.mjs --fix` joins them.

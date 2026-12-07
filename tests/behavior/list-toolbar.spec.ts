@@ -362,7 +362,7 @@ test.describe("A filter's choices panel", () => {
   })
 })
 
-// ListToolbar takes its props or its parts (docs/component-model.md, principle 4). Below sm it renders each of the
+// ListToolbar takes its props or its parts (docs/guidelines/components.md, principle 4). Below sm it renders each of the
 // phone's two rows on its own, so each is read in the order it shows: the search, Filter and Sort, then the app's
 // controls and the actions.
 test.describe("The list toolbar's parts", () => {

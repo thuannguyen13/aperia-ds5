@@ -1,10 +1,25 @@
+---
+paths:
+  - "docs/design-language/**"
+  - "plugins/aperia-ds5/skills/**"
+---
+
 # Writing the docs pages
 
-This file loads when Claude works in `docs/design-language/`. The pages live in `pages/`; the design skill's one file, `plugins/aperia-ds5/skills/design/SKILL.md`, links them on the docs site.
+The pages live in `docs/design-language/pages/`; the design skill's one file, `plugins/aperia-ds5/skills/design/SKILL.md`, links them on the docs site.
 
-**Read `page-template.md` before writing or changing a page.** It is the only standard: the quality test, the sections and what each holds, the component file, the writing standards and house style, the shared part names, and the judgment calls. The root `CLAUDE.md` (Writing docs) lists the checks to apply to every rule. Dated decisions are in [`../decisions.md`](../decisions.md).
+**Read `docs/design-language/page-template.md` before writing or changing a page, `SKILL.md` or `site.ts`.** It is the only standard: the quality test, the sections and what each holds, the component file, the writing standards and house style, the shared part names, and the judgment calls. Dated decisions are in `docs/decisions.md`.
 
 The goal: one source of truth that helps people design and code an Aperia app with the same spirit, principles and consistency. Quality and fast lookup come before quantity. Pages are written for designers, POs and PMs first, agents second.
+
+## Check every rule before writing it
+
+- The heading is a short imperative, 6 words or fewer, starting with a verb ("Keep one scroll").
+- One idea per rule. The condition goes in the body ("When a list has more than 10 items, …"), never the heading.
+- The Do and Don't show exactly what the heading says, in general words.
+- Principles name no token and hold for the subject in general, never one scenario.
+- UI copy follows the Copy page (Aperia's UI Style Guide V4.3).
+- Values live only in `styles/base.css`; rules live on exactly one page; other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
 
 ## Where pages live
 

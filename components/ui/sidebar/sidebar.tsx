@@ -682,7 +682,7 @@ function SidebarMenuButton({
         sidebarMenuButtonVariants({ variant, size }),
         // Aperia: beside a `SidebarTrigger`, the entry (the logo and name) takes the space the trigger leaves, with 4px
         // after its logo; as the rail narrows its name is cut and fades, and collapsed it hides behind the trigger.
-        // Found by CSS, not by reading the item's children, so the entry works at any depth (docs/component-model.md).
+        // Found by CSS, not by reading the item's children, so the entry works at any depth (docs/guidelines/components.md).
         "[[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:min-w-0 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:flex-1 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:gap-1 [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:transition-[height,padding,opacity,visibility] [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:invisible [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:p-0! [[data-slot=sidebar-menu-item]:has(>[data-slot=sidebar-trigger])>&:not([data-slot=sidebar-trigger])]:group-data-[collapsible=icon]:opacity-0",
         // Aperia: the logo has no fill on hover, on press or as the current page, since some brands want nothing behind
         // their mark; it stays a link with a pointer, and keyboard focus keeps the ring.

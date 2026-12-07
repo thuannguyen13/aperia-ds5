@@ -714,7 +714,7 @@ test("The deprecated AppHeader still builds the breadcrumb, and the page's title
   ).toHaveText("Northwind Payments")
 })
 
-// PageHeader takes its props or its parts (docs/component-model.md, principle 4). Its grid places each part, so the
+// PageHeader takes its props or its parts (docs/guidelines/components.md, principle 4). Its grid places each part, so the
 // header never reads its children and finds a part inside a component of the app's own.
 test.describe("The page header's parts", () => {
   const boxes = (page: import("@playwright/test").Page, id: string) =>
