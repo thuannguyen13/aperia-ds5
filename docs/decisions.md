@@ -1,6 +1,6 @@
 # Decisions
 
-The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 9 of [`design-language/page-template.md`](design-language/page-template.md).
+The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 8 of [`design-language/page-template.md`](design-language/page-template.md).
 
 ## Branches and releases
 

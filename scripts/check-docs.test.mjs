@@ -737,6 +737,25 @@ test('"people" for the app\'s users is flagged, with "users" as the fix', () => 
     assert.equal(people(page(good)).length, 0, good)
 })
 
+test("a page that credits another design system is flagged, with our own terms as the fix", () => {
+  const credits = (text) => found("reference-credit", text)
+  for (const bad of [
+    "Buttons follow Material 3's emphasis order.\n",
+    "| Toast | As Polaris does |\n",
+    "- **Do:** Group actions like Carbon Design does.\n",
+    "The tag reads Preview, after GOV.UK.\n",
+  ])
+    assert.equal(credits(page(bad)).length, 1, bad)
+  assert.match(credits(page("Like Primer.\n"))[0], /^error:.*in our own terms/)
+  for (const good of [
+    "Copy follows Aperia's UI Style Guide V4.3.\n",
+    "Set it in `material-symbols`.\n",
+    "```tsx\nconst Material = 1\n```\n",
+    "The raw materials of a page are its regions.\n",
+  ])
+    assert.equal(credits(page(good)).length, 0, good)
+})
+
 test("a size in pixels in prose is not a hard-coded value; a color, rem or ms still is", () => {
   const values = (text) => found("value", text).filter((m) => m.includes("hard-coded"))
   for (const good of [

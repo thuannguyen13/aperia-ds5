@@ -36,6 +36,7 @@ Encode a correction in the same change that makes it, with a passing and a faili
 | Weighing what the library should offer or block, or changing a guideline | `docs/guidelines/principles.md` |
 | Any Figma or Code Connect work | `docs/guidelines/figma.md` |
 | Writing or changing a page, `SKILL.md` or `site.ts` | `docs/design-language/page-template.md` |
+| Writing any docs text: pages, `SKILL.md`, changelog, captions, JSDoc | `docs/guidelines/writing.md` |
 | Branching, releasing, logging work on the board, or adding a component | `CONTRIBUTING.md` |
 | An owner decision, or why something is the way it is | `docs/decisions.md` (a decision lands with its dated entry, and a changelog line when apps see it) |
 | Changing how apps install or use the library | `README.md`, and the For Developers page |

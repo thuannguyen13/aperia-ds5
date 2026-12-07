@@ -8,7 +8,7 @@ paths:
 
 The pages live in `docs/design-language/pages/`; the design skill's one file, `plugins/aperia-ds5/skills/design/SKILL.md`, links them on the docs site.
 
-**Read `docs/design-language/page-template.md` before writing or changing a page, `SKILL.md` or `site.ts`.** It is the only standard: the quality test, the sections and what each holds, the component file, the writing standards and house style, the shared part names, and the judgment calls. Dated decisions are in `docs/decisions.md`.
+**Read `docs/design-language/page-template.md` before writing or changing a page, `SKILL.md` or `site.ts`.** It is the standard for the quality test, the sections and what each holds, the component file, and the judgment calls. The writing standards, house style and shared part names are in `docs/guidelines/writing.md`. Dated decisions are in `docs/decisions.md`.
 
 The goal: one source of truth that helps people design and code an Aperia app with the same spirit, principles and consistency. Quality and fast lookup come before quantity. Pages are written for designers, POs and PMs first, agents second.
 
@@ -67,4 +67,5 @@ The owner reviews every page. `review.json` holds where each page stands: each e
 - **Preview** is a secondary `Badge` beside the title and the line "Preview: this guidance may change before it is final." under the lead (`preview.tsx`), on its index card too. `llms.txt` ends the entry with "Preview." ("Preview, usage only." for a no-guidance file), and `/llms/<path>.md` and `llms-full.txt` carry the line (`servedPage` in `scripts/lib/review.mjs`). The label shows on the dev server too.
 - **The gate** (`scripts/lib/docs-gate.mjs`) keeps every state and note out of a production build; `npm run check:docs` and `npm run build:storybook` fail when the list, the pages and the build disagree (`scripts/lib/review.mjs`).
 - **The Status page** (Get Started/Status) is dev-only and no page links it. Its words are in `pages/get-started/status.md`; everything else on it is generated (`status.tsx`), never typed by hand.
+- **The owner's review is the gate,** not an agent's review or passing checks. Prepare pages in the owner's review order, a few ahead, and pilot one page of a new kind before a wave of them, so a mistake does not spread to pages the owner has not seen.
 - **The owner's notes** (Waiting on you, In progress, Changed since you last looked) live in `docs/plans/status-notes.md`, never committed; a missing file is not an error. The lead updates it after each step: a numbered question for the owner answerable in a word or two, what is in progress, and anything that changed beyond the list's own notes.

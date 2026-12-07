@@ -427,7 +427,7 @@ const SOFT_HEDGE = /\brequired\b/gi
 const COMPONENT_NAME =
   /^(?:<[A-Z]\w*\s*\/?>|[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)*)$/
 const ARIA = /\baria-[\w-]+|\brole=|\bARIA\b/g
-/** Words people used for a part before the shared names (template section 4), safe to flag without reading the context. */
+/** Words people used for a part before the shared names (docs/guidelines/writing.md, Shared part names), safe to flag without reading the context. */
 const PART_NAMES = [
   [/\bside ?nav\b|\bleft panel\b/gi, "sidebar"],
   [/\bnav(?:igation)? items?\b/gi, "entry"],
@@ -508,7 +508,7 @@ function checkWriting(lines, blocks, add) {
           at(m.index),
           "warning",
           "part",
-          `"${m[0]}": the shared name is "${name}" (template, section 4)`
+          `"${m[0]}": the shared name is "${name}" (docs/guidelines/writing.md)`
         )
     if (u.heading) {
       // A heading is a sentence too: no colon. The page title may name its subject with one.
@@ -691,6 +691,8 @@ const CORRECTION_LEVEL = {
   "rule-heading": "warning",
   // Swept on 2026-12-02 ("More actions", "Open sidebar"), so a new name in sentence case in a code sample is an error.
   "name-title-case": "error",
+  // New on 2026-12-06; no page names another design system, so a new one is an error.
+  "reference-credit": "error",
 }
 
 /**
@@ -1172,6 +1174,26 @@ function checkPeopleWord(lines, add) {
   }
 }
 
+// ── No credit to another design system (2026-11-24) ─────────────────────────────────────────────────────────────────
+// The owner: "it our decision. what we reference only for the work not something to mention." A page states a decision
+// and its reason in our own terms; it never says it follows Material, Polaris, Carbon or another system. Aperia's own UI
+// Style Guide is ours, so it is not on the list.
+const REFERENCE_SAY = "state the decision and its reason in our own terms; a page never credits another design system"
+const REFERENCE_NAMES = /\b(?:Material(?: Design| 3| UI)?|M3|Polaris|Carbon Design|Atlassian Design|Primer|Chakra(?: UI)?|Ant Design|Fluent UI|GOV\.UK|Spectrum|Base Web|Lightning Design)\b/g
+function checkReferenceCredit(lines, add) {
+  let fenced = false
+  for (const line of lines) {
+    if (/^\s*```/.test(line.text)) {
+      fenced = !fenced
+      continue
+    }
+    if (fenced || line.kind === "code") continue
+    const prose = line.text.replace(/`[^`]*`/g, "")
+    for (const m of prose.matchAll(REFERENCE_NAMES))
+      add(line.n, CORRECTION_LEVEL["reference-credit"], "reference-credit", `"${m[0]}": ${REFERENCE_SAY}`)
+  }
+}
+
 // ── "Border", not "edge" (2026-11-30) ──────────────────────────────────────────────────────────────────────────────────
 // The owner's vocabulary: "border" for the line around a box, "edge" only for a position (the screen's right edge, edge
 // to edge). A bare "edge" rule would flag the valid uses, so each pattern is a phrase that only a border takes: a color
@@ -1399,6 +1421,7 @@ function checkPage(file, text, ctx) {
   checkSizeScreens(lines, blocks, add)
   if (file === "foundations/typography.md") checkTypographyColor(lines, add)
   checkPeopleWord(lines, add)
+  checkReferenceCredit(lines, add)
   checkEdgeWord(lines, add)
   checkBareSize(lines, add)
   checkLabelToken(lines, add)
@@ -1993,6 +2016,7 @@ const CORRECTION_CHECKS = [
   ["size-screen", "sizes with no screen"],
   ["typography-color", "color on Typography"],
   ["people-user", '"people" for users'],
+  ["reference-credit", "a credit to another design system"],
   ["edge-border", '"edge" for a border'],
   ["bare-size", "a size with no unit"],
   ["example-key", "an example under no heading"],
