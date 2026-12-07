@@ -70,8 +70,8 @@
     },
     "foundations/app-shell.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone."
+      "date": "2026-12-07",
+      "note": "The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. The phone bar: AppMain's phoneBar and the trigger on a phone. Composition: AppPaneHeader is a bar with three slots beside AppPaneContent; the app builds the breadcrumb. A form in a sheet is a Sheet holding SheetForm. Where an action goes: a principle, four rows in Choosing a place, the test in Give each action one place, and the rule Give no action a row alone. A record opens on its own page from a link; new rule Give each record its own page. Split view is experimental, only from the medium width; the rule Show a record's details in a pane beside its list is now Show split-view details in a pane."
     },
     "foundations/page-layout.md": {
       "state": "changed",
@@ -255,8 +255,8 @@
     },
     "components/sheet.md": {
       "state": "look-again",
-      "date": "2026-12-04",
-      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom. onBeforeClose and useBeforeClose check before a close users ask for. SheetAction: a view action, such as Open in Split View, before the × (owner, 2026-12-04); the one exception to buttons in the footer."
+      "date": "2026-12-07",
+      "note": "Principles rewritten to the new standard; \"users\" for people. A sheet opened over another pushes it back. A sheet's bottom edge rises above a software keyboard. Anatomy numbered in reading order: Close button before Description. A form the app writes as its own component takes the padding once, with its footer at the bottom. onBeforeClose and useBeforeClose check before a close users ask for. SheetAction: a view action, such as Open in Split View, before the × (owner, 2026-12-04); the one exception to buttons in the footer. A record's details link to its own page; a pane only in a split view."
     },
     "components/popover.md": {
       "state": "look-again",
@@ -395,8 +395,8 @@
     },
     "components/data-table.md": {
       "state": "look-again",
-      "date": "2026-12-02",
-      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction. A row's actions column stays at the right edge of a wide table, with a divider while content scrolls under it; new rule Keep a row's actions in view. Anatomy is one drawing in reading order, with the footer's Count, Pages and Rows per Page; it scrolls sideways on a phone. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. "
+      "date": "2026-12-07",
+      "note": "A record opens from its name (a link), not from a click on the row. Rows per Page in the footer; a new page size returns to page 1. The pager is now the table card's footer. Headings sort by default (third press unsorts with no Sort button); the pager footer is white; no noun reads items. No Results shows with no headings or footer; DataTable does not write the address. Sort lists every sortable column, the same as the headings; the sort icon shows at rest only with no Sort button. The Tables page is folded in: its principles, row rules, group row, and scroll table; for every list of records, even a short one. The count says items; No Items; no noun. One heading sort cycle: a third press returns the list's order, with or without Sort. Cells 16 at each side. In a right-aligned column the sort icon sits before the heading, so the heading lines up with the values; new rule Line up a heading with its column's values. Every heading starts ascending; no per-column first direction. A row's actions column stays at the right edge of a wide table, with a divider while content scrolls under it; new rule Keep a row's actions in view. Anatomy is one drawing in reading order, with the footer's Count, Pages and Rows per Page; it scrolls sideways on a phone. Names in Title Case, as Copy sets: More Actions, Open Sidebar, Default Order. A record opens on its own page from its link; in a split view, which is experimental, it may open in the pane beside the table."
     },
     "Components/Lists and Tables/Data Table/Build your own": {
       "state": "unreviewed",
