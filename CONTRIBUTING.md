@@ -24,7 +24,7 @@ npm run dev                      # Storybook at http://localhost:6006
 | `tests/behavior/`, `tests/a11y/` | Behavior tests and the accessibility scan |
 | `scripts/` | The checks, the docs build and the release check |
 | `plugins/aperia-ds5/skills/design/SKILL.md` | The agent skill apps install |
-| [`docs/guidelines/`](docs/guidelines/principles.md) | How we build the library: [`principles.md`](docs/guidelines/principles.md) (its purpose and guards), [`components.md`](docs/guidelines/components.md) (how a component is built), [`public-api.md`](docs/guidelines/public-api.md) (how what apps import is named, exported and retired), [`figma.md`](docs/guidelines/figma.md) (the Figma library and Code Connect) |
+| [`docs/guidelines/`](docs/guidelines/principles.md) | How we build the library: [`principles.md`](docs/guidelines/principles.md) (its purpose and guards), [`components.md`](docs/guidelines/components.md) (how a component is built), [`public-api.md`](docs/guidelines/public-api.md) (how what apps import is named, exported and retired), [`figma.md`](docs/guidelines/figma.md) (the Figma library and Code Connect), [`writing.md`](docs/guidelines/writing.md) (how the docs are written) |
 | [`docs/decisions.md`](docs/decisions.md) | The owner's dated decisions, each with its reason |
 | `docs/design-language/` | The docs site: the pages in `pages/`, the Storybook files that render them, recipes in `recipes/`, and the page standard [`page-template.md`](docs/design-language/page-template.md) |
 | `docs/plans/` | The lead's plans and the owner's notes; `.gitignore` keeps it out of git |
@@ -92,11 +92,20 @@ GitHub runs the same hook on every push and pull request to `dev` and `main` (`.
 On 0.x a breaking change bumps the middle number (0.4.2 → 0.5.0) and a patch holds fixes only, since npm's `^0.4.0` takes every 0.4.x; from 1.0 a breaking change bumps the first. A prerelease goes under its own npm tag, never `latest`: `0.5.0-beta.1` to try the next release before it is official (`--tag beta`, installed with `aperia-ds5@beta`), `0.5.0-exp.1` for an experiment (`--tag experimental`). The official release after a beta is `0.5.0`, not `0.5.1`.
 
 To release:
-1. Merge `dev` into `main`. Bump `package.json`'s `version` and `SKILL.md`'s version line, and rename `## [Unreleased]` in `CHANGELOG.md` to `## <version>`, with an empty `## [Unreleased]` above it. Commit.
+1. Merge `dev` into `main`. Bump `package.json`'s `version` (and the lockfile's), and rename `## [Unreleased]` in `CHANGELOG.md` to `## <version>`, with an empty `## [Unreleased]` above it. Commit. The docs' version needs nothing more: `scripts/llms-txt.mjs` reads it from `package.json` into `llms.txt`.
 2. `npm run release`: `scripts/check-release.mjs` fails when the version is not one step after the last tag, when the changelog lists a Breaking change on a 0.x patch, when Unreleased still lists entries, or when the release is not on a clean `main`. Then every pre-push check runs, then `npm publish --dry-run`. Nothing is published.
 3. With the owner's approval: `npm publish`, `git tag v<version>`, and push `main` and the tag.
 
-A prerelease can go out from any branch, checked against Unreleased. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them. Never publish, or publish Code Connect, without the owner's approval.
+To try the next release first, publish a beta:
+1. Branch `chore/<version>` from `dev`, such as `chore/0.5.0-beta.1`. Change only `package.json`'s `version` and the lockfile, since the changelog's entries stay under Unreleased. Merge it into `dev`.
+2. Dry-run it from `dev` with `npm run release --tag=beta`. The tag goes before any `--`: `npm run release -- --tag beta` hands the flag to the script's last command instead, and the check then fails because the prerelease would go under `latest`. The prerelease is checked against Unreleased, from any branch, and nothing is published.
+3. With the owner's approval: `npm publish --tag beta`. Apps install it with `aperia-ds5@beta`. The next beta bumps the last number (`0.5.0-beta.2`); the release itself is `0.5.0`.
+
+A prerelease can go out from any branch. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them. Never publish, or publish Code Connect, without the owner's approval.
+
+## The changelog
+
+Entries go under `## [Unreleased]` in `CHANGELOG.md`, in the sections `### New`, `### Changed` and `### Fixed`, one bullet each that starts with a bold name: `- **Table:** what changed, for an app's reader.` A change that breaks an app starts `- **Breaking: <what>** …`, as the 0.4.2 entries for `noun` and `starts` do. The release check reads that word (`hasBreaking` in `scripts/release-rules.mjs`): on 0.x it allows the entry only in a middle-number release, and the entry says what the app deletes or changes.
 
 ## Tracking and decisions
 

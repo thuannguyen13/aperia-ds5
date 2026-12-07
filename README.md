@@ -2,9 +2,7 @@
 
 Aperia design system — UI component library built on React 19, Tailwind CSS v4, and shadcn/ui.
 
-> **Coding agents:** in an app that uses aperia-ds5, run `npx aperia-ds5 init` once in its root, then read
-> `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/SKILL.md` before building, changing or reviewing any UI.
-> It has you read the design pages live from <https://aperia-ds5.vercel.app/llms.txt>.
+> **Coding agents:** in an app that uses aperia-ds5, run `npx aperia-ds5 init` once in its root, then read `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/SKILL.md` before building, changing or reviewing any UI. It has you read the design pages live from <https://aperia-ds5.vercel.app/llms.txt>.
 
 ## Tech Stack
 
@@ -51,7 +49,6 @@ const columns: ColumnDef<DataTableFeatures, Merchant>[] = [
 <DataTable
   columns={columns}
   data={merchants}
-  noun={["merchant", "merchants"]}
   search={{ placeholder: "Search merchants" }}
   sort={[{ value: "merchant", label: "Merchant" }]}
 />
@@ -109,7 +106,7 @@ export default [
 
 ## Agent skill
 
-`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the Storybook build also writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version with the app's installed aperia-ds5 and says when the app is behind.
+`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need: what is shared and what an app owns, the order of work, the need → component table and the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the Storybook build also writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version with the app's installed aperia-ds5 and says when the app is behind.
 
 The skill is the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). The npm package ships `SKILL.md` and the plugin manifest, and no page, for Codex, Cursor and other agents.
 
@@ -122,7 +119,7 @@ npx aperia-ds5 init          # --dry-run to see the changes first
 It adds what is missing and replaces a block it wrote before when the block has changed (the 0.3.0 block too), so running it again changes nothing:
 
 - `.claude/settings.json`: the `aperia` marketplace (this repo's `main`, auto-updated) and `aperia-ds5@aperia` enabled.
-- `CLAUDE.md`: a block between `<!-- aperia-ds5:start … -->` and `<!-- aperia-ds5:end -->`: use the `aperia-ds5:design` skill on every UI change, or read the npm copy of `SKILL.md` if the plugin isn't loaded.
+- `CLAUDE.md`: a block between `<!-- aperia-ds5:start … -->` and `<!-- aperia-ds5:end -->`: use the `aperia-ds5:design` skill on every UI change, or read the npm copy of `SKILL.md` if the plugin is not loaded.
 - `AGENTS.md`: the same block for Codex, Cursor and other agents, pointing at the npm copy of `SKILL.md`.
 - It removes the rc.1 link `.claude/skills/aperia-app-design`, which would load the skill twice, and says if no stylesheet imports `aperia-ds5/base.css` yet.
 

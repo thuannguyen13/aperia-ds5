@@ -62,6 +62,7 @@ How a component names its moments and props is in [`public-api.md`](public-api.m
 - A part that reads context is a client component. Content an app renders on the server passes in as `children`.
 - The component keeps its own responsive layout, so a composed version still works on a phone.
 - The parts of a list pattern share one state model, the one in `aperia-ds5/list`.
+- Every `outline` variant, on `Button` and on any other component that has one, sits on the `control` fill, since a border alone would fade into the page.
 
 ## Kept on purpose
 
