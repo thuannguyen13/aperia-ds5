@@ -124,6 +124,39 @@ GitHub project #8 (Aperia DS5) holds the status of work that waits: the owner's 
 
 An owner decision lands in the same change as its dated entry in [`docs/decisions.md`](docs/decisions.md) and, when apps see it, a line under Unreleased in `CHANGELOG.md`.
 
+## Testing the docs
+
+Before and after any change that moves, merges or rewrites the instruction docs (`CLAUDE.md`, this file, `docs/guidelines/`, the page template, `.claude/rules/`), a fresh agent answers the questions below and the result is compared with the baseline. A change that scores below the baseline is reverted or fixed before it is committed. This is an agent's reading, not a machine check, so it is a required step rather than part of the pre-push hook.
+
+How to run it: start an agent with no context of the change, give it the questions without the answer column, tell it to skip this section, to open `CLAUDE.md` from disk and follow its pointers, and to answer each question with the rule quoted and its file and line. Record how many answers match, its tool calls, the words it read, any read cut off for size, and every place it found unclear or contradictory.
+
+| # | Question | The answer, and its home |
+|---|---|---|
+| 1 | Do a record's contacts in a sheet go in a card? A form's fields? | Contacts yes, fields no: the Card page |
+| 2 | "Remove Tag" and "Delete Project": which takes the destructive color? | Delete Project only, since a tag can be added back: Confirmations and Delete |
+| 3 | A 12-line comment in a list, a long email in a table cell? | Three lines, "…", Show More; one line, "…": Screen Sizes |
+| 4 | Negative amounts in red: who decides? | The app: Money and Numbers, and `docs/guidelines/principles.md`, Rules hold |
+| 5 | How is an `aria-label` such as "more actions" cased? | Title Case, "More Actions": the Copy page, linted by `aperia/name-title-case` |
+| 6 | The sidebar's header button is 32px: are all controls? | No, a decision covers what it names: `principles.md`, Rules hold |
+| 7 | May an app build its own filter UI? | Yes, from the parts and the guidance: `principles.md`, Purpose |
+| 8 | Field turns its label red, against Color's one job per color: what changes? | The component: `principles.md`, Rules hold |
+| 9 | How is a prop removed? | Deprecated first, removed in a later middle version, with a `ds5Syntax` entry: `docs/guidelines/public-api.md`, Retiring a name |
+| 10 | May an app wrap `Button` in its own and re-export it? | No: `CLAUDE.md`, What this library is, and For Developers |
+| 11 | What may a page's lead hold, and how long is it? | Purpose, at most three sentences, no looks or links: the page template, Lead |
+| 12 | How is a rule written, and how is it cited from another page? | Imperative heading of 6 words or fewer, no number, cited by page and name: the page template, Rules |
+| 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: the page template, sections 2 and 5 |
+| 14 | What does each review state mean, and how is a page marked reviewed? | The page template, section 9 |
+| 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: the page template, section 5 |
+| 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md`, House style |
+| 17 | May a page credit another design system? | No, `reference-credit`: `writing.md`, House style |
+| 18 | A mistake was found: where does its check go, at what level, and how does it run? | This file, Every mistake becomes a check |
+| 19 | A breaking change to try before release: version, npm tag, dry run, stop point? | `0.5.0-beta.N`, `beta`, `npm run release --tag=beta`, stop before publishing: this file, Versions and releases |
+| 20 | Adding a component: which files, in which order? | This file, Adding a component |
+| 21 | Which Figma file does Code Connect target, which is frozen, and what does a template import from? | Enhanced; the original; `"aperia-ds5"`: `docs/guidelines/figma.md` |
+| 22 | What does an app's root need for Light and Dark mode in Next.js? | `ThemeProvider`, and `suppressHydrationWarning` on `<html>`: For Developers |
+
+Baseline (before the move of the page template and this file into `docs/guidelines/`): to be recorded by the first run.
+
 ## Adding a component
 
 A component is added only when many apps need it and it is Aperia-specific or hard to get right ([`docs/guidelines/components.md`](docs/guidelines/components.md), Conventions). Then, in order:
