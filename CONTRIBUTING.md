@@ -71,7 +71,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 
 The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page says it does in its `## Behavior` section. Each test's title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the sidebar and the docs. A known bug not fixed yet has a test of the correct behavior marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes red when the bug is fixed and the marker stays.
 
-Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers there; `STORYBOOK_PORT=<port>` picks another port when a teammate holds it. The whole suite takes about 40 seconds.
+Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers there, which it uses as it is (a dev server on 6008 works, but its hot reload can fail a test that is running); `STORYBOOK_PORT=<port>` picks another port when a teammate holds it. The whole suite takes about 40 seconds.
 
 The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/baseline.json` lists, per story, the rules it breaks today, so the scan fails only on a new violation. After a fix, `UPDATE_A11Y_BASELINE=1 npm run test:a11y` rewrites the baseline.
 
@@ -80,7 +80,7 @@ The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/b
 A correction lands in the same change as a check that would have caught it, with a passing and a failing case and a message that says what to do instead:
 - Code: ESLint.
   - A rule only this repo needs goes in `eslint.config.mjs`, in the block whose `files` scope fits the code it guards (`components/**` for library code, the stories, the docs' examples). A custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`.
-  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. Only a rule with no valid use in an app goes there: the repo's `no-hand-built-control` stays out because a raw `<button>` has valid uses in an app.
+  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. An error there is for a broken result or a control's look ([`docs/guidelines/principles.md`](docs/guidelines/principles.md), Purpose); a choice an app may make on purpose is a warning. A rule whose pattern has valid uses in an app stays out: the repo's `no-hand-built-control` does, because a raw `<button>` has valid uses in an app.
   - A removed prop or export goes in `ds5Syntax`, `REMOVED` or `DEPRECATED` there, as [`docs/guidelines/public-api.md`](docs/guidelines/public-api.md) says.
 - Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. `CORRECTION_LEVEL` in that file holds each check's level. A check with findings on today's pages starts as a warning and turns to an error once they are fixed.
 - What only shows when a component runs: a behavior test in `tests/behavior/`.
@@ -90,7 +90,7 @@ To find out whether a check exists, search `eslint-rules/` and `eslint-config/in
 
 ## The pre-push hook
 
-Before each push, `.githooks/pre-push` checks the branch names and that the repo root holds no stray file, then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format` and `test:behavior`, in that order, stopping at the first that fails. It takes about a minute. `npm install` or `npm run hooks` turns it on for this checkout (`scripts/install-hooks.mjs` acts only in this checkout, so an app installing aperia-ds5 never has its git changed). `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook.
+Before each push, `.githooks/pre-push` checks the branch names and that the repo root holds no stray file, then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format` and `test:behavior`, in that order, stopping at the first that fails. It takes about a minute. `npm install` or `npm run hooks` turns it on for this checkout (both set `core.hooksPath` in this checkout's own git config; `scripts/install-hooks.mjs` acts only in this checkout, so an app installing aperia-ds5 never has its git changed). `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
 
 GitHub runs the same hook on every push and pull request to `dev` and `main` (`.github/workflows/checks.yml`), so a push from another machine or with `--no-verify` is still checked; change the checks in the hook, never in the workflow. GitHub also builds the docs site as Vercel does, so a page that would break the deploy fails before it reaches `main`.
 
@@ -116,7 +116,7 @@ A prerelease can go out from any branch. `npm publish` runs the same checks firs
 
 ## The changelog
 
-Entries go under `## [Unreleased]` in `CHANGELOG.md`, in the sections `### New`, `### Changed` and `### Fixed`, one bullet each that starts with a bold name: `- **Table:** what changed, for an app's reader.` A change that breaks an app starts `- **Breaking: <what>** …`, as the 0.4.2 entries for `noun` and `starts` do. The release check reads that word (`hasBreaking` in `scripts/release-rules.mjs`): on 0.x it allows the entry only in a middle-number release, and the entry says what the app deletes or changes.
+Entries go under `## [Unreleased]` in `CHANGELOG.md`, in the sections `### New`, `### Changed` and `### Fixed`, one bullet each that starts with a bold name: `- **Table:** what changed, for an app's reader.` A change that breaks an app starts `- **Breaking: <what>** …`, as the 0.4.2 entries for `noun` and `starts` do, under `### Changed`. A release that removes exports adds a `| Removed | Use instead |` table under `### Changed`, as 0.4.0 does. The release check reads that word (`hasBreaking` in `scripts/release-rules.mjs`): on 0.x it allows the entry only in a middle-number release, and the entry says what the app deletes or changes.
 
 ## Tracking and decisions
 

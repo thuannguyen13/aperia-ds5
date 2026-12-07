@@ -24,7 +24,7 @@ Markdown is one line per paragraph, list item and table row, and docs text follo
 
 ## Checks before done
 
-Run the checks in `CONTRIBUTING.md`, Scripts, for what changed; the pre-push hook runs them all (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
+Run the checks of what changed (`CONTRIBUTING.md`, Pre-push hook, lists them); the hook runs them all before a push (`STORYBOOK_PORT=<port>` picks a free port when a teammate holds 6008).
 
 ## Read before
 

@@ -28,7 +28,7 @@ What `init` writes, how Codex and Cursor use it, and version checks are in the R
 
 ## Set up the styles
 
-The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's classes. The `@source` path is relative to the stylesheet. The app's own CSS comes last.
+The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's classes. The `@source` path is relative to the stylesheet, so it is `../node_modules/aperia-ds5/dist` from a stylesheet in `app/` and `./node_modules/aperia-ds5/dist` from one at the root. The app's own CSS comes last.
 
 ```css
 @import "tailwindcss";
@@ -37,14 +37,18 @@ The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tel
 @import "./app.css";
 ```
 
-That CSS holds the app's own colors, such as its status and chart colors, and any value it overrides from the template on [Color](../foundations/color.md).
+That CSS holds the colors the app sets itself, such as its status and chart colors, as The app decides on [Color](../foundations/color.md) lists. It never overrides a shared token or restyles a component with `[data-slot=…]` CSS; a need the library does not meet is raised with the library instead.
 
-The app wraps its root in `ThemeProvider`, which switches Light and Dark mode:
+The app wraps its root in `ThemeProvider`, which switches Light and Dark mode. It sets a class on `<html>` before React loads, so in Next.js the `<html>` element takes `suppressHydrationWarning`:
 
 ```tsx
 import { ThemeProvider } from "aperia-ds5/theme-provider"
 
-<ThemeProvider>{children}</ThemeProvider>
+<html lang="en" suppressHydrationWarning>
+  <body>
+    <ThemeProvider>{children}</ThemeProvider>
+  </body>
+</html>
 ```
 
 ## Load the font

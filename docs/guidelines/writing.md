@@ -23,7 +23,7 @@ Aperia's own decisions. Each one marked with a check is enforced by `check-docs`
 | Say "padding", not "inset"; "border", not "edge" for a box's outline; "border radius", not "corner" for its rounding. "Corner" and "edge" still name a position, such as an avatar's corner. | |
 | No contractions; US spelling; the serial comma. | `contraction` |
 | A colon only introduces a list. Quoted text from the app keeps its own punctuation, such as "Sales Rep: Prospects". | `colon` |
-| No credit to another design system in the docs pages, `SKILL.md`, the README or the changelog. Research sources in decisions and guidelines are allowed. | `reference-credit` |
+| No credit to another design system in the docs pages, `SKILL.md`, the README or the changelog. Research sources in decisions and guidelines are allowed. | `reference-credit` (the changelog by review) |
 | No reader role, app domain, person's title, or coding agents on a page people read. Overview and Get Started name their two guides, and For Developers names agents. | `audience` |
 | "The window", not "the page", for what a dialog or a sheet dims. | `window` |
 | A rule has no number, and is cited by its page and its name in words. | `rules`, `citation` |

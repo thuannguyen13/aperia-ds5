@@ -15,6 +15,8 @@ The design audit lands in a duplicate of the library, not in place, because Ask 
 
 Templates are Code Connect v2 parserless files: `components/ui/<dir>/<kebab-name>.figma.ts`, one per Figma component, named after the code component it connects (`select-item.figma.ts`). When two templates connect the same code component to different Figma nodes, name them after the Figma component (`badge.figma.ts`, `badge-number.figma.ts`). `figma.config.json` includes `components/**/*.figma.ts` and excludes `components/ui/icon/**`, which publishes on its own through `npm run publish:icons`. Do not write `.figma.tsx` files or `figma.connect()`: that is the v1 parser format this repo migrated away from.
 
+**Imports.** A template's example imports from `"aperia-ds5"`, as an app does (`import { Button } from "aperia-ds5"`), never from a path in this repo, so Dev Mode shows code an app can paste.
+
 **When a template is needed.** A component that has a Figma component gets a template, so Dev Mode shows its code. A component with no Figma component, such as a code-only pattern (`ListToolbar`, `SortControl`) or a hook, gets none. `node scripts/check-coverage.mjs` lists which components have a template (the Status page shows the same rows), and the `// url=` headers name the mapped nodes.
 
 **Before writing any `.figma.ts` template, always:**

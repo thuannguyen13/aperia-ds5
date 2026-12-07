@@ -17,9 +17,9 @@ The template is strict about where information lives and whether it is true, and
 | Shared consistency | Common conventions make different Aperia apps feel familiar. |
 | Contextual flexibility | An app's own needs fit within the shared conventions, without weakening them. |
 
-Values live only in `styles/base.css`, and a rule lives on exactly one page; other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
+When this template does not cover a situation, decide by these four. Quality and fast lookup come before quantity.
 
-When this template does not cover a situation, decide by these four.
+Values live only in `styles/base.css`, and a rule lives on exactly one page; other files link pages rather than restate them. Change the pages and `SKILL.md` in the same change as the code they describe.
 
 **Exceptions.** Principles and the rows of a "Choosing a …" table set the default. An app may choose differently when its workflow needs it, and says why. Rules are not open to exceptions: a rule that blocks a real workflow is a proposal to change the rule. Apps change a component only through its props and `className`, never by copying or wrapping it.
 
