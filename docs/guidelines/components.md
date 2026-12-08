@@ -1,6 +1,6 @@
 # Components
 
-How aperia-ds5 builds a component: what an app composes, what the library keeps, and where behavior lives. It serves the purpose in [`principles.md`](principles.md); names and shapes an app imports are in [`public-api.md`](public-api.md).
+How aperia-ds5 builds a component: what an app composes, what the library keeps, and where behavior lives.
 
 ## Conventions
 

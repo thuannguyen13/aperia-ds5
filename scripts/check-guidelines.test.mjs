@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { historyInGuide, repeatedSentences } from "./check-guidelines.mjs"
+import { historyInGuide, pointersInIntro, repeatedSentences } from "./check-guidelines.mjs"
 
 test("a date in a guide fails and says to record it in decisions.md", () => {
   const [found] = historyInGuide("docs/guidelines/figma.md", "Code Connect points at Enhanced (repointed 2026-11-19).\n")
@@ -29,4 +29,18 @@ test("a short sentence, one file, or a file that is not a guide does not warn", 
   assert.deepEqual(repeatedSentences({ "docs/guidelines/a.md": "Read it first.", "CLAUDE.md": "Read it first." }), [])
   const sentence = "A whole page, such as a list page, is an example and never a pattern of its own."
   assert.deepEqual(repeatedSentences({ "docs/guidelines/pages.md": sentence, "docs/decisions.md": sentence }), [])
+})
+
+test("a link to another guide in a guide's intro fails and says CLAUDE.md is the index", () => {
+  const intro = (text) => pointersInIntro("docs/guidelines/writing.md", `# Writing\n\n${text}\n\n## Six standards\n\nSee [pages.md](pages.md).\n`)
+  assert.equal(intro("The other guidelines beside this file are [`principles.md`](principles.md).").length, 1)
+  assert.equal(intro("Dated decisions are in [`../decisions.md`](../decisions.md).").length, 1)
+  assert.match(intro("Read [the index](../../CLAUDE.md).")[0], /CLAUDE\.md is the index of the guides/)
+})
+
+test("an intro that only says what its guide covers passes, and so does a link under a section or to a page", () => {
+  const intro = (text, file = "docs/guidelines/writing.md") => pointersInIntro(file, `# Writing\n\n${text}\n\n## Six standards\n\nSee [pages.md](pages.md).\n`)
+  assert.deepEqual(intro("How the docs are written. UI text follows the [Copy](../../site/content/foundations/copy.md) page."), [])
+  assert.deepEqual(intro("Using it in an app is in [`README.md`](../../README.md)."), [])
+  assert.deepEqual(intro("See [principles.md](principles.md).", "CLAUDE.md"), [])
 })

@@ -1,8 +1,6 @@
 # Principles
 
-The principles every piece of work on aperia-ds5 is weighed against: its purpose, its guards, and how a principle may change. It is the owner's and the agents' guideline for adding, changing and reviewing anything in the library, and is not published. The public pages distill it into guidance written for their readers, never by copying it. Dated decisions are in [`../decisions.md`](../decisions.md).
-
-The other guidelines beside this file are [`components.md`](components.md), [`public-api.md`](public-api.md), [`writing.md`](writing.md) and [`figma.md`](figma.md).
+The principles every piece of work on aperia-ds5 is weighed against: its purpose, its guards, and how a principle may change. It is the owner's and the agents' guideline for adding, changing and reviewing anything in the library, and is not published. The public pages distill it into guidance written for their readers, never by copying it.
 
 ## Purpose
 
