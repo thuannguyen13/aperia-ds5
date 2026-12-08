@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect, openStory, boxOf, linesOf, endsInEllipsis, PHONE } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
-// Popover: site/content/components/popover.md, Behavior. Each title is the page's sentence.
+// Popover: site/content/components/popover.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Popover (tests/behavior/stories/popover.stories.tsx) has Tall Content (Insert Field: a title and 40
 // buttons) and With Title (Usage: a title and a description; Long Title: a title longer than the popover is wide;
 // Done Day: no title, named by its `aria-label`).

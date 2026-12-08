@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test"
 
-// Behavior tests and the accessibility scan, run in Chromium against Storybook's stories (the README's Tests section).
+// Behavior tests and the accessibility scan, run in Chromium against Storybook's stories (docs/guidelines/workflow.md#tests).
 //   npm run test:behavior                       every behavior test
 //   npm run test:behavior -- <file>             one file, such as tests/behavior/dialog.spec.ts
 //   npm run test:behavior -- -g "<words>"       the tests whose title matches

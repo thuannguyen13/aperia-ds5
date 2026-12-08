@@ -2,7 +2,7 @@
 // scripts/release-rules.test.mjs run as they are. scripts/check-branch.mjs and scripts/check-release.mjs feed them.
 // Each returns a list of problems, each saying what to do instead; an empty list passes.
 
-/** Long-lived branches; every other branch is a short one under a prefix from `dev` (CLAUDE.md, Branches). */
+/** Long-lived branches; every other branch is a short one under a prefix from `dev` (docs/guidelines/workflow.md#branches). */
 export const FIXED_BRANCHES = ["main", "dev"]
 export const BRANCH_PREFIXES = ["feat", "fix", "docs", "chore", "exp"]
 const SLUG = /^[a-z0-9][a-z0-9.-]*$/

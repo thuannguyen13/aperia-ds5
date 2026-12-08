@@ -9,7 +9,7 @@ import {
   PHONE,
 } from "../support"
 
-// Toast: site/content/components/sonner.md, Behavior. Each title is the page's sentence.
+// Toast: site/content/components/sonner.md#behavior. Each title is the page's sentence.
 // Stories (components/ui/sonner): Default ("Note added."), Error, Error With an Action (Try Again), Notifications (each
 // press adds the next person's notification), Variants (Default, Success, Error, Warning, Info). Tests/Toast
 // (tests/behavior/stories/sonner.stories.tsx) adds a toast set to stay and notifications whose actions show on the page.

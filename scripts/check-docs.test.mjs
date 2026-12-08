@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { CONVERTED, checkBareSizeGenerated, checkExampleText, checkMdxTables, checkPage, checkPagerFences } from "./check-docs.mjs"
+import { CONVERTED, checkBareSizeGenerated, checkHouseStyle, checkExampleText, checkMdxTables, checkPage, checkPagerFences } from "./check-docs.mjs"
 import { SITE_URL, NO_GUIDANCE_LINE } from "./lib/site-map.mjs"
 
 const PAGE = "patterns/fixture.md"
@@ -183,6 +183,8 @@ test("an old name for a part is a warning, never an error", () => {
     0
   )
   assert.equal(found("part", page('Say "modal" and use `Modal`.\n')).length, 0)
+  // Its level comes from CORRECTION_LEVEL, like the owner's other corrections.
+  assert.match(warn[0], /^warning:.*"dialog"|^warning:.*"sidebar"/)
 })
 
 test("an unconverted page gets none of the converted-only checks", () => {
@@ -737,6 +739,25 @@ test('"people" for the app\'s users is flagged, with "users" as the fix', () => 
     assert.equal(people(page(good)).length, 0, good)
 })
 
+test("a page that credits another design system is flagged, with our own terms as the fix", () => {
+  const credits = (text) => found("reference-credit", text)
+  for (const bad of [
+    "Buttons follow Material 3's emphasis order.\n",
+    "| Toast | As Polaris does |\n",
+    "- **Do:** Group actions like Carbon Design does.\n",
+    "The tag reads Preview, after GOV.UK.\n",
+  ])
+    assert.equal(credits(page(bad)).length, 1, bad)
+  assert.match(credits(page("Like Primer.\n"))[0], /^error:.*in our own terms/)
+  for (const good of [
+    "Copy follows Aperia's UI Style Guide V4.3.\n",
+    "Set it in `material-symbols`.\n",
+    "```tsx\nconst Material = 1\n```\n",
+    "The raw materials of a page are its regions.\n",
+  ])
+    assert.equal(credits(page(good)).length, 0, good)
+})
+
 test("a size in pixels in prose is not a hard-coded value; a color, rem or ms still is", () => {
   const values = (text) => found("value", text).filter((m) => m.includes("hard-coded"))
   for (const good of [
@@ -948,7 +969,7 @@ test("a Markdown table in an .mdx is an error; an HTML table, or a pipe table in
   assert.equal(checkMdxTables("x.mdx", "```md\n| a | b |\n|---|---|\n```\n").length, 0)
 })
 
-test("a rule heading over 7 words or not opening with a verb is a warning; a short imperative passes", () => {
+test("a rule heading over 6 words or not opening with a verb is a warning; a short imperative passes", () => {
   const head = (h) => found("rule-heading", page(`## Rules\n\n### ${h}\n\nText.\n`))
   // Fails: long, a condition in the heading, a noun or a preposition first.
   assert.deepEqual(
@@ -963,7 +984,9 @@ test("a rule heading over 7 words or not opening with a verb is a warning; a sho
   assert.deepEqual(head("Keep one scroll"), [])
   assert.deepEqual(head("Never cut an error message"), [])
   assert.deepEqual(head("Do not dim the sidebar"), [])
-  assert.deepEqual(head("Put the pager in the card's footer"), [])
+  assert.deepEqual(head("Put the pager in the footer"), [])
+  // The limit is 6 words: 7 is flagged.
+  assert.match(head("Put the pager in the card's footer")[0], /7 words/)
   // Only headings under Rules: a Behavior or Options heading is not a rule.
   assert.deepEqual(found("rule-heading", page("## Options\n\n### Sizes of the buttons on every screen in the app\n\nText.\n")), [])
 })
@@ -984,4 +1007,25 @@ test("a control's name in a code sample is in Title Case", () => {
     'Prose that quotes aria-label="More actions" is not a code sample.\n',
   ])
     assert.equal(names(page(good)).length, 0, good)
+})
+
+test("README.md gets the house-style word checks, and no page structure", () => {
+  const checks = (text) => checkHouseStyle("README.md", text).map((f) => `${f.level}:${f.check}:${f.n}`)
+  // Fails: a contraction in prose and in a table cell, "people", an old part name, a credit, "edge" for a border.
+  assert.deepEqual(checks("# aperia-ds5\n\nRead what's shared.\n"), ["error:contraction:3"])
+  assert.deepEqual(checks("| a | b |\n|---|---|\n| It isn't here | x |\n"), ["error:contraction:3"])
+  assert.deepEqual(checks("Built for people.\n"), ["error:people-user:1"])
+  assert.deepEqual(checks("Open it in a modal.\n"), ["warning:part:1"])
+  assert.deepEqual(checks("Buttons follow Material 3.\n"), ["error:reference-credit:1"])
+  assert.deepEqual(checks("A card has a red edge.\n"), ["error:edge-border:1"])
+  assert.match(checkHouseStyle("README.md", "It isn't.\n")[0].message, /write it out/)
+  // Passes: plain prose, code, and no lead, sections or Principles, which only a page needs.
+  assert.deepEqual(checks("# aperia-ds5\n\nUsers read what is shared.\n\n```tsx\nconst people = useModal()\n```\n\n`Modal` is code.\n"), [])
+})
+
+test("SKILL.md gets the part names and table-cell contractions that a converted page gets", () => {
+  const skill = (check, text) => found(check, text, "SKILL.md")
+  assert.equal(skill("part", "# Skill\n\nOpen a modal.\n").length, 1)
+  assert.equal(skill("contraction", "# Skill\n\n| a | b |\n|---|---|\n| What's shared | x |\n").length, 1)
+  assert.equal(skill("part", "# Skill\n\nOpen a dialog.\n").length, 0)
 })

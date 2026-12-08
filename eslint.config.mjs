@@ -219,6 +219,7 @@ export default defineConfig([
       "aperia/prop-not-forwarded": "warn",
       "aperia/motion-reduce": "warn",
       "aperia/no-children-api": "error",
+      "aperia/no-raw-color": "error",
     },
   },
   // Behavior tests open a component's story by name, never by an address that holds its group.

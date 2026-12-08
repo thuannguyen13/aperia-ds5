@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 export const ROOT_FILES = new Set([
-  ".gitignore", ".mcp.json", ".prettierignore", ".prettierrc", "CHANGELOG.md", "CLAUDE.md", "README.md",
+  ".gitignore", ".mcp.json", ".prettierignore", ".prettierrc", "CHANGELOG.md", "CLAUDE.md", "CONTRIBUTING.md", "README.md",
   "components.json", "eslint.config.mjs", "figma.config.json", "package-lock.json", "package.json",
   "playwright.config.ts", "tsconfig.docs.json", "tsconfig.json", "tsconfig.lib.json", "tsconfig.tests.json",
   "tsup.config.ts", "vercel.json",

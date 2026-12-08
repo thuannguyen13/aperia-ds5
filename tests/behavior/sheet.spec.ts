@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, boxOf, settle, PHONE, windowOf } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
-// Sheet: site/content/components/sheet.md, Behavior. Each title is the page's sentence.
+// Sheet: site/content/components/sheet.md#behavior. Each title is the page's sentence.
 // Stories: Components/Containment/Sheet's Default (right), From Left and From Bottom, each opened by its button.
 // Tests/Sheet (tests/behavior/stories/sheet.stories.tsx) has Footer With Action (open on load, Cancel and Reassign in a
 // plain `SheetFooter`), Opened From App State (a View All button and a More Actions menu item open the sheet with no

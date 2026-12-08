@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, PHONE, windowOf, boxOf } from "../support"
 
-// List Pager: site/content/components/list-pager.md, Behavior, and the address rule on
+// List Pager: site/content/components/list-pager.md#behavior, and the address rule on
 // site/content/patterns/paging.md. Each title is the page's sentence.
 // Stories (components/ui/list-pager): Pages (312 merchants on page 2 at 25), Larger Pages (312 at 50), One Page (6
 // merchants, no Rows per Page handler). Tests/List Pager adds In the Address (312 merchants whose page and size live in

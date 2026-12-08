@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, settle } from "../support"
 
-// Sheet Form in a plain Sheet: site/content/patterns/forms-in-sheets.md, Behavior, and the check before
+// Sheet Form in a plain Sheet: site/content/patterns/forms-in-sheets.md#behavior, and the check before
 // close every SheetForm adds to the sheet it sits in (components/ui/before-close). Stories: Tests/Sheet Form
 // (tests/behavior/stories/sheet-form.stories.tsx), a plain Sheet holding the app's own form component, as apps write
 // it with no FormSheet.

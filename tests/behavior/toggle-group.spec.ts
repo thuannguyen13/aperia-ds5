@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, settle } from "../support"
 
-// Toggle Group: site/content/components/toggle-group.md, Behavior. Each title is the page's sentence.
+// Toggle Group: site/content/components/toggle-group.md#behavior. Each title is the page's sentence.
 // Stories (components/ui/toggle-group): Default (one choice: Align left, center (on), right, justify), Multiple (Bold,
 // Italic, Underline). Tests/Toggle Group (tests/behavior/stories/toggle-group.stories.tsx) adds a group between two
 // buttons, a disabled group, and groups that must keep a choice (`required`): holding their own value, held by the app,

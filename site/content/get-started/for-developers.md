@@ -28,7 +28,7 @@ What `init` writes, how Codex and Cursor use it, and version checks are in the R
 
 ## Set up the styles
 
-The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's classes. The `@source` path is relative to the stylesheet. The app's own CSS comes last.
+The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tells Tailwind to read the library's classes. The `@source` path is relative to the stylesheet, so it is `../node_modules/aperia-ds5/dist` from a stylesheet in `app/` and `./node_modules/aperia-ds5/dist` from one at the root. The app's own CSS comes last.
 
 ```css
 @import "tailwindcss";
@@ -37,14 +37,18 @@ The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tel
 @import "./app.css";
 ```
 
-That CSS holds the app's own colors, such as its status and chart colors, and any value it overrides from the template on [Color](../foundations/color.md).
+That CSS holds the colors the app sets itself, such as its status and chart colors, as The app decides on [Color](../foundations/color.md) lists. It never overrides a shared token or restyles a component with `[data-slot=…]` CSS; a need the library does not meet is raised with the library instead.
 
-The app wraps its root in `ThemeProvider`, which switches Light and Dark mode:
+The app wraps its root in `ThemeProvider`, which switches Light and Dark mode. It sets a class on `<html>` before React loads, so in Next.js the `<html>` element takes `suppressHydrationWarning`:
 
 ```tsx
 import { ThemeProvider } from "aperia-ds5/theme-provider"
 
-<ThemeProvider>{children}</ThemeProvider>
+<html lang="en" suppressHydrationWarning>
+  <body>
+    <ThemeProvider>{children}</ThemeProvider>
+  </body>
+</html>
 ```
 
 ## Load the font
@@ -106,9 +110,44 @@ Components come from the package's root. Charts, the data table, and the helpers
 | `aperia-ds5/list` | Sorting, filtering, and paging a list's rows, also on the server |
 | `aperia-ds5/utils` | `cn()`, which joins class names |
 | `aperia-ds5/theme-provider` | `ThemeProvider` |
+| `aperia-ds5/eslint` | The ESLint flat config for apps ([Set up the lint rules](#set-up-the-lint-rules)) |
+| `aperia-ds5/base.css` | The styles, tokens, and Tailwind configuration |
 
-An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps a component in its own copy or restyles it in the app's CSS, so every app gets the library's fixes.
+An app uses each component as it ships and adjusts it only with `className` and its props. It never wraps or re-exports a component, and never restyles one in the app's CSS, so every app gets the library's fixes. Build a composition from the plain components instead, as each page's Composition shows.
+
+## Set up the lint rules
+
+`aperia-ds5/eslint` is an ESLint flat config (ESLint 9 or later) that catches drift from the library. It flags importing `sonner`, `recharts`, `@tanstack/react-table` or `radix-ui` (and `@radix-ui/*`) directly instead of from `aperia-ds5`, and a native `<input type="date">` where `DatePicker` exists. Each message names the import to use. It uses only core ESLint rules, so nothing else needs installing. Put it after the app's own configs:
+
+```js
+// eslint.config.mjs
+import aperia from "aperia-ds5/eslint"
+
+export default [
+  // ...the app's own configs
+  ...aperia,
+]
+```
+
+A flat config replaces a rule's options in every block that sets the rule, rather than merging them. An app that sets its own `no-restricted-imports` or `no-restricted-syntax` turns off aperia-ds5's for those files, so it spreads aperia-ds5's options into its own:
+
+```js
+import aperia, { ds5Imports, ds5Syntax } from "aperia-ds5/eslint"
+
+export default [
+  ...aperia,
+  {
+    files: ["src/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": ["error", ...ds5Syntax, /* the app's own */],
+      "no-restricted-imports": ["error", { ...ds5Imports, paths: [...ds5Imports.paths, /* the app's own */] }],
+    },
+  },
+]
+```
+
+A type-only import from one of these packages can be allowed with `// eslint-disable-next-line no-restricted-imports`.
 
 ## Where to read
 
-Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5.
+Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5. What changed in each release is in `node_modules/aperia-ds5/CHANGELOG.md`.

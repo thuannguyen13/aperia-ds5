@@ -1,5 +1,5 @@
 "use client"
-/* eslint-disable aperia/no-children-api -- the panel body reads one level of children on purpose, so apps write shadcn's markup as it is (docs/component-model.md, What it changes) */
+/* eslint-disable aperia/no-children-api -- the panel body reads one level of children on purpose, so apps write shadcn's markup as it is (docs/guidelines/components.md#kept-on-purpose) */
 
 import * as React from "react"
 import {

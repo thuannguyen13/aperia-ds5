@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, boxOf, settle, PHONE } from "../support"
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 
-// Alert Dialog: site/content/components/alert-dialog.md, Behavior. Each title is the page's sentence.
+// Alert Dialog: site/content/components/alert-dialog.md#behavior. Each title is the page's sentence.
 // Stories: Components/Containment/Alert Dialog's Default (Open Alert Dialog) and Small Size (Small Dialog). Tests/Alert
 // Dialog (tests/behavior/stories/alert-dialog.stories.tsx) adds Long Description (a consequence of several lines in
 // the header, open on load) and Widened (`sm:max-w-lg` from the app, open on load).

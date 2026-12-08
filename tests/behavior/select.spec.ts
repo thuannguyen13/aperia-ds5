@@ -3,7 +3,7 @@ import { test, expect, openStory, componentStory, settle, boxOf, focused, PHONE,
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
-// Select: site/content/components/select.md, Behavior, and the keyboard fix in
+// Select: site/content/components/select.md#behavior, and the keyboard fix in
 // .team/select-keyboard/DONE.md. Each title is the page's sentence.
 // Stories: In a Field (components/ui/select) holds Lead, Qualified, Proposal and Won, and Won cannot be picked;
 // Disabled is a select that cannot be changed, its reason in the line under it. Tests/Select

@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, linesOf } from "../support"
 
-// Alert: site/content/components/alert.md, Behavior. Each title is the page's sentence.
+// Alert: site/content/components/alert.md#behavior. Each title is the page's sentence.
 // Stories: Components/Communication/Alert's With Action (a short title beside Update). Tests/Alert
 // (tests/behavior/stories/alert.stories.tsx) adds Destructive With Action (a destructive and a default alert, each with
 // an icon, a title, a description and an outline Try Again), One Line (a description alone, a title alone, each with an icon; a

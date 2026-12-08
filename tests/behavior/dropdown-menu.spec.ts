@@ -4,7 +4,7 @@ import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard
 import { TOUCH, MOUSE, isCoarse, sizeOf } from "../support/touch"
 import { LONG_LISTS, LITTLE_ROOM, tenRows, heightOf } from "../support/long-lists"
 
-// Dropdown Menu: site/content/components/dropdown-menu.md, Behavior. Each title is the page's sentence.
+// Dropdown Menu: site/content/components/dropdown-menu.md#behavior. Each title is the page's sentence.
 // Stories: Components/Actions/Dropdown Menu's Default. Tests/Dropdown Menu (tests/behavior/stories/dropdown-menu.stories.tsx)
 // adds At the Edges: Left Menu at the left edge, its menu lined up with its end, and Right Menu at the right edge,
 // lined up with its start, so each menu is pushed toward the edge it would cross.

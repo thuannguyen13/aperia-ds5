@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, boxOf, settle } from "../support"
 
-// App Shell: site/content/foundations/app-shell.md, Principles ("A sheet, a dialog, and a toast belong to
+// App Shell: site/content/foundations/app-shell.md#principles ("A sheet, a dialog, and a toast belong to
 // the window, not to a pane"). Each title is the page's sentence.
 // Stories: Tests/App Shell (tests/behavior/stories/app-shell.stories.tsx) has a sidebar and two panes side by side,
 // with the buttons that open a sheet, a dialog and a toast in the first pane. The window is 1440 x 900.
@@ -455,7 +455,7 @@ test.describe("A shell with a sidebar and a top bar, on a phone", () => {
   })
 })
 
-// The pane header's breadcrumb (site/content/components/app-shell.md, Behavior): the Breadcrumb as it
+// The pane header's breadcrumb (site/content/components/app-shell.md#behavior): the Breadcrumb as it
 // ships, text-sm at normal weight, links muted and the current page in the foreground; on a phone the way back too.
 test.describe("The pane header's breadcrumb", () => {
   const RECORD_SHELL = componentStory("App Shell", "record")
@@ -666,7 +666,7 @@ test.describe("The page header in a narrow pane", () => {
   })
 })
 
-// The pane header's slots (site/content/components/app-shell.md, Behavior): AppPaneHeaderContent takes the
+// The pane header's slots (site/content/components/app-shell.md#behavior): AppPaneHeaderContent takes the
 // room left and lets the breadcrumb shrink, and AppPaneHeaderEnd never shrinks. Tests/App Shell's Pane Header Slots.
 test.describe("The pane header's slots", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -714,7 +714,7 @@ test("The deprecated AppHeader still builds the breadcrumb, and the page's title
   ).toHaveText("Northwind Payments")
 })
 
-// PageHeader takes its props or its parts (docs/component-model.md, principle 4). Its grid places each part, so the
+// PageHeader takes its props or its parts (docs/guidelines/components.md#principles, principle 4). Its grid places each part, so the
 // header never reads its children and finds a part inside a component of the app's own.
 test.describe("The page header's parts", () => {
   const boxes = (page: import("@playwright/test").Page, id: string) =>

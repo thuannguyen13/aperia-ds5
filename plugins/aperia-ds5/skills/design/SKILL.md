@@ -53,7 +53,7 @@ Everything else comes from aperia-ds5 ([Color](https://aperia-ds5.vercel.app/llm
 
 - **A component** has one page, `components/<dir>.md`, named after its folder in aperia-ds5, such as [Button](https://aperia-ds5.vercel.app/llms/components/button.md). It holds the lead and any guidance, then Usage, Examples, and Props generated from the code. A component whose guidance is on a pattern page links that page.
 - **A rule** lives on one page, and other pages link to it. When a line here links a page, read that page's Rules.
-- **Values**, such as colors, corners, shadows, and timings, live only in `aperia-ds5/base.css`.
+- **Values**, such as colors, border radius, shadows, and timings, live only in `aperia-ds5/base.css`.
 
 ### A page's sections
 
@@ -77,7 +77,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 - Principles and Rules make an app recognizably Aperia. Every app follows them.
 - Behavior is what the library does, the same in every app.
 - When to use and When not to use say where a component fits. A bullet of When not to use names the component that fits instead.
-- Options says what each option is for. A row of a "Choosing a …" table is a recommendation.
+- Options says what each option is for. A row of a "Choosing a …" table is the default.
 - Reference is as binding as Rules.
 - The app decides belongs to the app.
 

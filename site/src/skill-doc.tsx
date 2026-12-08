@@ -400,7 +400,7 @@ function Table({ children, ...props }: El<"table">) {
   const headings = headRow
     ? cellsOf(headRow).map((cell) => textOf(cell).trim())
     : []
-  // An Options table (page-template.md, Options): each row's value, drawn live in a last column. A picture never leads a
+  // An Options table (docs/guidelines/pages.md#options): each row's value, drawn live in a last column. A picture never leads a
   // row: people read the value and what it is for first.
   const live = React.useContext(Live)
   // With a Value column (Typography's Sizes and Weights), the raw value sits second, after the name. A first cell

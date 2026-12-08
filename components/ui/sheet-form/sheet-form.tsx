@@ -25,7 +25,7 @@ const FOCUSABLE =
 
 /**
  * @deprecated Use `Sheet` with `SheetContent`, a `SheetHeader` and the `SheetForm`: the `SheetForm` checks for unsaved
- * changes in any sheet (docs/component-model.md, one thing, one component). Kept for 0.5, removed later.
+ * changes in any sheet (docs/guidelines/components.md#principles, principle 5). Kept for 0.5, removed later.
  *
  * The sheet a record is added or edited in: from the right, a 56px header with its title over a line, and the form
  * under it, which is a `SheetForm`.

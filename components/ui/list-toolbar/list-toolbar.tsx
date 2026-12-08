@@ -86,7 +86,7 @@ export type ListFilters = {
   form?: "advanced" | "simple"
 }
 
-// Aperia: the toolbar takes its props or its parts (docs/component-model.md, principle 4). "props" marks what the app
+// Aperia: the toolbar takes its props or its parts (docs/guidelines/components.md#principles, principle 4). "props" marks what the app
 // passes in a toolbar built from props, where a part would set a piece twice; "parts" marks the parts themselves.
 const ToolbarMode = React.createContext<"props" | "parts" | null>(null)
 
