@@ -83,17 +83,6 @@ test("contractions are errors in prose and table cells, and Do/Don't labels pass
   assert.equal(errors("contraction", ok).length, 0)
 })
 
-test("a sentence over 30 words is a warning, never an error, in prose and in a table cell", () => {
-  const long = `${"word ".repeat(31).trim()}.`
-  const levels = (text) => found("long", text).map((m) => m.split(":")[0])
-  assert.deepEqual(levels(page(`${long}\n`)), ["warning"])
-  assert.deepEqual(levels(page(`| A | B |\n|---|---|\n| One | ${long} |\n`)), ["warning"])
-  assert.equal(errors("long", page(`${long}\n`)).length, 0)
-  const edge = `Word ${"word ".repeat(28).trim()}.`
-  assert.equal(found("long", page(`${edge} ${edge}\n`)).length, 0)
-  assert.match(found("long", page(`${long}\n`))[0], /the limit is 30/)
-})
-
 test("a colon inside a sentence is an error; list colons and labels pass", () => {
   assert.equal(errors("colon", page("Use one scroll: the page's.\n")).length, 1)
   assert.equal(
@@ -306,13 +295,14 @@ test("a repeated sentence under When to use or When not to use is not flagged, e
   assert.equal(run("Rules"), 2)
 })
 
-test("the length target for a component file leaves room for Options and several rules, and flags a runaway page", () => {
+test("no word limit: a long sentence and a long page are judged by the writer, not counted", () => {
+  const sentence = `${"word ".repeat(60).trim()}.`
+  assert.equal(found("long", page(`${sentence}\n`)).length, 0)
+  assert.equal(found("long", page(`| A | B |\n|---|---|\n| One | ${sentence} |\n`)).length, 0)
   const COMPONENT = "components/fixture.md"
   CONVERTED.add(COMPONENT)
-  const prose = (words) =>
-    `# Fixture\n\nA fixture is a page for the tests.\n\n## Rules\n\n${Array.from({ length: words / 10 }, () => "Word ".repeat(9).trim() + ".").join("\n\n")}\n`
-  assert.equal(found("length", prose(1600), COMPONENT).length, 0)
-  assert.equal(found("length", prose(2400), COMPONENT).length, 1)
+  const body = `# Fixture\n\nA fixture is a page for the tests.\n\n## Rules\n\n${Array.from({ length: 300 }, () => "Word ".repeat(9).trim() + ".").join("\n\n")}\n`
+  assert.equal(found("length", body, COMPONENT).length, 0)
 })
 
 test("Options comes before Choosing a …, and each choice has one section of its own", () => {

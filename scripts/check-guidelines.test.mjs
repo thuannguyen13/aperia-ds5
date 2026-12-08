@@ -32,14 +32,14 @@ test("a short sentence, one file, or a file that is not a guide does not warn", 
 })
 
 test("a link to another guide in a guide's intro fails and says CLAUDE.md is the index", () => {
-  const intro = (text) => pointersInIntro("docs/guidelines/writing.md", `# Writing\n\n${text}\n\n## Six standards\n\nSee [pages.md](pages.md).\n`)
+  const intro = (text) => pointersInIntro("docs/guidelines/writing.md", `# Writing\n\n${text}\n\n## General writing standards\n\nSee [pages.md](pages.md).\n`)
   assert.equal(intro("The other guidelines beside this file are [`principles.md`](principles.md).").length, 1)
   assert.equal(intro("Dated decisions are in [`../decisions.md`](../decisions.md).").length, 1)
   assert.match(intro("Read [the index](../../CLAUDE.md).")[0], /CLAUDE\.md is the index of the guides/)
 })
 
 test("an intro that only says what its guide covers passes, and so does a link under a section or to a page", () => {
-  const intro = (text, file = "docs/guidelines/writing.md") => pointersInIntro(file, `# Writing\n\n${text}\n\n## Six standards\n\nSee [pages.md](pages.md).\n`)
+  const intro = (text, file = "docs/guidelines/writing.md") => pointersInIntro(file, `# Writing\n\n${text}\n\n## General writing standards\n\nSee [pages.md](pages.md).\n`)
   assert.deepEqual(intro("How the docs are written. UI text follows the [Copy](../../site/content/foundations/copy.md) page."), [])
   assert.deepEqual(intro("Using it in an app is in [`README.md`](../../README.md)."), [])
   assert.deepEqual(intro("See [principles.md](principles.md).", "CLAUDE.md"), [])

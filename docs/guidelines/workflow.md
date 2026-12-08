@@ -147,8 +147,8 @@ How to run it: start an agent with no context of the change, give it the questio
 | 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: `docs/guidelines/pages.md#2-the-shared-page-format` and `docs/guidelines/pages.md#5-the-storybook-side` |
 | 14 | What does each review state mean, and how is a page marked reviewed? | `docs/guidelines/pages.md#9-the-review-list-the-gate-and-the-status-page` |
 | 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: `docs/guidelines/pages.md#5-the-storybook-side` |
-| 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md#house-style` |
-| 17 | May a page credit another design system? | No, `reference-credit`: `docs/guidelines/writing.md#house-style` |
+| 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md#aperia-writing-standards` |
+| 17 | May a page credit another design system? | No, `reference-credit`: `docs/guidelines/writing.md#aperia-writing-standards` |
 | 18 | A mistake was found: where does its check go, at what level, and how does it run? | `docs/guidelines/workflow.md#every-mistake-becomes-a-check` |
 | 19 | A breaking change to try before release: version, npm tag, dry run, stop point? | `0.5.0-beta.N`, `beta`, `npm run release --tag=beta`, stop before publishing: `docs/guidelines/workflow.md#versions-and-releases` |
 | 20 | Adding a component: which files, in which order? | `docs/guidelines/workflow.md#adding-a-component` |

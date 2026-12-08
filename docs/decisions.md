@@ -85,6 +85,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Docs and the agent skill
 
+- **2026-12-07** No word limit on a sentence or a page: the `long` (over 30 words) and `length` (600 words, 1,800 for a component) warnings are removed, and the writer rereads each change for whether it is concise, clear and complete. Why: a count flags a long sentence that is right and passes a short one that is vague, and the limits written in the writing guide had already drifted from the code. The 6-word limit on a rule heading stays for now.
 - **2026-12-06** No credit to another design system in the docs pages, `SKILL.md`, the README or the changelog; research sources in decisions and guidelines stay. Why: the owner's rule of 2026-11-24 that the decisions are ours, now checked on pages (`reference-credit`).
 - **2026-12-06** A rule heading is an imperative of 6 words or fewer that starts with a verb. The owner set the 6; it is a warning until the owner rewrites the longer headings.
 - **2026-12-01** A rule heading is short, with its condition in the text; the Do and Don't show exactly what the heading says.
