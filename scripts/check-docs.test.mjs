@@ -414,6 +414,29 @@ test("SKILL.md links each page by its URL on the docs site, and that URL must re
   )
 })
 
+test("SKILL.md links a page, never a section of it", () => {
+  const named = (body, file = "SKILL.md") => {
+    const c = ctx()
+    c.inSite.add("components/card.md")
+    return checkPage(file, `# Skill\n\nWhat the skill is.\n\n${body}\n`, c).filter((f) =>
+      /names a section of a page/.test(f.message)
+    ).length
+  }
+  const card = `${SITE_URL}/llms/components/card.md`
+  // The page alone, and a table row that goes on after its link, pass.
+  assert.equal(named(`- [ ] A card sits inside another card ([Card](${card})).`), 0)
+  assert.equal(named(`| A group | [\`Card\`](${card}), with a header only when nothing else names the group |`), 0)
+  assert.equal(named(`- Read [Card](${card}), then [Card](${card}).`), 0)
+  // A section after the link, an anchor, a section in the sentence, or "the … rule on" fails.
+  assert.equal(named(`- [ ] A card sits inside another card ([Card](${card}), When not to use).`), 1)
+  assert.equal(named(`- [ ] A touch target is small ([Card](${card}), the touch target rule).`), 1)
+  assert.equal(named(`- Place it where [Card](${card}), Choosing a place, says.`), 1)
+  assert.equal(named(`- [ ] A row has an Open button, against the row-actions rule on [Card](${card}).`), 1)
+  assert.equal(named(`- [ ] A card sits inside another card ([Card](${card}#when-not-to-use)).`), 1)
+  // A page may link a section of another page.
+  assert.equal(named(`- See [Card](${card}#when-not-to-use).`, "patterns/fixture.md"), 0)
+})
+
 // ── The owner's corrections (2026-11-29). Each fail case is the owner's own example; each pass case is from a page the
 // owner reviewed (Overview, Get Started, Accessibility, Copy, App Shell, Page Layout, Select, Dialog).
 

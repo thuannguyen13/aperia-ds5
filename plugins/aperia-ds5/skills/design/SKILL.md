@@ -36,12 +36,12 @@ The design language serves Aperia's enterprise apps in finance and AI, where use
 - **Say only what users need to act** ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
 - **Alignment is the taste** ([Spacing and Sizes](https://aperia-ds5.vercel.app/llms/foundations/spacing-and-sizes.md)).
 
-The pages hold principles, not strict laws, and [How binding each section is](#how-binding-each-section-is) says which sections an app must follow. When no page covers a case, follow [When no rule covers a case](https://aperia-ds5.vercel.app/llms/overview.md) on Overview, and say in the change which page the choice came from.
+The pages hold principles, not strict laws, and [How binding each section is](#how-binding-each-section-is) says which sections an app must follow. When no page covers a case, follow the steps on [Overview](https://aperia-ds5.vercel.app/llms/overview.md), and say in the change which page the choice came from.
 
 ## What the app owns
 
 - Its logo and product name.
-- Its status and chart colors, in the app's own CSS imported after `aperia-ds5/base.css`, and its avatar colors ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md), The app decides).
+- Its status and chart colors, in the app's own CSS imported after `aperia-ds5/base.css`, and its avatar colors ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md)).
 - Loading the Inter font ([For Developers](https://aperia-ds5.vercel.app/llms/get-started/for-developers.md)).
 - Its sidebar, `components/layout/app-sidebar.tsx`, built from the Sidebar parts ([Sidebar](https://aperia-ds5.vercel.app/llms/components/sidebar.md)).
 - Its roles and permissions, and every page's The app decides.
@@ -88,7 +88,7 @@ A page opens with its title and a lead, then has only the sections it has someth
 3. **Check the shell.** The app wires one shell in its layout ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 4. **Find the sibling.** Find where the app already shows the same concept, such as an empty list, a delete, or a status, and use that pattern. If two differ, propose one and convert both.
 5. **Pick the component** from the table below. For anything else, build from plain components as the owner page's Composition shows. When every app needs a component the library lacks, raise it on aperia-ds5.
-6. **Fetch the component's page and its guidance page**, then place it where [App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md), Choosing a place, says.
+6. **Fetch the component's page and its guidance page**, then place it where [App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md) says.
 7. **Write the copy** by [Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md) and [Message Templates](https://aperia-ds5.vercel.app/llms/foundations/copy-templates.md). Read the screen first: learn what the element does, who sees it, and what happens after, such as what a button saves ("Save Changes" for an edit, "Add Contact" for a new record), never naming it from another form's text alone. Then take the words from the message's template or the element's row under By element, then apply the mechanics: punctuation, abbreviations, dates, money, phone numbers, and plurals.
 8. **Measure alignment** in the browser with `getBoundingClientRect`.
 9. **Run the screenshot review and the review checklist.**
@@ -153,16 +153,16 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] The pane header holds a title, a status, filters, or a button ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md)).
 - [ ] A page opens without its page header, or names itself twice ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md), [Page Header](https://aperia-ds5.vercel.app/llms/patterns/page-header.md)).
 - [ ] A card's list scrolls on its own, or a list shows more than 10 items with no View All ([Page Layout](https://aperia-ds5.vercel.app/llms/foundations/page-layout.md)).
-- [ ] A table or a list in a card stops short of the card's edges, or a list's text starts past the card title's line ([Card](https://aperia-ds5.vercel.app/llms/components/card.md), Behavior).
+- [ ] A table or a list in a card stops short of the card's edges, or a list's text starts past the card title's line ([Card](https://aperia-ds5.vercel.app/llms/components/card.md)).
 - [ ] One action shows in two places, such as Add in the page header and the list toolbar ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 - [ ] The page scrolls sideways 390px wide ([Screen Sizes](https://aperia-ds5.vercel.app/llms/foundations/screen-sizes.md)).
-- [ ] On a touch screen, a control the app built looks under 36px, takes taps on less than 40px, or sits less than 4px from the next one. Touch sizes follow the device's main pointer (`pointer: coarse`), so review with a coarse pointer emulated, not only a narrow window ([Accessibility](https://aperia-ds5.vercel.app/llms/foundations/accessibility.md), the touch target rule).
+- [ ] On a touch screen, a control the app built looks under 36px, takes taps on less than 40px, or sits less than 4px from the next one. Touch sizes follow the device's main pointer (`pointer: coarse`), so review with a coarse pointer emulated, not only a narrow window ([Accessibility](https://aperia-ds5.vercel.app/llms/foundations/accessibility.md)).
 - [ ] A list has a toolbar built by hand ([List Toolbar](https://aperia-ds5.vercel.app/llms/patterns/list-toolbar.md)).
-- [ ] A row has an Open button, or an icon button for every action, against the row-actions rule on [Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md).
-- [ ] A row opens on a click, a record's name is plain text, or something users can click in a cell is not in the Link color ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md), the rule to link the record's name).
+- [ ] A row has an Open button, or an icon button for every action ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md)).
+- [ ] A row opens on a click, a record's name is plain text, or something users can click in a cell is not in the Link color ([Data Table](https://aperia-ds5.vercel.app/llms/components/data-table.md)).
 - [ ] A list or card with nothing in it shows bare text ([Empty States](https://aperia-ds5.vercel.app/llms/foundations/empty-states.md)).
 - [ ] A card draws its own header, has Show and Hide buttons, or repeats the page's or panel's title ([Card](https://aperia-ds5.vercel.app/llms/components/card.md)).
-- [ ] A card sits inside another card ([Card](https://aperia-ds5.vercel.app/llms/components/card.md), When not to use).
+- [ ] A card sits inside another card ([Card](https://aperia-ds5.vercel.app/llms/components/card.md)).
 - [ ] Status color sits on a card, a row, a tile's number, or a switch ([Status](https://aperia-ds5.vercel.app/llms/patterns/status.md)).
 - [ ] Something differs from its neighbors by color alone ([Accessibility](https://aperia-ds5.vercel.app/llms/foundations/accessibility.md)).
 - [ ] A picture has a frame, or a company's picture is a circle ([Avatar](https://aperia-ds5.vercel.app/llms/components/avatar.md)).
@@ -171,12 +171,12 @@ Each line is a failure a reviewer can see. A screen is done when none of them sh
 - [ ] A switch or a pick has a Save button ([Saving and Feedback](https://aperia-ds5.vercel.app/llms/foundations/saving-and-feedback.md)).
 - [ ] A delete runs with no confirmation, or its action is not destructive ([Confirmations and Delete](https://aperia-ds5.vercel.app/llms/patterns/confirmations-and-delete.md)).
 - [ ] A disabled control gives no reason, or an action a role can never take shows disabled ([Disabled With a Reason](https://aperia-ds5.vercel.app/llms/foundations/disabled-with-a-reason.md)).
-- [ ] A Select holds records or more than 10 options ([Select](https://aperia-ds5.vercel.app/llms/components/select.md), When not to use).
+- [ ] A Select holds records or more than 10 options ([Select](https://aperia-ds5.vercel.app/llms/components/select.md)).
 - [ ] An amount is shortened, such as $1.8M, or typed in a plain input ([Money and Numbers](https://aperia-ds5.vercel.app/llms/foundations/money-and-numbers.md)).
 - [ ] An area has two primary buttons ([Button](https://aperia-ds5.vercel.app/llms/components/button.md)).
 - [ ] An icon-only button has no tooltip, or a state shows as a button ([Button](https://aperia-ds5.vercel.app/llms/components/button.md)).
 - [ ] A title or a button is not in Title Case, or a sentence is ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
 - [ ] Text explains the app, has a contraction, or shows a label such as MVP ([Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md)).
-- [ ] A control is hand-built where a library component exists, or a library component's size or type is overridden with `className` instead of its `size` prop ([For Developers](https://aperia-ds5.vercel.app/llms/get-started/for-developers.md), Import components).
+- [ ] A control is hand-built where a library component exists, or a library component's size or type is overridden with `className` instead of its `size` prop ([For Developers](https://aperia-ds5.vercel.app/llms/get-started/for-developers.md)).
 - [ ] App CSS sets a shared token or restyles a component ([Color](https://aperia-ds5.vercel.app/llms/foundations/color.md)).
 - [ ] A focus line is gone, or an action cannot be reached with the keyboard ([Accessibility](https://aperia-ds5.vercel.app/llms/foundations/accessibility.md)).
