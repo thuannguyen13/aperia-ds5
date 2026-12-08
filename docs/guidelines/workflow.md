@@ -143,10 +143,10 @@ How to run it: start an agent with no context of the change, give it the questio
 | 9 | How is a prop removed? | Deprecated first, removed in a later middle version, with a `ds5Syntax` entry: `docs/guidelines/public-api.md#retiring-a-name` |
 | 10 | May an app wrap `Button` in its own and re-export it? | No: `CLAUDE.md#what-this-library-is`, and `site/content/get-started/for-developers.md` |
 | 11 | What may a page's lead hold, and how long is it? | Purpose, at most three sentences, no looks or links: `docs/guidelines/pages.md#lead` |
-| 12 | How is a rule written, and how is it cited from another page? | Imperative heading of 6 words or fewer, no number, cited by page and name: `docs/guidelines/pages.md#rules` |
-| 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: `docs/guidelines/pages.md#2-the-shared-page-format` and `docs/guidelines/pages.md#5-the-storybook-side` |
-| 14 | What does each review state mean, and how is a page marked reviewed? | `docs/guidelines/pages.md#9-the-review-list-the-gate-and-the-status-page` |
-| 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: `docs/guidelines/pages.md#5-the-storybook-side` |
+| 12 | How is a rule written, and how is it cited from another page? | Imperative heading that starts with a verb, no number, cited by page and name: `docs/guidelines/pages.md#rules` |
+| 13 | When does a page get an Anatomy, and when a wireframe? | Only for parts users name; a wireframe only with no component to show: `docs/guidelines/pages.md#the-shared-page-format` and `docs/guidelines/pages.md#the-storybook-side` |
+| 14 | What does each review state mean, and how is a page marked reviewed? | `docs/guidelines/pages.md#the-review-list-the-gate-and-the-status-page` |
+| 15 | How are live examples attached to a page? | Keyed by heading in the examples file the `.mdx` imports: `docs/guidelines/pages.md#the-storybook-side` |
 | 16 | "People" or "users"? Checked? | "Users", `people-user`: `docs/guidelines/writing.md#aperia-writing-standards` |
 | 17 | May a page credit another design system? | No, `reference-credit`: `docs/guidelines/writing.md#aperia-writing-standards` |
 | 18 | A mistake was found: where does its check go, at what level, and how does it run? | `docs/guidelines/workflow.md#every-mistake-becomes-a-check` |

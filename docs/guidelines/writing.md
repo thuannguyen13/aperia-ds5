@@ -10,7 +10,7 @@ This document says how the docs in this project are written. Text inside an app 
 4. **Say each idea once.** One idea per sentence, and no restating it in other words, in the next sentence, or in the lead. Keep sentences short, but never drop a technical distinction the reader needs.
 5. **Write for the reader's next decision.** Say what to choose, when, and why. Let the section show how binding a statement is, so leave out "should", "might", "try to", "consider", "recommended", and "required". Keep "always", "never", and "every" for rules with no exception, and when a statement has exceptions, scope it to what it covers and name them.
 6. **Use one name for each thing.** Take the name from the glossary (below), use the term designers and developers already share, and add no new term when an ordinary word is precise.
-7. **Name a section for what it holds.** Use the plain name readers already know, such as "Glossary", over a coined one, such as "Shared part names". Leave a count out of a heading, such as "Six standards", since it goes stale when an item is added.
+7. **Name a section for what it holds.** Use the plain name readers already know, such as "Glossary", over a coined one, such as "Shared part names". Leave a count or a number out of a heading, such as "Six standards" or "2. The shared page format", since it goes stale when an item is added. A heading over six words is either a poor name or a section that holds too much: rename it, or split the section.
 
 There is no word limit. Before a change is done, reread it and ask whether it is concise, whether it is clear, and whether it gives the reader enough to act on. Cut what fails the first two, and add what fails the third, and never cut a real rule to make a page shorter.
 

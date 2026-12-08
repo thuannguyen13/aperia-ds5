@@ -1,6 +1,6 @@
 {
   "about": [
-    "The review state of every docs page. docs/guidelines/pages.md#9-the-review-list-the-gate-and-the-status-page says how to change an entry.",
+    "The review state of every docs page. docs/guidelines/pages.md#the-review-list-the-gate-and-the-status-page says how to change an entry.",
     "A page is published with no label only when its state is reviewed or changed. Every other state shows the page in full on the deployed site, marked Preview. The states and notes show on the local Storybook only.",
     "A key is a page's file under site/content, or a Storybook page with no file, by its sidebar path.",
     "Each entry has its state, the day the entry last changed, and a short note."

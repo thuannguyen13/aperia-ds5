@@ -955,24 +955,20 @@ test("a Markdown table in an .mdx is an error; an HTML table, or a pipe table in
   assert.equal(checkMdxTables("x.mdx", "```md\n| a | b |\n|---|---|\n```\n").length, 0)
 })
 
-test("a rule heading over 6 words or not opening with a verb is a warning; a short imperative passes", () => {
+test("a rule heading not opening with a verb is a warning; an imperative of any length passes", () => {
   const head = (h) => found("rule-heading", page(`## Rules\n\n### ${h}\n\nText.\n`))
-  // Fails: long, a condition in the heading, a noun or a preposition first.
-  assert.deepEqual(
-    head("Show the pager in the card's footer when the list runs past one page").map((m) => m.split(":")[0]),
-    ["warning"]
-  )
+  // Fails: a condition, a noun or a preposition first.
+  assert.deepEqual(head("When a list is long, page it").map((m) => m.split(":")[0]), ["warning"])
   assert.equal(head("On a phone, stack the buttons").length, 1)
   assert.equal(head("The pager sits in the footer").length, 1)
   assert.match(head("When a list is long, page it")[0], /not a verb/)
-  assert.match(head("Keep the toolbar, the headings, and the pager in one card")[0], /11 words/)
   // Passes: a short imperative, with "Never" or "Do not" before the verb, a link or code counted as one word.
   assert.deepEqual(head("Keep one scroll"), [])
   assert.deepEqual(head("Never cut an error message"), [])
   assert.deepEqual(head("Do not dim the sidebar"), [])
   assert.deepEqual(head("Put the pager in the footer"), [])
-  // The limit is 6 words: 7 is flagged.
-  assert.match(head("Put the pager in the card's footer")[0], /7 words/)
+  // No word limit: the writer judges a long heading.
+  assert.deepEqual(head("Show the pager in the card's footer when the list runs past one page"), [])
   // Only headings under Rules: a Behavior or Options heading is not a rule.
   assert.deepEqual(found("rule-heading", page("## Options\n\n### Sizes of the buttons on every screen in the app\n\nText.\n")), [])
 })
