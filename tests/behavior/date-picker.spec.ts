@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, settle, boxOf, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
-// Date Picker: docs/design-language/pages/components/date-picker.md, Behavior. Each title is the page's sentence.
+// Date Picker: site/content/components/date-picker.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/date-picker): Default (Due Date, 11/25/2026), Empty, Date Range (11/01 to 11/30/2026),
 // Open End (from 11/01), Open Start (until 11/30), Disabled (11/25/2026).
 //

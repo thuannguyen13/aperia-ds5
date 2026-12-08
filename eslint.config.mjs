@@ -10,7 +10,7 @@ import tseslint from "typescript-eslint"
 import aperia from "./eslint-rules/index.mjs"
 
 // The test-only stories (tests/behavior/stories) are stories like any other, so they get the same rules.
-const UI = ["components/**/*.{ts,tsx}", "docs/**/*.{ts,tsx}", "tests/**/*.stories.tsx"]
+const UI = ["components/**/*.{ts,tsx}", "site/**/*.{ts,tsx}", "tests/**/*.stories.tsx"]
 
 export default defineConfig([
   ...tseslint.configs.recommended,
@@ -56,7 +56,7 @@ export default defineConfig([
   // Demo code (stories and the docs' examples): `href="#"` stands in for an app's link, and its findings are listed
   // for the fix pass, not blocking.
   {
-    files: ["**/*.stories.tsx", "docs/**/*.{ts,tsx}"],
+    files: ["**/*.stories.tsx", "site/**/*.{ts,tsx}"],
     rules: {
       "jsx-a11y/anchor-is-valid": "off",
       "jsx-a11y/img-redundant-alt": "warn",
@@ -110,7 +110,7 @@ export default defineConfig([
   },
   // The Components index's thumbnails are sketches of each component, not controls users answer.
   {
-    files: ["docs/design-language/component-thumbs.tsx"],
+    files: ["site/src/component-thumbs.tsx"],
     rules: { "aperia/control-in-field": "off" },
   },
 
@@ -152,7 +152,7 @@ export default defineConfig([
 
   // A control drawn by hand, or a library control resized by className (owner, 2026-11-30: the filter editor's
   // hand-built "is / is not" buttons had the wrong label size). The scope is what draws product UI: the components,
-  // the docs' examples and recipes, and every story; the docs site's own chrome (docs/design-language/*.tsx) is not.
+  // the docs' examples and recipes, and every story; the docs site's own chrome (site/src/*.tsx) is not.
   // Each file below renders the raw element as the component itself, so it is allowed by path:
   // - input.tsx, textarea.tsx: `Input` and `Textarea` are the `<input>` and `<textarea>`;
   // - select.tsx: shadcn's `SelectTrigger` is the `<button>` inside Radix's trigger;
@@ -161,9 +161,9 @@ export default defineConfig([
   {
     files: [
       "components/**/*.tsx",
-      "docs/design-language/examples/**/*.tsx",
-      "docs/design-language/recipes/**/*.tsx",
-      "docs/**/*.stories.tsx",
+      "site/src/examples/**/*.tsx",
+      "site/src/recipes/**/*.tsx",
+      "site/**/*.stories.tsx",
       "tests/**/*.stories.tsx",
     ],
     ignores: [
@@ -191,7 +191,7 @@ export default defineConfig([
   // The docs' pictures draw the real component, except on a page with no component at all, which draws a wireframe.
   // The wireframes are listed here, once, each with its reason.
   {
-    files: ["docs/design-language/examples/**/*.tsx"],
+    files: ["site/src/examples/**/*.tsx"],
     plugins: { aperia },
     rules: {
       "aperia/anatomy-real": [

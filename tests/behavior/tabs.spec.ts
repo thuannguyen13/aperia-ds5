@@ -1,6 +1,6 @@
 import { test, expect, openStory, componentStory, TOUCH, MOUSE, PHONE, isCoarse, sizeOf } from "../support"
 
-// Tabs: docs/design-language/pages/components/tabs.md, Behavior. Each title is the page's sentence.
+// Tabs: site/content/components/tabs.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/tabs): Default (a gray track) and Line.
 //
 // Not tested yet (open for porting): every other Behavior sentence.

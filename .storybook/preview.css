@@ -5,7 +5,7 @@
 
 @source "../components";
 
-/* The docs' token pills (docs/design-language/token-pill.tsx) read each value from its theme variable, and Tailwind
+/* The docs' token pills (site/src/token-pill.tsx) read each value from its theme variable, and Tailwind
    writes a theme variable only when a class uses it. A breakpoint or a container query never does, so these classes
    bring the breakpoints and the named widths in. */
 @source inline("w-(--breakpoint-{sm,md,lg}) w-{page-md,page-lg,popover-sm,popover-lg,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl}");
@@ -41,7 +41,7 @@ body {
 }
 
 /* A story's Canvas on a design-language page takes the frame of the pages' own examples (Example and DoDont in
-   docs/design-language/blocks.tsx): ds5's border radius, a 0.5px ring in the border color and no shadow, instead of
+   site/src/blocks.tsx): ds5's border radius, a 0.5px ring in the border color and no shadow, instead of
    Storybook's 1px border, drop shadow and small radius. Unlayered, as Storybook's own rule is, so it wins by
    specificity. */
 .sbdocs-wrapper:has(.dl-page) .sbdocs-preview {

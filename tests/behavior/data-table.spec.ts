@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, boxOf, PHONE } from "../support"
 
-// Data Table: docs/design-language/pages/components/data-table.md, Behavior. Each title is the page's sentence.
+// Data Table: site/content/components/data-table.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/data-table): Default (12 merchants; Volume stored as a number, shown as "$482,150"), Many
 // Rows (57 merchants on pages of 25), Search One Column (looks in Email only), Heading Sort, With Columns Menu, Empty,
 // No Results (the search "zzzzzz" typed by its play function). Tests/Data Table adds invoices whose cells show other
@@ -669,7 +669,7 @@ test.describe("Sort and the headings", () => {
   })
 })
 
-// A heading lines up with its column's values (docs/design-language/pages/components/data-table.md, Behavior and the
+// A heading lines up with its column's values (site/content/components/data-table.md, Behavior and the
 // rule "Line up a heading with its column's values"). Default story: Merchant at the left, Volume at the right.
 test.describe("A heading lines up with its column's values", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -771,7 +771,7 @@ test.describe("Cell padding", () => {
   })
 })
 
-// A row's actions stay in view (docs/design-language/pages/components/data-table.md, Behavior and the rule "Keep a
+// A row's actions stay in view (site/content/components/data-table.md, Behavior and the rule "Keep a
 // row's actions in view"). Tests/Data Table's Wide Table puts eight columns and More Actions in a 720 box; Table That
 // Fits gives them room.
 test.describe("The actions column", () => {
@@ -933,7 +933,7 @@ test.describe("The actions column's width", () => {
   })
 })
 
-// The titled list card (docs/design-language/pages/components/data-table.md, the rule "Leave out the divider under a
+// The titled list card (site/content/components/data-table.md, the rule "Leave out the divider under a
 // list's title"): in a plain Card, the title, the toolbar, the headings and the pager sit 16 apart by the card's gap
 // alone, none adding padding of its own. Tests/Data Table's Titled List In Plain Card. Measured from the controls users
 // see: the search field and the buttons, the header row, the last row and the pager.

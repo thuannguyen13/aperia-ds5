@@ -1,9 +1,9 @@
-// An Anatomy drawing numbers its parts in reading order (docs/design-language/reading-order.ts): a pass case and a fail
+// An Anatomy drawing numbers its parts in reading order (site/src/reading-order.ts): a pass case and a fail
 // case for each way two parts can sit. Run: npm run test:docs
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { misordered } from "../docs/design-language/reading-order.ts"
+import { misordered } from "../site/src/reading-order.ts"
 
 const box = (n, left, top, right, bottom) => ({ n, left, top, right, bottom })
 

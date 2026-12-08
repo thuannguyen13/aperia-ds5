@@ -14,5 +14,5 @@
       "aperia-ds5/theme-provider": ["./components/theme-provider.tsx"]
     }
   },
-  "include": ["docs/**/*.ts", "docs/**/*.tsx"]
+  "include": ["site/**/*.ts", "site/**/*.tsx"]
 }

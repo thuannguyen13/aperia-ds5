@@ -5,8 +5,8 @@
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 
-const site = readFileSync("docs/design-language/site.ts", "utf8")
-const pages = "docs/design-language/pages/"
+const site = readFileSync("site/src/site.ts", "utf8")
+const pages = "site/content/"
 const titleOf = (file) => readFileSync(pages + file, "utf8").match(/^# (.+)$/m)?.[1]?.trim()
 
 // Walk the site map's literal: section title, group title, pages.
@@ -47,7 +47,7 @@ if (!inPreview || JSON.stringify(eval(`(${inPreview.trim().replace(/^order:/, ""
 // Every title the site map names must exist as an .mdx Meta title or a story title.
 const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : [p] })
 const titles = new Set()
-for (const f of [...files("docs"), ...files("components")]) {
+for (const f of [...files("site"), ...files("components")]) {
   if (!/\.(mdx|stories\.tsx)$/.test(f)) continue
   const t = readFileSync(f, "utf8").match(/<Meta title="([^"]+)"|title: "([^"]+)"/)
   if (t) titles.add(t[1] ?? t[2])

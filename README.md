@@ -56,7 +56,7 @@ npm run dev                      # start Storybook at http://localhost:6006
 
 ### Tests
 
-The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page says it does in its `## Behavior` section (`docs/design-language/pages/components/<component>.md`). Each test's title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the sidebar, the docs pages and the generated docs. A known bug that is not fixed yet has a test of the correct behavior marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes red when the bug is fixed and the marker stays. `npm run test:known-bugs` lists them.
+The behavior tests (`tests/behavior/<component>.spec.ts`, one per component folder) check what a component's page says it does in its `## Behavior` section (`site/content/components/<component>.md`). Each test's title is one of those sentences, so a failing test names the sentence that stopped being true. They open the real stories by id; a state no story shows has a test-only story in `tests/behavior/stories`, which stays out of the sidebar, the docs pages and the generated docs. A known bug that is not fixed yet has a test of the correct behavior marked as an expected failure (`test.fail`, tagged `@known-bug`): the suite is green while the bug is there, and goes red when the bug is fixed and the marker stays. `npm run test:known-bugs` lists them.
 
 Each run builds a static Storybook (about 11 seconds) and serves it on port 6008, unless a Storybook already answers there, which it uses as it is (a dev server on 6008 works, but its hot reload can fail a test that is running); `STORYBOOK_PORT=<port>` picks another port. The whole behavior suite takes about 40 seconds.
 
@@ -81,8 +81,8 @@ A prerelease can go out from any branch, checked against Unreleased, under its o
 1. Scaffold with the `shadcn` CLI
 2. Move into `components/ui/<name>/<name>.tsx`, with an `index.ts` beside it (`export * from "./<name>"`) so shadcn's `@/components/ui/<name>` imports resolve
 3. Re-export from `components/ui/index.ts`
-4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `docs/design-language/site.ts`; paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
-5. Run `node scripts/component-docs.mjs`, which writes its skill file, `docs/design-language/pages/components/<name>.md`; write its lead above the marker line, then run `npm run check:docs`
+4. Add its stories, titled `Components/<Group>/<Name>`, and its entry in `site/src/site.ts`; paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`
+5. Run `node scripts/component-docs.mjs`, which writes its skill file, `site/content/components/<name>.md`; write its lead above the marker line, then run `npm run check:docs`
 6. Run `npm run build:lib`
 7. Optionally add a `<name>.figma.ts` Code Connect template beside it
 
@@ -254,7 +254,7 @@ An app sets only its own **status and chart colors**, in its own CSS imported af
 @import "./app.css";
 ```
 
-What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the design language's [Color](docs/design-language/pages/foundations/color.md) page, "The app decides". Don't override shared tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
+What an app may set (its status and chart colors; the sidebar color only with a reason agreed here) and why is on the design language's [Color](site/content/foundations/color.md) page, "The app decides". Don't override shared tokens or restyle components with `[data-slot=…]` CSS; raise it here instead.
 
 For your own markup, `surface` (card fill, edge, shadow, `rounded-xl`) and `control` (control fill, edge, shadow) give the same box as the components.
 
@@ -293,7 +293,7 @@ Each page then starts with `PageHeader` (title, subtitle, `actions`, `menu={<Rec
 
 ## Agent skill
 
-`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and the review checklist. The pages live in `docs/design-language/pages/` and are read live from the docs site: the Storybook build also writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version with the app's installed aperia-ds5 and says when the app is behind.
+`aperia-ds5:design` is the design skill for coding agents. Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need: what's shared and what an app owns, the order of work, the need → component table and the review checklist. The pages live in `site/content/` and are read live from the docs site: the Storybook build also writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). The skill compares that version with the app's installed aperia-ds5 and says when the app is behind.
 
 The skill is the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). The npm package ships `SKILL.md` and the plugin manifest, and no page, for Codex, Cursor and other agents.
 

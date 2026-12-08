@@ -1,6 +1,6 @@
 import { test, expect, openStory, settle, PHONE } from "../support"
 
-// List Toolbar: a pattern component, so its page (docs/design-language/pages/patterns/list-toolbar.md) has
+// List Toolbar: a pattern component, so its page (site/content/patterns/list-toolbar.md) has
 // Principles and Rules but no Behavior section; the titles come from the component's JSDoc and its stories.
 // Stories (components/ui/list-toolbar, "Pattern Components/ListToolbar"): Phone (two filters on: Stage, and Annual
 // Volume at least $1,000,000).
@@ -67,7 +67,7 @@ test.describe("Clear Filters", () => {
   })
 })
 
-// A filter's choices (docs/design-language/pages/patterns/filters.md, Interaction and the rule "Show a filter's choices
+// A filter's choices (site/content/patterns/filters.md, Interaction and the rule "Show a filter's choices
 // as boxes to tick"). Tests/List Toolbar's Choice Lists: State has 10 choices, Status 2, and Active is a yes or no.
 test.describe("A filter's choices", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
@@ -124,7 +124,7 @@ test.describe("A filter's choices", () => {
   })
 })
 
-// The phone's filter sheet (docs/design-language/pages/patterns/filters.md, Layout and Interaction): a fixed footer
+// The phone's filter sheet (site/content/patterns/filters.md, Layout and Interaction): a fixed footer
 // with Clear All at its left and Apply Filters at its right, on the list of filters and on a filter's own step. The
 // sheet works on a draft: the list changes only on Apply Filters, and closing it any other way drops the draft.
 // Tests/List Toolbar's Counted shows "N rows" under the toolbar (13 of 40 with Stage on Proposal); Long Filter List has
@@ -258,7 +258,7 @@ test.describe("The phone's filter sheet", () => {
   })
 })
 
-// The choices' panel on a desktop (docs/design-language/pages/patterns/filters.md, Layout): menu rows, a shadow on every
+// The choices' panel on a desktop (site/content/patterns/filters.md, Layout): menu rows, a shadow on every
 // side, and a width that hugs its longest choice up to a menu's 20rem. Tests/List Toolbar's Choice Lists: Status has 2
 // short choices, Parameter 12 long ones, and Rule the same 12 with the cap off.
 test.describe("A filter's choices panel", () => {
@@ -524,7 +524,7 @@ test.describe("The list toolbar's parts", () => {
   })
 })
 
-// The Filter popover on a desktop (docs/design-language/pages/patterns/filters.md, Behavior; Surfaces and Elevation's
+// The Filter popover on a desktop (site/content/patterns/filters.md, Behavior; Surfaces and Elevation's
 // rule on a panel's title): Tests/List Toolbar's Choice Lists.
 test.describe("The Filter popover", () => {
   test.use({ viewport: { width: 1280, height: 800 } })

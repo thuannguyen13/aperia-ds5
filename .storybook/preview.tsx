@@ -2,7 +2,7 @@ import type { Preview } from "@storybook/react-vite"
 import { TooltipProvider } from "../components/ui/tooltip/tooltip"
 import "./preview.css"
 import { docsTheme } from "./theme"
-import { ComponentPage } from "../docs/design-language/component-page"
+import { ComponentPage } from "../site/src/component-page"
 
 const preview: Preview = {
   // Apps mount TooltipProvider once at the root, so stories get it here
@@ -31,7 +31,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        // The docs' site map (docs/design-language/site.ts), from `node scripts/sidebar-order.mjs`; `--check` checks it.
+        // The docs' site map (site/src/site.ts), from `node scripts/sidebar-order.mjs`; `--check` checks it.
         // sidebar-order:start
         order: [
           "Get Started",

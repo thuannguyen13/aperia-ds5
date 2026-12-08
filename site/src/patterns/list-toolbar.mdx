@@ -1,0 +1,44 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Canvas } from "../blocks"
+import source from "../../content/patterns/list-toolbar.md?raw"
+import * as ListToolbar from "../../../components/ui/list-toolbar/list-toolbar.stories"
+import { SkillDoc } from "../skill-doc"
+import { PatternCode } from "../component-page"
+import { listToolbarAnatomy } from "../examples/list-toolbar-anatomy"
+import { listToolbarParts } from "../examples/list-toolbar"
+import { listToolbarRuleExamples } from "../examples/list-toolbar-rules"
+import { Captioned } from "../blocks"
+import * as PhoneList from "../examples/list-toolbar-phone.stories"
+
+<Meta title="Patterns/Lists/List Toolbar" />
+
+<SkillDoc
+  source={source}
+  code={<PatternCode components={[{ name: "ListToolbar", stories: ListToolbar }]} />}
+  after={{
+    "Anatomy": listToolbarAnatomy,
+    Parts: listToolbarParts,
+    ...listToolbarRuleExamples,
+    Principles: (
+      <Captioned caption="Sort and two actions at the right end, with the primary action last.">
+        <Canvas of={ListToolbar.WithActions} sourceState="none" />
+      </Captioned>
+    ),
+    "Layout and sizing": (
+      <>
+        <Captioned caption="On a desktop: the search and the Filter button at the left end, and Sort at the right end.">
+          <Canvas of={ListToolbar.Default} sourceState="none" />
+        </Captioned>
+        <div style={{ maxWidth: 390 }}>
+          <Captioned caption="On a phone: the search, with Filter and Sort as icon buttons. The count on Filter says how many filters are on.">
+            <Canvas
+              of={PhoneList.Toolbar}
+              story={{ inline: false, height: "320px" }}
+              sourceState="none"
+            />
+          </Captioned>
+        </div>
+      </>
+    ),
+  }}
+/>

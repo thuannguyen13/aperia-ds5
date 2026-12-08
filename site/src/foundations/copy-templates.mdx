@@ -1,0 +1,9 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../content/foundations/copy-templates.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { templateExamples } from "../examples/foundations"
+import { templateMoreExamples } from "../examples/copy"
+
+<Meta title="Foundations/Content Design/Message Templates" />
+
+<SkillDoc source={source} after={{ ...templateExamples, ...templateMoreExamples }} />

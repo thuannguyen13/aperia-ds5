@@ -828,7 +828,7 @@ test('"edge" for a border is flagged, with "border" as the fix; "edge" for a pos
 })
 
 test('"edge" for a border in an example\'s legend or note is flagged', () => {
-  const hits = (text) => checkExampleText("docs/design-language/examples/x.tsx", text)
+  const hits = (text) => checkExampleText("site/src/examples/x.tsx", text)
   for (const bad of [
     '<AnatomyPart name="Box">The box with its edge inside it.</AnatomyPart>',
     '<AnatomyPart name="Box">A red edge around the box.</AnatomyPart>',
@@ -845,7 +845,7 @@ test('"edge" for a border in an example\'s legend or note is flagged', () => {
 })
 
 test('"people" in an example\'s legend, caption or note is flagged; code and sample data are not', () => {
-  const hits = (text) => checkExampleText("docs/design-language/examples/x.tsx", text)
+  const hits = (text) => checkExampleText("site/src/examples/x.tsx", text)
   for (const bad of [
     "<AnatomyPart name=\"Box\">The square that people check.</AnatomyPart>",
     "<AnatomyPart name=\"Box\" optional>\n  The square that\n  people check.\n</AnatomyPart>",
@@ -893,10 +893,10 @@ test("a name beside a token in a table's first column is flagged", () => {
     assert.equal(labels(page(good)).length, 0, good)
 })
 
-// ── The base CSS template on Color's Code tab (docs/design-language/base-css-template.ts)
+// ── The base CSS template on Color's Code tab (site/src/base-css-template.ts)
 
 test("the base CSS template holds every color token of base.css with its value, and nothing that is not a color", async () => {
-  const { baseCssTemplate } = await import("../docs/design-language/base-css-template.ts")
+  const { baseCssTemplate } = await import("../site/src/base-css-template.ts")
   const { readFileSync } = await import("node:fs")
   const css = readFileSync(new URL("../styles/base.css", import.meta.url), "utf8")
   const out = baseCssTemplate(css)

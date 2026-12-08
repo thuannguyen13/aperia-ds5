@@ -1,0 +1,18 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import source from "../../content/foundations/color.md?raw"
+import { SkillDoc } from "../skill-doc"
+import { colorExamples } from "../examples/foundations"
+import { BaseCssTemplate } from "../examples/base-css-template"
+
+<Meta title="Foundations/Visual/Color" />
+
+<SkillDoc
+  source={source}
+  after={{
+    "Keep each color for what it marks":
+      colorExamples["Keep each color for what it marks"],
+    "Pick the role, not a fixed value":
+      colorExamples["Pick the role, not a fixed value"],
+    Composition: <BaseCssTemplate />,
+  }}
+/>

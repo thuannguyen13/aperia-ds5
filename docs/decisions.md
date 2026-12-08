@@ -1,9 +1,10 @@
 # Decisions
 
-The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 9 of [`design-language/page-template.md`](design-language/page-template.md).
+The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs pages hold only the current rules. Newest first within each area. A decision a later one reversed says so. The docs template's own decisions are in section 9 of [`design-language/page-template.md`](page-template.md).
 
 ## Branches and releases
 
+- **2026-12-07** The repo splits by who reads it: the library stays at the root, the published docs site is `site/` (its pages in `site/content/`, its code in `site/src/`), and `docs/` holds how we work. Why: `docs/design-language` mixed the published pages, the site's code and the maintainers' notes in one folder, and a top-level `docs/` usually holds Markdown, not the app that publishes a site.
 - **2026-12-04** A release to try before it is official is a beta: `0.5.0-beta.1`, `beta.2` and so on, published under npm's `beta` tag (`npm i aperia-ds5@beta`), then `0.5.0` on `latest`. `exp` stays for experiments, under `experimental`. Why: the owner found "beta" clearer than "rc" for testing the next release.
 - **2026-12-03** Branches are named for the change, not the release: `main` (the latest release), `dev` (where finished work lands) and short `feat/`, `fix/`, `docs/` and `chore/` branches from `dev`; long experiments on `exp/<name>`. Releases are planned by picking from `dev`. Replaces `feat/vX.Y.Z` per release (`feat/v0.5.0` became `dev`). Why: easier to manage, and a release no longer waits on unfinished work such as the split view. The pre-push hook checks the names (`scripts/check-branch.mjs`).
 - **2026-12-03** On 0.x, a breaking change bumps the middle number and a patch holds fixes only. Why: 0.4.2 removed `noun` and `starts` in a patch, which apps on `^0.4.0` took without asking. `scripts/check-release.mjs` fails a release whose changelog lists a Breaking change on a patch step, and runs before every `npm publish`.
@@ -17,10 +18,10 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Library scope
 
-- **2026-11-30** The account is a recipe, not a component: `AppAccount` removed; apps build it from `SidebarMenuButton size="lg"` or an `Avatar` in `TopBarEnd`, opening one `DropdownMenu` (`docs/design-language/recipes/account-menu.tsx`). Why: plain parts cover it. A role `Badge` in its detail line was dropped the same day, so the row is always 52px.
+- **2026-11-30** The account is a recipe, not a component: `AppAccount` removed; apps build it from `SidebarMenuButton size="lg"` or an `Avatar` in `TopBarEnd`, opening one `DropdownMenu` (`site/src/recipes/account-menu.tsx`). Why: plain parts cover it. A role `Badge` in its detail line was dropped the same day, so the row is always 52px.
 - **2026-11-29** Nine components no Aperia app used were removed: Aspect Ratio, Carousel, Context Menu, Direction, Drawer, Menubar, Navigation Menu, Native Select and Resizable. Button Group, Pagination, Slider, Input OTP and Calendar stay. Why: the library ships only what apps use. The CHANGELOG (0.4.0, Removed) and `eslint-config/index.mjs` name each replacement.
 - **2026-11-29** `RelativeTime` removed, with no page or guidance; apps write a relative time with `ago()`. Why: the library ships only what every app needs.
-- **2026-11-26** The library ships no ready-made sidebar; each app builds its own from the parts (`docs/design-language/recipes/app-sidebar.tsx`). Why: the parts carry the look, and apps differ in their entries.
+- **2026-11-26** The library ships no ready-made sidebar; each app builds its own from the parts (`site/src/recipes/app-sidebar.tsx`). Why: the parts carry the look, and apps differ in their entries.
 - **2026-11-25** The library keeps fewer components, with shadcn as the reference: added or kept only when many apps need it and it is Aperia-specific or hard to get right. What shadcn covers ships as a docs example or recipe. Shipped through npm only; the chat components stay. Consequences: `DatePicker` replaced `DayRangeFields`; `AlertDialog` took over `ConfirmDialog` (async action, error line, focus return); `FieldNote` is internal; the picker family (`EntityPicker`, `PickField`, `DraftField`, `AddOption`) was removed for `Combobox`, `Field` with `Select`, and `Combobox` with an Add row that opens `SheetForm`.
 - **2026-11-24** A pattern component has no card in the Components index; its stories are "Pattern Components/<Name>", tagged `!dev`, shown on its pattern page's Code tab. Why: its guidance is the pattern page.
 - **2026-11-23** The patterns every Aperia app has ship in the library, under `components/ui/<name>/`, from the root barrel. Why: one structure for every app.
@@ -85,7 +86,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 - **2026-11-30** The deployed docs show every page in full and mark a page the owner has not reviewed Preview; the review states, notes and the Status page show only on the dev server.
 - **2026-11-29** The owner reviews every page.
-- **2026-11-29** `SKILL.md` is the skill's only file; the pages moved out of the plugin to `docs/design-language/pages/`, and agents read them from the docs site. Why: a page change reaches every app with the deploy.
+- **2026-11-29** `SKILL.md` is the skill's only file; the pages moved out of the plugin to `site/content/`, and agents read them from the docs site. Why: a page change reaches every app with the deploy.
 - **2026-11-29** The pattern pages Details, History, People and Pictures, Cards and Tiles, and Selecting Rows were removed as too feature-specific; their general guidance is on Card, Item, Avatar, Hover Card, Table and Data Table, and their recipes stay as code for the Example screens.
 - **2026-11-29** A page with a component draws the real component in its Anatomy and examples; a wireframe only on Page Layout, App Shell and Screen Sizes.
 - **2026-11-28** Rules have no numbers; another page names a rule in words.

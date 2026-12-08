@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, settle, linesOf, endsInEllipsis, TOUCH, MOUSE, isCoarse, sizeOf } from "../support"
 import { COMMANDS, tenRows, heightOf } from "../support/long-lists"
 
-// Command: docs/design-language/pages/components/command.md, Behavior. Each title is the page's sentence.
+// Command: site/content/components/command.md, Behavior. Each title is the page's sentence.
 // Stories: Components/Navigation/Command's Default (a menu on a page: Calendar, Dashboard, Search, Team, Settings, and
 // "No results found."). Tests/Command (tests/behavior/stories/command.stories.tsx) adds Search Dialog (a top bar's
 // Search opens a `CommandDialog` from the app's state, on a click and on ⌘K; a pick writes "Opened <name>") and Long

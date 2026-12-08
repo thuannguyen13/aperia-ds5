@@ -1,7 +1,7 @@
 import type { Browser } from "@playwright/test"
 import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
-// Button: docs/design-language/pages/components/button.md, Behavior. Each title is the page's sentence.
+// Button: site/content/components/button.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Touch Targets' Buttons (one outline button of every size, text and icon, marked with `data-test`).
 // A touch screen is a Chromium context with `isMobile` and `hasTouch`, which reports `pointer: coarse`.
 //

@@ -1,4 +1,4 @@
-// Which live example sits under which heading. SkillDoc (docs/design-language/skill-doc.tsx) shows the example keyed to
+// Which live example sits under which heading. SkillDoc (site/src/skill-doc.tsx) shows the example keyed to
 // a heading's text in `after`, so a key that matches no heading renders nowhere, and a `DoDont` keyed to a heading that
 // is not a rule shows as a stray pair. Both are left behind when a rule is renamed, removed or promoted to a principle.
 // This reads each page's .mdx, finds the `after` of its `SkillDoc` or `ComponentHome` (spreads of the example objects
@@ -152,9 +152,9 @@ function holdsDoDont(node) {
 /** The markdown a `SkillDoc` or `ComponentHome` draws, as a path from the repo root, or undefined. */
 function sourceOf(attrs, imports, mdxFile, ctx) {
   const guide = attrs.get("guide")
-  if (guide && ts.isStringLiteralLike(guide)) return join(ctx.root, "docs/design-language/pages", guide.text)
+  if (guide && ts.isStringLiteralLike(guide)) return join(ctx.root, "site/content", guide.text)
   const dir = attrs.get("dir")
-  if (dir && ts.isStringLiteralLike(dir)) return join(ctx.root, "docs/design-language/pages/components", `${dir.text}.md`)
+  if (dir && ts.isStringLiteralLike(dir)) return join(ctx.root, "site/content/components", `${dir.text}.md`)
   const source = attrs.get("source")
   const id = source && ts.isIdentifier(source) ? imports.get(source.text) : undefined
   if (id && id.from.endsWith(".md?raw")) return resolve(dirname(mdxFile), id.from.replace(/\?raw$/, ""))

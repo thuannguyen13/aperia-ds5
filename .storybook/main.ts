@@ -16,11 +16,11 @@ const config: StorybookConfig = {
   stories: [
     ...(PRODUCTION
       ? [
-          "../docs/design-language/!(get-started)/**/*.mdx",
-          "../docs/design-language/get-started/!(status).mdx",
+          "../site/src/!(get-started)/**/*.mdx",
+          "../site/src/get-started/!(status).mdx",
         ]
-      : ["../docs/**/*.mdx"]),
-    "../docs/**/*.stories.@(ts|tsx)",
+      : ["../site/**/*.mdx"]),
+    "../site/**/*.stories.@(ts|tsx)",
     "../components/**/*.mdx",
     "../components/**/*.stories.@(ts|tsx)",
     // Test-only stories (tests/behavior/stories): states no component story shows, for the behavior tests. Their
@@ -34,9 +34,9 @@ const config: StorybookConfig = {
   },
   async viteFinal(config, { configType }) {
     // A component home's usage, examples' code and props, read from its stories file by the script that also writes
-    // the Markdown for agents (`?component-docs`, loaded by docs/design-language/component-page.tsx).
+    // the Markdown for agents (`?component-docs`, loaded by site/src/component-page.tsx).
     const { componentDocsPlugin } = await import("../scripts/component-docs.mjs")
-    // The review gate (docs/design-language/review.json): it serves the Preview label's data, keeps the review states
+    // The review gate (docs/review.json): it serves the Preview label's data, keeps the review states
     // and notes out of a production build, and serves the Status page's data and, on the dev server only, the owner's
     // notes.
     const { docsGatePlugin } = await import("../scripts/lib/docs-gate.mjs")
@@ -47,7 +47,7 @@ const config: StorybookConfig = {
       react({ exclude: /\.mdx?$/ }),
       tailwindcss(),
     ]
-    // The skill's compositions (docs/design-language) import "aperia-ds5" as an app would; point it at the source,
+    // The skill's compositions (site/src) import "aperia-ds5" as an app would; point it at the source,
     // not dist/, so they share the stories' React contexts (tooltip, sidebar). Every subpath has its alias: one left
     // out resolves through package.json's exports to dist/, which is stale or missing in this repo.
     config.resolve = {

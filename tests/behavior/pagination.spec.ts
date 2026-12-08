@@ -1,6 +1,6 @@
 import { test, expect, openStory, componentStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf, gapsOf } from "../support"
 
-// Pagination: docs/design-language/pages/components/pagination.md, Behavior. Each title is the page's sentence.
+// Pagination: site/content/components/pagination.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/pagination): Default (Previous, pages 1 to 3, Next).
 //
 // Not tested yet (open for porting): every other Behavior sentence.

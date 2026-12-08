@@ -90,7 +90,7 @@ export function statusData() {
   const components = coverage().map((row) => ({
     ...row,
     exported: exported(row.dir, barrel, subpaths),
-    file: existsSync(join(ROOT, "docs/design-language/pages/components", `${row.dir}.md`))
+    file: existsSync(join(ROOT, "site/content/components", `${row.dir}.md`))
       ? `components/${row.dir}.md`
       : undefined,
     spec: specs.includes(`${row.dir}.spec.ts`),

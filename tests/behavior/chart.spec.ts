@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, PHONE } from "../support"
 
-// Chart: docs/design-language/pages/components/chart.md, Behavior. Each title is the page's sentence.
+// Chart: site/content/components/chart.md, Behavior. Each title is the page's sentence.
 // Stories: Tests/Chart (tests/behavior/stories/chart.stories.tsx).
 
 const root = (page: Page) => page.locator("#storybook-root")

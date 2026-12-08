@@ -1,4 +1,4 @@
-// A control's name in Title Case, as the Copy page sets it (docs/design-language/pages/foundations/copy.md: "Use Title
+// A control's name in Title Case, as the Copy page sets it (site/content/foundations/copy.md: "Use Title
 // Case for … labels, buttons, and a tooltip that names an action, such as 'More Actions'").
 //
 // Catches: a written-out name in sentence case, such as `aria-label="More actions"`, `tooltip="Open sidebar"`,

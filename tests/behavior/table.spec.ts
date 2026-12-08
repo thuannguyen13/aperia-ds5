@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { test, expect, openStory, componentStory, focused } from "../support"
 
-// Table: docs/design-language/pages/components/table.md, Behavior. Each title is the page's sentence.
+// Table: site/content/components/table.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/table): Default (no links), Opens From Its Name (each invoice number links to "#invoice-<id>"),
 // Opens In A Sheet (each invoice number is a button that opens a sheet titled "Invoice <id>").
 //

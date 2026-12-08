@@ -3,7 +3,7 @@ import { test, expect, openStory, componentStory, settle, boxOf, linesOf, endsIn
 import { fakeVisualViewport, openKeyboard, boxInView } from "../support/keyboard"
 import { LONG_LISTS, tenRows, heightOf } from "../support/long-lists"
 
-// Combobox: docs/design-language/pages/components/combobox.md, Behavior. Each title is the page's sentence.
+// Combobox: site/content/components/combobox.md, Behavior. Each title is the page's sentence.
 // Stories (components/ui/combobox): Default (State, nothing picked), With Clear (Texas picked, a clear button),
 // Multiple (California and Texas chips), Several Records (Ask Nanci is a chip that cannot be removed, Payout Insights
 // an option that cannot be picked), With Trigger (a button that opens a search), Disabled, In a Sheet, In a Dialog.
