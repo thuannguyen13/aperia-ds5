@@ -15,14 +15,16 @@ import {
   SelectValue,
 } from "../select/select"
 import { cn } from "@/lib/utils"
-import { FilterValueEditor, withOperator } from "./filter-value"
+import { FilterValueEditor } from "./filter-value"
 import {
-  OPERATORS,
   describeValues,
   isComplete,
   newRule,
+  operatorsOf,
   ruleId,
+  takesNoValue,
   withIds,
+  withOperator,
   type FilterField,
   type FilterOperator,
   type FilterRule,
@@ -195,6 +197,10 @@ export function FilterBuilder({
 /** Why a row's Operator and Value are disabled. */
 const PICK_COLUMN_FIRST = "Pick a column first."
 
+/** Why a row's Value is disabled under is empty or is not empty: "Is empty takes no value." */
+const takesNoValueReason = (label: string) =>
+  `${label.charAt(0).toUpperCase()}${label.slice(1)} takes no value.`
+
 /** The column a row filters on: any of the list's fields, since one column can hold several filters. */
 function ColumnSelect({
   columns,
@@ -242,7 +248,7 @@ function BuilderRow({
   onChange: (rule: FilterRule) => void
   onRemove: () => void
 }) {
-  const operators = OPERATORS[field.type]
+  const operators = operatorsOf(field, rule.operator)
   return (
     <div role="group" aria-label={`${field.label} filter`} className={ROW}>
       <ColumnSelect
@@ -302,6 +308,22 @@ function BuilderValue({
   onChange: (rule: FilterRule) => void
 }) {
   const [open, setOpen] = useState(false)
+  // Aperia: is empty and is not empty take no value, so Value stays in its place, disabled, with the reason (Disabled
+  // With a Reason), as a row with no column yet does.
+  if (takesNoValue(rule.operator)) {
+    const label = operatorsOf(field, rule.operator).find(
+      (each) => each.value === rule.operator
+    )!.label
+    return (
+      <ReasonTooltip reason={takesNoValueReason(label)}>
+        <Select disabled>
+          <SelectTrigger className="w-full" aria-label={`${field.label} value`}>
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+      </ReasonTooltip>
+    )
+  }
   if (field.type !== "enum" && field.type !== "boolean")
     return (
       <div className="min-w-0 [&>*]:w-full">

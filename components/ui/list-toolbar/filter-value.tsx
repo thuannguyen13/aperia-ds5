@@ -14,27 +14,7 @@ import {
   InputGroupText,
 } from "../input-group/input-group"
 import { cn } from "@/lib/utils"
-import type {
-  FilterChoice,
-  FilterField,
-  FilterOperator,
-  FilterRule,
-} from "./filters"
-
-/** The rule with another operator, its values reshaped when it moves to or from a span of days. */
-export function withOperator(
-  rule: FilterRule,
-  operator: FilterOperator
-): FilterRule {
-  if (operator === rule.operator) return rule
-  const values =
-    operator === "between"
-      ? [rule.values[0] ?? "", ""]
-      : rule.operator === "between"
-        ? [rule.values[0] || rule.values[1] || ""].filter(Boolean)
-        : rule.values
-  return { ...rule, operator, values }
-}
+import type { FilterChoice, FilterField, FilterRule } from "./filters"
 
 /**
  * Where a filter's value is picked, by its type: a list of choices (boxes to tick several for an enum, radio buttons

@@ -8,7 +8,7 @@ import { dayOf, dayRangeLabel, formatDate, money } from "@/lib/format"
 /**
  * What a field holds, which sets its operators and the control its value is picked with. Text: contains, does not
  * contain, is, starts with, ends with. Number and money: =, ≠, >, ≥, <, ≤. Enum: is, is not. Day: is, is before, is
- * after, is between. Boolean: is.
+ * after, is between. Boolean: is. Every type but boolean adds is empty and is not empty on a `nullable` field.
  */
 export type FilterType =
   | "text"
@@ -56,6 +56,12 @@ export type FilterField<Row = never> = {
    * screen.
    */
   maxWidth?: false
+  /**
+   * The column can be blank, such as a Created day some rows never got, so advanced filters offer "is empty" and "is
+   * not empty" after its other operators. Neither takes a value. Leave it out on a column that always has a value,
+   * where either would only lead to No Results or to every row. A yes or no column never offers them.
+   */
+  nullable?: boolean
   /** A row's value, for `filterRows`. A list filtered on the server leaves it out. */
   read?: (row: Row) => FilterValue
 }
@@ -77,11 +83,14 @@ export type FilterOperator =
   | "before"
   | "after"
   | "between"
+  | "empty"
+  | "not_empty"
 
 /**
  * A filter that is on: a field, how it compares, and its values, all strings so a filter fits in a page's address.
  * Text and numbers have one value, an enum the choices picked (any of them matches), a boolean "true" or "false", a day
- * one YYYY-MM-DD, and between a From and a To, either one empty to leave that end open.
+ * one YYYY-MM-DD, and between a From and a To, either one empty to leave that end open. Is empty and is not empty
+ * take none: `values: []`.
  */
 export type FilterRule = {
   field: string
@@ -94,7 +103,10 @@ export type FilterRule = {
   id?: string
 }
 
-/** Each type's operators, as a chip reads them ("MC Band is High, Critical"); the first is where a new filter starts. */
+/**
+ * Each type's operators, as a chip reads them ("MC Band is High, Critical"); the first is where a new filter starts.
+ * Is empty and is not empty come last, and only a `nullable` field offers them (`operatorsOf`).
+ */
 export const OPERATORS: Record<
   FilterType,
   readonly { value: FilterOperator; label: string }[]
@@ -105,6 +117,8 @@ export const OPERATORS: Record<
     { value: "equals", label: "is" },
     { value: "starts", label: "starts with" },
     { value: "ends", label: "ends with" },
+    { value: "empty", label: "is empty" },
+    { value: "not_empty", label: "is not empty" },
   ],
   number: [
     { value: "eq", label: "=" },
@@ -113,6 +127,8 @@ export const OPERATORS: Record<
     { value: "gte", label: "≥" },
     { value: "lt", label: "<" },
     { value: "lte", label: "≤" },
+    { value: "empty", label: "is empty" },
+    { value: "not_empty", label: "is not empty" },
   ],
   money: [
     { value: "eq", label: "=" },
@@ -121,16 +137,22 @@ export const OPERATORS: Record<
     { value: "gte", label: "≥" },
     { value: "lt", label: "<" },
     { value: "lte", label: "≤" },
+    { value: "empty", label: "is empty" },
+    { value: "not_empty", label: "is not empty" },
   ],
   enum: [
     { value: "is", label: "is" },
     { value: "is_not", label: "is not" },
+    { value: "empty", label: "is empty" },
+    { value: "not_empty", label: "is not empty" },
   ],
   day: [
     { value: "is", label: "is" },
     { value: "before", label: "is before" },
     { value: "after", label: "is after" },
     { value: "between", label: "is between" },
+    { value: "empty", label: "is empty" },
+    { value: "not_empty", label: "is not empty" },
   ],
   boolean: [{ value: "is", label: "is" }],
 }
@@ -143,6 +165,44 @@ export const newRule = (
   operator: OPERATORS[field.type][0].value,
   values: [],
 })
+
+/** Whether an operator compares with no value: is empty and is not empty. */
+export const takesNoValue = (operator: FilterOperator) =>
+  operator === "empty" || operator === "not_empty"
+
+/**
+ * The operators a field offers: its type's, without is empty and is not empty unless the field is `nullable`. A rule
+ * already on one of those, such as one read from a page's address, keeps it in the list, so its select can show it.
+ */
+export function operatorsOf(
+  field: Pick<FilterField, "type" | "nullable">,
+  current?: FilterOperator
+): readonly { value: FilterOperator; label: string }[] {
+  return OPERATORS[field.type].filter(
+    (each) =>
+      field.nullable || !takesNoValue(each.value) || each.value === current
+  )
+}
+
+/**
+ * The rule with another operator, its values reshaped when it moves to or from a span of days. Moving to or from is
+ * empty or is not empty clears the value, since those take none.
+ */
+export function withOperator(
+  rule: FilterRule,
+  operator: FilterOperator
+): FilterRule {
+  if (operator === rule.operator) return rule
+  if (takesNoValue(operator) || takesNoValue(rule.operator))
+    return { ...rule, operator, values: operator === "between" ? ["", ""] : [] }
+  const values =
+    operator === "between"
+      ? [rule.values[0] ?? "", ""]
+      : rule.operator === "between"
+        ? [rule.values[0] || rule.values[1] || ""].filter(Boolean)
+        : rule.values
+  return { ...rule, operator, values }
+}
 
 let lastId = 0
 /** A new id for a filter row. */
@@ -157,8 +217,9 @@ export const withIds = (rules: readonly FilterRule[]): FilterRule[] =>
     rule.id ? rule : { ...rule, id: `rule-at-${index}` }
   )
 
-/** Whether a filter narrows the list: it has a value to compare with. */
+/** Whether a filter narrows the list: it has a value to compare with, or its operator takes none (is empty). */
 export function isComplete(rule: FilterRule): boolean {
+  if (takesNoValue(rule.operator)) return true
   if (rule.operator === "between") return rule.values.some(Boolean)
   return rule.values.some((value) => value.trim() !== "")
 }
@@ -197,14 +258,16 @@ export function describeValues(
 }
 
 /**
- * What a rule says after its column's name on a chip: "is High, Critical", "from 11/01/2026 to 11/30/2026". A span of
- * days reads "from" and "to", and a span with one end open reads "from 11/01/2026" or "until 11/30/2026". Empty when
- * there is no value.
+ * What a rule says after its column's name on a chip: "is High, Critical", "from 11/01/2026 to 11/30/2026", "is
+ * empty". A span of days reads "from" and "to", and a span with one end open reads "from 11/01/2026" or "until
+ * 11/30/2026". Empty when the rule needs a value and has none.
  */
 export function describeRule(
   field: Pick<FilterField, "type" | "options">,
   rule: FilterRule
 ): string {
+  if (takesNoValue(rule.operator))
+    return rule.operator === "empty" ? "is empty" : "is not empty"
   const values = describeValues(field, rule)
   if (!values) return ""
   if (field.type === "day" && rule.operator === "between") {
@@ -218,12 +281,33 @@ export function describeRule(
   return `${operator?.label ?? ""} ${values}`
 }
 
+// A row's day as YYYY-MM-DD, or null when it has none it can read: nothing, an invalid Date, or text that does not start
+// with a day.
 const asDay = (raw: FilterValue) =>
   raw instanceof Date
-    ? dayOf(raw)
-    : typeof raw === "string" && raw
+    ? Number.isNaN(raw.getTime())
+      ? null
+      : dayOf(raw)
+    : typeof raw === "string" && /^\d{4}-\d{2}-\d{2}/.test(raw)
       ? raw.slice(0, 10)
       : null
+
+/** Whether a row's value is blank, for is empty and is not empty. 0 and false are values. */
+function isBlank(type: FilterType, raw: FilterValue): boolean {
+  if (raw == null) return true
+  switch (type) {
+    case "day":
+      return asDay(raw) === null
+    case "number":
+    case "money":
+      return raw === ""
+    case "enum":
+      if (Array.isArray(raw)) return raw.length === 0
+      return typeof raw === "string" && raw.trim() === ""
+    default:
+      return typeof raw === "string" && raw.trim() === ""
+  }
+}
 
 /** Whether one row's value passes a complete rule. DataTable filters its columns with it. */
 export function matches(
@@ -231,6 +315,10 @@ export function matches(
   rule: FilterRule,
   raw: FilterValue
 ): boolean {
+  if (takesNoValue(rule.operator)) {
+    const blank = isBlank(type, raw)
+    return rule.operator === "empty" ? blank : !blank
+  }
   const [first = "", second = ""] = rule.values
   switch (type) {
     case "enum": {

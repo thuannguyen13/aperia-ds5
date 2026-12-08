@@ -4,6 +4,7 @@
 
 ### New
 
+- **Filters, is empty and is not empty:** a filter field with `nullable: true` offers "is empty" and "is not empty" in advanced filters, after its other ways to compare, for every kind of column but yes or no. Neither takes a value (`values: []`), so Value is disabled with the reason "Is empty takes no value.", and a phone's step shows Operator alone. Blank means no value, text with only spaces, no choices, or a day that cannot be read; 0 is a value. `OPERATORS` lists both for every type but boolean, so an app that builds its own filter from it shows them only on a column that can be blank.
 - **`SheetAction`:** an action that changes how a sheet is shown, such as Open in Split View, in `SheetHeader` just before the ×, as a ghost `size="sm"` button with an icon and a label. The app lint rule `button-size-in-context` allows that small button there.
 - **Created and Updated:** a record shows who added and last changed it as two properties, Created and Updated, each written by `recordEvent(moment, by)` from `aperia-ds5/format`, such as "11/03/2026 02:05 PM CST · Dana Whitfield". The app lint warning `aperia-ds5/record-event-labels` flags Created By, Last Updated and the like.
 - **Lint (app config):** a warning, `aperia-ds5/lone-toolbar-actions`, for a `ListToolbar` that holds only actions: put them at the end of the card's title row or the tabs row.
@@ -15,6 +16,7 @@
 
 ### Changed
 
+- **Day filters:** a row's day that does not start with YYYY-MM-DD, or an invalid `Date`, now passes no day filter, as a missing day did; it was compared as text.
 - **Tabs:** a row of tabs wider than its container, such as two long labels in a card on a phone, stays inside the container and scrolls its tabs sideways, with no scrollbar. The selected tab scrolls into view when the page opens and as users select it. A row that fits looks as before. The line variant's underline sits 2px higher, inside the row.
 - **Placement:** one rule places every control, not only actions: a date range or a switch between layouts goes at the end of the nearest row that heads what it changes, such as a card's title or the tabs row, and a control that sets a scope stays out of the list toolbar. Overview adds what to do when no rule covers a case.
 - **Menus:** a label over a group of choices is regular weight, no longer medium, in Dropdown Menu, Command and Sort, as Select's already was. Its size and muted color still set it apart.

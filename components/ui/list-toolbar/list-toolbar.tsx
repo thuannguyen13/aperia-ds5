@@ -52,16 +52,18 @@ import { OwnBodyContext } from "@/components/ui/sheet/own-body"
 import { SheetBar } from "@/components/ui/sheet/sheet-bar"
 import { cn } from "@/lib/utils"
 import { FilterBuilder } from "./filter-builder"
-import { FilterValueEditor, withOperator } from "./filter-value"
+import { FilterValueEditor } from "./filter-value"
 import {
-  OPERATORS,
   describeRule,
   describeValues,
   isComplete,
   newRule,
+  operatorsOf,
   ruleId,
   ruleOn,
+  takesNoValue,
   withIds,
+  withOperator,
   withRule,
   type FilterChoice,
   type FilterField,
@@ -829,7 +831,8 @@ function Summary({ label, value }: { label: string; value: string }) {
 
 /**
  * One filter's step on a phone. Aperia: the two parts of a filter as labeled fields, as the desktop row's headings name
- * them: Operator, a select, when the column has more than one way to compare, then Value.
+ * them: Operator, a select, when the column has more than one way to compare, then Value. Is empty and is not empty
+ * take no value, so under them the step holds Operator alone.
  */
 function RuleEditor({
   field,
@@ -841,7 +844,7 @@ function RuleEditor({
   onChange: (rule: FilterRule) => void
 }) {
   const id = useId()
-  const operators = OPERATORS[field.type]
+  const operators = operatorsOf(field, rule.operator)
   const choices = field.type === "enum" || field.type === "boolean"
   const value = (
     <FilterValueEditor
@@ -876,7 +879,7 @@ function RuleEditor({
           </Select>
         </Field>
       )}
-      {choices ? (
+      {takesNoValue(rule.operator) ? null : choices ? (
         // A list of choices is a group, named by its legend.
         <FieldSet>
           <FieldLegend id={`${id}-value`} variant="label">
