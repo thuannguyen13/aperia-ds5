@@ -5,6 +5,7 @@ import { TokenPill } from "./token-pill"
 import { cn } from "aperia-ds5/utils"
 import { Unstyled } from "@storybook/addon-docs/blocks"
 import {
+  Button,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -1189,6 +1190,17 @@ export function SkillDoc({
               >
                 {guidance.title}
               </SkillLink>
+            </p>
+          )}
+          {/* The page as Markdown, the text llms-txt.mjs serves beside the build, for a reader who wants the text. The
+              docs render in Storybook's iframe at the site's root, so the relative path reaches llms/ there. */}
+          {fileText(here) !== undefined && (
+            <p className="skip-toc mt-3 mb-0">
+              <Button variant="link" size="xs" className="-mx-2" asChild>
+                <a href={`llms/${here}`} target="_blank" rel="noreferrer">
+                  View as Markdown
+                </a>
+              </Button>
             </p>
           )}
           {notice && <div className="skip-toc mt-6">{notice}</div>}
