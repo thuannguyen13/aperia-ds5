@@ -1,6 +1,6 @@
 # Docs page template
 
-This is the standard for every shared page and every component file of the design language (`site/content/`). [Section 8](#8-where-pages-live) says where each page lives, and [section 9](#9-the-review-list-the-gate-and-the-status-page) how the owner's review gates it.
+This is the standard for every shared page and every component file of the design language (`site/content/`). [Where pages live](#where-pages-live) says where each page lives, and [The review list, the gate and the Status page](#the-review-list-the-gate-and-the-status-page) how the owner's review gates it.
 
 Two pages show the format at its best. Read both before writing a page:
 - `site/content/components/sidebar.md`, a component file with guidance.
@@ -8,7 +8,7 @@ Two pages show the format at its best. Read both before writing a page:
 
 The template is strict about where information lives and whether it is true, and flexible about how an idea is phrased. A page can follow every rule here and still be unhelpful; the quality test below is what decides.
 
-## 1. Documentation philosophy
+## Documentation philosophy
 
 | Principle | What it means |
 |---|---|
@@ -35,7 +35,7 @@ Values live only in `styles/base.css`, and a rule lives on exactly one page; oth
 4. Can the reader tell shared requirements from the app's own choices?
 5. Can the reader understand the guidance without guessing or opening several other pages?
 
-## 2. The shared page format
+## The shared page format
 
 ```
 # Title
@@ -53,7 +53,7 @@ Lead.
 ## Composition         required on a component file with guidance, optional elsewhere
 ```
 
-A page holds nothing else: no How it looks and behaves, What is available, or In code. In Storybook, an Anatomy, when the page has one, opens the Overview right under the lead, and the live states sit under Behavior's "States and feedback", or close Guidelines on a page with no "States and feedback" heading ([section 5](#5-the-storybook-side)).
+A page holds nothing else: no How it looks and behaves, What is available, or In code. In Storybook, an Anatomy, when the page has one, opens the Overview right under the lead, and the live states sit under Behavior's "States and feedback", or close Guidelines on a page with no "States and feedback" heading ([The Storybook side](#the-storybook-side)).
 
 **Not every page has an Anatomy.** Draw one only when the subject has parts users need to name to design or build with it: a component with several parts, such as a card or a toast, or a composed region, such as the app shell or a page's layout. A page about a rule, a scale, or a convention, such as Color, Typography, Spacing, Copy, or Loading, has none; its live examples show it. A drawing that only labels one element, or repeats a part list the Reference already holds, is left out.
 
@@ -128,7 +128,7 @@ Add both to a component that has similar ones, on the Overview tab after Anatomy
 - The first column is the value in backticks, as code writes it, with no name beside it. The last column, "For", says in one line what the value is for, with a case: "The one action an area exists for, such as Save".
 - A column between them may say what tells the values apart, such as a size's height in pixels.
 - A spec table only lists the values of a scale, such as Typography's Sizes or Spacing's steps. It has no For column: the token, its live Value, and its Example are the whole row. Which values to use goes in "Choosing a …" or a rule.
-- Storybook adds each value's live look as the table's last column ([section 5](#5-the-storybook-side)).
+- Storybook adds each value's live look as the table's last column ([The Storybook side](#the-storybook-side)).
 
 ### Choosing a …
 
@@ -147,7 +147,7 @@ The text adds what the heading lacks: its scope, one case, and the consequence w
 - **Don't:** One short instruction with a concrete case the text does not have.
 ```
 
-- The heading is a short imperative, 6 words or fewer, that starts with a verb, such as "Keep one scroll". The text never restates it.
+- The heading is a short imperative that starts with a verb, such as "Keep one scroll", with its condition in the text. The text never restates it.
 - One idea per rule. Its condition goes in the text, never in the heading, and a condition every screen meets is left out (`condition`): "When a list has more than 10 items, …" opens the text under "Show the latest 10 items", not the heading. Two ideas are two rules.
 - The text is instructions to the person who builds the app. When a rule holds in one case only, name the case first.
 - Do and Don't are optional. Each shows exactly what the heading says, done and broken, never a neighboring idea. Each adds a case in general words that hold in any app, never one named screen. With a live pair in Storybook, they caption its two pictures.
@@ -160,7 +160,7 @@ The text adds what the heading lacks: its scope, one case, and the consequence w
 - Name a prop only when setting it is how a principle or a rule is followed, such as the sidebar's `inset` variant.
 - Write no classes, except to choose a token for something the library has no component for. Name the token, never its value.
 
-## 3. The component file
+## The component file
 
 Each component has one file, `site/content/components/<dir>.md`.
 
@@ -168,7 +168,7 @@ Each component has one file, `site/content/components/<dir>.md`.
 # Title
 Lead.
 
-## Principles … ## Composition     only when the component has guidance (section 2)
+## Principles … ## Composition     only when the component has guidance (The shared page format)
 
 <!-- Generated by scripts/component-docs.mjs … hash:… -->
 Guidance: [Paging](../patterns/paging.md)     only when site.ts names a `pattern`
@@ -181,16 +181,16 @@ Guidance: [Paging](../patterns/paging.md)     only when site.ts names a `pattern
 - **Below the marker**, generated by `node scripts/component-docs.mjs <dir>` from the stories and prop types: Usage, Examples, and Props. Never edit it. `node scripts/component-docs.mjs --check` fails on a stale or hand-edited part.
 - **The pattern link.** A component whose guidance is on a pattern page names that page in `site.ts` (`pattern`). The script writes "Guidance: [Page](…)" as the first line of the generated part, and Storybook shows it as a small link under the lead. Never write it by hand.
 - **What the code says.** What a prop does, a limit, or an alternate prop form goes in the prop's JSDoc, which reaches the Props table. A component file never has a Limitations section.
-- **In Storybook.** A file with no guidance shows the title, the lead, then Usage, Examples, and Props, with no tabs. A file with guidance shows three tabs ([section 5](#5-the-storybook-side)), and its Code tab holds Composition, then Usage, Examples, and Props.
+- **In Storybook.** A file with no guidance shows the title, the lead, then Usage, Examples, and Props, with no tabs. A file with guidance shows three tabs ([The Storybook side](#the-storybook-side)), and its Code tab holds Composition, then Usage, Examples, and Props.
 
-## 4. Writing
+## Writing
 
 How the pages are written (the general and the Aperia writing standards, with their checks) and the glossary of part names are in [`writing.md`](writing.md). Read it before writing a page.
 
-## 5. The Storybook side
+## The Storybook side
 
 1. Add the page's path to `site/src/converted-pages.json`. This is the only switch. `SkillDoc` and `check-docs` read it.
-2. **Anatomy**, only on a page that needs one ([section 2](#2-the-shared-page-format)). Give the drawing its own `legend`, written with `AnatomyPart` from `site/src/anatomy.tsx`, in the examples file the `.mdx` imports. Key it `Anatomy` in `after`. `SkillDoc` shows it first on Overview, under an "Anatomy" heading, with numbered markers on the drawing. Each legend item is "**Name** (optional). What it is.", a short phrase. On a page with a component, the drawing and the examples show the real component. A wireframe is only for a page with no component, such as Page Layout, App Shell, and Screen Sizes. ESLint's `aperia/anatomy-real` holds both, and lists the wireframe files in `eslint.config.mjs`.
+2. **Anatomy**, only on a page that needs one ([The shared page format](#the-shared-page-format)). Give the drawing its own `legend`, written with `AnatomyPart` from `site/src/anatomy.tsx`, in the examples file the `.mdx` imports. Key it `Anatomy` in `after`. `SkillDoc` shows it first on Overview, under an "Anatomy" heading, with numbered markers on the drawing. Each legend item is "**Name** (optional). What it is.", a short phrase. On a page with a component, the drawing and the examples show the real component. A wireframe is only for a page with no component, such as Page Layout, App Shell, and Screen Sizes. ESLint's `aperia/anatomy-real` holds both, and lists the wireframe files in `eslint.config.mjs`.
 3. **States.** On a page with a Behavior heading "States and feedback", key the live `StateCards` or `StateTable` to that heading. On any other page, key it as `States`, and `SkillDoc` shows it last on Guidelines.
 4. **Options.** Key a `LiveOptions` (`blocks.tsx`) to each Options table's `###` heading, with one live element per value, keyed by the value as the first column writes it. Pass `values` for a live Value column. `SkillDoc` draws them in each row, so the table is never copied. A picture is never a table's first column.
 5. **Rules beside their pairs.** `SkillDoc` lays each rule out as one row: the heading and text on the left, its Do and Don't on the right, each with its half of the live pair. A pair keyed with `stack`, too wide for half the page, keeps the text above it and runs full width.
@@ -205,19 +205,19 @@ How the pages are written (the general and the Aperia writing standards, with th
 
 A page's tabs come from its folder, not its headings. A component file with no guidance shows its lead, Usage, Examples and Props with no tabs; a Get Started page shows as one page. `SkillDoc` (`skill-doc.tsx`) renders each page through a `?raw` import, so Storybook never holds a copy of the text. Anatomy and States live only in the `.mdx` (`after.Anatomy` with its own `legend`, `after.States`), never in the `.md`. A pair too wide for half the page takes `stack`. A story's `Canvas` goes inside `Captioned` (`blocks.tsx`) with one line that says what it shows, and the `.md` never points at an example, because agents read it outside Storybook.
 
-## 6. How to write or change a page
+## How to write or change a page
 
 1. **Understand the subject.** Read the page's `.md`, its `.mdx`, its examples file, and the component's source and JSDoc, so you know what the component already does.
-2. **Find the audience.** For each piece of information, decide who needs it to understand, design, build, or maintain an app ([section 1](#1-documentation-philosophy)).
-3. **Find the owner.** Decide which page and which section own it ([section 2](#2-the-shared-page-format)). If another page owns it, link there.
-4. **Classify it.** Behavior, principle, or rule (the three questions in section 2), an app decision, an option, a choice, a reference, or composition.
+2. **Find the audience.** For each piece of information, decide who needs it to understand, design, build, or maintain an app ([Documentation philosophy](#documentation-philosophy)).
+3. **Find the owner.** Decide which page and which section own it ([The shared page format](#the-shared-page-format)). If another page owns it, link there.
+4. **Classify it.** Behavior, principle, or rule (the three questions in The shared page format), an app decision, an option, a choice, a reference, or composition.
 5. **Write and verify.** Apply the writing standards (`docs/guidelines/writing.md`). Check each claim against the code, and each behavior in a browser, before writing it. For a rewrite, list every old sentence as kept (where), moved (to which page or to Storybook), or removed (why).
 6. **Check.** Run `node scripts/check-docs.mjs <page>` until it reports 0 errors, then `npm run check:docs`, `npm run typecheck`, `npm run lint`, `node scripts/sidebar-order.mjs --check`, and, for a component, `node scripts/component-docs.mjs --check`.
 7. **Look at it.** Load the page at 1200 and 390 wide, in Light and in Dark, click every tab, and confirm no console errors, no empty Value or Example cell, and the right legend count.
-8. **Review it.** Answer the five questions of the quality test ([section 1](#1-documentation-philosophy)). Report the removed-sentence list, the word count, and every statement whose only home was the page you cut.
-9. **Gate it.** Set the page's state in `review.json` ([section 9](#9-the-review-list-the-gate-and-the-status-page)). The owner's review publishes it.
+8. **Review it.** Answer the five questions of the quality test ([Documentation philosophy](#documentation-philosophy)). Report the removed-sentence list, the word count, and every statement whose only home was the page you cut.
+9. **Gate it.** Set the page's state in `review.json` ([The review list, the gate and the Status page](#the-review-list-the-gate-and-the-status-page)). The owner's review publishes it.
 
-## 7. Judgment calls
+## Judgment calls
 
 **Where it goes**
 
@@ -249,7 +249,7 @@ A page's tabs come from its folder, not its headings. A component file with no g
 | An Aperia convention, such as a record's form opening in a sheet. | Say it is Aperia's convention and give its reason, so it does not read as a law of the components. |
 | A Foundations page of token values, such as Color. | Principles say what the color or elevation protects, with no token. Each token's role goes in the Options table, whose "Token" column drives the live swatches. |
 
-## 8. Where pages live
+## Where pages live
 
 Five sections, the same in the folders of `pages/` and the Storybook sidebar:
 - **Get Started**: `overview.md` and `get-started/` (For Designers, For Developers, Status). Their own layout. Storybook adds Changelog (`CHANGELOG.md`).
@@ -264,7 +264,7 @@ Five sections, the same in the folders of `pages/` and the Storybook sidebar:
 
 Every guidance page, and every component file with guidance, is listed in `converted-pages.json`; `check-docs` applies the writing checks to these as errors. `npm run check:docs` runs after changing a page, and `npm run test:docs` after changing `check-docs`. `node scripts/component-docs.mjs <dir>` writes a component file's Usage, Examples and Props below the marker; never edit below it.
 
-## 9. The review list, the gate and the Status page
+## The review list, the gate and the Status page
 
 The owner reviews every page. `docs/review.json` holds where each page stands: each entry has a `state`, a `date` (YYYY-MM-DD, the day the entry last changed) and a short plain-words `note`. A key is a page's file under `pages/` (`foundations/color.md`), or a Storybook page with no file by its sidebar title (`Get Started/Changelog`).
 

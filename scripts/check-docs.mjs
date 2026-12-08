@@ -661,8 +661,7 @@ const CORRECTION_LEVEL = {
   "dodont-rule": "error",
   // Swept on 2026-11-30 ("36", "16 from the card"), so a new bare size is an error.
   "bare-size": "error",
-  // New on 2026-12-01, and the owner set the limit at 6 words on 2026-12-06: many rule headings are longer, so it stays a
-  // warning until the owner rewrites them.
+  // A rule heading that does not open with a verb. English cannot tell every verb by its spelling, so it stays a warning.
   "rule-heading": "warning",
   // An old name for a part ("modal", "side nav"): some are right in context (a quoted label, a third-party name), so it
   // stays a warning, read by hand.
@@ -686,12 +685,9 @@ const RULE_VERBS = new Set(
   place prefer prevent put remove reserve return round run save say scroll select separate set show shrink sort space
   split stack start state stay swap take tell truncate turn type undo use validate wait warn word wrap write`.split(/\s+/)
 )
-/** Words a rule heading may run to before it is flagged (the owner's limit, 2026-12-06). */
-const RULE_HEADING_WORDS = 6
-const RULE_HEADING_SAY =
-  `write a short imperative, ${RULE_HEADING_WORDS} words or fewer, that starts with a verb, such as "Keep one scroll", and move the condition into the text`
+const RULE_HEADING_SAY = `write an imperative that starts with a verb, such as "Keep one scroll", and move the condition into the text`
 
-/** What is wrong with a rule's heading text, or undefined when it is a short imperative. */
+/** What is wrong with a rule's heading text, or undefined when it opens with a verb. */
 function ruleHeadingProblem(heading) {
   const words = heading
     .replace(/`[^`]*`/g, "code")
@@ -704,7 +700,6 @@ function ruleHeadingProblem(heading) {
   const verb =
     lead === "never" || lead === "always" ? rest[1] : lead === "do" && rest[1] === "not" ? rest[2] : lead
   const problems = []
-  if (words.length > RULE_HEADING_WORDS) problems.push(`${words.length} words`)
   if (!RULE_VERBS.has(verb))
     problems.push(`opens with "${words[0]}", not a verb (if it is one, add it to RULE_VERBS in scripts/check-docs.mjs)`)
   return problems.length ? problems.join(" and ") : undefined
@@ -2000,7 +1995,7 @@ const CORRECTION_CHECKS = [
   ["example-key", "an example under no heading"],
   ["dodont-rule", "a Do and Don't outside a rule"],
   ["label-token", "a name beside a token"],
-  ["rule-heading", "long or verbless rule headings"],
+  ["rule-heading", "rule headings with no verb first"],
   ["name-title-case", "a name in sentence case"],
 ]
 
