@@ -47,6 +47,32 @@ test.describe("With a mouse", () => {
   })
 })
 
+// A label starts where its choices start: its content edge (its left plus its left padding) is the options' content
+// edge, the icon of an option that has one or its words. Select's label once sat 2px left of its options.
+const contentLeft = (element: Element) =>
+  element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft)
+
+test.describe("With a mouse, where it starts", () => {
+  test.use(MOUSE)
+  test("A label over a group of choices starts where its choices start", async ({ page }) => {
+    const menus: [string, string, string | null, string, string][] = [
+      ["Dropdown Menu", "default", "button", "[data-slot=dropdown-menu-label]", "[data-slot=dropdown-menu-item]"],
+      ["Select", "with-groups", "combobox", "[data-slot=select-label]", "[data-slot=select-item]"],
+      ["Combobox", "with-groups", "combobox", "[data-slot=combobox-label]", "[data-slot=combobox-item]"],
+      ["Command", "default", null, "[cmdk-group-heading]", "[data-slot=command-item]"],
+    ]
+    for (const [name, story, trigger, label, item] of menus) {
+      await openStory(page, componentStory(name, story))
+      if (trigger) await page.getByRole(trigger as "button").first().click()
+      await expect(page.locator(item).first()).toBeVisible()
+      await settle(page)
+      const labelEdge = await page.locator(label).first().evaluate(contentLeft)
+      const itemEdge = await page.locator(item).first().evaluate(contentLeft)
+      expect(Math.round(labelEdge), `${name}: the label's start against its options'`).toBe(Math.round(itemEdge))
+    }
+  })
+})
+
 test.describe("On a phone", () => {
   test.use(PHONE)
   test(SENTENCE + " (Sort's sheet)", async ({ page }) => {

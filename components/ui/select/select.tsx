@@ -186,7 +186,8 @@ function SelectLabel({
     <SelectPrimitive.Label
       data-slot="select-label"
       className={cn(
-        "px-1.5 py-1 text-xs text-muted-foreground",
+        "px-2 py-1 text-xs text-muted-foreground",
+        // Aperia: the label starts where the options do (their pl-2), so the group reads as one column.
         // Aperia: a label that is only text ends in "…", as the options do.
         isTextOnly(children) && "truncate",
         className
