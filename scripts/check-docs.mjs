@@ -1886,6 +1886,30 @@ function checkPage(file, text, ctx) {
     }
   }
 
+  // SKILL.md links a page, never a section of it: the agent reads the whole page, and a section named here is a second
+  // place to fix when the page renames it. Caught: an anchor on a page's URL, a section named after the link,
+  // "([Card](…), When not to use)" or "[App Shell](…), Choosing a place, says", and "the … rule on [Page](…)". A link
+  // whose text is a section's name, "[When no rule covers a case](…/overview.md)", reads like any link and is not caught.
+  if (file === "SKILL.md") {
+    const page = String.raw`\]\(https?:\/\/[^)\s]+\/llms\/[^)\s#]+\.md`
+    const sectionAfter = new RegExp(String.raw`\(\[[^\]]+${page}\), (?!\[)[^()|]+\)|${page}\), [A-Z][^,()|]*, says`)
+    for (const line of lines) {
+      if (line.kind === "code" || line.kind === "front") continue
+      const text = line.text.replace(/`[^`]*`/g, "")
+      if (
+        /\/llms\/[^)\s]+\.md#/.test(text) ||
+        sectionAfter.test(text) ||
+        /\bthe [\w' -]+ rule on \[/.test(text)
+      )
+        add(
+          line.n,
+          "error",
+          "link",
+          "SKILL.md names a section of a page: link the page only, as ([Card](…/card.md)); the agent reads the whole page"
+        )
+    }
+  }
+
   // Links to the hosted pages, in a link or a code span: each URL under SITE_URL/llms must reach a file the docs site
   // publishes (scripts/llms-txt.mjs), so an agent that fetches it gets the page. In SKILL.md, a URL of the hosted
   // pages on any other address is an error too, such as one left on an old address after the site moved.
