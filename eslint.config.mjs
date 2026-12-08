@@ -94,7 +94,7 @@ export default defineConfig([
 
   // Local rules that need no type information, on every UI file: a split at the page column's step, `required` rather
   // than a guard on a Toggle Group, and a radio or checkbox in its Field row. Apps get the same three through
-  // eslint-config/.
+  // eslint-app/.
   {
     files: UI,
     plugins: { aperia },

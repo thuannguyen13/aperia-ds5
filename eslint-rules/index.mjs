@@ -1,5 +1,5 @@
 // Local ESLint rules for this repo, used by `eslint.config.mjs` as the `aperia` plugin. The rules that apps need are
-// also registered in `eslint-config/index.mjs` (the list there is the one that counts), so they ship in the package
+// also registered in `eslint-app/index.mjs` (the list there is the one that counts), so they ship in the package
 // (package.json `files`), with `no-hand-built-control`, whose class reader `no-size-override` imports.
 import anatomyReal from "./anatomy-real.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"

@@ -1,5 +1,5 @@
 // The code samples that tell apps how to use aperia-ds5 lint clean against the ESLint config the package ships to
-// apps (eslint-config/index.mjs, `aperia-ds5/eslint`), so a sample never shows what an app's lint then rejects (2026-12-06:
+// apps (eslint-app/index.mjs, `aperia-ds5/eslint`), so a sample never shows what an app's lint then rejects (2026-12-06:
 // README's DataTable sample passed `noun`, which the app config errors on).
 //
 //   node scripts/check-readme-samples.mjs    lints every ```tsx, ```ts and ```jsx fence of the files in SAMPLE_FILES
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url"
 import { ESLint } from "eslint"
 import tseslint from "typescript-eslint"
 
-import appConfig from "../eslint-config/index.mjs"
+import appConfig from "../eslint-app/index.mjs"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
