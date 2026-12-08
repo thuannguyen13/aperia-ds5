@@ -1,17 +1,20 @@
 # Writing
 
-How the docs are written: the docs pages, `SKILL.md`, the changelog, story captions, legends and JSDoc. UI text inside an app follows the public [Copy](../../site/content/foundations/copy.md) page instead.
+This document says how the docs in this project are written. Text inside an app follows the public [Copy](../../site/content/foundations/copy.md) page instead.
 
-## Six standards
+## General writing standards
 
 1. **Write naturally.** Use everyday English, the way a designer who knows the system would explain it to a colleague. Give every verb a subject that can do it: spacing follows a grid; it does not place elements on one. Avoid stacks of nouns ("the sizes of elements", not "part sizes"). Read each sentence aloud, and rewrite what sounds unnatural.
 2. **Lead with the point.** State the decision, instruction, or fact first, and the reason after it. A reason is what goes wrong, given only when a reader would ask why, such as "A part that scrolls on its own catches the mouse wheel." Start a sentence with the actual part of the interface, not an abstract concept.
 3. **Be specific.** Name the actual element or behavior, and describe it in physical terms when they are accurate: "sits over", "lines up with", "moves with". Use a concrete example after "such as" to show the rule it sits under. Never write "the rest", "the system", or an "it" that could mean two things, and introduce a thing before calling it "the".
 4. **Say each idea once.** One idea per sentence, and no restating it in other words, in the next sentence, or in the lead. Keep sentences short, but never drop a technical distinction the reader needs.
 5. **Write for the reader's next decision.** Say what to choose, when, and why. Let the section show how binding a statement is, so leave out "should", "might", "try to", "consider", "recommended", and "required". Keep "always", "never", and "every" for rules with no exception, and when a statement has exceptions, scope it to what it covers and name them.
-6. **Use one name for each thing.** Take the name from the shared part names (below), use the term designers and developers already share, and add no new term when an ordinary word is precise.
+6. **Use one name for each thing.** Take the name from the glossary (below), use the term designers and developers already share, and add no new term when an ordinary word is precise.
+7. **Name a section for what it holds.** Use the plain name readers already know, such as "Glossary", over a coined one, such as "Shared part names". Leave a count out of a heading, such as "Six standards", since it goes stale when an item is added.
 
-## House style
+There is no word limit. Before a change is done, reread it and ask whether it is concise, whether it is clear, and whether it gives the reader enough to act on. Cut what fails the first two, and add what fails the third, and never cut a real rule to make a page shorter.
+
+## Aperia writing standards
 
 Aperia's own decisions. Each one marked with a check is enforced by `check-docs` (`npm run check:docs`). The checks for credits to another design system (`reference-credit`), contractions (`contraction`), "people" (`people-user`), old part names (`part`) and "edge" for a border (`edge-border`) also run on `README.md` and `SKILL.md`.
 
@@ -36,21 +39,7 @@ Aperia's own decisions. Each one marked with a check is enforced by `check-docs`
 | Every size has its unit, such as "16px". | `bare-size` |
 | UI copy in a page or an example follows [Copy](../../site/content/foundations/copy.md), built on Aperia's UI Style Guide V4.3. | |
 
-## Markdown
-
-Markdown is one line per paragraph, list item and table row, in a blockquote too; never break a sentence at a column. `npm run check:docs` fails on a broken line, and `node scripts/check-md-wrap.mjs --fix` joins them.
-
-## What is an error and what is a warning
-
-| Level | What it covers | In `check-docs` |
-|---|---|---|
-| Structure | One home per fact, the right section, links that resolve, claims true of the code, shared choices apart from the app's | Errors |
-| House style | The table above | Errors, once every page is fixed; a new check starts as a warning |
-| Editorial | Sentence length (over 30 words, `long`), page length (about 400 words for a component's guidance, 600 for any other page), repeated phrasing (`repeated`), a rule with no live example | Warnings, for judgment |
-
-A 32-word sentence that explains a complex interaction accurately is better than two short ones that lose the distinction. Never cut a real rule to meet a length.
-
-## Shared part names
+## Glossary
 
 One name for each part, on every page. The left column is the name to use; the right column lists words a converted page replaces.
 

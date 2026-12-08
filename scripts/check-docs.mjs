@@ -7,7 +7,7 @@
 // An error breaks the standard for certain. A warning is worth a look but can be right as it is (a rule with no live
 // example yet, a section a page adds of its own). It exits 1 when any error is found.
 // The pages listed in site/src/converted-pages.json also get the writing checks of
-// docs/guidelines/writing.md as errors: hedge words, contractions, sentences over 30 words, colons inside a sentence, a numbered rule,
+// docs/guidelines/writing.md as errors: hedge words, contractions, colons inside a sentence, a numbered rule,
 // and a lead that names props, ARIA, or values. Rules have no numbers, so a citation by page and number ("Page Layout
 // 5") is an error on every page: a page links the page that owns a rule and names the rule in words.
 // scripts/check-docs.test.mjs holds a fail case and a pass case for each check (node --test scripts/check-docs.test.mjs).
@@ -130,12 +130,6 @@ const MOVED = {
 const STORYBOOK_ONLY = ["Anatomy", "States"]
 /** Sections whose bullets name the same alternative on several pages, so a repeated sentence there is right. */
 const ALTERNATIVES = ["When to use", "When not to use"]
-/**
- * Word targets for a converted page: not hard limits, a warning past them. A complete component file with Options and
- * several rules runs to about 1,600 words above its generated marker (the approved Button page), so the ceiling sits
- * above that and flags only a runaway page.
- */
-const TARGET_WORDS = { components: 1800, default: 600 }
 /** A Tailwind class or a token in backticks, such as `p-4`, `gap-5`, `max-w-360`, or `--sidebar-width`. */
 const CLASS_OR_TOKEN =
   /^(?:--[a-z][\w-]*|-?(?:p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|max-w|min-h|max-h|rounded|shadow|ring|border|text|bg|font|leading|tracking|inset|top|right|bottom|left|z|opacity|duration|ease|grid-cols)-[\w./\[\]%-]+|@[\w-]+:[\w-]+)$/
@@ -375,7 +369,6 @@ const VERDICT_NAME =
 const HARD_CODED =
   /(?<![\w.-])\d+(?:\.\d+)?\s?(?:px|rem|ms)\b|(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|(?=[0-9]*[a-f])[0-9a-f]{3})\b/gi
 
-const LONG = 30
 const VAGUE = [
   [/\bthe rest\b/gi, 'say what it is ("every entry", "the other filters")'],
   [/\bthe system\b/gi, 'name the thing ("the app", "an import")'],
@@ -429,7 +422,7 @@ const HEDGE =
 const COMPONENT_NAME =
   /^(?:<[A-Z]\w*\s*\/?>|[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)*)$/
 const ARIA = /\baria-[\w-]+|\brole=|\bARIA\b/g
-/** Words people used for a part before the shared names (docs/guidelines/writing.md#shared-part-names), safe to flag without reading the context. */
+/** Words people used for a part before the shared names (docs/guidelines/writing.md#glossary), safe to flag without reading the context. */
 const PART_NAMES = [
   [/\bside ?nav\b|\bleft panel\b/gi, "sidebar"],
   [/\bnav(?:igation)? items?\b/gi, "entry"],
@@ -458,13 +451,6 @@ function checkPartNames(masked, at, add) {
 /** What follows a number that is a quantity, not a rule's number: "Sort 2 options". */
 const UNIT =
   /^\s*(?:px|rem|ms|%|times|columns?|items?|rows?|options?|cards?|tiles?|lines?|pixels?|days?|minutes?|seconds?)\b/i
-
-/** Words as a reader meets them: quoted UI text and code spans count, link targets do not. */
-const wordCount = (text) =>
-  text
-    .replace(/\]\([^)]*\)/g, "]")
-    .split(/\s+/)
-    .filter((w) => /\w/.test(w)).length
 
 /** The cells of a table row, each with its text; the divider row has none. */
 function cellsOf(line) {
@@ -532,16 +518,6 @@ function checkWriting(lines, blocks, add, file) {
         "colon",
         `colon in a table cell: "${context(u.raw, m.index)}"`
       )
-    for (const { text: sentence, at: offset } of sentenceSpans(masked)) {
-      const words = wordCount(u.raw.slice(offset, offset + sentence.length))
-      if (words > LONG)
-        add(
-          u.n,
-          "warning",
-          "long",
-          `${words} words in a table cell (the limit is ${LONG}): "${u.raw.slice(offset, offset + 50).trim()}…"`
-        )
-    }
   }
 }
 
@@ -1735,7 +1711,7 @@ function checkPage(file, text, ctx) {
       for (const m of masked.matchAll(pattern))
         add(lineAt(block, m.index), "error", "vague", `"${m[0]}": ${say}`)
 
-    // Sentences: long ones, an "It" or "This" whose referent is unclear, and sentences other pages repeat.
+    // Sentences: an "It" or "This" whose referent is unclear, and sentences other pages repeat.
     const lead = masked.match(
       /^\s*(?:(?:[-*+]|\d+\.)\s+)?(?:\*\*(?:Do|Don['’]t|Before|After):\*\*\s*)?/
     )[0].length
@@ -1743,22 +1719,6 @@ function checkPage(file, text, ctx) {
     for (const { text: sentence, at } of sentenceSpans(prose)) {
       const offset = lead + at
       const original = raw.slice(offset, offset + sentence.length)
-      // Words as a reader meets them: quoted UI text and code spans count, link targets do not.
-      const words = original
-        .replace(/\]\([^)]*\)/g, "]")
-        .split(/\s+/)
-        .filter((w) => /\w/.test(w)).length
-      if (guidance && words >= LONG)
-        add(
-          lineAt(block, offset),
-          // A long sentence is editorial, not structural (owner, 2026-11-29): a warning, for judgment.
-          "warning",
-          "long",
-          `${words} words${words > LONG && CONVERTED.has(file) ? ` (the limit is ${LONG})` : ""}: "${raw
-            .slice(offset, offset + 70)
-            .replace(/\s+/g, " ")
-            .trim()}…"`
-        )
       if (
         guidance &&
         /^(It|This|These)\b/.test(sentence) &&
@@ -1838,21 +1798,6 @@ function checkPage(file, text, ctx) {
             : `${items} principles (three to six, each a decision every app shares)`
         )
     }
-    const words = lines
-      .filter((l) => ["prose", "table", "heading"].includes(l.kind))
-      .reduce(
-        (sum, l) =>
-          sum + l.text.split(/\s+/).filter((w) => /\w/.test(w)).length,
-        0
-      )
-    const target = TARGET_WORDS[file.split("/")[0]] ?? TARGET_WORDS.default
-    if (words > target)
-      add(
-        1,
-        "warning",
-        "length",
-        `${words} words (the target is about ${target})`
-      )
     for (const line of lines) {
       if (
         !["prose", "table"].includes(line.kind) ||
@@ -2027,7 +1972,6 @@ const context = (text, at) =>
 const WRITING_CHECKS = [
   ["hedge", "hedge words"],
   ["contraction", "contractions"],
-  ["long", "sentences over 30 words"],
   ["colon", "colons inside a sentence"],
   ["rules", "rule headings"],
   ["citation", "rule citations"],

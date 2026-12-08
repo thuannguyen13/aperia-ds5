@@ -185,7 +185,7 @@ Guidance: [Paging](../patterns/paging.md)     only when site.ts names a `pattern
 
 ## 4. Writing
 
-How the pages are written (the six standards, the house style and its checks, what is an error and what is a warning) and the one name for each part are in [`writing.md`](writing.md). Read it before writing a page.
+How the pages are written (the general and the Aperia writing standards, with their checks) and the glossary of part names are in [`writing.md`](writing.md). Read it before writing a page.
 
 ## 5. The Storybook side
 
@@ -240,7 +240,6 @@ A page's tabs come from its folder, not its headings. A component file with no g
 | A class recipe with no component behind it, such as `-mx-3` on `Item` in a card. | Not on a shared page. List it for the page that builds the recipe. |
 | A token choice for something the library has no component for. | Keep it in Composition, with the token's name and without its value. |
 | The page has no real rule. | Leave out Rules. |
-| Page over its length (writing.md, What is an error and what is a warning). | Cut repeats and looks first. Keep every real rule and every behavior a user needs, and report the count. |
 
 **How to say it**
 
