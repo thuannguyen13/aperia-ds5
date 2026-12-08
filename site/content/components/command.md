@@ -22,7 +22,7 @@ It fits the search of the whole app, which opens a record of any kind. It also f
 
 ### Layout and sizing
 
-- The list shows at most 10 items under the search field, and scrolls the rest. In a dialog on a phone, it takes the height under the field instead.
+- The list shows at most 10 items under the search field, and scrolls to the others. In a dialog on a phone, it takes the height under the field instead.
 - An item's text stays on one line and ends in "…" when it is longer than the list is wide.
 - From the tablet width up, the menu in a dialog is 576px wide. The dialog's top edge stays a third of the way down the screen, so the field does not move as the list grows and shrinks.
 - On a phone, a dialog fills the screen, and its list takes the height under the field.

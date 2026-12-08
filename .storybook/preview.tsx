@@ -31,7 +31,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        // The docs' site map (site/src/site.ts), from `node scripts/sidebar-order.mjs`; `--check` checks it.
+        // The docs' site map (site/src/site.ts), written by `node scripts/sidebar-order.mjs --write`; `--check` checks it.
         // sidebar-order:start
         order: [
           "Get Started",

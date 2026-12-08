@@ -19,7 +19,7 @@ It fits a task's due date, an opportunity's expected close, and the day a figure
 
 ## Principles
 
-- **Dates read as they do everywhere.** A picked day reads MM/DD/YYYY and a span as From and To, so dates match the rest of the app.
+- **Dates read as they do everywhere.** A picked day reads MM/DD/YYYY and a span as From and To, so dates match every other screen of the app.
 - **A span can be open at either end.** Users can set a start with no end, or an end with no start.
 
 ## Behavior

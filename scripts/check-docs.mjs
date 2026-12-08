@@ -425,7 +425,6 @@ function sentenceSpans(text) {
 /** Words docs/guidelines/writing.md leaves out: the section a statement sits in says how binding it is. */
 const HEDGE =
   /\b(?:should(?!n['’]t)|might|tr(?:y|ies|ying) to|consider(?:s|ed|ing)?|we recommend|recommended|ideally|whenever possible)\b/gi
-const SOFT_HEDGE = /\brequired\b/gi
 /** A component's name in a lead: `Combobox`, `Sidebar.Header`, or `<Button>`. Any other code span names a prop or a value. */
 const COMPONENT_NAME =
   /^(?:<[A-Z]\w*\s*\/?>|[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)*)$/
@@ -483,7 +482,7 @@ function cellsOf(line) {
  * length of prose are checked for every page by checkPage; this adds the same checks for table cells, the 30-word limit
  * as an error, and the hedge words.
  */
-function checkWriting(lines, blocks, add) {
+function checkWriting(lines, blocks, add, file) {
   const units = [
     ...blocks.map((b) => ({
       n: b.lines[0].n,
@@ -505,14 +504,10 @@ function checkWriting(lines, blocks, add) {
         "hedge",
         `"${m[0]}": say what to do, because the section a statement sits in says how binding it is`
       )
-    for (const m of masked.matchAll(SOFT_HEDGE))
-      add(
-        at(m.index),
-        "warning",
-        "hedge",
-        `"${m[0]}": the section a statement sits in says how binding it is`
-      )
-    checkPartNames(masked, at, add)
+    // "required" is not flagged: a machine cannot tell a hedge from a required field, the common case.
+    // Old part names are flagged except in a page's title (Separator is a component's name) and on Copy, whose
+    // table lists the words to avoid.
+    if (!/^# /.test(u.raw) && file !== "foundations/copy.md") checkPartNames(masked, at, add)
     if (u.heading) {
       // A heading is a sentence too: no colon. The page title may name its subject with one.
       if (!/^# /.test(u.raw) && masked.slice(masked.indexOf(" ")).includes(":"))
@@ -695,7 +690,7 @@ const CORRECTION_LEVEL = {
   "rule-heading": "warning",
   // An old name for a part ("modal", "side nav"): some are right in context (a quoted label, a third-party name), so it
   // stays a warning, read by hand.
-  part: "warning",
+  part: "error",
   // Swept on 2026-12-02 ("More actions", "Open sidebar"), so a new name in sentence case in a code sample is an error.
   "name-title-case": "error",
   // Rule from the owner 2026-11-24, check added 2026-12-06; no page names another design system, so a new one is an error.
@@ -1738,7 +1733,7 @@ function checkPage(file, text, ctx) {
     // Vague references: name the thing instead.
     for (const [pattern, say] of guidance ? VAGUE : [])
       for (const m of masked.matchAll(pattern))
-        add(lineAt(block, m.index), "warning", "vague", `"${m[0]}": ${say}`)
+        add(lineAt(block, m.index), "error", "vague", `"${m[0]}": ${say}`)
 
     // Sentences: long ones, an "It" or "This" whose referent is unclear, and sentences other pages repeat.
     const lead = masked.match(
@@ -1772,7 +1767,7 @@ function checkPage(file, text, ctx) {
       )
         add(
           lineAt(block, offset),
-          "warning",
+          "error",
           "referent",
           `"${sentence.split(/\s+/)[0]}" after a sentence that names several things: "${sentence.trim().slice(0, 50)}…"`
         )
@@ -1823,7 +1818,7 @@ function checkPage(file, text, ctx) {
   checkCitations(file, [...blocks, ...rows], ctx, add)
   checkCorrections(file, lines, blocks, ctx, add)
   if (CONVERTED.has(file)) {
-    checkWriting(lines, blocks, add)
+    checkWriting(lines, blocks, add, file)
     const principles = h2.find((h) => h.title === "Principles")
     if (principles) {
       const end = h2.find((h) => h.n > principles.n)?.n ?? Infinity

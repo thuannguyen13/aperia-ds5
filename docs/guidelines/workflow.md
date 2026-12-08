@@ -65,7 +65,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 | `npm run cc:audit` | Print a check of every template's Figma property names, to run in the Figma file |
 | `npm run generate:icons`, `npm run publish:icons` | Regenerate and publish the icon templates (needs `FIGMA_ACCESS_TOKEN` in `.env.local`) |
 
-`node scripts/component-docs.mjs <dir>` regenerates the generated part of a component's page (`--check` fails when stale). `node scripts/sidebar-order.mjs --check` holds `site.ts`, the sidebar and the pages together. After changing the skill, run `claude plugin validate .` and `claude plugin validate plugins/aperia-ds5`.
+`node scripts/component-docs.mjs <dir>` regenerates the generated part of a component's page (`--check` fails when stale). `node scripts/sidebar-order.mjs --write` writes the sidebar order from `site.ts` into `.storybook/preview.tsx` (`npm run storybook` runs it first; `check:docs` runs `--check`). After changing the skill, run `claude plugin validate .` and `claude plugin validate plugins/aperia-ds5`.
 
 ## Tests
 
@@ -169,7 +169,7 @@ A component is added only when many apps need it and it is Aperia-specific or ha
 5. Add its `.mdx`, `site/src/components/<name>.mdx`, that attaches the stories with `<Meta of>`, and its examples file, `site/src/examples/<name>.tsx`.
 6. Run `node scripts/component-docs.mjs <name>`, which writes its page, `site/content/components/<name>.md`, and write the lead above the marker line.
 7. Add its entry to `docs/review.json` as `no-guidance`. Once the guidance is written to [`pages.md`](pages.md), add the page to `site/src/converted-pages.json` and set its state to `unreviewed`.
-8. Paste the order from `node scripts/sidebar-order.mjs` into `.storybook/preview.tsx`.
+8. Run `node scripts/sidebar-order.mjs --write`, which writes the sidebar order into `.storybook/preview.tsx` (`npm run storybook` runs it too).
 9. Write its behavior test, `tests/behavior/<name>.spec.ts`, once its page has a Behavior section.
 10. Run `npm run build:lib` and `npm run check:docs`.
 11. Add a `<name>.figma.ts` Code Connect template beside it when the component has a Figma component ([`docs/guidelines/figma.md`](figma.md)).

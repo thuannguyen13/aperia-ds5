@@ -164,7 +164,7 @@ A height, padding, border, or divider added to the header or the footer moves th
 - An entry that opens a list of pages is a `Collapsible` around a `SidebarMenuButton` and a `SidebarMenuSub` of `SidebarMenuSubButton`s.
 - While the pages load, each entry is a `SidebarMenuSkeleton`.
 - `SidebarFooter` holds the account, a `SidebarMenu` with one `SidebarMenuItem`, whose `SidebarMenuButton` with `size="lg"` is the trigger of a [`DropdownMenu`](dropdown-menu.md). The lg entry hugs the row, 52px with its line of detail, so it takes no height class.
-- The account's button holds an [`Avatar`](avatar.md), the name over one line of text, such as the user's email or role, and a `ChevronsUpDown` icon at its end. It takes `tooltip` with the name for the rail.
+- The account's button holds an [`Avatar`](avatar.md), the name over one line of text, such as the user's email or role, and a `ChevronsUpDown` icon at its end. The button takes `tooltip` with the name for the rail.
 - The account's `DropdownMenuContent` opens to the right. Its `DropdownMenuLabel` repeats the name over the detail, then come the app's own items, the theme, and Log Out.
 - In a top bar, the account is the `Avatar` alone as the `DropdownMenuTrigger`, with an `aria-label` such as "Account, Dana Whitfield", and the same menu drops below it. See [Top Bar](top-bar.md).
 - `SidebarSearch` and `SidebarNotifications` are the Search and Notifications entries, each in a `SidebarMenuItem`. They open the app's own search dialog and notifications panel. `SidebarNotifications` goes inside the app's [`PopoverTrigger`](popover.md). See [Global Search](../patterns/global-search.md) and [Notifications](../patterns/notifications.md).

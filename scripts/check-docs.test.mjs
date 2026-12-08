@@ -66,13 +66,8 @@ test("hedge words pass in code, quoted text, links, and plain instructions", () 
     'Use `shouldFocus` here. The label says "You should save". See [Scrolling](consider.md).\n\nKeep one scroll.\n'
   )
   assert.equal(errors("hedge", ok).length, 0)
-  // "required" is a warning only, a field may be required.
-  assert.deepEqual(
-    found("hedge", page("A required field shows an asterisk.\n")).map((m) =>
-      m.slice(0, 7)
-    ),
-    ["warning"]
-  )
+  // "required" is never flagged: a field may be required, and a machine cannot tell.
+  assert.deepEqual(found("hedge", page("A required field shows an asterisk.\n")), [])
 })
 
 test("contractions are errors in prose and table cells, and Do/Don't labels pass", () => {
@@ -174,17 +169,18 @@ test("the lead names no prop, ARIA attribute, or value", () => {
   )
 })
 
-test("an old name for a part is a warning, never an error", () => {
-  const warn = found("part", page("Put it in the side nav and the modal.\n"))
-  assert.equal(warn.length, 2)
-  assert.ok(warn.every((m) => m.startsWith("warning:")))
+test("an old name for a part is an error, except in a page's title and on Copy", () => {
+  const bad = found("part", page("Put it in the side nav and the modal.\n"))
+  assert.equal(bad.length, 2)
+  assert.ok(bad.every((m) => m.startsWith("error:")))
+  assert.match(bad[1], /the shared name is "dialog"/)
+  assert.equal(found("part", "# Separator\n\nLead.\n", "components/separator.md").length, 0)
+  assert.equal(found("part", page("| Below, modal, panel | Does not name the part |\n|---|---|\n"), "foundations/copy.md").length, 0)
   assert.equal(
     found("part", page("Put it in the sidebar and the dialog.\n")).length,
     0
   )
   assert.equal(found("part", page('Say "modal" and use `Modal`.\n')).length, 0)
-  // Its level comes from CORRECTION_LEVEL, like the owner's other corrections.
-  assert.match(warn[0], /^warning:.*"dialog"|^warning:.*"sidebar"/)
 })
 
 test("an unconverted page gets none of the converted-only checks", () => {
@@ -1015,7 +1011,7 @@ test("README.md gets the house-style word checks, and no page structure", () => 
   assert.deepEqual(checks("# aperia-ds5\n\nRead what's shared.\n"), ["error:contraction:3"])
   assert.deepEqual(checks("| a | b |\n|---|---|\n| It isn't here | x |\n"), ["error:contraction:3"])
   assert.deepEqual(checks("Built for people.\n"), ["error:people-user:1"])
-  assert.deepEqual(checks("Open it in a modal.\n"), ["warning:part:1"])
+  assert.deepEqual(checks("Open it in a modal.\n"), ["error:part:1"])
   assert.deepEqual(checks("Buttons follow Material 3.\n"), ["error:reference-credit:1"])
   assert.deepEqual(checks("A card has a red edge.\n"), ["error:edge-border:1"])
   assert.match(checkHouseStyle("README.md", "It isn't.\n")[0].message, /write it out/)
@@ -1028,4 +1024,18 @@ test("SKILL.md gets the part names and table-cell contractions that a converted 
   assert.equal(skill("part", "# Skill\n\nOpen a modal.\n").length, 1)
   assert.equal(skill("contraction", "# Skill\n\n| a | b |\n|---|---|\n| What's shared | x |\n").length, 1)
   assert.equal(skill("part", "# Skill\n\nOpen a dialog.\n").length, 0)
+})
+
+test("a vague reference is an error that says what to name", () => {
+  const bad = found("vague", page("A menu shows 10 items, and scrolls the rest.\n"))
+  assert.equal(bad.length, 1)
+  assert.match(bad[0], /^error:"the rest": say what it is/)
+  assert.deepEqual(found("vague", page("A menu shows 10 items, and scrolls to the others.\n")), [])
+})
+
+test("an It or This after a sentence that names several things is an error", () => {
+  const bad = found("referent", page("The button holds an avatar, a name, and an icon. It takes a tooltip for the rail.\n"))
+  assert.equal(bad.length, 1)
+  assert.match(bad[0], /^error:"It" after a sentence that names several things/)
+  assert.deepEqual(found("referent", page("The button holds an avatar, a name, and an icon. The button takes a tooltip.\n")), [])
 })

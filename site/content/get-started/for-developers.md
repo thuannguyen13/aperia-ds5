@@ -39,7 +39,7 @@ The app's global stylesheet imports Tailwind, then aperia-ds5's styles, then tel
 
 That CSS holds the colors the app sets itself, such as its status and chart colors, as The app decides on [Color](../foundations/color.md) lists. It never overrides a shared token or restyles a component with `[data-slot=…]` CSS; a need the library does not meet is raised with the library instead.
 
-The app wraps its root in `ThemeProvider`, which switches Light and Dark mode. It sets a class on `<html>` before React loads, so in Next.js the `<html>` element takes `suppressHydrationWarning`:
+The app wraps its root in `ThemeProvider`, which switches Light and Dark mode. `ThemeProvider` sets a class on `<html>` before React loads, so in Next.js the `<html>` element takes `suppressHydrationWarning`:
 
 ```tsx
 import { ThemeProvider } from "aperia-ds5/theme-provider"
