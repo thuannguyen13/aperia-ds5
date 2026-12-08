@@ -1,6 +1,6 @@
 # Figma library and Code Connect
 
-Read this before any Figma work: editing the library, writing or publishing a Code Connect template, or comparing Figma with the code. The root `CLAUDE.md` keeps only the safety rules; the detail lives here. Dated decisions are in [`docs/decisions.md`](../decisions.md).
+Read this before any Figma work: editing the library, writing or publishing a Code Connect template, or comparing Figma with the code.
 
 ## Two libraries: Enhanced is live, the original is frozen
 

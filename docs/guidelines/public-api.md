@@ -1,6 +1,6 @@
 # API
 
-Names and shapes of everything an app imports from aperia-ds5: components' moments and props, subpaths, helpers, and how a name is retired. It serves the purpose in [`principles.md`](principles.md); how a component is built is in [`components.md`](components.md).
+Names and shapes of everything an app imports from aperia-ds5: components' moments and props, subpaths, helpers, and how a name is retired.
 
 ## Moments and props
 
