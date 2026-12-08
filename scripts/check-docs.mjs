@@ -750,7 +750,7 @@ const FILLER =
 const CODE_NOT_NAME = (span) => /[={}<>()]|^import\s/.test(span) && !/^[?/#]|:\/\//.test(span)
 const CODE_WORDS = /\b(?:imports?|props?|className|attributes?|CSS|aria-[\w-]+)\b/i
 /**
- * The components and pattern pages removed on 2026-11-29, with what replaces each. eslint-config/index.mjs errors on
+ * The components and pattern pages removed on 2026-11-29, with what replaces each. eslint-app/index.mjs errors on
  * an app's import of the same components.
  */
 const REMOVED = [

@@ -112,8 +112,8 @@ test("a prerelease goes out from any branch, never under latest", () => {
 
 test("a test file in the package is a problem; the package's own files are not", () => {
   const shipped = ["CHANGELOG.md", "plugins/aperia-ds5/skills/design/SKILL.md"]
-  assert.equal(packProblems([...shipped, "eslint-config/config.test.mjs", "dist/index.js"]).length, 1)
-  assert.deepEqual(packProblems([...shipped, "eslint-config/index.mjs", "eslint-rules/part-order.mjs", "dist/format.js"]), [])
+  assert.equal(packProblems([...shipped, "eslint-app/config.test.mjs", "dist/index.js"]).length, 1)
+  assert.deepEqual(packProblems([...shipped, "eslint-app/index.mjs", "eslint-rules/part-order.mjs", "dist/format.js"]), [])
 })
 
 test("a package without the changelog or the skill fails and names the missing file", () => {

@@ -29,7 +29,7 @@ npm run dev                      # Storybook at http://localhost:6006
 | `components/ui/index.ts` | The root barrel; it imports each component's file directly |
 | `styles/base.css` | Every token, hand-authored, with no build step; it keeps only tokens, the `surface` and `control` utilities, base element rules and panel motion |
 | `lib/` | The helpers behind `aperia-ds5/format`, `aperia-ds5/list` and `aperia-ds5/utils`, and shared internals |
-| `eslint-rules/`, `eslint-config/` | The repo's own lint rules, and the config apps use (`aperia-ds5/eslint`) |
+| `eslint-rules/`, `eslint-app/` | The repo's own lint rules, and the config apps use (`aperia-ds5/eslint`) |
 | `tests/behavior/`, `tests/a11y/` | Behavior tests and the accessibility scan |
 | `scripts/` | The checks, the docs build and the release check |
 | `plugins/aperia-ds5/skills/design/SKILL.md` | The agent skill apps install |
@@ -80,13 +80,13 @@ The accessibility scan (about 80 seconds) runs axe on every story. `tests/a11y/b
 A correction lands in the same change as a check that would have caught it, with a passing and a failing case and a message that says what to do instead:
 - Code: ESLint.
   - A rule only this repo needs goes in `eslint.config.mjs`, in the block whose `files` scope fits the code it guards (`components/**` for library code, the stories, the docs' examples). A custom rule lives in `eslint-rules/`, with its cases in `eslint-rules/rules.test.mjs`.
-  - A rule apps need goes in `eslint-config/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-config/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. An error there is for a broken result or a control's look ([`docs/guidelines/principles.md`, Purpose](principles.md#purpose)); a choice an app may make on purpose is a warning. A rule whose pattern has valid uses in an app stays out: the repo's `no-hand-built-control` does, because a raw `<button>` has valid uses in an app.
+  - A rule apps need goes in `eslint-app/index.mjs` (`aperia-ds5/eslint`), tested in `eslint-app/config.test.mjs`, and a custom rule it uses ships through `package.json` `files`. An error there is for a broken result or a control's look ([`docs/guidelines/principles.md`, Purpose](principles.md#purpose)); a choice an app may make on purpose is a warning. A rule whose pattern has valid uses in an app stays out: the repo's `no-hand-built-control` does, because a raw `<button>` has valid uses in an app.
   - A removed prop or export goes in `ds5Syntax`, `REMOVED` or `DEPRECATED` there, as [`docs/guidelines/public-api.md`](public-api.md) says.
 - Pages: `scripts/check-docs.mjs`, with its cases in `scripts/check-docs.test.mjs`. `CORRECTION_LEVEL` in that file holds each check's level. A check with findings on today's pages starts as a warning and turns to an error once they are fixed.
 - What only shows when a component runs: a behavior test in `tests/behavior/`.
 - A correction a machine cannot check reliably gets no rule; say so.
 
-To find out whether a check exists, search `eslint-rules/` and `eslint-config/index.mjs` for the rule, and `CORRECTION_LEVEL` and the check names in `scripts/check-docs.mjs` for a page rule.
+To find out whether a check exists, search `eslint-rules/` and `eslint-app/index.mjs` for the rule, and `CORRECTION_LEVEL` and the check names in `scripts/check-docs.mjs` for a page rule.
 
 ## The pre-push hook
 
