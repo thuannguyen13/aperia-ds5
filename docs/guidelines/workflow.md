@@ -45,7 +45,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 | Script | What it does |
 |---|---|
 | `npm run dev` | Storybook dev server |
-| `npm run build:lib` | Compile the library to `dist/` (ESM and types) |
+| `npm run build:lib` | Compile the library to `dist/` (ESM and types), and write the design pages the package ships into `dist/docs/` (`scripts/llms-txt.mjs --package`) |
 | `npm run build:storybook` | Build Storybook for static deployment |
 | `npm run lint` | ESLint (hooks, accessibility, unknown Tailwind classes and the rules in `eslint-rules/`) |
 | `npm run typecheck` | TypeScript check of the library, the docs and the tests |
@@ -53,7 +53,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 | `npm run check:docs` | The pages against the page standard, the house-style words in `README.md` and `SKILL.md`, the hosted files `llms.txt` lists, `SKILL.md`'s links, one line per Markdown paragraph, every link to a repo file and heading, each `.claude/rules` file a short pointer (`scripts/check-rules.mjs`), the guides free of history and repeated sentences (`scripts/check-guidelines.mjs`), and the code samples in `README.md` and the For Developers page against the app lint config (`scripts/check-readme-samples.mjs`) |
 | `npm run test:docs` | Tests of the docs checks |
 | `npm run test:lint` | Tests of the lint rules and the app config |
-| `npm run test:release` | Tests of the branch, release and root-file rules |
+| `npm run test:release` | Tests of the branch, release and root-file rules, and of the packed docs |
 | `npm run test:format` | Tests of `aperia-ds5/format` |
 | `npm run test:list` | Tests of the filter model behind `aperia-ds5/list` |
 | `npm run test:behavior` | Behavior tests in Chromium against Storybook (`-- <file>` runs one file) |
@@ -113,7 +113,7 @@ To try the next release first, publish a beta:
 2. Dry-run it from `dev` with `npm run release --tag=beta`. The tag goes before any `--`: `npm run release -- --tag beta` hands the flag to the script's last command instead, and the check then fails because the prerelease would go under `latest`. The prerelease is checked against Unreleased, from any branch, and nothing is published.
 3. With the owner's approval: `npm publish --tag beta`. Apps install it with `aperia-ds5@beta`. The next beta bumps the last number (`0.5.0-beta.2`); the release itself is `0.5.0`.
 
-A prerelease can go out from any branch. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them.
+A prerelease can go out from any branch. `npm publish` runs the same checks first (`prepublishOnly`), so it cannot skip them. It then runs `prepare`, whose `build:lib` writes the version's pages into `dist/docs/`, and `scripts/check-release.mjs` fails when the package would lack `dist/docs/llms.txt` or a page it lists.
 
 ## The changelog
 
@@ -193,8 +193,8 @@ Every token is a CSS custom property in `styles/base.css` (`:root` for light, `.
 
 The pages in `site/content/` are the design-language documentation and its one source of truth. Read [`pages.md`](pages.md) before writing or changing a page, `SKILL.md` or `site.ts`, and [`docs/guidelines/writing.md`](writing.md) before writing any docs text.
 
-`aperia-ds5:design` is the design skill apps install: the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need and reads the pages live from the docs site. The Storybook build writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version from `package.json` that the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). Storybook draws its pages with JavaScript, so `scripts/readable-site.mjs` then points the built `index.html` at that text, with a note that only a reader without JavaScript gets, and its `--check` fails the build when that reader can no longer get from `index.html` to a page; each docs page links its own Markdown as View as Markdown.
+`aperia-ds5:design` is the design skill apps install: the `design` skill of the `aperia-ds5` Claude Code plugin in this repo's marketplace (`.claude-plugin/marketplace.json`, plugin in `plugins/aperia-ds5`). Its one file, `plugins/aperia-ds5/skills/design/SKILL.md`, holds what only agents need and reads the pages the installed package ships, falling back to the docs site. The Storybook build writes [`llms.txt`](https://aperia-ds5.vercel.app/llms.txt) (the index, with the aperia-ds5 version from `package.json` that the pages describe), `llms-full.txt` and every page as Markdown under `/llms/` (`scripts/llms-txt.mjs`). Storybook draws its pages with JavaScript, so `scripts/readable-site.mjs` then points the built `index.html` at that text, with a note that only a reader without JavaScript gets, and its `--check` fails the build when that reader can no longer get from `index.html` to a page; each docs page links its own Markdown as View as Markdown.
 
-The plugin has no `version`, so every commit to `main` is a new `SKILL.md`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy; apps with `autoUpdate` pick the skill up within a session and load it at the next launch (or `/reload-plugins`), with no npm release. The npm package ships `SKILL.md` and the plugin manifest, and no page, for Codex, Cursor and other agents; its copy of `SKILL.md` updates with the app's aperia-ds5 and only says how to read the live pages. Keep `package.json`'s `version` on `main` at the release the pages describe, since `llms.txt` states it.
+The plugin has no `version`, so every commit to `main` is a new `SKILL.md`. Vercel deploys `main`, so a page change reaches every app's agents with the deploy; apps with `autoUpdate` pick the skill up within a session and load it at the next launch (or `/reload-plugins`), with no npm release. The npm package ships `SKILL.md`, the plugin manifest and the pages of its own version in `dist/docs/` (`llms.txt` and `llms/`, linked by relative path, without `llms-full.txt`), so an app's agent reads the pages that match its installed aperia-ds5. Keep `package.json`'s `version` on `main` at the release the pages describe, since `llms.txt` states it.
 
 `npx aperia-ds5 init` also removes the rc.1 link `.claude/skills/aperia-app-design` from an app, which would load the skill twice.

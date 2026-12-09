@@ -12,7 +12,8 @@ const MARKETPLACE = {
   autoUpdate: true,
 }
 const PLUGIN = "aperia-ds5@aperia"
-const DOCS = "https://aperia-ds5.vercel.app/llms.txt"
+const DOCS = "node_modules/aperia-ds5/dist/docs/llms.txt"
+const SITE_DOCS = "https://aperia-ds5.vercel.app/llms.txt"
 // The blocks sit between two marker lines, so a later init finds its own block and replaces it when it changes.
 const START = "<!-- aperia-ds5:start (written by `npx aperia-ds5 init`, which replaces this block) -->"
 const END = "<!-- aperia-ds5:end -->"
@@ -20,7 +21,7 @@ const CLAUDE_BLOCK = `${START}
 ## UI
 
 Before building, changing or reviewing any UI, use the aperia-ds5:design skill and finish with its screenshot review.
-The skill reads the design pages live from ${DOCS}.
+The skill reads the design pages of the installed version from ${DOCS}.
 If the skill is not loaded, read ${SKILL_PATH} and follow it.
 ${END}
 `
@@ -28,7 +29,7 @@ const AGENTS_BLOCK = `${START}
 ## UI
 
 Before building, changing or reviewing any UI, read ${SKILL_PATH} and follow it, including its screenshot review.
-It has you read the design pages live from ${DOCS}.
+It has you read the design pages of the installed version from ${DOCS}.
 ${END}
 `
 // The blocks of aperia-ds5 0.3.0, written with no markers. An app that ran that init has one of them, and init swaps it
@@ -50,8 +51,8 @@ Before building, changing or reviewing any UI, read ${SKILL_PATH} and follow it,
 }
 const HELP = `Usage: npx aperia-ds5 init [--dry-run]
 
-Sets this app up so coding agents use the aperia-ds5 design skill, which reads the design pages live from
-${DOCS}:
+Sets this app up so coding agents use the aperia-ds5 design skill, which reads the design pages of the installed
+version from ${DOCS}:
   .claude/settings.json  adds the "aperia" plugin marketplace and enables ${PLUGIN} (Claude Code)
   CLAUDE.md              tells Claude Code to use the skill on every UI change
   AGENTS.md              tells Codex, Cursor and other agents to read ${SKILL_PATH}
@@ -168,7 +169,8 @@ if (notes.length) console.log(`\nStill to do:\n${notes.map((n) => `  - ${n}`).jo
 console.log(`
 Next:
   - Agents in this session: read ${SKILL_PATH} now, before writing any UI.
-    It reads the design pages from ${DOCS}, so agents need web access.
+    It reads the design pages from ${DOCS}, and from
+    ${SITE_DOCS} only when the installed version has no copy.
   - Claude Code: each teammate runs \`claude plugin install ${PLUGIN} --scope project\` once (needs GitHub access to
     thuannguyen13/aperia-ds5), or accepts the prompt when they trust this folder. Commit .claude/settings.json,
     CLAUDE.md and AGENTS.md.`)

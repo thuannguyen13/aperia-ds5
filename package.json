@@ -62,7 +62,7 @@
     "storybook": "node scripts/sidebar-order.mjs --write && storybook dev -p 6006",
     "build:storybook": "node scripts/sidebar-order.mjs --write && storybook build && node scripts/llms-txt.mjs && node scripts/readable-site.mjs && node scripts/llms-txt.mjs --check-build && node scripts/readable-site.mjs --check",
     "llms": "node scripts/llms-txt.mjs",
-    "build:lib": "rm -rf dist && tsup && node scripts/agent-hint.mjs",
+    "build:lib": "rm -rf dist && tsup && node scripts/agent-hint.mjs && node scripts/llms-txt.mjs --package",
     "prepare": "npm run build:lib && node scripts/install-hooks.mjs",
     "prepublishOnly": "node scripts/check-release.mjs && sh .githooks/pre-push < /dev/null",
     "release": "npm publish --dry-run && echo \"release: the checks and the dry run passed. Ask the owner, then: npm publish, git tag vX.Y.Z, and push main and the tag.\"",

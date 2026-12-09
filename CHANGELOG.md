@@ -13,6 +13,7 @@
 - **Before close:** `useBeforeClose(check)`, in any part inside a `Sheet` or `Dialog`, checks before a close users ask for (Cancel, the ×, Escape or a click outside) and hears how they asked: `"cancel"`, `"close-button"`, `"escape"` or `"outside"`. Return false to keep it open. `Sheet` and `Dialog` take the same check as `onBeforeClose`. A close the app makes itself, by setting `open` to false, is not checked.
 - **SheetForm in any sheet:** a `SheetForm` checks for unsaved changes in the `Sheet` it sits in, at any depth, such as inside the app's own form component: a close waits while the save runs, and asks with Unsaved Changes once something was typed. `guard={false}` turns it off.
 - **Lint (app config):** `aperia-ds5/eslint` exports `ds5Syntax` and `ds5Imports`, the options of its `no-restricted-syntax` and `no-restricted-imports`. An app that sets either rule itself replaced aperia-ds5's options for those files, so `DatePicker` and the removed-prop checks went silent; spread these into the app's own (For Developers, Set up the lint rules).
+- **Design pages in the package:** each version of aperia-ds5 ships its own design pages as Markdown in `node_modules/aperia-ds5/dist/docs/`, the index `llms.txt` and every page it lists, so an app on a beta reads the guidance for that beta. The design skill has agents read this copy first, and the docs site only when the installed version has none. Run `npx aperia-ds5 init` again to point the app's CLAUDE.md and AGENTS.md at the installed copy.
 
 ### Changed
 
