@@ -187,7 +187,7 @@ Delete, Remove, and Revoke stay the words for an action that takes something awa
 | Date and time | Joined by a space, such as 11/03/2026 02:05 PM CST | |
 | Range | An en dash with no spaces, such as 01/05/2026–01/09/2026, A–C, 10–20, or January–March. After "from" or "between", use "to". | 01/05/2026 - 01/09/2026 |
 | How long ago | "3d ago" | |
-| Who added and last changed a record | Two properties, Created and Updated, last in the record's details, Created first. Each holds the date and time, then the person, such as 11/03/2026 02:05 PM CST · Dana Whitfield. With no person, as for an import, the date and time alone. A table column is Updated. | Created By, Created On, Last Updated, Modified By |
+| Who added and last changed a record | Two properties, Created and Updated, last in the record's details, Created first. Each holds the date and time, then the person, such as 11/03/2026 02:05 PM CST · Dana Whitfield. With no person, as for an import, the date and time alone. A table column is Updated. | Created By, Created On, Created Date, Updated At, Last Updated, Modified By |
 | Money, a negative number, a percentage, a count, a hidden amount | See [Money and Numbers](money-and-numbers.md) | |
 | Missing value, empty optional pick | See [Empty States](empty-states.md) | |
 | File size | A space, such as 2 MB | 2MB |
