@@ -37,6 +37,7 @@ Each kind of thing on a screen has one place.
 | A view's actions under tabs, when its list has no list toolbar | The end of the tabs row | [Tabs](../components/tabs.md) |
 | A card's actions, or those of a list in a card with no list toolbar | The end of the card's title row | [Card](../components/card.md) |
 | A section's actions, in a section with a heading and no card | The end of the heading's row | The rule on a row alone, below |
+| A button that adds one more row, such as Add Filter | Under the last row, at its start | The rule on a row alone, below |
 | A list's count and pages | The footer under the list | [Paging](../patterns/paging.md) |
 | Adding or editing a record | A form in a sheet | [Forms in Sheets](../patterns/forms-in-sheets.md) |
 | Confirming a delete | A dialog over every pane, or over the sheet that opened it | [Confirmations and Delete](../patterns/confirmations-and-delete.md) |
@@ -93,10 +94,14 @@ Put an action, a control that limits what part of the page shows, such as a date
 
 ### Give no action a row alone
 
-When what an action changes has no row above it, such as a list with no search, filters, or Sort, put the action at the end of the next head up, such as the card's title or the section's heading. A row for one button pushes the content down and sits apart from what it changes. A form's buttons follow its fields, so they are not a row alone.
+Place a list's actions at the end of its list toolbar when one exists. If the list has no search, filters, or Sort, place its actions at the end of the card's title or the section's heading instead of adding a list toolbar just for actions, which would push the list down and add unnecessary space.
+
+A form's buttons follow its fields, so they are not a row alone. A button that adds one more row, such as Add Filter, sits under the last row, at its start, where the new row appears, instead of in a footer away from the rows it adds to.
 
 - **Do:** Put Add at the end of the card's title row when its list has no search, filters, or Sort.
 - **Don't:** Add a row above a list that holds only an Add button.
+- **Do:** Put Add Filter under the last filter row, at its start.
+- **Don't:** Put Add Filter at the end of the popover's footer, away from the rows it adds to.
 
 ## Composition
 
