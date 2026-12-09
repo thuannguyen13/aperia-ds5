@@ -19,7 +19,7 @@ const PHONE_STORY_COUNTED = "tests-list-toolbar--counted"
 test.describe("On a phone", () => {
   test.use(PHONE)
 
-  test("A step has Back to Filters, the column's name, then Operator, a select, when the column has more than one way to compare, and Value", async ({
+  test("A step has Back to Filters, the column's name, then Operator, a select, when the column has more than one operator, and Value", async ({
     page,
   }) => {
     await openStory(page, PHONE_STORY)
@@ -560,7 +560,7 @@ test.describe("The Filter popover", () => {
 
   // Tests/List Toolbar's Counted: Annual Volume is an amount, and number and money share one list of operators
   // (filters.test.mjs checks that).
-  test("Every way to compare reads as words, never a symbol, and shows in full in the Operator select and its list, with no label ending in \"…\"", async ({ page }) => {
+  test("Every operator reads as words, never a symbol, and shows in full in the Operator select and its list, with no label ending in \"…\"", async ({ page }) => {
     const labels = operatorsOf({ type: "money" }).map((each) => each.label)
     // Whether any element in `box`, itself included, holds more text than it shows.
     const cut = (box: import("@playwright/test").Locator) =>
@@ -591,7 +591,7 @@ test.describe("The Filter popover", () => {
   })
 })
 
-// Is empty and is not empty (site/content/patterns/filters.md, Ways to compare): Tests/List Toolbar's Blank Days, where
+// Is empty and is not empty (site/content/patterns/filters.md, Operators by column type): Tests/List Toolbar's Blank Days, where
 // three of eight leads have no Created day. Created is nullable; Stage is not.
 test.describe("Is empty and is not empty", () => {
   const BLANK = "tests-list-toolbar--blank-days"
