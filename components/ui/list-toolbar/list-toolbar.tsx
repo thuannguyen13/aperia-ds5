@@ -831,7 +831,7 @@ function Summary({ label, value }: { label: string; value: string }) {
 
 /**
  * One filter's step on a phone. Aperia: the two parts of a filter as labeled fields, as the desktop row's headings name
- * them: Operator, a select, when the column has more than one way to compare, then Value. `empty` and `not_empty` take
+ * them: Operator, a select, when the column has more than one operator, then Value. `empty` and `not_empty` take
  * no value, so under them the step holds Operator alone.
  */
 function RuleEditor({
