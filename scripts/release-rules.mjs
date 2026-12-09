@@ -127,13 +127,19 @@ export function prereleaseTag(pre) {
   return { beta: "beta", exp: "experimental" }[name] ?? name
 }
 
-/** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
-/** Files in the package that apps never need, such as a test file (eslint-app/config.test.mjs shipped in 0.4.2). */
-// Files an app's agent reads from node_modules: the skill sends it to the changelog when the app is newer than the pages.
+// Files an app's agent reads from node_modules: the skill, the changelog, and the index of the design pages.
 const PACKED = ["CHANGELOG.md", "plugins/aperia-ds5/skills/design/SKILL.md"]
+/** The design pages' index in the package, which `npm run build:lib` writes (scripts/llms-txt.mjs --package). */
+export const DOCS_INDEX = "dist/docs/llms.txt"
+const DOCS_FIX = "Run npm run build:lib, which writes dist/docs with node scripts/llms-txt.mjs --package, and keep that step in build:lib."
 
-export function packProblems(files) {
-  return [
+/**
+ * Problems with what npm would pack, given its file paths and the text of the packed dist/docs/llms.txt (null when
+ * absent). A test file is a problem (eslint-app/config.test.mjs shipped in 0.4.2), and so is a missing file an app's
+ * agent reads from node_modules: the skill, the changelog, the docs index, or a page the index links.
+ */
+export function packProblems(files, docsIndex = null) {
+  const problems = [
     ...files
       .filter((f) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f))
       .map((f) => `${f} is in the package but is a test. Leave it out with a "!" pattern in package.json "files".`),
@@ -141,7 +147,35 @@ export function packProblems(files) {
       (f) => `${f} is missing from the package. The skill tells an app's agent to read it from node_modules; add it to package.json "files".`,
     ),
   ]
+  if (!files.includes(DOCS_INDEX) || docsIndex === null) {
+    problems.push(`${DOCS_INDEX} is missing from the package, so an app's agent has no design pages for its version. ${DOCS_FIX}`)
+    return problems
+  }
+  const linked = [...docsIndex.matchAll(/\]\((\.\/llms\/[^)\s]+\.md)\)/g)].map((m) => `dist/docs/${m[1].slice(2)}`)
+  if (!linked.length) problems.push(`${DOCS_INDEX} links no page by ./llms/<path>.md, so the packed index points nowhere. ${DOCS_FIX}`)
+  const missing = linked.filter((f) => !files.includes(f))
+  if (missing.length) {
+    problems.push(`${missing.length} page(s) that ${DOCS_INDEX} lists are missing from the package, such as ${missing.slice(0, 3).join(", ")}. ${DOCS_FIX}`)
+  }
+  return problems
 }
+
+/**
+ * Problems with package.json's scripts: `npm publish` runs prepare, which runs build:lib, and build:lib writes the docs
+ * into dist/docs, so a published package always holds the pages of its own version.
+ */
+export function buildScriptProblems(scripts = {}) {
+  const problems = []
+  if (!/\bnode scripts\/llms-txt\.mjs --package\b/.test(scripts["build:lib"] ?? "")) {
+    problems.push(`package.json's build:lib does not run node scripts/llms-txt.mjs --package, so the package would ship without dist/docs. Add it after tsup: "... && node scripts/llms-txt.mjs --package".`)
+  }
+  if (!/\bnpm run build:lib\b/.test(scripts.prepare ?? "")) {
+    problems.push(`package.json's prepare does not run npm run build:lib, so npm publish would pack an old dist/. Start prepare with "npm run build:lib".`)
+  }
+  return problems
+}
+
+/** Problems with where a release is published from: a release from `main`, a prerelease under its own npm tag. */
 
 export function publishProblems({ version, branch, clean, npmTag }) {
   const v = parseVersion(version)

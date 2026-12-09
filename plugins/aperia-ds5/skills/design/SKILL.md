@@ -5,23 +5,25 @@ description: The shared design language of Aperia's internal apps built on aperi
 
 # Aperia App Design
 
-Every Aperia app shares one structure and one design language, built on shadcn/ui. Apps differ in their features, not their look. This skill holds the order of work, the need → component table, and the review. The rules live on the design pages, which you read live from the docs site, and the components render the look. Where a page and a shadcn default differ, the page wins.
+Every Aperia app shares one structure and one design language, built on shadcn/ui. Apps differ in their features, not their look. This skill holds the order of work, the need → component table, and the review. The rules live on the design pages, which come with the installed aperia-ds5, and the components render the look. Where a page and a shadcn default differ, the page wins.
 
-## Read the pages live
+## Read the pages
 
-The pages are Markdown on the docs site. A change to a page reaches every app at once, with no release of aperia-ds5.
+The pages are Markdown, and the aperia-ds5 package ships the pages of its own version, so they describe the components the app has installed.
 
-1. Fetch the index, `https://aperia-ds5.vercel.app/llms.txt`, first. It lists every page with a one-line description, and its line `aperia-ds5 version: <version>` names the version the pages describe.
-2. Fetch only the pages the task needs. `https://aperia-ds5.vercel.app/llms-full.txt` holds every page in one file, for a task that spans many pages. It is large, so fetch it only when your context can hold it.
-3. Follow a page's links as you need them. Pages link to each other by relative path, which resolves against the page's own URL, so `../patterns/paging.md` on `…/llms/components/list-pager.md` is `…/llms/patterns/paging.md`.
+1. Read the index, `node_modules/aperia-ds5/dist/docs/llms.txt`, first. It lists every page with a one-line description, and its line `aperia-ds5 version: <version>` names the version the pages describe.
+2. Read only the pages the task needs. Each page sits beside the index at the path its entry links, such as `node_modules/aperia-ds5/dist/docs/llms/components/button.md`.
+3. Follow a page's links as you need them. Pages link to each other by relative path, which resolves against the page's own file, so `../patterns/paging.md` in `llms/components/list-pager.md` is `llms/patterns/paging.md`.
 
-Get each page whole. With a shell, fetch it with `curl -sL <url>`. With only a web-fetch tool, ask the tool for the page's full text, word for word. Never work from a summary of a page with Rules, Behavior, or Reference, because a summary drops rules.
+This skill links each page by its URL on the docs site, and a page's path after `/llms/` is the same path under `node_modules/aperia-ds5/dist/docs/llms/`, so read the installed copy of each page it links.
 
-**Version.** Read `version` in the app's `node_modules/aperia-ds5/package.json` and compare it with the index's. When the app's version is older, a page may name a component or a prop the app does not have yet. Check what exists in the installed types, `node_modules/aperia-ds5/dist/*.d.ts`. Tell the user to upgrade aperia-ds5 before you follow guidance that depends on something missing. When the app's version is newer, such as a beta, the pages do not cover its changes yet: read the Unreleased section and the app's version's section of `node_modules/aperia-ds5/CHANGELOG.md`, and check the installed types, before you follow a page that the changelog says has changed.
+Read each page whole. Never work from a summary of a page with Rules, Behavior, or Reference, because a summary drops rules.
+
+**When the installed copy is missing**, as on an older version of aperia-ds5, read the pages from the docs site instead, in the same order, `https://aperia-ds5.vercel.app/llms.txt` first and then the pages the task needs. `https://aperia-ds5.vercel.app/llms-full.txt` holds every page in one file, and it is large, so fetch it only when your context can hold it. With a shell, fetch a page with `curl -sL <url>`. With only a web-fetch tool, ask the tool for the page's full text, word for word. The site describes the last release, so compare its index's version with `version` in the app's `node_modules/aperia-ds5/package.json`. When the app's version is older, a page may name a component or a prop the app does not have yet, so check what exists in the installed types, `node_modules/aperia-ds5/dist/*.d.ts`, and tell the user to upgrade aperia-ds5 before you follow guidance that depends on something missing. When the app's version is newer, such as a beta, read the Unreleased section of `node_modules/aperia-ds5/CHANGELOG.md` before you follow a page that it says has changed.
 
 **Preview.** A page whose entry ends with "Preview." is not reviewed yet, and its guidance may still change. Follow it, and where two pages disagree, follow the one that is not marked Preview. A page whose entry ends with "Preview, usage only." has no written guidance: use that component as its usage and props show, and invent no rules for it.
 
-**When the site cannot be reached**, tell the user that the design pages could not be read, and do not guess their rules. The installed types and components still show how to use each component.
+**When neither the installed copy nor the site can be read**, tell the user that the design pages could not be read, and do not guess their rules. The installed types and components still show how to use each component.
 
 ## Purpose
 
@@ -83,12 +85,12 @@ A page opens with its title and a lead, then has only the sections it has someth
 
 ## Order of work
 
-1. **Fetch the index** and compare its version with the app's, as [Read the pages live](#read-the-pages-live) says.
+1. **Read the index**, as [Read the pages](#read-the-pages) says.
 2. **Check the app's CSS and font.** `aperia-ds5/base.css` comes after Tailwind, then the app's own CSS, and nothing else restyles a token or a `data-slot`. The app loads Inter.
 3. **Check the shell.** The app wires one shell in its layout ([App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md)).
 4. **Find the sibling.** Find where the app already shows the same concept, such as an empty list, a delete, or a status, and use that pattern. If two differ, propose one and convert both.
 5. **Pick the component** from the table below. For anything else, build from plain components as the owner page's Composition shows. When every app needs a component the library lacks, raise it on aperia-ds5.
-6. **Fetch the component's page and its guidance page**, then place it where [App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md) says.
+6. **Read the component's page and its guidance page**, then place it where [App Shell](https://aperia-ds5.vercel.app/llms/foundations/app-shell.md) says.
 7. **Write the copy** by [Copy](https://aperia-ds5.vercel.app/llms/foundations/copy.md) and [Message Templates](https://aperia-ds5.vercel.app/llms/foundations/copy-templates.md). Read the screen first: learn what the element does, who sees it, and what happens after, such as what a button saves ("Save Changes" for an edit, "Add Contact" for a new record), never naming it from another form's text alone. Then take the words from the message's template or the element's row under By element, then apply the mechanics: punctuation, abbreviations, dates, money, phone numbers, and plurals.
 8. **Measure alignment** in the browser with `getBoundingClientRect`.
 9. **Run the screenshot review and the review checklist.**

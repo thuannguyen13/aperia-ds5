@@ -1,13 +1,15 @@
 // Run by `npm publish` (prepublishOnly) and `npm run release`, before anything else: fails when the version doesn't fit
 // the changelog and the last release (scripts/release-rules.mjs), or when the release would go out from the wrong
-// branch, a dirty tree or under the wrong npm tag. `--rules-only` skips the branch, tree and tag checks.
+// branch, a dirty tree or under the wrong npm tag, or when the package would miss a file an app's agent reads, such as the
+// design pages in dist/docs. `--rules-only` skips the branch, tree and tag checks.
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 
-import { latestRelease, packProblems, publishProblems, releaseProblems } from "./release-rules.mjs"
+import { DOCS_INDEX, buildScriptProblems, latestRelease, packProblems, publishProblems, releaseProblems } from "./release-rules.mjs"
 
 const git = (...args) => execFileSync("git", args).toString().trim()
-const version = JSON.parse(readFileSync("package.json", "utf8")).version
+const pkg = JSON.parse(readFileSync("package.json", "utf8"))
+const version = pkg.version
 const changelog = readFileSync("CHANGELOG.md", "utf8")
 
 // A tag for this version that marks this very commit means it is being re-run after tagging; on another commit, the
@@ -20,7 +22,8 @@ if (tags.includes(`v${version}`) && git("rev-list", "-n", "1", `v${version}`) !=
 problems.push(...releaseProblems({ version, previous: latestRelease(tags, version), changelog }))
 // What npm would pack, read without running any script (prepublishOnly runs this file).
 const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"]).toString())[0].files.map((f) => f.path)
-problems.push(...packProblems(packed))
+problems.push(...buildScriptProblems(pkg.scripts))
+problems.push(...packProblems(packed, existsSync(DOCS_INDEX) ? readFileSync(DOCS_INDEX, "utf8") : null))
 
 if (!process.argv.includes("--rules-only")) {
   problems.push(

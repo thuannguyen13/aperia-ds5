@@ -14,6 +14,10 @@
 // in llms.txt ends with "Preview." ("Preview, usage only." for a component with no guidance). The dev-only pages (the
 // Status page) are left out. The review states and the owner's notes are never served.
 //   node scripts/llms-txt.mjs [--out <dir>]   write the files (npm run build:storybook runs it after storybook build)
+//   node scripts/llms-txt.mjs --package       write the copy the npm package ships, into dist/docs (npm run build:lib
+//                                             runs it, so `npm publish` packs it): llms.txt and llms/, with every link
+//                                             relative to llms.txt, so an app's agent reads the pages of the version
+//                                             it installed. llms-full.txt is left out, since it repeats every page.
 //   node scripts/llms-txt.mjs --check         fail when a page is missing, unlisted, missing from the review list, or a
 //                                             link resolves to nothing, or when the files would break the deployed
 //                                             site's contract (buildProblems in scripts/lib/review.mjs); writes nothing
@@ -58,10 +62,11 @@ import { removals } from "./lib/status-data.mjs"
 const args = process.argv.slice(2)
 const CHECK = args.includes("--check")
 const CHECK_BUILD = args.includes("--check-build")
+const PACKAGE = args.includes("--package")
 const outIndex = args.indexOf("--out")
 const OUT = resolve(
   ROOT,
-  outIndex >= 0 ? (args[outIndex + 1] ?? "") : "storybook-static"
+  outIndex >= 0 ? (args[outIndex + 1] ?? "") : PACKAGE ? "dist/docs" : "storybook-static"
 )
 const localNotes = () => (existsSync(NOTES_FILE) ? readFileSync(NOTES_FILE, "utf8") : "")
 
@@ -107,7 +112,8 @@ function checkBuild(dir) {
 const VERSION = JSON.parse(
   readFileSync(join(ROOT, "package.json"), "utf8")
 ).version
-const urlOf = (file) => `${BASE}/llms/${file}`
+// The package's copy links each page relative to llms.txt, so the links resolve inside node_modules/aperia-ds5/dist/docs.
+const urlOf = (file) => (PACKAGE ? `./llms/${file}` : `${BASE}/llms/${file}`)
 
 const errors = []
 
@@ -227,9 +233,11 @@ const header = [
   "",
   `aperia-ds5 version: ${VERSION}`,
   "",
-  "Coding agents: follow the aperia-ds5 design skill (SKILL.md in the aperia-ds5 package, or the aperia-ds5:design skill in Claude Code) for the order of work and the review, and fetch from this index only the pages a task needs.",
+  "Coding agents: follow the aperia-ds5 design skill (SKILL.md in the aperia-ds5 package, or the aperia-ds5:design skill in Claude Code) for the order of work and the review, and read from this index only the pages a task needs.",
   "",
-  `Every link below is a Markdown page, and the pages link to each other by relative path. ${BASE}/llms-full.txt holds every page in one file.`,
+  PACKAGE
+    ? "Every link below is a Markdown page, at a path relative to this file, and the pages link to each other by relative path."
+    : `Every link below is a Markdown page, and the pages link to each other by relative path. ${BASE}/llms-full.txt holds every page in one file.`,
   "",
   `A page marked "${PREVIEW_NOTE}" has guidance that may still change. Follow it, and where two pages disagree, prefer the one that is not marked Preview. On a page marked "${USAGE_ONLY_NOTE}", use the component as its usage and props show, and invent no rules.`,
 ]
@@ -252,7 +260,7 @@ const full = [
 // Every file the site would serve, so the check below reads exactly what is written.
 const outputs = new Map([
   ["llms.txt", `${lines.join("\n")}\n`],
-  ["llms-full.txt", `${full.join("\n---\n\n")}`],
+  ...(PACKAGE ? [] : [["llms-full.txt", `${full.join("\n---\n\n")}`]]),
   ...pages.map(({ file }) => [`llms/${file}`, served.get(file)]),
 ])
 const problems = buildProblems({ outputs, pages: text, notes: localNotes() })
@@ -270,7 +278,7 @@ if (CHECK) {
   process.exit(0)
 }
 
-// Write. Only <out>/llms and the two .txt files are touched; the Storybook build beside them is left alone.
+// Write. Only <out>/llms and the .txt files are touched; the Storybook build beside them is left alone.
 rmSync(join(OUT, "llms"), { recursive: true, force: true })
 mkdirSync(join(OUT, "llms"), { recursive: true })
 const put = (file, body) => {
@@ -283,7 +291,7 @@ for (const { file } of pages) put(file, served.get(file))
 for (const file of assets) put(file)
 
 writeFileSync(join(OUT, "llms.txt"), outputs.get("llms.txt"))
-writeFileSync(join(OUT, "llms-full.txt"), outputs.get("llms-full.txt"))
+if (!PACKAGE) writeFileSync(join(OUT, "llms-full.txt"), outputs.get("llms-full.txt"))
 console.log(
-  `llms.txt: ${pages.length} pages (${preview} marked Preview) and ${assets.size} linked file(s) written to ${OUT.startsWith(ROOT + sep) ? relative(ROOT, OUT) : OUT} (llms.txt, llms-full.txt, llms/)`
+  `llms.txt: ${pages.length} pages (${preview} marked Preview) and ${assets.size} linked file(s) written to ${OUT.startsWith(ROOT + sep) ? relative(ROOT, OUT) : OUT} (${PACKAGE ? "llms.txt, llms/" : "llms.txt, llms-full.txt, llms/"})`
 )

@@ -3,7 +3,10 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
+import { readFileSync } from "node:fs"
+
 import {
+  buildScriptProblems,
   packProblems,
   branchProblems,
   changelogSection,
@@ -110,14 +113,51 @@ test("a prerelease goes out from any branch, never under latest", () => {
   assert.match(publishProblems({ version: "0.5.0-exp.1", branch: "exp/split-view", clean: true, npmTag: undefined })[0], /--tag experimental/)
 })
 
+// A packed docs index with two pages, and the files it needs beside the skill and the changelog.
+const INDEX = "# Aperia Design Language\n\n- [Overview](./llms/overview.md): lead.\n- [Button](./llms/components/button.md): lead.\n"
+const DOCS = ["dist/docs/llms.txt", "dist/docs/llms/overview.md", "dist/docs/llms/components/button.md"]
+const SHIPPED = ["CHANGELOG.md", "plugins/aperia-ds5/skills/design/SKILL.md", ...DOCS]
+
 test("a test file in the package is a problem; the package's own files are not", () => {
-  const shipped = ["CHANGELOG.md", "plugins/aperia-ds5/skills/design/SKILL.md"]
-  assert.equal(packProblems([...shipped, "eslint-app/config.test.mjs", "dist/index.js"]).length, 1)
-  assert.deepEqual(packProblems([...shipped, "eslint-app/index.mjs", "eslint-rules/part-order.mjs", "dist/format.js"]), [])
+  assert.equal(packProblems([...SHIPPED, "eslint-app/config.test.mjs", "dist/index.js"], INDEX).length, 1)
+  assert.deepEqual(packProblems([...SHIPPED, "eslint-app/index.mjs", "eslint-rules/part-order.mjs", "dist/format.js"], INDEX), [])
 })
 
 test("a package without the changelog or the skill fails and names the missing file", () => {
-  const problems = packProblems(["plugins/aperia-ds5/skills/design/SKILL.md", "dist/index.js"])
+  const problems = packProblems(SHIPPED.filter((f) => f !== "CHANGELOG.md"), INDEX)
   assert.equal(problems.length, 1)
   assert.match(problems[0], /^CHANGELOG\.md is missing/)
+})
+
+test("a package without the docs index fails and says to run build:lib", () => {
+  for (const [files, index] of [
+    [SHIPPED.filter((f) => f !== "dist/docs/llms.txt"), INDEX],
+    [SHIPPED, null],
+  ]) {
+    const problems = packProblems(files, index)
+    assert.equal(problems.length, 1)
+    assert.match(problems[0], /^dist\/docs\/llms\.txt is missing from the package.*npm run build:lib/)
+  }
+})
+
+test("a package without a page the docs index lists fails and names the page", () => {
+  const problems = packProblems(SHIPPED.filter((f) => f !== "dist/docs/llms/components/button.md"), INDEX)
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /^1 page\(s\) .* such as dist\/docs\/llms\/components\/button\.md\. Run npm run build:lib/)
+})
+
+test("a docs index that links the hosted site instead of the packed pages fails", () => {
+  const hosted = INDEX.replaceAll("./llms/", "https://aperia-ds5.vercel.app/llms/")
+  const problems = packProblems(SHIPPED, hosted)
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /links no page by \.\/llms\/<path>\.md/)
+})
+
+test("the build writes the packed docs, and npm publish runs the build", () => {
+  const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts
+  assert.deepEqual(buildScriptProblems(scripts), [])
+  const problems = buildScriptProblems({ ...scripts, "build:lib": "rm -rf dist && tsup && node scripts/agent-hint.mjs" })
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /build:lib does not run node scripts\/llms-txt\.mjs --package/)
+  assert.match(buildScriptProblems({ ...scripts, prepare: "node scripts/install-hooks.mjs" })[0], /prepare does not run npm run build:lib/)
 })

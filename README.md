@@ -2,7 +2,7 @@
 
 Aperia design system — UI component library built on React 19, Tailwind CSS v4, and shadcn/ui.
 
-> **Coding agents:** in an app that uses aperia-ds5, run `npx aperia-ds5 init` once in its root, then read `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/SKILL.md` before building, changing or reviewing any UI. It has you read the design pages live from <https://aperia-ds5.vercel.app/llms.txt>.
+> **Coding agents:** in an app that uses aperia-ds5, run `npx aperia-ds5 init` once in its root, then read `node_modules/aperia-ds5/plugins/aperia-ds5/skills/design/SKILL.md` before building, changing or reviewing any UI. It has you read the design pages of the installed version, which start at `node_modules/aperia-ds5/dist/docs/llms.txt`.
 
 ## Contributing
 
@@ -51,7 +51,7 @@ The package's imports (`aperia-ds5`, `aperia-ds5/chart`, `aperia-ds5/data-table`
 
 ## Agent skill
 
-`aperia-ds5:design` is the design skill for coding agents. It has them read the design pages live from the docs site before they build or change a screen, and compare the docs' version with the app's installed aperia-ds5, saying when the app is behind.
+`aperia-ds5:design` is the design skill for coding agents. It has them read the design pages that come with the installed aperia-ds5 before they build or change a screen, and the docs site only when the installed version has no copy.
 
 **In an app**, run this once in its root and commit what it writes:
 

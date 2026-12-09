@@ -17,7 +17,7 @@ The app installs React 19 and Tailwind CSS 4 itself. It installs `recharts` 3 wh
 
 ## Use the agent skill
 
-The `aperia-ds5:design` skill has coding agents build screens the Aperia way, reading these pages live.
+The `aperia-ds5:design` skill has coding agents build screens the Aperia way, reading these pages from the installed package.
 
 1. In the app's root, once, run `npx aperia-ds5 init` and commit what it writes.
 2. Each developer, once, runs `claude plugin install aperia-ds5@aperia --scope project`. It needs GitHub access to the aperia-ds5 repository, through `gh auth login` and `gh auth setup-git` or an SSH key.
@@ -150,4 +150,4 @@ A type-only import from one of these packages can be allowed with `// eslint-dis
 
 ## Where to read
 
-Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages from the docs site as they work. An update to a page then reaches every app at once, with no new version of aperia-ds5. What changed in each release is in `node_modules/aperia-ds5/CHANGELOG.md`.
+Each component's page in Storybook shows its live examples with their code and its props, on the Code tab when the page has guidance. [Overview](../overview.md) says what a page marked Preview means. Coding agents read these same pages as they work, from the copy each version of aperia-ds5 ships in `node_modules/aperia-ds5/dist/docs/`, so they read the guidance for the version the app has installed. What changed in each release is in `node_modules/aperia-ds5/CHANGELOG.md`.
