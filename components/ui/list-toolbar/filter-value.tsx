@@ -170,7 +170,7 @@ function ChoiceList({
       {option.media}
       <span className="min-w-0 truncate">{option.label ?? option.text}</span>
       {option.count !== undefined && (
-        <span className="ml-auto text-muted-foreground tabular-nums">
+        <span className="ml-auto shrink-0 whitespace-nowrap text-muted-foreground tabular-nums">
           {option.count}
         </span>
       )}

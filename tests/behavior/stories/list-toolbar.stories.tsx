@@ -74,11 +74,11 @@ const PARAMETERS = [
   "P241 · Manual Key Entry Share",
   "P246 · Velocity per Card",
   "P250 · BIN Attack Pattern",
-].map((text) => ({ value: text.slice(0, 4), text }))
+].map((text, at) => ({ value: text.slice(0, 4), text, count: 102 + at * 37 }))
 
 /**
  * Filters whose value lists are on either side of the search threshold: State has 10 choices (a search above them),
- * Status 2 (none), and Active is a yes or no. Parameter has 12 long choices, past the list's width cap, and Rule the same with the cap off (`maxWidth: false`). Status is on with
+ * Status 2 (none), and Active is a yes or no. Parameter has 12 long choices, past the list's width cap, each with a three-digit count, and Rule the same with the cap off (`maxWidth: false`). Status is on with
  * no value, so its row reads Pick a value.
  */
 export const ChoiceLists: Story = {

@@ -396,6 +396,20 @@ test.describe("A filter's choices panel", () => {
     expect(capped).toEqual({ width: 320, cut: true })
   })
 
+  // A long name once squeezed its count onto two lines, 102 as "10" over "2": the name ends in "…", the count stays whole.
+  test("A choice's count stays whole on one line beside a name that ends in an ellipsis", async ({ page }) => {
+    const long = await openPanel(page, /^Parameter:/)
+    const counts = await long.evaluate((element) =>
+      [...element.querySelectorAll("[data-slot=field-label] > span:last-child")].map((span) => ({
+        text: span.textContent,
+        whole: span.scrollWidth <= span.clientWidth,
+        oneLine: span.getClientRects().length === 1 && span.getBoundingClientRect().height < 24,
+      }))
+    )
+    expect(counts.length).toBe(12)
+    for (const count of counts) expect(count, `count ${count.text}`).toMatchObject({ whole: true, oneLine: true })
+  })
+
   test("With maxWidth false, the panel grows to its longest choice, never past the screen", async ({
     page,
   }) => {

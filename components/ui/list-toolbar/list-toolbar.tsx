@@ -660,7 +660,7 @@ function FilterDropdown({
               {choice.media}
               {choice.label ?? choice.text}
               {choice.count !== undefined && (
-                <span data-count className="text-muted-foreground tabular-nums">
+                <span data-count className="shrink-0 whitespace-nowrap text-muted-foreground tabular-nums">
                   {choice.count}
                 </span>
               )}
@@ -740,7 +740,7 @@ function SheetDropdown({
                 {choice.label ?? choice.text}
               </span>
               {choice.count !== undefined && (
-                <span className="ml-auto text-muted-foreground tabular-nums">
+                <span className="ml-auto shrink-0 whitespace-nowrap text-muted-foreground tabular-nums">
                   {choice.count}
                 </span>
               )}

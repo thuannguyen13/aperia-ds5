@@ -40,6 +40,7 @@
 
 ### Fixed
 
+- **Filter choice counts:** a choice's count stays whole on one line beside a long name, which ends in "…". A three-digit count could wrap, such as 102 as "10" over "2". This holds in the checkbox and radio lists and the simple filter's select.
 - **Sort:** the Sort menu stays in place as users pick a column with a longer name. It lined up with the button's right edge, so with Sort at the left of its row, such as beside Filter, the menu moved as the button's label grew. It now lines up with the edge of the button that stays put, with nothing for the app to set.
 - **Filters:** with a mouse, each choice in a filter's list of choices has its box and words in the middle of its 32px row. They sat at the row's top, with the space below them, because a field keeps its box beside a label's first line.
 - **Card:** a header's description runs the header's whole width, under its action too. With an action it stayed in the column beside the action, so in a narrow card, such as on a phone, it wrapped onto several lines while the room under the action stayed empty.
