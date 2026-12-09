@@ -32,6 +32,8 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Lists and data table
 
+- **2026-12-08** Number and amount filters compare in words, as every other type does: is, is not, greater than or equals, less than or equals, is empty, is not empty, with no symbols. `gt` and `lt` are no longer offered, since a strict comparison is a second row (is not 700), and a saved rule on either still filters and reads greater than or less than. The desktop Operator column is wide enough for its longest label. Why: symbols read differently from the words beside them, and the labels live only in `OPERATORS`, so a later relabel touches one place.
+- **2026-12-08** Under is empty and is not empty, a filter row leaves Value out, no longer disabled with a reason. Why: Disabled With a Reason leaves out what users can never do, and Value under is empty can never be set.
 - **2026-11-30** Headings sort by default (`headingSort` on), reversing the 2026-11-25 default of off. Why: users expect a table to sort from its headings.
 - **2026-11-30** One sort cycle: a heading goes ascending, descending, then the list's own order, for every column, with or without a Sort button. No per-column first direction (`starts` removed, `sortDescFirst: false`). Why: one predictable cycle.
 - **2026-11-30** Sort and the headings list the same columns, every one that can sort; `sort` only renames or reorders, never a subset. Why: two places that set one sort must agree.

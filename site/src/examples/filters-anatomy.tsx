@@ -26,7 +26,7 @@ export const filtersAnatomy = (
         The first select in a row. It names the column that the filter is on.
       </AnatomyPart>,
       <AnatomyPart name="Operator">
-        A select that names how the column is compared, such as is or ≥.
+        A select that names how the column is compared, such as is or contains.
       </AnatomyPart>,
       <AnatomyPart name="Value">
         What the column is compared to, as a field to type in or a list of

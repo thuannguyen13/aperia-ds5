@@ -1,4 +1,9 @@
 import { test, expect, openStory, settle, PHONE } from "../support"
+import { OPERATORS, operatorsOf } from "../../components/ui/list-toolbar/filters"
+
+// Operator labels come from OPERATORS, never typed here, so a relabel changes components/ui/list-toolbar/filters.ts alone.
+const labelOf = (type: keyof typeof OPERATORS, value: string) =>
+  OPERATORS[type].find((each) => each.value === value)!.label
 
 // List Toolbar: a pattern component, so its page (site/content/patterns/list-toolbar.md) has
 // Principles and Rules but no Behavior section; the titles come from the component's JSDoc and its stories.
@@ -25,10 +30,12 @@ test.describe("On a phone", () => {
       step.getByRole("button", { name: "Back to Filters" })
     ).toBeVisible()
     const operator = step.getByRole("combobox", { name: "Operator" })
-    await expect(operator).toHaveText("≥")
+    await expect(operator).toHaveText(labelOf("money", "gte"))
     await operator.tap()
-    await page.getByRole("option", { name: "<", exact: true }).tap()
-    await expect(operator).toHaveText("<")
+    await page
+      .getByRole("option", { name: labelOf("money", "lte"), exact: true })
+      .tap()
+    await expect(operator).toHaveText(labelOf("money", "lte"))
     await expect(step.getByRole("spinbutton", { name: "Value" })).toHaveValue(
       "1000000"
     )
@@ -550,6 +557,38 @@ test.describe("The Filter popover", () => {
       await expect(page.getByRole("tooltip").filter({ hasText: "Pick a column first." }), `${name}'s reason`).toBeVisible()
     }
   })
+
+  // Tests/List Toolbar's Counted: Annual Volume is an amount, and number and money share one list of operators
+  // (filters.test.mjs checks that).
+  test("Every way to compare reads as words, never a symbol, and shows in full in the Operator select and its list, with no label ending in \"…\"", async ({ page }) => {
+    const labels = operatorsOf({ type: "money" }).map((each) => each.label)
+    // Whether any element in `box`, itself included, holds more text than it shows.
+    const cut = (box: import("@playwright/test").Locator) =>
+      box.evaluate((root) =>
+        [root, ...root.querySelectorAll("*")].some((each) => each.scrollWidth > each.clientWidth)
+      )
+    await openStory(page, "tests-list-toolbar--counted")
+    await page.getByRole("button", { name: /^Filter/ }).click()
+    const panel = page.getByRole("dialog", { name: "Filters" })
+    await panel.getByRole("button", { name: "Add Filter" }).click()
+    await panel.getByRole("combobox", { name: "Column" }).last().click()
+    await page.getByRole("option", { name: "Annual Volume" }).click()
+    const operator = panel.getByRole("combobox", { name: "Annual Volume operator" })
+    await operator.click()
+    const options = page.getByRole("option")
+    await expect(options).toHaveText(labels)
+    for (const label of labels) {
+      expect(label, "lowercase words").toMatch(/^[a-z]+( [a-z]+)*$/)
+      expect(await cut(options.filter({ hasText: label }).first()), `"${label}" in the list`).toBe(false)
+    }
+    await page.keyboard.press("Escape")
+    for (const label of labels) {
+      await operator.click()
+      await page.getByRole("option", { name: label, exact: true }).click()
+      await expect(operator).toHaveText(label)
+      expect(await cut(operator), `"${label}" in the closed select`).toBe(false)
+    }
+  })
 })
 
 // Is empty and is not empty (site/content/patterns/filters.md, Ways to compare): Tests/List Toolbar's Blank Days, where
@@ -563,21 +602,26 @@ test.describe("Is empty and is not empty", () => {
   test.describe("with a mouse", () => {
     test.use({ viewport: { width: 1280, height: 800 } })
 
-    test("Under is empty, Value is disabled with the reason \"Is empty takes no value.\", the list keeps the rows with no value, and the Filter button counts it", async ({ page }) => {
+    test("Under is empty, the row leaves Value empty with its × at the row's end, the list keeps the rows with no value, and the Filter button counts it", async ({ page }) => {
       await openStory(page, BLANK)
       await expect(leads(page)).toHaveCount(8)
       await page.getByRole("button", { name: /^Filter/ }).click()
       const panel = page.getByRole("dialog", { name: "Filters" })
       await panel.getByRole("combobox", { name: "Column" }).click()
       await page.getByRole("option", { name: "Created" }).click()
+      const row = panel.getByRole("group", { name: "Created filter" })
+      const remove = row.getByRole("button", { name: "Remove Created filter" })
+      const before = await remove.boundingBox()
       const operator = panel.getByRole("combobox", { name: "Created operator" })
       await operator.click()
-      await page.getByRole("option", { name: "is empty", exact: true }).click()
-      await expect(operator).toHaveText("is empty")
-      const value = panel.getByRole("combobox", { name: "Created value" })
-      await expect(value).toBeDisabled()
-      await value.hover({ force: true })
-      await expect(page.getByRole("tooltip").filter({ hasText: "Is empty takes no value." })).toBeVisible()
+      const empty = labelOf("day", "empty")
+      await page.getByRole("option", { name: empty, exact: true }).click()
+      await expect(operator).toHaveText(empty)
+      // Only Column, Operator and × are left, with nothing to fill in and no reason to hover for.
+      await expect(row.getByRole("combobox")).toHaveCount(2)
+      await expect(row.getByRole("textbox")).toHaveCount(0)
+      await expect(row.getByRole("button")).toHaveCount(1)
+      expect(await remove.boundingBox(), "× in its place").toEqual(before)
       await expect(leads(page)).toHaveText(BLANK_LEADS)
       await expect(page.getByRole("button", { name: "Filter 1 filters on" })).toBeVisible()
     })
@@ -589,7 +633,7 @@ test.describe("Is empty and is not empty", () => {
       await panel.getByRole("combobox", { name: "Column" }).click()
       await page.getByRole("option", { name: "Stage" }).click()
       await panel.getByRole("combobox", { name: "Stage operator" }).click()
-      await expect(page.getByRole("option")).toHaveText(["is", "is not"])
+      await expect(page.getByRole("option")).toHaveText(operatorsOf({ type: "enum" }).map((each) => each.label))
     })
   })
 
@@ -604,10 +648,11 @@ test.describe("Is empty and is not empty", () => {
       await sheet.getByRole("button", { name: "Created" }).tap()
       const step = page.getByRole("region", { name: "Created" })
       await step.getByRole("combobox", { name: "Operator" }).tap()
-      await page.getByRole("option", { name: "is empty", exact: true }).tap()
+      const empty = labelOf("day", "empty")
+      await page.getByRole("option", { name: empty, exact: true }).tap()
       await expect(step.getByText("Value", { exact: true }), "no Value under is empty").toHaveCount(0)
       await step.getByRole("button", { name: "Back to Filters" }).tap()
-      await expect(sheet.getByRole("button", { name: "Created is empty" })).toBeVisible()
+      await expect(sheet.getByRole("button", { name: `Created ${empty}` })).toBeVisible()
       await sheet.getByRole("button", { name: "Apply Filters" }).tap()
       await expect(leads(page)).toHaveText(BLANK_LEADS)
       await expect(page.getByRole("button", { name: "Filter, 1 on" })).toBeVisible()

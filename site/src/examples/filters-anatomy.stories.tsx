@@ -63,7 +63,7 @@ function FilteredList() {
   )
 }
 
-/** Advanced filters in a list's toolbar with the popover open: Stage is Proposal or Negotiation, Monthly Volume ≥ $1,000,000. */
+/** Advanced filters in a list's toolbar with the popover open: Stage is Proposal or Negotiation, Monthly Volume of $1,000,000 or more. */
 export const Filters: Story = {
   render: () => <FilteredList />,
 }
