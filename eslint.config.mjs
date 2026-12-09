@@ -15,7 +15,8 @@ const UI = ["components/**/*.{ts,tsx}", "site/**/*.{ts,tsx}", "tests/**/*.storie
 export default defineConfig([
   ...tseslint.configs.recommended,
   {
-    ignores: ["dist/**", "node_modules/**", "storybook-static/**", ".team/**"],
+    // Scratch and build output, never linted: a teammate's copy of the repo in .claude/worktrees once broke lint here.
+    ignores: ["dist/**", "node_modules/**", "storybook-static/**", ".team/**", ".claude/**", "test-results/**"],
   },
   ...storybook.configs["flat/recommended"],
 
