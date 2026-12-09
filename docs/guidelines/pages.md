@@ -116,9 +116,11 @@ Add both to a component that has similar ones, on the Overview tab after Anatomy
 
 - Up to three `###` headings, in this order, each only when there is something to say:
   - **Layout and sizing**: where it sits, its widths and maximum height, what scrolls, what changes on a phone, and how wide content behaves.
-  - **Interaction**: how it opens and closes, the keyboard, where focus goes, and what a screen reader is told.
+  - **Interaction**: what a reader acts on, such as when a change takes effect, and what an app has to match, such as how a filter decides which rows pass. The keyboard, focus, and what a screen reader hears point to Accessibility, unless an app makes a choice about them.
   - **States and feedback**: a table with the columns State, What users see, and What users can do.
 - A simple component has a few lines with no headings, or no Behavior at all.
+- Keep a statement only when a reader would build, choose, or check something differently after reading it. What the library does on its own and no app can change, such as the Tab order inside a popover, lives in the behavior tests instead of on the page, so the page keeps what readers act on.
+- A set of actions and their results reads as a table, not a list of sentences.
 - Check each statement against the component, such as with a short browser probe, before writing it.
 - A size that changes with the screen names the screen it holds on: "On a phone", "From the tablet width up", or "at every width".
 

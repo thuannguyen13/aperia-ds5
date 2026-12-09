@@ -531,7 +531,7 @@ test.describe("The list toolbar's parts", () => {
   })
 })
 
-// The Filter popover on a desktop (site/content/patterns/filters.md, Behavior; Surfaces and Elevation's
+// The Filter popover on a desktop (this file is the spec, since site/content/patterns/filters.md keeps only what readers act on; Surfaces and Elevation's
 // rule on a panel's title): Tests/List Toolbar's Choice Lists.
 test.describe("The Filter popover", () => {
   test.use({ viewport: { width: 1280, height: 800 } })
