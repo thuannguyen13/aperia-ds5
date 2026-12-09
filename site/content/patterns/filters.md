@@ -118,12 +118,14 @@ A filter's choices are option rows that show what is picked. A column of choices
 
 | Column's kind | Ways to compare                                        | Value                                           |
 | ------------- | ------------------------------------------------------ | ----------------------------------------------- |
-| Text          | contains, does not contain, is, starts with, ends with | A field to type in                              |
-| Number        | =, ≠, >, ≥, <, ≤                                       | A field for a number                            |
-| Amount        | =, ≠, >, ≥, <, ≤                                       | A field for an amount, after a $                |
-| Choice        | is, is not                                             | Boxes to tick, several at once, with a search above more than 8 |
-| Day           | is, is before, is after, is between                    | A date, or a From and a To with is between      |
+| Text          | contains, does not contain, is, starts with, ends with, is empty, is not empty | A field to type in                              |
+| Number        | =, ≠, >, ≥, <, ≤, is empty, is not empty               | A field for a number                            |
+| Amount        | =, ≠, >, ≥, <, ≤, is empty, is not empty               | A field for an amount, after a $                |
+| Choice        | is, is not, is empty, is not empty                     | Boxes to tick, several at once, with a search above more than 8 |
+| Day           | is, is before, is after, is between, is empty, is not empty | A date, or a From and a To with is between      |
 | Yes or no     | is                                                     | Yes or No, as radio buttons                     |
+
+A column offers is empty and is not empty only when it can be blank, such as a Created day some rows never got. Neither takes a value, so Value stays in its row, disabled, with the reason "Is empty takes no value.", and a phone's step shows Operator alone. A row counts as blank when it has no value, text with only spaces, no choices, or a day that cannot be read; 0 is a value.
 
 Simple filters take only a choice, a yes or no, and a day.
 
@@ -132,6 +134,7 @@ Simple filters take only a choice, a yes or no, and a day.
 - A field with `maxWidth: false` lets its list of choices grow to its longest choice, never past the screen.
 - `ListToolbar` takes the filters as `filters`, with `form` set to `"simple"` for simple filters. A list that sends its filters to the server leaves out each field's `read`.
 - A filter on a span of days is a field of the `day` type.
+- A field with `nullable` offers is empty and is not empty, whose rules have no values (`values: []`). Set it only on a column some rows leave blank.
 - Apply the filters with `filterRows` from `aperia-ds5/list`. A filter is a column, a way to compare, and its values as text, so a list can keep its filters in the page's address.
 - The phone's sheet keeps its changes to itself until Apply Filters, which sends them to `onChange` at once. The app needs nothing more for it.
 - A list with nothing left renders `NoResults`, with `by` and `onClear`. See [Empty States](../foundations/empty-states.md).

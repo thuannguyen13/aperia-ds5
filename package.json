@@ -74,6 +74,7 @@
     "test:lint": "node --test eslint-rules/rules.test.mjs eslint-app/config.test.mjs",
     "test:release": "node --test scripts/release-rules.test.mjs scripts/check-root.test.mjs",
     "test:format": "node --test lib/format.test.mjs",
+    "test:list": "node --test components/ui/list-toolbar/filters.test.mjs",
     "test:behavior": "playwright test --project=behavior",
     "test:a11y": "playwright test --project=a11y",
     "test:known-bugs": "playwright test --project=behavior --list --grep @known-bug",

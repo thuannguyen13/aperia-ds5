@@ -551,3 +551,66 @@ test.describe("The Filter popover", () => {
     }
   })
 })
+
+// Is empty and is not empty (site/content/patterns/filters.md, Ways to compare): Tests/List Toolbar's Blank Days, where
+// three of eight leads have no Created day. Created is nullable; Stage is not.
+test.describe("Is empty and is not empty", () => {
+  const BLANK = "tests-list-toolbar--blank-days"
+  const BLANK_LEADS = ["Parkway Auto", "Summit Dental", "Cedar Florist"]
+  type P = import("@playwright/test").Page
+  const leads = (page: P) => page.getByRole("list", { name: "Leads" }).getByRole("listitem")
+
+  test.describe("with a mouse", () => {
+    test.use({ viewport: { width: 1280, height: 800 } })
+
+    test("Under is empty, Value is disabled with the reason \"Is empty takes no value.\", the list keeps the rows with no value, and the Filter button counts it", async ({ page }) => {
+      await openStory(page, BLANK)
+      await expect(leads(page)).toHaveCount(8)
+      await page.getByRole("button", { name: /^Filter/ }).click()
+      const panel = page.getByRole("dialog", { name: "Filters" })
+      await panel.getByRole("combobox", { name: "Column" }).click()
+      await page.getByRole("option", { name: "Created" }).click()
+      const operator = panel.getByRole("combobox", { name: "Created operator" })
+      await operator.click()
+      await page.getByRole("option", { name: "is empty", exact: true }).click()
+      await expect(operator).toHaveText("is empty")
+      const value = panel.getByRole("combobox", { name: "Created value" })
+      await expect(value).toBeDisabled()
+      await value.hover({ force: true })
+      await expect(page.getByRole("tooltip").filter({ hasText: "Is empty takes no value." })).toBeVisible()
+      await expect(leads(page)).toHaveText(BLANK_LEADS)
+      await expect(page.getByRole("button", { name: "Filter 1 filters on" })).toBeVisible()
+    })
+
+    test("A column that is never blank does not offer is empty or is not empty", async ({ page }) => {
+      await openStory(page, BLANK)
+      await page.getByRole("button", { name: /^Filter/ }).click()
+      const panel = page.getByRole("dialog", { name: "Filters" })
+      await panel.getByRole("combobox", { name: "Column" }).click()
+      await page.getByRole("option", { name: "Stage" }).click()
+      await panel.getByRole("combobox", { name: "Stage operator" }).click()
+      await expect(page.getByRole("option")).toHaveText(["is", "is not"])
+    })
+  })
+
+  test.describe("on a phone", () => {
+    test.use(PHONE)
+
+    test("Under is empty, the filter's step holds Operator alone, its row reads Created is empty, and Apply Filters keeps the rows with no value", async ({ page }) => {
+      await openStory(page, BLANK)
+      await page.getByRole("button", { name: "Filter" }).tap()
+      const sheet = page.getByRole("dialog")
+      await sheet.getByRole("button", { name: "Add Filter" }).tap()
+      await sheet.getByRole("button", { name: "Created" }).tap()
+      const step = page.getByRole("region", { name: "Created" })
+      await step.getByRole("combobox", { name: "Operator" }).tap()
+      await page.getByRole("option", { name: "is empty", exact: true }).tap()
+      await expect(step.getByText("Value", { exact: true }), "no Value under is empty").toHaveCount(0)
+      await step.getByRole("button", { name: "Back to Filters" }).tap()
+      await expect(sheet.getByRole("button", { name: "Created is empty" })).toBeVisible()
+      await sheet.getByRole("button", { name: "Apply Filters" }).tap()
+      await expect(leads(page)).toHaveText(BLANK_LEADS)
+      await expect(page.getByRole("button", { name: "Filter, 1 on" })).toBeVisible()
+    })
+  })
+})

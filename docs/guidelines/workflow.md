@@ -55,6 +55,7 @@ Shared internals: `components/ui/dialog/content-parts.tsx` (the panel body that 
 | `npm run test:lint` | Tests of the lint rules and the app config |
 | `npm run test:release` | Tests of the branch, release and root-file rules |
 | `npm run test:format` | Tests of `aperia-ds5/format` |
+| `npm run test:list` | Tests of the filter model behind `aperia-ds5/list` |
 | `npm run test:behavior` | Behavior tests in Chromium against Storybook (`-- <file>` runs one file) |
 | `npm run test:known-bugs` | List the behavior tests of known bugs |
 | `npm run test:a11y` | Accessibility scan: axe on every story, against `tests/a11y/baseline.json` |
@@ -90,7 +91,7 @@ To find out whether a check exists, search `eslint-rules/` and `eslint-app/index
 
 ## The pre-push hook
 
-Before each push, `.githooks/pre-push` checks the branch names and that the repo root holds no stray file, then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format` and `test:behavior`, in that order, stopping at the first that fails. It takes about a minute. `npm install` or `npm run hooks` turns it on for this checkout (both set `core.hooksPath` in this checkout's own git config; `scripts/install-hooks.mjs` acts only in this checkout, so an app installing aperia-ds5 never has its git changed). `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
+Before each push, `.githooks/pre-push` checks the branch names and that the repo root holds no stray file, then runs `lint`, `typecheck`, `check:case`, `check:docs`, `test:docs`, `test:lint`, `test:release`, `test:format`, `test:list` and `test:behavior`, in that order, stopping at the first that fails. It takes about a minute. `npm install` or `npm run hooks` turns it on for this checkout (both set `core.hooksPath` in this checkout's own git config; `scripts/install-hooks.mjs` acts only in this checkout, so an app installing aperia-ds5 never has its git changed). `SKIP_BEHAVIOR=1 git push` skips the behavior tests and says so; `git push --no-verify` skips the hook. The accessibility scan is not in the hook: it would double the wait.
 
 GitHub runs the same hook on every push and pull request to `dev` and `main` (`.github/workflows/checks.yml`), so a push from another machine or with `--no-verify` is still checked; change the checks in the hook, never in the workflow. GitHub also builds the docs site as Vercel does, so a page that would break the deploy fails before it reaches `main`.
 

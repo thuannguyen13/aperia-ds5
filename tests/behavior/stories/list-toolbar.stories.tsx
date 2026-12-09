@@ -148,3 +148,41 @@ export const LongFilterList: Story = {
     return <ListToolbar filters={{ fields: [STAGE, VOLUME], value: rules, onChange: setRules }} />
   },
 }
+
+type Lead = { name: string; created: string | null; stage: string }
+// Three of eight leads have no Created day, as imported leads often do.
+const LEADS: Lead[] = [
+  { name: "Harbor Coffee", created: "2026-11-03", stage: "lead" },
+  { name: "Parkway Auto", created: null, stage: "proposal" },
+  { name: "Lakeside Grocers", created: "2026-10-21", stage: "won" },
+  { name: "Summit Dental", created: "", stage: "lead" },
+  { name: "Northwind Books", created: "2026-09-14", stage: "proposal" },
+  { name: "Cedar Florist", created: null, stage: "lead" },
+  { name: "Bayview Bakery", created: "2026-11-18", stage: "won" },
+  { name: "Ridge Outfitters", created: "2026-08-30", stage: "lead" },
+]
+const LEAD_FIELDS: FilterField<Lead>[] = [
+  { id: "created", label: "Created", type: "day", nullable: true, read: (row) => row.created },
+  { ...(FIELDS[0] as unknown as FilterField<Lead>), read: (row) => row.stage },
+]
+
+/**
+ * Advanced filters on a Created day that three of eight leads have none of, so Created offers is empty and is not
+ * empty; Stage is never blank, so it does not. The leads the filters leave are listed under the toolbar.
+ */
+export const BlankDays: Story = {
+  render: function Render() {
+    const [rules, setRules] = useState<FilterRule[]>([])
+    const rows = filterRows(LEADS, LEAD_FIELDS, rules)
+    return (
+      <div className="flex flex-col gap-3">
+        <ListToolbar filters={{ fields: LEAD_FIELDS, value: rules, onChange: setRules }} />
+        <ul aria-label="Leads">
+          {rows.map((row) => (
+            <li key={row.name}>{row.name}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  },
+}
