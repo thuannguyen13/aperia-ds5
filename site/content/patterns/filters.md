@@ -26,39 +26,8 @@ Filters let users narrow a list to the rows they need, by the values they set on
 
 ### Interaction
 
-Advanced filters on a desktop:
-
-- On a desktop, every change applies at once, with no button to apply.
-- The popover opens with focus on the first row's Column. A list with no filters opens on one empty row.
-- Add Filter adds an empty row and keeps focus on Add Filter. A row with no column picked narrows nothing.
-- Column lists every column, the ones already filtered too, so one column can hold several filters, such as a lowest and a highest Annual Volume. A row must pass every filter that is on.
-- Picking another column in a row starts that filter over, with the column's first operator and no value. A filter with no value stays in its row, narrows nothing, and is not counted.
-- A column of choices shows its value as a button that reads the picked choices, such as "Proposal, Negotiation". The button opens the choices as boxes to tick, with a search above them only when there are more than 8. Users tick several, and the list stays open. The list is as wide as its longest choice, up to 320px, where a longer choice ends in "…". Each choice is a row as tall as a menu's, 32px with a mouse, with its box and words in the row's middle. A row passes when it matches any picked choice.
-- Escape closes an open list of choices. A second Escape closes the popover and returns focus to the Filter button.
-- Tab goes along each row, from Column to Operator, Value, and ×, then to the next row, then to Add Filter and Clear All.
-- The × removes its row. Clear All removes every filter and leaves one empty row. While there is nothing to clear, Clear All is dimmed, with the reason "No filters to clear."
-- After × or Clear All, no control has focus. The next Tab goes to the first row's Column.
-
-Simple filters:
-
-- A select's first choice narrows nothing, such as "All stages", and picking it removes the filter. A switch that is on is a filter that is on. A date range may leave either end open.
-- Each column holds one filter.
-
-Filters on a phone:
-
-- Tapping Filter opens the sheet with focus on the first filter, or on Add Filter when none is on. Escape closes the sheet and returns focus to the Filter button.
-- Each filter that is on is a line with its column and its values. The line opens that filter on its own step, and the × at its end removes it. With none on, the sheet says "No filters applied."
-- Add Filter lists the columns. Picking one adds the filter and opens its step.
-- A step has Back to Filters, the column's name, then Operator, a select, when the column has more than one operator, and Value.
-- In simple filters, each column is a line with its value, or its first choice, that opens its own step. A yes or no is a switch on its line.
-- On a phone, the filters apply when users press Apply Filters, which closes the sheet. Until then the list keeps its filters.
-- Closing the sheet any other way drops the changes, and the list keeps its filters.
-- Clear All empties every filter in the sheet, to apply with Apply Filters. It is dimmed with the same reason while there is nothing to clear.
-- After Back or Add Filter, focus is on the sheet itself, not on a control.
-
-Clearing from the empty list:
-
-- A list that its search or filters leave with no rows shows No Results with Clear Filters. Clear Filters empties the search and every filter at once, and moves focus to the list's search, or to the toolbar's first control when the list has no search.
+- On a desktop, every change applies at once, with no button to apply. On a phone, changes wait for Apply Filters, which closes the sheet, and closing the sheet any other way drops them.
+- The keyboard, focus, and what a screen reader hears follow [Accessibility](../foundations/accessibility.md).
 
 ### States and feedback
 
@@ -126,11 +95,24 @@ A filter's choices are option rows that show what is picked. A column of choices
 | Day           | is, is before, is after, is between, is empty, is not empty | A date, or a From and a To with is between      |
 | Yes or no     | is                                                     | Yes or No, as radio buttons                     |
 
-A column offers is empty and is not empty only when it can be blank, such as a Created day some rows never got. Neither takes a value, which users could never set, so the row leaves Value empty, with its × still at the row's end, and a phone's step shows Operator alone. A row counts as blank when it has no value, text with only spaces, no choices, or a day that cannot be read; 0 is a value.
+A column offers is empty and is not empty only when it can be blank, such as a Created day some rows never got. Neither takes a value, which users could never set, so the row leaves Value empty, with its × still at the row's end, and a phone's step shows Operator alone.
 
 For a strict comparison on a number or an amount, such as more than 700, add a second row, is not 700.
 
 Simple filters take only a choice, a yes or no, and a day.
+
+### How a row passes
+
+| Case | A row of the list passes when |
+|---|---|
+| Several filters are on | It passes every one |
+| A column of choices | Its value is any picked choice, or, with is not, none of them |
+| Text | The words match whatever their case, so "acme" finds "Acme Payments" |
+| Is between | Its day is on either end or between them, and an empty end is open |
+| Its value is blank | It passes is empty, is not, and does not contain, and no other operator |
+| A yes or no with no value | It counts as No |
+
+A value is blank when it is missing, text with only spaces, no choices, or a day that cannot be read. 0 is a value. A list filtered on the server matches the same way, so its rows agree with the count on the Filter button.
 
 ## Composition
 
