@@ -116,3 +116,42 @@ test("Switching to is empty or is not empty clears the value, and switching back
   assert.deepEqual(withOperator(cleared, "between").values, ["", ""])
   assert.deepEqual(withOperator({ ...rule, operator: "between", values: ["2026-11-01", "2026-11-30"] }, "empty").values, [])
 })
+
+// Labels users see live in filters.ts only (OPERATORS, and the retired gt and lt), so these tests read them from there
+// and check their form, not their wording: a relabel changes filters.ts alone.
+const TYPES = ["text", "number", "money", "enum", "day", "boolean"]
+const WORDS = /^[a-z]+( [a-z]+)*$/
+
+test("Every operator's label is lowercase words, never a symbol such as = ≠ > ≥ < ≤", () => {
+  const labels = TYPES.flatMap((type) => OPERATORS[type].map((each) => [type, each.label]))
+  // The retired gt and lt, which show only on a rule that still uses them.
+  for (const type of ["number", "money"])
+    for (const current of ["gt", "lt"])
+      labels.push(...operatorsOf({ type }, current).map((each) => [`${type} with ${current}`, each.label]))
+  for (const [type, label] of labels)
+    assert.match(label, WORDS, `${type}: "${label}" must be lowercase words; write the comparison out, such as "is not" for ≠`)
+})
+
+test("Number and money offer eq, neq, gte and lte, then empty and not_empty, and no longer gt or lt", () => {
+  for (const type of ["number", "money"])
+    assert.deepEqual(
+      OPERATORS[type].map((each) => each.value),
+      ["eq", "neq", "gte", "lte", "empty", "not_empty"],
+      type
+    )
+})
+
+test("A rule still on gt or lt keeps it in its select, before gte or lte, and its chip and its filtering still work", () => {
+  for (const type of ["number", "money"]) {
+    const gt = operatorsOf({ type }, "gt").map((each) => each.value)
+    assert.deepEqual(gt, ["eq", "neq", "gt", "gte", "lte"], `${type} with gt`)
+    const lt = operatorsOf({ type }, "lt").map((each) => each.value)
+    assert.deepEqual(lt, ["eq", "neq", "gte", "lt", "lte"], `${type} with lt`)
+    const label = operatorsOf({ type }, "gt").find((each) => each.value === "gt").label
+    assert.ok(describeRule({ type }, { field: "f", operator: "gt", values: ["700"] }).startsWith(`${label} `), `${type} chip`)
+    assert.equal(matches(type, { field: "f", operator: "gt", values: ["700"] }, 701), true)
+    assert.equal(matches(type, { field: "f", operator: "gt", values: ["700"] }, 700), false)
+    assert.equal(matches(type, { field: "f", operator: "lt", values: ["700"] }, 699), true)
+    assert.equal(matches(type, { field: "f", operator: "lt", values: ["700"] }, 700), false)
+  }
+})

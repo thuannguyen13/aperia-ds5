@@ -30,18 +30,20 @@ import {
   type FilterRule,
 } from "./filters"
 
-// The columns every row shares, so Column, Operator and Value line up under their headings, then the ×. The ×
+// The columns every row shares, so Column, Operator and Value line up under their headings, then the ×. Operator is
+// as wide as its longest label in OPERATORS needs, with the select's padding and chevron (186px), so no label ends in
+// "…"; the behavior test on the Operator list checks it. The ×
 // column is the button's left padding plus the icon (22px): the button box keeps the same 8px gap from the Value field
 // as the fields keep from each other, and its right padding reaches into the popover's, so the × itself ends on the
 // popover's right content line, as the fields start on its left one.
 const ROW =
-  "grid grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)_1.375rem] items-center gap-2"
+  "grid grid-cols-[minmax(0,1fr)_11.75rem_minmax(0,1fr)_1.375rem] items-center gap-2"
 
 /**
  * The filter builder: one Filter button that counts the filters on, and a popover where each filter is a row of
  * Column, Operator and Value, with Add Filter and Clear All under them. Add Filter adds an empty row at any time, so
- * users can lay out several rows and then fill them in. One column can hold several filters, such as MC Score ≥ 700
- * and MC Score ≤ 900, and every filter must pass. A row's column can change in place, which starts that filter over.
+ * users can lay out several rows and then fill them in. One column can hold several filters, such as a lowest
+ * and a highest MC Score, and every filter must pass. A row's column can change in place, which starts that filter over.
  * The toolbar stays one short row however many filters are on, and every change applies at once.
  */
 export function FilterBuilder({
@@ -197,10 +199,6 @@ export function FilterBuilder({
 /** Why a row's Operator and Value are disabled. */
 const PICK_COLUMN_FIRST = "Pick a column first."
 
-/** Why a row's Value is disabled under is empty or is not empty: "Is empty takes no value." */
-const takesNoValueReason = (label: string) =>
-  `${label.charAt(0).toUpperCase()}${label.slice(1)} takes no value.`
-
 /** The column a row filters on: any of the list's fields, since one column can hold several filters. */
 function ColumnSelect({
   columns,
@@ -308,22 +306,9 @@ function BuilderValue({
   onChange: (rule: FilterRule) => void
 }) {
   const [open, setOpen] = useState(false)
-  // Aperia: is empty and is not empty take no value, so Value stays in its place, disabled, with the reason (Disabled
-  // With a Reason), as a row with no column yet does.
-  if (takesNoValue(rule.operator)) {
-    const label = operatorsOf(field, rule.operator).find(
-      (each) => each.value === rule.operator
-    )!.label
-    return (
-      <ReasonTooltip reason={takesNoValueReason(label)}>
-        <Select disabled>
-          <SelectTrigger className="w-full" aria-label={`${field.label} value`}>
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      </ReasonTooltip>
-    )
-  }
+  // Aperia: `empty` and `not_empty` take no value, which users can never set, so Value is left out (Disabled With a
+  // Reason). Its cell stays, empty, so × keeps its place in the grid.
+  if (takesNoValue(rule.operator)) return <div />
   if (field.type !== "enum" && field.type !== "boolean")
     return (
       <div className="min-w-0 [&>*]:w-full">

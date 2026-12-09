@@ -147,8 +147,8 @@ export function ListToolbar({
   /**
    * `ListToolbarFilters`: the list's filters. `form` is `advanced` (the default), one Filter button that opens a
    * popover, or `simple`, fixed controls on the row for enum, boolean, and day fields. A field's type sets its
-   * operators: text has contains and starts with, numbers and amounts have = and ≥, choices have is and is not, days
-   * have is before and is between.
+   * operators, such as `contains` for text, `gte` for numbers and amounts, `is_not` for choices, and `between` for days.
+   * `OPERATORS` holds the label users see for each.
    */
   filters?: ListFilters
   /**
@@ -831,8 +831,8 @@ function Summary({ label, value }: { label: string; value: string }) {
 
 /**
  * One filter's step on a phone. Aperia: the two parts of a filter as labeled fields, as the desktop row's headings name
- * them: Operator, a select, when the column has more than one way to compare, then Value. Is empty and is not empty
- * take no value, so under them the step holds Operator alone.
+ * them: Operator, a select, when the column has more than one way to compare, then Value. `empty` and `not_empty` take
+ * no value, so under them the step holds Operator alone.
  */
 function RuleEditor({
   field,

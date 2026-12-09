@@ -6,9 +6,10 @@ import type { ReactNode } from "react"
 import { dayOf, dayRangeLabel, formatDate, money } from "@/lib/format"
 
 /**
- * What a field holds, which sets its operators and the control its value is picked with. Text: contains, does not
- * contain, is, starts with, ends with. Number and money: =, ≠, >, ≥, <, ≤. Enum: is, is not. Day: is, is before, is
- * after, is between. Boolean: is. Every type but boolean adds is empty and is not empty on a `nullable` field.
+ * What a field holds, which sets its operators and the control its value is picked with. Text: `contains`,
+ * `not_contains`, `equals`, `starts`, `ends`. Number and money: `eq`, `neq`, `gte`, `lte`. Enum: `is`, `is_not`. Day:
+ * `is`, `before`, `after`, `between`. Boolean: `is`. Every type but boolean adds `empty` and `not_empty` on a
+ * `nullable` field. `OPERATORS` holds the label users see for each.
  */
 export type FilterType =
   | "text"
@@ -97,10 +98,36 @@ export type FilterRule = {
   operator: FilterOperator
   values: string[]
   /**
-   * Which row of advanced filters it is, so one column can hold several filters (MC Score ≥ 700 and ≤ 900). The
+   * Which row of advanced filters it is, so one column can hold several filters (MC Score `gte` 700 and `lte` 900). The
    * popover gives each rule one; rules read from a page's address may leave it out.
    */
   id?: string
+}
+
+// Number and money compare the same ways, so they share one list.
+const SIZES: readonly { value: FilterOperator; label: string }[] = [
+  { value: "eq", label: "is" },
+  { value: "neq", label: "is not" },
+  { value: "gte", label: "greater than or equals" },
+  { value: "lte", label: "less than or equals" },
+  { value: "empty", label: "is empty" },
+  { value: "not_empty", label: "is not empty" },
+]
+
+// Operators no longer offered, each placed just before `before` when a rule still uses it. `gt` and `lt` stay in
+// FilterOperator and in `matches`, so a saved filter or a page's address that holds one still filters, and its select
+// and its chip still read it.
+const RETIRED_SIZES: readonly {
+  value: FilterOperator
+  label: string
+  before: FilterOperator
+}[] = [
+  { value: "gt", label: "greater than", before: "gte" },
+  { value: "lt", label: "less than", before: "lte" },
+]
+const RETIRED: Partial<Record<FilterType, typeof RETIRED_SIZES>> = {
+  number: RETIRED_SIZES,
+  money: RETIRED_SIZES,
 }
 
 /**
@@ -120,26 +147,8 @@ export const OPERATORS: Record<
     { value: "empty", label: "is empty" },
     { value: "not_empty", label: "is not empty" },
   ],
-  number: [
-    { value: "eq", label: "=" },
-    { value: "neq", label: "≠" },
-    { value: "gt", label: ">" },
-    { value: "gte", label: "≥" },
-    { value: "lt", label: "<" },
-    { value: "lte", label: "≤" },
-    { value: "empty", label: "is empty" },
-    { value: "not_empty", label: "is not empty" },
-  ],
-  money: [
-    { value: "eq", label: "=" },
-    { value: "neq", label: "≠" },
-    { value: "gt", label: ">" },
-    { value: "gte", label: "≥" },
-    { value: "lt", label: "<" },
-    { value: "lte", label: "≤" },
-    { value: "empty", label: "is empty" },
-    { value: "not_empty", label: "is not empty" },
-  ],
+  number: SIZES,
+  money: SIZES,
   enum: [
     { value: "is", label: "is" },
     { value: "is_not", label: "is not" },
@@ -171,17 +180,26 @@ export const takesNoValue = (operator: FilterOperator) =>
   operator === "empty" || operator === "not_empty"
 
 /**
- * The operators a field offers: its type's, without is empty and is not empty unless the field is `nullable`. A rule
- * already on one of those, such as one read from a page's address, keeps it in the list, so its select can show it.
+ * The operators a field offers: its type's, without `empty` and `not_empty` unless the field is `nullable`. A rule
+ * already on one it does not offer, such as `empty` on a field that is not `nullable` or a retired `gt` read from a
+ * page's address, keeps it in the list, so its select can show it.
  */
 export function operatorsOf(
   field: Pick<FilterField, "type" | "nullable">,
   current?: FilterOperator
 ): readonly { value: FilterOperator; label: string }[] {
-  return OPERATORS[field.type].filter(
+  const offered = OPERATORS[field.type].filter(
     (each) =>
       field.nullable || !takesNoValue(each.value) || each.value === current
   )
+  const retired = RETIRED[field.type]?.find((each) => each.value === current)
+  if (!retired) return offered
+  const at = offered.findIndex((each) => each.value === retired.before)
+  return [
+    ...offered.slice(0, at),
+    { value: retired.value, label: retired.label },
+    ...offered.slice(at),
+  ]
 }
 
 /**
@@ -275,7 +293,7 @@ export function describeRule(
     if (from && to) return `from ${formatDate(from)} to ${formatDate(to)}`
     return from ? `from ${formatDate(from)}` : `until ${formatDate(to)}`
   }
-  const operator = OPERATORS[field.type].find(
+  const operator = operatorsOf(field, rule.operator).find(
     (each) => each.value === rule.operator
   )
   return `${operator?.label ?? ""} ${values}`
@@ -333,7 +351,7 @@ export function matches(
     case "money": {
       const want = Number(first)
       if (Number.isNaN(want)) return true
-      // An empty value equals nothing, so only "≠" keeps it.
+      // An empty value equals nothing, so only `neq` keeps it.
       if (raw == null || raw === "") return rule.operator === "neq"
       const have = Number(raw)
       switch (rule.operator) {
