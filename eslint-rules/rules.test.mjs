@@ -660,12 +660,27 @@ tester.run("record-event-labels", recordEventLabels, {
     { name: "a toast's sentence", code: `toast.success("Case created.")` },
     { name: "a domain event of its own", code: `const a = <dt>Opened On</dt>` },
     { name: "a label inside longer text", code: `const a = <p>Created by the import on Monday.</p>` },
+    { name: "Modified alone, a status", code: `const a = <Badge>Modified</Badge>` },
+    { name: "another event with at", code: `const a = <dt>Last Login At</dt>` },
   ],
   invalid: [
     { name: "Created By as text", code: `const a = <dt>Created By</dt>`, errors: [{ messageId: "label", data: { word: "Created" } }] },
     { name: "Last Updated as a prop", code: `const a = <PageProperty label="Last Updated" />`, errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "a column heading", code: "const c = { header: `Last Modified By` }", errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "Date Created, any case", code: `const c = { header: "date created" }`, errors: [{ messageId: "label", data: { word: "Created" } }] },
+    ...[
+      ["Created Date", "Created"],
+      ["Created At", "Created"],
+      ["Created Time", "Created"],
+      ["Updated Date", "Updated"],
+      ["Updated At", "Updated"],
+      ["Last Updated Date", "Updated"],
+      ["Last Updated On", "Updated"],
+      ["Date Updated", "Updated"],
+      ["Modified Date", "Updated"],
+      ["Last Modified Date", "Updated"],
+      ["Date Modified", "Updated"],
+    ].map(([label, word]) => ({ name: `${label}, the event first`, code: `const a = <dt>${label}</dt>`, errors: [{ messageId: "label", data: { word } }] })),
   ],
 })
 
