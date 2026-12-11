@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs"
 
 import {
   buildScriptProblems,
+  importProblems,
   packProblems,
   branchProblems,
   changelogSection,
@@ -160,4 +161,19 @@ test("the build writes the packed docs, and npm publish runs the build", () => {
   assert.equal(problems.length, 1)
   assert.match(problems[0], /build:lib does not run node scripts\/llms-txt\.mjs --package/)
   assert.match(buildScriptProblems({ ...scripts, prepare: "node scripts/install-hooks.mjs" })[0], /prepare does not run npm run build:lib/)
+})
+
+test("a lint file that imports a rule left out of the package fails and names the rule", () => {
+  const code = {
+    "eslint-app/index.mjs": `import partOrder from "../eslint-rules/part-order.mjs"\nimport typeScale from "../eslint-rules/type-scale.mjs"\n`,
+    "eslint-rules/part-order.mjs": `import { classTokens } from "./no-hand-built-control.mjs"\n`,
+    "eslint-rules/no-hand-built-control.mjs": "export const classTokens = () => []\n",
+  }
+  const read = (file) => code[file]
+  const all = Object.keys(code)
+  assert.deepEqual(importProblems(all, read).length, 1)
+  assert.match(importProblems(all, read)[0], /^eslint-app\/index\.mjs imports eslint-rules\/type-scale\.mjs, which is missing/)
+  code["eslint-rules/type-scale.mjs"] = ""
+  assert.deepEqual(importProblems([...all, "eslint-rules/type-scale.mjs"], read), [])
+  assert.match(importProblems(all.filter((f) => f !== "eslint-rules/no-hand-built-control.mjs"), read).join(), /part-order\.mjs imports eslint-rules\/no-hand-built-control\.mjs/)
 })

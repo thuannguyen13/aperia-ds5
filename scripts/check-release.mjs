@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 
-import { DOCS_INDEX, buildScriptProblems, latestRelease, packProblems, publishProblems, releaseProblems } from "./release-rules.mjs"
+import { DOCS_INDEX, buildScriptProblems, importProblems, latestRelease, packProblems, publishProblems, releaseProblems } from "./release-rules.mjs"
 
 const git = (...args) => execFileSync("git", args).toString().trim()
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
@@ -23,6 +23,7 @@ problems.push(...releaseProblems({ version, previous: latestRelease(tags, versio
 // What npm would pack, read without running any script (prepublishOnly runs this file).
 const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"]).toString())[0].files.map((f) => f.path)
 problems.push(...buildScriptProblems(pkg.scripts))
+problems.push(...importProblems(packed, (file) => readFileSync(file, "utf8")))
 problems.push(...packProblems(packed, existsSync(DOCS_INDEX) ? readFileSync(DOCS_INDEX, "utf8") : null))
 
 if (!process.argv.includes("--rules-only")) {
