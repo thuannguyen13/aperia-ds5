@@ -244,3 +244,12 @@ describe("aperia-ds5/eslint, a record's audit labels", () => {
     assert.match(m.message, /Label this "Updated".*recordEvent/)
   })
 })
+
+describe("aperia-ds5/eslint, text off the type scale", () => {
+  it("warns on an arbitrary size and on capitals, and names the step to use", async () => {
+    const [result] = await eslint.lintText(`const a = <span className="text-[10px] uppercase" />`, { filePath: "app.tsx" })
+    const found = result.messages.filter((x) => x.ruleId === "aperia-ds5/type-scale")
+    assert.deepEqual(found.map((m) => m.severity), [1, 1])
+    assert.match(found[0].message, /outside the type scale.*text-xs/)
+  })
+})

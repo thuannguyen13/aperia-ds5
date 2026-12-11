@@ -161,6 +161,23 @@ export function packProblems(files, docsIndex = null) {
 }
 
 /**
+ * Problems with the lint config an app imports: every relative import in a packed eslint-app or eslint-rules file must
+ * be packed too, or `import aperia from "aperia-ds5/eslint"` fails in the app. package.json "files" lists each rule by
+ * name, so a new rule is easy to leave out. `read(path)` gives a packed file's text.
+ */
+export function importProblems(files, read) {
+  const problems = []
+  for (const file of files.filter((f) => /^eslint-(app|rules)\/[^/]+\.mjs$/.test(f))) {
+    for (const [, spec] of read(file).matchAll(/^\s*(?:import|export)\b[^;]*?from\s+["'](\.{1,2}\/[^"']+)["']/gm)) {
+      const target = new URL(spec, `file:///${file}`).pathname.slice(1)
+      if (!files.includes(target))
+        problems.push(`${file} imports ${target}, which is missing from the package, so an app's lint config would fail to load. Add "${target}" to package.json "files".`)
+    }
+  }
+  return problems
+}
+
+/**
  * Problems with package.json's scripts: `npm publish` runs prepare, which runs build:lib, and build:lib writes the docs
  * into dist/docs, so a published package always holds the pages of its own version.
  */

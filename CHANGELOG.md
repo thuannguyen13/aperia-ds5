@@ -4,6 +4,7 @@
 
 ### New
 
+- **Lint (app config):** a warning, `aperia-ds5/type-scale`, for text off the type scale, such as `text-[11px]`, and for `uppercase` or `tracking-wide`, in any `className`. Use a step such as `text-xs`, and write the text in Title Case (Typography).
 - **Filters, is empty and is not empty:** a filter field with `nullable: true` offers "is empty" and "is not empty" in advanced filters, after its other ways to compare, for every kind of column but yes or no. Neither takes a value (`values: []`), so a row under either leaves Value empty, and a phone's step shows Operator alone. Blank means no value, text with only spaces, no choices, or a day that cannot be read; 0 is a value. `OPERATORS` lists both for every type but boolean, so an app that builds its own filter from it shows them only on a column that can be blank.
 - **`SheetAction`:** an action that changes how a sheet is shown, such as Open in Split View, in `SheetHeader` just before the ×, as a ghost `size="sm"` button with an icon and a label. The app lint rule `button-size-in-context` allows that small button there.
 - **Created and Updated:** a record shows who added and last changed it as two properties, Created and Updated, each written by `recordEvent(moment, by)` from `aperia-ds5/format`, such as "11/03/2026 02:05 PM CST · Dana Whitfield". The app lint warning `aperia-ds5/record-event-labels` flags Created By, Last Updated and the like.

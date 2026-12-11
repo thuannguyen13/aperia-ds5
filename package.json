@@ -23,7 +23,8 @@
     "eslint-rules/record-event-labels.mjs",
     "eslint-rules/part-order.mjs",
     "eslint-rules/split-container-step.mjs",
-    "eslint-rules/toggle-group-required.mjs"
+    "eslint-rules/toggle-group-required.mjs",
+    "eslint-rules/type-scale.mjs"
   ],
   "exports": {
     ".": {

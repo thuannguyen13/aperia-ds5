@@ -19,6 +19,7 @@ import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
 import loneToolbarActions from "./lone-toolbar-actions.mjs"
 import recordEventLabels from "./record-event-labels.mjs"
+import typeScale from "./type-scale.mjs"
 import componentStoryByName from "./component-story-by-name.mjs"
 import noRawColor from "./no-raw-color.mjs"
 
@@ -681,6 +682,20 @@ tester.run("record-event-labels", recordEventLabels, {
       ["Last Modified Date", "Updated"],
       ["Date Modified", "Updated"],
     ].map(([label, word]) => ({ name: `${label}, the event first`, code: `const a = <dt>${label}</dt>`, errors: [{ messageId: "label", data: { word } }] })),
+  ],
+})
+
+tester.run("type-scale", typeScale, {
+  valid: [
+    { name: "the scale's steps", code: `const a = <p className="text-xs sm:text-sm font-medium" />` },
+    { name: "an arbitrary color", code: `const a = <p className="text-[#002f67] text-[var(--brand)]" />` },
+    { name: "tight tracking", code: `const a = <h1 className="tracking-tight" />` },
+    { name: "the word in other text", code: `const a = <p title="uppercase">Use no uppercase here</p>` },
+  ],
+  invalid: [
+    { name: "a pixel size", code: `const a = <p className="text-[11px]" />`, errors: [{ messageId: "size" }] },
+    { name: "a rem size behind a variant", code: `const a = <p className={cn("p-2", "md:text-[0.8rem]")} />`, errors: [{ messageId: "size" }] },
+    { name: "uppercase and wide tracking", code: `const a = <h3 className="text-xs uppercase tracking-wide" />`, errors: [{ messageId: "caps" }, { messageId: "caps" }] },
   ],
 })
 

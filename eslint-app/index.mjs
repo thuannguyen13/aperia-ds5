@@ -17,6 +17,7 @@ import toggleGroupRequired from "../eslint-rules/toggle-group-required.mjs"
 import partOrder from "../eslint-rules/part-order.mjs"
 import loneToolbarActions from "../eslint-rules/lone-toolbar-actions.mjs"
 import recordEventLabels from "../eslint-rules/record-event-labels.mjs"
+import typeScale from "../eslint-rules/type-scale.mjs"
 
 const aperia = {
   meta: { name: "aperia-ds5" },
@@ -29,6 +30,7 @@ const aperia = {
     "part-order": partOrder,
     "lone-toolbar-actions": loneToolbarActions,
     "record-event-labels": recordEventLabels,
+    "type-scale": typeScale,
   },
 }
 
@@ -146,6 +148,8 @@ export default [
       "aperia-ds5/no-size-override": "error",
       // Buttons use the default size; sm, xs, icon-sm and icon-xs only in a dense row (Button, Choosing a size).
       "aperia-ds5/button-size-in-context": "error",
+      // A warning: text off the scale or in capitals still reads; Typography sets the steps and the case.
+      "aperia-ds5/type-scale": "warn",
       "no-restricted-imports": ["error", ds5Imports],
       "no-restricted-syntax": ["error", ...ds5Syntax],
     },
