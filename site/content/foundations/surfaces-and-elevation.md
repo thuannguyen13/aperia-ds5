@@ -9,6 +9,7 @@ Surfaces and elevation follow a fixed order of layers, so users see which elemen
 - **Only a task that needs full attention dims the window.** A quick choice leaves it as it is, so users can tell the two apart.
 - **Content that opens over the page keeps the page's order.** Users find things where they learned to look.
 - **Hover, selection, and keyboard focus share one subtle fill.** Users see where they are the same way with a mouse or a keyboard.
+- **Things users use together look like one group.** Users see where one group ends and the next begins, so they never act on the wrong one.
 
 ## Options
 
@@ -70,7 +71,7 @@ Every border and divider has one width, set once in the library. A focus line an
 
 | Rule | Why |
 |---|---|
-| Put a group of items in the Card layer, on a page, in a sheet, or in a dialog, as [Card](../components/card.md) sets out. | The card's fill and border hold the group apart from what surrounds it. |
+| Put a group of items in the Card layer, on a page, in a sheet, or in a dialog, as [Card](../components/card.md) sets out. | The card's fill and border set the group apart from what surrounds it. |
 | Leave the page header and the list toolbar on the Page layer, with no box. | They belong to the whole page, so a box would set them apart from it. |
 | Use the Menu layer for a panel that opens from a control and closes when users click away. | Its shadow lifts it above the card it opened from, and nothing behind it dims. |
 | Use the Dialog or sheet layer, with the overlay, for a panel that keeps users until they finish or cancel. | The dim shows that the window waits behind it. |
@@ -85,8 +86,8 @@ See [Spacing and Sizes](spacing-and-sizes.md) for the gap between cards and betw
 | Separate rows that users act on one by one, such as table rows, tasks, or filters, with a divider between rows. | Each row moves and highlights as one piece. |
 | Separate a short list read as one block, such as the contacts on a record, with each row's padding, in the card's content. | The card already frames the list. |
 | Line up one record's values, such as its details, in one column with space between them, in the card's content. | The values read as one set inside the one frame. |
-| Separate the sections of one form or one details card with a divider above each section, or with space and a heading. | A section needs no box of its own. |
-| Give a group with its own title and its own actions a card of its own, such as one card for each product's line items. | Each card has its own Add, so users see which group an action belongs to. |
+| Separate the sections of one form or one details card with a divider above each section, or with space and a heading, instead of a card for each section. | The sections are parts of one task, so a card around each would split the task in two. |
+| Give a set that users read or work on together a titled card of its own, on a page, in a sheet, or in a dialog, even inside a form. Such a set is a record's details, a chart, or rows that users add to and remove, such as a product's line items. | The card's border shows which rows an action belongs to, such as the card's own Add, and keeps what users read apart from the fields they fill in. |
 
 ## Rules
 

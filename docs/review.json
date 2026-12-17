@@ -100,8 +100,8 @@
     },
     "foundations/surfaces-and-elevation.md": {
       "state": "changed",
-      "date": "2026-12-07",
-      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table. New rule: Title a panel only over its button."
+      "date": "2026-12-16",
+      "note": "A record's name in a table is a link in the Link color; a table row keeps the arrow pointer.A link to the removed Tables page now points to Data Table or Table. New rule: Title a panel only over its button. New principle: things users use together look like one group. Choosing a separation: a set users read or work on together gets a card, even in a form; the sections of one task get a divider or space and a heading."
     },
     "foundations/motion.md": {
       "state": "reviewed",
@@ -235,8 +235,8 @@
     },
     "components/card.md": {
       "state": "look-again",
-      "date": "2026-12-07",
-      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. Head every card the same way: Add goes in the title row when the card's list has no toolbar. A layout switch goes in CardAction."
+      "date": "2026-12-16",
+      "note": "Examples: the names in tables are links. A card that holds a list past one page puts its pager in its footer. The pager's footer keeps the card's white. A card's title has no count beside it. A table in a card has 16 at each edge (12 in a small card). A title sits 16 from the card on every side and from what comes under it (12 small); an action adds no height. Head every card the same way: Add goes in the title row when the card's list has no toolbar. A layout switch goes in CardAction. When not to use: the fields users fill in take no card, but rows in a form that users add to and remove do."
     },
     "components/item.md": {
       "state": "look-again",
@@ -535,8 +535,8 @@
     },
     "patterns/forms-in-sheets.md": {
       "state": "look-again",
-      "date": "2026-12-07",
-      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A form sheet is a Sheet holding SheetForm; FormSheet deprecated. Behavior lists each close that asks first; guard={false} and useBeforeClose in Composition. Wording only: names what \"the rest\" or \"It\" meant."
+      "date": "2026-12-16",
+      "note": "Unsaved Changes wording follows the UI Style Guide; Principles rewritten; what the components do moved to Behavior; \"users\" for people. A form sheet is a Sheet holding SheetForm; FormSheet deprecated. Behavior lists each close that asks first; guard={false} and useBeforeClose in Composition. Wording only: names what \"the rest\" or \"It\" meant. The wider sheet is only for width; rows users add to and remove sit on a titled card in any sheet."
     },
     "patterns/confirmations-and-delete.md": {
       "state": "look-again",

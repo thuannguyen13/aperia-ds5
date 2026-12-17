@@ -45,7 +45,7 @@ The rules run in order, and the first one that fits decides.
 |---|---|
 | Use a sheet with a table of switches and no save button for settings, such as Notification Settings. | Each switch saves as it is flipped, so a save button would promise a step that does not exist. |
 | Use a read-only sheet for a small record that the person may not change. | See the read-only rule on [Disabled With a Reason](../foundations/disabled-with-a-reason.md). |
-| Use a wider sheet, with a titled card for each group of lines, for rows of amounts that add up, such as an opportunity's line items. The record's page shows the lines read-only. | The lines need the width to line up with their totals. |
+| Use a wider sheet for rows of amounts that add up, such as an opportunity's line items. The record's page shows the lines read-only. | The lines need the width to line up with their totals. |
 | Use the default sheet for every other record's form. | Users find the same form in the same place in every app. |
 
 ## Rules
@@ -71,7 +71,7 @@ When a checked checkbox reveals a field, show the field under it, indented to th
 - `useSheetForm` holds the draft and its messages, and `useSheet` keys each opening. Check with `form.check(schema, draft)` before saving, and pass a refusal to `form.refused`. Close the sheet only once the save went through.
 - Put the record's Delete in `SheetForm`'s `start`, and a step before saving in `beside`.
 - Label an optional field "(Optional)". See [Copy](../foundations/copy.md) for how a label and a placeholder read.
-- A wider sheet holds a titled card for each group of lines, built as the titled card recipe of [`Card`](../components/card.md).
+- Rows that users add to and remove, such as line items or a record's contacts, sit on a titled card in any sheet, built as the titled card recipe of [`Card`](../components/card.md). Choosing a separation on [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) says why.
 - Indent a revealed field with `pl-6`, the width of the checkbox and its gap.
 - Build a form section from `FieldSet`, `FieldLegend`, `FieldDescription`, and `FieldGroup` of [`Field`](../components/field.md):
 
