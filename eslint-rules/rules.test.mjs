@@ -663,11 +663,14 @@ tester.run("record-event-labels", recordEventLabels, {
     { name: "a label inside longer text", code: `const a = <p>Created by the import on Monday.</p>` },
     { name: "Modified alone, a status", code: `const a = <Badge>Modified</Badge>` },
     { name: "another event with at", code: `const a = <dt>Last Login At</dt>` },
+    { name: "a sentence that goes on in a value", code: `const a = <p>Created at {strong("Qualification")}</p>` },
+    { name: "a sentence that goes on in an element", code: `const a = <p>Updated by <b>Dana</b></p>` },
   ],
   invalid: [
     { name: "Created By as text", code: `const a = <dt>Created By</dt>`, errors: [{ messageId: "label", data: { word: "Created" } }] },
     { name: "Last Updated as a prop", code: `const a = <PageProperty label="Last Updated" />`, errors: [{ messageId: "label", data: { word: "Updated" } }] },
     { name: "a column heading", code: "const c = { header: `Last Modified By` }", errors: [{ messageId: "label", data: { word: "Updated" } }] },
+    { name: "a label beside a comment", code: `const a = <dt>Created By{/* the owner */}</dt>`, errors: [{ messageId: "label", data: { word: "Created" } }] },
     { name: "Date Created, any case", code: `const c = { header: "date created" }`, errors: [{ messageId: "label", data: { word: "Created" } }] },
     ...[
       ["Created Date", "Created"],
