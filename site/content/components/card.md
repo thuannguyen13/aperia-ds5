@@ -6,14 +6,14 @@ A card sets a group of related items apart from what surrounds it, so users can 
 
 Use a card when both of these hold:
 - The items belong together, such as the rows of a table, a list of records, or a group of values.
-- Users scan the group or act on it as a unit, rather than reading a single item or filling in a form.
+- Users scan the group or act on it as a unit, rather than reading a single item or filling in a form's fields one by one.
 
 A group keeps its card wherever it shows, on a page, in a sheet, or in a dialog. A record's Activity is a card on the record's page, and the same card in its View All sheet.
 
 ## When not to use
 
 - For a part set apart inside a card, use a [divider](separator.md), space, or the muted fill. A card never sits inside another card, and a menu or a popover holds no card either.
-- For a form's fields, use a [Field](field.md) with no card. How fields are grouped is the app's decision.
+- For the fields that users fill in, use a [Field](field.md) with no card. How fields are grouped is the app's decision. Rows in a form that users add to and remove still take a card, as Choosing a separation on [Surfaces and Elevation](../foundations/surfaces-and-elevation.md) sets.
 - For one thing in a list, such as a contact, use an [Item](item.md).
 - For one number that users check at a glance, use a tile.
 - For a message that users must notice, such as a warning, use an [Alert](alert.md). A tinted card does not read as an alert.
