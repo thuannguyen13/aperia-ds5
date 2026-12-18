@@ -1,8 +1,13 @@
 import type { Preview } from "@storybook/react-vite"
+import { addons, useEffect } from "storybook/preview-api"
+import { DOCS_RENDERED } from "storybook/internal/core-events"
 import { TooltipProvider } from "../components/ui/tooltip/tooltip"
 import "./preview.css"
 import { docsTheme } from "./theme"
 import { ComponentPage } from "../site/src/component-page"
+
+// A docs page opens in the frame a story left in Dark, and a page with no story runs no decorator to undo it.
+addons.getChannel().on(DOCS_RENDERED, () => document.documentElement.classList.remove("dark"))
 
 const preview: Preview = {
   // Apps mount TooltipProvider once at the root, so stories get it here
@@ -13,7 +18,32 @@ const preview: Preview = {
         <Story />
       </TooltipProvider>
     ),
+    // The toolbar's Light/Dark switch, as an app switches: the `dark` class on <html>. It acts only when the switch
+    // changes, so a story's own toggle (Account Menu) or a test that adds the class keeps its theme until then. A story
+    // only: the docs pages' prose is styled for Light and turns white on white under `dark`.
+    (Story, { globals, viewMode }) => {
+      const dark = globals.theme === "dark" && viewMode === "story"
+      useEffect(() => {
+        document.documentElement.classList.toggle("dark", dark)
+      }, [dark])
+      return <Story />
+    },
   ],
+  globalTypes: {
+    theme: {
+      description: "Light or Dark",
+      toolbar: {
+        title: "Theme",
+        icon: "mirror",
+        items: [
+          { value: "light", title: "Light", icon: "sun" },
+          { value: "dark", title: "Dark", icon: "moon" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: "light" },
   parameters: {
     layout: "centered",
     docs: {
