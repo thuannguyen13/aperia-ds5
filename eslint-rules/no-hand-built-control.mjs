@@ -58,16 +58,25 @@ export function classTokens(attr) {
   return out.filter(Boolean)
 }
 
-/** A class without its variant prefixes (`hover:`, `sm:`, `[&_svg]:`) or `!`. */
-export function utility(token) {
+/** A class split into its variant prefixes (`hover`, `sm`, `[&_svg]`) and the utility after them. */
+export function variantsOf(token) {
+  const variants = []
   let depth = 0
   let start = 0
   for (let i = 0; i < token.length; i++) {
-    if (token[i] === "[") depth++
-    else if (token[i] === "]") depth--
-    else if (token[i] === ":" && depth === 0) start = i + 1
+    if (token[i] === "[" || token[i] === "(") depth++
+    else if (token[i] === "]" || token[i] === ")") depth--
+    else if (token[i] === ":" && depth === 0) {
+      variants.push(token.slice(start, i))
+      start = i + 1
+    }
   }
-  return token.slice(start).replace(/^!|!$/g, "")
+  return { variants, utility: token.slice(start) }
+}
+
+/** A class without its variant prefixes (`hover:`, `sm:`, `[&_svg]:`) or `!`. */
+export function utility(token) {
+  return variantsOf(token).utility.replace(/^!|!$/g, "")
 }
 
 const attrOf = (opening, name) =>

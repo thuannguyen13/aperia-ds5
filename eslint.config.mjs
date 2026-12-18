@@ -221,6 +221,7 @@ export default defineConfig([
       "aperia/motion-reduce": "warn",
       "aperia/no-children-api": "error",
       "aperia/no-raw-color": "error",
+      "aperia/no-dark-disabled-look": "error",
     },
   },
   // Behavior tests open a component's story by name, never by an address that holds its group.

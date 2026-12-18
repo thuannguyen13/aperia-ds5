@@ -22,6 +22,7 @@ import recordEventLabels from "./record-event-labels.mjs"
 import typeScale from "./type-scale.mjs"
 import componentStoryByName from "./component-story-by-name.mjs"
 import noRawColor from "./no-raw-color.mjs"
+import noDarkDisabledLook from "./no-dark-disabled-look.mjs"
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -133,6 +134,24 @@ tester.run("motion-reduce", motionReduce, {
     { code: `const a = "group-data-[state=loading]:animate-ping"`, errors: [{ messageId: "missing" }] },
     { code: "const a = `animate-bounce ${x}`", errors: [{ messageId: "missing" }] },
     { code: `const a = "animate-caret-blink h-4"`, errors: [{ messageId: "missing" }] },
+  ],
+})
+
+tester.run("no-dark-disabled-look", noDarkDisabledLook, {
+  valid: [
+    { code: `const a = "disabled:bg-foreground/4 disabled:text-muted-foreground/70"`, name: "the disabled look without dark: holds in both themes" },
+    { code: `const a = "dark:bg-input/30 dark:hover:bg-input/50"`, name: "dark fills of an enabled control" },
+    { code: `const a = "dark:aria-disabled:hover:bg-transparent"`, name: "cancels a dark hover fill on a disabled button" },
+    { code: `const a = "dark:disabled:cursor-not-allowed"`, name: "not a fill, text color or opacity" },
+    { code: `const a = "dark:not-disabled:bg-control dark:not-aria-disabled:text-foreground"`, name: "an enabled state" },
+    { code: `const a = "dark:disabled:group-hover:bg-transparent"`, name: "cancels a dark group hover fill" },
+  ],
+  invalid: [
+    { code: `const a = "disabled:bg-foreground/4 dark:disabled:bg-control dark:disabled:opacity-50"`, errors: [{ messageId: "darkOnly" }, { messageId: "darkOnly" }] },
+    { code: `const a = cn("dark:data-disabled:text-foreground", className)`, errors: [{ messageId: "darkOnly" }] },
+    { code: `const a = "disabled:dark:bg-control"`, name: "variants in the other order", errors: [{ messageId: "darkOnly" }] },
+    { code: "const a = `dark:has-[[data-slot=input-group-control]:is(:disabled,[aria-disabled=true])]:opacity-50`", errors: [{ messageId: "darkOnly" }] },
+    { code: `const a = "dark:group-has-[[aria-disabled=true]]/input-group:text-muted-foreground"`, errors: [{ messageId: "darkOnly" }] },
   ],
 })
 

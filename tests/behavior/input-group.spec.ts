@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
+import { test, expect, openStory, settle, TOUCH, MOUSE, isCoarse, sizeOf, tapAreaOf } from "../support"
 
 // Input Group: site/content/components/input-group.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Input Group Disabled (a group whose input is disabled, one whose input works beside a disabled
@@ -48,11 +48,18 @@ test.describe("States and feedback", () => {
     expect(await style(page, "#on-prefix", "color"), "an enabled group's $ is not dimmed").not.toBe(text)
   })
 
-  test("Disabled, in Dark: the whole group dims once, addons with it", async ({ page }) => {
+  test("Disabled, in Dark: the group gray, with its text dimmed, as in Light", async ({ page }) => {
+    // Fixed: Dark drew a disabled group as the enabled fill at half strength, darker than a popover, so it read as a
+    // hole there. It now takes Light's classes; the lint rule no-dark-disabled-look stops a Dark-only look.
     await openStory(page, DISABLED)
     await page.evaluate(() => document.documentElement.classList.add("dark"))
-    expect(await strength(page, "#off-group")).toBe(0.5)
-    expect(await strength(page, "#off-prefix"), "the addon is not dimmed a second time").toBe(0.5)
+    // Fields ease their colors, so read them once the switch to Dark has settled.
+    await settle(page)
+    expect(await strength(page, "#off-group"), "not faded").toBe(1)
+    expect(await style(page, "#off-group", "background-color")).not.toBe(await style(page, "#on-group", "background-color"))
+    const text = await style(page, "#off", "color")
+    expect(text, "the value dimmed").not.toBe(await style(page, "#on", "color"))
+    expect(await style(page, "#off-prefix", "color"), "the $ as dim as the value").toBe(text)
     expect(await strength(page, "#button-off-group"), "a disabled button alone leaves the group").toBe(1)
   })
 })

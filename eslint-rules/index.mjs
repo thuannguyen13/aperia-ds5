@@ -10,6 +10,7 @@ import loneToolbarActions from "./lone-toolbar-actions.mjs"
 import motionReduce from "./motion-reduce.mjs"
 import nameTitleCase from "./name-title-case.mjs"
 import noChildrenApi from "./no-children-api.mjs"
+import noDarkDisabledLook from "./no-dark-disabled-look.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import noRawColor from "./no-raw-color.mjs"
 import noSizeOverride from "./no-size-override.mjs"
@@ -31,6 +32,7 @@ export default {
     "motion-reduce": motionReduce,
     "name-title-case": nameTitleCase,
     "no-children-api": noChildrenApi,
+    "no-dark-disabled-look": noDarkDisabledLook,
     "no-hand-built-control": noHandBuiltControl,
     "no-raw-color": noRawColor,
     "no-size-override": noSizeOverride,
