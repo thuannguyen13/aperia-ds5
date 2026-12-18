@@ -3,7 +3,7 @@
 // Catches: Input, Textarea, Select, Date Picker, Combobox and Input Group, which drew a disabled field in dark mode as
 // the enabled fill at 50% opacity (`dark:disabled:bg-control dark:disabled:opacity-50`). The fill is darker than a
 // popover, so a disabled field in the Filters popover read as a hole. The disabled classes without `dark:` use tokens
-// that hold in both themes, so they give one look everywhere.
+// that hold in both themes, such as `--control-disabled`, so a theme's look is set in one place.
 //
 // A token is reported when its variants hold `dark:` and a disabled state (`disabled:`, `data-disabled:`,
 // `aria-disabled:`, or a `has-[...]`/`group-has-[...]` test for `:disabled` or `aria-disabled`) and it sets a fill, a
@@ -35,7 +35,7 @@ export default {
     schema: [],
     messages: {
       darkOnly:
-        "`{{cls}}` gives the disabled state a look only dark mode gets. Drop it and keep the disabled classes without `dark:` (`disabled:bg-foreground/4 disabled:text-muted-foreground/70`), whose tokens hold in both themes; if the look is wrong in one theme, change the token.",
+        "`{{cls}}` gives the disabled state a look only dark mode gets. Drop it and keep the disabled classes without `dark:` (`disabled:bg-control-disabled disabled:text-muted-foreground/70`), whose tokens hold in both themes; if the look is wrong in one theme, change the token.",
     },
   },
   create(context) {

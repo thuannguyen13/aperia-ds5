@@ -29,6 +29,7 @@ Color follows shared roles, so fills, text, borders, and dims stay consistent ac
 | `--card` | Cards, and boxes built like them, such as a tile |
 | `--popover` | Menus, popovers, and lists that open over the page |
 | `--control` | The fill of fields, outline buttons, checkboxes, radios, and the chosen tab |
+| `--control-disabled` | The fill of a disabled field, a gray tint in Light and none in Dark, so the field sits behind the enabled ones |
 | `--muted` | Recessed fills, such as an outline button on hover, a highlighted menu row, and a card footer at half strength |
 | `--accent` | Another name for Muted, which menus use for the highlighted item |
 | `--secondary` | The fill of a Secondary button |
@@ -85,7 +86,7 @@ This holds for every color the app sets itself, in a class or in its own CSS. A 
 ## Composition
 
 - Each role is a CSS variable in `aperia-ds5/base.css`, used as a Tailwind class, such as `bg-card`, `text-muted-foreground`, or `ring-border`.
-- The tokens are shadcn's with Aperia's values, plus the library's own `--control`, `--overlay`, `--link`, and `--ghost-hover`.
+- The tokens are shadcn's with Aperia's values, plus the library's own `--control`, `--control-disabled`, `--overlay`, `--link`, and `--ghost-hover`.
 - Status colors reach [`Badge`](../components/badge.md) and [`Alert`](../components/alert.md) through `className`. See [Alert](../components/alert.md) for a warning `Alert`.
 - Avatar colors reach [`Avatar`](../components/avatar.md) through its `colors` prop, picked from the record's id.
 - Muted text, the destructive color, and links reach a contrast of 4.5:1 on the page, on a muted fill, and on a highlighted menu row. The focus line reaches 3:1 against every fill it sits on.

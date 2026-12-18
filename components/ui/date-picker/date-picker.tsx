@@ -141,7 +141,7 @@ function DatePicker({
           data-slot="date-picker"
           className={cn(
             // Aperia: the field look (as Input and SelectTrigger) on shadcn's outline trigger.
-            "justify-start text-left font-normal hover:bg-control disabled:cursor-not-allowed disabled:bg-foreground/4 disabled:text-muted-foreground/70 disabled:opacity-100 aria-expanded:bg-control [&>svg]:text-muted-foreground",
+            "justify-start text-left font-normal hover:bg-control disabled:cursor-not-allowed disabled:bg-control-disabled disabled:text-muted-foreground/70 disabled:opacity-100 aria-expanded:bg-control [&>svg]:text-muted-foreground",
             className
           )}
           {...props}

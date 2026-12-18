@@ -73,6 +73,7 @@
   --color-ring: var(--ring);
   --color-link: var(--link);
   --color-control: var(--control);
+  --color-control-disabled: var(--control-disabled);
   --color-overlay: var(--overlay);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -121,6 +122,9 @@
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
   --control: var(--card);
+  /* A disabled field sits behind the enabled ones: a gray tint on white here, no fill in Dark, where any tint would
+     be lighter than the enabled fill and read as raised. */
+  --control-disabled: color-mix(in oklab, var(--foreground) 4%, transparent);
   --primary: oklch(0.492 0.194 259.33); /* #0058CC */
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.967 0.001 286.375);
@@ -200,6 +204,7 @@
   --popover: oklch(0.33 0.006 286);
   --popover-foreground: var(--foreground);
   --control: oklch(0.31 0.006 286);
+  --control-disabled: transparent;
   --secondary: oklch(0.274 0.006 286.618);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.36 0.006 286);
