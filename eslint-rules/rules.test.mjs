@@ -1,7 +1,9 @@
 // Run with `npm run test:lint`. Tests the local ESLint rules with ESLint's RuleTester.
 // The tests run without type information, so `prop-not-forwarded` reports every candidate here.
+import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import { RuleTester } from "eslint"
+import ts from "typescript"
 import tseslint from "typescript-eslint"
 
 import anatomyReal from "./anatomy-real.mjs"
@@ -10,7 +12,7 @@ import motionReduce from "./motion-reduce.mjs"
 import propNotForwarded from "./prop-not-forwarded.mjs"
 import splitContainerStep from "./split-container-step.mjs"
 import toggleGroupRequired from "./toggle-group-required.mjs"
-import partOrder from "./part-order.mjs"
+import partOrder, { ORDER } from "./part-order.mjs"
 import listPagerInCardFooter from "./list-pager-in-card-footer.mjs"
 import noHandBuiltControl from "./no-hand-built-control.mjs"
 import buttonSizeInContext from "./button-size-in-context.mjs"
@@ -658,6 +660,29 @@ tester.run("part-order", partOrder, {
       errors: [{ messageId: "order" }],
     },
   ],
+})
+
+/** The values an app can import from "aperia-ds5". A type-only export is left out: an app cannot render it. */
+function packageExports() {
+  const { config } = ts.readConfigFile("tsconfig.json", ts.sys.readFile)
+  const { options } = ts.convertCompilerOptionsFromJson(config.compilerOptions, process.cwd())
+  const program = ts.createProgram(["components/ui/index.ts"], options)
+  const checker = program.getTypeChecker()
+  const barrel = checker.getSymbolAtLocation(program.getSourceFile("components/ui/index.ts"))
+  const values = checker
+    .getExportsOfModule(barrel)
+    .filter((symbol) => !symbol.declarations?.some(ts.isTypeOnlyExportDeclaration))
+  return new Set(values.map((symbol) => symbol.name))
+}
+
+// The behavior stories import a part from its own file, so they pass while no app can import it (#50).
+describe("part-order, the package's exports", () => {
+  it("An app can import every part the rule names", () => {
+    const exported = packageExports()
+    const named = new Set(Object.entries(ORDER).flat(2))
+    const missing = [...named].filter((name) => !exported.has(name))
+    assert.deepEqual(missing, [], `Export ${missing.join(", ")} from components/ui/index.ts, or no app can write the parts this rule orders.`)
+  })
 })
 
 tester.run("lone-toolbar-actions", loneToolbarActions, {

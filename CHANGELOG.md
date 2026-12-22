@@ -43,6 +43,7 @@
 
 ### Fixed
 
+- **List toolbar parts:** an app can import `ListToolbarSearch`, `ListToolbarFilters`, `ListToolbarEnd`, `ListToolbarSort` and `ListToolbarActions` from `aperia-ds5`. The betas listed these parts under New, but the package did not export them.
 - **Lint (app config):** `aperia-ds5/record-event-labels` also flags a label with the event first, such as Created Date, Created At, Updated Date, Updated At, Last Updated Date and Modified Date, and Date Updated and Date Modified. It caught only Date Created in that order. Text that starts a sentence going on in a value or an element, such as "Created at <strong>Qualification</strong>" in an activity entry, is not a label and passes.
 - **Filter choice counts:** a choice's count stays whole on one line beside a long name, which ends in "…". A three-digit count could wrap, such as 102 as "10" over "2". This holds in the checkbox and radio lists and the simple filter's select.
 - **Sort:** the Sort menu stays in place as users pick a column with a longer name. It lined up with the button's right edge, so with Sort at the left of its row, such as beside Filter, the menu moved as the button's label grew. It now lines up with the edge of the button that stays put, with nothing for the app to set.
