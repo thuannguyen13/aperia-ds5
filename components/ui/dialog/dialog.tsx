@@ -70,13 +70,14 @@ function Dialog({
   // SheetForm does.
   const { request, confirm } = useCloseGuard(
     () => ({ dirty: Boolean(dirty), pending: Boolean(pending) }),
+    open,
     () => setOpen(false)
   )
   // Aperia: the dialog's checks run before `dirty` and `pending` do (before-close.tsx). They also keep a form in a
   // dialog opened from a sheet checking with the dialog, not the sheet.
-  const checks = useBeforeCloseRoot(onBeforeClose, request)
+  const checks = useBeforeCloseRoot(onBeforeClose, open, request)
   return (
-    <checks.Provider value={checks.registry}>
+    <checks.Provider value={checks.surface}>
       <PendingContext value={pending}>
         <DialogPrimitive.Root
           data-slot="dialog"

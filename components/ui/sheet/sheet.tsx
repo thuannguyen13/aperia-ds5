@@ -97,12 +97,13 @@ function Sheet({
   }
   // Aperia: a close users ask for runs the sheet's checks first, such as a SheetForm's for unsaved changes
   // (before-close.tsx). With none, it closes at once.
-  const { registry, request, Provider } = useBeforeCloseRoot(
+  const { surface, request, Provider } = useBeforeCloseRoot(
     onBeforeClose,
+    open,
     () => setOpen(false)
   )
   return (
-    <Provider value={registry}>
+    <Provider value={surface}>
       <SheetOpenContext.Provider value={open}>
         <SheetPrimitive.Root
           data-slot="sheet"

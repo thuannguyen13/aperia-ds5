@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MoreHorizontalIcon } from "lucide-react"
 import { Button } from "@/components/ui/button/button"
@@ -88,6 +88,38 @@ export const OpenedFromAppState: Story = {
           </DialogContent>
         </Dialog>
       </div>
+    )
+  },
+}
+
+/** A dialog with something typed, which the app closes itself when a test sends the page `app-close`. */
+export const ClosedByTheApp: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    const [reason, setReason] = useState("")
+    useEffect(() => {
+      const close = () => {
+        setOpen(false)
+        setReason("")
+      }
+      window.addEventListener("app-close", close)
+      return () => window.removeEventListener("app-close", close)
+    }, [])
+    return (
+      <>
+        <Button variant="outline" onClick={() => setOpen(true)}>
+          Send Back
+        </Button>
+        <Dialog open={open} onOpenChange={setOpen} dirty={reason !== ""}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Send Back for Changes</DialogTitle>
+              <DialogDescription>The sales rep reads your reason.</DialogDescription>
+            </DialogHeader>
+            <Input aria-label="Reason" value={reason} onChange={(event) => setReason(event.target.value)} />
+          </DialogContent>
+        </Dialog>
+      </>
     )
   },
 }

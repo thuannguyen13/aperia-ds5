@@ -22,11 +22,16 @@ export type CloseGuard = { dirty: boolean; pending: boolean }
 /**
  * A close users ask for waits while the action runs, as what it will have saved isn't known yet, and shows Unsaved
  * Changes first once something was typed; otherwise it closes at once. `read` gives the state at the moment users
- * ask, and `close` closes the panel. Returns the handler for a close users ask for, and the confirmation to render
- * beside the panel. Its Continue Editing gives focus back to where it was in the panel (AlertDialogContent).
+ * ask, `open` is whether the panel is open, and `close` closes it. Returns the handler for a close users ask for, and
+ * the confirmation to render beside the panel. Its Continue Editing gives focus back to where it was in the panel
+ * (AlertDialogContent).
  */
-export function useCloseGuard(read: () => CloseGuard, close: () => void) {
-  const { ask, confirm } = useDiscardConfirm()
+export function useCloseGuard(
+  read: () => CloseGuard,
+  open: boolean,
+  close: () => void
+) {
+  const { ask, confirm } = useDiscardConfirm(open)
   function request() {
     const { dirty, pending } = read()
     if (pending) return
@@ -39,11 +44,20 @@ export function useCloseGuard(read: () => CloseGuard, close: () => void) {
 /**
  * Unsaved Changes, asked as a promise: `ask` opens it and resolves true for Discard Changes, false for Continue
  * Editing, Escape or a click outside. `confirm` is the dialog to render. SheetForm's check before close uses it
- * (sheet-form.tsx), and `useCloseGuard` for Dialog.
+ * (sheet-form.tsx), and `useCloseGuard` for Dialog. The question goes, answered false, when what asks it unmounts or
+ * its panel closes (`open` false), such as when the app closes the panel itself.
  */
-export function useDiscardConfirm() {
+export function useDiscardConfirm(open: boolean) {
   const [asking, setAsking] = React.useState(false)
+  if (asking && !open) setAsking(false)
   const answer = React.useRef<((discard: boolean) => void) | null>(null)
+  React.useEffect(() => {
+    if (!open) return
+    return () => {
+      answer.current?.(false)
+      answer.current = null
+    }
+  }, [open])
   function settle(discard: boolean) {
     answer.current?.(discard)
     answer.current = null

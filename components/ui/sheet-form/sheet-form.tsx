@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { Button } from "../button/button"
-import { useBeforeClose } from "../before-close/before-close"
+import { useBeforeClose, useSurfaceOpen } from "../before-close/before-close"
 import { useDiscardConfirm } from "../dialog/close-guard"
 import { FieldError } from "../field/field"
 import {
@@ -141,7 +141,7 @@ export function SheetForm({
   // Aperia: the sheet's check before close (before-close.tsx): a close users ask for waits while the save runs, as
   // what it will have saved isn't known yet, and asks first once something was typed.
   const dirty = !readOnly && Boolean(form.dirty)
-  const { ask, confirm } = useDiscardConfirm()
+  const { ask, confirm } = useDiscardConfirm(useSurfaceOpen())
   useBeforeClose(() => (pending ? false : dirty ? ask() : true), guard)
 
   // After the fields re-render with their messages, and once the fieldset is enabled again after a refused save.
