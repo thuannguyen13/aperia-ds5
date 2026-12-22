@@ -519,6 +519,63 @@ test.describe("The list toolbar's parts", () => {
     ).toBeLessThanOrEqual(1)
   })
 
+  for (const [screen, width, names] of [
+    [
+      "a desktop",
+      1280,
+      ["Search prospects", "Filter", "Archived", "Table", "Board", "Sort", "Import", "Add Prospect"],
+    ],
+    [
+      "a phone",
+      390,
+      ["Search prospects", "Filter", "Sort", "Archived", "Table", "Board", "Import", "Add Prospect"],
+    ],
+  ] as const)
+    test(`A part inside an element of the app's own shows once, in its place, on ${screen}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+      const shown = await controls(page, "wrapped")
+      expect(shown.map((each) => each.name)).toEqual(names)
+      if (width === 1280) return
+      expect(
+        new Set(shown.slice(0, 3).map((each) => each.y)).size,
+        "the search, Filter and Sort on one row"
+      ).toBe(1)
+      expect(shown[2].right, "the search fills the row up to Filter and Sort").toBe(0)
+    })
+
+  for (const [held, id] of [
+    ["the search alone in an element", "alone"],
+    ["a form in an element that wraps its lines, in a toolbar with a wider gap", "deep"],
+    ["a Field, and ListToolbarEnd in an element", "field"],
+  ])
+    test(`On a phone, parts of the first row inside elements of the app's own (${held}) take one row, filled by the search`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+      const bar = page
+        .locator(`#${id} [data-slot=list-toolbar]`)
+        .filter({ visible: true })
+      expect(
+        await bar.evaluate((each) => Math.round(each.getBoundingClientRect().height))
+      ).toBe(32)
+      const shown = await controls(page, id)
+      expect(shown[shown.length - 1].right, "the row reaches the right edge").toBe(0)
+    })
+
+  test("On a phone, an empty element of the app's own that draws something, such as a status dot, still shows", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+    await expect(
+      page.locator("#dot").getByTestId("dot").filter({ visible: true })
+    ).toHaveCount(1)
+  })
+
   test("On a phone, a toolbar with no app control and no actions is one row", async ({
     page,
   }) => {

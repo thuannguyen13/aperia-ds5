@@ -14,6 +14,7 @@ import type {
   FilterRule,
 } from "@/components/ui/list-toolbar/filters"
 import { Button } from "@/components/ui/button/button"
+import { Field } from "@/components/ui/field/field"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -111,6 +112,70 @@ export const PropsAndParts: Story = {
             <ListToolbarSearch {...list.search} />
             <ListToolbarFilters {...list.filters} />
             <ProspectsEnd list={list} />
+          </ListToolbar>
+        </div>
+      </div>
+    )
+  },
+}
+
+/** Parts inside elements of the app's own (`#wrapped`), Filter's beside a control of the app's, and the search alone (`#alone`). */
+export const WrappedParts: Story = {
+  render: function Render() {
+    const list = useList()
+    return (
+      <div className="flex flex-col gap-10 p-4">
+        <div id="wrapped">
+          <ListToolbar>
+            <div>
+              <ListToolbarSearch {...list.search} />
+            </div>
+            <div className="flex items-center gap-2">
+              <ListToolbarFilters {...list.filters} />
+              <Button variant="outline">Archived</Button>
+            </div>
+            <ListToolbarEnd>
+              <div>{list.view}</div>
+              <div>
+                <ListToolbarSort {...list.sort} />
+              </div>
+              <ListToolbarActions>{actions}</ListToolbarActions>
+            </ListToolbarEnd>
+          </ListToolbar>
+        </div>
+        <div id="alone">
+          <ListToolbar>
+            <div>
+              <ListToolbarSearch {...list.search} />
+            </div>
+          </ListToolbar>
+        </div>
+        <div id="deep">
+          <ListToolbar className="gap-4">
+            <div className="flex flex-wrap gap-2">
+              <form>
+                <ListToolbarSearch {...list.search} />
+              </form>
+              <ListToolbarSort {...list.sort} />
+            </div>
+          </ListToolbar>
+        </div>
+        <div id="field">
+          <ListToolbar>
+            <Field>
+              <ListToolbarSearch {...list.search} />
+            </Field>
+            <div>
+              <ListToolbarEnd>
+                <ListToolbarSort {...list.sort} />
+              </ListToolbarEnd>
+            </div>
+          </ListToolbar>
+        </div>
+        <div id="dot">
+          <ListToolbar>
+            <ListToolbarSearch {...list.search} />
+            <span data-testid="dot" className="size-2 rounded-full bg-primary" />
           </ListToolbar>
         </div>
       </div>
