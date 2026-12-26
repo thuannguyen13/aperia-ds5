@@ -304,6 +304,22 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(discardAsk(page)).toHaveCount(0)
   })
 
+  test("The app closes the dialog under Unsaved Changes: both go, and the dialog opens again without asking", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-dialog--closed-by-the-app")
+    await page.getByLabel("Reason").fill("The bank letter is missing.")
+    await page.keyboard.press("Escape")
+    await expect(discardAsk(page)).toBeVisible()
+    await page.evaluate(() => window.dispatchEvent(new Event("app-close")))
+    await expect(dialog(page)).toHaveCount(0)
+    await expect(discardAsk(page)).toHaveCount(0)
+    await openFrom(page, "Send Back")
+    await expect(discardAsk(page)).toHaveCount(0)
+    await page.keyboard.press("Escape")
+    await expect(dialog(page)).toHaveCount(0)
+  })
+
   test("In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was", async ({
     page,
   }) => {

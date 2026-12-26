@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "@/components/ui/button/button"
 import { Checkbox } from "@/components/ui/checkbox/checkbox"
@@ -86,8 +86,18 @@ function UploadCheck() {
   )
 }
 
+/** Runs `act` when a test sends the page `name`, as an app acts on its own while users are in the sheet. */
+function useAppEvent(name: string, act: () => void) {
+  useEffect(() => {
+    window.addEventListener(name, act)
+    return () => window.removeEventListener(name, act)
+  })
+}
+
 function NoteSheet({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(true)
+  useAppEvent("app-close", () => setOpen(false))
+  useAppEvent("app-open", () => setOpen(true))
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
@@ -160,6 +170,108 @@ export const DialogInSheet: Story = {
           </DialogContent>
         </Dialog>
       </div>
+    </NoteSheet>
+  ),
+}
+
+/** The app puts another form in the open sheet, such as the next record's. */
+export const SwappedForm: Story = {
+  render: function Render() {
+    const [record, setRecord] = useState(1)
+    useAppEvent("next-record", () => setRecord(record + 1))
+    return (
+      <NoteSheet>
+        <NoteForm key={record} />
+      </NoteSheet>
+    )
+  },
+}
+
+/** A check that allows the close only once a test sends the page `check-answer`. */
+function SlowCheck({ upload = 1 }: { upload?: number }) {
+  useBeforeClose(
+    () =>
+      new Promise((resolve) =>
+        window.addEventListener("check-answer", () => resolve(true), {
+          once: true,
+        })
+      )
+  )
+  return <p className="px-4 text-sm">{`Closing waits for upload ${upload}.`}</p>
+}
+
+/** The slow check beside the form, each of which the app can swap for the next record's while the check waits. */
+export const SlowCheckAndSwappedForm: Story = {
+  render: function Render() {
+    const [record, setRecord] = useState(1)
+    const [check, setCheck] = useState(1)
+    useAppEvent("next-record", () => setRecord(record + 1))
+    useAppEvent("next-check", () => setCheck(check + 1))
+    return (
+      <NoteSheet>
+        <SlowCheck key={`check-${check}`} upload={check} />
+        <NoteForm key={record} />
+      </NoteSheet>
+    )
+  },
+}
+
+/** The app mounts a sheet per record, so the next record's sheet replaces one whose check still waits. */
+export const SheetPerRecord: Story = {
+  render: function Render() {
+    const [record, setRecord] = useState<number | null>(1)
+    useAppEvent("next-record", () => setRecord((record ?? 0) + 1))
+    if (record === null) return <p>No record is open.</p>
+    return (
+      <Sheet key={record} open onOpenChange={() => setRecord(null)}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>{`Record ${record}`}</SheetTitle>
+            <SheetDescription>Northwind Payments</SheetDescription>
+          </SheetHeader>
+          <SlowCheck />
+        </SheetContent>
+      </Sheet>
+    )
+  },
+}
+
+/** The app's own editor, which asks in place before a close, and is gone once users choose Leave. */
+function Editor({ onLeave }: { onLeave: () => void }) {
+  const [answer, setAnswer] = useState<((leave: boolean) => void) | null>(null)
+  useBeforeClose(async () => {
+    const leave = await new Promise<boolean>((resolve) =>
+      setAnswer(() => resolve)
+    )
+    setAnswer(null)
+    if (leave) onLeave()
+    return leave
+  })
+  return (
+    <div className="flex gap-2 px-4">
+      <p className="text-sm">Editing</p>
+      {answer && <Button onClick={() => answer(true)}>Leave</Button>}
+    </div>
+  )
+}
+
+/** A check that says yes and takes its own part away in the same step. */
+export const CheckThatLeaves: Story = {
+  render: function Render() {
+    const [editing, setEditing] = useState(true)
+    return (
+      <NoteSheet>
+        {editing && <Editor onLeave={() => setEditing(false)} />}
+      </NoteSheet>
+    )
+  },
+}
+
+/** The app's own check, which takes its time to answer. */
+export const WithSlowCheck: Story = {
+  render: () => (
+    <NoteSheet>
+      <SlowCheck />
     </NoteSheet>
   ),
 }

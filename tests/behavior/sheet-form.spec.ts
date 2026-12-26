@@ -161,3 +161,133 @@ test.describe("Checks before close", () => {
     ).toHaveCount(0)
   })
 })
+
+test.describe("The app acts while a check before close waits for its answer", () => {
+  const send = (page: Page, name: string) =>
+    page.evaluate((event) => window.dispatchEvent(new Event(event)), name)
+  const note = (page: Page) => page.getByLabel("Note", { exact: true })
+
+  test("The app closes the sheet under Unsaved Changes: the sheet opens again, and every way to close it works", async ({
+    page,
+  }) => {
+    await open(page, GUARDED)
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await expect(ask(page)).toBeVisible()
+    await send(page, "app-close")
+    await expect(ask(page)).toHaveCount(0)
+    await expect(sheet(page)).toHaveCount(0)
+    for (const way of WAYS) {
+      await button(page, "Add Note").click()
+      await expect(sheet(page)).toBeVisible()
+      await settle(page)
+      await close(page, way)
+      await expect(sheet(page), way).toHaveCount(0)
+    }
+  })
+
+  test("The app swaps the form under Unsaved Changes: the sheet stays open and still closes", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--swapped-form")
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await expect(ask(page)).toBeVisible()
+    await send(page, "next-record")
+    await expect(ask(page)).toHaveCount(0)
+    await expect(note(page)).toHaveValue("")
+    await settle(page)
+    await close(page, "Cancel")
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("An answer that comes after the app closed the sheet does not close it when it is open again", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--with-slow-check")
+    await page.keyboard.press("Escape")
+    await send(page, "app-close")
+    await expect(sheet(page)).toHaveCount(0)
+    await button(page, "Add Note").click()
+    await expect(sheet(page)).toBeVisible()
+    await send(page, "check-answer")
+    await settle(page)
+    await page.waitForTimeout(300)
+    await expect(sheet(page)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await send(page, "check-answer")
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("An answer that comes after the app replaced the sheet does not close the one that took its place", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--sheet-per-record")
+    await page.keyboard.press("Escape")
+    await send(page, "next-record")
+    const next = page.getByRole("dialog", { name: "Record 2" })
+    await expect(next).toBeVisible()
+    await send(page, "check-answer")
+    await page.waitForTimeout(300)
+    await expect(next).toBeVisible()
+    await page.keyboard.press("Escape")
+    await send(page, "check-answer")
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("The app swaps the form while another check waits: what was typed in the new form is asked about", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--slow-check-and-swapped-form")
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await send(page, "next-record")
+    await expect(note(page)).toHaveValue("")
+    await note(page).fill("Send the contract")
+    await send(page, "check-answer")
+    await expect(ask(page)).toBeVisible()
+    await ask(page).getByRole("button", { name: "Discard Changes" }).click()
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("A check whose part goes while it waits is dropped: its answer does nothing, and the sheet still closes", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--slow-check-and-swapped-form")
+    await page.keyboard.press("Escape")
+    await send(page, "next-check")
+    await expect(sheet(page)).toContainText("upload 2")
+    await send(page, "check-answer")
+    await page.waitForTimeout(300)
+    await expect(sheet(page)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await send(page, "check-answer")
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("A check that says yes and takes its own part away closes the sheet", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--check-that-leaves")
+    await page.keyboard.press("Escape")
+    await button(page, "Leave").click()
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
+  test("The app closes the sheet and opens it again at once: Unsaved Changes is gone, not left over it", async ({
+    page,
+  }) => {
+    await open(page, GUARDED)
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await expect(ask(page)).toBeVisible()
+    // Both within the sheet's exit animation, while its form is still mounted.
+    await page.evaluate(async () => {
+      window.dispatchEvent(new Event("app-close"))
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      window.dispatchEvent(new Event("app-open"))
+    })
+    await expect(sheet(page)).toBeVisible()
+    await expect(ask(page)).toHaveCount(0)
+  })
+})
