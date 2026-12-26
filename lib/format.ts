@@ -140,7 +140,11 @@ export function formatRelativeTime(
 /** @deprecated Use `formatRelativeTime`, the same function renamed. */
 export const ago = formatRelativeTime
 
-/** The currencies `formatCurrency` writes. A new one is added here and in `CURRENCY_SYMBOL`, and no call changes. */
+/**
+ * The currencies `formatCurrency` writes. A new one is added here and in `CURRENCY_SYMBOL`, and no call changes. Dollars
+ * are still assumed in `formatCurrency` (the symbol first, two decimals, en-US grouping) and by what writes "$" itself or
+ * passes no currency: `HIDDEN_MONEY`, `MoneyInput`, the money filter and DataTable's search.
+ */
 export type Currency = "USD"
 const CURRENCY_SYMBOL: Record<Currency, string> = { USD: "$" }
 
