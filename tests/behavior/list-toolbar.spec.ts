@@ -595,6 +595,8 @@ test.describe("The list toolbar's parts", () => {
     ["max-lg:hidden", "off-phone-4"],
     ["max-2xl:hidden", "off-phone-5"],
     ["hidden max-w-xs max-md:gap-1 sm:flex", "off-phone-6"],
+    ["not-sm:hidden", "off-phone-7"],
+    ["max-[700px]:hidden", "off-phone-8"],
   ])
     test(`On a phone, an element the app hides there (${hidden}) stays hidden with its part`, async ({
       page,
@@ -613,7 +615,11 @@ test.describe("The list toolbar's parts", () => {
 
   for (const [held, id] of [
     ["a hidden input beside the search", "hidden-input"],
-    ["Sort in an element that shows only there", "phone-only"],
+    ["Sort in an element that shows only there (max-sm:flex)", "phone-only-1"],
+    ["Sort in an element that shows only there (max-sm:block)", "phone-only-2"],
+    ["Sort in an element that shows only there (max-md:inline-flex)", "phone-only-3"],
+    ["Sort in an element that shows only there (max-lg:grid)", "phone-only-4"],
+    ["Sort beside a label the app hides there", "label-off-phone"],
   ])
     test(`On a phone, ${held} leaves no empty line`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 800 })

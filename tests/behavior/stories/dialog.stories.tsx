@@ -125,18 +125,24 @@ export const ClosedByTheApp: Story = {
 }
 
 /**
- * A dialog whose own check answers only when a test sends the page `check-answer`, with a field and a save that runs
- * until a test sends `save-failed`.
+ * A dialog whose own check answers only when a test sends the page `check-answer`, and is taken off when it sends
+ * `check-off`, with a field and a save that runs until a test sends `save-failed`.
  */
 export const SlowCheck: Story = {
   render: function Render() {
     const [open, setOpen] = useState(true)
     const [reason, setReason] = useState("")
     const [saving, setSaving] = useState(false)
+    const [checks, setChecks] = useState(true)
     useEffect(() => {
       const failed = () => setSaving(false)
+      const off = () => setChecks(false)
       window.addEventListener("save-failed", failed)
-      return () => window.removeEventListener("save-failed", failed)
+      window.addEventListener("check-off", off)
+      return () => {
+        window.removeEventListener("save-failed", failed)
+        window.removeEventListener("check-off", off)
+      }
     }, [])
     return (
       <Dialog
@@ -144,12 +150,15 @@ export const SlowCheck: Story = {
         onOpenChange={setOpen}
         dirty={reason !== ""}
         pending={saving}
-        onBeforeClose={() =>
-          new Promise((resolve) =>
-            window.addEventListener("check-answer", () => resolve(true), {
-              once: true,
-            })
-          )
+        onBeforeClose={
+          checks
+            ? () =>
+                new Promise((resolve) =>
+                  window.addEventListener("check-answer", () => resolve(true), {
+                    once: true,
+                  })
+                )
+            : undefined
         }
       >
         <DialogContent>
@@ -161,6 +170,35 @@ export const SlowCheck: Story = {
           <DialogFooter>
             <Button onClick={() => setSaving(true)}>Send Back</Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  },
+}
+
+/** A dialog with the footer's own Close button, whose check shows how users last asked to close it. */
+export const FooterClose: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    const [text, setText] = useState("")
+    const [asked, setAsked] = useState("")
+    return (
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        dirty={text !== ""}
+        onBeforeClose={(how) => {
+          setAsked(how)
+          return true
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Send Back for Changes</DialogTitle>
+            <DialogDescription>Asked by: {asked}</DialogDescription>
+          </DialogHeader>
+          <Input aria-label="Reason" value={text} onChange={(event) => setText(event.target.value)} />
+          <DialogFooter showCloseButton />
         </DialogContent>
       </Dialog>
     )

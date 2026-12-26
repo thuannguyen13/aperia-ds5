@@ -360,6 +360,40 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(dialog(page), "the next close works").toHaveCount(0)
   })
 
+  test("A check turned off while it waits does nothing with its answer once a second close took over", async ({
+    page,
+  }) => {
+    // Fixed in the review of 0.5.0-beta.4: the late answer asked again, or closed the dialog once the text was cleared.
+    await openStory(page, "tests-dialog--slow-check")
+    await page.getByLabel("Reason").fill("The bank letter is missing.")
+    await page.keyboard.press("Escape")
+    await page.evaluate(() => window.dispatchEvent(new Event("check-off")))
+    await page.keyboard.press("Escape")
+    await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
+    await expect(discardAsk(page)).toHaveCount(0)
+    await page.getByLabel("Reason").fill("")
+    await page.evaluate(() => window.dispatchEvent(new Event("check-answer")))
+    await page.waitForTimeout(300)
+    await expect(dialog(page)).toBeVisible()
+    await expect(discardAsk(page)).toHaveCount(0)
+  })
+
+  test("The footer's own Close is a Cancel to the dialog's checks, whatever users pressed before it", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-dialog--footer-close")
+    await page.getByLabel("Reason").fill("The bank letter is missing.")
+    await page.keyboard.press("Escape")
+    await expect(page.getByText("Asked by: escape")).toBeVisible()
+    await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
+    await expect(discardAsk(page)).toHaveCount(0)
+    await dialog(page)
+      .locator("[data-slot=dialog-footer]")
+      .getByRole("button", { name: "Close" })
+      .click()
+    await expect(page.getByText("Asked by: cancel")).toBeVisible()
+  })
+
   for (const [when, story] of [
     ["with its answer", "check-that-saves"],
     ["a moment after its answer", "check-that-saves-late"],

@@ -196,6 +196,8 @@ export const WrappedParts: Story = {
           "flex max-lg:hidden",
           "flex max-2xl:hidden",
           "hidden max-w-xs max-md:gap-1 sm:flex",
+          "flex not-sm:hidden",
+          "flex max-[700px]:hidden",
         ].map((hidden, index) => (
           <div key={hidden} id={`off-phone-${index + 1}`}>
             <ListToolbar>
@@ -207,10 +209,26 @@ export const WrappedParts: Story = {
             </ListToolbar>
           </div>
         ))}
-        <div id="phone-only">
+        {[
+          "hidden max-sm:flex",
+          "hidden max-sm:block",
+          "hidden max-md:inline-flex",
+          "hidden max-lg:grid",
+        ].map((shown, index) => (
+          <div key={shown} id={`phone-only-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={shown}>
+                <ListToolbarSort {...list.sort} />
+              </div>
+            </ListToolbar>
+          </div>
+        ))}
+        <div id="label-off-phone">
           <ListToolbar>
             <ListToolbarSearch {...list.search} />
-            <div className="hidden max-sm:flex">
+            <div className="flex items-center gap-2">
+              <span className="max-sm:hidden">Sort by</span>
               <ListToolbarSort {...list.sort} />
             </div>
           </ListToolbar>

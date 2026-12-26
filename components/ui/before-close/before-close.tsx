@@ -87,7 +87,11 @@ export function useBeforeCloseRoot(
       [own, ...registry.checks].find(
         (check) => check.current && !done.has(check)
       )
-    if (!next()) return close()
+    if (!next()) {
+      // A check turned off while it waited may still answer: this close took over from it.
+      registry.run.current = null
+      return close()
+    }
     // A second close while the checks run, such as Escape pressed twice, waits for the first.
     if (registry.run.current && !registry.run.current.turnedOff) return
     const run: Run = {}
