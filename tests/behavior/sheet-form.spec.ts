@@ -265,6 +265,19 @@ test.describe("The app acts while a check before close waits for its answer", ()
     await expect(sheet(page)).toHaveCount(0)
   })
 
+  test("The app turns a check off while it waits: the sheet stays open, and the next close works", async ({
+    page,
+  }) => {
+    // Fixed in the review of 0.5.0-beta.4: the check stayed waiting, and no close worked from then on.
+    await open(page, "tests-sheet-form--slow-check-turned-off")
+    await page.keyboard.press("Escape")
+    await send(page, "upload-done")
+    await settle(page)
+    await expect(sheet(page)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
   test("A check that says yes and takes its own part away closes the sheet", async ({
     page,
   }) => {

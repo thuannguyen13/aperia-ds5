@@ -169,7 +169,7 @@ export function ListToolbar({
   className?: string
   /**
    * With the props, a slot for the app's own control, which sits before Sort and the actions. Without them, the
-   * toolbar's parts.
+   * toolbar's parts. Text beside a part goes in an element such as a `span`: bare text shows on both of a phone's rows.
    */
   children?: React.ReactNode
 }) {
@@ -204,9 +204,11 @@ export function ListToolbar({
       </div>
       <div
         data-slot="list-toolbar"
+        // The first line is as wide as the toolbar, so the rest needs the wrap, whatever `className` sets for the wide row.
         className={cn(
-          "flex shrink-0 flex-wrap items-center gap-2 sm:hidden",
-          className
+          "flex shrink-0 items-center gap-2 sm:hidden",
+          className,
+          "flex-wrap"
         )}
       >
         {/* The first line, shown when it holds the search, Filter or Sort (`data-top-row`), at any depth. Everything else
@@ -217,8 +219,9 @@ export function ListToolbar({
         </div>
         {/* The lines under it: everything else, straight in the toolbar's own wrap, so with nothing to show there is no
             line and no gap. For the same reason an element of the app's own gives up its box where it holds only parts
-            of the first line, which each leave a mark here (SHOWN_ABOVE); one that holds a control too keeps it. */}
-        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input,select,textarea))]:contents">
+            of the first line, which each leave a mark here (SHOWN_ABOVE); one that holds a control too keeps it, and one
+            the app hides on a phone stays hidden. */}
+        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input:not([type=hidden]),select,textarea),[class~=hidden],[class~='max-sm:hidden'])]:contents">
           <ToolbarPlace value="bottom">{content}</ToolbarPlace>
         </div>
       </div>

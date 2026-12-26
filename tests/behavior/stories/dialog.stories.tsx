@@ -123,3 +123,38 @@ export const ClosedByTheApp: Story = {
     )
   },
 }
+
+/** A dialog whose own check answers only when a test sends the page `check-answer`, with a field and a save that runs on. */
+export const SlowCheck: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    const [reason, setReason] = useState("")
+    const [saving, setSaving] = useState(false)
+    return (
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        dirty={reason !== ""}
+        pending={saving}
+        onBeforeClose={() =>
+          new Promise((resolve) =>
+            window.addEventListener("check-answer", () => resolve(true), {
+              once: true,
+            })
+          )
+        }
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Send Back for Changes</DialogTitle>
+            <DialogDescription>The sales rep reads your reason.</DialogDescription>
+          </DialogHeader>
+          <Input aria-label="Reason" value={reason} onChange={(event) => setReason(event.target.value)} />
+          <DialogFooter>
+            <Button onClick={() => setSaving(true)}>Send Back</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  },
+}

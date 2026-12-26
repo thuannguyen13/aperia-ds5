@@ -47,8 +47,12 @@ export function useBeforeCloseRoot(
   }))
   const surface = React.useMemo(() => ({ registry, open }), [registry, open])
   const own = React.useRef(onBeforeClose)
+  // The latest `close`, for after a check that waited: a Dialog's reads `dirty` and `pending`, which users may have
+  // changed meanwhile by typing or saving.
+  const latestClose = React.useRef(close)
   React.useLayoutEffect(() => {
     own.current = onBeforeClose
+    latestClose.current = close
   })
   React.useEffect(() => {
     if (!open) return
@@ -78,7 +82,7 @@ export function useBeforeCloseRoot(
           const allowed = await check.current?.(reason)
           if (!allowed || registry.run.current !== run) return
         }
-        close()
+        latestClose.current()
       } finally {
         if (registry.run.current === run) registry.run.current = null
       }
@@ -104,8 +108,8 @@ export function useSurfaceOpen() {
  * Checks before the sheet or dialog this sits in closes, when users ask to close it by Cancel, the ×, Escape or a
  * click outside. Return false to keep it open. Runs at any depth inside the surface, beside any other check, such as
  * a `SheetForm`'s check for unsaved changes. A close the app makes itself, by setting `open` to false, is not checked.
- * `enabled` false takes the check out. A check whose part unmounts while it waits goes with it: the surface stays open,
- * and the next close asks again.
+ * `enabled` false takes the check out. A check that is taken out, or whose part unmounts, while it waits is dropped: the
+ * surface stays open, and the next close asks again.
  */
 export function useBeforeClose(check: BeforeCloseCheck, enabled = true) {
   const surface = React.useContext(BeforeCloseContext)
@@ -134,6 +138,6 @@ export function useBeforeClose(check: BeforeCloseCheck, enabled = true) {
           registry.run.current = null
       })
     },
-    [registry]
+    [registry, enabled]
   )
 }

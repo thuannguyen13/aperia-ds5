@@ -320,6 +320,30 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(dialog(page)).toHaveCount(0)
   })
 
+  test("Something typed while a check before close waits is asked about before the dialog closes", async ({
+    page,
+  }) => {
+    // Fixed in the review of 0.5.0-beta.4: the close kept what was true when users asked, so the text was lost.
+    await openStory(page, "tests-dialog--slow-check")
+    await page.keyboard.press("Escape")
+    await page.getByLabel("Reason").fill("The bank letter is missing.")
+    await page.evaluate(() => window.dispatchEvent(new Event("check-answer")))
+    await expect(discardAsk(page)).toBeVisible()
+    await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
+    await expect(page.getByLabel("Reason")).toHaveValue("The bank letter is missing.")
+  })
+
+  test("A save started while a check before close waits keeps the dialog open", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-dialog--slow-check")
+    await page.keyboard.press("Escape")
+    await page.getByRole("button", { name: "Send Back" }).click()
+    await page.evaluate(() => window.dispatchEvent(new Event("check-answer")))
+    await settle(page)
+    await expect(dialog(page)).toBeVisible()
+  })
+
   test("In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was", async ({
     page,
   }) => {

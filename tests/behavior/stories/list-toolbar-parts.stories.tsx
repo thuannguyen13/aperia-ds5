@@ -178,6 +178,36 @@ export const WrappedParts: Story = {
             <span data-testid="dot" className="size-2 rounded-full bg-primary" />
           </ListToolbar>
         </div>
+        <div id="nowrap">
+          <ListToolbar
+            className="flex-nowrap"
+            search={list.search}
+            filters={list.filters}
+            sort={list.sort}
+            actions={actions}
+          >
+            {list.view}
+          </ListToolbar>
+        </div>
+        {["hidden sm:flex", "flex max-sm:hidden"].map((hidden, index) => (
+          <div key={hidden} id={`off-phone-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={hidden}>
+                <span>Sort by</span>
+                <ListToolbarSort {...list.sort} />
+              </div>
+            </ListToolbar>
+          </div>
+        ))}
+        <div id="hidden-input">
+          <ListToolbar>
+            <form>
+              <ListToolbarSearch {...list.search} />
+              <input type="hidden" name="scope" value="mine" />
+            </form>
+          </ListToolbar>
+        </div>
       </div>
     )
   },
