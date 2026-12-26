@@ -425,6 +425,28 @@ test.describe("Interaction", () => {
     await expect(state).toHaveValue("Texas")
   })
 
+  for (const theme of ["Light", "Dark"])
+    test(`Disabled: the chips stand apart from the field, in ${theme}`, async ({ page }) => {
+      // Fixed (owner, 2026-12-26): in Light a chip's gray was the disabled field's gray, so only its text showed.
+      await openStory(page, "tests-combobox--disabled-chips-between-fields")
+      await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), theme === "Dark")
+      await settle(page)
+      /** The gray an element is drawn in, 0 to 255: its fill over the fills behind it. */
+      const gray = (selector: string) =>
+        page.locator(selector).first().evaluate((element) => {
+          const canvas = document.createElement("canvas").getContext("2d")!
+          const layers: string[] = []
+          for (let e: Element | null = element; e; e = e.parentElement) layers.unshift(getComputedStyle(e).backgroundColor)
+          for (const fill of layers) {
+            canvas.fillStyle = fill
+            canvas.fillRect(0, 0, 1, 1)
+          }
+          return canvas.getImageData(0, 0, 1, 1).data[1]
+        })
+      const step = Math.abs((await gray("[data-slot=combobox-chip]")) - (await gray("[data-slot=combobox-chips]")))
+      expect(step, "steps of gray between a chip and its field").toBeGreaterThanOrEqual(8)
+    })
+
   test("Disabled: the field dimmed, with its reason under it", async ({ page }) => {
     await openStory(page, "tests-combobox--disabled-between-fields")
     const look = (selector: string) =>

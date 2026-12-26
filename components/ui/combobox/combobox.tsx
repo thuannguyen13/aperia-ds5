@@ -467,11 +467,12 @@ function ComboboxChip({
   /** Shows the remove button. Leave it off for a chip users cannot remove, and give its reason in a `ReasonTooltip`. */
   showRemove?: boolean
 }) {
+  // Aperia: in a disabled field a chip is a tint over the field's fill, since `--muted` is that same gray in Light.
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground group-has-[[data-slot=combobox-chip-input][aria-disabled=true]]/combobox-chips:text-inherit has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
+        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground group-has-[[data-slot=combobox-chip-input][aria-disabled=true]]/combobox-chips:bg-foreground/6 group-has-[[data-slot=combobox-chip-input][aria-disabled=true]]/combobox-chips:text-inherit has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
         className
       )}
       {...props}
