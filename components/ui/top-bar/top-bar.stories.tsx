@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../dropdown-menu/dropdown-menu"
-import { initials } from "@/lib/format"
+import { getInitials } from "@/lib/format"
 
 import { SidebarProvider } from "../sidebar/sidebar"
 import {
@@ -81,7 +81,7 @@ function TopBarAccount({
         className="flex shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
       >
         <Avatar>
-          <AvatarFallback>{initials(name)}</AvatarFallback>
+          <AvatarFallback>{getInitials(name)}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <AccountMenu name={name} detail={detail} items={items} side="bottom" />

@@ -45,7 +45,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../dropdown-menu/dropdown-menu"
-import { initials } from "@/lib/format"
+import { getInitials } from "@/lib/format"
 import { AppPaneContent } from "../app-shell/app-content"
 import { AppPaneHeader, AppPaneHeaderContent } from "../app-shell/app-header"
 import {
@@ -136,7 +136,7 @@ function SidebarAccount({
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar>
-                <AvatarFallback>{initials(name)}</AvatarFallback>
+                <AvatarFallback>{getInitials(name)}</AvatarFallback>
               </Avatar>
               <span className="grid flex-1 text-left text-sm">
                 <span className="truncate font-medium">{name}</span>

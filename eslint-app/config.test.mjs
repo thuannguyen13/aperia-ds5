@@ -138,6 +138,12 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
   for (const [old, renamed, from] of [
     ["ago", "formatRelativeTime", "aperia-ds5/format"],
     ["money", "formatCurrency", "aperia-ds5/format"],
+    ["today", "getToday", "aperia-ds5/format"],
+    ["percent", "formatPercent", "aperia-ds5/format"],
+    ["initials", "getInitials", "aperia-ds5/format"],
+    ["plural", "formatCount", "aperia-ds5/format"],
+    ["listed", "formatList", "aperia-ds5/format"],
+    ["matches", "matchesSearch", "aperia-ds5"],
   ])
     it(`flags ${old} from ${from} and names ${renamed}`, async () => {
       const found = await full(`import { ${old}, ${renamed} } from "${from}"`)

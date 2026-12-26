@@ -95,6 +95,12 @@ const DEPRECATED = [
   ],
   [["ago"], "Use `formatRelativeTime`, the same function renamed.", "aperia-ds5/format"],
   [["money"], "Use `formatCurrency`, the same function renamed.", "aperia-ds5/format"],
+  [["today"], "Use `getToday`, the same function renamed.", "aperia-ds5/format"],
+  [["percent"], "Use `formatPercent`, the same function renamed.", "aperia-ds5/format"],
+  [["initials"], "Use `getInitials`, the same function renamed.", "aperia-ds5/format"],
+  [["plural"], "Use `formatCount`, the same function renamed.", "aperia-ds5/format"],
+  [["listed"], "Use `formatList`, the same function renamed.", "aperia-ds5/format"],
+  [["matches"], "Use `matchesSearch`, the same function renamed."],
 ].map(([importNames, instead, from = "aperia-ds5"]) => ({ name: from, importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
 
 // The options of `no-restricted-imports` and `no-restricted-syntax`, for an app that sets its own: ESLint's flat config

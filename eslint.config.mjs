@@ -225,7 +225,7 @@ export default defineConfig([
     },
   },
   // A helper's name says what it does (owner, 2026-12-26: `ago` became `formatRelativeTime`). One word cannot, so a new
-  // one-word export fails. The names listed are the ones public-api.md keeps, since renaming them breaks apps.
+  // one-word export fails. The names listed are the ones public-api.md lists: two kept, the others deprecated.
   {
     files: ["lib/**/*.{ts,tsx}", "hooks/**/*.{ts,tsx}", "components/**/*.{ts,tsx}"],
     ignores: ["**/*.figma.ts", "**/*.stories.tsx"],

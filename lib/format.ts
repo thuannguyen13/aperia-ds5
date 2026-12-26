@@ -25,7 +25,10 @@ export function dayOf(moment: Date, zone = ZONE): string {
 }
 
 /** Today in `zone`, as YYYY-MM-DD. */
-export const today = (zone = ZONE) => dayOf(new Date(), zone)
+export const getToday = (zone = ZONE) => dayOf(new Date(), zone)
+
+/** @deprecated Use `getToday`, the same function renamed. */
+export const today = getToday
 
 /** YYYY-MM-DD, `days` after `starts`. Date math in UTC so a time zone never shifts the day. */
 export function addDays(starts: string, days: number): string {
@@ -173,12 +176,15 @@ export const money = formatCurrency
 export const HIDDEN_MONEY = "$XX,XXX"
 
 /** "42%", rounded, or null when there is nothing to divide by (show it as a missing value, a muted em dash). */
-export function percent(part: number, whole: number): string | null {
+export function formatPercent(part: number, whole: number): string | null {
   return whole === 0 ? null : `${Math.round((part / whole) * 100)}%`
 }
 
+/** @deprecated Use `formatPercent`, the same function renamed. */
+export const percent = formatPercent
+
 /** Up to two initials from a name, for an avatar's fallback: "Maria Chen" → "MC". */
-export function initials(name: string) {
+export function getInitials(name: string) {
   return name
     .split(/\s+/)
     .filter(Boolean)
@@ -187,12 +193,21 @@ export function initials(name: string) {
     .join("")
 }
 
+/** @deprecated Use `getInitials`, the same function renamed. */
+export const initials = getInitials
+
 /** "1 prospect" or "3 prospects"; `one` and `many` may carry the verb, as in "prospect is" and "prospects are". */
-export const plural = (count: number, one: string, many: string) =>
+export const formatCount = (count: number, one: string, many: string) =>
   `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`
 
+/** @deprecated Use `formatCount`, the same function renamed. */
+export const plural = formatCount
+
 /** Names as a sentence lists them, with the serial comma (V4.3): "Acme", "Acme and Globex", "Acme, Globex, and Initech". */
-export const listed = (names: readonly string[]) =>
+export const formatList = (names: readonly string[]) =>
   names.length > 2
     ? `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`
     : names.join(" and ")
+
+/** @deprecated Use `formatList`, the same function renamed. */
+export const listed = formatList

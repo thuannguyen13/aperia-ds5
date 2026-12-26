@@ -19,7 +19,7 @@ import {
   Input,
   InputGroupAddon,
   SheetForm,
-  matches,
+  matchesSearch,
   useComboboxAnchor,
   useSheet,
   useSheetForm,
@@ -142,7 +142,7 @@ function ProspectPicker({
       itemToStringLabel={(row: Row) => row.name}
       // Case, accents and punctuation aside, as every search; the Add row stays whatever is typed.
       filter={(row: Row, query) =>
-        isAdd(row) || matches(row.name, query.trim())
+        isAdd(row) || matchesSearch(row.name, query.trim())
       }
       autoHighlight
     >

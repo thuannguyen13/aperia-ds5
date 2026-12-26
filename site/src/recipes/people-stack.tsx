@@ -21,7 +21,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item/item"
-import { initials } from "@/lib/format"
+import { getInitials } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 /**
@@ -64,7 +64,7 @@ function StackAvatar({
         />
       )}
       <AvatarFallback className="font-semibold">
-        {person.monogram ?? initials(person.name)}
+        {person.monogram ?? getInitials(person.name)}
       </AvatarFallback>
     </Avatar>
   )

@@ -116,7 +116,7 @@ Give a record the same picture, initials, and colors on every page and in every 
 
 ## Composition
 
-- An `Avatar` holds an `AvatarImage` when the record has a picture, and always an `AvatarFallback`, which shows while the picture loads and when it fails. The fallback holds the initials, written with `initials(name)` from `aperia-ds5/format`.
+- An `Avatar` holds an `AvatarImage` when the record has a picture, and always an `AvatarFallback`, which shows while the picture loads and when it fails. The fallback holds the initials, written with `getInitials(name)` from `aperia-ds5/format`.
 - A lone avatar takes `label`. A `title` is not a label.
 - The app's fill and text colors for initials go in `colors`, picked from the record's id.
 - A square takes `shape="square"`. No one is `empty`, with the role named in words beside it, such as "No assignee".

@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { formatCurrency, percent, plural } from "aperia-ds5/format"
+import { formatCurrency, formatPercent, formatCount } from "aperia-ds5/format"
 import { DoDont, LiveOptions } from "../blocks"
 import { HiddenValue, MoneyValue } from "../recipes"
 
@@ -59,11 +59,11 @@ export const moneyAndNumbersExamples = {
           </span>
         ),
         "Hidden amount": <HiddenValue />,
-        Percentage: <span className="text-sm">{percent(42, 100)}</span>,
+        Percentage: <span className="text-sm">{formatPercent(42, 100)}</span>,
         Count: (
           <span className="flex gap-4 text-sm">
-            <span>{plural(1, "prospect", "prospects")}</span>
-            <span>{plural(3, "prospect", "prospects")}</span>
+            <span>{formatCount(1, "prospect", "prospects")}</span>
+            <span>{formatCount(3, "prospect", "prospects")}</span>
           </span>
         ),
         "Another negative number": (

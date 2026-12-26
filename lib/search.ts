@@ -8,18 +8,21 @@ const folded = (text: string) =>
     .toLocaleLowerCase()
 
 /** Whether `text` holds what was typed. Callers trim `query`; empty matches everything. */
-export function matches(text: string, query: string) {
+export function matchesSearch(text: string, query: string) {
   if (!query) return true
   return folded(text).includes(folded(query))
 }
 
-/** Whether `text` begins with what was typed, read as `matches` reads it: to rank those first. */
+/** @deprecated Use `matchesSearch`, the same function renamed. */
+export const matches = matchesSearch
+
+/** Whether `text` begins with what was typed, read as `matchesSearch` reads it: to rank those first. */
 export const startsWith = (text: string, query: string) =>
   folded(text).startsWith(folded(query))
 
 /**
- * Where in `text` what was typed is found, as `matches` finds it, as [start, end) in `text` itself: each character
- * folded on its own, so a match over an accent or punctuation still marks the characters as written. Null when it is
+ * Where in `text` what was typed is found, as `matchesSearch` finds it, as [start, end) in `text` itself: each
+ * character folded on its own, so a match over an accent or punctuation still marks the characters as written. Null when it is
  * not there.
  */
 export function matchRange(

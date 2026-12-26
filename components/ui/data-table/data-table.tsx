@@ -38,7 +38,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { formatDate, isDay, formatCurrency } from "@/lib/format"
-import { matches as searchMatches } from "@/lib/search"
+import { matchesSearch } from "@/lib/search"
 import { ListPager } from "@/components/ui/list-pager/list-pager"
 import { PAGE_SIZE } from "@/components/ui/list-pager/paging"
 import {
@@ -157,7 +157,7 @@ function dataTableSearch<TData extends RowData>(): FilterFn<
     const query = String(value ?? "").trim()
     if (!query) return true
     return searchTextsOf(row, columnId).some((text) =>
-      searchMatches(text, query)
+      matchesSearch(text, query)
     )
   }
   filter.autoRemove = (value) => value === undefined || value === ""

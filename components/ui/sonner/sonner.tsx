@@ -15,7 +15,7 @@ import {
   Loader2Icon,
   XIcon,
 } from "lucide-react"
-import { plural } from "@/lib/format"
+import { formatCount } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button/button"
 
@@ -164,7 +164,7 @@ function toastNotification({
     const reset = () => {
       notificationsMore = 0
     }
-    const text = `${plural(notificationsMore, "more new notification", "more new notifications")}.`
+    const text = `${formatCount(notificationsMore, "more new notification", "more new notifications")}.`
     return sonnerToast(
       onMore ? (
         // eslint-disable-next-line aperia/no-hand-built-control -- the toast's whole text opens it: the toast is the control, and a Button would draw a button inside the toast

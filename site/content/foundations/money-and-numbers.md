@@ -93,7 +93,7 @@ Each kind of figure has one format.
 - The money fields are [`MoneyInput` and `MoneyField`](../components/money-input.md). A hidden amount is `MoneyField` with `reason`.
 - Format with `aperia-ds5/format`.
 - `formatCurrency(value)` writes US dollars, and shows cents only when the amount has them. Pass `{ cents: true }` or `{ cents: false }` to force one form.
-- `percent(part, whole)` is null when there is nothing to divide by, and `plural(count, one, many)` writes a count's noun.
+- `formatPercent(part, whole)` is null when there is nothing to divide by, and `formatCount(count, one, many)` writes a count's noun.
 - Build the money value in the app from a span and `formatCurrency`. Put the cell that holds it in a right-aligned column of a [`Table`](../components/table.md). An app that marks negatives in red adds `text-destructive` to the span when the value is below zero.
 
 ```tsx
