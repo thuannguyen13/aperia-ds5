@@ -106,7 +106,7 @@ export function dayRangeLabel(from: string | null, to: string | null) {
  * How long ago, as "3d ago". A moment under a day old reads "Just now", "5m ago" or "3h ago"; from a day on, and for a
  * YYYY-MM-DD day, it counts days in `zone`, today reading "Today".
  */
-export function ago(
+export function formatRelativeTime(
   value: string | Date,
   zone = ZONE,
   /** The time to count from; now by default. A component passes the time it read, so it never reads the clock while
@@ -133,6 +133,9 @@ export function ago(
   if (days < 365) return `${Math.floor(days / 30)}mo ago`
   return `${Math.floor(days / 365)}y ago`
 }
+
+/** @deprecated Use `formatRelativeTime`, the same function renamed. */
+export const ago = formatRelativeTime
 
 /**
  * An amount in full, never shortened ($1.8M): whole dollars when it has no cents, "$1,250", and two decimals when it

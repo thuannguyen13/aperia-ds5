@@ -70,7 +70,7 @@ describe("aperia-ds5/eslint, removed components", () => {
     (await eslint.lintText(code, { filePath: "app.tsx" }))[0].messages.map((m) => m.message)
 
   for (const [name, replacement] of [
-    ["RelativeTime", "`ago()`"],
+    ["RelativeTime", "`formatRelativeTime()`"],
     ["AppAccount", "the Sidebar page shows the recipe"],
     ["AppUser", "the Sidebar page shows the recipe"],
     ["AspectRatio", "`aspect-*`"],
@@ -102,7 +102,7 @@ describe("aperia-ds5/eslint, removed components", () => {
 
   for (const [name, code] of [
     ["what replaces them", `import { Sheet, SheetContent, DropdownMenu, Select, ScrollArea, ScrollBar, Sidebar, AppPane } from "aperia-ds5"`],
-    ["ago() from the format subpath", `import { ago } from "aperia-ds5/format"`],
+    ["formatRelativeTime() from the format subpath", `import { formatRelativeTime } from "aperia-ds5/format"`],
     ["a name of the app's own", `import { Drawer } from "@/components/drawer"`],
   ]) {
     it(`allows ${name}`, async () => assert.deepEqual(await full(code), []))
@@ -135,6 +135,12 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
       assert.ok(found[0].includes(`\`${renamed}\``), found[0])
     })
   }
+  it("flags ago from aperia-ds5/format and names formatRelativeTime", async () => {
+    const found = await full(`import { ago, formatDate } from "aperia-ds5/format"`)
+    assert.equal(found.length, 1)
+    assert.match(found[0], /^'ago' import from 'aperia-ds5\/format' is restricted\. It is deprecated in aperia-ds5\./)
+    assert.ok(found[0].includes("`formatRelativeTime`"), found[0])
+  })
   it("allows Sheet, SheetForm and useBeforeClose", async () =>
     assert.deepEqual(await full(`import { Sheet, SheetForm, useBeforeClose } from "aperia-ds5"`), []))
   it("allows AppPaneHeader and AppPaneContent", async () =>

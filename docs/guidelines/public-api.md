@@ -13,9 +13,11 @@ Names and shapes of everything an app imports from aperia-ds5: components' momen
 
 Kept as they are, since renaming them breaks apps. New components do not copy them:
 - `SortControl`, `FilePicker`, and `MoneyInput` take a plain `onChange` for their value, where the rule above says `onValueChange`.
+- The helpers `cn`, `initials`, `listed`, `matches`, `money`, `percent`, `plural`, and `today` have one-word names, where [Names](#names) asks for a verb and its object. `ago` and `openable` do too, and are deprecated.
 
 ## Names
 
+- **A helper's name says what it does**, as a verb and its object, such as `formatRelativeTime` or `formatDate`. Never name it for a word in its result, such as `ago` for "3d ago", since the name then says nothing outside a call and is hard to search for. Lint fails a new export with a one-word name; a longer name that is still unclear is for review.
 - **Shell parts** keep shadcn-style names (`TopBar`); the `App` prefix marks Aperia's packaged shell parts (`AppMain`, `AppPane`). A shell part ships only when it holds behavior: `SidebarSearch` and `SidebarNotifications` (`components/ui/sidebar/sidebar-entries.tsx`), `TopBarSearch`.
 - Names users see, such as an `aria-label` or a default button text, are in Title Case, as the Copy page sets.
 

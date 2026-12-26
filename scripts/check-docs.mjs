@@ -754,7 +754,7 @@ const CODE_WORDS = /\b(?:imports?|props?|className|attributes?|CSS|aria-[\w-]+)\
  * an app's import of the same components.
  */
 const REMOVED = [
-  [/\bRelative Time\b/g, /^RelativeTime$/, "Relative Time", 'write the time with `ago()` from "aperia-ds5/format"'],
+  [/\bRelative Time\b/g, /^RelativeTime$/, "Relative Time", 'write the time with `formatRelativeTime()` from "aperia-ds5/format"'],
   [/\bAspect Ratio\b/g, /^AspectRatio$/, "Aspect Ratio", "use Tailwind's `aspect-*` class on the picture or its box"],
   [/\bCarousels?\b/g, /^(?:Carousel\w*|useCarousel)$/, "Carousel", "use a row in a Scroll Area that scrolls sideways"],
   [/\bContext Menus?\b/g, /^ContextMenu\w*$/, "Context Menu", "use a Dropdown Menu on the More Actions button"],

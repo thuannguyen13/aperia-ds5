@@ -300,8 +300,8 @@ A copy change changes words only. It does not change the layout, data, flows, pe
 
 ## Composition
 
-- Format with `aperia-ds5/format`. It has `formatDate` (09/22/2026), `formatMoment` (with time and zone), `dayRangeLabel`, `ago` ("3d ago"), `recordEvent` (a record's Created or Updated value), `money`, `HIDDEN_MONEY`, `percent`, `plural`, and `listed`. Never format a date or an amount by hand.
+- Format with `aperia-ds5/format`. It has `formatDate` (09/22/2026), `formatMoment` (with time and zone), `dayRangeLabel`, `formatRelativeTime` ("3d ago"), `recordEvent` (a record's Created or Updated value), `money`, `HIDDEN_MONEY`, `percent`, `plural`, and `listed`. Never format a date or an amount by hand.
 - A record's Created and Updated values come from `recordEvent(moment, by)`. An event of the app's own business, such as a case opened in another system, keeps its own name, such as Opened, as a property of its own.
-- `ago()` counts from the moment it is called. Pass it `now`, the time the page already read, so a page rendered on the server and in the browser shows the same words.
+- `formatRelativeTime()` counts from the moment it is called. Pass it `now`, the time the page already read, so a page rendered on the server and in the browser shows the same words.
 - Build the empty value and the "No [field]" text in the app from [Empty States](empty-states.md), and the hidden value from [Money and Numbers](money-and-numbers.md).
 - Write every error by the error rules on [Errors and Validation](errors-and-validation.md), which own the words of each error and where it shows.
