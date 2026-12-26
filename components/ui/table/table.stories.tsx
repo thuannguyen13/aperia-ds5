@@ -9,7 +9,7 @@ import {
   TableCell,
   TableCaption,
 } from "./table"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 import { Badge } from "../badge/badge"
 import { RecordLink } from "./record-link"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../hover-card/hover-card"
@@ -58,7 +58,7 @@ export const Default: Story = {
             <TableCell>{inv.status}</TableCell>
             <TableCell>{inv.method}</TableCell>
             <TableCell className="text-right tabular-nums">
-              {money(inv.amount)}
+              {formatCurrency(inv.amount)}
             </TableCell>
           </TableRow>
         ))}
@@ -96,7 +96,7 @@ export const WithFooter: Story = {
               </Badge>
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              {money(inv.amount)}
+              {formatCurrency(inv.amount)}
             </TableCell>
           </TableRow>
         ))}
@@ -105,7 +105,7 @@ export const WithFooter: Story = {
         <TableRow>
           <TableCell colSpan={2}>Total</TableCell>
           <TableCell className="text-right tabular-nums">
-            {money(invoices.reduce((sum, inv) => sum + inv.amount, 0))}
+            {formatCurrency(invoices.reduce((sum, inv) => sum + inv.amount, 0))}
           </TableCell>
         </TableRow>
       </TableFooter>
@@ -135,7 +135,7 @@ export const OpensFromItsName: Story = {
             </TableCell>
             <TableCell>{inv.status}</TableCell>
             <TableCell className="text-right tabular-nums">
-              {money(inv.amount)}
+              {formatCurrency(inv.amount)}
             </TableCell>
           </TableRow>
         ))}
@@ -164,7 +164,7 @@ function OpensInSheetTable() {
               </TableCell>
               <TableCell>{inv.status}</TableCell>
               <TableCell className="text-right tabular-nums">
-                {money(inv.amount)}
+                {formatCurrency(inv.amount)}
               </TableCell>
             </TableRow>
           ))}

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { plural } from "@/lib/format"
+import { formatCount } from "@/lib/format"
 import {
   Pagination,
   PaginationContent,
@@ -132,8 +132,8 @@ export function ListPager({
           aria-live="polite"
         >
           {pages === 1
-            ? plural(total, ...ITEMS)
-            : `${n(first)}–${n(last)} of ${plural(total, ...ITEMS)}`}
+            ? formatCount(total, ...ITEMS)
+            : `${n(first)}–${n(last)} of ${formatCount(total, ...ITEMS)}`}
         </p>
         {pages > 1 && (
           <Pagination

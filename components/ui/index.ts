@@ -70,7 +70,7 @@ export { fileSize, fileRefusal } from "./file-picker/file-size"
 export { SortableList, SortableRow, moveItem, type SortableRowProps } from "./sortable-list/sortable-list"
 export { draftKey } from "@/lib/draft-key"
 // Search
-export { matches, startsWith, matchRange } from "@/lib/search"
+export { matchesSearch, matches, startsWith, matchRange } from "@/lib/search"
 // Lists
 export { ListToolbar, ListToolbarSearch, ListToolbarFilters, ListToolbarEnd, ListToolbarSort, ListToolbarActions, NoResults, type ListFilters } from "./list-toolbar/list-toolbar"
 export { filterRows, isComplete, describeValues, newRule, ruleOn, withRule, OPERATORS, type FilterField, type FilterRule, type FilterOperator, type FilterType, type FilterChoice, type FilterValue } from "./list-toolbar/filters"

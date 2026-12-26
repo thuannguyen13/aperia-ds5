@@ -29,7 +29,7 @@ type DatePickerProps = Omit<
   disabled?: boolean
   /** The first day that can be picked, as YYYY-MM-DD. The calendar disables the days before it. */
   min?: string
-  /** The last day that can be picked, as YYYY-MM-DD, such as `today()` for a day that has passed. The calendar disables the days after it. */
+  /** The last day that can be picked, as YYYY-MM-DD, such as `getToday()` for a day that has passed. The calendar disables the days after it. */
   max?: string
 }
 

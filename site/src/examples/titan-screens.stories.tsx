@@ -50,7 +50,7 @@ import {
   chartAxisProps,
   type ChartConfig,
 } from "@/components/ui/chart"
-import { formatDate, initials, percent } from "@/lib/format"
+import { formatDate, getInitials, formatPercent } from "@/lib/format"
 import { MoneyValue, StatTile, TitledCard } from "../recipes"
 import { SidebarAccount } from "../recipes/account-menu"
 import { PhoneBarContent } from "../recipes/phone-bar"
@@ -222,7 +222,7 @@ const QUEUE_COLUMNS: ColumnDef<DataTableFeatures, Queue>[] = [
     meta: { align: "right" },
     cell: ({ row }) => (
       <span className="tabular-nums">
-        {percent(row.original.worked, row.original.alerted)}
+        {formatPercent(row.original.worked, row.original.alerted)}
       </span>
     ),
   },
@@ -631,7 +631,7 @@ function MerchantRecordPage() {
         subtitle={`Merchant #${MERCHANT.mid}`}
         media={
           <Avatar size="xl" shape="square">
-            <AvatarFallback>{initials(MERCHANT.name)}</AvatarFallback>
+            <AvatarFallback>{getInitials(MERCHANT.name)}</AvatarFallback>
           </Avatar>
         }
         actions={

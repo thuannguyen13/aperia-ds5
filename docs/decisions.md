@@ -21,7 +21,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 - **2026-11-30** The account is a recipe, not a component: `AppAccount` removed; apps build it from `SidebarMenuButton size="lg"` or an `Avatar` in `TopBarEnd`, opening one `DropdownMenu` (`site/src/recipes/account-menu.tsx`). Why: plain parts cover it. A role `Badge` in its detail line was dropped the same day, so the row is always 52px.
 - **2026-11-29** Nine components no Aperia app used were removed: Aspect Ratio, Carousel, Context Menu, Direction, Drawer, Menubar, Navigation Menu, Native Select and Resizable. Button Group, Pagination, Slider, Input OTP and Calendar stay. Why: the library ships only what apps use. The CHANGELOG (0.4.0, Removed) and `eslint-app/index.mjs` name each replacement.
-- **2026-11-29** `RelativeTime` removed, with no page or guidance; apps write a relative time with `ago()`. Why: the library ships only what every app needs.
+- **2026-11-29** `RelativeTime` removed, with no page or guidance; apps write a relative time with `ago()` (renamed `formatRelativeTime()` on 2026-12-26). Why: the library ships only what every app needs.
 - **2026-11-26** The library ships no ready-made sidebar; each app builds its own from the parts (`site/src/recipes/app-sidebar.tsx`). Why: the parts carry the look, and apps differ in their entries.
 - **2026-11-25** The library keeps fewer components, with shadcn as the reference: added or kept only when many apps need it and it is Aperia-specific or hard to get right. What shadcn covers ships as a docs example or recipe. Shipped through npm only; the chat components stay. Consequences: `DatePicker` replaced `DayRangeFields`; `AlertDialog` took over `ConfirmDialog` (async action, error line, focus return); `FieldNote` is internal; the picker family (`EntityPicker`, `PickField`, `DraftField`, `AddOption`) was removed for `Combobox`, `Field` with `Select`, and `Combobox` with an Add row that opens `SheetForm`.
 - **2026-11-24** A pattern component has no card in the Components index; its stories are "Pattern Components/<Name>", tagged `!dev`, shown on its pattern page's Code tab. Why: its guidance is the pattern page.
@@ -29,6 +29,9 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Exports
 
+- **2026-12-26** `money` is renamed `formatCurrency`, and `money` stays as a deprecated name. It writes US dollars by default and takes a `currency` option, whose only value today is `"USD"`. Why: the owner expects to add currencies later, and a new one then changes no call.
+- **2026-12-26** Six more helpers take a name that says what they do, and each old name stays as a deprecated one: `today` is `getToday`, `percent` is `formatPercent`, `plural` is `formatCount`, `listed` is `formatList`, `initials` is `getInitials`, and `matches` is `matchesSearch`. Why: they had the same problem as `ago`, and apps change their imports once, for 0.5.0.
+- **2026-12-26** `ago` is renamed `formatRelativeTime`, and `ago` stays as a deprecated name. A helper's name says what it does, as a verb and its object ([`guidelines/public-api.md`](guidelines/public-api.md#names)). Why: the owner found `ago` a ridiculous name. It is a word from the result, and does not say what the function does.
 - **0.4.0** The root barrel exports no chart parts; every chart import, `ChartContainer` and `ChartConfig` included, comes from `aperia-ds5/chart`. Why: recharts' `Label` and `Tooltip` collide with DS5's.
 
 ## Lists and data table

@@ -46,7 +46,7 @@ const restrictedImports = [
 // Exports that aperia-ds5 removed, each with what replaces it (CHANGELOG, 0.4.0), so an app that still imports one is
 // told the replacement rather than only that the import is missing.
 const REMOVED = [
-  [["RelativeTime"], 'Use `ago()` from "aperia-ds5/format" in the app\'s own markup.'],
+  [["RelativeTime"], 'Use `formatRelativeTime()` from "aperia-ds5/format" in the app\'s own markup.'],
   [["AppAccount", "AppAccountProps", "AppUser"], "Build the account row from the `Sidebar` parts (`SidebarMenuButton size=\"lg\"`, `Avatar`, `DropdownMenu`): the Sidebar page shows the recipe."],
   [["AspectRatio"], "Use Tailwind's `aspect-*` class on the picture or its box, such as `aspect-video`."],
   [
@@ -93,7 +93,15 @@ const DEPRECATED = [
     ["opensOnClick", "openable"],
     "A table row no longer opens on click: a record opens from its name. Put the name in a `RecordLink` (`href` for its page, `onClick` for a sheet) and leave the row's props off.",
   ],
-].map(([importNames, instead]) => ({ name: "aperia-ds5", importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
+  [["ago"], "Use `formatRelativeTime`, the same function renamed.", "aperia-ds5/format"],
+  [["money"], "Use `formatCurrency`, the same function renamed.", "aperia-ds5/format"],
+  [["today"], "Use `getToday`, the same function renamed.", "aperia-ds5/format"],
+  [["percent"], "Use `formatPercent`, the same function renamed.", "aperia-ds5/format"],
+  [["initials"], "Use `getInitials`, the same function renamed.", "aperia-ds5/format"],
+  [["plural"], "Use `formatCount`, the same function renamed.", "aperia-ds5/format"],
+  [["listed"], "Use `formatList`, the same function renamed.", "aperia-ds5/format"],
+  [["matches"], "Use `matchesSearch`, the same function renamed."],
+].map(([importNames, instead, from = "aperia-ds5"]) => ({ name: from, importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
 
 // The options of `no-restricted-imports` and `no-restricted-syntax`, for an app that sets its own: ESLint's flat config
 // replaces a rule's options in each block that sets the rule rather than merging them, so an app's own block would

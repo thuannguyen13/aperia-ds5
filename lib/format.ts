@@ -25,7 +25,10 @@ export function dayOf(moment: Date, zone = ZONE): string {
 }
 
 /** Today in `zone`, as YYYY-MM-DD. */
-export const today = (zone = ZONE) => dayOf(new Date(), zone)
+export const getToday = (zone = ZONE) => dayOf(new Date(), zone)
+
+/** @deprecated Use `getToday`, the same function renamed. */
+export const today = getToday
 
 /** YYYY-MM-DD, `days` after `starts`. Date math in UTC so a time zone never shifts the day. */
 export function addDays(starts: string, days: number): string {
@@ -106,7 +109,7 @@ export function dayRangeLabel(from: string | null, to: string | null) {
  * How long ago, as "3d ago". A moment under a day old reads "Just now", "5m ago" or "3h ago"; from a day on, and for a
  * YYYY-MM-DD day, it counts days in `zone`, today reading "Today".
  */
-export function ago(
+export function formatRelativeTime(
   value: string | Date,
   zone = ZONE,
   /** The time to count from; now by default. A component passes the time it read, so it never reads the clock while
@@ -134,19 +137,34 @@ export function ago(
   return `${Math.floor(days / 365)}y ago`
 }
 
+/** @deprecated Use `formatRelativeTime`, the same function renamed. */
+export const ago = formatRelativeTime
+
 /**
- * An amount in full, never shortened ($1.8M): whole dollars when it has no cents, "$1,250", and two decimals when it
- * does, "$12.50", "$1,840,000.25". `cents: true` always shows two decimals; `cents: false` always rounds to whole
- * dollars. A negative amount is in parentheses, "($125.50)", as the UI Style Guide V4.3 writes it; show it in the
- * destructive color (the money value recipe on the design skill's Money and Numbers page).
+ * The currencies `formatCurrency` writes. A new one is added here and in `CURRENCY_SYMBOL`, and no call changes. Dollars
+ * are still assumed in `formatCurrency` (the symbol first, two decimals, en-US grouping) and by what writes "$" itself or
+ * passes no currency: `HIDDEN_MONEY`, `MoneyInput`, the money filter and DataTable's search.
  */
-export const money = (
+export type Currency = "USD"
+const CURRENCY_SYMBOL: Record<Currency, string> = { USD: "$" }
+
+/**
+ * An amount in full, never shortened ($1.8M), in US dollars unless `currency` names another: whole dollars when it has
+ * no cents, "$1,250", and two decimals when it does, "$12.50", "$1,840,000.25". `cents: true` always shows two
+ * decimals; `cents: false` always rounds to whole dollars. A negative amount is in parentheses, "($125.50)", as the UI
+ * Style Guide V4.3 writes it; show it in the destructive color (the money value recipe on the design skill's Money and
+ * Numbers page).
+ */
+export const formatCurrency = (
   value: number,
-  { cents = "auto" }: { cents?: boolean | "auto" } = {}
+  {
+    cents = "auto",
+    currency = "USD",
+  }: { cents?: boolean | "auto"; currency?: Currency } = {}
 ) => {
   const decimals =
     cents === "auto" ? Math.round(Math.abs(value) * 100) % 100 !== 0 : cents
-  const figure = `$${Math.abs(
+  const figure = `${CURRENCY_SYMBOL[currency]}${Math.abs(
     decimals ? value : Math.round(value)
   ).toLocaleString("en-US", {
     minimumFractionDigits: decimals ? 2 : 0,
@@ -155,16 +173,22 @@ export const money = (
   return value < 0 ? `(${figure})` : figure
 }
 
+/** @deprecated Use `formatCurrency`, the same function renamed. */
+export const money = formatCurrency
+
 /** What an amount the viewer may not see reads as: the shape of a figure, so a column keeps its width. */
 export const HIDDEN_MONEY = "$XX,XXX"
 
 /** "42%", rounded, or null when there is nothing to divide by (show it as a missing value, a muted em dash). */
-export function percent(part: number, whole: number): string | null {
+export function formatPercent(part: number, whole: number): string | null {
   return whole === 0 ? null : `${Math.round((part / whole) * 100)}%`
 }
 
+/** @deprecated Use `formatPercent`, the same function renamed. */
+export const percent = formatPercent
+
 /** Up to two initials from a name, for an avatar's fallback: "Maria Chen" → "MC". */
-export function initials(name: string) {
+export function getInitials(name: string) {
   return name
     .split(/\s+/)
     .filter(Boolean)
@@ -173,12 +197,21 @@ export function initials(name: string) {
     .join("")
 }
 
+/** @deprecated Use `getInitials`, the same function renamed. */
+export const initials = getInitials
+
 /** "1 prospect" or "3 prospects"; `one` and `many` may carry the verb, as in "prospect is" and "prospects are". */
-export const plural = (count: number, one: string, many: string) =>
+export const formatCount = (count: number, one: string, many: string) =>
   `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`
 
+/** @deprecated Use `formatCount`, the same function renamed. */
+export const plural = formatCount
+
 /** Names as a sentence lists them, with the serial comma (V4.3): "Acme", "Acme and Globex", "Acme, Globex, and Initech". */
-export const listed = (names: readonly string[]) =>
+export const formatList = (names: readonly string[]) =>
   names.length > 2
     ? `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`
     : names.join(" and ")
+
+/** @deprecated Use `formatList`, the same function renamed. */
+export const listed = formatList

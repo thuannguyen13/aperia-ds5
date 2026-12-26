@@ -37,8 +37,8 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { formatDate, isDay, money } from "@/lib/format"
-import { matches as searchMatches } from "@/lib/search"
+import { formatDate, isDay, formatCurrency } from "@/lib/format"
+import { matchesSearch } from "@/lib/search"
 import { ListPager } from "@/components/ui/list-pager/list-pager"
 import { PAGE_SIZE } from "@/components/ui/list-pager/paging"
 import {
@@ -118,7 +118,7 @@ const isColumnRules = (value: unknown): value is DataTableColumnRules =>
   Array.isArray((value as DataTableColumnRules).rules)
 
 /**
- * The texts a search finds a cell by: its value as stored, that value as the library writes it (a number as `money`
+ * The texts a search finds a cell by: its value as stored, that value as the library writes it (a number as `formatCurrency`
  * writes an amount, a YYYY-MM-DD day or a Date as `formatDate` writes it), and the column's own
  * `meta: { searchText: (record) => text }`, for a cell that shows text the table cannot work out from its value, such
  * as a label for a stored code.
@@ -130,7 +130,7 @@ function searchTextsOf<TData extends RowData>(
   const value = row.getValue(columnId)
   const texts = value == null ? [] : [String(value)]
   if (typeof value === "number" && Number.isFinite(value))
-    texts.push(money(value))
+    texts.push(formatCurrency(value))
   if (isDay(value) || (value instanceof Date && !Number.isNaN(value.getTime())))
     texts.push(formatDate(value))
   const searchText = (
@@ -157,7 +157,7 @@ function dataTableSearch<TData extends RowData>(): FilterFn<
     const query = String(value ?? "").trim()
     if (!query) return true
     return searchTextsOf(row, columnId).some((text) =>
-      searchMatches(text, query)
+      matchesSearch(text, query)
     )
   }
   filter.autoRemove = (value) => value === undefined || value === ""

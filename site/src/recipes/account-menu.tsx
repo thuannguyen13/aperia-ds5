@@ -4,7 +4,7 @@ import * as React from "react"
 import { ChevronsUpDownIcon, LogOutIcon, MoonIcon, SunIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { initials } from "@/lib/format"
+import { getInitials } from "@/lib/format"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar/avatar"
 import {
   DropdownMenu,
@@ -46,7 +46,7 @@ function Picture({ user }: { user: AccountUser }) {
     user.avatar ?? (
       // The default size, 32px, set by the prop rather than a class.
       <Avatar size="default">
-        <AvatarFallback>{initials(user.name)}</AvatarFallback>
+        <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
       </Avatar>
     )
   )

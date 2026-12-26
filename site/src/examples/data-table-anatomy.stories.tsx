@@ -10,17 +10,11 @@ import {
   type ColumnDef,
   type DataTableFeatures,
 } from "aperia-ds5/data-table"
+import { formatCurrency } from "aperia-ds5/format"
 import { MoreHorizontalIcon, PlusIcon } from "lucide-react"
 import { NameLink } from "./shared"
 
 type Item = { name: string; status: string; amount: number }
-
-const money = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value)
 
 const columns: ColumnDef<DataTableFeatures, Item>[] = [
   {
@@ -34,7 +28,7 @@ const columns: ColumnDef<DataTableFeatures, Item>[] = [
     header: "Amount",
     meta: { align: "right" },
     cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.amount)}</span>
+      <span className="tabular-nums">{formatCurrency(row.original.amount)}</span>
     ),
   },
   {

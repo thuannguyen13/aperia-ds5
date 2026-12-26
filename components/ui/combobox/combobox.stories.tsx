@@ -1,6 +1,6 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { matches } from "@/lib/search"
+import { matchesSearch } from "@/lib/search"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Button } from "../button/button"
 import { Field, FieldDescription, FieldLabel } from "../field/field"
@@ -78,7 +78,7 @@ const meta: Meta<typeof Combobox> = {
       control: false,
       table: { type: { summary: "(item, query) => boolean" } },
       description:
-        "Decides which items match what was typed. Use `matches` from the library for case, accents, and punctuation.",
+        "Decides which items match what was typed. Use `matchesSearch` from the library for case, accents, and punctuation.",
     },
     itemToStringLabel: {
       control: false,
@@ -349,7 +349,7 @@ export const SeveralRecords: Story = {
           }
           itemToStringLabel={(product: Product) => product.name}
           filter={(product: Product, query) =>
-            matches(product.name, query.trim())
+            matchesSearch(product.name, query.trim())
           }
           autoHighlight
         >

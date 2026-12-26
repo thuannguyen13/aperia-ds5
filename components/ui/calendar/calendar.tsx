@@ -9,14 +9,14 @@ import {
 } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
-import { today as todayInChicago } from "@/lib/format"
+import { getToday } from "@/lib/format"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
-// Aperia: the library's today (the day in Chicago, as `today()` in aperia-ds5/format) as the calendar's local midnight.
+// Aperia: the library's today (the day in Chicago, as `getToday()` in aperia-ds5/format) as the calendar's local midnight.
 // Not through `dayOf`, which reads the day in Chicago: the calendar's midnight is the browser's.
 function libraryToday() {
-  const [y, m, d] = todayInChicago().split("-").map(Number)
+  const [y, m, d] = getToday().split("-").map(Number)
   return new Date(y, m - 1, d)
 }
 

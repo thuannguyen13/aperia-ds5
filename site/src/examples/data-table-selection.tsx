@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 import { DoDont } from "../blocks"
 import { SelectionBar } from "../recipes"
 import { NameLink } from "./shared"
@@ -124,7 +124,7 @@ function Rows({
                   <NameLink>{row.name}</NameLink>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {money(row.volume)}
+                  {formatCurrency(row.volume)}
                 </TableCell>
               </TableRow>
             )

@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table/table"
 import { RecordLink } from "@/components/ui/table/record-link"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof TitledCard> = {
   title: "Design Language/Recipes/TitledCard",
@@ -99,7 +99,7 @@ function ProspectTable() {
             <TableCell>{p.owner}</TableCell>
             <TableCell>{p.stage}</TableCell>
             <TableCell className="text-right tabular-nums">
-              {money(p.volume)}
+              {formatCurrency(p.volume)}
             </TableCell>
           </TableRow>
         ))}
@@ -143,7 +143,7 @@ export const WithPaddedContent: Story = {
           <DetailRow label="Company">Northwind Payments</DetailRow>
           <DetailRow label="Owner">Dana Whitfield</DetailRow>
           <DetailRow label="Annual Volume">
-            <span className="tabular-nums">{money(4_200_000)}</span>
+            <span className="tabular-nums">{formatCurrency(4_200_000)}</span>
           </DetailRow>
           <DetailRow label="Website">
             <EmptyValue />

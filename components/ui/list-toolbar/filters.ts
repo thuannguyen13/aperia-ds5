@@ -3,7 +3,7 @@
 // read and apply filters too. Field types and operators follow Titan's lib/filters.ts.
 
 import type { ReactNode } from "react"
-import { dayOf, dayRangeLabel, formatDate, money } from "@/lib/format"
+import { dayOf, dayRangeLabel, formatDate, formatCurrency } from "@/lib/format"
 
 /**
  * What a field holds, which sets its operators and the control its value is picked with. Text: `contains`,
@@ -263,7 +263,7 @@ export function describeValues(
     case "boolean":
       return values[0] === "true" ? "Yes" : "No"
     case "money":
-      return money(Number(values[0]))
+      return formatCurrency(Number(values[0]))
     case "number":
       return Number(values[0]).toLocaleString("en-US")
     case "day":

@@ -13,7 +13,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "aperia-ds5"
-import { formatDate, plural } from "aperia-ds5/format"
+import { formatDate, formatCount } from "aperia-ds5/format"
 import {
   CheckIcon,
   CircleDashedIcon,
@@ -332,7 +332,7 @@ export function AtAGlance() {
           value={`${published.length} of ${ENTRIES.length}`}
           hint={
             changed
-              ? `${plural(changed, "page", "pages")} changed since review`
+              ? `${formatCount(changed, "page", "pages")} changed since review`
               : undefined
           }
         />
@@ -344,12 +344,12 @@ export function AtAGlance() {
         <StatTile
           label="Components in the library"
           value={LIBRARY.length}
-          hint={`${plural(status.components.length - LIBRARY.length, "more folder", "more folders")} used inside the library`}
+          hint={`${formatCount(status.components.length - LIBRARY.length, "more folder", "more folders")} used inside the library`}
         />
         <StatTile
           label="Behavior tests"
           value={status.behavior.tests}
-          hint={`For ${plural(tested, "component", "components")}${status.behavior.knownBugs ? `, ${plural(status.behavior.knownBugs, "known bug", "known bugs")}` : ""}`}
+          hint={`For ${formatCount(tested, "component", "components")}${status.behavior.knownBugs ? `, ${formatCount(status.behavior.knownBugs, "known bug", "known bugs")}` : ""}`}
         />
         {import.meta.env.DEV && (
           <StatTile
@@ -529,7 +529,7 @@ export function ComponentsStatus() {
                   <YesNo
                     yes={
                       c.tests > 0 &&
-                      `${c.tests}${c.knownBugs ? `, ${plural(c.knownBugs, "known bug", "known bugs")}` : ""}`
+                      `${c.tests}${c.knownBugs ? `, ${formatCount(c.knownBugs, "known bug", "known bugs")}` : ""}`
                     }
                     no="None"
                   />
@@ -581,7 +581,7 @@ export function CodeConnectStatus() {
                 yes={
                   r.figma &&
                   (r.templates
-                    ? plural(r.templates, "template", "templates")
+                    ? formatCount(r.templates, "template", "templates")
                     : "Yes")
                 }
               />

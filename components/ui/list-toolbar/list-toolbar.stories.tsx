@@ -26,8 +26,8 @@ import {
   TableRow,
 } from "../table/table"
 import { RecordLink } from "../table/record-link"
-import { formatDate, initials, money } from "@/lib/format"
-import { matches } from "@/lib/search"
+import { formatDate, getInitials, formatCurrency } from "@/lib/format"
+import { matchesSearch } from "@/lib/search"
 
 const meta: Meta<typeof ListToolbar> = {
   title: "Pattern Components/ListToolbar",
@@ -135,7 +135,7 @@ const OWNER: FilterField<Prospect> = {
     text: name,
     media: (
       <Avatar size="xs" aria-hidden>
-        <AvatarFallback>{initials(name)}</AvatarFallback>
+        <AvatarFallback>{getInitials(name)}</AvatarFallback>
       </Avatar>
     ),
   })),
@@ -177,7 +177,7 @@ const SORT_FIELDS: SortField<Prospect>[] = [
 ]
 
 const matching = (query: string) => (row: Prospect) =>
-  matches(row.name, query.trim())
+  matchesSearch(row.name, query.trim())
 
 function ProspectTable({
   rows,
@@ -210,7 +210,7 @@ function ProspectTable({
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell className="text-right tabular-nums">
-                {money(row.volume)}
+                {formatCurrency(row.volume)}
               </TableCell>
               <TableCell className="tabular-nums">
                 {formatDate(row.updated)}

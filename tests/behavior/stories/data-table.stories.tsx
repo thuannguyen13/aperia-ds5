@@ -16,7 +16,7 @@ import {
   dataTableFeatures,
   type DataTableFeatures,
 } from "@/components/ui/data-table/data-table"
-import { formatDate, money } from "@/lib/format"
+import { formatDate, formatCurrency } from "@/lib/format"
 
 // Test-only stories for tests/behavior/data-table.spec.ts: states no story in components/ui/data-table shows.
 const meta: Meta = {
@@ -61,7 +61,7 @@ const columns: ColumnDef<DataTableFeatures, Invoice>[] = [
     accessorKey: "amount",
     header: "Amount",
     meta: { align: "right" },
-    cell: ({ row }) => <span className="tabular-nums">{money(row.original.amount)}</span>,
+    cell: ({ row }) => <span className="tabular-nums">{formatCurrency(row.original.amount)}</span>,
   },
 ]
 

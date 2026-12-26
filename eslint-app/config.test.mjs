@@ -70,7 +70,7 @@ describe("aperia-ds5/eslint, removed components", () => {
     (await eslint.lintText(code, { filePath: "app.tsx" }))[0].messages.map((m) => m.message)
 
   for (const [name, replacement] of [
-    ["RelativeTime", "`ago()`"],
+    ["RelativeTime", "`formatRelativeTime()`"],
     ["AppAccount", "the Sidebar page shows the recipe"],
     ["AppUser", "the Sidebar page shows the recipe"],
     ["AspectRatio", "`aspect-*`"],
@@ -102,7 +102,7 @@ describe("aperia-ds5/eslint, removed components", () => {
 
   for (const [name, code] of [
     ["what replaces them", `import { Sheet, SheetContent, DropdownMenu, Select, ScrollArea, ScrollBar, Sidebar, AppPane } from "aperia-ds5"`],
-    ["ago() from the format subpath", `import { ago } from "aperia-ds5/format"`],
+    ["formatRelativeTime() from the format subpath", `import { formatRelativeTime } from "aperia-ds5/format"`],
     ["a name of the app's own", `import { Drawer } from "@/components/drawer"`],
   ]) {
     it(`allows ${name}`, async () => assert.deepEqual(await full(code), []))
@@ -135,6 +135,28 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
       assert.ok(found[0].includes(`\`${renamed}\``), found[0])
     })
   }
+  it("flags import * as from aperia-ds5/format, which takes in the deprecated names", async () => {
+    const found = await full(`import * as format from "aperia-ds5/format"`)
+    const named = found.map((message) => message.match(/^\* import is invalid because '(\w+)' from 'aperia-ds5\/format' is restricted/)?.[1])
+    assert.deepEqual(named.sort(), ["ago", "initials", "listed", "money", "percent", "plural", "today"])
+  })
+
+  for (const [old, renamed, from] of [
+    ["ago", "formatRelativeTime", "aperia-ds5/format"],
+    ["money", "formatCurrency", "aperia-ds5/format"],
+    ["today", "getToday", "aperia-ds5/format"],
+    ["percent", "formatPercent", "aperia-ds5/format"],
+    ["initials", "getInitials", "aperia-ds5/format"],
+    ["plural", "formatCount", "aperia-ds5/format"],
+    ["listed", "formatList", "aperia-ds5/format"],
+    ["matches", "matchesSearch", "aperia-ds5"],
+  ])
+    it(`flags ${old} from ${from} and names ${renamed}`, async () => {
+      const found = await full(`import { ${old}, ${renamed} } from "${from}"`)
+      assert.equal(found.length, 1)
+      assert.match(found[0], new RegExp(`^'${old}' import from '${from}' is restricted\\. It is deprecated in aperia-ds5\\.`))
+      assert.ok(found[0].includes(`\`${renamed}\``), found[0])
+    })
   it("allows Sheet, SheetForm and useBeforeClose", async () =>
     assert.deepEqual(await full(`import { Sheet, SheetForm, useBeforeClose } from "aperia-ds5"`), []))
   it("allows AppPaneHeader and AppPaneContent", async () =>

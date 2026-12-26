@@ -224,6 +224,22 @@ export default defineConfig([
       "aperia/no-dark-disabled-look": "error",
     },
   },
+  // A helper's name says what it does (owner, 2026-12-26: `ago` became `formatRelativeTime`). One word cannot, so a new
+  // one-word export fails. The names listed are the ones public-api.md lists: two kept, the others deprecated.
+  {
+    files: ["lib/**/*.{ts,tsx}", "hooks/**/*.{ts,tsx}", "components/**/*.{ts,tsx}"],
+    ignores: ["**/*.figma.ts", "**/*.stories.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...["FunctionDeclaration[id", "VariableDeclaration > VariableDeclarator[id", "ExportSpecifier[exported"].map((name) => ({
+          selector: `ExportNamedDeclaration > ${name}.name=/^(?!(?:ago|cn|initials|listed|matches|money|openable|percent|plural|toast|today)$)[a-z]+$/]`,
+          message:
+            "Name an exported helper for what it does, a verb and its object, such as `formatRelativeTime`, not one word such as `ago` (docs/guidelines/public-api.md, Names).",
+        })),
+      ],
+    },
+  },
   // Behavior tests open a component's story by name, never by an address that holds its group.
   {
     files: ["tests/**/*.ts"],

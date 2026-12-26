@@ -19,7 +19,7 @@ import {
   FieldDescription,
   FieldError,
   InputGroupAddon,
-  matches,
+  matchesSearch,
   useComboboxAnchor,
 } from "aperia-ds5"
 import { Anatomy, AnatomyPart } from "../anatomy"
@@ -58,7 +58,7 @@ const PARTS = [
   </AnatomyPart>,
 ]
 
-// One list of strings, as a field needs it. `filter` is the library's `matches`.
+// One list of strings, as a field needs it. `filter` is the library's `matchesSearch`.
 function Picker({
   items,
   empty = "Nothing matches.",
@@ -72,7 +72,7 @@ function Picker({
   return (
     <Combobox
       items={items}
-      filter={(item: string, query: string) => matches(item, query)}
+      filter={(item: string, query: string) => matchesSearch(item, query)}
       autoHighlight
     >
       <ComboboxInput className={className} {...props} />

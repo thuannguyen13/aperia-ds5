@@ -3,7 +3,7 @@ import { StatTile } from "./stat-tile"
 import { CardContent } from "@/components/ui/card/card"
 import { Progress } from "@/components/ui/progress/progress"
 import { TitledCard } from "./titled-card"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof StatTile> = {
   title: "Design Language/Recipes/StatTile",
@@ -49,7 +49,7 @@ export const WithHint: Story = {
   decorators: oneTile,
   args: {
     label: "Won This Quarter",
-    value: money(1_840_000),
+    value: formatCurrency(1_840_000),
     hint: "Up 8% on last quarter",
   },
 }
@@ -60,7 +60,7 @@ export const WithBar: Story = {
   args: {
     label: "Quota Attained",
     value: "68%",
-    hint: `${money(2_040_000)} of ${money(3_000_000)}`,
+    hint: `${formatCurrency(2_040_000)} of ${formatCurrency(3_000_000)}`,
   },
   render: (args) => (
     <StatTile {...args}>
@@ -84,13 +84,13 @@ export const Row: Story = {
       <StatTile
         label="Quota Attained"
         value="68%"
-        hint={`${money(2_040_000)} of ${money(3_000_000)}`}
+        hint={`${formatCurrency(2_040_000)} of ${formatCurrency(3_000_000)}`}
       >
         <Progress value={68} className="mt-2" aria-label="Quota Attained" />
       </StatTile>
       <StatTile
         label="Average Deal"
-        value={money(48_500)}
+        value={formatCurrency(48_500)}
         hint="Across 18 closed deals"
       />
     </div>
@@ -109,8 +109,8 @@ export const PlainInCard: Story = {
   render: () => (
     <TitledCard title="Merchant Volume">
       <CardContent className="grid grid-cols-2 gap-4 pb-4 sm:grid-cols-3">
-        <StatTile plain label="This Month" value={money(312_400)} />
-        <StatTile plain label="Last Month" value={money(298_150)} />
+        <StatTile plain label="This Month" value={formatCurrency(312_400)} />
+        <StatTile plain label="Last Month" value={formatCurrency(298_150)} />
         <StatTile plain label="Chargebacks" value="4" hint="0.3% of volume" />
       </CardContent>
     </TitledCard>
@@ -128,14 +128,14 @@ export const LongFigure: Story = {
   ],
   render: () => (
     <div className="grid grid-cols-2 gap-4">
-      <StatTile label="Total Volume" value={money(1_234_567_890)} />
+      <StatTile label="Total Volume" value={formatCurrency(1_234_567_890)} />
       <StatTile label="Open Prospects" value="24" />
       <StatTile
         label="Pipeline Value"
-        value={money(98_765_432_109.5)}
+        value={formatCurrency(98_765_432_109.5)}
         hint="Across all stages"
       />
-      <StatTile label="Won This Quarter" value={money(1_840_000)} />
+      <StatTile label="Won This Quarter" value={formatCurrency(1_840_000)} />
     </div>
   ),
 }
@@ -147,8 +147,8 @@ export const LongFigure: Story = {
 export const Negative: Story = {
   render: () => (
     <div className="grid w-[36rem] grid-cols-2 gap-4">
-      <StatTile label="Net Amount" value={money(-1_250.5)} />
-      <StatTile label="Net Amount" value={money(-1_250.5)} markNegative />
+      <StatTile label="Net Amount" value={formatCurrency(-1_250.5)} />
+      <StatTile label="Net Amount" value={formatCurrency(-1_250.5)} markNegative />
     </div>
   ),
 }

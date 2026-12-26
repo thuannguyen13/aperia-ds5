@@ -24,7 +24,7 @@ import {
 } from "aperia-ds5"
 import { EmptyMessage, IconButton } from "../recipes"
 import { TimeAgo } from "../recipes/time-ago"
-import { initials } from "@/lib/format"
+import { getInitials } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { Screen } from "./before-after"
 
@@ -105,7 +105,7 @@ export function Marked({ text, query }: { text: string; query: string }) {
 export function Picture({ name, square }: { name: string; square?: boolean }) {
   return (
     <Avatar size="xs" shape={square ? "square" : "circle"}>
-      <AvatarFallback>{initials(name)}</AvatarFallback>
+      <AvatarFallback>{getInitials(name)}</AvatarFallback>
     </Avatar>
   )
 }
@@ -295,7 +295,7 @@ function NotificationList({
             <ItemMedia>
               {note.actor ? (
                 <Avatar size="sm">
-                  <AvatarFallback>{initials(note.actor)}</AvatarFallback>
+                  <AvatarFallback>{getInitials(note.actor)}</AvatarFallback>
                 </Avatar>
               ) : (
                 <BellIcon className="size-6 p-1 text-muted-foreground" />
