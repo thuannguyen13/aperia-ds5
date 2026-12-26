@@ -73,9 +73,9 @@ function Dialog({
     open,
     () => setOpen(false)
   )
-  // Aperia: the dialog's checks run before `dirty` and `pending` do (before-close.tsx). They also keep a form in a
-  // dialog opened from a sheet checking with the dialog, not the sheet.
-  const checks = useBeforeCloseRoot(onBeforeClose, open, request)
+  // Aperia: the dialog's checks run before `dirty` is asked about, and not while `pending` (before-close.tsx). They also
+  // keep a form in a dialog opened from a sheet checking with the dialog, not the sheet.
+  const checks = useBeforeCloseRoot(onBeforeClose, open, request, pending)
   return (
     <checks.Provider value={checks.surface}>
       <PendingContext value={pending}>

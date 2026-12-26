@@ -591,6 +591,8 @@ test.describe("The list toolbar's parts", () => {
   for (const [hidden, id] of [
     ["hidden sm:flex", "off-phone-1"],
     ["max-sm:hidden", "off-phone-2"],
+    ["max-md:hidden", "off-phone-3"],
+    ["max-lg:hidden", "off-phone-4"],
   ])
     test(`On a phone, an element the app hides there (${hidden}) stays hidden with its part`, async ({
       page,
@@ -607,17 +609,19 @@ test.describe("The list toolbar's parts", () => {
       ).toHaveCount(1)
     })
 
-  test("On a phone, a hidden input beside the search leaves no empty line", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 800 })
-    await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
-    const height = await page
-      .locator("#hidden-input [data-slot=list-toolbar]")
-      .filter({ visible: true })
-      .evaluate((bar) => Math.round(bar.getBoundingClientRect().height))
-    expect(height).toBe(32)
-  })
+  for (const [held, id] of [
+    ["a hidden input beside the search", "hidden-input"],
+    ["Sort in an element that shows only there", "phone-only"],
+  ])
+    test(`On a phone, ${held} leaves no empty line`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+      const height = await page
+        .locator(`#${id} [data-slot=list-toolbar]`)
+        .filter({ visible: true })
+        .evaluate((bar) => Math.round(bar.getBoundingClientRect().height))
+      expect(height).toBe(32)
+    })
 
   test("On a phone, a toolbar with no app control and no actions is one row", async ({
     page,

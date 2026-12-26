@@ -344,6 +344,35 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(dialog(page)).toBeVisible()
   })
 
+  test("A close while a save runs is ignored, not held until the save ends, in a dialog with a check too", async ({
+    page,
+  }) => {
+    await openStory(page, "tests-dialog--slow-check")
+    await page.getByRole("button", { name: "Send Back" }).click()
+    await page.keyboard.press("Escape")
+    await page.evaluate(() => window.dispatchEvent(new Event("check-answer")))
+    await settle(page)
+    await page.evaluate(() => window.dispatchEvent(new Event("save-failed")))
+    await page.waitForTimeout(300)
+    await expect(dialog(page)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await page.evaluate(() => window.dispatchEvent(new Event("check-answer")))
+    await expect(dialog(page), "the next close works").toHaveCount(0)
+  })
+
+  for (const [when, story] of [
+    ["with its answer", "check-that-saves"],
+    ["a moment after its answer", "check-that-saves-late"],
+  ])
+    test(`A check before close that saves closes the dialog, when \`pending\` ends ${when}`, async ({
+      page,
+    }) => {
+      await openStory(page, `tests-dialog--${story}`)
+      await page.keyboard.press("Escape")
+      await expect(dialog(page)).toHaveCount(0)
+      await expect(page.getByText("Saves: 1")).toBeVisible()
+    })
+
   test("In Unsaved Changes, Continue Editing keeps the dialog and what was typed, and gives focus back to where it was", async ({
     page,
   }) => {

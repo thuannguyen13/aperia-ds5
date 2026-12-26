@@ -278,6 +278,18 @@ test.describe("The app acts while a check before close waits for its answer", ()
     await expect(sheet(page)).toHaveCount(0)
   })
 
+  test("The app turns a check off under its question: a yes still closes the sheet", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--guard-turned-off")
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await expect(ask(page)).toBeVisible()
+    await send(page, "guard-off")
+    await ask(page).getByRole("button", { name: "Discard Changes" }).click()
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
   test("A check that says yes and takes its own part away closes the sheet", async ({
     page,
   }) => {

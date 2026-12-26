@@ -231,6 +231,19 @@ export const SlowCheckTurnedOff: Story = {
   },
 }
 
+/** The app turns the form's own check off when a test sends the page `guard-off`. */
+export const GuardTurnedOff: Story = {
+  render: function Render() {
+    const [guard, setGuard] = useState(true)
+    useAppEvent("guard-off", () => setGuard(false))
+    return (
+      <NoteSheet>
+        <NoteForm guard={guard} />
+      </NoteSheet>
+    )
+  },
+}
+
 /** The app mounts a sheet per record, so the next record's sheet replaces one whose check still waits. */
 export const SheetPerRecord: Story = {
   render: function Render() {

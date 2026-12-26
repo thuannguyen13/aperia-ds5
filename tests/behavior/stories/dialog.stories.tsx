@@ -124,12 +124,20 @@ export const ClosedByTheApp: Story = {
   },
 }
 
-/** A dialog whose own check answers only when a test sends the page `check-answer`, with a field and a save that runs on. */
+/**
+ * A dialog whose own check answers only when a test sends the page `check-answer`, with a field and a save that runs
+ * until a test sends `save-failed`.
+ */
 export const SlowCheck: Story = {
   render: function Render() {
     const [open, setOpen] = useState(true)
     const [reason, setReason] = useState("")
     const [saving, setSaving] = useState(false)
+    useEffect(() => {
+      const failed = () => setSaving(false)
+      window.addEventListener("save-failed", failed)
+      return () => window.removeEventListener("save-failed", failed)
+    }, [])
     return (
       <Dialog
         open={open}
@@ -158,3 +166,42 @@ export const SlowCheck: Story = {
     )
   },
 }
+
+/**
+ * A dialog whose own check saves before the close, as `pending` shows. The state that says so changes with the answer,
+ * or a moment after it (`late`), as a data library's own state does.
+ */
+function SavesOnClose({ late }: { late: boolean }) {
+  const [open, setOpen] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [saves, setSaves] = useState(0)
+  return (
+    <>
+      <p>{`Saves: ${saves}`}</p>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        pending={saving}
+        onBeforeClose={async () => {
+          setSaving(true)
+          await new Promise((resolve) => setTimeout(resolve, 200))
+          setSaves((count) => count + 1)
+          if (late) setTimeout(() => setSaving(false), 100)
+          else setSaving(false)
+          return true
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Note</DialogTitle>
+            <DialogDescription>Your note saves as you close.</DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}
+
+export const CheckThatSaves: Story = { render: () => <SavesOnClose late={false} /> }
+
+export const CheckThatSavesLate: Story = { render: () => <SavesOnClose late /> }
