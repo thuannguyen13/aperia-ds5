@@ -204,21 +204,30 @@ export function ListToolbar({
       </div>
       <div
         data-slot="list-toolbar"
-        className={cn("flex shrink-0 flex-col gap-2 sm:hidden", className)}
+        className={cn(
+          "flex shrink-0 flex-wrap items-center gap-2 sm:hidden",
+          className
+        )}
       >
-        {/* Shown when it holds the search, Filter or Sort. The app's own controls show on the row under it, so here they
-            are hidden: those written in the toolbar, and those in ListToolbarEnd. */}
-        <div className="hidden items-center gap-2 has-[[data-slot=list-toolbar-search],[data-slot=list-toolbar-filters],[data-slot=list-toolbar-sort]]:flex [&>:not([data-slot^=list-toolbar-])]:hidden">
+        {/* The first line, shown when it holds the search, Filter or Sort (`data-top-row`), at any depth. Everything else
+            shows on the lines under it, so here it is hidden, unless it is an element of the app's own that holds one
+            of them. */}
+        <div className="hidden w-full items-center gap-2 has-data-top-row:flex [&_:not([data-top-row],[data-top-row]_*,:has([data-top-row]))]:hidden [&_:has([data-slot=list-toolbar-search])]:flex-1 [&>*_[data-slot=list-toolbar-search]]:flex-1">
           <ToolbarPlace value="top">{content}</ToolbarPlace>
         </div>
-        {/* Shown when it holds anything: an app's control, or what ListToolbarEnd shows here. */}
-        <div className="hidden flex-wrap items-center gap-2 [&:has(>:not([data-slot=list-toolbar-end]),>[data-slot=list-toolbar-end]>*)]:flex">
+        {/* The lines under it: everything else, straight in the toolbar's own wrap, so with nothing to show there is no
+            line and no gap. For the same reason an element of the app's own gives up its box where it holds only parts
+            of the first line, which each leave a mark here (SHOWN_ABOVE); one that holds a control too keeps it. */}
+        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input,select,textarea))]:contents">
           <ToolbarPlace value="bottom">{content}</ToolbarPlace>
         </div>
       </div>
     </ToolbarMode>
   )
 }
+
+/** What a part of the phone's first line renders under it, so the CSS there finds the elements around it. */
+const SHOWN_ABOVE = <span hidden data-shown-above />
 
 /** The list's search: what it searches, and its value. */
 export type ListSearch = {
@@ -234,11 +243,13 @@ export function ListToolbarSearch({
   onChange,
   className,
 }: ListSearch & { className?: string }) {
-  if (usePart("ListToolbarSearch") === "bottom") return null
+  const place = usePart("ListToolbarSearch")
+  if (place === "bottom") return SHOWN_ABOVE
   return (
     // On the row it gives up width before a filter wraps to a second line; on a phone it takes the room the icons leave.
     <InputGroup
       data-slot="list-toolbar-search"
+      data-top-row={place === "top" || undefined}
       className={cn("w-full sm:max-w-64 sm:min-w-40 sm:flex-1", className)}
     >
       <InputGroupAddon>
@@ -300,7 +311,7 @@ export function ListToolbarFilters(filters: ListFilters) {
   const stepField =
     form === "simple" ? fields.find((field) => field.id === step) : undefined
 
-  if (place === "bottom") return null
+  if (place === "bottom") return SHOWN_ABOVE
   if (place === "wide")
     return (
       // The Filter button or the fixed controls, on the row. Aperia: `contents`, so fixed controls wrap one by one with
@@ -328,7 +339,7 @@ export function ListToolbarFilters(filters: ListFilters) {
     <>
       {/* A phone: Filter as an icon button. Aperia: no chips for the filters that are on; Filter's count badge says how
           many, and the sheet lists and clears them. */}
-      <div data-slot="list-toolbar-filters" className="flex">
+      <div data-slot="list-toolbar-filters" data-top-row className="flex">
         {fields.length > 0 && (
           <IconButton
             label={on.length > 0 ? `Filter, ${on.length} on` : "Filter"}
@@ -537,12 +548,7 @@ export function ListToolbarEnd({
     <div
       data-slot="list-toolbar-end"
       className={cn(
-        place === "wide"
-          ? "ml-auto flex items-center gap-3"
-          : // On the phone's top row only its Sort shows; the app's controls show on the row under it.
-            place === "top"
-            ? "contents *:not-data-[slot=list-toolbar-sort]:hidden"
-            : "contents",
+        place === "wide" ? "ml-auto flex items-center gap-3" : "contents",
         className
       )}
       {...props}
@@ -555,9 +561,13 @@ export function ListToolbarSort(
   props: React.ComponentProps<typeof SortControl>
 ) {
   const place = usePart("ListToolbarSort")
-  if (place === "bottom") return null
+  if (place === "bottom") return SHOWN_ABOVE
   return (
-    <div data-slot="list-toolbar-sort" className="contents">
+    <div
+      data-slot="list-toolbar-sort"
+      data-top-row={place === "top" || undefined}
+      className="contents"
+    >
       <SortControl {...props} iconOnly={place === "top" || props.iconOnly} />
     </div>
   )
