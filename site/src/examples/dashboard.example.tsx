@@ -25,7 +25,7 @@ import {
   chartAxisProps,
   type ChartConfig,
 } from "@/components/ui/chart"
-import { dayRangeLabel, isDay, money, percent } from "@/lib/format"
+import { dayRangeLabel, isDay, formatCurrency, percent } from "@/lib/format"
 import { EmptyMessage, StatTile, TitledCard } from "../recipes"
 
 // Sales Portal's dashboard as an example: one date range sets the span, the subtitle states it, and every tile and
@@ -179,7 +179,7 @@ export function DashboardPage() {
         <StatTile label="Win Rate" value={percent(won, created) ?? "—"} />
         <StatTile
           label="Won Value"
-          value={money(sum(months, (month) => month.value))}
+          value={formatCurrency(sum(months, (month) => month.value))}
         />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 @min-page-lg:grid-cols-2">

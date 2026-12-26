@@ -135,12 +135,16 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
       assert.ok(found[0].includes(`\`${renamed}\``), found[0])
     })
   }
-  it("flags ago from aperia-ds5/format and names formatRelativeTime", async () => {
-    const found = await full(`import { ago, formatDate } from "aperia-ds5/format"`)
-    assert.equal(found.length, 1)
-    assert.match(found[0], /^'ago' import from 'aperia-ds5\/format' is restricted\. It is deprecated in aperia-ds5\./)
-    assert.ok(found[0].includes("`formatRelativeTime`"), found[0])
-  })
+  for (const [old, renamed, from] of [
+    ["ago", "formatRelativeTime", "aperia-ds5/format"],
+    ["money", "formatCurrency", "aperia-ds5/format"],
+  ])
+    it(`flags ${old} from ${from} and names ${renamed}`, async () => {
+      const found = await full(`import { ${old}, ${renamed} } from "${from}"`)
+      assert.equal(found.length, 1)
+      assert.match(found[0], new RegExp(`^'${old}' import from '${from}' is restricted\\. It is deprecated in aperia-ds5\\.`))
+      assert.ok(found[0].includes(`\`${renamed}\``), found[0])
+    })
   it("allows Sheet, SheetForm and useBeforeClose", async () =>
     assert.deepEqual(await full(`import { Sheet, SheetForm, useBeforeClose } from "aperia-ds5"`), []))
   it("allows AppPaneHeader and AppPaneContent", async () =>

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge/badge"
 import { CardContent } from "@/components/ui/card/card"
 import { EmptyValue, NoneText } from "./empty-value"
 import { TitledCard } from "./titled-card"
-import { formatDate, money } from "@/lib/format"
+import { formatDate, formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof DetailSection> = {
   title: "Design Language/Recipes/DetailSection",
@@ -62,7 +62,7 @@ function ProspectRows() {
         </span>
       </DetailRow>
       <DetailRow label="Annual Volume">
-        <span className="tabular-nums">{money(4_200_000)}</span>
+        <span className="tabular-nums">{formatCurrency(4_200_000)}</span>
       </DetailRow>
       <DetailRow label="Phone">(214) 555-0142</DetailRow>
       <DetailRow label="Last Contacted">{formatDate("2026-11-18")}</DetailRow>
@@ -117,7 +117,7 @@ export const Sections: Story = {
       </DetailSection>
       <DetailSection title="Processing">
         <DetailRow label="Monthly Volume">
-          <span className="tabular-nums">{money(312_400)}</span>
+          <span className="tabular-nums">{formatCurrency(312_400)}</span>
         </DetailRow>
         <DetailRow label="Chargebacks">
           <span className="tabular-nums">0</span>
@@ -139,7 +139,7 @@ export const Facts: Story = {
       </PageProperty>
       <PageProperty label="Owner">Dana Whitfield</PageProperty>
       <PageProperty label="Annual Volume">
-        <span className="tabular-nums">{money(4_200_000)}</span>
+        <span className="tabular-nums">{formatCurrency(4_200_000)}</span>
       </PageProperty>
       <PageProperty label="Close Date">
         <EmptyValue />

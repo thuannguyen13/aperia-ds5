@@ -1,4 +1,4 @@
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { EmptyValue } from "./empty-value"
 
@@ -24,7 +24,7 @@ export function MoneyValue({
     <span
       className={cn("tabular-nums", markNegative && value < 0 && "text-destructive", className)}
     >
-      {money(value, { cents })}
+      {formatCurrency(value, { cents })}
     </span>
   )
 }

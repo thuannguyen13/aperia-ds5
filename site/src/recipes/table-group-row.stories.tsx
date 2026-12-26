@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/table/table"
 import { TitledCard } from "./titled-card"
 import { RecordLink } from "@/components/ui/table/record-link"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof TableGroupRow> = {
   title: "Design Language/Recipes/TableGroupRow",
@@ -98,7 +98,7 @@ function Rows({
       </TableCell>
       <TableCell>{m.owner}</TableCell>
       <TableCell className="text-right tabular-nums">
-        {money(m.volume)}
+        {formatCurrency(m.volume)}
       </TableCell>
     </TableRow>
   ))
@@ -157,7 +157,7 @@ export const WithLeadingAndTrailing: Story = {
                 }
                 trailing={
                   <span className="tabular-nums">
-                    {money(
+                    {formatCurrency(
                       prospect.merchants.reduce((sum, m) => sum + m.volume, 0)
                     )}
                   </span>

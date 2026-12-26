@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table/table"
 import { RecordLink } from "@/components/ui/table/record-link"
 import { TitledCard } from "./titled-card"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof EmptyValue> = {
   title: "Design Language/Recipes/EmptyValue",
@@ -94,7 +94,7 @@ export const InTable: Story = {
                   ) : m.volume === null ? (
                     <EmptyValue />
                   ) : (
-                    money(m.volume)
+                    formatCurrency(m.volume)
                   )}
                 </TableCell>
               </TableRow>

@@ -13,7 +13,7 @@ Names and shapes of everything an app imports from aperia-ds5: components' momen
 
 Kept as they are, since renaming them breaks apps. New components do not copy them:
 - `SortControl`, `FilePicker`, and `MoneyInput` take a plain `onChange` for their value, where the rule above says `onValueChange`.
-- The helpers `cn`, `initials`, `listed`, `matches`, `money`, `percent`, `plural`, `toast`, and `today` have one-word names, where [Names](#names) asks for a verb and its object. `ago` and `openable` do too, and are deprecated. Some older helpers with longer names say what they return instead, such as `dayOf` and `fileSize`.
+- The helpers `cn`, `initials`, `listed`, `matches`, `percent`, `plural`, `toast`, and `today` have one-word names, where [Names](#names) asks for a verb and its object. `ago`, `money`, and `openable` do too, and are deprecated. Some older helpers with longer names say what they return instead, such as `dayOf` and `fileSize`.
 
 ## Names
 

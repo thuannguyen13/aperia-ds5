@@ -18,6 +18,7 @@
 
 ### Changed
 
+- **Deprecated `money`:** the function in `aperia-ds5/format` that writes "$1,250" is now `formatCurrency`, with the same result. It takes a new `currency` option, which is `"USD"` by default and has no other value yet. `money` still works; `aperia-ds5/eslint` names the new one.
 - **Deprecated `ago`:** the function in `aperia-ds5/format` that writes "3d ago" is now `formatRelativeTime`, with the same arguments and the same result. `ago` still works; `aperia-ds5/eslint` names the new one. The lint also flags `import * as` from `aperia-ds5/format`, since that takes in `ago`: import the functions by name.
 - **Disabled fields in Dark:** a disabled Input, Textarea, Select, Combobox, Date Picker or Input Group has no fill in Dark, only its border and muted text, so it sits behind the enabled fields as it does in Light, at full strength. It was the enabled fill at half strength, which is darker than a popover, so a disabled field in the Filters popover read as a hole. The new token `--control-disabled` holds the fill: a 4% gray tint in Light, none in Dark.
 - **Grouping:** a set that users read or work on together, such as rows in a form that users add to and remove, sits on a titled card in any sheet, not only in a wider one. The sections of a form's own fields still take a divider or space and a heading, with no card. Surfaces and Elevation holds the rule, under its new principle "Things users use together look like one group".

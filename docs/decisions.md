@@ -29,6 +29,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Exports
 
+- **2026-12-26** `money` is renamed `formatCurrency`, and `money` stays as a deprecated name. It writes US dollars by default and takes a `currency` option, whose only value today is `"USD"`. Why: the owner expects to add currencies later, and a new one then changes no call.
 - **2026-12-26** `ago` is renamed `formatRelativeTime`, and `ago` stays as a deprecated name. A helper's name says what it does, as a verb and its object ([`guidelines/public-api.md`](guidelines/public-api.md#names)). Why: the owner found `ago` a ridiculous name. It is a word from the result, and does not say what the function does.
 - **0.4.0** The root barrel exports no chart parts; every chart import, `ChartContainer` and `ChartConfig` included, comes from `aperia-ds5/chart`. Why: recharts' `Label` and `Tooltip` collide with DS5's.
 

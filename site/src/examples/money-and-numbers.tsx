@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "aperia-ds5"
-import { money, percent, plural } from "aperia-ds5/format"
+import { formatCurrency, percent, plural } from "aperia-ds5/format"
 import { DoDont, LiveOptions } from "../blocks"
 import { HiddenValue, MoneyValue } from "../recipes"
 
@@ -115,7 +115,7 @@ export const moneyAndNumbersExamples = {
               {ROWS.map((row) => (
                 <TableRow key={row.name}>
                   <TableCell>{row.name}</TableCell>
-                  <TableCell>{money(row.value)}</TableCell>
+                  <TableCell>{formatCurrency(row.value)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

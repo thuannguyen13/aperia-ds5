@@ -25,6 +25,7 @@ import {
   type ColumnDef,
   type DataTableFeatures,
 } from "aperia-ds5/data-table"
+import { formatCurrency } from "aperia-ds5/format"
 import { ArrowUpDownIcon, MoreHorizontalIcon, PlusIcon } from "lucide-react"
 import { DoDont, Example, LiveOptions } from "../blocks"
 import { StateCards } from "../states"
@@ -39,13 +40,6 @@ const MERCHANTS: Merchant[] = [
   { merchant: "Orbit Electronics", volume: 1208400 },
 ]
 
-const money = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value)
-
 /** The Volume column as an app writes it: `meta.align` moves the heading with its numbers. */
 const aligned: ColumnDef<DataTableFeatures, Merchant>[] = [
   {
@@ -58,7 +52,7 @@ const aligned: ColumnDef<DataTableFeatures, Merchant>[] = [
     header: "Volume",
     meta: { align: "right" },
     cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.volume)}</span>
+      <span className="tabular-nums">{formatCurrency(row.original.volume)}</span>
     ),
   },
 ]
@@ -127,7 +121,7 @@ const alertedColumns: ColumnDef<DataTableFeatures, Alerted>[] = [
     header: "Amount",
     meta: { align: "right" },
     cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.amount)}</span>
+      <span className="tabular-nums">{formatCurrency(row.original.amount)}</span>
     ),
   },
 ]
@@ -211,7 +205,7 @@ const wide: ColumnDef<DataTableFeatures, Row>[] = [
     header: "Volume",
     meta: { align: "right" },
     cell: ({ row }) => (
-      <span className="tabular-nums">{money(row.original.volume)}</span>
+      <span className="tabular-nums">{formatCurrency(row.original.volume)}</span>
     ),
   },
   {
@@ -412,7 +406,7 @@ function ShortHeading() {
                   <NameLink>{row.merchant}</NameLink>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {money(row.volume)}
+                  {formatCurrency(row.volume)}
                 </TableCell>
               </TableRow>
             ))}

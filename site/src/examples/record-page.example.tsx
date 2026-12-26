@@ -42,7 +42,7 @@ import {
   TimelineWhen,
   TitledCard,
 } from "../recipes"
-import { money } from "@/lib/format"
+import { formatCurrency } from "@/lib/format"
 
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000)
 const strong = (text: string) => <span className="text-foreground">{text}</span>
@@ -272,8 +272,8 @@ export function RecordPageContent() {
         ]}
       />
       <div className="grid grid-cols-2 gap-4 @min-page-md:grid-cols-4">
-        <StatTile label="Monthly Volume" value={money(4_200_000)} />
-        <StatTile label="Annual Revenue" value={money(186_400)} />
+        <StatTile label="Monthly Volume" value={formatCurrency(4_200_000)} />
+        <StatTile label="Annual Revenue" value={formatCurrency(186_400)} />
         <StatTile label="Days in Stage" value="12" />
         <StatTile label="Tasks Done" value="1 of 2" />
       </div>

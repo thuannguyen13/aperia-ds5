@@ -26,7 +26,7 @@ import {
   TableRow,
 } from "../table/table"
 import { RecordLink } from "../table/record-link"
-import { formatDate, initials, money } from "@/lib/format"
+import { formatDate, initials, formatCurrency } from "@/lib/format"
 import { matches } from "@/lib/search"
 
 const meta: Meta<typeof ListToolbar> = {
@@ -210,7 +210,7 @@ function ProspectTable({
                 <Badge variant="outline">{row.stage}</Badge>
               </TableCell>
               <TableCell className="text-right tabular-nums">
-                {money(row.volume)}
+                {formatCurrency(row.volume)}
               </TableCell>
               <TableCell className="tabular-nums">
                 {formatDate(row.updated)}

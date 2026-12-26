@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table/table"
 import { RecordLink } from "@/components/ui/table/record-link"
 import { TitledCard } from "./titled-card"
-import { formatDate, money } from "@/lib/format"
+import { formatDate, formatCurrency } from "@/lib/format"
 
 const meta: Meta<typeof ScrollTable> = {
   title: "Design Language/Recipes/ScrollTable",
@@ -111,7 +111,7 @@ function MerchantTable({ onPage = false }: { onPage?: boolean }) {
               {formatDate(m.boarded)}
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              {money(m.volume)}
+              {formatCurrency(m.volume)}
             </TableCell>
             <TableCell className="text-right tabular-nums">
               {m.chargebacks}

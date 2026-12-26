@@ -94,6 +94,7 @@ const DEPRECATED = [
     "A table row no longer opens on click: a record opens from its name. Put the name in a `RecordLink` (`href` for its page, `onClick` for a sheet) and leave the row's props off.",
   ],
   [["ago"], "Use `formatRelativeTime`, the same function renamed.", "aperia-ds5/format"],
+  [["money"], "Use `formatCurrency`, the same function renamed.", "aperia-ds5/format"],
 ].map(([importNames, instead, from = "aperia-ds5"]) => ({ name: from, importNames, message: `It is deprecated in aperia-ds5. ${instead}` }))
 
 // The options of `no-restricted-imports` and `no-restricted-syntax`, for an app that sets its own: ESLint's flat config

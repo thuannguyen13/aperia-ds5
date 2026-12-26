@@ -137,19 +137,27 @@ export function formatRelativeTime(
 /** @deprecated Use `formatRelativeTime`, the same function renamed. */
 export const ago = formatRelativeTime
 
+/** The currencies `formatCurrency` writes. A new one is added here and in `CURRENCY_SYMBOL`, and no call changes. */
+export type Currency = "USD"
+const CURRENCY_SYMBOL: Record<Currency, string> = { USD: "$" }
+
 /**
- * An amount in full, never shortened ($1.8M): whole dollars when it has no cents, "$1,250", and two decimals when it
- * does, "$12.50", "$1,840,000.25". `cents: true` always shows two decimals; `cents: false` always rounds to whole
- * dollars. A negative amount is in parentheses, "($125.50)", as the UI Style Guide V4.3 writes it; show it in the
- * destructive color (the money value recipe on the design skill's Money and Numbers page).
+ * An amount in full, never shortened ($1.8M), in US dollars unless `currency` names another: whole dollars when it has
+ * no cents, "$1,250", and two decimals when it does, "$12.50", "$1,840,000.25". `cents: true` always shows two
+ * decimals; `cents: false` always rounds to whole dollars. A negative amount is in parentheses, "($125.50)", as the UI
+ * Style Guide V4.3 writes it; show it in the destructive color (the money value recipe on the design skill's Money and
+ * Numbers page).
  */
-export const money = (
+export const formatCurrency = (
   value: number,
-  { cents = "auto" }: { cents?: boolean | "auto" } = {}
+  {
+    cents = "auto",
+    currency = "USD",
+  }: { cents?: boolean | "auto"; currency?: Currency } = {}
 ) => {
   const decimals =
     cents === "auto" ? Math.round(Math.abs(value) * 100) % 100 !== 0 : cents
-  const figure = `$${Math.abs(
+  const figure = `${CURRENCY_SYMBOL[currency]}${Math.abs(
     decimals ? value : Math.round(value)
   ).toLocaleString("en-US", {
     minimumFractionDigits: decimals ? 2 : 0,
@@ -157,6 +165,9 @@ export const money = (
   })}`
   return value < 0 ? `(${figure})` : figure
 }
+
+/** @deprecated Use `formatCurrency`, the same function renamed. */
+export const money = formatCurrency
 
 /** What an amount the viewer may not see reads as: the shape of a figure, so a column keeps its width. */
 export const HIDDEN_MONEY = "$XX,XXX"
