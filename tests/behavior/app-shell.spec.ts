@@ -832,3 +832,12 @@ test.describe("The page header's parts", () => {
     )
   })
 })
+
+test.describe("The stories' theme", () => {
+  test("Record (Dark) shows in Dark", async ({ page }) => {
+    // Fixed in the review of 0.5.0-beta.4: the toolbar's Light, its default, took the story's own Dark off.
+    await openStory(page, componentStory("App Shell", "record-dark"))
+    await settle(page)
+    await expect(page.locator("html")).toHaveClass(/(^| )dark( |$)/)
+  })
+})

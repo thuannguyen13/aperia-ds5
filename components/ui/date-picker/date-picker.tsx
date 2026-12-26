@@ -141,7 +141,7 @@ function DatePicker({
           data-slot="date-picker"
           className={cn(
             // Aperia: the field look (as Input and SelectTrigger) on shadcn's outline trigger.
-            "justify-start text-left font-normal hover:bg-control disabled:cursor-not-allowed disabled:bg-control-disabled disabled:text-muted-foreground/70 disabled:opacity-100 aria-expanded:bg-control [&>svg]:text-muted-foreground",
+            "justify-start text-left font-normal hover:bg-control disabled:cursor-not-allowed disabled:bg-control-disabled disabled:text-muted-foreground/70 disabled:opacity-100 aria-expanded:bg-control [&>svg]:text-muted-foreground disabled:[&>svg]:text-inherit",
             className
           )}
           {...props}
@@ -152,7 +152,7 @@ function DatePicker({
           {shown ? (
             <span id={valueId}>{shown}</span>
           ) : (
-            <span className="text-muted-foreground">
+            <span className="text-muted-foreground in-disabled:text-inherit">
               {placeholder ?? (range ? "MM/DD/YYYY–MM/DD/YYYY" : "MM/DD/YYYY")}
             </span>
           )}
