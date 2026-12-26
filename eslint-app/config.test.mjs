@@ -135,6 +135,12 @@ describe("aperia-ds5/eslint, deprecated exports", () => {
       assert.ok(found[0].includes(`\`${renamed}\``), found[0])
     })
   }
+  it("flags import * as from aperia-ds5/format, which takes in the deprecated names", async () => {
+    const found = await full(`import * as format from "aperia-ds5/format"`)
+    const named = found.map((message) => message.match(/^\* import is invalid because '(\w+)' from 'aperia-ds5\/format' is restricted/)?.[1])
+    assert.deepEqual(named.sort(), ["ago", "initials", "listed", "money", "percent", "plural", "today"])
+  })
+
   for (const [old, renamed, from] of [
     ["ago", "formatRelativeTime", "aperia-ds5/format"],
     ["money", "formatCurrency", "aperia-ds5/format"],
