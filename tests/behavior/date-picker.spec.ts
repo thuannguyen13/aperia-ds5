@@ -159,6 +159,8 @@ test.describe("Interaction", () => {
   })
 
   test("In a span, the first pick sets the start and leaves the end open, and the second sets the end. The calendar stays open after both", async ({ page }) => {
+    // After Clear the calendar opens on the current month once it has fully closed, so the month is fixed.
+    await page.clock.setFixedTime(new Date("2026-11-20T18:00:00Z"))
     await openStory(page, RANGE)
     await fieldOf(page).click()
     await calendar(page).getByRole("button", { name: "Clear" }).click()
