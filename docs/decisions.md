@@ -29,7 +29,7 @@ The owner's dated decisions, with a one-line reason, so `CLAUDE.md` and the docs
 
 ## Exports
 
-- **2026-12-26** `ago` is renamed `formatRelativeTime`, and `ago` stays as a deprecated name. A helper's name says what it does, as a verb and its object ([`guidelines/public-api.md`](guidelines/public-api.md#names)). Why: the owner found `ago` a ridiculous name, since it is a word from the result and not what the function does.
+- **2026-12-26** `ago` is renamed `formatRelativeTime`, and `ago` stays as a deprecated name. A helper's name says what it does, as a verb and its object ([`guidelines/public-api.md`](guidelines/public-api.md#names)). Why: the owner found `ago` a ridiculous name. It is a word from the result, and does not say what the function does.
 - **0.4.0** The root barrel exports no chart parts; every chart import, `ChartContainer` and `ChartConfig` included, comes from `aperia-ds5/chart`. Why: recharts' `Label` and `Tooltip` collide with DS5's.
 
 ## Lists and data table

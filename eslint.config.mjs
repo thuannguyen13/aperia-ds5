@@ -227,13 +227,13 @@ export default defineConfig([
   // A helper's name says what it does (owner, 2026-12-26: `ago` became `formatRelativeTime`). One word cannot, so a new
   // one-word export fails. The names listed are the ones public-api.md keeps, since renaming them breaks apps.
   {
-    files: ["lib/**/*.{ts,tsx}", "components/**/*.ts"],
-    ignores: ["**/*.figma.ts"],
+    files: ["lib/**/*.{ts,tsx}", "hooks/**/*.{ts,tsx}", "components/**/*.{ts,tsx}"],
+    ignores: ["**/*.figma.ts", "**/*.stories.tsx"],
     rules: {
       "no-restricted-syntax": [
         "error",
-        ...["FunctionDeclaration", "VariableDeclaration > VariableDeclarator"].map((declaration) => ({
-          selector: `ExportNamedDeclaration > ${declaration}[id.name=/^(?!(?:ago|cn|initials|listed|matches|money|openable|percent|plural|today)$)[a-z]+$/]`,
+        ...["FunctionDeclaration[id", "VariableDeclaration > VariableDeclarator[id", "ExportSpecifier[exported"].map((name) => ({
+          selector: `ExportNamedDeclaration > ${name}.name=/^(?!(?:ago|cn|initials|listed|matches|money|openable|percent|plural|toast|today)$)[a-z]+$/]`,
           message:
             "Name an exported helper for what it does, a verb and its object, such as `formatRelativeTime`, not one word such as `ago` (docs/guidelines/public-api.md, Names).",
         })),

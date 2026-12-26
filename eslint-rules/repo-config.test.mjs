@@ -25,6 +25,8 @@ const helperNameErrors = async (code, filePath = "lib/format.ts") =>
 for (const [what, code] of [
   ["function", "export function since(value: string) { return value }"],
   ["arrow function", "export const since = (value: string) => value"],
+  ["name in an export list", "const since = (value: string) => value\nexport { since }"],
+  ["name given by an export list", "const formatSince = (value: string) => value\nexport { formatSince as since }"],
 ])
   test(`A one-word name on an exported ${what} fails, and the message shows a full name`, async () => {
     const found = await helperNameErrors(code)
@@ -32,12 +34,18 @@ for (const [what, code] of [
     assert.ok(found[0].message.includes("`formatRelativeTime`"), found[0].message)
   })
 
-test("The one-word rule reaches the helpers beside a component", async () =>
-  assert.equal((await helperNameErrors("export const since = () => 1", "components/ui/sort-control/sort.ts")).length, 1))
+for (const path of [
+  "components/ui/index.ts",
+  "components/ui/sort-control/sort.ts",
+  "components/ui/file-picker/file-picker.tsx",
+  "hooks/use-mobile.ts",
+])
+  test(`The one-word rule reaches ${path}`, async () =>
+    assert.equal((await helperNameErrors("export const since = () => 1", path)).length, 1))
 
 for (const [what, code] of [
   ["a verb and its object", "export function formatRelativeTime(value: string) { return value }"],
-  ["a constant", 'export const ZONE = "America/Chicago"'],
+  ["a constant in capitals", 'export const ZONE = "America/Chicago"'],
   ["a one-word helper that is not exported", "const pad = (n: number) => String(n)\nexport const formatCount = pad"],
   ["a kept name", "export const money = (value: number) => String(value)"],
 ])
