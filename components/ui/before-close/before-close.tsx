@@ -59,6 +59,8 @@ export function useBeforeCloseRoot(
   React.useLayoutEffect(() => {
     own.current = onBeforeClose
     latestClose.current = close
+    const run = registry.run.current
+    if (run?.waiting === own && !onBeforeClose) run.turnedOff = true
   })
   React.useEffect(() => {
     if (!open) return

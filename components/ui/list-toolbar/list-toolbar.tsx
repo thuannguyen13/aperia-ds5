@@ -221,7 +221,7 @@ export function ListToolbar({
             line and no gap. For the same reason an element of the app's own gives up its box where it holds only parts
             of the first line, which each leave a mark here (SHOWN_ABOVE); one that holds a control too keeps it, and one
             the app hides on a phone stays hidden. */}
-        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input:not([type=hidden]),select,textarea),[class~=hidden]:not([class*='max-']),[class~='max-sm:hidden'],[class~='max-md:hidden'],[class~='max-lg:hidden'],[class~='max-xl:hidden'])]:contents">
+        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input:not([type=hidden]),select,textarea),[class~=hidden]:not([class~='max-sm:flex'],[class~='max-md:flex']),[class~='max-sm:hidden'],[class~='max-md:hidden'],[class~='max-lg:hidden'],[class~='max-xl:hidden'],[class~='max-2xl:hidden'])]:contents">
           <ToolbarPlace value="bottom">{content}</ToolbarPlace>
         </div>
       </div>

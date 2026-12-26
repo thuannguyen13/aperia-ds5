@@ -333,7 +333,7 @@ test.describe("Closing, by the dialog's state", () => {
     await expect(page.getByLabel("Reason")).toHaveValue("The bank letter is missing.")
   })
 
-  test("A save started while a check before close waits keeps the dialog open", async ({
+  test("A save started while a check before close waits keeps the dialog open until it ends", async ({
     page,
   }) => {
     await openStory(page, "tests-dialog--slow-check")

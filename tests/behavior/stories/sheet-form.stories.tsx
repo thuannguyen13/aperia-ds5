@@ -231,6 +231,30 @@ export const SlowCheckTurnedOff: Story = {
   },
 }
 
+/** The sheet's own check, its `onBeforeClose`, never answers, and the app takes it off when a test sends `upload-done`. */
+export const OwnCheckTurnedOff: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    const [uploading, setUploading] = useState(true)
+    useAppEvent("upload-done", () => setUploading(false))
+    return (
+      <Sheet
+        open={open}
+        onOpenChange={setOpen}
+        onBeforeClose={uploading ? () => new Promise(() => {}) : undefined}
+      >
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Add Note</SheetTitle>
+            <SheetDescription>Northwind Payments</SheetDescription>
+          </SheetHeader>
+          <NoteForm />
+        </SheetContent>
+      </Sheet>
+    )
+  },
+}
+
 /** The app turns the form's own check off when a test sends the page `guard-off`. */
 export const GuardTurnedOff: Story = {
   render: function Render() {

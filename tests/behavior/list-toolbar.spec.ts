@@ -593,6 +593,8 @@ test.describe("The list toolbar's parts", () => {
     ["max-sm:hidden", "off-phone-2"],
     ["max-md:hidden", "off-phone-3"],
     ["max-lg:hidden", "off-phone-4"],
+    ["max-2xl:hidden", "off-phone-5"],
+    ["hidden max-w-xs max-md:gap-1 sm:flex", "off-phone-6"],
   ])
     test(`On a phone, an element the app hides there (${hidden}) stays hidden with its part`, async ({
       page,
@@ -602,7 +604,7 @@ test.describe("The list toolbar's parts", () => {
       await expect(
         page.locator(`#${id}`).getByText("Sort by").filter({ visible: true })
       ).toHaveCount(0)
-      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.setViewportSize({ width: 1600, height: 800 })
       await expect(
         page.locator(`#${id}`).getByText("Sort by").filter({ visible: true }),
         "it shows on a desktop"
