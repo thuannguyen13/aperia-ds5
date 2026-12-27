@@ -169,7 +169,7 @@ export function ListToolbar({
   className?: string
   /**
    * With the props, a slot for the app's own control, which sits before Sort and the actions. Without them, the
-   * toolbar's parts.
+   * toolbar's parts. Text beside a part goes in an element such as a `span`: bare text shows on both of a phone's rows.
    */
   children?: React.ReactNode
 }) {
@@ -204,21 +204,26 @@ export function ListToolbar({
       </div>
       <div
         data-slot="list-toolbar"
+        // The first line is as wide as the toolbar, so the rest needs the wrap, whatever `className` sets for the wide row.
         className={cn(
-          "flex shrink-0 flex-wrap items-center gap-2 sm:hidden",
-          className
+          "flex shrink-0 items-center gap-2 sm:hidden",
+          className,
+          "flex-wrap"
         )}
       >
         {/* The first line, shown when it holds the search, Filter or Sort (`data-top-row`), at any depth. Everything else
             shows on the lines under it, so here it is hidden, unless it is an element of the app's own that holds one
-            of them. */}
-        <div className="hidden w-full items-center gap-2 has-data-top-row:flex [&_:not([data-top-row],[data-top-row]_*,:has([data-top-row]))]:hidden [&_:has([data-slot=list-toolbar-search])]:flex-1 [&>*_[data-slot=list-toolbar-search]]:flex-1">
+            of them. The margin takes back the wrap's gap, so an element left with nothing to show, which is 0 wide, fits
+            at the end of this line and starts none of its own. */}
+        <div className="-me-2 hidden w-full items-center gap-2 has-data-top-row:flex [&_:not([data-top-row],[data-top-row]_*,:has([data-top-row]))]:hidden [&_:has([data-slot=list-toolbar-search])]:flex-1 [&>*_[data-slot=list-toolbar-search]]:flex-1">
           <ToolbarPlace value="top">{content}</ToolbarPlace>
         </div>
         {/* The lines under it: everything else, straight in the toolbar's own wrap, so with nothing to show there is no
             line and no gap. For the same reason an element of the app's own gives up its box where it holds only parts
-            of the first line, which each leave a mark here (SHOWN_ABOVE); one that holds a control too keeps it. */}
-        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input,select,textarea))]:contents">
+            of the first line, which each leave a mark here (SHOWN_ABOVE). One that holds a control too keeps it, and so
+            does one whose classes hide it at some width, so the app's own class decides; with nothing in it but marks,
+            that one is hidden here. */}
+        <div className="contents [&_:has([data-shown-above]):not(:has(a,button,input:not([type=hidden]),select,textarea),[class~=hidden],[class*=':hidden'])]:contents [&_:has([data-shown-above]):not(:has(:not([data-shown-above],[type=hidden])))]:hidden">
           <ToolbarPlace value="bottom">{content}</ToolbarPlace>
         </div>
       </div>

@@ -576,6 +576,65 @@ test.describe("The list toolbar's parts", () => {
     ).toHaveCount(1)
   })
 
+  test("On a phone, the toolbar wraps its lines whatever its className says", async ({
+    page,
+  }) => {
+    // This and the next two were fixed in the review of 0.5.0-beta.4.
+    await page.setViewportSize({ width: 390, height: 800 })
+    await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+    const shown = await controls(page, "nowrap")
+    expect(shown[0].name).toBe("Search prospects")
+    expect(shown[0].w, "the search keeps its room").toBeGreaterThan(150)
+    expect(new Set(shown.map((each) => each.y)).size, "lines").toBeGreaterThan(1)
+  })
+
+  for (const [hidden, id] of [
+    ["hidden sm:flex", "off-phone-1"],
+    ["max-sm:hidden", "off-phone-2"],
+    ["max-md:hidden", "off-phone-3"],
+    ["max-lg:hidden", "off-phone-4"],
+    ["max-2xl:hidden", "off-phone-5"],
+    ["hidden max-w-xs max-md:gap-1 sm:flex", "off-phone-6"],
+    ["not-sm:hidden", "off-phone-7"],
+    ["max-[700px]:hidden", "off-phone-8"],
+  ])
+    test(`On a phone, an element the app hides there (${hidden}) stays hidden with its part`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+      await expect(
+        page.locator(`#${id}`).getByText("Sort by").filter({ visible: true })
+      ).toHaveCount(0)
+      await page.setViewportSize({ width: 1600, height: 800 })
+      await expect(
+        page.locator(`#${id}`).getByText("Sort by").filter({ visible: true }),
+        "it shows on a desktop"
+      ).toHaveCount(1)
+    })
+
+  for (const [held, id] of [
+    ["a hidden input beside the search", "hidden-input"],
+    ["Sort in an element that shows only there (max-sm:flex)", "phone-only-1"],
+    ["Sort in an element that shows only there (max-sm:block)", "phone-only-2"],
+    ["Sort in an element that shows only there (max-md:inline-flex)", "phone-only-3"],
+    ["Sort in an element that shows only there (max-lg:grid)", "phone-only-4"],
+    ["Sort beside a label the app hides there", "label-off-phone"],
+    ["Sort one element deeper in one that shows only there", "left-empty-1"],
+    ["Sort in ListToolbarEnd, in an element that shows only there", "left-empty-2"],
+    ["Sort beside a hidden label, in an element hidden on a wide screen", "left-empty-3"],
+    ["Sort beside a button the app hides there", "left-empty-4"],
+  ])
+    test(`On a phone, ${held} leaves no empty line`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      await openStory(page, "tests-list-toolbar-parts--wrapped-parts")
+      const height = await page
+        .locator(`#${id} [data-slot=list-toolbar]`)
+        .filter({ visible: true })
+        .evaluate((bar) => Math.round(bar.getBoundingClientRect().height))
+      expect(height).toBe(32)
+    })
+
   test("On a phone, a toolbar with no app control and no actions is one row", async ({
     page,
   }) => {

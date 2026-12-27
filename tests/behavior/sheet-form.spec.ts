@@ -265,6 +265,35 @@ test.describe("The app acts while a check before close waits for its answer", ()
     await expect(sheet(page)).toHaveCount(0)
   })
 
+  for (const [whose, story] of [
+    ["a part's check", "slow-check-turned-off"],
+    ["the sheet's own `onBeforeClose`", "own-check-turned-off"],
+  ])
+    test(`The app turns off ${whose} while it waits: the sheet stays open, and the next close works`, async ({
+      page,
+    }) => {
+      // Fixed in the review of 0.5.0-beta.4: the check stayed waiting, and no close worked from then on.
+      await open(page, `tests-sheet-form--${story}`)
+      await page.keyboard.press("Escape")
+      await send(page, "upload-done")
+      await settle(page)
+      await expect(sheet(page)).toBeVisible()
+      await page.keyboard.press("Escape")
+      await expect(sheet(page)).toHaveCount(0)
+    })
+
+  test("The app turns a check off under its question: a yes still closes the sheet", async ({
+    page,
+  }) => {
+    await open(page, "tests-sheet-form--guard-turned-off")
+    await note(page).fill("Call back on Monday")
+    await page.keyboard.press("Escape")
+    await expect(ask(page)).toBeVisible()
+    await send(page, "guard-off")
+    await ask(page).getByRole("button", { name: "Discard Changes" }).click()
+    await expect(sheet(page)).toHaveCount(0)
+  })
+
   test("A check that says yes and takes its own part away closes the sheet", async ({
     page,
   }) => {

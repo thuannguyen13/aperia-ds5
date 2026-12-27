@@ -188,14 +188,15 @@ export const SwappedForm: Story = {
 }
 
 /** A check that allows the close only once a test sends the page `check-answer`. */
-function SlowCheck({ upload = 1 }: { upload?: number }) {
+function SlowCheck({ upload = 1, on = true }: { upload?: number; on?: boolean }) {
   useBeforeClose(
     () =>
       new Promise((resolve) =>
         window.addEventListener("check-answer", () => resolve(true), {
           once: true,
         })
-      )
+      ),
+    on
   )
   return <p className="px-4 text-sm">{`Closing waits for upload ${upload}.`}</p>
 }
@@ -211,6 +212,57 @@ export const SlowCheckAndSwappedForm: Story = {
       <NoteSheet>
         <SlowCheck key={`check-${check}`} upload={check} />
         <NoteForm key={record} />
+      </NoteSheet>
+    )
+  },
+}
+
+/** The slow check beside the form, which the app turns off when a test sends the page `upload-done`. */
+export const SlowCheckTurnedOff: Story = {
+  render: function Render() {
+    const [uploading, setUploading] = useState(true)
+    useAppEvent("upload-done", () => setUploading(false))
+    return (
+      <NoteSheet>
+        <SlowCheck on={uploading} />
+        <NoteForm />
+      </NoteSheet>
+    )
+  },
+}
+
+/** The sheet's own check, its `onBeforeClose`, never answers, and the app takes it off when a test sends `upload-done`. */
+export const OwnCheckTurnedOff: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true)
+    const [uploading, setUploading] = useState(true)
+    useAppEvent("upload-done", () => setUploading(false))
+    return (
+      <Sheet
+        open={open}
+        onOpenChange={setOpen}
+        onBeforeClose={uploading ? () => new Promise(() => {}) : undefined}
+      >
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Add Note</SheetTitle>
+            <SheetDescription>Northwind Payments</SheetDescription>
+          </SheetHeader>
+          <NoteForm />
+        </SheetContent>
+      </Sheet>
+    )
+  },
+}
+
+/** The app turns the form's own check off when a test sends the page `guard-off`. */
+export const GuardTurnedOff: Story = {
+  render: function Render() {
+    const [guard, setGuard] = useState(true)
+    useAppEvent("guard-off", () => setGuard(false))
+    return (
+      <NoteSheet>
+        <NoteForm guard={guard} />
       </NoteSheet>
     )
   },

@@ -178,6 +178,94 @@ export const WrappedParts: Story = {
             <span data-testid="dot" className="size-2 rounded-full bg-primary" />
           </ListToolbar>
         </div>
+        <div id="nowrap">
+          <ListToolbar
+            className="flex-nowrap"
+            search={list.search}
+            filters={list.filters}
+            sort={list.sort}
+            actions={actions}
+          >
+            {list.view}
+          </ListToolbar>
+        </div>
+        {[
+          "hidden sm:flex",
+          "flex max-sm:hidden",
+          "flex max-md:hidden",
+          "flex max-lg:hidden",
+          "flex max-2xl:hidden",
+          "hidden max-w-xs max-md:gap-1 sm:flex",
+          "flex not-sm:hidden",
+          "flex max-[700px]:hidden",
+        ].map((hidden, index) => (
+          <div key={hidden} id={`off-phone-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={hidden}>
+                <span>Sort by</span>
+                <ListToolbarSort {...list.sort} />
+              </div>
+            </ListToolbar>
+          </div>
+        ))}
+        {[
+          "hidden max-sm:flex",
+          "hidden max-sm:block",
+          "hidden max-md:inline-flex",
+          "hidden max-lg:grid",
+        ].map((shown, index) => (
+          <div key={shown} id={`phone-only-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={shown}>
+                <ListToolbarSort {...list.sort} />
+              </div>
+            </ListToolbar>
+          </div>
+        ))}
+        {[
+          ["hidden max-sm:flex", <div key="inner"><ListToolbarSort {...list.sort} /></div>],
+          ["flex sm:hidden", <ListToolbarEnd key="end"><ListToolbarSort {...list.sort} /></ListToolbarEnd>],
+          [
+            "flex items-center gap-2 lg:hidden",
+            <React.Fragment key="label">
+              <span className="max-sm:hidden">Sort by</span>
+              <ListToolbarSort {...list.sort} />
+            </React.Fragment>,
+          ],
+          [
+            "flex items-center gap-2",
+            <React.Fragment key="button">
+              <Button variant="outline" className="max-sm:hidden">Export</Button>
+              <ListToolbarSort {...list.sort} />
+            </React.Fragment>,
+          ],
+        ].map(([classes, held], index) => (
+          <div key={index} id={`left-empty-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={classes as string}>{held}</div>
+            </ListToolbar>
+          </div>
+        ))}
+        <div id="label-off-phone">
+          <ListToolbar>
+            <ListToolbarSearch {...list.search} />
+            <div className="flex items-center gap-2">
+              <span className="max-sm:hidden">Sort by</span>
+              <ListToolbarSort {...list.sort} />
+            </div>
+          </ListToolbar>
+        </div>
+        <div id="hidden-input">
+          <ListToolbar>
+            <form>
+              <ListToolbarSearch {...list.search} />
+              <input type="hidden" name="scope" value="mine" />
+            </form>
+          </ListToolbar>
+        </div>
       </div>
     )
   },
