@@ -213,8 +213,9 @@ export function ListToolbar({
       >
         {/* The first line, shown when it holds the search, Filter or Sort (`data-top-row`), at any depth. Everything else
             shows on the lines under it, so here it is hidden, unless it is an element of the app's own that holds one
-            of them. */}
-        <div className="hidden w-full items-center gap-2 has-data-top-row:flex [&_:not([data-top-row],[data-top-row]_*,:has([data-top-row]))]:hidden [&_:has([data-slot=list-toolbar-search])]:flex-1 [&>*_[data-slot=list-toolbar-search]]:flex-1">
+            of them. The margin takes back the wrap's gap, so an element left with nothing to show, which is 0 wide, fits
+            at the end of this line and starts none of its own. */}
+        <div className="-me-2 hidden w-full items-center gap-2 has-data-top-row:flex [&_:not([data-top-row],[data-top-row]_*,:has([data-top-row]))]:hidden [&_:has([data-slot=list-toolbar-search])]:flex-1 [&>*_[data-slot=list-toolbar-search]]:flex-1">
           <ToolbarPlace value="top">{content}</ToolbarPlace>
         </div>
         {/* The lines under it: everything else, straight in the toolbar's own wrap, so with nothing to show there is no

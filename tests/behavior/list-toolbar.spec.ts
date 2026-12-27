@@ -620,6 +620,10 @@ test.describe("The list toolbar's parts", () => {
     ["Sort in an element that shows only there (max-md:inline-flex)", "phone-only-3"],
     ["Sort in an element that shows only there (max-lg:grid)", "phone-only-4"],
     ["Sort beside a label the app hides there", "label-off-phone"],
+    ["Sort one element deeper in one that shows only there", "left-empty-1"],
+    ["Sort in ListToolbarEnd, in an element that shows only there", "left-empty-2"],
+    ["Sort beside a hidden label, in an element hidden on a wide screen", "left-empty-3"],
+    ["Sort beside a button the app hides there", "left-empty-4"],
   ])
     test(`On a phone, ${held} leaves no empty line`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 800 })

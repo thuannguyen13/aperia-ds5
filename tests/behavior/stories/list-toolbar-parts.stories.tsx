@@ -224,6 +224,31 @@ export const WrappedParts: Story = {
             </ListToolbar>
           </div>
         ))}
+        {[
+          ["hidden max-sm:flex", <div key="inner"><ListToolbarSort {...list.sort} /></div>],
+          ["flex sm:hidden", <ListToolbarEnd key="end"><ListToolbarSort {...list.sort} /></ListToolbarEnd>],
+          [
+            "flex items-center gap-2 lg:hidden",
+            <React.Fragment key="label">
+              <span className="max-sm:hidden">Sort by</span>
+              <ListToolbarSort {...list.sort} />
+            </React.Fragment>,
+          ],
+          [
+            "flex items-center gap-2",
+            <React.Fragment key="button">
+              <Button variant="outline" className="max-sm:hidden">Export</Button>
+              <ListToolbarSort {...list.sort} />
+            </React.Fragment>,
+          ],
+        ].map(([classes, held], index) => (
+          <div key={index} id={`left-empty-${index + 1}`}>
+            <ListToolbar>
+              <ListToolbarSearch {...list.search} />
+              <div className={classes as string}>{held}</div>
+            </ListToolbar>
+          </div>
+        ))}
         <div id="label-off-phone">
           <ListToolbar>
             <ListToolbarSearch {...list.search} />
