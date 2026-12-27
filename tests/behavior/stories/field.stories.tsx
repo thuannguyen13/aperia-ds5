@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button/button"
 import { Checkbox } from "@/components/ui/checkbox/checkbox"
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
@@ -309,6 +312,43 @@ export const Invalid: Story = {
         <Checkbox id="agree" aria-invalid />
         <FieldLabel htmlFor="agree">Agree</FieldLabel>
       </Field>
+    </div>
+  ),
+}
+
+/** Every field disabled and empty, so its placeholder and icon show, with a chips combobox that holds a pick. */
+export const DisabledEmpty: Story = {
+  render: () => (
+    <div className="flex w-72 flex-col gap-4">
+      <Input data-testid="off" aria-label="Input" placeholder="Name" disabled />
+      <Textarea data-testid="off" aria-label="Textarea" placeholder="Notes" disabled />
+      <Select disabled>
+        <SelectTrigger data-testid="off" aria-label="Select">
+          <SelectValue placeholder="Pick a stage" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Alpha</SelectItem>
+        </SelectContent>
+      </Select>
+      <DatePicker data-testid="off" aria-label="Date" value="" onChange={() => {}} disabled />
+      <Combobox items={["Texas"]} disabled>
+        <ComboboxInput data-testid="off" aria-label="Combobox" placeholder="Pick a state" />
+      </Combobox>
+      <Combobox multiple items={["Alaska", "Texas"]} defaultValue={["Alaska", "Texas"]} disabled>
+        <ComboboxChips data-testid="off">
+          <ComboboxChip>Alaska</ComboboxChip>
+          <ComboboxChip showRemove={false}>Texas</ComboboxChip>
+          <ComboboxChipsInput aria-label="Chips" />
+        </ComboboxChips>
+      </Combobox>
+      <Select>
+        <SelectTrigger data-testid="on" aria-label="Enabled">
+          <SelectValue placeholder="Pick a stage" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Alpha</SelectItem>
+        </SelectContent>
+      </Select>
     </div>
   ),
 }

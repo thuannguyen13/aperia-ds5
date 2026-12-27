@@ -1,9 +1,9 @@
 import type { Page } from "@playwright/test"
-import { test, expect, openStory, boxOf, PHONE } from "../support"
+import { test, expect, openStory, settle, boxOf, PHONE } from "../support"
 
 // Field: site/content/components/field.md#behavior. Each title is the page's sentence.
 // Stories: Tests/Field Described (a field around each control the library ships, with help text and an error), Error
-// Appears, Disabled (fields disabled through their control), Long Labels (a checkbox, a radio button and a switch
+// Appears, Disabled (fields disabled through their control), Disabled Empty (each field disabled with no pick), Long Labels (a checkbox, a radio button and a switch
 // beside a label that wraps).
 //
 // Not tested yet (open for porting): the field's width and wrapping, the responsive orientation, selecting a label,
@@ -13,6 +13,7 @@ import { test, expect, openStory, boxOf, PHONE } from "../support"
 
 const DESCRIBED = "tests-field--described"
 const DISABLED = "tests-field--disabled"
+const DISABLED_EMPTY = "tests-field--disabled-empty"
 const LONG = "tests-field--long-labels"
 const INVALID = "tests-field--invalid"
 
@@ -174,7 +175,48 @@ test.describe("Layout and sizing", () => {
   })
 })
 
+/**
+ * How strongly each text, placeholder and icon of a field is drawn, by its name: its color's alpha times its opacity and
+ * its ancestors'.
+ */
+const strengths = (page: Page, testId: string) =>
+  page.getByTestId(testId).evaluateAll((fields) => {
+    const shown = (element: Element) => element.getClientRects().length > 0
+    const alpha = (color: string) => Number(color.match(/(?:\/|rgba\((?:[^,]+,){3})\s*([\d.]+)\)$/)?.[1] ?? 1)
+    const faded = (element: Element) => {
+      let total = 1
+      for (let e: Element | null = element; e; e = e.parentElement) total *= Number(getComputedStyle(e).opacity)
+      return total
+    }
+    return fields.flatMap((field) => {
+      const box = field.closest("[data-slot=input-group]") ?? field
+      return [box, ...box.querySelectorAll("*")].filter(shown).flatMap((element) => {
+        const name = field.getAttribute("aria-label") ?? field.getAttribute("data-slot")
+        const hint = element.getAttribute("placeholder")
+        const text = [...element.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim())
+        const part = hint ? "placeholder" : element.tagName === "svg" ? "icon" : text ? element.textContent : null
+        if (!part) return []
+        const color = getComputedStyle(element, hint ? "::placeholder" : null).color
+        return [{ part: `${name}: ${part}`, strength: Number((alpha(color) * faded(element)).toFixed(2)) }]
+      })
+    })
+  })
+
 test.describe("States", () => {
+  for (const theme of ["Light", "Dark"])
+    test(`Disabled: every text, placeholder and icon in a field dims, in ${theme}`, async ({ page }) => {
+      // Fixed in the review of 0.5.0-beta.4: a Select's and a Date Picker's placeholder and icon, and a Combobox's chips,
+      // set a color of their own, so the field's dimmed text did not reach them.
+      await openStory(page, DISABLED_EMPTY)
+      await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), theme === "Dark")
+      await settle(page)
+      const parts = await strengths(page, "off")
+      expect(parts.length, "the story shows every part").toBeGreaterThanOrEqual(9)
+      expect(parts.filter((p) => p.strength > 0.7), "parts at more than 70%").toEqual([])
+      for (const { part, strength } of await strengths(page, "on"))
+        expect(strength, `${part}, in an enabled field`).toBe(1)
+    })
+
   test("Invalid: the control's border in red, with the error under the control. The label and the help text stay neutral", async ({ page }) => {
     // Owner, 2026-12-02: red marks only what is in error (Color, "Keep each color for what it marks"), so a field in error
     // no longer turns its label red.

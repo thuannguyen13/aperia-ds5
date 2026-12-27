@@ -477,19 +477,6 @@ function RecordPage() {
   )
 }
 
-/** Puts the whole document in Dark, so portalled menus and tooltips are Dark too. */
-function Dark({ children }: { children: React.ReactNode }) {
-  React.useLayoutEffect(() => {
-    const root = document.documentElement
-    const had = root.classList.contains("dark")
-    root.classList.add("dark")
-    return () => {
-      if (!had) root.classList.remove("dark")
-    }
-  }, [])
-  return children
-}
-
 /** The account's menu, which both forms open: the name over its detail, the app's items, and Log Out. */
 function AccountMenu({
   name,
@@ -896,13 +883,10 @@ export const TopBarOnly: Story = {
 export const RecordDark: Story = {
   name: "Record (Dark)",
   tags: ["!autodocs"],
+  globals: { theme: "dark" },
   // In its own frame on the docs page, so its Dark does not reach the other examples.
   parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
-  render: () => (
-    <Dark>
-      <RecordPage />
-    </Dark>
-  ),
+  render: () => <RecordPage />,
 }
 
 /** On a phone the sidebar is hidden, and the pane fills the screen. */
