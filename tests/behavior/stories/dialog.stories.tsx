@@ -161,7 +161,7 @@ export const SlowCheck: Story = {
             : undefined
         }
       >
-        <DialogContent>
+        <DialogContent data-checks={checks}>
           <DialogHeader>
             <DialogTitle>Send Back for Changes</DialogTitle>
             <DialogDescription>The sales rep reads your reason.</DialogDescription>

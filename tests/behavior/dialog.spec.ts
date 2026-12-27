@@ -368,6 +368,8 @@ test.describe("Closing, by the dialog's state", () => {
     await page.getByLabel("Reason").fill("The bank letter is missing.")
     await page.keyboard.press("Escape")
     await page.evaluate(() => window.dispatchEvent(new Event("check-off")))
+    // Escape before the page draws the check as off still finds it on.
+    await expect(dialog(page)).toHaveAttribute("data-checks", "false")
     await page.keyboard.press("Escape")
     await discardAsk(page).getByRole("button", { name: "Continue Editing" }).click()
     await expect(discardAsk(page)).toHaveCount(0)
